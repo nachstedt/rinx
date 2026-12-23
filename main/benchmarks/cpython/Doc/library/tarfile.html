@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -961,12 +961,12 @@ be finalized; only the internally used file object will be closed. See the
 as well.</p>
 <p><em>name</em> is the pathname of the archive. <em>name</em> may be a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.
 It can be omitted if <em>fileobj</em> is given.
-In this case, the file object's <code class="xref py attribute docutils literal">name</code> attribute is used if it exists.</p>
+In this case, the file object’s <code class="xref py attribute docutils literal">name</code> attribute is used if it exists.</p>
 <p><em>mode</em> is either <code>'r'</code> to read from an existing archive, <code>'a'</code> to append
 data to an existing file, <code>'w'</code> to create a new file overwriting an existing
 one, or <code>'x'</code> to create a new file only if it does not already exist.</p>
 <p>If <em>fileobj</em> is given, it is used for reading or writing data. If it can be
-determined, <em>mode</em> is overridden by <em>fileobj</em>'s mode. <em>fileobj</em> will be used
+determined, <em>mode</em> is overridden by <em>fileobj</em>’s mode. <em>fileobj</em> will be used
 from position 0.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1068,8 +1068,8 @@ available.</p>
 directory <em>path</em>. If optional <em>members</em> is given, it must be a subset of the
 list returned by <a class="reference internal" href="tarfile.html#py:method:tarfile.TarFile.getmembers"><code class="xref py method docutils literal">getmembers</code></a>. Directory information like owner,
 modification time and permissions are set after all members have been extracted.
-This is done to work around two problems: A directory's modification time is
-reset each time a file is created in it. And, if a directory's permissions do
+This is done to work around two problems: A directory’s modification time is
+reset each time a file is created in it. And, if a directory’s permissions do
 not allow writing, extracting files to it will fail.</p>
 <p>If <em>numeric_owner</em> is <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>, the uid and gid numbers from the tarfile
 are used to set the owner/group for the extracted files. Otherwise, the named
@@ -1281,8 +1281,8 @@ appended to the archive.</p>
 <p>A <a class="reference internal" href="tarfile.html#py:class:tarfile.TarInfo"><code class="xref py class docutils literal">TarInfo</code></a> object represents one member in a <a class="reference internal" href="tarfile.html#py:class:tarfile.TarFile"><code class="xref py class docutils literal">TarFile</code></a>. Aside
 from storing all required attributes of a file (like file type, size, time,
 permissions, owner etc.), it provides some useful methods to determine its type.
-It does <em>not</em> contain the file's data itself.</p>
-<p><a class="reference internal" href="tarfile.html#py:class:tarfile.TarInfo"><code class="xref py class docutils literal">TarInfo</code></a> objects are returned by <a class="reference internal" href="tarfile.html#py:class:tarfile.TarFile"><code class="xref py class docutils literal">TarFile</code></a>'s methods
+It does <em>not</em> contain the file’s data itself.</p>
+<p><a class="reference internal" href="tarfile.html#py:class:tarfile.TarInfo"><code class="xref py class docutils literal">TarInfo</code></a> objects are returned by <a class="reference internal" href="tarfile.html#py:class:tarfile.TarFile"><code class="xref py class docutils literal">TarFile</code></a>’s methods
 <a class="reference internal" href="tarfile.html#py:method:tarfile.TarFile.getmember"><code class="xref py method docutils literal">getmember</code></a>, <a class="reference internal" href="tarfile.html#py:method:tarfile.TarFile.getmembers"><code class="xref py method docutils literal">getmembers</code></a> and
 <a class="reference internal" href="tarfile.html#py:method:tarfile.TarFile.gettarinfo"><code class="xref py method docutils literal">gettarinfo</code></a>.</p>
 <p>Modifying the objects returned by <a class="reference internal" href="tarfile.html#py:method:tarfile.TarFile.getmember"><code class="xref py method docutils literal">getmember</code></a> or
@@ -1448,7 +1448,7 @@ attribute.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:tarfile.TarInfo.offset_data"><code class="sig-name">TarInfo.offset_data</code></dt>
-  <dd><p class="type">Type: int</p><p>The file's data starts here.</p>
+  <dd><p class="type">Type: int</p><p>The file’s data starts here.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -1772,7 +1772,7 @@ Note that setting <code>extraction_filter</code> will affect any subsequent oper
 </li>
 </ul>
 <h3 id="stateful-extraction-filter-example">Stateful extraction filter example</h3>
-<p>While <em>tarfile</em>'s extraction methods take a simple <em>filter</em> callable,
+<p>While <em>tarfile</em>’s extraction methods take a simple <em>filter</em> callable,
 custom filters may be more complex objects with an internal state.
 It may be useful to write these as context managers, to be used like this:</p>
 <div class="highlight hl-code"><pre>
@@ -1818,7 +1818,7 @@ the <a class="reference internal" href="tarfile.html#std:cmdoption:tarfile.-e"><
 $ python -m tarfile -e monty.tar</pre></div>
 </div>
 <p>You can also extract a tar archive into a different directory by passing the
-directory's name:</p>
+directory’s name:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
 $ python -m tarfile -e monty.tar  other-dir/</pre></div>

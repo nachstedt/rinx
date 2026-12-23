@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -263,6 +268,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -344,7 +354,7 @@
 <p>Page source: <code>jinja/index.rst</code> — release 0.1.</p>
 <p>This box is written once, in <code>_templates/page_header.rst</code>, and rendered
 into every page that includes it. <code>page</code> comes from the <code>{% set %}</code> at
-the top of the including document; <code>release</code> comes from the library's
+the top of the including document; <code>release</code> comes from the library’s
 <code>jinja_context</code>.</p>
 </div>
 <a id="jinja-index"></a>
@@ -371,11 +381,11 @@ document opens with</p>
 </div>
 <p>A template name resolves against the <strong>source root</strong>, not against the document
 that includes it — which is why the path is spelled in full here, and why the
-same spelling works from every page however deep. That is Jinja's own rule: the
+same spelling works from every page however deep. That is Jinja’s own rule: the
 <code>FileSystemLoader</code> a <code>conf.py</code> builds is rooted at the Sphinx source
 directory. A <code>.. include::</code> is the other way round, resolving against the
 file it is written in, as docutils does.</p>
-<p>The template is declared in the library's <code>parse_data</code>, like every other file
+<p>The template is declared in the library’s <code>parse_data</code>, like every other file
 the parser reads, and deliberately <strong>not</strong> in <code>srcs</code> — listing it there would
 publish it as a page of its own as well as rendering it into this one.</p>
 <h2 id="where-a-diagnostic-points">Where a diagnostic points</h2>

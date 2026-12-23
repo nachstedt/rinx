@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -450,7 +450,7 @@ maximum length of the map will be the current size of the file when
 <p><em>flags</em> specifies the nature of the mapping. <a class="reference internal" href="mmap.html#py:data:mmap.MAP_PRIVATE"><code class="xref py data docutils literal">MAP_PRIVATE</code></a> creates a
 private copy-on-write mapping, so changes to the contents of the mmap
 object will be private to this process, and <a class="reference internal" href="mmap.html#py:data:mmap.MAP_SHARED"><code class="xref py data docutils literal">MAP_SHARED</code></a> creates a
-mapping that's shared with all other processes mapping the same areas of
+mapping that’s shared with all other processes mapping the same areas of
 the file.  The default value is <a class="reference internal" href="mmap.html#py:data:mmap.MAP_SHARED"><code class="xref py data docutils literal">MAP_SHARED</code></a>. Some systems have
 additional possible flags with the full list specified in
 <a href="mmap.html#map-constants">MAP_* constants</a>.</p>
@@ -468,7 +468,7 @@ defaults to 0. <em>offset</em> must be a multiple of <a href="#" class="broken-l
 which is equal to <a href="#" class="broken-link"><code class="xref py data docutils literal">PAGESIZE</code></a> on Unix systems.</p>
 <p>If <em>trackfd</em> is <code>False</code>, the file descriptor specified by <em>fileno</em> will
 not be duplicated, and the resulting <code class="xref py class docutils literal">mmap</code> object will not
-be associated with the map's underlying file.
+be associated with the map’s underlying file.
 This means that the <a class="reference internal" href="mmap.html#py:method:mmap.mmap.size"><code class="xref py method docutils literal">size</code></a> and <a class="reference internal" href="mmap.html#py:method:mmap.mmap.resize"><code class="xref py method docutils literal">resize</code></a>
 methods will fail.
 This mode is useful to limit the number of open file descriptors.</p>
@@ -671,10 +671,10 @@ Returns <code>-1</code> on failure.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:mmap.mmap.seek"><code class="sig-name">seek(pos[, whence])</code></dt>
-  <dd><p>Set the file's current position.  <em>whence</em> argument is optional and
+  <dd><p>Set the file’s current position.  <em>whence</em> argument is optional and
 defaults to <code>os.SEEK_SET</code> or <code>0</code> (absolute file positioning); other
 values are <code>os.SEEK_CUR</code> or <code>1</code> (seek relative to the current
-position) and <code>os.SEEK_END</code> or <code>2</code> (seek relative to the file's end).</p>
+position) and <code>os.SEEK_END</code> or <code>2</code> (seek relative to the file’s end).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
 <p>Return the new absolute position instead of <code>None</code>.</p>

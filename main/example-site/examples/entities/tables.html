@@ -321,6 +321,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -332,6 +337,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -633,10 +643,10 @@ derived from one — <code>verified_by</code> is declared nowhere, and falls out
 </tr>
 </tbody>
 </table>
-<p>Headings come from the schema's own labels, so a column is never a second copy
+<p>Headings come from the schema’s own labels, so a column is never a second copy
 of a name that can drift from it.</p>
 <h2 id="filtering">Filtering</h2>
-<p>A filter is a small typed expression language with Python's spelling. It
+<p>A filter is a small typed expression language with Python’s spelling. It
 supports <code>==</code>, <code>!=</code>, <code>in</code>, <code>not in</code>, <code>is None</code>, <code>is not None</code>,
 <code>and</code>, <code>or</code>, <code>not</code> and parentheses, over field names, strings, whole
 numbers and <code>True</code>/<code>False</code>.</p>
@@ -728,12 +738,12 @@ membership test over a list.</p>
 </tbody>
 </table>
 <p>Anything outside this language is reported by name — <code>len(tags) &gt; 0</code> is
-refused as "function calls are not supported here", pointing at <code>len</code>,
+refused as “function calls are not supported here”, pointing at <code>len</code>,
 rather than silently matching nothing.</p>
 <h2 id="sorting-and-layout">Sorting and layout</h2>
 <p><code>:sort:</code> orders rows by one field; without it, rows are in id order, which
 keeps a rendered page byte-identical between builds. The presentation options
-every other table directive takes work here too, and sphinx-needs'
+every other table directive takes work here too, and sphinx-needs’
 <code>:colwidths:</code> is accepted as a spelling of <code>:widths:</code>.</p>
 <a id="requirements-by-title"></a>
 <table class="entity-table">

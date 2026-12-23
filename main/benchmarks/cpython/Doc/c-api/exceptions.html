@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -260,18 +260,18 @@
 exceptions.  It is important to understand some of the basics of Python
 exception handling.  It works somewhat like the POSIX <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> variable:
 there is a global indicator (per thread) of the last error that occurred.  Most
-C API functions don't clear this on success, but will set it to indicate the
+C API functions don’t clear this on success, but will set it to indicate the
 cause of the error on failure.  Most C API functions also return an error
 indicator, usually <code>NULL</code> if they are supposed to return a pointer, or <code>-1</code>
 if they return an integer (exception: the <code>PyArg_*</code> functions
 return <code>1</code> for success and <code>0</code> for failure).</p>
 <p>Concretely, the error indicator consists of three object pointers: the
-exception's type, the exception's value, and the traceback object.  Any
+exception’s type, the exception’s value, and the traceback object.  Any
 of those pointers can be <code>NULL</code> if non-set (although some combinations are
-forbidden, for example you can't have a non-<code>NULL</code> traceback if the exception
+forbidden, for example you can’t have a non-<code>NULL</code> traceback if the exception
 type is <code>NULL</code>).</p>
 <p>When a function must fail because some function it called failed, it generally
-doesn't set the error indicator; the function it called already set it.  It is
+doesn’t set the error indicator; the function it called already set it.  It is
 responsible for either handling the error and clearing the exception or
 returning after cleaning up any resources it holds (such as object references or
 memory allocations); it should <em>not</em> continue normally if it is not prepared to
@@ -363,7 +363,7 @@ chained exceptions and notes.</p>
 </dd>
 </dl>
 <h2 id="raising-exceptions">Raising exceptions</h2>
-<p>These functions help you set the current thread's error indicator.
+<p>These functions help you set the current thread’s error indicator.
 For convenience, some of these functions will always return a
 <code>NULL</code> pointer for use in a <code>return</code> statement.</p>
 <dl class="c function">
@@ -378,7 +378,7 @@ The second argument is an error message; it is decoded from <code>'utf-8'</code>
 <dl class="c function">
   <dt id="c:function:PyErr_SetObject"><code class="sig-name">void PyErr_SetObject(PyObject *type, PyObject *value)</code></dt>
   <dd><p>This function is similar to <a class="reference internal" href="exceptions.html#c:function:PyErr_SetString"><code class="xref c function docutils literal">PyErr_SetString</code></a> but lets you specify an
-arbitrary Python object for the "value" of the exception.</p>
+arbitrary Python object for the “value” of the exception.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -537,8 +537,8 @@ parameter specifying the exception type to be raised.</p>
 <dl class="c function">
   <dt id="c:function:PyErr_SetImportError"><code class="sig-name">PyObject* PyErr_SetImportError(PyObject *msg, PyObject *name, PyObject *path)</code></dt>
   <dd><p>This is a convenience function to raise <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>. <em>msg</em> will be
-set as the exception's message string. <em>name</em> and <em>path</em>, both of which can
-be <code>NULL</code>, will be set as the <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>'s respective <code>name</code>
+set as the exception’s message string. <em>name</em> and <em>path</em>, both of which can
+be <code>NULL</code>, will be set as the <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>’s respective <code>name</code>
 and <code>path</code> attributes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -805,7 +805,7 @@ traceback.  The exception type should be a class.  Do not pass an invalid
 exception type or value. (Violating these rules will cause subtle problems
 later.)  This call takes away a reference to each object: you must own a
 reference to each object before the call and after the call you no longer own
-these references.  (If you don't understand this, don't use this function.  I
+these references.  (If you don’t understand this, don’t use this function.  I
 warned you.)</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -823,7 +823,7 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Fetch">
 to avoid any possible de-normalization.</p>
 </div>
 <p>Under certain circumstances, the values returned by <a class="reference internal" href="exceptions.html#c:function:PyErr_Fetch"><code class="xref c function docutils literal">PyErr_Fetch</code></a> below
-can be "unnormalized", meaning that <code>*exc</code> is a class object but <code>*val</code> is
+can be “unnormalized”, meaning that <code>*exc</code> is a class object but <code>*val</code> is
 not an instance of the  same class.  This function can be used to instantiate
 the class in that case.  If the values are already normalized, nothing happens.
 The delayed normalization is implemented to improve performance.</p>
@@ -845,7 +845,7 @@ appropriately is desired, the following additional snippet is needed:</p>
   <dd><p>Retrieve the active exception instance, as would be returned by <a class="reference internal" href="../library/sys.html#py:function:sys.exception"><code class="xref py function docutils literal">sys.exception</code></a>.
 This refers to an exception that was <em>already caught</em>, not to an exception that was
 freshly raised. Returns a new reference to the exception or <code>NULL</code>.
-Does not modify the interpreter's exception state.</p>
+Does not modify the interpreter’s exception state.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function is not normally used by code that wants to handle exceptions.
@@ -927,7 +927,7 @@ references of all three arguments.</p>
 <dl class="c function">
   <dt id="c:function:PyErr_CheckSignals"><code class="sig-name">int PyErr_CheckSignals()</code></dt>
   <dd><span id="index-1"></span>
-<p>This function interacts with Python's signal handling.</p>
+<p>This function interacts with Python’s signal handling.</p>
 <p>If the function is called from the main thread and under the main Python
 interpreter, it checks whether a signal has been sent to the processes
 and if so, invokes the corresponding signal handler.  If the <a class="reference internal" href="../library/signal.html#py:module:signal" title="signal: Set handlers for asynchronous events."><code class="xref py module docutils literal">signal</code></a>
@@ -970,7 +970,7 @@ the given signal number will be called.</p>
 and wants Python signal handlers to be invoked as expected when an
 interruption is requested (for example when the user presses Ctrl-C
 to interrupt an operation).</p>
-<p>If the given signal isn't handled by Python (it was set to
+<p>If the given signal isn’t handled by Python (it was set to
 <a class="reference internal" href="../library/signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">signal.SIG_DFL</code></a> or <a class="reference internal" href="../library/signal.html#py:data:signal.SIG_IGN"><code class="xref py data docutils literal">signal.SIG_IGN</code></a>), it will be ignored.</p>
 <p>If <em>signum</em> is outside of the allowed range of signal numbers, <code>-1</code>
 is returned.  Otherwise, <code>0</code> is returned.  The error indicator is
@@ -1105,7 +1105,7 @@ to <code>True</code> by this function.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyUnstable_Exc_PrepReraiseStar"><code class="sig-name">PyObject* PyUnstable_Exc_PrepReraiseStar(PyObject *orig, PyObject *excs)</code></dt>
-  <dd><p>Implement part of the interpreter's implementation of :keyword:`!except*`.
+  <dd><p>Implement part of the interpreter’s implementation of :keyword:`!except*`.
 <em>orig</em> is the original exception that was caught, and <em>excs</em> is the list of
 the exceptions that need to be raised. This list contains the unhandled
 part of <em>orig</em>, if any, as well as the exceptions that were raised from the

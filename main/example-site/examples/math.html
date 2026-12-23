@@ -304,6 +304,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -315,6 +320,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -364,24 +374,24 @@
 formula sitting inside a sentence, and the <code>.. math::</code> directive for a
 display equation on its own line.</p>
 <p>Both are converted to <a href="https://www.w3.org/TR/mathml-core/">MathML</a> while the
-site is built. Nothing is rendered in the reader's browser by a script, so a
+site is built. Nothing is rendered in the reader’s browser by a script, so a
 page carries its own equations and needs no network to display them — and
 LaTeX the converter cannot read becomes a build warning rather than a silent
 failure on the page.</p>
 <h2 id="the-math-role">The <code>:math:</code> Role</h2>
 <p>Inline math flows with the surrounding text: the identity
-<span class="math notranslate nohighlight"><math><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span> is Pythagoras' theorem, and Euler's
+<span class="math notranslate nohighlight"><math><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span> is Pythagoras’ theorem, and Euler’s
 <span class="math notranslate nohighlight"><math><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e^{i\pi} + 1 = 0</annotation></semantics></math></span> relates five constants at once. Greek letters
 (<span class="math notranslate nohighlight"><math><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>, <span class="math notranslate nohighlight"><math><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span>, <span class="math notranslate nohighlight"><math><semantics><mrow><mspace/><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span>), subscripts
 (<span class="math notranslate nohighlight"><math><semantics><msub><mi>x</mi><mrow><mi>n</mi><mo lspace="0" rspace="0">+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">x_{n+1}</annotation></semantics></math></span>) and fractions (<span class="math notranslate nohighlight"><math><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac{1}{2}</annotation></semantics></math></span>) all work.</p>
 <p>Because the content is LaTeX, an angle bracket is an inequality and not the
 explicit-title syntax other roles use — <span class="math notranslate nohighlight"><math><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a &lt; b</annotation></semantics></math></span> means what it says.</p>
 <h2 id="the-math-directive">The <code>.. math::</code> Directive</h2>
-<p>The equation can be written as the directive's argument, for a short one:</p>
+<p>The equation can be written as the directive’s argument, for a short one:</p>
 <div class="math notranslate nohighlight">
 <math display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(a + b)^2 = a^2 + 2ab + b^2</annotation></semantics></math>
 </div>
-<p>Or as the directive's body, which is the usual form:</p>
+<p>Or as the directive’s body, which is the usual form:</p>
 <div class="math notranslate nohighlight">
 <math display="block"><semantics><mrow><msubsup><mo lspace="0">∫</mo><mrow><mo lspace="0" rspace="0">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mo lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.16666667em"/><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}</annotation></semantics></math>
 </div>
@@ -418,7 +428,7 @@ can point at <a class="reference internal" href="math.html#equation-euler-identi
 </div>
 <p>That equation is <a class="reference internal" href="math.html#equation-binomial-square"><span class="eqno">(3)</span></a>.</p>
 <h2 id="class"><code>:class:</code></h2>
-<p>Adds CSS class names to the rendered equation's wrapper, for a theme to style:</p>
+<p>Adds CSS class names to the rendered equation’s wrapper, for a theme to style:</p>
 <div class="math notranslate nohighlight highlighted">
 <math display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E = mc^2</annotation></semantics></math>
 </div>
@@ -426,7 +436,7 @@ can point at <a class="reference internal" href="math.html#equation-euler-identi
 <p>Normally the directive wraps its body in an alignment environment as needed.
 <code>:nowrap:</code> turns that off, so the author supplies the environment
 themselves. An equation written this way is never numbered by rinx —
-the numbering is the author's to write too, and an environment like <code>align</code>
+the numbering is the author’s to write too, and an environment like <code>align</code>
 numbers its own rows. That count restarts in every <code>:nowrap:</code> directive,
 because each one is converted on its own:</p>
 <div class="math notranslate nohighlight">

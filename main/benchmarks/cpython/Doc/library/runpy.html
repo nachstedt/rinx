@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -385,8 +385,8 @@ is likely to be a more suitable choice than this module.</p>
 <dl class="py function">
   <dt id="py:function:runpy.run_module"><code class="sig-name">run_module(mod_name, init_globals=None, run_name=None, alter_sys=False)</code></dt>
   <dd><span id="index-0"></span>
-<p>Execute the code of the specified module and return the resulting module's
-globals dictionary. The module's code is first located using the standard
+<p>Execute the code of the specified module and return the resulting module’s
+globals dictionary. The module’s code is first located using the standard
 import mechanism (refer to <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a> for details) and then executed in a
 fresh module namespace.</p>
 <p>The <em>mod_name</em> argument should be an absolute module name.
@@ -395,7 +395,7 @@ module, then that package is imported and the <a class="reference internal" href
 that package is then executed and the resulting module globals dictionary
 returned.</p>
 <p>The optional dictionary argument <em>init_globals</em> may be used to pre-populate
-the module's globals dictionary before the code is executed.
+the module’s globals dictionary before the code is executed.
 <em>init_globals</em> will not be modified. If any of the special global variables
 below are defined in <em>init_globals</em>, those definitions are
 overridden by <a class="reference internal" href="runpy.html#py:function:runpy.run_module"><code class="xref py function docutils literal">run_module</code></a>.</p>
@@ -453,7 +453,7 @@ accessible as <code>__spec__.name</code>.</p>
   <dt id="py:function:runpy.run_path"><code class="sig-name">run_path(path_name, init_globals=None, run_name=None)</code></dt>
   <dd><span id="index-1"></span>
 <p>Execute the code at the named filesystem location and return the resulting
-module's globals dictionary. As with a script name supplied to the CPython
+module’s globals dictionary. As with a script name supplied to the CPython
 command line, <em>file_path</em> may refer to a Python source file, a
 compiled bytecode file or a valid <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> entry containing a
 <a class="reference internal" href="__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module
@@ -466,7 +466,7 @@ updated path. Note that there is no special protection against invoking
 an existing <code>__main__</code> entry located elsewhere on <code>sys.path</code> if
 there is no such module at the specified location.</p>
 <p>The optional dictionary argument <em>init_globals</em> may be used to pre-populate
-the module's globals dictionary before the code is executed.
+the module’s globals dictionary before the code is executed.
 <em>init_globals</em> will not be modified. If any of the special global variables
 below are defined in <em>init_globals</em>, those definitions are
 overridden by <a class="reference internal" href="runpy.html#py:function:runpy.run_path"><code class="xref py function docutils literal">run_path</code></a>.</p>

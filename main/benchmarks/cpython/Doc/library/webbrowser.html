@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -460,7 +460,7 @@
 web-based documents to users. Under most circumstances, simply calling the
 <a class="reference internal" href="webbrowser.html#py:function:webbrowser.open"><code class="xref py function docutils literal">open</code></a> function from this module will do the right thing.</p>
 <p>Under Unix, graphical browsers are preferred under X11, but text-mode browsers
-will be used if graphical browsers are not available or an X11 display isn't
+will be used if graphical browsers are not available or an X11 display isn’t
 available.  If text-mode browsers are used, the calling process will block until
 the user exits the browser.</p>
 <p>If the environment variable :envvar:`BROWSER` exists, it is interpreted as the
@@ -484,10 +484,10 @@ browsers are not available on Unix, the controlling process will launch a new
 browser and wait.</p>
 <p>On iOS, the :envvar:`BROWSER` environment variable, as well as any arguments
 controlling autoraise, browser preference, and new tab/window creation will be
-ignored. Web pages will <em>always</em> be opened in the user's preferred browser, in
+ignored. Web pages will <em>always</em> be opened in the user’s preferred browser, in
 a new tab, with the browser being brought to the foreground. The use of the
 <a class="reference internal" href="webbrowser.html#py:module:webbrowser" title="webbrowser: Easy-to-use controller for web browsers."><code class="xref py module docutils literal">webbrowser</code></a> module on iOS requires the <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> module. If
-<a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> isn't available, calls to <a class="reference internal" href="webbrowser.html#py:function:webbrowser.open"><code class="xref py function docutils literal">open</code></a> will fail.</p>
+<a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> isn’t available, calls to <a class="reference internal" href="webbrowser.html#py:function:webbrowser.open"><code class="xref py function docutils literal">open</code></a> will fail.</p>
 <a id="webbrowser-cli"></a>
 <h2 id="command-line-interface">Command-line interface</h2>
 <p>The script <strong class="program">webbrowser</strong> can be used as a command-line interface for the
@@ -523,13 +523,13 @@ parameters:</p>
   <dt id="py:function:webbrowser.open"><code class="sig-name">open(url, new=0, autoraise=True)</code></dt>
   <dd><p>Display <em>url</em> using the default browser. If <em>new</em> is 0, the <em>url</em> is opened
 in the same browser window if possible.  If <em>new</em> is 1, a new browser window
-is opened if possible.  If <em>new</em> is 2, a new browser page ("tab") is opened
+is opened if possible.  If <em>new</em> is 2, a new browser page (“tab”) is opened
 if possible.  If <em>autoraise</em> is <code>True</code>, the window is raised if possible
 (note that under many window managers this will occur regardless of the
 setting of this variable).</p>
 <p>Returns <code>True</code> if a browser was successfully launched, <code>False</code> otherwise.</p>
 <p>Note that on some platforms, trying to open a filename using this function,
-may work and start the operating system's associated program.  However, this
+may work and start the operating system’s associated program.  However, this
 is neither supported nor portable.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -546,7 +546,7 @@ is neither supported nor portable.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:webbrowser.open_new_tab"><code class="sig-name">open_new_tab(url)</code></dt>
-  <dd><p>Open <em>url</em> in a new page ("tab") of the default browser, if possible, otherwise
+  <dd><p>Open <em>url</em> in a new page (“tab”) of the default browser, if possible, otherwise
 equivalent to <a class="reference internal" href="webbrowser.html#py:function:webbrowser.open_new"><code class="xref py function docutils literal">open_new</code></a>.</p>
 <p>Returns <code>True</code> if a browser was successfully launched, <code>False</code> otherwise.</p>
 </dd>
@@ -555,7 +555,7 @@ equivalent to <a class="reference internal" href="webbrowser.html#py:function:we
   <dt id="py:function:webbrowser.get"><code class="sig-name">get(using=None)</code></dt>
   <dd><p>Return a controller object for the browser type <em>using</em>.  If <em>using</em> is
 <code>None</code>, return a controller for a default browser appropriate to the
-caller's environment.</p>
+caller’s environment.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -735,10 +735,10 @@ for the controller classes, all defined in this module.</p>
 </table>
 <p>Notes:</p>
 <ol class="arabic parens" style="counter-reset: rsl 0">
-<li><p>"Konqueror" is the file manager for the KDE desktop environment for Unix, and
+<li><p>“Konqueror” is the file manager for the KDE desktop environment for Unix, and
 only makes sense to use if KDE is running.  Some way of reliably detecting KDE
 would be nice; the :envvar:`!KDEDIR` variable is not sufficient.  Note also that
-the name "kfm" is used even when using the <strong class="program">konqueror</strong> command with KDE
+the name “kfm” is used even when using the <strong class="program">konqueror</strong> command with KDE
 2 — the implementation selects the best strategy for running Konqueror.</p>
 </li>
 <li><p>Only on Windows platforms.</p>
@@ -791,7 +791,7 @@ and the following three methods which parallel module-level convenience function
 <dl class="py method">
   <dt id="py:method:webbrowser.controller.open"><code class="sig-name">controller.open(url, new=0, autoraise=True)</code></dt>
   <dd><p>Display <em>url</em> using the browser handled by this controller. If <em>new</em> is 1, a new
-browser window is opened if possible. If <em>new</em> is 2, a new browser page ("tab")
+browser window is opened if possible. If <em>new</em> is 2, a new browser page (“tab”)
 is opened if possible.</p>
 </dd>
 </dl>
@@ -804,7 +804,7 @@ possible, otherwise, open <em>url</em> in the only browser window.  Alias
 </dl>
 <dl class="py method">
   <dt id="py:method:webbrowser.controller.open_new_tab"><code class="sig-name">controller.open_new_tab(url)</code></dt>
-  <dd><p>Open <em>url</em> in a new page ("tab") of the browser handled by this controller, if
+  <dd><p>Open <em>url</em> in a new page (“tab”) of the browser handled by this controller, if
 possible, otherwise equivalent to <a class="reference internal" href="webbrowser.html#py:function:webbrowser.open_new"><code class="xref py function docutils literal">open_new</code></a>.</p>
 </dd>
 </dl>

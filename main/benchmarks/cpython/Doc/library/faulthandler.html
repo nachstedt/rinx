@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -483,7 +483,7 @@ of a dumped C stack.</p>
 <p>If the system does not support the C-level :manpage:`backtrace(3)`
 or :manpage:`dladdr1(3)`, then C stack dumps will not work.
 An error will be printed instead of the stack.</p>
-<p>Additionally, some compilers do not support <a class="reference internal" href="../glossary.html#term-cpython"><span class="xref std std-term">CPython's</span></a>
+<p>Additionally, some compilers do not support <a class="reference internal" href="../glossary.html#term-CPython"><span class="xref std std-term">CPython’s</span></a>
 implementation of C stack dumps. As a result, a different error may be printed
 instead of the stack, even if the operating system supports dumping stacks.</p>
 <div class="admonition note">
@@ -520,7 +520,7 @@ if <em>all_threads</em> is true.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Only the current thread is dumped if the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> is disabled to
+<p>Only the current thread is dumped if the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> is disabled to
 prevent the risk of data races.</p>
 </div>
 <div class="versionchanged">
@@ -546,7 +546,7 @@ prevent the risk of data races.</p>
   <dd><p>Dump the tracebacks of all threads, after a timeout of <em>timeout</em> seconds, or
 every <em>timeout</em> seconds if <em>repeat</em> is <code>True</code>.  If <em>exit</em> is <code>True</code>, call
 <code class="xref c function docutils literal">_exit</code> with status=1 after dumping the tracebacks.  (Note
-<code class="xref c function docutils literal">_exit</code> exits the process immediately, which means it doesn't do any
+<code class="xref c function docutils literal">_exit</code> exits the process immediately, which means it doesn’t do any
 cleanup like flushing file buffers.) If the function is called twice, the new
 call replaces previous parameters and resets the timeout. The timer has a
 sub-second resolution.</p>

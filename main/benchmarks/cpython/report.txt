@@ -25,12 +25,8 @@ object: 10
 sidebar: 8
 topic: 6
 c:enumerator: 5
-.. index: 4
 awaitablefunction: 4
 raw: 4
-Contents: 1
-Note: 1
-Tip: 1
 audit-event-table: 1
 awaitablemethod: 1
 container: 1
@@ -55,8 +51,6 @@ Unknown Roles Summary:
 ----------------------
 :source:: 267
 :pypi:: 87
-:RFC:: 22
-:PEP:: 12
 
 Unsupported Roles Summary:
 --------------------------
@@ -81,6 +75,7 @@ Unsupported Roles Summary:
 :makevar:: 2
 :c:enum:: 1
 :guilabel:: 1
+:type:: 1
 
 Ignored Roles Summary:
 ----------------------
@@ -99,42 +94,36 @@ Toctree Options Exercised Summary:
 
 Parser Diagnostics Summary:
 ---------------------------
-interpreted.unsupported-role: 3662
-directive.unknown: 1887
-interpreted.unknown-role: 388
+interpreted.unsupported-role: 3663
+directive.unknown: 1880
+interpreted.unknown-role: 354
 c-decl.unparsed: 108
 option.malformed-spec: 63
-substitution.undefined: 23
+substitution.undefined: 22
 directive.unsupported-option: 17
 object.duplicate-description: 5
-block-quote.unindent-no-blank-line: 4
 list.enumerated-start-not-one: 4
 target.duplicate-name: 2
 default-role.unknown-role: 1
-table.grid.inconsistent-column-boundary: 1
 
 Language Server Warnings Summary:
 ---------------------------------
-directive.unknown: 1858
+directive.unknown: 1851
 link.type-mismatch: 220
 c-decl.unparsed: 108
 option.malformed-spec: 63
-interpreted.unknown-role: 34
-substitution.undefined: 23
+substitution.undefined: 22
 directive.unsupported-option: 17
-link.broken-anonymous: 8
-link.broken-term: 8
 code-block.unknown-language: 7
 link.ambiguous-target: 6
 object.duplicate-description: 5
 list.enumerated-start-not-one: 4
-block-quote.unindent-no-blank-line: 4
 conf.modified-setting: 2
+link.broken-term: 2
 target.duplicate-name: 2
 conf.unread-setting: 1
 toctree.duplicate-entry: 1
 link.broken-ref: 1
-table.grid.inconsistent-column-boundary: 1
 default-role.unknown-role: 1
 
 Unresolved Domain-Object References (1872):

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -306,8 +306,8 @@ Only available on systems where <a href="#" class="broken-link"><code class="xre
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>The C <a href="#" class="broken-link"><code class="xref c function docutils literal">fork</code></a> call should only be made from the
-<a href="init.html#fork-and-threads">"main" thread</a> (of the
-<a href="init.html#sub-interpreter-support">"main" interpreter</a>).  The same is
+<a href="init.html#fork-and-threads">“main” thread</a> (of the
+<a href="init.html#sub-interpreter-support">“main” interpreter</a>).  The same is
 true for <code>PyOS_BeforeFork()</code>.</p>
 </div>
 <div class="versionadded">
@@ -325,8 +325,8 @@ Only available on systems where <a href="#" class="broken-link"><code class="xre
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>The C <a href="#" class="broken-link"><code class="xref c function docutils literal">fork</code></a> call should only be made from the
-<a href="init.html#fork-and-threads">"main" thread</a> (of the
-<a href="init.html#sub-interpreter-support">"main" interpreter</a>).  The same is
+<a href="init.html#fork-and-threads">“main” thread</a> (of the
+<a href="init.html#sub-interpreter-support">“main” interpreter</a>).  The same is
 true for <code>PyOS_AfterFork_Parent()</code>.</p>
 </div>
 <div class="versionadded">
@@ -344,8 +344,8 @@ Only available on systems where <a href="#" class="broken-link"><code class="xre
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>The C <a href="#" class="broken-link"><code class="xref c function docutils literal">fork</code></a> call should only be made from the
-<a href="init.html#fork-and-threads">"main" thread</a> (of the
-<a href="init.html#sub-interpreter-support">"main" interpreter</a>).  The same is
+<a href="init.html#fork-and-threads">“main” thread</a> (of the
+<a href="init.html#sub-interpreter-support">“main” interpreter</a>).  The same is
 true for <code>PyOS_AfterFork_Child()</code>.</p>
 </div>
 <div class="versionadded">
@@ -531,8 +531,8 @@ In either case, any further access (including another call to
 <a id="systemfunctions"></a>
 <h1 id="system-functions">System Functions</h1>
 <p>These are utility functions that make functionality from the <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> module
-accessible to C code.  They all work with the current interpreter thread's
-<a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> module's dict, which is contained in the internal thread state structure.</p>
+accessible to C code.  They all work with the current interpreter thread’s
+<a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> module’s dict, which is contained in the internal thread state structure.</p>
 <dl class="c function">
   <dt id="c:function:PySys_GetObject"><code class="sig-name">PyObject *PySys_GetObject(const char *name)</code></dt>
   <dd><p>Return the object <em>name</em> from the <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> module or <code>NULL</code> if it does
@@ -563,10 +563,10 @@ called prior to <a class="reference internal" href="init.html#c:function:Py_Init
 exceptions are raised, even if truncation occurs (see below).</p>
 <p><em>format</em> should limit the total size of the formatted output string to
 1000 bytes or less – after 1000 bytes, the output string is truncated.
-In particular, this means that no unrestricted "%s" formats should occur;
-these should be limited using "%.&lt;N&gt;s" where &lt;N&gt; is a decimal number
+In particular, this means that no unrestricted “%s” formats should occur;
+these should be limited using “%.&lt;N&gt;s” where &lt;N&gt; is a decimal number
 calculated so that &lt;N&gt; plus the maximum size of other formatted text does not
-exceed 1000 bytes.  Also watch out for "%f", which can print hundreds of
+exceed 1000 bytes.  Also watch out for “%f”, which can print hundreds of
 digits for very large numbers.</p>
 <p>If a problem occurs, or <a class="reference internal" href="../library/sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a> is unset, the formatted message
 is written to the real (C level) <em>stdout</em>.</p>
@@ -581,7 +581,7 @@ instead.</p>
 <dl class="c function">
   <dt id="c:function:PySys_FormatStdout"><code class="sig-name">void PySys_FormatStdout(const char *format, ...)</code></dt>
   <dd><p>Function similar to PySys_WriteStdout() but format the message using
-<a class="reference internal" href="unicode.html#c:function:PyUnicode_FromFormatV"><code class="xref c function docutils literal">PyUnicode_FromFormatV</code></a> and don't truncate the message to an
+<a class="reference internal" href="unicode.html#c:function:PyUnicode_FromFormatV"><code class="xref c function docutils literal">PyUnicode_FromFormatV</code></a> and don’t truncate the message to an
 arbitrary length.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -661,7 +661,7 @@ the Python interpreter that raised the event.</p>
 <p>See <span class="target" id="index-5"></span><a class="pep reference external" href="https://peps.python.org/pep-0578/"><strong>PEP 578</strong></a> for a detailed description of auditing.  Functions in the
 runtime and standard library that raise events are listed in the
 <a href="../library/audit_events.html#audit-events">audit events table</a>.
-Details are in each function's documentation.</p>
+Details are in each function’s documentation.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: sys.addaudithook "" c.PySys_AddAuditHook
@@ -726,7 +726,7 @@ function will be called with no arguments and should return no value.  At most
 32 cleanup functions can be registered.  When the registration is successful,
 <a class="reference internal" href="sys.html#c:function:Py_AtExit"><code class="xref c function docutils literal">Py_AtExit</code></a> returns <code>0</code>; on failure, it returns <code>-1</code>.  The cleanup
 function registered last is called first. Each cleanup function will be called
-at most once.  Since Python's internal finalization will have completed before
+at most once.  Since Python’s internal finalization will have completed before
 the cleanup function, no Python APIs should be called by <em>func</em>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>

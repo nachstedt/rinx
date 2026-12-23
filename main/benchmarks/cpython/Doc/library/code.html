@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -353,7 +353,7 @@ Python.  Two classes and convenience functions are included which can be used to
 build applications which provide an interactive interpreter prompt.</p>
 <dl class="py class">
   <dt id="py:class:code.InteractiveInterpreter"><em class="property">class</em> <code class="sig-name">InteractiveInterpreter(locals=None)</code></dt>
-  <dd><p>This class deals with parsing and interpreter state (the user's namespace); it
+  <dd><p>This class deals with parsing and interpreter state (the user’s namespace); it
 does not deal with input buffering or prompting or input file naming (the
 filename is always passed in explicitly). The optional <em>locals</em> argument
 specifies a mapping to use as the namespace in which code will be executed;
@@ -402,7 +402,7 @@ after use.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:code.compile_command"><code class="sig-name">compile_command(source, filename="&lt;input&gt;", symbol="single")</code></dt>
-  <dd><p>This function is useful for programs that want to emulate Python's interpreter
+  <dd><p>This function is useful for programs that want to emulate Python’s interpreter
 main loop (a.k.a. the read-eval-print loop).  The tricky part is to determine
 when the user has entered an incomplete command that can be completed by
 entering more text (as opposed to a complete command or a syntax error).  This
@@ -457,8 +457,8 @@ with it.</p>
 <dl class="py method">
   <dt id="py:method:code.InteractiveInterpreter.showsyntaxerror"><code class="sig-name">InteractiveInterpreter.showsyntaxerror(filename=None)</code></dt>
   <dd><p>Display the syntax error that just occurred.  This does not display a stack
-trace because there isn't one for syntax errors. If <em>filename</em> is given, it is
-stuffed into the exception instead of the default filename provided by Python's
+trace because there isn’t one for syntax errors. If <em>filename</em> is given, it is
+stuffed into the exception instead of the default filename provided by Python’s
 parser, because it always uses <code>'&lt;string&gt;'</code> when reading from a string. The
 output is written by the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.write"><code class="xref py method docutils literal">write</code></a> method.</p>
 </dd>
@@ -492,7 +492,7 @@ interpreter objects as well as the following additions.</p>
 specify the banner to print before the first interaction; by default it prints a
 banner similar to the one printed by the standard Python interpreter, followed
 by the class name of the console object in parentheses (so as not to confuse
-this with the real interpreter – since it's so close!).</p>
+this with the real interpreter – since it’s so close!).</p>
 <p>The optional <em>exitmsg</em> argument specifies an exit message printed when exiting.
 Pass the empty string to suppress the exit message. If <em>exitmsg</em> is not given or
 <code>None</code>, a default message is printed.</p>
@@ -510,7 +510,7 @@ Pass the empty string to suppress the exit message. If <em>exitmsg</em> is not g
   <dt id="py:method:code.InteractiveConsole.push"><code class="sig-name">InteractiveConsole.push(line)</code></dt>
   <dd><p>Push a line of source text to the interpreter. The line should not have a
 trailing newline; it may have internal newlines.  The line is appended to a
-buffer and the interpreter's <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource</code></a> method is called with the
+buffer and the interpreter’s <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource</code></a> method is called with the
 concatenated contents of the buffer as source.  If this indicates that the
 command was executed or invalid, the buffer is reset; otherwise, the command is
 incomplete, and the buffer is left as it was after the line was appended.  The

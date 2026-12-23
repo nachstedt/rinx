@@ -208,6 +208,11 @@
             
           </li>
         
+          <li class="toctree-l2">
+            <a href="list_table.html#markup-in-the-title">Markup in the Title</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -309,6 +314,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -320,6 +330,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -366,9 +381,9 @@
       
       <h1 id="list-tables">List Tables</h1>
 <p><code>.. list-table::</code> specifies a table as a nested bullet list instead of
-character-art: the outer bullet list is the table's rows, and each row's own
+character-art: the outer bullet list is the table’s rows, and each row’s own
 bullet list is its cells. Cell content is parsed as full block-level RST —
-"a miniature document" — exactly like a grid table cell.</p>
+“a miniature document” — exactly like a grid table cell.</p>
 <h2 id="basic-list-table">Basic List Table</h2>
 <table class="list-table">
 <tbody>
@@ -393,7 +408,7 @@ bullet list is its cells. Cell content is parsed as full block-level RST —
 </tbody>
 </table>
 <h2 id="table-with-a-title">Table with a Title</h2>
-<p>The directive's argument, if given, becomes the table's caption:</p>
+<p>The directive’s argument, if given, becomes the table’s caption:</p>
 <table class="list-table">
 <caption><span class="caption-number">Table 2 </span>Popular Fruits</caption>
 <tbody>
@@ -539,7 +554,7 @@ other internal target in rinx today, the link resolves to this
 <p>Cell content is fully reparsed as block-level RST, so a cell can nest a
 domain-object definition — exactly like real CPython documentation nests
 <code>.. attribute::</code> directives inside a <code>list-table</code> cell (see
-<code>reference/datamodel.rst</code>'s "Special read-only attributes" table):</p>
+<code>reference/datamodel.rst</code>’s “Special read-only attributes” table):</p>
 <table class="list-table">
 <thead>
 <tr>
@@ -563,6 +578,25 @@ domain-object definition — exactly like real CPython documentation nests
 </table>
 <p><a class="reference internal" href="list_table.html#py:attribute:method.__self__"><code class="xref py attribute docutils literal">method.__self__</code></a> resolves correctly because the definition above was
 fully parsed rather than swallowed as opaque directive body text.</p>
+<h2 id="markup-in-the-title">Markup in the Title</h2>
+<p>A title is inline markup:</p>
+<table class="list-table">
+<caption><span class="caption-number">Table 3 </span>Sizes in <code>px</code>, <em>rounded</em></caption>
+<tbody>
+<tr>
+<td><p>Small</p>
+</td>
+<td><p>8</p>
+</td>
+</tr>
+<tr>
+<td><p>Large</p>
+</td>
+<td><p>32</p>
+</td>
+</tr>
+</tbody>
+</table>
 
       
       <nav class="page-relations">

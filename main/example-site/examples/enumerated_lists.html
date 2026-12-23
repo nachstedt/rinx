@@ -304,6 +304,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -315,6 +320,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -365,7 +375,7 @@ by <code>.</code>, <code>)</code> or wrapped in <code>()</code> — starts an en
 <code>&lt;ol class="sequence format"&gt;</code>.</p>
 <h2 id="enumeration-sequences">Enumeration Sequences</h2>
 <p>All five docutils sequences are supported. The sequence is decided by the
-list's <em>first</em> enumerator and then held for the rest of the list.</p>
+list’s <em>first</em> enumerator and then held for the rest of the list.</p>
 <p>Arabic numerals:</p>
 <ol class="arabic period">
 <li><p>First item</p>
@@ -432,7 +442,7 @@ notation you write is the notation the reader sees.</p>
 <li><p>Second item</p>
 </li>
 </ol>
-<p>The format is part of the list's identity, so changing it mid-list does not
+<p>The format is part of the list’s identity, so changing it mid-list does not
 continue the list. These sequences and formats combine freely:</p>
 <ol class="lowerroman parens" start="4" style="counter-reset: rsl 3">
 <li><p>A parenthesised lower-roman list, starting at four</p>
@@ -463,7 +473,7 @@ renumbering them by hand:</p>
 </ol>
 <h2 id="starting-at-another-number">Starting at Another Number</h2>
 <p>A list may begin anywhere in its sequence. The starting ordinal is preserved
-as the <code>&lt;ol&gt;</code>'s <code>start</code> attribute, and the build reports it as a
+as the <code>&lt;ol&gt;</code>’s <code>start</code> attribute, and the build reports it as a
 diagnostic in case the offset was accidental:</p>
 <ol class="arabic period" start="5">
 <li><p>This list starts at five</p>
@@ -472,10 +482,10 @@ diagnostic in case the offset was accidental:</p>
 </li>
 </ol>
 <h2 id="multi-line-and-multi-paragraph-items">Multi-Line and Multi-Paragraph Items</h2>
-<p>An item's body continues for as long as it stays indented past the
+<p>An item’s body continues for as long as it stays indented past the
 enumerator, so items may wrap and may hold several paragraphs:</p>
 <ol class="arabic period">
-<li><p>This item's text wraps onto a second source line, which is joined
+<li><p>This item’s text wraps onto a second source line, which is joined
 into one paragraph.</p>
 </li>
 <li><p>This item holds two paragraphs.</p>
@@ -485,11 +495,11 @@ relative to the enumerator.</p>
 <li><p>A short third item.</p>
 </li>
 </ol>
-<p>An item's marker may also stand alone, with the body starting on the next
+<p>An item’s marker may also stand alone, with the body starting on the next
 line:</p>
 <ol class="arabic period">
 <li><p>The body indent is read from this line rather than assumed from the
-marker's width.</p>
+marker’s width.</p>
 </li>
 <li><p>Second item</p>
 </li>
@@ -568,7 +578,7 @@ must be followed by a space:</p>
 <p>1.5 is a number, not a list item.</p>
 <p>Note the rule only applies when a non-blank, unindented line follows. Standing
 alone, <code>A. Einstein said this.</code> really would become a list — in docutils
-too. The spec's advice there is to escape the period.</p>
+too. The spec’s advice there is to escape the period.</p>
 
       
       <nav class="page-relations">

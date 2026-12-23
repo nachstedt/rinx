@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -434,7 +434,7 @@
 <p><strong>Source code:</strong> :source:`Lib/site.py`</p>
 <hr />
 <p><strong>This module is automatically imported during initialization.</strong> The automatic
-import can be suppressed using the interpreter's <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> option.</p>
+import can be suppressed using the interpreter’s <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> option.</p>
 <span id="index-0"></span>
 <p>Importing this module normally appends site-specific paths to the module search path
 and adds <a href="constants.html#site-consts">callables</a>, including <a class="reference internal" href="functions.html#py:function:help"><code class="xref py function docutils literal">help</code></a> to the built-in
@@ -453,7 +453,7 @@ For the head part, it uses <code>sys.prefix</code> and <code>sys.exec_prefix</co
 are skipped.  For the tail part, it uses the empty string and then
 :file:`lib/site-packages` (on Windows) or
 :file:`lib/python{X.Y[t]}/site-packages` (on Unix and macOS). (The
-optional suffix "t" indicates the <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free threading</span></a> build, and is
+optional suffix “t” indicates the <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free threading</span></a> build, and is
 appended if <code>"t"</code> is present in the <a class="reference internal" href="sys.html#py:data:sys.abiflags"><code class="xref py data docutils literal">sys.abiflags</code></a> constant.)
 For each
 of the distinct head-tail combinations, it sees if it refers to an existing
@@ -461,12 +461,12 @@ directory, and if so, adds it to <code>sys.path</code> and also inspects the new
 added path for configuration files.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>Support for the "site-python" directory has been removed.</p>
+<p>Support for the “site-python” directory has been removed.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
 <p>On Unix, <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">Free threading</span></a> Python installations are
-identified by the "t" suffix in the version-specific directory name, such as
+identified by the “t” suffix in the version-specific directory name, such as
 :file:`lib/python3.13t/`.</p>
 </div>
 <div class="versionchanged">
@@ -483,7 +483,7 @@ and are therefore unaffected by <a class="reference internal" href="../using/cmd
 the <code>pyvenv.cfg</code> file in <a class="reference internal" href="sys.html#py:data:sys.prefix"><code class="xref py data docutils literal">sys.prefix</code></a> is checked for site-specific
 configurations. If the <code>include-system-site-packages</code> key exists and is set to
 <code>true</code> (case-insensitive), the system-level prefixes will be searched for
-site-packages, otherwise they won't.</p>
+site-packages, otherwise they won’t.</p>
 <span id="index-2"></span>
 <p>A path configuration file is a file whose name has the form :file:`{name}.pth`
 and exists in one of the four directories mentioned above; its contents are
@@ -500,7 +500,7 @@ Its impact should thus be kept to a minimum.
 The primary intended purpose of executable lines is to make the
 corresponding module(s) importable
 (load 3rd-party import hooks, adjust :envvar:`PATH` etc).
-Any other initialization is supposed to be done upon a module's
+Any other initialization is supposed to be done upon a module’s
 actual import, if and when it happens.
 Limiting a code chunk to a single line is a deliberate measure
 to discourage putting anything more complex here.</p>
@@ -534,7 +534,7 @@ bar</pre></div>
 <div class="highlight hl-code"><pre>
 /usr/local/lib/pythonX.Y/site-packages/bar
 /usr/local/lib/pythonX.Y/site-packages/foo</pre></div>
-<p>Note that :file:`bletch` is omitted because it doesn't exist; the :file:`bar`
+<p>Note that :file:`bletch` is omitted because it doesn’t exist; the :file:`bar`
 directory precedes the :file:`foo` directory because :file:`bar.pth` comes
 alphabetically before :file:`foo.pth`; and :file:`spam` is omitted because it is
 not mentioned in either path configuration file.</p>
@@ -547,7 +547,7 @@ not mentioned in either path configuration file.</p>
 <a class="reference internal" href="site.html#py:module:sitecustomize" title="sitecustomize"><code class="xref py module docutils literal">sitecustomize</code></a>, which can perform arbitrary site-specific customizations.
 It is typically created by a system administrator in the site-packages
 directory.  If this import fails with an <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> or its subclass
-exception, and the exception's <a class="reference internal" href="exceptions.html#py:attribute:ImportError.name"><code class="xref py attribute docutils literal">name</code></a>
+exception, and the exception’s <a class="reference internal" href="exceptions.html#py:attribute:ImportError.name"><code class="xref py attribute docutils literal">name</code></a>
 attribute equals to <code>'sitecustomize'</code>,
 it is silently ignored.  If Python is started without output streams available, as
 with :file:`pythonw.exe` on Windows (which is used by default to start IDLE),
@@ -563,7 +563,7 @@ which can perform arbitrary user-specific customizations, if
 <a class="reference internal" href="site.html#py:data:site.ENABLE_USER_SITE"><code class="xref py data docutils literal">ENABLE_USER_SITE</code></a> is true.  This file is intended to be created in the
 user site-packages directory (see below), which is part of <code>sys.path</code> unless
 disabled by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-s</code></a>.  If this import fails with an <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> or
-its subclass exception, and the exception's <a class="reference internal" href="exceptions.html#py:attribute:ImportError.name"><code class="xref py attribute docutils literal">name</code></a>
+its subclass exception, and the exception’s <a class="reference internal" href="exceptions.html#py:attribute:ImportError.name"><code class="xref py attribute docutils literal">name</code></a>
 attribute equals to <code>'usercustomize'</code>, it is silently ignored.</p>
 <p>Note that for some non-Unix systems, <code>sys.prefix</code> and <code>sys.exec_prefix</code> are
 empty, and the path manipulations are skipped; however the import of
@@ -601,11 +601,11 @@ administrator.</p>
 <dl class="py data">
   <dt id="py:data:site.USER_SITE"><code class="sig-name">USER_SITE</code></dt>
   <dd><p>Path to the user site-packages for the running Python.  Can be <code>None</code> if
-<a class="reference internal" href="site.html#py:function:site.getusersitepackages"><code class="xref py function docutils literal">getusersitepackages</code></a> hasn't been called yet.  Default value is
+<a class="reference internal" href="site.html#py:function:site.getusersitepackages"><code class="xref py function docutils literal">getusersitepackages</code></a> hasn’t been called yet.  Default value is
 :file:`~/.local/lib/python{X.Y}[t]/site-packages` for UNIX and non-framework
 macOS builds, :file:`~/Library/Python/{X.Y}/lib/python/site-packages` for macOS
-framework builds, and :file:`{%APPDATA%}\Python\Python{XY}\site-packages`
-on Windows.  The optional "t" indicates the free-threaded build.  This
+framework builds, and :file:`{%APPDATA%}\\Python\\Python{XY}\\site-packages`
+on Windows.  The optional “t” indicates the free-threaded build.  This
 directory is a site directory, which means that :file:`.pth` files in it
 will be processed.</p>
 </dd>
@@ -613,10 +613,10 @@ will be processed.</p>
 <dl class="py data">
   <dt id="py:data:site.USER_BASE"><code class="sig-name">USER_BASE</code></dt>
   <dd><p>Path to the base directory for the user site-packages.  Can be <code>None</code> if
-<a class="reference internal" href="site.html#py:function:site.getuserbase"><code class="xref py function docutils literal">getuserbase</code></a> hasn't been called yet.  Default value is
+<a class="reference internal" href="site.html#py:function:site.getuserbase"><code class="xref py function docutils literal">getuserbase</code></a> hasn’t been called yet.  Default value is
 :file:`~/.local` for UNIX and macOS non-framework builds,
 :file:`~/Library/Python/{X.Y}` for macOS framework builds, and
-:file:`{%APPDATA%}\Python` for Windows.  This value is used to
+:file:`{%APPDATA%}\\Python` for Windows.  This value is used to
 compute the installation directories for scripts, data files, Python modules,
 etc. for the <a href="sysconfig.html#sysconfig-user-scheme">user installation scheme</a>.
 See also :envvar:`PYTHONUSERBASE`.</p>

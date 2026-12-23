@@ -284,6 +284,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -295,6 +300,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -345,7 +355,7 @@
 The one below lists the whole page, which is the common case; every other
 example further down is scoped with <code>:local:</code> to its own subsections, so
 they each demonstrate one option in isolation instead of repeating the whole
-page's table of contents over and over.</p>
+page’s table of contents over and over.</p>
 <div class="contents topic" id="contents">
 <p class="topic-title">Contents</p>
 <ul>
@@ -396,38 +406,38 @@ page's table of contents over and over.</p>
 </ul>
 </div>
 <h2 id="explicit-title"><a class="toc-backref" href="#toc-entry-1">Explicit title</a></h2>
-<p>An argument overrides the default title.</p>
+<p>An argument, which may hold inline markup, overrides the default title.</p>
 <div class="contents topic" id="table-of-contents">
-<p class="topic-title">Table of Contents</p>
+<p class="topic-title"><em>Table</em> of Contents</p>
 <ul>
-<li><a id="toc-entry-1" href="#explicit-title-target">Explicit Title Target</a></li>
+<li><a id="toc-entry-18" href="#explicit-title-target">Explicit Title Target</a></li>
 </ul>
 </div>
-<h3 id="explicit-title-target"><a class="toc-backref" href="#toc-entry-1">Explicit Title Target</a></h3>
+<h3 id="explicit-title-target"><a class="toc-backref" href="#toc-entry-18">Explicit Title Target</a></h3>
 <p>Text.</p>
 <h2 id="depth-limit"><a class="toc-backref" href="#toc-entry-3">Depth limit</a></h2>
-<p><code>:depth: 1</code> stops one level short of "Deeper Still" below.</p>
+<p><code>:depth: 1</code> stops one level short of “Deeper Still” below.</p>
 <div class="contents topic" id="contents-1">
 <ul>
-<li><a id="toc-entry-1" href="#depth-target">Depth Target</a></li>
+<li><a id="toc-entry-19" href="#depth-target">Depth Target</a></li>
 </ul>
 </div>
-<h3 id="depth-target"><a class="toc-backref" href="#toc-entry-1">Depth Target</a></h3>
+<h3 id="depth-target"><a class="toc-backref" href="#toc-entry-19">Depth Target</a></h3>
 <p>Text.</p>
 <h4 id="deeper-still"><a class="toc-backref" href="#toc-entry-5">Deeper Still</a></h4>
-<p>Not listed above: <code>:depth: 1</code> stopped at "Depth Target".</p>
+<p>Not listed above: <code>:depth: 1</code> stopped at “Depth Target”.</p>
 <h2 id="local"><a class="toc-backref" href="#toc-entry-6">Local</a></h2>
-<p>Listing only "Local"'s own subsections rather than the whole page — and,
+<p>Listing only “Local“‘s own subsections rather than the whole page — and,
 since no title is given, carrying no title of its own either.</p>
 <div class="contents topic" id="contents-2">
 <ul>
-<li><a id="toc-entry-1" href="#nested-one">Nested One</a></li>
-<li><a id="toc-entry-2" href="#nested-two">Nested Two</a></li>
+<li><a id="toc-entry-20" href="#nested-one">Nested One</a></li>
+<li><a id="toc-entry-21" href="#nested-two">Nested Two</a></li>
 </ul>
 </div>
-<h3 id="nested-one"><a class="toc-backref" href="#toc-entry-1">Nested One</a></h3>
+<h3 id="nested-one"><a class="toc-backref" href="#toc-entry-20">Nested One</a></h3>
 <p>Text.</p>
-<h3 id="nested-two"><a class="toc-backref" href="#toc-entry-2">Nested Two</a></h3>
+<h3 id="nested-two"><a class="toc-backref" href="#toc-entry-21">Nested Two</a></h3>
 <p>Text.</p>
 <h2 id="backlinks"><a class="toc-backref" href="#toc-entry-9">Backlinks</a></h2>
 <p><code>:backlinks:</code> controls whether a heading links back to the table of
@@ -437,17 +447,17 @@ three tables of contents do not overlap.</p>
 <p>Each heading below links back to its own entry above.</p>
 <div class="contents topic" id="contents-3">
 <ul>
-<li><a id="toc-entry-1" href="#entry-target">Entry Target</a></li>
+<li><a id="toc-entry-22" href="#entry-target">Entry Target</a></li>
 </ul>
 </div>
-<h4 id="entry-target"><a class="toc-backref" href="#toc-entry-1">Entry Target</a></h4>
+<h4 id="entry-target"><a class="toc-backref" href="#toc-entry-22">Entry Target</a></h4>
 <p>Text.</p>
 <h3 id="top"><a class="toc-backref" href="#toc-entry-12">Top</a></h3>
 <p>Every heading below links back to this table of contents itself, rather than
 to its own entry.</p>
 <div class="contents topic" id="contents-4">
 <ul>
-<li><a id="toc-entry-1" href="#top-target">Top Target</a></li>
+<li><a id="toc-entry-23" href="#top-target">Top Target</a></li>
 </ul>
 </div>
 <h4 id="top-target"><a class="toc-backref" href="#contents-4">Top Target</a></h4>
@@ -466,10 +476,10 @@ to its own entry.</p>
 table of contents itself a reference target: <a href="index.html#named-contents">named-contents</a>.</p>
 <div class="contents topic wide" id="named-contents">
 <ul>
-<li><a id="toc-entry-1" href="#named-target">Named Target</a></li>
+<li><a id="toc-entry-24" href="#named-target">Named Target</a></li>
 </ul>
 </div>
-<h3 id="named-target"><a class="toc-backref" href="#toc-entry-1">Named Target</a></h3>
+<h3 id="named-target"><a class="toc-backref" href="#toc-entry-24">Named Target</a></h3>
 <p>Text.</p>
 
       

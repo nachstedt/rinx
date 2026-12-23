@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -217,25 +217,25 @@ pattern, but there are some details that you need to understand before you
 can get started.  This document is a gentle introduction to the topic.</p>
 <a id="dnt-basics"></a>
 <h2 id="the-basics"><span class="section-number">2.1. </span>The Basics</h2>
-<p>The <a class="reference internal" href="../glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a> runtime sees all Python objects as variables of type
-:c:expr:`PyObject*`, which serves as a "base type" for all Python objects.
-The <a class="reference internal" href="../c-api/structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> structure itself only contains the object's
-<a class="reference internal" href="../glossary.html#term-reference-count"><span class="xref std std-term">reference count</span></a> and a pointer to the object's "type object".
+<p>The <a class="reference internal" href="../glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a> runtime sees all Python objects as variables of type
+:c:expr:`PyObject*`, which serves as a “base type” for all Python objects.
+The <a class="reference internal" href="../c-api/structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> structure itself only contains the object’s
+<a class="reference internal" href="../glossary.html#term-reference-count"><span class="xref std std-term">reference count</span></a> and a pointer to the object’s “type object”.
 This is where the action is; the type object determines which (C) functions
 get called by the interpreter when, for instance, an attribute gets looked up
 on an object, a method called, or it is multiplied by another object.  These
-C functions are called "type methods".</p>
+C functions are called “type methods”.</p>
 <p>So, if you want to define a new extension type, you need to create a new type
 object.</p>
-<p>This sort of thing can only be explained by example, so here's a minimal, but
+<p>This sort of thing can only be explained by example, so here’s a minimal, but
 complete, module that defines a new type named <code class="xref py class docutils literal">Custom</code> inside a C
 extension module <code class="xref py module docutils literal">custom</code>:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>What we're showing here is the traditional way of defining <em>static</em>
+<p>What we’re showing here is the traditional way of defining <em>static</em>
 extension types.  It should be adequate for most uses.  The C API also
 allows defining heap-allocated extension types using the
-<a class="reference internal" href="../c-api/type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec</code></a> function, which isn't covered in this tutorial.</p>
+<a class="reference internal" href="../c-api/type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec</code></a> function, which isn’t covered in this tutorial.</p>
 </div>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
@@ -294,7 +294,7 @@ allows defining heap-allocated extension types using the
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyModuleDef_Init</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-keyword hl-operator hl-c">&amp;</span>custom_module</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 </div>
-<p>Now that's quite a bit to take in at once, but hopefully bits will seem familiar
+<p>Now that’s quite a bit to take in at once, but hopefully bits will seem familiar
 from the previous chapter.  This file defines three things:</p>
 <ol class="arabic period">
 <li><p>What a <code class="xref py class docutils literal">Custom</code> <strong>object</strong> contains: this is the <code>CustomObject</code>
@@ -348,14 +348,14 @@ standard Python floats:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>We recommend using C99-style designated initializers as above, to
-avoid listing all the <a class="reference internal" href="../c-api/type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> fields that you don't care
-about and also to avoid caring about the fields' declaration order.</p>
+avoid listing all the <a class="reference internal" href="../c-api/type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> fields that you don’t care
+about and also to avoid caring about the fields’ declaration order.</p>
 </div>
 <p>The actual definition of <a class="reference internal" href="../c-api/type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> in :file:`object.h` has
 many more <a href="../c-api/typeobj.html#type-structs">fields</a> than the definition above.  The
-remaining fields will be filled with zeros by the C compiler, and it's
+remaining fields will be filled with zeros by the C compiler, and it’s
 common practice to not specify them explicitly unless you need them.</p>
-<p>We're going to pick it apart, one field at a time:</p>
+<p>We’re going to pick it apart, one field at a time:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">ob_base</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyVarObject_HEAD_INIT</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span></span></pre></div>
 <p>This line is mandatory boilerplate to initialize the <code>ob_base</code>
@@ -387,7 +387,7 @@ only used for variable-sized objects and should otherwise be zero.</p>
 <p>If you want your type to be subclassable from Python, and your type has the same
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_basicsize"><code class="xref c member docutils literal">tp_basicsize</code></a> as its base type, you may have problems with multiple
 inheritance.  A Python subclass of your type will have to list your type first
-in its <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__bases__"><code class="xref py attribute docutils literal">__bases__</code></a>, or else it will not be able to call your type's
+in its <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__bases__"><code class="xref py attribute docutils literal">__bases__</code></a>, or else it will not be able to call your type’s
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> method without getting an error.  You can avoid this problem by
 ensuring that your type has a larger value for <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_basicsize"><code class="xref c member docutils literal">tp_basicsize</code></a> than its
 base type does.  Most of the time, this will be true anyway, because either your
@@ -429,7 +429,7 @@ set to <code>NULL</code>.</p>
 &gt;&gt;&gt; import custom
 &gt;&gt;&gt; mycustom = custom.Custom()</pre></div>
 </div>
-<p>That's it!  All that remains is to build it; put the above code in a file called
+<p>That’s it!  All that remains is to build it; put the above code in a file called
 :file:`custom.c`,</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
@@ -455,12 +455,12 @@ $ python -m pip install .</pre></div>
 <p>in a shell should produce a file :file:`custom.so` in a subdirectory
 and install it; now fire up Python — you should be able to <code>import custom</code>
 and play around with <code>Custom</code> objects.</p>
-<p>That wasn't so hard, was it?</p>
+<p>That wasn’t so hard, was it?</p>
 <p>Of course, the current Custom type is pretty uninteresting. It has no data and
-doesn't do anything. It can't even be subclassed.</p>
+doesn’t do anything. It can’t even be subclassed.</p>
 <h2 id="adding-data-and-methods-to-the-basic-example"><span class="section-number">2.2. </span>Adding data and methods to the Basic example</h2>
-<p>Let's extend the basic example to add some data and methods.  Let's also make
-the type usable as a base class. We'll create a new module, <code class="xref py module docutils literal">custom2</code> that
+<p>Let’s extend the basic example to add some data and methods.  Let’s also make
+the type usable as a base class. We’ll create a new module, <code class="xref py module docutils literal">custom2</code> that
 adds these capabilities:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
@@ -637,9 +637,9 @@ allocation and deallocation.  At a minimum, we need a deallocation method:</p>
 <p>This method first clears the reference counts of the two Python attributes.
 <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a> correctly handles the case where its argument is
 <code>NULL</code> (which might happen here if <code>tp_new</code> failed midway).  It then
-calls the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> member of the object's type
-(computed by <code>Py_TYPE(self)</code>) to free the object's memory.  Note that
-the object's type might not be <code class="xref py class docutils literal">CustomType</code>, because the object may
+calls the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> member of the object’s type
+(computed by <code>Py_TYPE(self)</code>) to free the object’s memory.  Note that
+the object’s type might not be <code class="xref py class docutils literal">CustomType</code>, because the object may
 be an instance of a subclass.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -707,7 +707,7 @@ arguments, leaving the argument handling to initializer (a.k.a. <code>tp_init</c
 in C or <code>__init__</code> in Python) methods.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><code>tp_new</code> shouldn't call <code>tp_init</code> explicitly, as the interpreter
+<p><code>tp_new</code> shouldn’t call <code>tp_init</code> explicitly, as the interpreter
 will do it itself.</p>
 </div>
 <p>The <code>tp_new</code> implementation calls the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a>
@@ -718,7 +718,7 @@ slot to allocate memory:</p>
 result against <code>NULL</code> before proceeding.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>We didn't fill the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot ourselves. Rather
+<p>We didn’t fill the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot ourselves. Rather
 <a class="reference internal" href="../c-api/type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a> fills it for us by inheriting it from our base class,
 which is <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> by default.  Most types use the default allocation
 strategy.</p>
@@ -726,7 +726,7 @@ strategy.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If you are creating a co-operative <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> (one
-that calls a base type's <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a>),
+that calls a base type’s <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a>),
 you must <em>not</em> try to determine what method to call using method resolution
 order at runtime.  Always statically determine what type you are going to
 call, and call its <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> directly, or via
@@ -768,12 +768,12 @@ initial values for our instance:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_init</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> Custom_init<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
 <p>The <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a> slot is exposed in Python as the
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method.  It is used to initialize an object after it's
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method.  It is used to initialize an object after it’s
 created.  Initializers always accept positional and keyword arguments,
 and they should return either <code>0</code> on success or <code>-1</code> on error.</p>
 <p>Unlike the <code>tp_new</code> handler, there is no guarantee that <code>tp_init</code>
 is called at all (for example, the <a class="reference internal" href="../library/pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module by default
-doesn't call <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> on unpickled instances).  It can also be
+doesn’t call <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> on unpickled instances).  It can also be
 called multiple times.  Anyone can call the <code class="xref py method docutils literal">__init__</code> method on
 our objects.  For this reason, we have to be extra careful when assigning
 the new attribute values.  We might be tempted, for example to assign the
@@ -784,7 +784,7 @@ the new attribute values.  We might be tempted, for example to assign the
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_INCREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">first</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    self<span class="hl-punctuation hl-accessor hl-c">-&gt;</span>first <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> first<span class="hl-punctuation hl-terminator hl-c">;</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></pre></div>
-<p>But this would be risky.  Our type doesn't restrict the type of the
+<p>But this would be risky.  Our type doesn’t restrict the type of the
 <code>first</code> member, so it could be any kind of object.  It could have a
 destructor that causes code to be executed that tries to access the
 <code>first</code> member; or that destructor could detach the
@@ -792,15 +792,15 @@ destructor that causes code to be executed that tries to access the
 threads that accesses and modifies our object.</p>
 <p>To be paranoid and protect ourselves against this possibility, we almost
 always reassign members before decrementing their reference counts.  When
-don't we have to do this?</p>
+don’t we have to do this?</p>
 <ul>
 <li><p>when we absolutely know that the reference count is greater than 1;</p>
 </li>
 <li><p>when we know that deallocation of the object [#]_ will neither detach
-the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">thread state</span></a> nor cause any calls back into our type's code;</p>
+the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">thread state</span></a> nor cause any calls back into our type’s code;</p>
 </li>
 <li><p>when decrementing a reference count in a <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>
-handler on a type which doesn't support cyclic garbage collection [#]_.</p>
+handler on a type which doesn’t support cyclic garbage collection [#]_.</p>
 </li>
 </ul>
 <p>We want to expose our instance variables as attributes. There are a
@@ -821,7 +821,7 @@ number of ways to do that. The simplest way is to define member definitions:</p>
 <p>Each member definition has a member name, type, offset, access flags and
 documentation string.  See the <a href="newtypes.html#generic-attribute-management">Generic Attribute Management</a> section
 below for details.</p>
-<p>A disadvantage of this approach is that it doesn't provide a way to restrict the
+<p>A disadvantage of this approach is that it doesn’t provide a way to restrict the
 types of objects that can be assigned to the Python attributes.  We expect the
 first and last names to be strings, but any Python objects can be assigned.
 Further, the attributes can be deleted, setting the C pointers to <code>NULL</code>.  Even
@@ -847,7 +847,7 @@ concatenation of the first and last names.</p>
 <p>The method is implemented as a C function that takes a <code class="xref py class docutils literal">Custom</code> (or
 <code class="xref py class docutils literal">Custom</code> subclass) instance as the first argument.  Methods always take an
 instance as the first argument. Methods often take positional and keyword
-arguments as well, but in this case we don't take any and don't need to accept
+arguments as well, but in this case we don’t take any and don’t need to accept
 a positional argument tuple or keyword argument dictionary. This method is
 equivalent to the Python method:</p>
 <div class="highlight-python notranslate">
@@ -858,9 +858,9 @@ equivalent to the Python method:</p>
 <p>Note that we have to check for the possibility that our <code class="xref py attribute docutils literal">first</code> and
 <code class="xref py attribute docutils literal">last</code> members are <code>NULL</code>.  This is because they can be deleted, in which
 case they are set to <code>NULL</code>.  It would be better to prevent deletion of these
-attributes and to restrict the attribute values to be strings.  We'll see how to
+attributes and to restrict the attribute values to be strings.  We’ll see how to
 do that in the next section.</p>
-<p>Now that we've defined the method, we need to create an array of method
+<p>Now that we’ve defined the method, we need to create an array of method
 definitions:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyMethodDef Custom_methods<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
@@ -874,8 +874,8 @@ is expecting no arguments other than <em>self</em>)</p>
 <p>and assign it to the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_methods"><code class="xref c member docutils literal">tp_methods</code></a> slot:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_methods</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> Custom_methods<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
-<p>Finally, we'll make our type usable as a base class for subclassing.  We've
-written our methods carefully so far so that they don't make any assumptions
+<p>Finally, we’ll make our type usable as a base class for subclassing.  We’ve
+written our methods carefully so far so that they don’t make any assumptions
 about the type of the object being created or used, so all we need to do is
 to add the <a class="reference internal" href="../c-api/typeobj.html#c:macro:Py_TPFLAGS_BASETYPE"><code class="xref c macro docutils literal">Py_TPFLAGS_BASETYPE</code></a> to our class flag definition:</p>
 <div class="highlight hl-code"><pre>
@@ -898,7 +898,7 @@ name in the <a class="reference internal" href="../c-api/type.html#c:type:PyType
 $ python -m pip install .</pre></div>
 </div>
 <h2 id="providing-finer-control-over-data-attributes"><span class="section-number">2.3. </span>Providing finer control over data attributes</h2>
-<p>In this section, we'll provide finer control over how the <code class="xref py attribute docutils literal">first</code> and
+<p>In this section, we’ll provide finer control over how the <code class="xref py attribute docutils literal">first</code> and
 <code class="xref py attribute docutils literal">last</code> attributes are set in the <code class="xref py class docutils literal">Custom</code> example. In the previous
 version of our module, the instance variables <code class="xref py attribute docutils literal">first</code> and <code class="xref py attribute docutils literal">last</code>
 could be set to non-string values or even deleted. We want to make sure that
@@ -1095,7 +1095,7 @@ these attributes always contain strings.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 </div>
 <p>To provide greater control, over the <code class="xref py attribute docutils literal">first</code> and <code class="xref py attribute docutils literal">last</code> attributes,
-we'll use custom getter and setter functions.  Here are the functions for
+we’ll use custom getter and setter functions.  Here are the functions for
 getting and setting the <code class="xref py attribute docutils literal">first</code> attribute:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span></span>
@@ -1126,7 +1126,7 @@ getting and setting the <code class="xref py attribute docutils literal">first</
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_DECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">tmp</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
-<p>The getter function is passed a <code class="xref py class docutils literal">Custom</code> object and a "closure", which is
+<p>The getter function is passed a <code class="xref py class docutils literal">Custom</code> object and a “closure”, which is
 a void pointer.  In this case, the closure is ignored.  (The closure supports an
 advanced usage in which definition data is passed to the getter and setter. This
 could, for example, be used to allow a single set of getter and setter functions
@@ -1147,8 +1147,8 @@ new value is not a string.</p>
 <p>and register it in the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_getset"><code class="xref c member docutils literal">tp_getset</code></a> slot:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_getset</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> Custom_getsetters<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
-<p>The last item in a <a class="reference internal" href="../c-api/structures.html#c:type:PyGetSetDef"><code class="xref c type docutils literal">PyGetSetDef</code></a> structure is the "closure" mentioned
-above.  In this case, we aren't using a closure, so we just pass <code>NULL</code>.</p>
+<p>The last item in a <a class="reference internal" href="../c-api/structures.html#c:type:PyGetSetDef"><code class="xref c type docutils literal">PyGetSetDef</code></a> structure is the “closure” mentioned
+above.  In this case, we aren’t using a closure, so we just pass <code>NULL</code>.</p>
 <p>We also remove the member definitions for these attributes:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyMemberDef Custom_members<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
@@ -1188,7 +1188,7 @@ allow strings [#]_ to be passed:</p>
 <p>With these changes, we can assure that the <code>first</code> and <code>last</code> members are
 never <code>NULL</code> so we can remove checks for <code>NULL</code> values in almost all cases.
 This means that most of the <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a> calls can be converted to
-<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> calls.  The only place we can't change these calls is in
+<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> calls.  The only place we can’t change these calls is in
 the <code>tp_dealloc</code> implementation, where there is the possibility that the
 initialization of these members failed in <code>tp_new</code>.</p>
 <p>We also rename the module initialization function and module name in the
@@ -1205,8 +1205,8 @@ This can happen when objects are involved in cycles.  For example, consider:</p>
 &gt;&gt;&gt; del l</pre></div>
 </div>
 <p>In this example, we create a list that contains itself. When we delete it, it
-still has a reference from itself. Its reference count doesn't drop to zero.
-Fortunately, Python's cyclic garbage collector will eventually figure out that
+still has a reference from itself. Its reference count doesn’t drop to zero.
+Fortunately, Python’s cyclic garbage collector will eventually figure out that
 the list is garbage and free it.</p>
 <p>In the second version of the <code class="xref py class docutils literal">Custom</code> example, we allowed any kind of
 object to be stored in the <code class="xref py attribute docutils literal">first</code> or <code class="xref py attribute docutils literal">last</code> attributes [#]_.
@@ -1491,7 +1491,7 @@ participate in cycles:</p>
 way to clear data attributes of arbitrary types while decrementing
 their reference counts.  If you were to call <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a> instead
 on the attribute before setting it to <code>NULL</code>, there is a possibility
-that the attribute's destructor would call back into code that reads the
+that the attribute’s destructor would call back into code that reads the
 attribute again (<em>especially</em> if there is a reference cycle).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1502,7 +1502,7 @@ attribute again (<em>especially</em> if there is a reference cycle).</p>
 <span class="hl-source hl-c">self<span class="hl-punctuation hl-accessor hl-c">-&gt;</span>first <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_XDECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">tmp</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>Nevertheless, it is much easier and less error-prone to always
-use <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR</code></a> when deleting an attribute.  Don't
+use <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR</code></a> when deleting an attribute.  Don’t
 try to micro-optimize at the expense of robustness!</p>
 </div>
 <p>The deallocator <code>Custom_dealloc</code> may call arbitrary code when clearing
@@ -1522,8 +1522,8 @@ and <code>Custom_clear</code>:</p>
 <p>Finally, we add the <a class="reference internal" href="../c-api/typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag to the class flags:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_flags</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> Py_TPFLAGS_DEFAULT <span class="hl-keyword hl-operator hl-arithmetic hl-c">|</span> Py_TPFLAGS_BASETYPE <span class="hl-keyword hl-operator hl-arithmetic hl-c">|</span> Py_TPFLAGS_HAVE_GC<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
-<p>That's pretty much it.  If we had written custom <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> or
-<a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> handlers, we'd need to modify them for cyclic
+<p>That’s pretty much it.  If we had written custom <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> or
+<a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> handlers, we’d need to modify them for cyclic
 garbage collection.  Most extensions will use the versions automatically provided.</p>
 <h2 id="subclassing-other-types"><span class="section-number">2.5. </span>Subclassing other types</h2>
 <p>It is possible to create new extension types that are derived from existing
@@ -1634,7 +1634,7 @@ previous sections. We will break down the main differences between them.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    PyListObject list<span class="hl-punctuation hl-terminator hl-c">;</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-storage hl-type hl-c">int</span> state<span class="hl-punctuation hl-terminator hl-c">;</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span> <span class="hl-entity hl-name hl-type hl-typedef hl-c">SubListObject</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>The primary difference for derived type objects is that the base type's
+<p>The primary difference for derived type objects is that the base type’s
 object structure must be the first value.  The base type will already include
 the <a class="reference internal" href="../c-api/structures.html#c:macro:PyObject_HEAD"><code class="xref c function docutils literal">PyObject_HEAD</code></a> at the beginning of its structure.</p>
 <p>When a Python object is a <code class="xref py class docutils literal">SubList</code> instance, its <code>PyObject *</code> pointer
@@ -1657,8 +1657,8 @@ members.  The <a class="reference internal" href="../c-api/typeobj.html#c:member
 create the memory for the object with its <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a>,
 but let the base class handle it by calling its own <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a>.</p>
 <p>The <a class="reference internal" href="../c-api/type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> struct supports a <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_base"><code class="xref c member docutils literal">tp_base</code></a>
-specifying the type's concrete base class.  Due to cross-platform compiler
-issues, you can't fill that field directly with a reference to
+specifying the type’s concrete base class.  Due to cross-platform compiler
+issues, you can’t fill that field directly with a reference to
 <a href="#" class="broken-link"><code class="xref c type docutils literal">PyList_Type</code></a>; it should be done in the <a class="reference internal" href="../c-api/module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">Py_mod_exec</code></a>
 function:</p>
 <div class="highlight hl-code"><pre>

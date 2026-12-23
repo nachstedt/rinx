@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -568,7 +568,7 @@ true at runtime.</p>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Fails at runtime and does not pass type checking
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">AdminUserId</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">UserId</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span> <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>However, it is possible to create a <a class="reference internal" href="typing.html#py:class:typing.NewType"><code class="xref py class docutils literal">NewType</code></a> based on a 'derived' <code>NewType</code>:</p>
+<p>However, it is possible to create a <a class="reference internal" href="typing.html#py:class:typing.NewType"><code class="xref py class docutils literal">NewType</code></a> based on a ‘derived’ <code>NewType</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">typing</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">NewType</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -754,7 +754,7 @@ indicates the type of the keys, and the second indicates the type of the
 values.</p>
 <p>Unlike most other Python containers, however, it is common in idiomatic Python
 code for tuples to have elements which are not all of the same type. For this
-reason, tuples are special-cased in Python's typing system. <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a>
+reason, tuples are special-cased in Python’s typing system. <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a>
 accepts <em>any number</em> of type arguments:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> OK: ``x`` is assigned to a tuple of length 1 where the sole element is an int
@@ -845,7 +845,7 @@ For example:</p>
 <span class="hl-source hl-python">                              <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> of ``type[BasicUser | ProUser]``
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">new_non_team_user</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">User</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>       <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Also an error</span></span></pre></div>
-<p><code>type[Any]</code> is equivalent to <a class="reference internal" href="functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a>, which is the root of Python's
+<p><code>type[Any]</code> is equivalent to <a class="reference internal" href="functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a>, which is the root of Python’s
 <a href="../reference/datamodel.html#metaclasses">metaclass hierarchy</a>.</p>
 <h2 id="annotating-generators-and-coroutines">Annotating generators and coroutines</h2>
 <p>A generator can be annotated using the generic type
@@ -881,7 +881,7 @@ or <a class="reference internal" href="collections.abc.html#py:class:collections
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-yield hl-python">yield</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">start</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">start</span></span> <span class="hl-keyword hl-operator hl-assignment hl-augmented hl-python">+=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span></pre></div>
-<p>Async generators are handled in a similar fashion, but don't
+<p>Async generators are handled in a similar fashion, but don’t
 expect a <code>ReturnType</code> type argument
 (<a class="reference internal" href="collections.abc.html#py:class:collections.abc.AsyncGenerator"><code class="xref py class docutils literal">AsyncGenerator[YieldType, SendType]</code></a>).
 The <code>SendType</code> argument defaults to <code class="xref py data docutils literal">None</code>, so the following definitions
@@ -1047,7 +1047,7 @@ or contain a type variable in one of their bases.</p>
 </div>
 <p>User-defined generics for parameter expressions are also supported via parameter
 specification variables in the form <code>[**P]</code>.  The behavior is consistent
-with type variables' described above as parameter specification variables are
+with type variables’ described above as parameter specification variables are
 treated by the <code class="xref py module docutils literal">typing</code> module as a specialized type variable.  The one exception
 to this is that a list of types can be used to substitute a <a class="reference internal" href="typing.html#py:class:typing.ParamSpec"><code class="xref py class docutils literal">ParamSpec</code></a>:</p>
 <div class="highlight hl-code"><pre>
@@ -1244,7 +1244,7 @@ are highly dynamic.</p>
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">concat</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">bar<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Error, cannot mix str and bytes</span></span></pre></div>
 <p>Note that, despite its name, <code>AnyStr</code> has nothing to do with the
-<a href="#" class="broken-link"><code class="xref py class docutils literal">Any</code></a> type, nor does it mean "any string". In particular, <code>AnyStr</code>
+<a href="#" class="broken-link"><code class="xref py class docutils literal">Any</code></a> type, nor does it mean “any string”. In particular, <code>AnyStr</code>
 and <code>str | bytes</code> are different from each other and have different use
 cases:</p>
 <div class="highlight hl-code"><pre>
@@ -1501,7 +1501,7 @@ alias, to avoid forcing evaluation of the underlying <a class="reference interna
 </ul>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>Don't remove explicit subclasses from unions at runtime.</p>
+<p>Don’t remove explicit subclasses from unions at runtime.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -1559,7 +1559,7 @@ ellipsis (<code>...</code>).</p>
 used to indicate that <code>with_lock</code> expects a callable which takes in a
 <code>Lock</code> as the first argument, and returns a callable with a different type
 signature.  In this case, the <a class="reference internal" href="typing.html#py:class:typing.ParamSpec"><code class="xref py class docutils literal">ParamSpec</code></a> indicates that the returned
-callable's parameter types are dependent on the parameter types of the
+callable’s parameter types are dependent on the parameter types of the
 callable being passed in:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">collections</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">abc</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Callable</span></span></span>
@@ -1608,7 +1608,7 @@ callable being passed in:</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:typing.Literal"><code class="sig-name">Literal</code></dt>
-  <dd><p>Special typing form to define "literal types".</p>
+  <dd><p>Special typing form to define “literal types”.</p>
 <p><code>Literal</code> can be used to indicate to type checkers that the
 annotated object has a value equivalent to one of the
 provided literals.</p>
@@ -1774,7 +1774,7 @@ in a <code class="xref py attribute docutils literal">__metadata__</code> attrib
 <p>If a library or tool encounters an annotation <code>Annotated[T, x]</code> and has
 no special logic for the metadata, it should ignore the metadata and simply
 treat the annotation as <code>T</code>. As such, <code>Annotated</code> can be useful for code
-that wants to use annotations for purposes outside Python's static typing
+that wants to use annotations for purposes outside Python’s static typing
 system.</p>
 <p>Using <code>Annotated[T, x]</code> as an annotation still allows for static
 typechecking of <code>T</code>, as type checkers will simply ignore the metadata <code>x</code>.
@@ -1914,9 +1914,9 @@ At runtime, functions marked this way should return a boolean and take at
 least one positional argument.</p>
 <p><code>TypeIs</code> aims to benefit <em>type narrowing</em> – a technique used by static
 type checkers to determine a more precise type of an expression within a
-program's code flow.  Usually type narrowing is done by analyzing
+program’s code flow.  Usually type narrowing is done by analyzing
 conditional code flow and applying the narrowing to a block of code.  The
-conditional expression here is sometimes referred to as a "type predicate":</p>
+conditional expression here is sometimes referred to as a “type predicate”:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">is_str</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">val</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">str</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">float</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> &quot;isinstance&quot; type predicate
@@ -1942,7 +1942,7 @@ function:</p>
 <li><p>The return value is a boolean.</p>
 </li>
 <li><p>If the return value is <code>True</code>, the type of its argument
-is the intersection of the argument's original type and <code>NarrowedType</code>.</p>
+is the intersection of the argument’s original type and <code>NarrowedType</code>.</p>
 </li>
 <li><p>If the return value is <code>False</code>, the type of its argument
 is narrowed to exclude <code>NarrowedType</code>.</p>
@@ -1976,9 +1976,9 @@ is narrowed to exclude <code>NarrowedType</code>.</p>
 </span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assert_type</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Unrelated</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The type inside <code>TypeIs</code> must be consistent with the type of the
-function's argument; if it is not, static type checkers will raise
+function’s argument; if it is not, static type checkers will raise
 an error.  An incorrectly written <code>TypeIs</code> function can lead to
-unsound behavior in the type system; it is the user's responsibility
+unsound behavior in the type system; it is the user’s responsibility
 to write such functions in a type-safe manner.</p>
 <p>If a <code>TypeIs</code> function is a class or instance method, then the type in
 <code>TypeIs</code> maps to the type of the second parameter (after <code>cls</code> or
@@ -2062,7 +2062,7 @@ to mark the type variable tuple as having been unpacked:</p>
 <p>In fact, <code>Unpack</code> can be used interchangeably with <code>*</code> in the context
 of <a class="reference internal" href="typing.html#py:class:typing.TypeVarTuple"><code class="xref py class docutils literal">typing.TypeVarTuple</code></a> and
 <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">builtins.tuple</code></a> types. You might see <code>Unpack</code> being used
-explicitly in older versions of Python, where <code>*</code> couldn't be used in
+explicitly in older versions of Python, where <code>*</code> couldn’t be used in
 certain places:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> In older versions of Python, TypeVarTuple and Unpack
@@ -2257,7 +2257,7 @@ can only ever be solved as being exactly one of the constraints given:</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:typing.TypeVar.__infer_variance__"><code class="sig-name">__infer_variance__</code></dt>
-  <dd><p>Whether the type variable's variance should be inferred by type checkers.</p>
+  <dd><p>Whether the type variable’s variance should be inferred by type checkers.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
 </div>
@@ -2554,7 +2554,7 @@ new callable returned by it have inter-dependent type parameters:</p>
 use a <a class="reference internal" href="typing.html#py:class:typing.TypeVar"><code class="xref py class docutils literal">TypeVar</code></a> with upper bound <code>Callable[..., Any]</code>.  However this
 causes two problems:</p>
 <ol class="arabic period">
-<li><p>The type checker can't type check the <code>inner</code> function because
+<li><p>The type checker can’t type check the <code>inner</code> function because
 <code>*args</code> and <code>**kwargs</code> have to be typed <a class="reference internal" href="typing.html#py:data:typing.Any"><code class="xref py data docutils literal">Any</code></a>.</p>
 </li>
 <li><p><a class="reference internal" href="typing.html#py:function:typing.cast"><code class="xref py function docutils literal">cast</code></a> may be required in the body of the <code>add_logging</code>
@@ -2717,7 +2717,7 @@ not generic:</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:typing.TypeAliasType.__value__"><code class="sig-name">__value__</code></dt>
-  <dd><p>The type alias's value. This is <a href="../reference/executionmodel.html#lazy-evaluation">lazily evaluated</a>,
+  <dd><p>The type alias’s value. This is <a href="../reference/executionmodel.html#lazy-evaluation">lazily evaluated</a>,
 so names used in the definition of the alias are not resolved until the
 <code>__value__</code> attribute is accessed:</p>
 <div class="highlight hl-code"><pre>
@@ -2956,7 +2956,7 @@ Protocols can be written as follows:</p>
   <dt id="py:function:typing.runtime_checkable"><code class="sig-name">@runtime_checkable</code></dt>
   <dd><p>Mark a protocol class as a runtime protocol.</p>
 <p>Such a protocol can be used with <a class="reference internal" href="functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> and <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a>.
-This allows a simple-minded structural check, very similar to "one trick ponies"
+This allows a simple-minded structural check, very similar to “one trick ponies”
 in <a class="reference internal" href="collections.abc.html#py:module:collections.abc" title="collections.abc: Abstract base classes for containers"><code class="xref py module docutils literal">collections.abc</code></a> such as <a class="reference internal" href="collections.abc.html#py:class:collections.abc.Iterable"><code class="xref py class docutils literal">Iterable</code></a>.  For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">runtime_checkable</span></span></span></span></span>
@@ -3006,11 +3006,11 @@ Most users are unlikely to be affected by this change.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p>The members of a runtime-checkable protocol are now considered "frozen"
+<p>The members of a runtime-checkable protocol are now considered “frozen”
 at runtime as soon as the class has been created. Monkey-patching
 attributes onto a runtime-checkable protocol will still work, but will
 have no impact on <a class="reference internal" href="functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> checks comparing objects to the
-protocol. See <a href="../whatsnew/3.12.html#whatsnew-typing-py312">What's new in Python 3.12</a>
+protocol. See <a href="../whatsnew/3.12.html#whatsnew-typing-py312">What’s new in Python 3.12</a>
 for more details.</p>
 </div>
 </dd>
@@ -3342,7 +3342,7 @@ the lines of an input stream:</p>
   <dd><p>Cast a value to a type.</p>
 <p>This returns the value unchanged.  To the type checker this
 signals that the return value has the designated type, but at
-runtime we intentionally don't check anything (we want this
+runtime we intentionally don’t check anything (we want this
 to be as fast as possible).</p>
 </dd>
 </dl>
@@ -3358,8 +3358,8 @@ emits an error if the value is not of the specified type:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assert_type</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">str</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> OK, inferred type of `name` is `str`
 </span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assert_type</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> type checker error</span></span></pre></div>
-<p>This function is useful for ensuring the type checker's understanding of a
-script is in line with the developer's intentions:</p>
+<p>This function is useful for ensuring the type checker’s understanding of a
+script is in line with the developer’s intentions:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">complex_function</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">arg</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">object</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Do some complex type-narrowing logic,
@@ -3445,7 +3445,7 @@ communicates intent more clearly.</p>
 <p><code>dataclass_transform</code> may be used to
 decorate a class, metaclass, or a function that is itself a decorator.
 The presence of <code>@dataclass_transform()</code> tells a static type checker that the
-decorated object performs runtime "magic" that
+decorated object performs runtime “magic” that
 transforms a class in a similar way to
 :deco:`dataclasses.dataclass`.</p>
 <p>Example usage with a decorator function:</p>
@@ -3532,7 +3532,7 @@ possible future extensions.</p>
 <p>Type checkers recognize the following optional parameters on field
 specifiers:</p>
 <table class="list-table">
-<caption>**Recognised parameters for field specifiers**</caption>
+<caption><strong>Recognised parameters for field specifiers</strong></caption>
 <colgroup>
 <col style="width: 20.00%" />
 <col style="width: 80.00%" />
@@ -3796,7 +3796,7 @@ the following changes to the annotations dictionary:</p>
 <ul>
 <li><p>Forward references encoded as string literals or <a class="reference internal" href="typing.html#py:class:typing.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>
 objects are handled by evaluating them in <em>globalns</em>, <em>localns</em>, and
-(where applicable) <em>obj</em>'s <a href="../reference/compound_stmts.html#type-params">type parameter</a> namespace.
+(where applicable) <em>obj</em>’s <a href="../reference/compound_stmts.html#type-params">type parameter</a> namespace.
 If <em>globalns</em> or <em>localns</em> is not given, appropriate namespace
 dictionaries are inferred from <em>obj</em>.</p>
 </li>
@@ -3806,7 +3806,7 @@ dictionaries are inferred from <em>obj</em>.</p>
 empty dictionary is returned.</p>
 </li>
 <li><p>If <em>obj</em> is a class <code>C</code>, the function returns a dictionary that merges
-annotations from <code>C</code>'s base classes with those on <code>C</code> directly. This
+annotations from <code>C</code>’s base classes with those on <code>C</code> directly. This
 is done by traversing <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__mro__"><code class="xref py attribute docutils literal">C.__mro__</code></a> and iteratively
 combining
 <code>__annotations__</code> dictionaries. Annotations on classes appearing
@@ -4004,13 +4004,13 @@ True</pre></div>
 <dl class="py data">
   <dt id="py:data:typing.TYPE_CHECKING"><code class="sig-name">TYPE_CHECKING</code></dt>
   <dd><p>A special constant that is assumed to be <code>True</code> by 3rd party static
-type checkers. It's <code>False</code> at runtime.</p>
+type checkers. It’s <code>False</code> at runtime.</p>
 <p>A module which is expensive to import, and which only contain types
 used for typing annotations, can be safely imported inside an
 <code>if TYPE_CHECKING:</code> block.  This prevents the module from actually
-being imported at runtime; annotations aren't eagerly evaluated
+being imported at runtime; annotations aren’t eagerly evaluated
 (see <span class="target" id="index-39"></span><a class="pep reference external" href="https://peps.python.org/pep-0649/"><strong>PEP 649</strong></a>) so using undefined symbols in annotations is
-harmless–as long as you don't later examine them.
+harmless–as long as you don’t later examine them.
 Your static type analysis tool will set <code>TYPE_CHECKING</code> to
 <code>True</code> during static type analysis, which means the module will
 be imported and the types will be checked properly during such analysis.</p>

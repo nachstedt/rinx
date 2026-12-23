@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -276,7 +276,7 @@ be used with the GDB debugger to debug CPython extensions and the
 CPython interpreter itself.</p>
 <p>When debugging low-level problems such as crashes or deadlocks, a low-level
 debugger, such as GDB, is useful to diagnose and correct the issue.
-By default, GDB (or any of its front-ends) doesn't support high-level
+By default, GDB (or any of its front-ends) doesn’t support high-level
 information specific to the CPython interpreter.</p>
 <p>The <code>python-gdb.py</code> extension adds CPython interpreter information to GDB.
 The extension helps introspect the stack of currently executing Python functions.
@@ -312,8 +312,8 @@ Note that even if the instructions match your system, they might be outdated.</p
 and the build should add a <code>python-gdb.py</code> file to the root directory of
 your repository.</p>
 <p>To activate support, you must add the directory containing <code>python-gdb.py</code>
-to GDB's "auto-load-safe-path".
-If you haven't done this, recent versions of GDB will print out a warning
+to GDB’s “auto-load-safe-path”.
+If you haven’t done this, recent versions of GDB will print out a warning
 with instructions on how to do this.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -412,7 +412,7 @@ me_value = &lt;module at remote 0x7ffff7f14360&gt;},
 <p>Note that the pretty-printers do not actually call <code>repr()</code>.
 For basic types, they try to match its result closely.</p>
 <p>An area that can be confusing is that the custom printer for some types look a
-lot like GDB's built-in printer for standard types.  For example, the
+lot like GDB’s built-in printer for standard types.  For example, the
 pretty-printer for a Python <code>int</code> (:c:expr:`PyLongObject *`)
 gives a representation that is not distinguishable from one of a
 regular machine-level integer:</p>
@@ -428,12 +428,12 @@ $4 = 42</pre></div>
 $5 = {ob_base = {ob_base = {ob_refcnt = 8, ob_type = 0x3dad39f5e0}, ob_size = 1},
 ob_digit = {42}}</pre></div>
 <p>A similar confusion can arise with the <code>str</code> type, where the output looks a
-lot like gdb's built-in printer for <code>char *</code>:</p>
+lot like gdb’s built-in printer for <code>char *</code>:</p>
 <div class="highlight hl-code"><pre>
 (gdb) p ptr_to_python_str
 $6 = '__builtins__'</pre></div>
 <p>The pretty-printer for <code>str</code> instances defaults to using single-quotes (as
-does Python's <code>repr</code> for strings) whereas the standard printer for <code>char *</code>
+does Python’s <code>repr</code> for strings) whereas the standard printer for <code>char *</code>
 values uses double-quotes and contains a hexadecimal address:</p>
 <div class="highlight hl-code"><pre>
 (gdb) p ptr_to_char_star
@@ -448,7 +448,7 @@ str = 0x7ffff2128500, hash = 7065186196740147912, state = 1, defenc = 0x0}</pre>
 <blockquote>
 <p>The extension adds a <code>py-list</code> command, which
 lists the Python source code (if any) for the current frame in the selected
-thread.  The current line is marked with a "&gt;":</p>
+thread.  The current line is marked with a “&gt;”:</p>
 <div class="highlight hl-code"><pre>
 (gdb) py-list
  901        if options.profile:
@@ -468,7 +468,7 @@ the Python source.</p>
 </blockquote>
 <h3 id="py-up-and-py-down"><code>py-up</code> and <code>py-down</code></h3>
 <blockquote>
-<p>The <code>py-up</code> and <code>py-down</code> commands are analogous to GDB's regular <code>up</code>
+<p>The <code>py-up</code> and <code>py-down</code> commands are analogous to GDB’s regular <code>up</code>
 and <code>down</code> commands, but try to move at the level of CPython frames, rather
 than C frames.</p>
 <p>GDB is not always able to read the relevant frame information, depending on
@@ -489,8 +489,8 @@ gnome_sudoku/gnome_sudoku.py, line 22, in start_game(main=&lt;module at remote 0
     main.start_game()
 (gdb) py-up
 Unable to find an older python frame</pre></div>
-<p>so we're at the top of the Python stack.</p>
-<p>The frame numbers correspond to those displayed by GDB's standard
+<p>so we’re at the top of the Python stack.</p>
+<p>The frame numbers correspond to those displayed by GDB’s standard
 <code>backtrace</code> command.
 The command skips C frames which are not executing Python code.</p>
 <p>Going back down:</p>
@@ -514,7 +514,7 @@ The command skips C frames which are not executing Python code.</p>
 #8 (unable to read python frame information)
 (gdb) py-down
 Unable to find a newer python frame</pre></div>
-<p>and we're at the bottom of the Python stack.</p>
+<p>and we’re at the bottom of the Python stack.</p>
 <p>Note that in Python 3.12 and newer, the same C stack frame can be used for
 multiple Python stack frames. This means that <code>py-up</code> and <code>py-down</code>
 may move multiple Python frames at once. For example:</p>
@@ -556,7 +556,7 @@ current thread.</p>
     u = UI()
 #40 Frame 0x948e82c, for file /usr/lib/python2.6/site-packages/gnome_sudoku/gnome_sudoku.py, line 22, in start_game (main=&lt;module at remote 0xb771b7f4&gt;)
     main.start_game()</pre></div>
-<p>The frame numbers correspond to those displayed by GDB's standard
+<p>The frame numbers correspond to those displayed by GDB’s standard
 <code>backtrace</code> command.</p>
 </blockquote>
 <h3 id="py-print"><code>py-print</code></h3>
@@ -605,7 +605,7 @@ n = 5
 Locals for &lt;module&gt;</pre></div>
 </blockquote>
 <h2 id="use-with-gdb-commands">Use with GDB commands</h2>
-<p>The extension commands complement GDB's built-in commands.
+<p>The extension commands complement GDB’s built-in commands.
 For example, you can use a frame numbers shown by <code>py-bt</code> with the <code>frame</code>
 command to go a specific frame within the selected thread, like this:</p>
 <div class="highlight hl-code"><pre>

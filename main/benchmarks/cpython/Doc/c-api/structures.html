@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -253,7 +253,7 @@ object types for Python.  This section describes these structures and how they
 are used.</p>
 <h2 id="base-object-types-and-macros">Base object types and macros</h2>
 <p>All Python objects ultimately share a small number of fields at the beginning
-of the object's representation in memory.  These are represented by the
+of the object’s representation in memory.  These are represented by the
 <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> and <a class="reference internal" href="structures.html#c:type:PyVarObject"><code class="xref c type docutils literal">PyVarObject</code></a> types, which are defined, in turn,
 by the expansions of some macros also used, whether directly or indirectly, in
 the definition of all other Python objects.  Additional macros can be found
@@ -262,7 +262,7 @@ under <a href="refcounting.html#countingrefs">reference counting</a>.</p>
   <dt id="c:type:PyObject"><code class="sig-name">PyObject</code></dt>
   <dd><p>All object types are extensions of this type.  This is a type which
 contains the information Python needs to treat a pointer to an object as an
-object.  In a normal "release" build, it contains only the object's
+object.  In a normal “release” build, it contains only the object’s
 reference count and a pointer to the corresponding type object.
 Nothing is actually declared to be a <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a>, but every pointer
 to a Python object can be cast to a :c:expr:`PyObject*`.</p>
@@ -270,7 +270,7 @@ to a Python object can be cast to a :c:expr:`PyObject*`.</p>
 <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c macro docutils literal">Py_REFCNT</code></a> and <a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c macro docutils literal">Py_TYPE</code></a>.</p>
 <dl class="c member">
   <dt id="c:member:PyObject.ob_refcnt"><code class="sig-name">Py_ssize_t ob_refcnt</code></dt>
-  <dd><p>The object's reference count, as returned by <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c macro docutils literal">Py_REFCNT</code></a>.
+  <dd><p>The object’s reference count, as returned by <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c macro docutils literal">Py_REFCNT</code></a>.
 Do not use this field directly; instead use functions and macros such as
 <code class="xref c macro docutils literal">Py_REFCNT</code>, <a class="reference internal" href="refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> and <a class="reference internal" href="refcounting.html#c:function:Py_DecRef"><code class="xref c function docutils literal">Py_DecRef</code></a>.</p>
 <p>The field type may be different from <code>Py_ssize_t</code>, depending on
@@ -279,7 +279,7 @@ build configuration and platform.</p>
 </dl>
 <dl class="c member">
   <dt id="c:member:PyObject.ob_type"><code class="sig-name">PyTypeObject* ob_type</code></dt>
-  <dd><p>The object's type.
+  <dd><p>The object’s type.
 Do not use this field directly; use <a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c macro docutils literal">Py_TYPE</code></a> and
 <a class="reference internal" href="structures.html#c:function:Py_SET_TYPE"><code class="xref c function docutils literal">Py_SET_TYPE</code></a> instead.</p>
 </dd>
@@ -296,14 +296,14 @@ instead use macros such as <a class="reference internal" href="structures.html#c
 <a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c macro docutils literal">Py_TYPE</code></a>.</p>
 <dl class="c member">
   <dt id="c:member:PyVarObject.ob_size"><code class="sig-name">Py_ssize_t ob_size</code></dt>
-  <dd><p>A size field, whose contents should be considered an object's internal
+  <dd><p>A size field, whose contents should be considered an object’s internal
 implementation detail.</p>
 <p>Do not use this field directly; use <a class="reference internal" href="structures.html#c:function:Py_SIZE"><code class="xref c macro docutils literal">Py_SIZE</code></a> instead.</p>
 <p>Object creation functions such as <a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c function docutils literal">PyObject_NewVar</code></a> will
 generally set this field to the requested size (number of items).
 After creation, arbitrary values can be stored in <code class="xref c member docutils literal">ob_size</code>
 using <a class="reference internal" href="structures.html#c:function:Py_SET_SIZE"><code class="xref c macro docutils literal">Py_SET_SIZE</code></a>.</p>
-<p>To get an object's publicly exposed length, as returned by
+<p>To get an object’s publicly exposed length, as returned by
 the Python function <a class="reference internal" href="../library/functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a>, use <a class="reference internal" href="object.html#c:function:PyObject_Length"><code class="xref c function docutils literal">PyObject_Length</code></a>
 instead.</p>
 </dd>
@@ -462,7 +462,7 @@ reference.</p>
 <dl class="c type">
   <dt id="c:type:PyCFunctionWithKeywords"><code class="sig-name">PyCFunctionWithKeywords</code></dt>
   <dd><p>Type of the functions used to implement Python callables in C
-with signature <a href="structures.html#meth_varargs-meth_keywords">METH_VARARGS | METH_KEYWORDS</a>.
+with signature <a href="structures.html#meth-varargs-meth-keywords">METH_VARARGS | METH_KEYWORDS</a>.
 The function signature is:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">PyCFunctionWithKeywords</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span></span></span></span>
@@ -484,7 +484,7 @@ The function signature is:</p>
 <dl class="c type">
   <dt id="c:type:PyCFunctionFastWithKeywords"><code class="sig-name">PyCFunctionFastWithKeywords</code></dt>
   <dd><p>Type of the functions used to implement Python callables in C
-with signature <a href="structures.html#meth_fastcall-meth_keywords">METH_FASTCALL | METH_KEYWORDS</a>.
+with signature <a href="structures.html#meth-fastcall-meth-keywords">METH_FASTCALL | METH_KEYWORDS</a>.
 The function signature is:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">PyCFunctionFastWithKeywords</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span></span></span></span>
@@ -496,7 +496,7 @@ The function signature is:</p>
 <dl class="c type">
   <dt id="c:type:PyCMethod"><code class="sig-name">PyCMethod</code></dt>
   <dd><p>Type of the functions used to implement Python callables in C
-with signature <a href="structures.html#meth_method-meth_fastcall-meth_keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>.
+with signature <a href="structures.html#meth-method-meth-fastcall-meth-keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>.
 The function signature is:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">PyCMethod</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span></span></span></span>
@@ -560,12 +560,12 @@ using <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple">
 <dl class="c macro">
   <dt id="c:macro:METH_KEYWORDS"><code class="sig-name">METH_KEYWORDS</code></dt>
   <dd><p>Can only be used in certain combinations with other flags:
-<a href="structures.html#meth_varargs-meth_keywords">METH_VARARGS | METH_KEYWORDS</a>,
-<a href="structures.html#meth_fastcall-meth_keywords">METH_FASTCALL | METH_KEYWORDS</a> and
-<a href="structures.html#meth_method-meth_fastcall-meth_keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>.</p>
+<a href="structures.html#meth-varargs-meth-keywords">METH_VARARGS | METH_KEYWORDS</a>,
+<a href="structures.html#meth-fastcall-meth-keywords">METH_FASTCALL | METH_KEYWORDS</a> and
+<a href="structures.html#meth-method-meth-fastcall-meth-keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>.</p>
 </dd>
 </dl>
-<a id="meth_varargs-meth_keywords"></a>
+<a id="meth-varargs-meth-keywords"></a>
 <dl>
 <dt>:c:expr:`METH_VARARGS | METH_KEYWORDS`</dt>
 <dd><p>Methods with these flags must be of type <a class="reference internal" href="structures.html#c:type:PyCFunctionWithKeywords"><code class="xref c type docutils literal">PyCFunctionWithKeywords</code></a>.
@@ -591,7 +591,7 @@ parameter is the number of arguments (the length of the array).</p>
 </div>
 </dd>
 </dl>
-<a id="meth_fastcall-meth_keywords"></a>
+<a id="meth-fastcall-meth-keywords"></a>
 <dl>
 <dt>:c:expr:`METH_FASTCALL | METH_KEYWORDS`</dt>
 <dd><p>Extension of <a class="reference internal" href="structures.html#c:macro:METH_FASTCALL"><code class="xref c macro docutils literal">METH_FASTCALL</code></a> supporting also keyword arguments,
@@ -611,13 +611,13 @@ arguments are stored in the <em>args</em> array, after the positional arguments.
 <dl class="c macro">
   <dt id="c:macro:METH_METHOD"><code class="sig-name">METH_METHOD</code></dt>
   <dd><p>Can only be used in the combination with other flags:
-<a href="structures.html#meth_method-meth_fastcall-meth_keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>.</p>
+<a href="structures.html#meth-method-meth-fastcall-meth-keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>.</p>
 </dd>
 </dl>
-<a id="meth_method-meth_fastcall-meth_keywords"></a>
+<a id="meth-method-meth-fastcall-meth-keywords"></a>
 <dl>
 <dt>:c:expr:`METH_METHOD | METH_FASTCALL | METH_KEYWORDS`</dt>
-<dd><p>Extension of <a href="structures.html#meth_fastcall-meth_keywords">METH_FASTCALL | METH_KEYWORDS</a>
+<dd><p>Extension of <a href="structures.html#meth-fastcall-meth-keywords">METH_FASTCALL | METH_KEYWORDS</a>
 supporting the <em>defining class</em>, that is,
 the class that contains the method in question.
 The defining class might be a superclass of <code>Py_TYPE(self)</code>.</p>
@@ -631,7 +631,7 @@ The defining class might be a superclass of <code>Py_TYPE(self)</code>.</p>
 </dl>
 <dl class="c macro">
   <dt id="c:macro:METH_NOARGS"><code class="sig-name">METH_NOARGS</code></dt>
-  <dd><p>Methods without parameters don't need to check whether arguments are given if
+  <dd><p>Methods without parameters don’t need to check whether arguments are given if
 they are listed with the <a class="reference internal" href="structures.html#c:macro:METH_NOARGS"><code class="xref c macro docutils literal">METH_NOARGS</code></a> flag.  They need to be of type
 <a class="reference internal" href="structures.html#c:type:PyCFunction"><code class="xref c type docutils literal">PyCFunction</code></a>.  The first parameter is typically named <em>self</em> and will
 hold a reference to the module or object instance.  In all cases the second
@@ -710,7 +710,7 @@ Typically, <em>ml</em> is defined as a static variable.</p>
 <p>The <em>self</em> parameter will be passed as the <em>self</em> argument
 to the C function in <code>ml-&gt;ml_meth</code> when invoked.
 <em>self</em> can be <code>NULL</code>.</p>
-<p>The <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> object's <code>__module__</code> attribute
+<p>The <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> object’s <code>__module__</code> attribute
 can be set from the given <em>module</em> argument.
 <em>module</em> should be a Python string,
 which will be used as name of the module the function is defined in.
@@ -757,11 +757,11 @@ subtypes.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCFunction_GetFlags"><code class="sig-name">int PyCFunction_GetFlags(PyObject *func)</code></dt>
-  <dd><p>Get the function's flags on <em>func</em> as they were passed to
+  <dd><p>Get the function’s flags on <em>func</em> as they were passed to
 <a class="reference internal" href="structures.html#c:member:PyMethodDef.ml_flags"><code class="xref c member docutils literal">ml_flags</code></a>.</p>
 <p>If <em>func</em> is not a C function object, this fails with an exception.
 <em>func</em> must not be <code>NULL</code>.</p>
-<p>This function returns the function's flags on success, and <code>-1</code> with an
+<p>This function returns the function’s flags on success, and <code>-1</code> with an
 exception set on failure.</p>
 </dd>
 </dl>
@@ -789,13 +789,13 @@ or type checking.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCFunction_GetSelf"><code class="sig-name">PyObject *PyCFunction_GetSelf(PyObject *func)</code></dt>
-  <dd><p>Get the "self" object on <em>func</em>. This is the object that would be passed
+  <dd><p>Get the “self” object on <em>func</em>. This is the object that would be passed
 to the first argument of a <a class="reference internal" href="structures.html#c:type:PyCFunction"><code class="xref c type docutils literal">PyCFunction</code></a>. For C function objects
 created through a <a class="reference internal" href="structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">PyMethodDef</code></a> on a <a class="reference internal" href="module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a>, this
 is the resulting module object.</p>
 <p>If <em>func</em> is not a C function object, this fails with an exception.
 <em>func</em> must not be <code>NULL</code>.</p>
-<p>This function returns a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a> to the "self" object
+<p>This function returns a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a> to the “self” object
 on success, and <code>NULL</code> with an exception set on failure.</p>
 </dd>
 </dl>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -282,7 +282,7 @@ rather than returning a new snapshot.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
 <p>As part of <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0667/"><strong>PEP 667</strong></a>, <a class="reference internal" href="frame.html#c:function:PyFrame_GetLocals"><code class="xref c function docutils literal">PyFrame_GetLocals</code></a>, <a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a>, and
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_locals"><code class="xref py attribute docutils literal">FrameType.f_locals</code></a> no longer make use of the shared cache
-dictionary. Refer to the <a href="../whatsnew/3.13.html#whatsnew313-locals-semantics">What's New entry</a> for
+dictionary. Refer to the <a href="../whatsnew/3.13.html#whatsnew313-locals-semantics">What’s New entry</a> for
 additional details.</p>
 </div>
 </dd>
@@ -299,7 +299,7 @@ or <code>NULL</code> if no frame is currently executing.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyEval_GetFrame"><code class="sig-name">PyFrameObject* PyEval_GetFrame(void)</code></dt>
-  <dd><p>Return the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>'s frame, which is <code>NULL</code> if no frame is
+  <dd><p>Return the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>’s frame, which is <code>NULL</code> if no frame is
 currently executing.</p>
 <p>See also <a class="reference internal" href="init.html#c:function:PyThreadState_GetFrame"><code class="xref c function docutils literal">PyThreadState_GetFrame</code></a>.</p>
 </dd>
@@ -345,8 +345,8 @@ name of <em>func</em>s type.</p>
 <dl class="c function">
   <dt id="c:function:PyEval_GetFuncDesc"><code class="sig-name">const char* PyEval_GetFuncDesc(PyObject *func)</code></dt>
   <dd><p>Return a description string, depending on the type of <em>func</em>.
-Return values include "()" for functions and methods, " constructor",
-" instance", and " object".  Concatenated with the result of
+Return values include “()” for functions and methods, “ constructor”,
+“ instance”, and “ object”.  Concatenated with the result of
 <a class="reference internal" href="reflection.html#c:function:PyEval_GetFuncName"><code class="xref c function docutils literal">PyEval_GetFuncName</code></a>, the result will be a description of
 <em>func</em>.</p>
 </dd>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -500,7 +500,7 @@ to start a process.  These <em>start methods</em> are</p>
 <dt><em>spawn</em></dt>
 <dd><p>The parent process starts a fresh Python interpreter process.  The
 child process will only inherit those resources necessary to run
-the process object's <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run</code></a> method.  In particular,
+the process object’s <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run</code></a> method.  In particular,
 unnecessary file descriptors and handles from the parent process
 will not be inherited.  Starting a process using this method is
 rather slow compared to using <em>fork</em> or <em>forkserver</em>.</p>
@@ -576,7 +576,7 @@ system resources (such as named semaphores or
 by processes of the program.  When all processes
 have exited the resource tracker unlinks any remaining tracked object.
 Usually there should be none, but if a process was killed by a signal
-there may be some "leaked" resources.  (Neither leaked semaphores nor shared
+there may be some “leaked” resources.  (Neither leaked semaphores nor shared
 memory segments will be automatically unlinked until the next reboot. This is
 problematic for both objects because the system allows only a limited number of
 named semaphores, and shared memory segments occupy some space in the main
@@ -624,12 +624,12 @@ the <em>fork</em> context cannot be passed to processes started using the
 <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a> should be designed to allow
 their users to provide their own multiprocessing context.  Using a specific
 context of your own within a library can lead to incompatibilities with the
-rest of the library user's application.  Always document if your library
+rest of the library user’s application.  Always document if your library
 requires a specific start method.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>The <code>'spawn'</code> and <code>'forkserver'</code> start methods generally cannot
-be used with "frozen" executables (i.e., binaries produced by
+be used with “frozen” executables (i.e., binaries produced by
 packages like <strong>PyInstaller</strong> and <strong>cx_Freeze</strong>) on POSIX systems.
 The <code>'fork'</code> start method may work if code does not use threads.</p>
 </div>
@@ -941,9 +941,9 @@ See also 132898.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:multiprocessing.Process.run"><code class="sig-name">run()</code></dt>
-  <dd><p>Method representing the process's activity.</p>
+  <dd><p>Method representing the process’s activity.</p>
 <p>You may override this method in a subclass.  The standard <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run</code></a>
-method invokes the callable object passed to the object's constructor as
+method invokes the callable object passed to the object’s constructor as
 the target argument, if any, with sequential and keyword arguments taken
 from the <em>args</em> and <em>kwargs</em> arguments, respectively.</p>
 <p>Using a list or tuple as the <em>args</em> argument passed to <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a>
@@ -961,9 +961,9 @@ achieves the same effect.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:multiprocessing.Process.start"><code class="sig-name">start()</code></dt>
-  <dd><p>Start the process's activity.</p>
+  <dd><p>Start the process’s activity.</p>
 <p>This must be called at most once per process object.  It arranges for the
-object's <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run</code></a> method to be invoked in a separate process.</p>
+object’s <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run</code></a> method to be invoked in a separate process.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -972,7 +972,7 @@ object's <a class="reference internal" href="multiprocessing.html#py:method:mult
 blocks until the process whose <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.join"><code class="xref py method docutils literal">join</code></a> method is called terminates.
 If <em>timeout</em> is a positive number, it blocks at most <em>timeout</em> seconds.
 Note that the method returns <code>None</code> if its process terminates or if the
-method times out.  Check the process's <a class="reference internal" href="multiprocessing.html#py:attribute:multiprocessing.Process.exitcode"><code class="xref py attribute docutils literal">exitcode</code></a> to determine if
+method times out.  Check the process’s <a class="reference internal" href="multiprocessing.html#py:attribute:multiprocessing.Process.exitcode"><code class="xref py attribute docutils literal">exitcode</code></a> to determine if
 it terminated.</p>
 <p>A process can be joined many times.</p>
 <p>A process cannot join itself because this would cause a deadlock.  It is
@@ -981,12 +981,12 @@ an error to attempt to join a process before it has been started.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:multiprocessing.Process.name"><code class="sig-name">name</code></dt>
-  <dd><p>The process's name.  The name is a string used for identification purposes
+  <dd><p>The process’s name.  The name is a string used for identification purposes
 only.  It has no semantics.  Multiple processes may be given the same
 name.</p>
 <p>The initial name is set by the constructor.  If no explicit name is
 provided to the constructor, a name of the form
-'Process-N<sub>1</sub>:N<sub>2</sub>:…:N<sub>k</sub>' is constructed, where
+‘Process-N<sub>1</sub>:N<sub>2</sub>:…:N<sub>k</sub>’ is constructed, where
 each N<sub>k</sub> is the N-th child of its parent.</p>
 </dd>
 </dl>
@@ -999,7 +999,7 @@ method returns until the child process terminates.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:multiprocessing.Process.daemon"><code class="sig-name">daemon</code></dt>
-  <dd><p>The process's daemon flag, a Boolean value.  This must be set before
+  <dd><p>The process’s daemon flag, a Boolean value.  This must be set before
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.start"><code class="xref py method docutils literal">start</code></a> is called.</p>
 <p>The initial value is inherited from the creating process.</p>
 <p>When a process exits, it attempts to terminate all of its daemonic child
@@ -1021,9 +1021,9 @@ also support the following attributes and methods:</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:multiprocessing.Process.exitcode"><code class="sig-name">exitcode</code></dt>
-  <dd><p>The child's exit code.  This will be <code>None</code> if the process has not yet
+  <dd><p>The child’s exit code.  This will be <code>None</code> if the process has not yet
 terminated.</p>
-<p>If the child's <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run</code></a> method returned normally, the exit code
+<p>If the child’s <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run</code></a> method returned normally, the exit code
 will be 0.  If it terminated via <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a> with an integer
 argument <em>N</em>, the exit code will be <em>N</em>.</p>
 <p>If the child terminated due to an exception not caught within
@@ -1033,7 +1033,7 @@ signal <em>N</em>, the exit code will be the negative value <em>-N</em>.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:multiprocessing.Process.authkey"><code class="sig-name">authkey</code></dt>
-  <dd><p>The process's authentication key (a byte string).</p>
+  <dd><p>The process’s authentication key (a byte string).</p>
 <p>When <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> is initialized the main process is assigned a
 random string using <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom</code></a>.</p>
 <p>When a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a> object is created, it will inherit the
@@ -1044,7 +1044,7 @@ setting <a class="reference internal" href="multiprocessing.html#py:attribute:mu
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:multiprocessing.Process.sentinel"><code class="sig-name">sentinel</code></dt>
-  <dd><p>A numeric handle of a system object which will become "ready" when
+  <dd><p>A numeric handle of a system object which will become “ready” when
 the process ends.</p>
 <p>You can use this value if you want to wait on several events at
 once using <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.connection.wait"><code class="xref py function docutils literal">multiprocessing.connection.wait</code></a>.  Otherwise
@@ -1167,7 +1167,7 @@ are multi-producer, multi-consumer :abbr:`FIFO (first-in, first-out)`
 queues modelled on the <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> class in the
 standard library.  They differ in that <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">Queue</code></a> lacks the
 <a class="reference internal" href="queue.html#py:method:queue.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> and <a class="reference internal" href="queue.html#py:method:queue.Queue.join"><code class="xref py method docutils literal">join</code></a> methods introduced
-into Python 2.5's <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> class.</p>
+into Python 2.5’s <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> class.</p>
 <p>If you use <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.JoinableQueue"><code class="xref py class docutils literal">JoinableQueue</code></a> then you <strong>must</strong> call
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.JoinableQueue.task_done"><code class="xref py method docutils literal">JoinableQueue.task_done</code></a> for each task removed from the queue or else the
 semaphore used to count the number of unfinished tasks may eventually overflow,
@@ -1195,7 +1195,7 @@ bother you then you can instead use a queue created with a
 <a href="multiprocessing.html#multiprocessing-managers">manager</a>.</p>
 <ol class="arabic parens" style="counter-reset: rsl 0">
 <li><p>After putting an object on an empty queue there may be an
-infinitesimal delay before the queue's <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.empty"><code class="xref py method docutils literal">empty</code></a>
+infinitesimal delay before the queue’s <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.empty"><code class="xref py method docutils literal">empty</code></a>
 method returns <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> and <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.get_nowait"><code class="xref py method docutils literal">get_nowait</code></a> can
 return without raising <a class="reference internal" href="queue.html#py:exception:queue.Empty"><code class="xref py exception docutils literal">queue.Empty</code></a>.</p>
 </li>
@@ -1246,7 +1246,7 @@ messages.</p>
 locks/semaphores.  When a process first puts an item on the queue a feeder
 thread is started which transfers objects from a buffer into the pipe.</p>
 <p>The usual <a class="reference internal" href="queue.html#py:exception:queue.Empty"><code class="xref py exception docutils literal">queue.Empty</code></a> and <a class="reference internal" href="queue.html#py:exception:queue.Full"><code class="xref py exception docutils literal">queue.Full</code></a> exceptions from the
-standard library's <a class="reference internal" href="queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> module are raised to signal timeouts.</p>
+standard library’s <a class="reference internal" href="queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> module are raised to signal timeouts.</p>
 <p><a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">Queue</code></a> implements all the methods of <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> except for
 <a class="reference internal" href="queue.html#py:method:queue.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> and <a class="reference internal" href="queue.html#py:method:queue.Queue.join"><code class="xref py method docutils literal">join</code></a>.</p>
 <dl class="py method">
@@ -1333,7 +1333,7 @@ collected.</p>
 been called.  It blocks until the background thread exits, ensuring that
 all data in the buffer has been flushed to the pipe.</p>
 <p>By default if a process is not the creator of the queue then on exit it
-will attempt to join the queue's background thread.  The process can call
+will attempt to join the queue’s background thread.  The process can call
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.cancel_join_thread"><code class="xref py method docutils literal">cancel_join_thread</code></a> to make <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.join_thread"><code class="xref py method docutils literal">join_thread</code></a> do nothing.</p>
 </dd>
 </dl>
@@ -1347,12 +1347,12 @@ exits – see <a class="reference internal" href="multiprocessing.html#py:method
 data to be lost, and you almost certainly will not need to use it.
 It is really only there if you need the current process to exit
 immediately without waiting to flush enqueued data to the
-underlying pipe, and you don't care about lost data.</p>
+underlying pipe, and you don’t care about lost data.</p>
 </dd>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This class's functionality requires a functioning shared semaphore
+<p>This class’s functionality requires a functioning shared semaphore
 implementation on the host operating system. Without one, the
 functionality in this class will be disabled, and attempts to
 instantiate a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">Queue</code></a> will result in an <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>. See
@@ -1426,7 +1426,7 @@ it is complete.  When the count of unfinished tasks drops to zero,
 <dl class="py function">
   <dt id="py:function:multiprocessing.active_children"><code class="sig-name">active_children()</code></dt>
   <dd><p>Return list of all live children of the current process.</p>
-<p>Calling this has the side effect of "joining" any processes which have
+<p>Calling this has the side effect of “joining” any processes which have
 already finished.</p>
 </dd>
 </dl>
@@ -1744,7 +1744,7 @@ object – see <a href="multiprocessing.html#multiprocessing-managers">Managers<
   <dt id="py:class:multiprocessing.BoundedSemaphore"><em class="property">class</em> <code class="sig-name">BoundedSemaphore([value])</code></dt>
   <dd><p>A bounded semaphore object: a close analog of
 <a class="reference internal" href="threading.html#py:class:threading.BoundedSemaphore"><code class="xref py class docutils literal">threading.BoundedSemaphore</code></a>.</p>
-<p>A solitary difference from its close analog exists: its <code>acquire</code> method's
+<p>A solitary difference from its close analog exists: its <code>acquire</code> method’s
 first argument is named <em>block</em>, as is consistent with <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire</code></a>.</p>
 <dl class="py method">
   <dt id="py:method:multiprocessing.BoundedSemaphore.locked"><code class="sig-name">locked()</code></dt>
@@ -1853,7 +1853,7 @@ the lock is already owned by the current process or thread.  The current
 process or thread then takes ownership of the lock (if it does not
 already have ownership) and the recursion level inside the lock increments
 by one, resulting in a return value of <code>True</code>.  Note that there are
-several differences in this first argument's behavior compared to the
+several differences in this first argument’s behavior compared to the
 implementation of <a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">threading.RLock.acquire</code></a>, starting with the name
 of the argument itself.</p>
 <p>When invoked with the <em>block</em> argument set to <code>False</code>, do not block.
@@ -1897,7 +1897,7 @@ differs from the implemented behavior in <a class="reference internal" href="thr
 <dl class="py class">
   <dt id="py:class:multiprocessing.Semaphore"><em class="property">class</em> <code class="sig-name">Semaphore([value])</code></dt>
   <dd><p>A semaphore object: a close analog of <a class="reference internal" href="threading.html#py:class:threading.Semaphore"><code class="xref py class docutils literal">threading.Semaphore</code></a>.</p>
-<p>A solitary difference from its close analog exists: its <code>acquire</code> method's
+<p>A solitary difference from its close analog exists: its <code>acquire</code> method’s
 first argument is named <em>block</em>, as is consistent with <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire</code></a>.</p>
 <dl class="py method">
   <dt id="py:method:multiprocessing.Semaphore.get_value"><code class="sig-name">get_value()</code></dt>
@@ -1919,11 +1919,11 @@ macOS where <code>sem_getvalue()</code> is not implemented.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>On macOS, <code>sem_timedwait</code> is unsupported, so calling <code>acquire()</code> with
-a timeout will emulate that function's behavior using a sleeping loop.</p>
+a timeout will emulate that function’s behavior using a sleeping loop.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Some of this package's functionality requires a functioning shared semaphore
+<p>Some of this package’s functionality requires a functioning shared semaphore
 implementation on the host operating system. Without one, the
 <a href="#" class="broken-link"><code class="xref py module docutils literal">multiprocessing.synchronize</code></a> module will be disabled, and attempts to
 import it will result in an <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>. See
@@ -1945,7 +1945,7 @@ object is created to synchronize access to the value.  If <em>lock</em> is
 a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Lock"><code class="xref py class docutils literal">Lock</code></a> or <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.RLock"><code class="xref py class docutils literal">RLock</code></a> object then that will be used to
 synchronize access to the value.  If <em>lock</em> is <code>False</code> then
 access to the returned object will not be automatically protected
-by a lock, so it will not necessarily be "process-safe".</p>
+by a lock, so it will not necessarily be “process-safe”.</p>
 <p>Operations like <code>+=</code> which involve a read and write are not
 atomic.  So if, for instance, you want to atomically increment a
 shared value it is insufficient to just do</p>
@@ -1974,7 +1974,7 @@ synchronize access to the value.  If <em>lock</em> is a <a class="reference inte
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.RLock"><code class="xref py class docutils literal">RLock</code></a> object then that will be used to synchronize access to the
 value.  If <em>lock</em> is <code>False</code> then access to the returned object will not be
 automatically protected by a lock, so it will not necessarily be
-"process-safe".</p>
+“process-safe”.</p>
 <p>Note that <em>lock</em> is a keyword only argument.</p>
 <p>Note that an array of <a href="#" class="broken-link"><code class="xref py data docutils literal">ctypes.c_char</code></a> has <em>value</em> and <em>raw</em>
 attributes which allow one to use it to store and retrieve strings.</p>
@@ -2035,7 +2035,7 @@ synchronize access to the value.  If <em>lock</em> is a
 then that will be used to synchronize access to the
 value.  If <em>lock</em> is <code>False</code> then access to the returned object will not be
 automatically protected by a lock, so it will not necessarily be
-"process-safe".</p>
+“process-safe”.</p>
 <p>Note that <em>lock</em> is a keyword-only argument.</p>
 </dd>
 </dl>
@@ -2049,7 +2049,7 @@ synchronize access to the value.  If <em>lock</em> is a <a class="reference inte
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.RLock"><code class="xref py class docutils literal">RLock</code></a> object then that will be used to synchronize access to the
 value.  If <em>lock</em> is <code>False</code> then access to the returned object will not be
 automatically protected by a lock, so it will not necessarily be
-"process-safe".</p>
+“process-safe”.</p>
 <p>Note that <em>lock</em> is a keyword-only argument.</p>
 </dd>
 </dl>
@@ -2095,7 +2095,7 @@ subclass of <a class="reference internal" href="ctypes.html#py:class:ctypes.Stru
 </td>
 <td><p>RawValue(c_double, 2.4)</p>
 </td>
-<td><p>RawValue('d', 2.4)</p>
+<td><p>RawValue(‘d’, 2.4)</p>
 </td>
 </tr>
 <tr>
@@ -2110,7 +2110,7 @@ subclass of <a class="reference internal" href="ctypes.html#py:class:ctypes.Stru
 </td>
 <td><p>RawArray(c_short, 7)</p>
 </td>
-<td><p>RawArray('h', 7)</p>
+<td><p>RawArray(‘h’, 7)</p>
 </td>
 </tr>
 <tr>
@@ -2118,7 +2118,7 @@ subclass of <a class="reference internal" href="ctypes.html#py:class:ctypes.Stru
 </td>
 <td><p>RawArray(c_int, (9, 2, 8))</p>
 </td>
-<td><p>RawArray('i', (9, 2, 8))</p>
+<td><p>RawArray(‘i’, (9, 2, 8))</p>
 </td>
 </tr>
 </tbody>
@@ -2247,7 +2247,7 @@ the control of the Manager. The <a href="#" class="broken-link"><code class="xre
   <dt id="py:method:multiprocessing.managers.BaseManager.register"><code class="sig-name">register(typeid[, callable[, proxytype[, exposed[, method_to_typeid[, create_method]]]]])</code></dt>
   <dd><p>A classmethod which can be used for registering a type or callable with
 the manager class.</p>
-<p><em>typeid</em> is a "type identifier" which is used to identify a particular
+<p><em>typeid</em> is a “type identifier” which is used to identify a particular
 type of shared object.  This must be a string.</p>
 <p><em>callable</em> is a callable used for creating objects for this type
 identifier.  If a manager instance will be connected to the
@@ -2261,15 +2261,15 @@ class is created automatically.</p>
 this typeid should be allowed to access using
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseProxy._callmethod"><code class="xref py method docutils literal">BaseProxy._callmethod</code></a>.  (If <em>exposed</em> is <code>None</code> then
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">proxytype._exposed_</code></a> is used instead if it exists.)  In the case
-where no exposed list is specified, all "public methods" of the shared
-object will be accessible.  (Here a "public method" means any attribute
+where no exposed list is specified, all “public methods” of the shared
+object will be accessible.  (Here a “public method” means any attribute
 which has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> method and whose name does not begin
 with <code>'_'</code>.)</p>
 <p><em>method_to_typeid</em> is a mapping used to specify the return type of those
 exposed methods which should return a proxy.  It maps method names to
 typeid strings.  (If <em>method_to_typeid</em> is <code>None</code> then
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">proxytype._method_to_typeid_</code></a> is used instead if it exists.)  If a
-method's name is not a key of this mapping or if the mapping is <code>None</code>
+method’s name is not a key of this mapping or if the mapping is <code>None</code>
 then the object returned by the method will be copied by value.</p>
 <p><em>create_method</em> determines whether a method should be created with name
 <em>typeid</em> which can be used to tell the server process to create a new
@@ -2289,7 +2289,7 @@ shared object and return a proxy for it.  By default it is <code>True</code>.</p
 server process (if it has not already started) and then returns the
 manager object.  <a class="reference internal" href="stdtypes.html#py:method:contextmanager.__exit__"><code class="xref py method docutils literal">__exit__</code></a> calls <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.shutdown"><code class="xref py method docutils literal">shutdown</code></a>.</p>
 <p>In previous versions <a class="reference internal" href="stdtypes.html#py:method:contextmanager.__enter__"><code class="xref py method docutils literal">__enter__</code></a> did not start the
-manager's server process if it was not already started.</p>
+manager’s server process if it was not already started.</p>
 </div>
 </dd>
 </dl>
@@ -2298,7 +2298,7 @@ manager's server process if it was not already started.</p>
   <dd><p>A subclass of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">BaseManager</code></a> which can be used for the synchronization
 of processes.  Objects of this type are returned by
 <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.Manager"><code class="xref py function docutils literal">multiprocessing.Manager</code></a>.</p>
-<p>Its methods create and return <a href="multiprocessing.html#multiprocessing-proxy_objects">Proxy Objects</a> for a
+<p>Its methods create and return <a href="multiprocessing.html#multiprocessing-proxy-objects">Proxy Objects</a> for a
 number of commonly used data types to be synchronized across processes.
 This notably includes shared lists and dictionaries.</p>
 <dl class="py method">
@@ -2422,7 +2422,7 @@ Namespace(x=10, y='hello')</pre></div>
 </dd>
 </dl>
 <h4 id="customized-managers">Customized managers</h4>
-<p>To create one's own manager, one creates a subclass of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">BaseManager</code></a> and
+<p>To create one’s own manager, one creates a subclass of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">BaseManager</code></a> and
 uses the <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.register"><code class="xref py method docutils literal">register</code></a> classmethod to register new types or
 callables with the manager class.  For example:</p>
 <div class="highlight hl-code"><pre>
@@ -2499,7 +2499,7 @@ client to access it remotely:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">QueueManager</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">address</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">50000</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">authkey</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">abracadabra<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_server</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">serve_forever</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<a id="multiprocessing-proxy_objects"></a>
+<a id="multiprocessing-proxy-objects"></a>
 <h3 id="proxy-objects">Proxy Objects</h3>
 <p>A proxy is an object which <em>refers</em> to a shared object which lives (presumably)
 in a different process.  The shared object is said to be the <em>referent</em> of the
@@ -2524,8 +2524,8 @@ the referent, whereas applying <a class="reference internal" href="functions.htm
 the proxy.</p>
 <p>An important feature of proxy objects is that they are picklable so they can be
 passed between processes.  As such, a referent can contain
-<a href="multiprocessing.html#multiprocessing-proxy_objects">Proxy Objects</a>.  This permits nesting of these managed
-lists, dicts, and other <a href="multiprocessing.html#multiprocessing-proxy_objects">Proxy Objects</a>:</p>
+<a href="multiprocessing.html#multiprocessing-proxy-objects">Proxy Objects</a>.  This permits nesting of these managed
+lists, dicts, and other <a href="multiprocessing.html#multiprocessing-proxy-objects">Proxy Objects</a>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; a = manager.list()
 &gt;&gt;&gt; b = manager.list()
@@ -2570,7 +2570,7 @@ modified value to the container proxy:</p>
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lproxy</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span></span></pre></div>
 <p>This approach is perhaps less convenient than employing nested
-<a href="multiprocessing.html#multiprocessing-proxy_objects">Proxy Objects</a> for most use cases but also
+<a href="multiprocessing.html#multiprocessing-proxy-objects">Proxy Objects</a> for most use cases but also
 demonstrates a level of control over the synchronization.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -2586,19 +2586,19 @@ False</pre></div>
   <dd><p>Proxy objects are instances of subclasses of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseProxy"><code class="xref py class docutils literal">BaseProxy</code></a>.</p>
 <dl class="py method">
   <dt id="py:method:multiprocessing.managers.BaseProxy._callmethod"><code class="sig-name">_callmethod(methodname[, args[, kwds]])</code></dt>
-  <dd><p>Call and return the result of a method of the proxy's referent.</p>
+  <dd><p>Call and return the result of a method of the proxy’s referent.</p>
 <p>If <code>proxy</code> is a proxy whose referent is <code>obj</code> then the expression</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proxy</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">_callmethod</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">methodname</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">kwds</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>will evaluate the expression</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">getattr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">methodname</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-mapping hl-python">**</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">kwds</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>in the manager's process.</p>
+<p>in the manager’s process.</p>
 <p>The returned value will be a copy of the result of the call or a proxy to
 a new shared object – see documentation for the <em>method_to_typeid</em>
 argument of <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.register"><code class="xref py method docutils literal">BaseManager.register</code></a>.</p>
 <p>If an exception is raised by the call, then is re-raised by
-<a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseProxy._callmethod"><code class="xref py method docutils literal">_callmethod</code></a>.  If some other exception is raised in the manager's
+<a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseProxy._callmethod"><code class="xref py method docutils literal">_callmethod</code></a>.  If some other exception is raised in the manager’s
 process then this is converted into a <a href="#" class="broken-link"><code class="xref py exception docutils literal">RemoteError</code></a> exception and is
 raised by <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseProxy._callmethod"><code class="xref py method docutils literal">_callmethod</code></a>.</p>
 <p>Note in particular that an exception will be raised if <em>methodname</em> has
@@ -2692,7 +2692,7 @@ as CPython does not assure that the finalizer of the pool will be called
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Worker processes within a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.Pool"><code class="xref py class docutils literal">Pool</code></a> typically live for the complete
-duration of the Pool's work queue. A frequent pattern found in other
+duration of the Pool’s work queue. A frequent pattern found in other
 systems (such as Apache, mod_wsgi, etc) to free resources held by
 workers is to allow a worker within a pool to complete only a set
 amount of work before being exiting, being cleaned up and a new
@@ -2767,7 +2767,7 @@ result cannot be returned within <em>timeout</em> seconds.</p>
   <dt id="py:method:multiprocessing.pool.Pool.imap_unordered"><code class="sig-name">imap_unordered(func, iterable[, chunksize])</code></dt>
   <dd><p>The same as <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.imap"><code class="xref py method docutils literal">imap</code></a> except that the ordering of the results from the
 returned iterator should be considered arbitrary.  (Only when there is
-only one worker process is the order guaranteed to be "correct".)</p>
+only one worker process is the order guaranteed to be “correct”.)</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -2930,15 +2930,15 @@ See <a href="multiprocessing.html#multiprocessing-auth-keys">Authentication keys
 </dl>
 <dl class="py class">
   <dt id="py:class:multiprocessing.connection.Listener"><em class="property">class</em> <code class="sig-name">Listener([address[, family[, backlog[, authkey]]]])</code></dt>
-  <dd><p>A wrapper for a bound socket or Windows named pipe which is 'listening' for
+  <dd><p>A wrapper for a bound socket or Windows named pipe which is ‘listening’ for
 connections.</p>
 <p><em>address</em> is the address to be used by the bound socket or named pipe of the
 listener object.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>If an address of '0.0.0.0' is used, the address will not be a connectable
+<p>If an address of ‘0.0.0.0’ is used, the address will not be a connectable
 end point on Windows. If you require a connectable end-point,
-you should use '127.0.0.1'.</p>
+you should use ‘127.0.0.1’.</p>
 </div>
 <p><em>family</em> is the type of socket (or named pipe) to use.  This can be one of
 the strings <code>'AF_INET'</code> (for a TCP socket), <code>'AF_UNIX'</code> (for a Unix
@@ -3115,9 +3115,9 @@ wait for messages from multiple processes at once:</p>
 filesystem.</p>
 </li>
 <li><p>An <code>'AF_PIPE'</code> address is a string of the form
-:samp:`r'\\\.\pipe\\{PipeName}'`.  To use <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.connection.Client"><code class="xref py function docutils literal">Client</code></a> to connect to a named
+:samp:`r'\\\\\\.\\pipe\\\\{PipeName}'`.  To use <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.connection.Client"><code class="xref py function docutils literal">Client</code></a> to connect to a named
 pipe on a remote computer called <em>ServerName</em> one should use an address of the
-form :samp:`r'\\\\{ServerName}\pipe\\{PipeName}'` instead.</p>
+form :samp:`r'\\\\\\\\{ServerName}\\pipe\\\\{PipeName}'` instead.</p>
 </li>
 </ul>
 <p>Note that any string beginning with two backslashes is assumed by default to be
@@ -3154,7 +3154,7 @@ will be created.</p>
 default handler. Messages sent to this logger will not by default propagate
 to the root logger.</p>
 <p>Note that on Windows child processes will only inherit the level of the
-parent process's logger – any other customization of the logger will not be
+parent process’s logger – any other customization of the logger will not be
 inherited.</p>
 </dd>
 </dl>
@@ -3211,7 +3211,7 @@ calling <a class="reference internal" href="multiprocessing.html#py:method:multi
 <p>A <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.ThreadPool"><code class="xref py class docutils literal">ThreadPool</code></a> shares the same interface as <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.Pool"><code class="xref py class docutils literal">Pool</code></a>, which
 is designed around a pool of processes and predates the introduction of
 the <a href="#" class="broken-link"><code class="xref py class docutils literal">concurrent.futures</code></a> module.  As such, it inherits some
-operations that don't make sense for a pool backed by threads, and it
+operations that don’t make sense for a pool backed by threads, and it
 has its own type for representing the status of asynchronous jobs,
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.AsyncResult"><code class="xref py class docutils literal">AsyncResult</code></a>, that is not understood by any other libraries.</p>
 <p>Users should generally prefer to use
@@ -3252,7 +3252,7 @@ with a lock.</p>
 There should never be very many because each time a new process starts (or
 <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.active_children"><code class="xref py function docutils literal">active_children</code></a> is called) all completed processes
 which have not yet been joined will be joined.  Also calling a finished
-process's <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.is_alive"><code class="xref py method docutils literal">Process.is_alive</code></a> will
+process’s <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.is_alive"><code class="xref py method docutils literal">Process.is_alive</code></a> will
 join the process.  Even so it is probably good
 practice to explicitly join all the processes that you start.</p>
 </blockquote>
@@ -3280,7 +3280,7 @@ which never use any shared resources.</p>
 <p>Joining processes that use queues</p>
 <blockquote>
 <p>Bear in mind that a process that has put items in a queue will wait before
-terminating until all the buffered items are fed by the "feeder" thread to
+terminating until all the buffered items are fed by the “feeder” thread to
 the underlying pipe.  (The child process can call the
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.cancel_join_thread"><code class="xref py method docutils literal">Queue.cancel_join_thread</code></a>
 method of the queue to avoid this behaviour.)</p>
@@ -3341,7 +3341,7 @@ parent process.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">i</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Process</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">target</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">args</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lock</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">start</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </blockquote>
-<p>Beware of replacing <a class="reference internal" href="sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin</code></a> with a "file like object"</p>
+<p>Beware of replacing <a class="reference internal" href="sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin</code></a> with a “file like object”</p>
 <blockquote>
 <p><a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> originally unconditionally called:</p>
 <div class="highlight hl-code"><pre>
@@ -3353,7 +3353,7 @@ in issues with processes-in-processes. This has been changed to:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdin</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">devnull</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">O_RDONLY</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">closefd</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Which solves the fundamental issue of processes colliding with each other
 resulting in a bad file descriptor error, but introduces a potential danger
-to applications which replace <a href="#" class="broken-link"><code class="xref py function docutils literal">sys.stdin</code></a> with a "file-like object"
+to applications which replace <a href="#" class="broken-link"><code class="xref py function docutils literal">sys.stdin</code></a> with a “file-like object”
 with output buffering.  This danger is that if multiple processes call
 <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> on this file-like object, it could result in the same
 data being flushed to the object multiple times, resulting in corruption.</p>
@@ -3373,7 +3373,7 @@ and discarding the cache when the pid changes. For example:</p>
 <a id="multiprocessing-programming-spawn"></a>
 <a id="multiprocessing-programming-forkserver"></a>
 <h3 id="the-spawn-and-forkserver-start-methods">The <em>spawn</em> and <em>forkserver</em> start methods</h3>
-<p>There are a few extra restrictions which don't apply to the <em>fork</em>
+<p>There are a few extra restrictions which don’t apply to the <em>fork</em>
 start method.</p>
 <p>More picklability</p>
 <blockquote>
@@ -3407,7 +3407,7 @@ running the following module would fail with a
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Process</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">target</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">foo</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">start</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Instead one should protect the "entry point" of the program by using <code>if
+<p>Instead one should protect the “entry point” of the program by using <code>if
 __name__ == '__main__':</code> as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">multiprocessing</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Process</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">freeze_support</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">set_start_method</span></span></span>
@@ -3423,7 +3423,7 @@ __name__ == '__main__':</code> as follows:</p>
 <p>(The <code>freeze_support()</code> line can be omitted if the program will be run
 normally instead of frozen.)</p>
 <p>This allows the newly spawned Python interpreter to safely import the module
-and then run the module's <code>foo()</code> function.</p>
+and then run the module’s <code>foo()</code> function.</p>
 <p>Similar restrictions apply if a pool or manager is created in the main
 module.</p>
 </blockquote>

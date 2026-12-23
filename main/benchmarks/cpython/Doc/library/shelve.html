@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -146,7 +146,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="dbm.html">dbm — Interfaces to Unix &quot;databases&quot;</a>
+            <a href="dbm.html">dbm — Interfaces to Unix “databases”</a>
             
           </li>
         
@@ -369,7 +369,7 @@
 <p><strong>Source code:</strong> :source:`Lib/shelve.py`</p>
 <span id="index-0"></span>
 <hr />
-<p>A "shelf" is a persistent, dictionary-like object.  The difference with "dbm"
+<p>A “shelf” is a persistent, dictionary-like object.  The difference with “dbm”
 databases is that the values (not the keys!) in a shelf can be essentially
 arbitrary Python objects — anything that the <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module can handle.
 This includes most class instances, recursive data types, and objects containing
@@ -407,7 +407,7 @@ protocol.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Do not rely on the shelf being closed automatically; always call
-<a class="reference internal" href="shelve.html#py:method:shelve.Shelf.close"><code class="xref py method docutils literal">close</code></a> explicitly when you don't need it any more, or
+<a class="reference internal" href="shelve.html#py:method:shelve.Shelf.close"><code class="xref py method docutils literal">close</code></a> explicitly when you don’t need it any more, or
 use <a class="reference internal" href="shelve.html#py:function:shelve.open"><code class="xref py function docutils literal">shelve.open</code></a> as a context manager:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">shelve</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">spam<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">db</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>

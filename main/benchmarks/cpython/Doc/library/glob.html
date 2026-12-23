@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -404,7 +404,7 @@ For example, <code>'[?]'</code> matches the character <code>'?'</code>.</p>
   <dd><p>Return a possibly empty list of path names that match <em>pathname</em>, which must be
 a string containing a path specification. <em>pathname</em> can be either absolute
 (like :file:`/usr/src/Python-1.5/Makefile`) or relative (like
-:file:`../../Tools/*/*.gif`), and can contain shell-style wildcards. Broken
+:file:`../../Tools/\*/\*.gif`), and can contain shell-style wildcards. Broken
 symlinks are included in the results (as in the shell). Whether or not the
 results are sorted depends on the file system.  If a file that satisfies
 conditions is removed or added during the call of this function, whether
@@ -414,13 +414,13 @@ specifying the root directory for searching.  It has the same effect on
 <code class="xref py function docutils literal">glob</code> as changing the current directory before calling it.  If
 <em>pathname</em> is relative, the result will contain paths relative to
 <em>root_dir</em>.</p>
-<p>This function can support <a href="os.html#dir_fd">paths relative to directory descriptors</a> with the <em>dir_fd</em> parameter.</p>
+<p>This function can support <a href="os.html#dir-fd">paths relative to directory descriptors</a> with the <em>dir_fd</em> parameter.</p>
 <span id="index-2"></span>
-<p>If <em>recursive</em> is true, the pattern "<code>**</code>" will match any files and zero or
+<p>If <em>recursive</em> is true, the pattern “<code>**</code>” will match any files and zero or
 more directories, subdirectories and symbolic links to directories. If the
 pattern is followed by an <a class="reference internal" href="os.html#py:data:os.sep"><code class="xref py data docutils literal">os.sep</code></a> or <a class="reference internal" href="os.html#py:data:os.altsep"><code class="xref py data docutils literal">os.altsep</code></a> then files will not
 match.</p>
-<p>If <em>include_hidden</em> is true, "<code>**</code>" pattern will match hidden directories.</p>
+<p>If <em>include_hidden</em> is true, “<code>**</code>” pattern will match hidden directories.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: glob.glob pathname,recursive glob.glob</pre>
@@ -431,17 +431,17 @@ match.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Using the "<code>**</code>" pattern in large directory trees may consume
+<p>Using the “<code>**</code>” pattern in large directory trees may consume
 an inordinate amount of time.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function may return duplicate path names if <em>pathname</em>
-contains multiple "<code>**</code>" patterns and <em>recursive</em> is true.</p>
+contains multiple “<code>**</code>” patterns and <em>recursive</em> is true.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>Support for recursive globs using "<code>**</code>".</p>
+<p>Support for recursive globs using “<code>**</code>”.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -468,11 +468,11 @@ without actually storing them all simultaneously.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function may return duplicate path names if <em>pathname</em>
-contains multiple "<code>**</code>" patterns and <em>recursive</em> is true.</p>
+contains multiple “<code>**</code>” patterns and <em>recursive</em> is true.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>Support for recursive globs using "<code>**</code>".</p>
+<p>Support for recursive globs using “<code>**</code>”.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -515,7 +515,7 @@ sharepoints are not escaped, e.g. on Windows
 <p>Path separators and segments are meaningful to this function, unlike
 <a class="reference internal" href="fnmatch.html#py:function:fnmatch.translate"><code class="xref py function docutils literal">fnmatch.translate</code></a>. By default wildcards do not match path
 separators, and <code>*</code> pattern segments match precisely one path segment.</p>
-<p>If <em>recursive</em> is true, the pattern segment "<code>**</code>" will match any number
+<p>If <em>recursive</em> is true, the pattern segment “<code>**</code>” will match any number
 of path segments.</p>
 <p>If <em>include_hidden</em> is true, wildcards can match path segments that start
 with a dot (<code>.</code>).</p>
@@ -550,7 +550,7 @@ preserved.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">2.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">sub/3.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">glob</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">glob</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">./**/<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">recursive</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">./<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">./sub/<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
-<p>If the directory contains files starting with <code>.</code> they won't be matched by
+<p>If the directory contains files starting with <code>.</code> they won’t be matched by
 default. For example, consider a directory containing :file:`card.gif` and
 :file:`.card.gif`:</p>
 <div class="highlight hl-code"><pre>

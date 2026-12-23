@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -561,9 +561,9 @@ implementation used by the software you intend to work with.</p>
   <dt id="py:function:base64.a85encode"><code class="sig-name">a85encode(b, *, foldspaces=False, wrapcol=0, pad=False, adobe=False)</code></dt>
   <dd><p>Encode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>b</em> using Ascii85 and return the
 encoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
-<p><em>foldspaces</em> is an optional flag that uses the special short sequence 'y'
-instead of 4 consecutive spaces (ASCII 0x20) as supported by 'btoa'. This
-feature is not supported by the "standard" Ascii85 encoding.</p>
+<p><em>foldspaces</em> is an optional flag that uses the special short sequence ‘y’
+instead of 4 consecutive spaces (ASCII 0x20) as supported by ‘btoa’. This
+feature is not supported by the “standard” Ascii85 encoding.</p>
 <p><em>wrapcol</em> controls whether the output should have newline (<code>b'\n'</code>)
 characters added to it. If this is non-zero, each output line will be
 at most this many characters long, excluding the trailing newline.</p>
@@ -580,9 +580,9 @@ and <code>~&gt;</code>, which is used by the Adobe implementation.</p>
   <dt id="py:function:base64.a85decode"><code class="sig-name">a85decode(b, *, foldspaces=False, adobe=False, ignorechars=b' \t\n\r\v')</code></dt>
   <dd><p>Decode the Ascii85 encoded <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string <em>b</em> and
 return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
-<p><em>foldspaces</em> is a flag that specifies whether the 'y' short sequence
+<p><em>foldspaces</em> is a flag that specifies whether the ‘y’ short sequence
 should be accepted as shorthand for 4 consecutive spaces (ASCII 0x20).
-This feature is not supported by the "standard" Ascii85 encoding.</p>
+This feature is not supported by the “standard” Ascii85 encoding.</p>
 <p><em>adobe</em> controls whether the input sequence is in Adobe Ascii85 format
 (i.e. is framed with &lt;~ and ~&gt;).</p>
 <p><em>ignorechars</em> should be a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string
@@ -685,7 +685,7 @@ b'data to be encoded'</pre></div>
 </blockquote>
 <a id="base64-security"></a>
 <h2 id="security-considerations">Security Considerations</h2>
-<p>A new security considerations section was added to <span class="target" id="index-11"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4648.html"><strong>RFC 4648</strong></a> (section 12); it's
+<p>A new security considerations section was added to <span class="target" id="index-11"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4648.html"><strong>RFC 4648</strong></a> (section 12); it’s
 recommended to review the security section for any code deployed to production.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -694,7 +694,7 @@ recommended to review the security section for any code deployed to production.<
 <dd><p>Support module containing ASCII-to-binary and binary-to-ASCII conversions.</p>
 </dd>
 <dt><span class="target" id="index-12"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1521.html"><strong>RFC 1521</strong></a> - MIME (Multipurpose Internet Mail Extensions) Part One: Mechanisms for Specifying and Describing the Format of Internet Message Bodies</dt>
-<dd><p>Section 5.2, "Base64 Content-Transfer-Encoding," provides the definition of the
+<dd><p>Section 5.2, “Base64 Content-Transfer-Encoding,” provides the definition of the
 base64 encoding.</p>
 </dd>
 </dl>

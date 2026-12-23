@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -381,19 +381,19 @@
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
-<p>This module leverages Python's import system to provide access to <em>resources</em>
+<p>This module leverages Python’s import system to provide access to <em>resources</em>
 within <em>packages</em>.</p>
-<p>"Resources" are file-like resources associated with a module or package in
+<p>“Resources” are file-like resources associated with a module or package in
 Python. The resources may be contained directly in a package, within a
 subdirectory contained in that package, or adjacent to modules outside a
-package. Resources may be text or binary. As a result, a package's Python
+package. Resources may be text or binary. As a result, a package’s Python
 module sources (.py), compilation artifacts (pycache), and installation
 artifacts (like <a class="reference internal" href="os.path.html#py:function:os.path.isreserved"><code class="xref py function docutils literal">reserved filenames</code></a>
 in directories) are technically de-facto resources of that package.
 In practice, however, resources are primarily those non-Python artifacts
 exposed specifically by the package author.</p>
 <p>Resources can be opened or read in either binary or text mode.</p>
-<p>Resources are roughly akin to files inside directories, though it's important
+<p>Resources are roughly akin to files inside directories, though it’s important
 to keep in mind that this is just a metaphor.  Resources and packages <strong>do
 not</strong> have to exist as physical files and directories on the file system:
 for example, a package and its resources can be imported from a zip file using
@@ -427,7 +427,7 @@ subdirectories).</p>
 <p><em>anchor</em> is an optional <a class="reference internal" href="importlib.resources.html#py:class:importlib.resources.Anchor"><code class="xref py class docutils literal">Anchor</code></a>. If the anchor is a
 package, resources are resolved from that package. If a module,
 resources are resolved adjacent to that module (in the same package
-or the package root). If the anchor is omitted, the caller's module
+or the package root). If the anchor is omitted, the caller’s module
 is used.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -435,7 +435,7 @@ is used.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p><em>package</em> parameter was renamed to <em>anchor</em>. <em>anchor</em> can now
-be a non-package module and if omitted will default to the caller's
+be a non-package module and if omitted will default to the caller’s
 module. <em>package</em> is still accepted for compatibility but will raise
 a <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>. Consider passing the anchor positionally or
 using <code>importlib_resources &gt;= 5.10</code> for a compatible interface
@@ -463,7 +463,7 @@ the file system is required.</p>
 </div>
 </dd>
 </dl>
-<a id="importlib_resources_functional"></a>
+<a id="importlib-resources-functional"></a>
 <h2 id="functional-api">Functional API</h2>
 <p>A set of simplified, backwards-compatible helpers is available.
 These allow common operations in a single function call.</p>
@@ -473,7 +473,7 @@ These allow common operations in a single function call.</p>
 as in <a class="reference internal" href="importlib.resources.html#py:function:importlib.resources.files"><code class="xref py function docutils literal">files</code></a>.
 Unlike in <code>files</code>, it may not be omitted.</p>
 </li>
-<li><p><em>path_names</em> are components of a resource's path name, relative to
+<li><p><em>path_names</em> are components of a resource’s path name, relative to
 the anchor.
 For example, to get the text of resource named <code>info.txt</code>, use:</p>
 <div class="highlight hl-code"><pre>
@@ -496,7 +496,7 @@ For example, to get the text of <code>info/chapter1.txt</code>, use:</p>
 <dl class="py function">
   <dt id="py:function:importlib.resources.open_binary"><code class="sig-name">open_binary(anchor, *path_names)</code></dt>
   <dd><p>Open the named resource for binary reading.</p>
-<p>See <a href="importlib.resources.html#importlib_resources_functional">the introduction</a> for
+<p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.</p>
 <p>This function returns a <a href="#" class="broken-link"><code class="xref py class docutils literal">BinaryIO</code></a> object,
 that is, a binary stream open for reading.</p>
@@ -513,7 +513,7 @@ that is, a binary stream open for reading.</p>
   <dt id="py:function:importlib.resources.open_text"><code class="sig-name">open_text(anchor, *path_names, encoding='utf-8', errors='strict')</code></dt>
   <dd><p>Open the named resource for text reading.
 By default, the contents are read as strict UTF-8.</p>
-<p>See <a href="importlib.resources.html#importlib_resources_functional">the introduction</a> for
+<p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.
 <em>encoding</em> and <em>errors</em> have the same meaning as in built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>.</p>
 <p>For backward compatibility reasons, the <em>encoding</em> argument must be given
@@ -534,7 +534,7 @@ that is, a text stream open for reading.</p>
 <dl class="py function">
   <dt id="py:function:importlib.resources.read_binary"><code class="sig-name">read_binary(anchor, *path_names)</code></dt>
   <dd><p>Read and return the contents of the named resource as <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
-<p>See <a href="importlib.resources.html#importlib_resources_functional">the introduction</a> for
+<p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.</p>
 <p>This function is roughly equivalent to:</p>
 <div class="highlight hl-code"><pre>
@@ -549,7 +549,7 @@ details on <em>anchor</em> and <em>path_names</em>.</p>
   <dt id="py:function:importlib.resources.read_text"><code class="sig-name">read_text(anchor, *path_names, encoding='utf-8', errors='strict')</code></dt>
   <dd><p>Read and return the contents of the named resource as <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.
 By default, the contents are read as strict UTF-8.</p>
-<p>See <a href="importlib.resources.html#importlib_resources_functional">the introduction</a> for
+<p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.
 <em>encoding</em> and <em>errors</em> have the same meaning as in built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>.</p>
 <p>For backward compatibility reasons, the <em>encoding</em> argument must be given
@@ -577,7 +577,7 @@ an actual file system path; it can be used like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">resources</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">anchor</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">resource.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">fspath</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fspath</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">stat</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>See <a href="importlib.resources.html#importlib_resources_functional">the introduction</a> for
+<p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.</p>
 <p>This function is roughly equivalent to:</p>
 <div class="highlight hl-code"><pre>
@@ -593,7 +593,7 @@ details on <em>anchor</em> and <em>path_names</em>.</p>
   <dt id="py:function:importlib.resources.is_resource"><code class="sig-name">is_resource(anchor, *path_names)</code></dt>
   <dd><p>Return <code>True</code> if the named resource exists, otherwise <code>False</code>.
 This function does not consider directories to be resources.</p>
-<p>See <a href="importlib.resources.html#importlib_resources_functional">the introduction</a> for
+<p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.</p>
 <p>This function is roughly equivalent to:</p>
 <div class="highlight hl-code"><pre>
@@ -610,7 +610,7 @@ details on <em>anchor</em> and <em>path_names</em>.</p>
 The iterable returns names of resources (e.g. files) and non-resources
 (e.g. directories) as <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.
 The iterable does not recurse into subdirectories.</p>
-<p>See <a href="importlib.resources.html#importlib_resources_functional">the introduction</a> for
+<p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.</p>
 <p>This function is roughly equivalent to:</p>
 <div class="highlight hl-code"><pre>

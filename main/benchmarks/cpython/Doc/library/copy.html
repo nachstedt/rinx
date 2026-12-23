@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -426,7 +426,7 @@ from <em>changes</em>.</p>
   <dd><p>Raised for module specific errors.</p>
 </dd>
 </dl>
-<a id="shallow_vs_deep_copy"></a>
+<a id="shallow-vs-deep-copy"></a>
 <p>The difference between shallow and deep copying is only relevant for compound
 objects (objects that contain other objects, like lists or class instances):</p>
 <ul>
@@ -437,7 +437,7 @@ possible) inserts <em>references</em> into it to the objects found in the origin
 <em>copies</em> into it of the objects found in the original.</p>
 </li>
 </ul>
-<p>Two problems often exist with deep copy operations that don't exist with shallow
+<p>Two problems often exist with deep copy operations that don’t exist with shallow
 copy operations:</p>
 <ul>
 <li><p>Recursive objects (compound objects that, directly or indirectly, contain a
@@ -457,7 +457,7 @@ components copied.</p>
 </li>
 </ul>
 <p>This module does not copy types like module, method, stack trace, stack frame,
-file, socket, window, or any similar types.  It does "copy" functions and
+file, socket, window, or any similar types.  It does “copy” functions and
 classes (shallow and deeply), by returning the original object unchanged; this
 is compatible with the way these are treated by the <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module.</p>
 <p>Shallow copies of dictionaries can be made using <a class="reference internal" href="stdtypes.html#py:method:dict.copy"><code class="xref py method docutils literal">dict.copy</code></a>, and

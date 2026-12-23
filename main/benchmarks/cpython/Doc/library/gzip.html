@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -469,14 +469,14 @@ is in Unix format, i.e., seconds since 00:00:00 UTC, January 1, 1970.
 If <em>mtime</em> is omitted or <code>None</code>, the current time is used. Use <em>mtime</em> = 0
 to generate a compressed stream that does not depend on creation time.</p>
 <p>See below for the <a class="reference internal" href="gzip.html#py:attribute:gzip.GzipFile.mtime"><code class="xref py attribute docutils literal">mtime</code></a> attribute that is set when decompressing.</p>
-<p>Calling a <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> object's <code class="xref py method docutils literal">close</code> method does not close
+<p>Calling a <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> object’s <code class="xref py method docutils literal">close</code> method does not close
 <em>fileobj</em>, since you might wish to append more material after the compressed
 data.  This also allows you to pass an <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> object opened for
 writing as <em>fileobj</em>, and retrieve the resulting memory buffer using the
-<a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> object's <a class="reference internal" href="io.html#py:method:io.BytesIO.getvalue"><code class="xref py method docutils literal">getvalue</code></a> method.</p>
+<a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> object’s <a class="reference internal" href="io.html#py:method:io.BytesIO.getvalue"><code class="xref py method docutils literal">getvalue</code></a> method.</p>
 <p><a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> supports the <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> interface,
 including iteration and the :keyword:`with` statement.  Only the
-<a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a> method isn't implemented.</p>
+<a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a> method isn’t implemented.</p>
 <p><a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> also provides the following method and attribute:</p>
 <dl class="py method">
   <dt id="py:method:gzip.GzipFile.peek"><code class="sig-name">peek(n)</code></dt>
@@ -576,8 +576,8 @@ but <em>mtime</em> defaults to 0 for reproducible output.</p>
 <p>Speed is improved by compressing all data at once instead of in a
 streamed fashion. Calls with <em>mtime</em> set to <code>0</code> are delegated to
 <a class="reference internal" href="zlib.html#py:function:zlib.compress"><code class="xref py function docutils literal">zlib.compress</code></a> for better speed. In this situation the
-output may contain a gzip header "OS" byte value other than 255
-"unknown" as supplied by the underlying zlib implementation.</p>
+output may contain a gzip header “OS” byte value other than 255
+“unknown” as supplied by the underlying zlib implementation.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>

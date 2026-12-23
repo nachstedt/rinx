@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -384,13 +384,13 @@ recognized.</p>
   <dt id="py:function:locale.setlocale"><code class="sig-name">setlocale(category, locale=None)</code></dt>
   <dd><p>If <em>locale</em> is given and not <code>None</code>, <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> modifies the locale
 setting for the <em>category</em>. The available categories are listed in the data
-description below. <em>locale</em> may be a <a href="locale.html#locale_name">string</a>, or a pair,
-language code and encoding. An empty string specifies the user's
+description below. <em>locale</em> may be a <a href="locale.html#locale-name">string</a>, or a pair,
+language code and encoding. An empty string specifies the user’s
 default settings. If the modification of the locale fails, the exception
 <a class="reference internal" href="locale.html#py:exception:locale.Error"><code class="xref py exception docutils literal">Error</code></a> is raised. If successful, the new locale setting is returned.</p>
 <p>If <em>locale</em> is a pair, it is converted to a locale name using
 the locale aliasing engine.
-The language code has the same format as a <a href="locale.html#locale_name">locale name</a>,
+The language code has the same format as a <a href="locale.html#locale-name">locale name</a>,
 but without encoding and <code>@</code>-modifier.
 The language code and encoding can be <code>None</code>.</p>
 <p>If <em>locale</em> is omitted or <code>None</code>, the current setting for <em>category</em> is
@@ -400,7 +400,7 @@ start with a call of</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">LC_ALL</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>This sets the locale for all categories to the user's default setting (typically
+<p>This sets the locale for all categories to the user’s default setting (typically
 specified in the :envvar:`LANG` environment variable).  If the locale is not
 changed thereafter, using multithreading should not cause problems.</p>
 </dd>
@@ -756,8 +756,8 @@ differ from the syntax used in <a class="reference internal" href="re.html#py:mo
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.CRNCYSTR"><code class="sig-name">CRNCYSTR</code></dt>
-  <dd><p>Get the currency symbol, preceded by "-" if the symbol should appear before
-the value, "+" if the symbol should appear after the value, or "." if the
+  <dd><p>Get the currency symbol, preceded by “-” if the symbol should appear before
+the value, “+” if the symbol should appear after the value, or “.” if the
 symbol should replace the radix character.</p>
 </dd>
 </dl>
@@ -768,7 +768,7 @@ each era in a locale.</p>
 <p>Most locales do not define this value.  An example of a locale which does
 define this value is the Japanese one.  In Japan, the traditional
 representation of dates includes the name of the era corresponding to the
-then-emperor's reign.</p>
+then-emperor’s reign.</p>
 <p>Normally it should not be necessary to use this value directly. Specifying
 the <code>E</code> modifier in their format strings causes the <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>
 function to use this information.
@@ -827,11 +827,11 @@ first found to be defined will be used.  <em>envvars</em> defaults to the search
 path used in GNU gettext; it must always contain the variable name
 <code>'LANG'</code>.  The GNU gettext search path contains <code>'LC_ALL'</code>,
 <code>'LC_CTYPE'</code>, <code>'LANG'</code> and <code>'LANGUAGE'</code>, in that order.</p>
-<p>The language code has the same format as a <a href="locale.html#locale_name">locale name</a>,
+<p>The language code has the same format as a <a href="locale.html#locale-name">locale name</a>,
 but without encoding and <code>@</code>-modifier.
 The language code and encoding may be <code>None</code> if their values cannot be
 determined.
-The "C" locale is represented as <code>(None, None)</code>.</p>
+The “C” locale is represented as <code>(None, None)</code>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
 <pre class="directive-error-source">.. deprecated-removed:: 3.11 3.15</pre>
@@ -843,11 +843,11 @@ The "C" locale is represented as <code>(None, None)</code>.</p>
   <dd><p>Returns the current setting for the given locale category as a tuple containing
 the language code and encoding. <em>category</em> may be one of the <code class="xref py data docutils literal">LC_*</code>
 values except <a class="reference internal" href="locale.html#py:data:locale.LC_ALL"><code class="xref py data docutils literal">LC_ALL</code></a>.  It defaults to <a class="reference internal" href="locale.html#py:data:locale.LC_CTYPE"><code class="xref py data docutils literal">LC_CTYPE</code></a>.</p>
-<p>The language code has the same format as a <a href="locale.html#locale_name">locale name</a>,
+<p>The language code has the same format as a <a href="locale.html#locale-name">locale name</a>,
 but without encoding and <code>@</code>-modifier.
 The language code and encoding may be <code>None</code> if their values cannot be
 determined.
-The "C" locale is represented as <code>(None, None)</code>.</p>
+The “C” locale is represented as <code>(None, None)</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -945,7 +945,7 @@ with the value. If <em>international</em> is <code>True</code> (which is not the
 international currency symbol is used.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This function will not work with the 'C' locale, so you have to set a
+<p>This function will not work with the ‘C’ locale, so you have to set a
 locale via <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> first.</p>
 </div>
 </dd>
@@ -993,7 +993,7 @@ Unicode codepoints.  See <span class="target" id="index-1"></span><a class="pep 
 might be automatically coerced to <code>C.UTF-8</code> to avoid issues created by
 invalid settings in containers or incompatible settings passed over remote
 SSH connections.</p>
-<p>Python doesn't internally use locale-dependent character transformation functions
+<p>Python doesn’t internally use locale-dependent character transformation functions
 from <code>ctype.h</code>. Instead, <code>pyctype.h</code> provides locale-independent
 equivalents like <a class="reference internal" href="../c-api/conversion.html#c:macro:Py_TOLOWER"><code class="xref c macro docutils literal">Py_TOLOWER</code></a>.</p>
 </dd>
@@ -1070,10 +1070,10 @@ relatively expensive to change.  On top of that, some implementations are broken
 in such a way that frequent locale changes may cause core dumps.  This makes the
 locale somewhat painful to use correctly.</p>
 <p>Initially, when a program is started, the locale is the <code>C</code> locale, no matter
-what the user's preferred locale is.  There is one exception: the
+what the user’s preferred locale is.  There is one exception: the
 <a class="reference internal" href="locale.html#py:data:locale.LC_CTYPE"><code class="xref py data docutils literal">LC_CTYPE</code></a> category is changed at startup to set the current locale
-encoding to the user's preferred locale encoding. The program must explicitly
-say that it wants the user's preferred locale settings for other categories by
+encoding to the user’s preferred locale encoding. The program must explicitly
+say that it wants the user’s preferred locale settings for other categories by
 calling <code>setlocale(LC_ALL, '')</code>.</p>
 <p>It is generally a bad idea to call <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> in some library routine,
 since as a side effect it affects the entire program.  Saving and restoring it
@@ -1094,7 +1094,7 @@ to the character value only, while for byte strings, the conversions and
 classifications are done according to the ASCII value of the byte, and bytes
 whose high bit is set (i.e., non-ASCII bytes) are never converted or considered
 part of a character class such as letter or whitespace.</p>
-<a id="locale_name"></a>
+<a id="locale-name"></a>
 <h2 id="locale-names">Locale names</h2>
 <p>The format of the locale name is platform dependent, and the set of supported
 locales can depend on the system configuration.</p>
@@ -1108,7 +1108,7 @@ locales can depend on the system configuration.</p>
 <em>territory</em> is a two-letter country or region code from <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a>,
 <em>charset</em> is a locale encoding, and <em>modifier</em> is a script name,
 a language subtag, a sort order identifier, or other locale modifier
-(for example, "latin", "valencia", "stroke" and "euro").</p>
+(for example, “latin”, “valencia”, “stroke” and “euro”).</p>
 <p>On Windows, several formats are supported. [2]_ [3]_
 A subset of <a href="https://www.rfc-editor.org/info/bcp47">IETF BCP 47</a> tags:</p>
 <div class="directive-error">
@@ -1120,7 +1120,7 @@ A subset of <a href="https://www.rfc-editor.org/info/bcp47">IETF BCP 47</a> tags
 <p>where <em>language</em> and <em>territory</em> have the same meaning as in Posix,
 <em>script</em> is a four-letter script code from <a href="https://www.unicode.org/iso15924/">ISO 15924</a>,
 and <em>modifier</em> is a language subtag, a sort order identifier
-or custom modifier (for example, "valencia", "stroke" or "x-python").
+or custom modifier (for example, “valencia”, “stroke” or “x-python”).
 Both hyphen (<code>'-'</code>) and underscore (<code>'_'</code>) separators are supported.
 Only UTF-8 encoding is allowed for BCP 47 tags.</p>
 <p>Windows also supports locale names in the format:</p>
@@ -1129,11 +1129,11 @@ Only UTF-8 encoding is allowed for BCP 47 tags.</p>
 <pre class="directive-error-source">.. productionlist:: locale_name
    : language ["_" territory] ["." charset]</pre>
 </div>
-<p>where <em>language</em> and <em>territory</em> are full names, such as "English" and
-"United States", and <em>charset</em> is either a code page number (for example, "1252")
+<p>where <em>language</em> and <em>territory</em> are full names, such as “English” and
+“United States”, and <em>charset</em> is either a code page number (for example, “1252”)
 or UTF-8.
 Only the underscore separator is supported in this format.</p>
-<p>The "C" locale is supported on all platforms.</p>
+<p>The “C” locale is supported on all platforms.</p>
 <a id="embedding-locale"></a>
 <h2 id="for-extension-writers-and-programs-that-embed-python">For extension writers and programs that embed Python</h2>
 <p>Extension modules should never call <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a>, except to find out what
@@ -1141,7 +1141,7 @@ the current locale is.  But since the return value can only be used portably to
 restore it, that is not very useful (except perhaps to find out whether or not
 the locale is <code>C</code>).</p>
 <p>When Python code uses the <a class="reference internal" href="locale.html#py:module:locale" title="locale: Internationalization services."><code class="xref py module docutils literal">locale</code></a> module to change the locale, this also
-affects the embedding application.  If the embedding application doesn't want
+affects the embedding application.  If the embedding application doesn’t want
 this to happen, it should remove the <code class="xref py module docutils literal">_locale</code> extension module (which does
 all the work) from the table of built-in modules in the :file:`config.c` file,
 and make sure that the <code class="xref py module docutils literal">_locale</code> module is not accessible as a shared
@@ -1172,12 +1172,12 @@ library.</p>
   <dt id="py:function:locale.bind_textdomain_codeset"><code class="sig-name">bind_textdomain_codeset(domain, codeset)</code></dt>
   <dd></dd>
 </dl>
-<p>The locale module exposes the C library's gettext interface on systems that
+<p>The locale module exposes the C library’s gettext interface on systems that
 provide this interface.  It consists of the functions <a class="reference internal" href="locale.html#py:function:locale.gettext"><code class="xref py function docutils literal">gettext</code></a>,
 <a class="reference internal" href="locale.html#py:function:locale.dgettext"><code class="xref py function docutils literal">dgettext</code></a>, <a class="reference internal" href="locale.html#py:function:locale.dcgettext"><code class="xref py function docutils literal">dcgettext</code></a>, <a class="reference internal" href="locale.html#py:function:locale.textdomain"><code class="xref py function docutils literal">textdomain</code></a>, <a class="reference internal" href="locale.html#py:function:locale.bindtextdomain"><code class="xref py function docutils literal">bindtextdomain</code></a>,
 and <a class="reference internal" href="locale.html#py:function:locale.bind_textdomain_codeset"><code class="xref py function docutils literal">bind_textdomain_codeset</code></a>.  These are similar to the same functions in
-the <a class="reference internal" href="gettext.html#py:module:gettext" title="gettext: Multilingual internationalization services."><code class="xref py module docutils literal">gettext</code></a> module, but use the C library's binary format for message
-catalogs, and the C library's search algorithms for locating message catalogs.</p>
+the <a class="reference internal" href="gettext.html#py:module:gettext" title="gettext: Multilingual internationalization services."><code class="xref py module docutils literal">gettext</code></a> module, but use the C library’s binary format for message
+catalogs, and the C library’s search algorithms for locating message catalogs.</p>
 <p>Python applications should normally find no need to invoke these functions, and
 should use <a class="reference internal" href="gettext.html#py:module:gettext" title="gettext: Multilingual internationalization services."><code class="xref py module docutils literal">gettext</code></a> instead.  A known exception to this rule are
 applications that link with additional C libraries which internally invoke

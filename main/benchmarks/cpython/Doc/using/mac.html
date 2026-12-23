@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -213,7 +213,7 @@ Pre-built versions of the most recent versions of Python are available
 from a number of distributors. Much of this document describes use of
 the Pythons provided by the CPython release team for download from
 the <a href="https://www.python.org/downloads/">python.org website</a>. See
-<a href="mac.html#alternative_bundles">Alternative Distributions</a> for some other options.</p>
+<a href="mac.html#alternative-bundles">Alternative Distributions</a> for some other options.</p>
 <a id="getting-osx"></a>
 <a id="getting-and-installing-macpython"></a>
 <h2 id="using-python-for-macos-from-python-org"><span class="section-number">5.1. </span>Using Python for macOS from <code>python.org</code></h2>
@@ -337,7 +337,7 @@ the script will not be run in the usual shell environment including
 any setting of environment variables in shell profiles.
 And, as with any other script or program,
 be certain of what you are about to run.</p>
-<a id="alternative_bundles"></a>
+<a id="alternative-bundles"></a>
 <h2 id="alternative-distributions"><span class="section-number">5.2. </span>Alternative Distributions</h2>
 <p>Besides the standard <code>python.org</code> for macOS installer, there are third-party
 distributions for macOS that may include additional functionality.
@@ -372,7 +372,7 @@ other libraries, and are not maintained or supported by the core Python team.</p
 <p>The standard Python GUI toolkit is <a class="reference internal" href="../library/tkinter.html#py:module:tkinter" title="tkinter: Interface to Tcl/Tk for graphical user interfaces"><code class="xref py module docutils literal">tkinter</code></a>, based on the cross-platform
 Tk toolkit (https://www.tcl.tk). A macOS-native version of Tk is included with
 the installer.</p>
-<p><em>PyObjC</em> is a Python binding to Apple's Objective-C/Cocoa framework.
+<p><em>PyObjC</em> is a Python binding to Apple’s Objective-C/Cocoa framework.
 Information on PyObjC is available from :pypi:`pyobjc`.</p>
 <p>A number of alternative macOS GUI toolkits are available including:</p>
 <ul>
@@ -406,7 +406,7 @@ Check the release page on <code>python.org</code> for possible updated informati
 there is some additional overhead in single-threaded workloads compared
 to the regular build. Additionally, third-party packages, in particular ones
 with an <a class="reference internal" href="../glossary.html#term-extension-module"><span class="xref std std-term">extension module</span></a>, may not be ready for use in a
-free-threaded build, and will re-enable the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a>.
+free-threaded build, and will re-enable the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a>.
 Therefore, the support for free-threading
 is not installed by default. It is packaged as a separate install option,
 available by clicking the <strong>Customize</strong> button on the <strong>Installation Type</strong>
@@ -590,11 +590,11 @@ a single file or folder as a distributable artifact.</p>
 </li>
 </ul>
 <h3 id="app-store-compliance"><span class="section-number">5.5.4. </span>App Store Compliance</h3>
-<p>Apps submitted for distribution through the macOS App Store must pass Apple's
+<p>Apps submitted for distribution through the macOS App Store must pass Apple’s
 app review process. This process includes a set of automated validation rules
 that inspect the submitted application bundle for problematic code.</p>
 <p>The Python standard library contains some code that is known to violate these
-automated rules. While these violations appear to be false positives, Apple's
+automated rules. While these violations appear to be false positives, Apple’s
 review rules cannot be challenged. Therefore, it is necessary to modify the
 Python standard library for an app to pass App Store review.</p>
 <p>The Python source tree contains

@@ -118,7 +118,7 @@ rendered.</p>
 <p>A construct rinx does not know is never dropped silently. An unknown directive
 is reported as a warning and drawn as a visible error block quoting its source.
 A role rinx does not know is reported and keeps the source it was written as,
-unless the library's <code>rinx_parser.toml</code> ignores it (see
+unless the library’s <code>rinx_parser.toml</code> ignores it (see
 <a href="rules.html#parser-config">Parse configuration</a>), when it is shown as its text.</p>
 <h2 id="restructuredtext">reStructuredText</h2>
 <p>Supported:</p>
@@ -127,7 +127,22 @@ unless the library's <code>rinx_parser.toml</code> ignores it (see
 comments.</p>
 </li>
 <li><p>Inline markup: emphasis, strong, inline literals, hyperlinks (named and
-anonymous), backslash escapes, and smart quotes and dashes.</p>
+anonymous) and backslash escapes.</p>
+</li>
+<li><p>Smart typography, as in Sphinx: in prose, <code>"quotes"</code> and apostrophes become
+curly, <code>--</code> and <code>---</code> an en and an em dash, and <code>...</code> an ellipsis. Code
+and names stay as written, and a backslash keeps a single character:
+<code>\"</code>. <code>smartquotes = false</code> turns it off (see <a href="rules.html#parser-config">Parse configuration</a>).</p>
+</li>
+<li><p>Inline internal targets, which make a phrase of a sentence something to link
+to, by its text within the page and with a titled <code>:ref:</code> from any page:</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">The _<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>cache key<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> covers every input.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">A changed <span class="hl-meta hl-link hl-reference"><span class="hl-punctuation hl-definition hl-link hl-restructuredtext">`</span><span class="hl-string hl-other hl-link hl-title hl-restructuredtext">cache key</span><span class="hl-punctuation hl-definition hl-link hl-restructuredtext">`_</span></span> runs the action again; see</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>what it covers &lt;cache key&gt;<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
 </li>
 <li><p>Bullet, enumerated, definition and option lists, line blocks, block quotes,
 literal blocks and doctest blocks.</p>
@@ -137,7 +152,7 @@ literal blocks and doctest blocks.</p>
 </li>
 <li><p>Substitutions, <code>.. include::</code>, <code>.. image::</code>, <code>.. figure::</code>,
 <code>.. contents::</code> and <code>.. sectnum::</code>. Substitutions and roles every page
-shares can live in a library's <code>rst_prolog</code> or <code>rst_epilog</code> file, which
+shares can live in a library’s <code>rst_prolog</code> or <code>rst_epilog</code> file, which
 is parsed with each document (see <a href="rules.html#rules">Bazel rules</a>).</p>
 </li>
 <li><p>The <code>:code:</code> role, and roles derived from it with <code>.. role::</code>, which
@@ -168,7 +183,7 @@ gives a role as <code>role.builtin-name</code>.</p>
 </li>
 <li><p>Interpreted text: text in single backquotes with no role, read as the
 <em>default role</em>. That is <code>title-reference</code> (<code>:title-reference:</code>,
-<code>:title:</code> or <code>:t:</code>), shown as a citation, unless a library's
+<code>:title:</code> or <code>:t:</code>), shown as a citation, unless a library’s
 <code>default_role</code> or a <code>.. default-role::</code> chooses another — any role rinx
 knows. A role may also be written after the text:</p>
 <div class="highlight-rst notranslate">
@@ -184,7 +199,7 @@ argument it restores <code>title-reference</code>. A name no role answers to is
 reported as <code>default-role.unknown-role</code>.</p>
 </li>
 </ul>
-<p>Not yet supported: footnotes and citations, field lists beyond a document's
+<p>Not yet supported: footnotes and citations, field lists beyond a document’s
 leading <code>:orphan:</code>, <code>.. raw::</code>, <code>.. class::</code>, <code>.. role::</code> with a base
 other than <code>code</code>, <code>sub</code> or <code>sup</code>, <code>.. topic::</code>,
 <code>.. sidebar::</code>, <code>.. rubric::</code> and <code>.. parsed-literal::</code>.</p>
@@ -202,10 +217,10 @@ page relative to the one it is written on (<code>:doc:`../install`</code>), or f
 the Bazel workspace root with a leading <code>/</code> (<code>:doc:`/docs/install`</code>), as
 a toctree entry does.</p>
 </li>
-<li><p>The <code>:download:</code> role, which links a file and copies it into the site's
+<li><p>The <code>:download:</code> role, which links a file and copies it into the site’s
 <code>_downloads/</code> directory. The file is named as a <code>:doc:</code> target is,
 relative to the page or from the workspace root with a leading <code>/</code>, and is
-declared in the library's <code>downloads</code> attribute (see <a href="rules.html#rules">Bazel rules</a>); a URL
+declared in the library’s <code>downloads</code> attribute (see <a href="rules.html#rules">Bazel rules</a>); a URL
 is linked as written and never copied.</p>
 </li>
 <li><p>The <code>:numref:</code> role, which links a figure, table, code block or section
@@ -237,20 +252,20 @@ is not a number is reported as <code>rfc.invalid-number</code>.</p>
 <li><p>The <code>:cve:</code> and <code>:cwe:</code> roles, which link a Common Vulnerabilities and
 Exposures record and a Common Weakness Enumeration entry:
 <code>:cve:`2024-3094`</code> shows <strong>CVE 2024-3094</strong> and <code>:cwe:`787`</code> shows
-<strong>CWE 787</strong>, each listed in the general index under the registry's name.
-A <code>:cve:</code> target is the identifier's year and sequence number; anything
+<strong>CWE 787</strong>, each listed in the general index under the registry’s name.
+A <code>:cve:</code> target is the identifier’s year and sequence number; anything
 else — including the full <code>CVE-2024-3094</code>, whose prefix the link already
 adds — is reported as <code>cve.invalid-id</code>. A <code>:cwe:</code> target that is not a
 number is reported as <code>cwe.invalid-number</code>.</p>
 </li>
-<li><p>docutils' <code>:pep-reference:</code> role, <code>:pep:</code>'s plainer sibling:
+<li><p>docutils’ <code>:pep-reference:</code> role, <code>:pep:</code>’s plainer sibling:
 <code>:pep-reference:`8`</code> links <code>pep-0008</code> below the same <code>pep_base_url</code>
 and shows <em>PEP 8</em>, with no general index entry, no bold and no trailing
 slash. Its target is a number from 0 to 9999 and nothing else — no title,
 no <code>#</code> anchor; anything else is shown as written and reported as
 <code>pep-reference.invalid-number</code>.</p>
 </li>
-<li><p>docutils' <code>:rfc-reference:</code> role, <code>:rfc:</code>'s plainer sibling:
+<li><p>docutils’ <code>:rfc-reference:</code> role, <code>:rfc:</code>’s plainer sibling:
 <code>:rfc-reference:`2822#section-3`</code> links <code>rfc2822.html#section-3</code> below
 the same <code>rfc_base_url</code> and shows <em>RFC 2822</em>, with no general index entry
 and no bold. Its target is a number of at least 1 with an optional <code>#</code>
@@ -260,7 +275,7 @@ section; anything else is reported as <code>rfc-reference.invalid-number</code>.
 <code>.. versionchanged::</code> and <code>.. deprecated::</code>. As in Sphinx, text after
 the <code>::</code> starts the body — <code>.. seealso:: :pep:`634`</code> is a complete
 directive — except for the generic <code>.. admonition::</code>, whose argument is
-its title, and a version change's version, which is its first word.</p>
+its title, and a version change’s version, which is its first word.</p>
 </li>
 <li><p><code>.. code-block::</code>, <code>.. highlight::</code> and <code>.. literalinclude::</code>, all
 highlighted at build time.</p>
@@ -268,15 +283,16 @@ highlighted at build time.</p>
 <li><p><code>.. math::</code>, rendered to MathML at build time.</p>
 </li>
 <li><p><code>.. glossary::</code> and <code>.. index::</code>, whose <code>see:</code> and <code>seealso:</code>
-entries the general index lists as an unlinked "see …" or "see also …"
-under their term.</p>
+entries the general index lists as an unlinked “see …” or “see also …”
+under their term. A glossary’s terms are listed there too, each under its
+first letter or the index key written after it, as in <code>term : key</code>.</p>
 </li>
 <li><p>The <code>:index:</code> role, which indexes the place it is written and shows its
 text there: <code>:index:`interpreter`</code> is one <code>single</code> entry — commas
 included, and with <code>;</code> nesting a subentry — and a leading <code>!</code> marks it
 main without being shown. With an explicit title the target is one
 <code>.. index::</code> line, as in <code>:index:`loops &lt;pair: loop; statement&gt;`</code>. An
-entry its type cannot split is reported under the role's own codes, such as
+entry its type cannot split is reported under the role’s own codes, such as
 <code>index-role.invalid-pair</code>, and its text is still shown.</p>
 </li>
 <li><p>The doctest directives of <code>sphinx.ext.doctest</code>, executed by
@@ -284,8 +300,8 @@ entry its type cannot split is reported under the role's own codes, such as
 </li>
 <li><p>The Python domain (<code>py:function</code>, <code>py:class</code>, <code>py:method</code>,
 <code>py:module</code>, … and their roles), the C domain (<code>c:function</code>,
-<code>c:struct</code>, <code>c:macro</code>, …) and the standard domain's <code>.. program::</code> and
-<code>.. option::</code>. A module's <code>:synopsis:</code> is shown in the Python Module
+<code>c:struct</code>, <code>c:macro</code>, …) and the standard domain’s <code>.. program::</code> and
+<code>.. option::</code>. A module’s <code>:synopsis:</code> is shown in the Python Module
 Index, which a site enables with <code>domain_indices</code> (see <a href="rules.html#rules">Bazel rules</a>),
 and as the tooltip of every <code>:mod:</code> link. Every object takes
 <code>:no-index:</code> (for a second description of something documented
@@ -311,7 +327,7 @@ available. rinx has no <code>extensions =</code> setting.</p>
 </li>
 <li><p><strong>sphinx-needs:</strong> project-defined entities with <code>needtable</code>,
 <code>needflow</code>, <code>needsequence</code>, <code>needpie</code>, <code>needbar</code>, <code>needimport</code> and
-<code>needextend</code>, under their own names and rinx's. See <a href="entities.html#entities">Entities</a>.</p>
+<code>needextend</code>, under their own names and rinx’s. See <a href="entities.html#entities">Entities</a>.</p>
 </li>
 <li><p><strong>sphinxcontrib-plantuml:</strong> <code>.. uml::</code> and <code>.. plantuml::</code>, with
 <code>diagrams = True</code> on the library.</p>
@@ -325,7 +341,7 @@ hook, with <code>jinja = True</code> on the library.</p>
 <h2 id="diagnostics">Diagnostics</h2>
 <p>Every warning names its file, line and column, and carries a stable code such
 as <code>link.broken-ref</code>. A <code>.. noqa: &lt;code&gt;</code> comment silences the codes it
-names for the block that follows it; in the editor, a diagnostic's quick fix
+names for the block that follows it; in the editor, a diagnostic’s quick fix
 writes one. <a href="diagnostics.html#diagnostics">Diagnostic codes</a> lists every code.</p>
 
       

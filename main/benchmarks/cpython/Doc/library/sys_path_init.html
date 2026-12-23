@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -405,7 +405,7 @@ directory with the platform-independent Python modules is called <code>prefix</c
 The directory with the extension modules is called <code>exec_prefix</code>.</p>
 <p>The :envvar:`PYTHONHOME` environment variable may be used to set the <code>prefix</code>
 and <code>exec_prefix</code> locations. Otherwise these directories are found by using
-the Python executable as a starting point and then looking for various 'landmark'
+the Python executable as a starting point and then looking for various ‘landmark’
 files and directories. Note that any symbolic links are followed so the real
 Python executable location is used as the search starting point. The Python
 executable location is called <code>home</code>.</p>
@@ -414,7 +414,7 @@ for :file:`python{majorversion}{minorversion}.zip` (<code>python311.zip</code>).
 the zip archive is searched for in <code>home</code> and on Unix the archive is expected
 to be in :file:`lib`. Note that the expected zip archive location is added to the
 module search path even if the archive does not exist. If no archive was found,
-Python on Windows will continue the search for <code>prefix</code> by looking for :file:`Lib\os.py`.
+Python on Windows will continue the search for <code>prefix</code> by looking for :file:`Lib\\os.py`.
 Python on Unix will look for :file:`lib/python{majorversion}.{minorversion}/os.py`
 (<code>lib/python3.11/os.py</code>). On Windows <code>prefix</code> and <code>exec_prefix</code> are the same,
 however on other platforms :file:`lib/python{majorversion}.{minorversion}/lib-dynload`
@@ -453,7 +453,7 @@ base installation.</p>
 at <a class="reference internal" href="sys.html#py:data:sys.base_prefix"><code class="xref py data docutils literal">sys.base_prefix</code></a> and <a class="reference internal" href="sys.html#py:data:sys.base_exec_prefix"><code class="xref py data docutils literal">sys.base_exec_prefix</code></a>.</p>
 <p>As well as being used as a marker to identify virtual environments,
 <code>pyvenv.cfg</code> may also be used to configure the <a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> initialization.
-Please refer to <a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a>'s
+Please refer to <a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a>’s
 <a href="site.html#site-virtual-environments-configuration">virtual environments documentation</a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -461,7 +461,7 @@ Please refer to <a class="reference internal" href="site.html#py:module:site" ti
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>There are other ways how "virtual environments" could be implemented, this
+<p>There are other ways how “virtual environments” could be implemented, this
 documentation refers implementations based on the <code>pyvenv.cfg</code> mechanism,
 such as <a class="reference internal" href="venv.html#py:module:venv" title="venv: Creation of virtual environments."><code class="xref py module docutils literal">venv</code></a>. Most virtual environment implementations follow the
 model set by <a class="reference internal" href="venv.html#py:module:venv" title="venv: Creation of virtual environments."><code class="xref py module docutils literal">venv</code></a>, but there may be exotic implementations that
@@ -490,7 +490,7 @@ details are described at <a href="../c-api/init_config.html#init-path-config">Py
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p><a href="../using/windows.html#windows_finding_modules">Finding modules</a> for detailed Windows notes.</p>
+<li><p><a href="../using/windows.html#windows-finding-modules">Finding modules</a> for detailed Windows notes.</p>
 </li>
 <li><p><a href="../using/unix.html#using-on-unix">Using Python on Unix platforms</a> for Unix details.</p>
 </li>

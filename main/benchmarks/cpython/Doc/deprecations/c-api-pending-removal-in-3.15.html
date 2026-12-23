@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -121,14 +121,14 @@ Use <a href="#" class="broken-link"><code class="xref c type docutils literal">w
 Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Decode"><code class="xref c function docutils literal">PyCodec_Decode</code></a> instead.</p>
 </li>
 <li><p><code class="xref c function docutils literal">PyUnicode_AsDecodedUnicode</code>:
-Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Decode"><code class="xref c function docutils literal">PyCodec_Decode</code></a> instead; Note that some codecs (for example, "base64")
+Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Decode"><code class="xref c function docutils literal">PyCodec_Decode</code></a> instead; Note that some codecs (for example, “base64”)
 may return a type other than <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, such as <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 </li>
 <li><p><code class="xref c function docutils literal">PyUnicode_AsEncodedObject</code>:
 Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Encode"><code class="xref c function docutils literal">PyCodec_Encode</code></a> instead.</p>
 </li>
 <li><p><code class="xref c function docutils literal">PyUnicode_AsEncodedUnicode</code>:
-Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Encode"><code class="xref c function docutils literal">PyCodec_Encode</code></a> instead; Note that some codecs (for example, "base64")
+Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Encode"><code class="xref c function docutils literal">PyCodec_Encode</code></a> instead; Note that some codecs (for example, “base64”)
 may return a type other than <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, such as <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
 </li>
 <li><p>Python initialization functions, deprecated in Python 3.13:</p>
@@ -164,7 +164,7 @@ Use <a class="reference internal" href="../c-api/init_config.html#c:function:PyC
 <p>The <a href="https://github.com/python/pythoncapi-compat/">pythoncapi-compat project</a> can be used to get
 <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get</code></a> on Python 3.13 and older.</p>
 </li>
-<li><p>Functions to configure Python's initialization, deprecated in Python 3.11:</p>
+<li><p>Functions to configure Python’s initialization, deprecated in Python 3.11:</p>
 <ul>
 <li><p><code class="xref c function docutils literal">PySys_SetArgvEx()</code>:
 Set <a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a> instead.</p>

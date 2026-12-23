@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -552,8 +552,8 @@ and Tasks.</p>
 <hr />
 <p><a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">Coroutines</span></a> declared with the async/await syntax is the
 preferred way of writing asyncio applications.  For example, the following
-snippet of code prints "hello", waits 1 second,
-and then prints "world":</p>
+snippet of code prints “hello”, waits 1 second,
+and then prints “world”:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
 <span class="hl-source hl-python"></span>
@@ -573,10 +573,10 @@ be executed:</p>
 <p>To actually run a coroutine, asyncio provides the following mechanisms:</p>
 <ul>
 <li><p>The <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run</code></a> function to run the top-level
-entry point "main()" function (see the above example.)</p>
+entry point “main()” function (see the above example.)</p>
 </li>
 <li><p>Awaiting on a coroutine.  The following snippet of code will
-print "hello" after waiting for 1 second, and then print "world"
+print “hello” after waiting for 1 second, and then print “world”
 after waiting for <em>another</em> 2 seconds:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
@@ -604,7 +604,7 @@ after waiting for <em>another</em> 2 seconds:</p>
 </li>
 <li><p>The <a class="reference internal" href="asyncio-task.html#py:function:asyncio.create_task"><code class="xref py function docutils literal">asyncio.create_task</code></a> function to run coroutines
 concurrently as asyncio <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Tasks</code></a>.</p>
-<p>Let's modify the above example and run two <code>say_after</code> coroutines
+<p>Let’s modify the above example and run two <code>say_after</code> coroutines
 <em>concurrently</em>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -694,7 +694,7 @@ other coroutines:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition important">
   <p class="admonition-title">Important</p>
-<p>In this documentation the term "coroutine" can be used for
+<p>In this documentation the term “coroutine” can be used for
 two closely related concepts:</p>
 <ul>
 <li><p>a <em>coroutine function</em>: an :keyword:`async def` function;</p>
@@ -788,9 +788,9 @@ for a group of related tasks with strong safety guarantees.</p>
   <p class="admonition-title">Important</p>
 <p>Save a reference to the result of this function, to avoid
 a task disappearing mid-execution. The event loop only keeps
-weak references to tasks. A task that isn't referenced elsewhere
-may get garbage collected at any time, even before it's done.
-For reliable "fire-and-forget" background tasks, gather them in
+weak references to tasks. A task that isn’t referenced elsewhere
+may get garbage collected at any time, even before it’s done.
+For reliable “fire-and-forget” background tasks, gather them in
 a collection:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">background_tasks</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">set</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -894,7 +894,7 @@ with an exception other than <a class="reference internal" href="asyncio-excepti
 the remaining tasks in the group are cancelled.
 No further tasks can then be added to the group.
 At this point, if the body of the <code>async with</code> statement is still active
-(i.e., <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">__aexit__</code></a> hasn't been called yet),
+(i.e., <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">__aexit__</code></a> hasn’t been called yet),
 the task directly containing the <code>async with</code> statement is also cancelled.
 The resulting <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">asyncio.CancelledError</code></a> will interrupt an <code>await</code>,
 but it will not bubble out of the containing <code>async with</code> statement.</p>
@@ -921,14 +921,14 @@ is also included in the exception group.
 The same special case is made for
 <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a> and <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> as in the previous paragraph.</p>
 <p>Task groups are careful not to mix up the internal cancellation used to
-"wake up" their <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">__aexit__</code></a> with cancellation requests
+“wake up” their <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">__aexit__</code></a> with cancellation requests
 for the task in which they are running made by other parties.
 In particular, when one task group is syntactically nested in another,
 and both experience an exception in one of their child tasks simultaneously,
 the inner task group will process its exceptions, and then the outer task group
 will receive another cancellation and process its own exceptions.</p>
 <p>In the case where a task group is cancelled externally and also must
-raise an <a class="reference internal" href="exceptions.html#py:exception:ExceptionGroup"><code class="xref py exception docutils literal">ExceptionGroup</code></a>, it will call the parent task's
+raise an <a class="reference internal" href="exceptions.html#py:exception:ExceptionGroup"><code class="xref py exception docutils literal">ExceptionGroup</code></a>, it will call the parent task’s
 <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.cancel"><code class="xref py method docutils literal">cancel</code></a> method. This ensures that a
 <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">asyncio.CancelledError</code></a> will be raised at the next
 :keyword:`await`, so the cancellation is not lost.</p>
@@ -996,7 +996,7 @@ to run.</p>
 <p>Setting the delay to 0 provides an optimized path to allow other
 tasks to run. This can be used by long-running functions to avoid
 blocking the event loop for the full duration of the function call.</p>
-<a id="asyncio_example_sleep"></a>
+<a id="asyncio-example-sleep"></a>
 <p>Example of coroutine displaying the current date every second
 for 5 seconds:</p>
 <div class="highlight hl-code"><pre>
@@ -1140,7 +1140,7 @@ If the coroutine returns or raises, the task is never scheduled
 to the event loop. If the coroutine execution blocks, the task is
 scheduled to the event loop. This change may introduce behavior
 changes to existing applications. For example,
-the application's task execution order is likely to change.</p>
+the application’s task execution order is likely to change.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1259,7 +1259,7 @@ rescheduled to a different deadline and inspected.</p>
   <dd><p>An <a href="../reference/datamodel.html#async-context-managers">asynchronous context manager</a>
 for cancelling overdue coroutines.</p>
 <p><code>when</code> should be an absolute time at which the context should time out,
-as measured by the event loop's clock:</p>
+as measured by the event loop’s clock:</p>
 <ul>
 <li><p>If <code>when</code> is <code>None</code>, the timeout will never trigger.</p>
 </li>
@@ -1349,7 +1349,7 @@ wrap it in <a href="#" class="broken-link"><code class="xref py function docutil
 so the total wait time may exceed the <em>timeout</em>. If an exception
 happens during cancellation, it is propagated.</p>
 <p>If the wait is cancelled, the future <em>aw</em> is also cancelled.</p>
-<a id="asyncio_example_waitfor"></a>
+<a id="asyncio-example-waitfor"></a>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">eternity</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1403,7 +1403,7 @@ by <em>return_when</em>.</p>
 <p><em>timeout</em> (a float or int), if specified, can be used to control
 the maximum number of seconds to wait before returning.</p>
 <p>Note that this function does not raise <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a>.
-Futures or Tasks that aren't done when the timeout occurs are simply
+Futures or Tasks that aren’t done when the timeout occurs are simply
 returned in the second set.</p>
 <p><em>return_when</em> indicates when this function should return.  It must
 be one of the following constants:</p>
@@ -1491,7 +1491,7 @@ tasks with their results. Example:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">IPv4 connection established.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>During asynchronous iteration, implicitly-created tasks will be yielded for
-supplied awaitables that aren't tasks or futures.</p>
+supplied awaitables that aren’t tasks or futures.</p>
 <p>When used as a plain iterator, each iteration yields a new coroutine that
 returns the result or raises the exception of the next completed awaitable.
 This pattern is compatible with Python versions older than 3.13:</p>
@@ -1582,9 +1582,9 @@ by using <code>asyncio.to_thread()</code>, we can run it in a separate thread wi
 blocking the event loop.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Due to the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a>, <code>asyncio.to_thread()</code> can typically only be used
+<p>Due to the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a>, <code>asyncio.to_thread()</code> can typically only be used
 to make IO-bound functions non-blocking. However, for extension modules
-that release the GIL or alternative Python implementations that don't
+that release the GIL or alternative Python implementations that don’t
 have one, <code>asyncio.to_thread()</code> can also be used for CPU-bound functions.</p>
 </div>
 <div class="versionadded">
@@ -1626,7 +1626,7 @@ than the one where the event loop is running.  Example:</p>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Run something in a thread
 </span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">to_thread</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">in_thread</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>It's also possible to run the other way around.  Example:</p>
+<p>It’s also possible to run the other way around.  Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">contextlib</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">contextmanager</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">loop_in_thread</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"> </span><span class="hl-meta hl-function hl-annotation hl-return hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-return hl-python">-&gt;</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Generator</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">AbstractEventLoop</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1792,7 +1792,7 @@ is returned (or if the coroutine raised an exception, that
 exception is re-raised.)</p>
 <p>If the Task has been <em>cancelled</em>, this method raises
 a <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">CancelledError</code></a> exception.</p>
-<p>If the Task's result isn't yet available, this method raises
+<p>If the Task’s result isn’t yet available, this method raises
 an <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.InvalidStateError"><code class="xref py exception docutils literal">InvalidStateError</code></a> exception.</p>
 </dd>
 </dl>
@@ -1804,7 +1804,7 @@ is returned.  If the wrapped coroutine returned normally
 this method returns <code>None</code>.</p>
 <p>If the Task has been <em>cancelled</em>, this method raises a
 <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">CancelledError</code></a> exception.</p>
-<p>If the Task isn't <em>done</em> yet, this method raises an
+<p>If the Task isn’t <em>done</em> yet, this method raises an
 <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.InvalidStateError"><code class="xref py exception docutils literal">InvalidStateError</code></a> exception.</p>
 </dd>
 </dl>
@@ -1925,7 +1925,7 @@ to catching the exception.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>The <code>msg</code> parameter is propagated from cancelled task to its awaiter.</p>
 </div>
-<a id="asyncio_example_task_cancel"></a>
+<a id="asyncio-example-task-cancel"></a>
 <p>The following example illustrates how coroutines can intercept
 the cancellation request:</p>
 <div class="highlight hl-code"><pre>
@@ -1989,7 +1989,7 @@ calls to <a class="reference internal" href="asyncio-task.html#py:method:asyncio
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
-<p>This method is used by asyncio's internals and isn't expected to be
+<p>This method is used by asyncio’s internals and isn’t expected to be
 used by end-user code.  In particular, if a Task gets successfully
 uncancelled, this allows for elements of structured concurrency like
 <a href="asyncio-task.html#taskgroups">Task Groups</a> and <a class="reference internal" href="asyncio-task.html#py:function:asyncio.timeout"><code class="xref py function docutils literal">asyncio.timeout</code></a> to continue running,
@@ -2019,7 +2019,7 @@ the cancellation state.</p>
 <p>When this method decrements the cancellation count to zero,
 the method checks if a previous <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.cancel"><code class="xref py method docutils literal">cancel</code></a> call had arranged
 for <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">CancelledError</code></a> to be thrown into the task.
-If it hasn't been thrown yet, that arrangement will be
+If it hasn’t been thrown yet, that arrangement will be
 rescinded (by resetting the internal <code>_must_cancel</code> flag).</p>
 </dd>
 </dl>
@@ -2037,7 +2037,7 @@ still executing, <a class="reference internal" href="asyncio-task.html#py:method
 This is because this number can be lowered by calling <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.uncancel"><code class="xref py method docutils literal">uncancel</code></a>,
 which can lead to the task not being cancelled after all if the
 cancellation requests go down to zero.</p>
-<p>This method is used by asyncio's internals and isn't expected to be
+<p>This method is used by asyncio’s internals and isn’t expected to be
 used by end-user code.  See <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.uncancel"><code class="xref py method docutils literal">uncancel</code></a> for more details.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>

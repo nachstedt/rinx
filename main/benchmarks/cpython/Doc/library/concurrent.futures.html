@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -467,7 +467,7 @@ the <em>iterables</em> pauses until a result is yielded from the buffer.</p>
 </li>
 </ul>
 <p>The returned iterator raises a <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a>
-if <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> is called and the result isn't available
+if <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> is called and the result isn’t available
 after <em>timeout</em> seconds from the original call to <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.map"><code class="xref py method docutils literal">Executor.map</code></a>.
 <em>timeout</em> can be an int or a float.  If <em>timeout</em> is not specified or
 <code>None</code>, there is no limit to the wait time.</p>
@@ -506,7 +506,7 @@ value of <em>wait</em>, the entire Python program will not exit until all
 pending futures are done executing.</p>
 <p>If <em>cancel_futures</em> is <code>True</code>, this method will cancel all pending
 futures that the executor has not started running. Any futures that
-are completed or running won't be cancelled, regardless of the value
+are completed or running won’t be cancelled, regardless of the value
 of <em>cancel_futures</em>.</p>
 <p>If both <em>cancel_futures</em> and <em>wait</em> are <code>True</code>, all futures that the
 executor has started running will be completed prior to this method
@@ -667,10 +667,10 @@ and to be explicit about what data is shared between interpreters.
 This results in several benefits that help balance the extra effort,
 including true multi-core parallelism,  For example, code written
 this way can make it easier to reason about concurrency.  Another
-major benefit is that you don't have to deal with several of the
+major benefit is that you don’t have to deal with several of the
 big pain points of using threads, like race conditions.</p>
-<p>Each worker's interpreter is isolated from all the other interpreters.
-"Isolated" means each interpreter has its own runtime state and
+<p>Each worker’s interpreter is isolated from all the other interpreters.
+“Isolated” means each interpreter has its own runtime state and
 operates completely independently.  For example, if you redirect
 <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a> in one interpreter, it will not be automatically
 redirected to any other interpreter.  If you import a module in one
@@ -686,7 +686,7 @@ interpreters cannot actually share such objects or data.  Instead,
 each interpreter must have its own copy, and you will have to
 synchronize any changes between the copies manually.  Immutable
 objects and data, like the builtin singletons, strings, and tuples
-of immutable objects, don't have these limitations.</p>
+of immutable objects, don’t have these limitations.</p>
 <p>Communicating and synchronizing between interpreters is most effectively
 done using dedicated tools, like those proposed in <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0734/"><strong>PEP 734</strong></a>.  One less
 efficient alternative is to serialize with <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> and then send
@@ -698,14 +698,14 @@ the bytes over a shared <a class="reference internal" href="socket.html#py:modul
 using a pool of at most <em>max_workers</em> threads.  Each thread runs
 tasks in its own interpreter.  The worker interpreters are isolated
 from each other, which means each has its own runtime state and that
-they can't share any mutable objects or other data.  Each interpreter
+they can’t share any mutable objects or other data.  Each interpreter
 has its own <a class="reference internal" href="../glossary.html#term-global-interpreter-lock"><span class="xref std std-term">Global Interpreter Lock</span></a>,
 which means code run with this executor has true multi-core parallelism.</p>
 <p>The optional <em>initializer</em> and <em>initargs</em> arguments have the same
 meaning as for <code class="xref py class docutils literal">ThreadPoolExecutor</code>: the initializer is run
 when each worker is created, though in this case it is run in
-the worker's interpreter.  The executor serializes the <em>initializer</em>
-and <em>initargs</em> using <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> when sending them to the worker's
+the worker’s interpreter.  The executor serializes the <em>initializer</em>
+and <em>initargs</em> using <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> when sending them to the worker’s
 interpreter.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -719,7 +719,7 @@ with <a class="reference internal" href="concurrent.futures.html#py:exception:co
 except the worker serializes the callable and arguments using
 <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> when sending them to its interpreter.  The worker
 likewise serializes the return value when sending it back.</p>
-<p>When a worker's current task raises an uncaught exception, the worker
+<p>When a worker’s current task raises an uncaught exception, the worker
 always tries to preserve the exception as-is.  If that is successful
 then it also sets the <code>__cause__</code> to a corresponding
 <a class="reference internal" href="concurrent.futures.html#py:exception:concurrent.futures.interpreter.ExecutionFailed"><code class="xref py class docutils literal">ExecutionFailed</code></a>
@@ -766,9 +766,9 @@ as well as any attempt to submit more jobs to the pool.</p>
 number of tasks a single process can execute before it will exit and be
 replaced with a fresh worker process. By default <em>max_tasks_per_child</em> is
 <code>None</code> which means worker processes will live as long as the pool. When
-a max is specified, the "spawn" multiprocessing start method will be used by
+a max is specified, the “spawn” multiprocessing start method will be used by
 default in absence of a <em>mp_context</em> parameter. This feature is incompatible
-with the "fork" start method.</p>
+with the “fork” start method.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>When one of the worker processes terminates abruptly, a
@@ -906,8 +906,8 @@ running.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:concurrent.futures.Future.result"><code class="sig-name">result(timeout=None)</code></dt>
-  <dd><p>Return the value returned by the call. If the call hasn't yet completed
-then this method will wait up to <em>timeout</em> seconds.  If the call hasn't
+  <dd><p>Return the value returned by the call. If the call hasn’t yet completed
+then this method will wait up to <em>timeout</em> seconds.  If the call hasn’t
 completed in <em>timeout</em> seconds, then a
 <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a> will be raised. <em>timeout</em> can be
 an int or float.  If <em>timeout</em> is not specified or <code>None</code>, there is no
@@ -919,9 +919,9 @@ will be raised.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:concurrent.futures.Future.exception"><code class="sig-name">exception(timeout=None)</code></dt>
-  <dd><p>Return the exception raised by the call.  If the call hasn't yet
+  <dd><p>Return the exception raised by the call.  If the call hasn’t yet
 completed then this method will wait up to <em>timeout</em> seconds.  If the
-call hasn't completed in <em>timeout</em> seconds, then a
+call hasn’t completed in <em>timeout</em> seconds, then a
 <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a> will be raised.  <em>timeout</em> can be
 an int or float.  If <em>timeout</em> is not specified or <code>None</code>, there is no
 limit to the wait time.</p>
@@ -1059,7 +1059,7 @@ they complete (finished or cancelled futures). Any futures given by <em>fs</em> 
 are duplicated will be returned once. Any futures that completed before
 <a class="reference internal" href="concurrent.futures.html#py:function:concurrent.futures.as_completed"><code class="xref py function docutils literal">as_completed</code></a> is called will be yielded first.  The returned iterator
 raises a <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a> if <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a>
-is called and the result isn't available after <em>timeout</em> seconds from the
+is called and the result isn’t available after <em>timeout</em> seconds from the
 original call to <a class="reference internal" href="concurrent.futures.html#py:function:concurrent.futures.as_completed"><code class="xref py function docutils literal">as_completed</code></a>.  <em>timeout</em> can be an int or float. If
 <em>timeout</em> is not specified or <code>None</code>, there is no limit to the wait time.</p>
 </dd>
@@ -1134,7 +1134,7 @@ has failed initializing.</p>
   <dt id="py:exception:concurrent.futures.interpreter.ExecutionFailed"><em class="property">exception</em> <code class="sig-name">ExecutionFailed</code></dt>
   <dd><p>Raised from <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.InterpreterPoolExecutor"><code class="xref py class docutils literal">InterpreterPoolExecutor</code></a> when
 the given initializer fails or from
-<a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.submit"><code class="xref py method docutils literal">submit</code></a> when there's an uncaught
+<a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.submit"><code class="xref py method docutils literal">submit</code></a> when there’s an uncaught
 exception from the submitted task.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>

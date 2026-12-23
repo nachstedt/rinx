@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -354,7 +354,7 @@ unless you have the <code>SeDebugPrivilege</code> privilege enabled.</p>
 </blockquote>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Ensure you've satisfied all <a href="remote_debugging.html#permission-requirements">Permission requirements</a> before proceeding.</p>
+<p>Ensure you’ve satisfied all <a href="remote_debugging.html#permission-requirements">Permission requirements</a> before proceeding.</p>
 </div>
 <p>This section describes the low-level protocol that enables external tools to
 inject and execute a Python script within a running CPython process.</p>
@@ -449,11 +449,11 @@ the address where the Python executable or <code>libpython</code> was loaded.</p
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">base_address</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">section_offset</span></span></span></pre></div>
 <p>On Linux systems, there are two main approaches to read memory from another
 process. The first is through the <code>/proc</code> filesystem, specifically by reading from
-<code>/proc/[pid]/mem</code> which provides direct access to the process's memory. This
+<code>/proc/[pid]/mem</code> which provides direct access to the process’s memory. This
 requires appropriate permissions - either being the same user as the target
 process or having root access. The second approach is using the
 <code>process_vm_readv()</code> system call which provides a more efficient way to copy
-memory between processes. While ptrace's <code>PTRACE_PEEKTEXT</code> operation can also be
+memory between processes. While ptrace’s <code>PTRACE_PEEKTEXT</code> operation can also be
 used to read memory, it is significantly slower as it only reads one word at a
 time and requires multiple context switches between the tracer and tracee
 processes.</p>
@@ -515,9 +515,9 @@ is not affected.</p>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Step 5: Compute the PyRuntime address in memory
 </span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">base_address</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">section_offset</span></span></span></pre></div>
-<p>On macOS, accessing another process's memory requires using Mach-O specific APIs
+<p>On macOS, accessing another process’s memory requires using Mach-O specific APIs
 and file formats. The first step is obtaining a <code>task_port</code> handle via
-<code>task_for_pid()</code>, which provides access to the target process's memory space.
+<code>task_for_pid()</code>, which provides access to the target process’s memory space.
 This handle enables memory operations through APIs like
 <code>mach_vm_read_overwrite()</code>.</p>
 <p>The process memory can be examined using <code>mach_vm_region()</code> to scan through the
@@ -527,11 +527,11 @@ found, its Mach-O headers need to be parsed to locate the <code>PyRuntime</code>
 <p>The Mach-O format organizes code and data into segments and sections. The
 <code>PyRuntime</code> structure lives in a section named <code>__PyRuntime</code> within the
 <code>__DATA</code> segment. The actual runtime address calculation involves finding the
-<code>__TEXT</code> segment which serves as the binary's base address, then locating the
+<code>__TEXT</code> segment which serves as the binary’s base address, then locating the
 <code>__DATA</code> segment containing our target section. The final address is computed by
 combining the base address with the appropriate section offsets from the Mach-O
 headers.</p>
-<p>Note that accessing another process's memory on macOS typically requires
+<p>Note that accessing another process’s memory on macOS typically requires
 elevated privileges - either root access or special security entitlements
 granted to the debugging process.</p>
 <div class="directive-error">
@@ -549,7 +549,7 @@ and <a href="https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlh
 :file:`python{XY}.dll`, where <code>X</code> and <code>Y</code> are the major and minor
 version numbers of the Python version, and record its base address.</p>
 </li>
-<li><p>Locate the <code>PyRuntim</code> section. Due to the PE format's 8-character limit
+<li><p>Locate the <code>PyRuntim</code> section. Due to the PE format’s 8-character limit
 on section names (defined as <code>IMAGE_SIZEOF_SHORT_NAME</code>), the original
 name <code>PyRuntime</code> is truncated. This section contains the <code>PyRuntime</code>
 structure.</p>
@@ -587,21 +587,21 @@ address of the module.</p>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Step 4: Compute PyRuntime address in memory
 </span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">base_address</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">section_rva</span></span></span></pre></div>
-<p>On Windows, accessing another process's memory requires using the Windows API
+<p>On Windows, accessing another process’s memory requires using the Windows API
 functions like <code>CreateToolhelp32Snapshot()</code> and <code>Module32First()/Module32Next()</code>
 to enumerate loaded modules. The <code>OpenProcess()</code> function provides a handle to
-access the target process's memory space, enabling memory operations through
+access the target process’s memory space, enabling memory operations through
 <code>ReadProcessMemory()</code>.</p>
 <p>The process memory can be examined by enumerating loaded modules to find the
 Python binary or DLL. When found, its PE headers need to be parsed to locate the
 <code>PyRuntime</code> structure.</p>
 <p>The PE format organizes code and data into sections. The <code>PyRuntime</code> structure
-lives in a section named "PyRuntim" (truncated from "PyRuntime" due to PE's
+lives in a section named “PyRuntim” (truncated from “PyRuntime” due to PE’s
 8-character name limit). The actual runtime address calculation involves finding
-the module's base address from the module entry, then locating our target
+the module’s base address from the module entry, then locating our target
 section in the PE headers. The final address is computed by combining the base
-address with the section's virtual address from the PE section headers.</p>
-<p>Note that accessing another process's memory on Windows typically requires
+address with the section’s virtual address from the PE section headers.</p>
+<p>Note that accessing another process’s memory on Windows typically requires
 appropriate privileges - either administrative access or the <code>SeDebugPrivilege</code>
 privilege granted to the debugging process.</p>
 <h1 id="reading-py-debugoffsets">Reading _Py_DebugOffsets</h1>

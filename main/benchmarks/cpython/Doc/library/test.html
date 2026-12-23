@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -419,7 +419,7 @@
   <p class="admonition-title">Note</p>
 <p>The <a class="reference internal" href="test.html#py:module:test" title="test: Regression tests package containing the testing suite for Python."><code class="xref py module docutils literal">test</code></a> package is meant for internal use by Python only. It is
 documented for the benefit of the core developers of Python. Any use of
-this package outside of Python's standard library is discouraged as code
+this package outside of Python’s standard library is discouraged as code
 mentioned here can change or be removed without notice between releases of
 Python.</p>
 </div>
@@ -431,7 +431,7 @@ modules <a class="reference internal" href="test.html#py:module:test.support" ti
 <p>Each module in the <a class="reference internal" href="test.html#py:module:test" title="test: Regression tests package containing the testing suite for Python."><code class="xref py module docutils literal">test</code></a> package whose name starts with <code>test_</code> is a
 testing suite for a specific module or feature. All new tests should be written
 using the <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> or <a class="reference internal" href="doctest.html#py:module:doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py module docutils literal">doctest</code></a> module.  Some older tests are
-written using a "traditional" testing style that compares output printed to
+written using a “traditional” testing style that compares output printed to
 <code>sys.stdout</code>; this style of test is considered deprecated.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -499,7 +499,7 @@ guidelines to be followed:</p>
 <ul>
 <li><p>The testing suite should exercise all classes, functions, and constants. This
 includes not just the external API that is to be presented to the outside
-world but also "private" code.</p>
+world but also “private” code.</p>
 </li>
 <li><p>Whitebox testing (examining the code being tested when the tests are being
 written) is preferred. Blackbox testing (testing only the published user
@@ -548,7 +548,7 @@ basic test class with a class that specifies the input:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 <p>When using this pattern, remember that all classes that inherit from
 <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a> are run as tests.  The <code class="xref py class docutils literal">TestFuncAcceptsSequencesMixin</code> class in the example above
-does not have any data and so can't be run by itself, thus it does not
+does not have any data and so can’t be run by itself, thus it does not
 inherit from <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a>.</p>
 </li>
 </ul>
@@ -566,7 +566,7 @@ inherit from <a class="reference internal" href="unittest.html#py:class:unittest
   <dt id="py:module:test.regrtest"><code class="sig-name">test.regrtest</code></dt>
   <dd></dd>
 </dl>
-<p>The <a class="reference internal" href="test.html#py:module:test" title="test: Regression tests package containing the testing suite for Python."><code class="xref py module docutils literal">test</code></a> package can be run as a script to drive Python's regression
+<p>The <a class="reference internal" href="test.html#py:module:test" title="test: Regression tests package containing the testing suite for Python."><code class="xref py module docutils literal">test</code></a> package can be run as a script to drive Python’s regression
 test suite, thanks to the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> option: <strong class="program">python -m test</strong>. Under
 the hood, it uses <a class="reference internal" href="test.html#py:module:test.regrtest" title="test.regrtest: Drives the regression test suite."><code class="xref py module docutils literal">test.regrtest</code></a>; the call <strong class="program">python -m
 test.regrtest</strong> used in previous Python versions still works.  Running the
@@ -603,7 +603,7 @@ regression tests.</p>
   <dt id="py:module:test.support"><code class="sig-name">test.support</code></dt>
   <dd></dd>
 </dl>
-<p>The <a class="reference internal" href="test.html#py:module:test.support" title="test.support: Support for Python's regression test suite."><code class="xref py module docutils literal">test.support</code></a> module provides support for Python's regression
+<p>The <a class="reference internal" href="test.html#py:module:test.support" title="test.support: Support for Python's regression test suite."><code class="xref py module docutils literal">test.support</code></a> module provides support for Python’s regression
 test suite.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -615,7 +615,7 @@ without backwards compatibility concerns between releases.</p>
 <dl class="py exception">
   <dt id="py:exception:test.support.TestFailed"><em class="property">exception</em> <code class="sig-name">TestFailed</code></dt>
   <dd><p>Exception to be raised when a test fails. This is deprecated in favor of
-<a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a>-based tests and <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a>'s assertion
+<a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a>-based tests and <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a>’s assertion
 methods.</p>
 </dd>
 </dl>
@@ -697,7 +697,7 @@ failed, but skip the test instead: see
 </dl>
 <dl class="py data">
   <dt id="py:data:test.support.SHORT_TIMEOUT"><code class="sig-name">SHORT_TIMEOUT</code></dt>
-  <dd><p>Timeout in seconds to mark a test as failed if the test takes "too long".</p>
+  <dd><p>Timeout in seconds to mark a test as failed if the test takes “too long”.</p>
 <p>The timeout value depends on the regrtest <code>--timeout</code> command line option.</p>
 <p>If a test using <a class="reference internal" href="test.html#py:data:test.support.SHORT_TIMEOUT"><code class="xref py data docutils literal">SHORT_TIMEOUT</code></a> starts to fail randomly on slow
 buildbots, use <a class="reference internal" href="test.html#py:data:test.support.LONG_TIMEOUT"><code class="xref py data docutils literal">LONG_TIMEOUT</code></a> instead.</p>
@@ -709,7 +709,7 @@ buildbots, use <a class="reference internal" href="test.html#py:data:test.suppor
   <dd><p>Timeout in seconds to detect when a test hangs.</p>
 <p>It is long enough to reduce the risk of test failure on the slowest Python
 buildbots. It should not be used to mark a test as failed if the test takes
-"too long".  The timeout value depends on the regrtest <code>--timeout</code> command
+“too long”.  The timeout value depends on the regrtest <code>--timeout</code> command
 line option.</p>
 <p>Its default value is 5 minutes.</p>
 <p>See also <a class="reference internal" href="test.html#py:data:test.support.LOOPBACK_TIMEOUT"><code class="xref py data docutils literal">LOOPBACK_TIMEOUT</code></a>, <a class="reference internal" href="test.html#py:data:test.support.INTERNET_TIMEOUT"><code class="xref py data docutils literal">INTERNET_TIMEOUT</code></a> and
@@ -914,7 +914,7 @@ a minimum interval for Android systems to prevent the system from hanging.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.check_impl_detail"><code class="sig-name">check_impl_detail(**guards)</code></dt>
-  <dd><p>Use this check to guard CPython's implementation-specific tests or to
+  <dd><p>Use this check to guard CPython’s implementation-specific tests or to
 run them only on the implementations guarded by the arguments.  This
 function returns <code>True</code> or <code>False</code> depending on the host platform.
 Example usage:</p>
@@ -941,7 +941,7 @@ time the regrtest began.</p>
 <dl class="py function">
   <dt id="py:function:test.support.get_original_stdout"><code class="sig-name">get_original_stdout()</code></dt>
   <dd><p>Return the original stdout set by <a class="reference internal" href="test.html#py:function:test.support.record_original_stdout"><code class="xref py function docutils literal">record_original_stdout</code></a> or
-<code>sys.stdout</code> if it's not set.</p>
+<code>sys.stdout</code> if it’s not set.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1007,11 +1007,11 @@ exit, the garbage collector is restored to its prior state.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">swap_attr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">attr<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 <p>This will set <code>obj.attr</code> to 5 for the duration of the <code>with</code> block,
-restoring the old value at the end of the block.  If <code>attr</code> doesn't
+restoring the old value at the end of the block.  If <code>attr</code> doesn’t
 exist on <code>obj</code>, it will be created and then deleted at the end of the
 block.</p>
-<p>The old value (or <code>None</code> if it doesn't exist) will be assigned to the
-target of the "as" clause, if there is one.</p>
+<p>The old value (or <code>None</code> if it doesn’t exist) will be assigned to the
+target of the “as” clause, if there is one.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1022,11 +1022,11 @@ target of the "as" clause, if there is one.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">swap_item</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">item<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 <p>This will set <code>obj["item"]</code> to 5 for the duration of the <code>with</code> block,
-restoring the old value at the end of the block. If <code>item</code> doesn't
+restoring the old value at the end of the block. If <code>item</code> doesn’t
 exist on <code>obj</code>, it will be created and then deleted at the end of the
 block.</p>
-<p>The old value (or <code>None</code> if it doesn't exist) will be assigned to the
-target of the "as" clause, if there is one.</p>
+<p>The old value (or <code>None</code> if it doesn’t exist) will be assigned to the
+target of the “as” clause, if there is one.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1128,7 +1128,7 @@ macOS version is less than the minimum, the test is skipped.</p>
 <dl class="py function">
   <dt id="py:function:test.support.requires_gil_enabled"><code class="sig-name">@requires_gil_enabled</code></dt>
   <dd><p>Decorator for skipping tests on the free-threaded build.  If the
-<a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> is disabled, the test is skipped.</p>
+<a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> is disabled, the test is skipped.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1138,22 +1138,22 @@ macOS version is less than the minimum, the test is skipped.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.requires_zlib"><code class="sig-name">@requires_zlib</code></dt>
-  <dd><p>Decorator for skipping tests if <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> doesn't exist.</p>
+  <dd><p>Decorator for skipping tests if <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> doesn’t exist.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.requires_gzip"><code class="sig-name">@requires_gzip</code></dt>
-  <dd><p>Decorator for skipping tests if <a class="reference internal" href="gzip.html#py:module:gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py module docutils literal">gzip</code></a> doesn't exist.</p>
+  <dd><p>Decorator for skipping tests if <a class="reference internal" href="gzip.html#py:module:gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py module docutils literal">gzip</code></a> doesn’t exist.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.requires_bz2"><code class="sig-name">@requires_bz2</code></dt>
-  <dd><p>Decorator for skipping tests if <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> doesn't exist.</p>
+  <dd><p>Decorator for skipping tests if <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> doesn’t exist.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.requires_lzma"><code class="sig-name">@requires_lzma</code></dt>
-  <dd><p>Decorator for skipping tests if <a class="reference internal" href="lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> doesn't exist.</p>
+  <dd><p>Decorator for skipping tests if <a class="reference internal" href="lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> doesn’t exist.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1212,7 +1212,7 @@ each, could be decorated with <code>@bigmemtest(size=_4G, memuse=2)</code>.</p>
 <p>The <em>size</em> argument is normally passed to the decorated test method as an
 extra argument.  If <em>dry_run</em> is <code>True</code>, the value passed to the test
 method may be less than the requested value.  If <em>dry_run</em> is <code>False</code>, it
-means the test doesn't support dummy runs when <code>-M</code> is not specified.</p>
+means the test doesn’t support dummy runs when <code>-M</code> is not specified.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1291,7 +1291,7 @@ the stored object.</p>
   <dd><p>Generic implementation of the <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> <code>load_tests</code> protocol for
 use in test packages.  <em>pkg_dir</em> is the root directory of the package;
 <em>loader</em>, <em>standard_tests</em>, and <em>pattern</em> are the arguments expected by
-<code>load_tests</code>.  In simple cases, the test package's <code>__init__.py</code>
+<code>load_tests</code>.  In simple cases, the test package’s <code>__init__.py</code>
 can be the following:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span></span></span>
@@ -1306,8 +1306,8 @@ can be the following:</p>
   <dd><p>Returns the set of attributes, functions or methods of <em>ref_api</em> not
 found on <em>other_api</em>, except for a defined list of items to be
 ignored in this check specified in <em>ignore</em>.</p>
-<p>By default this skips private attributes beginning with '_' but
-includes all magic methods, i.e. those starting and ending in '__'.</p>
+<p>By default this skips private attributes beginning with ‘_’ but
+includes all magic methods, i.e. those starting and ending in ‘__’.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -1343,15 +1343,15 @@ missing.</p>
 <dl class="py function">
   <dt id="py:function:test.support.check__all__"><code class="sig-name">check__all__(test_case, module, name_of_module=None, extra=(), not_exported=())</code></dt>
   <dd><p>Assert that the <code>__all__</code> variable of <em>module</em> contains all public names.</p>
-<p>The module's public names (its API) are detected automatically
+<p>The module’s public names (its API) are detected automatically
 based on whether they match the public name convention and were defined in
 <em>module</em>.</p>
 <p>The <em>name_of_module</em> argument can specify (as a string or tuple thereof) what
 module(s) an API could be defined in order to be detected as a public
 API. One case for this is when <em>module</em> imports part of its public API from
 other modules, possibly a C backend (like <code>csv</code> and its <code>_csv</code>).</p>
-<p>The <em>extra</em> argument can be a set of names that wouldn't otherwise be automatically
-detected as "public", like objects without a proper <a class="reference internal" href="stdtypes.html#py:attribute:definition.__module__"><code class="xref py attribute docutils literal">__module__</code></a>
+<p>The <em>extra</em> argument can be a set of names that wouldn’t otherwise be automatically
+detected as “public”, like objects without a proper <a class="reference internal" href="stdtypes.html#py:attribute:definition.__module__"><code class="xref py attribute docutils literal">__module__</code></a>
 attribute. If provided, it will be added to the automatically detected ones.</p>
 <p>The <em>not_exported</em> argument can be a set of names that must not be treated
 as part of the public API even though their names indicate otherwise.</p>
@@ -1417,7 +1417,7 @@ are expected to crash a subprocess.</p>
 <p>On Windows, it disables Windows Error Reporting dialogs using
 <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/ms680621.aspx">SetErrorMode</a>.</p>
 <p>On UNIX, <a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">resource.setrlimit</code></a> is used to set
-<a class="reference internal" href="resource.html#py:data:resource.RLIMIT_CORE"><code class="xref py data docutils literal">resource.RLIMIT_CORE</code></a>'s soft limit to 0 to prevent coredump file
+<a class="reference internal" href="resource.html#py:data:resource.RLIMIT_CORE"><code class="xref py data docutils literal">resource.RLIMIT_CORE</code></a>’s soft limit to 0 to prevent coredump file
 creation.</p>
 <p>On both platforms, the old value is restored by <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a>.</p>
 </dd>
@@ -1484,7 +1484,7 @@ duration of the test.
 Which one to use depends on whether the calling code is creating a Python
 socket, or if an unused port needs to be provided in a constructor
 or passed to an external program (i.e. the <code>-accept</code> argument to
-openssl's s_server mode).  Always prefer <a class="reference internal" href="test.html#py:function:test.support.socket_helper.bind_port"><code class="xref py function docutils literal">bind_port</code></a> over
+openssl’s s_server mode).  Always prefer <a class="reference internal" href="test.html#py:function:test.support.socket_helper.bind_port"><code class="xref py function docutils literal">bind_port</code></a> over
 <a class="reference internal" href="test.html#py:function:test.support.socket_helper.find_unused_port"><code class="xref py function docutils literal">find_unused_port</code></a> where possible.  Using a hard coded port is
 discouraged since it can make multiple instances of the test impossible to
 run simultaneously, which is a problem for buildbots.</p>
@@ -1532,7 +1532,7 @@ exceptions.</p>
   <dt id="py:module:test.support.script_helper"><code class="sig-name">test.support.script_helper</code></dt>
   <dd></dd>
 </dl>
-<p>The <a class="reference internal" href="test.html#py:module:test.support.script_helper" title="test.support.script_helper: Support for Python's script execution tests."><code class="xref py module docutils literal">test.support.script_helper</code></a> module provides support for Python's
+<p>The <a class="reference internal" href="test.html#py:module:test.support.script_helper" title="test.support.script_helper: Support for Python's script execution tests."><code class="xref py module docutils literal">test.support.script_helper</code></a> module provides support for Python’s
 script execution tests.</p>
 <dl class="py function">
   <dt id="py:function:test.support.script_helper.interpreter_requires_environment"><code class="sig-name">interpreter_requires_environment()</code></dt>
@@ -1543,7 +1543,7 @@ that need to use an <code>assert_python*()</code> function to launch an isolated
 mode (<code>-I</code>) or no environment mode (<code>-E</code>) sub-interpreter process.</p>
 <p>A normal build &amp; test does not run into this situation but it can happen
 when trying to run the standard library test suite from an interpreter that
-doesn't have an obvious home with Python's current home finding logic.</p>
+doesn’t have an obvious home with Python’s current home finding logic.</p>
 <p>Setting :envvar:`PYTHONHOME` is one way to get most of the testsuite to run
 in that situation.  :envvar:`PYTHONPATH` or :envvar:`PYTHONUSERSITE` are
 other common environment variables that might impact whether or not the
@@ -1783,20 +1783,20 @@ temporary file that is created should be closed and unlinked (removed).</p>
   <dd><p>Set to a filename containing the <a class="reference internal" href="test.html#py:data:test.support.os_helper.FS_NONASCII"><code class="xref py data docutils literal">FS_NONASCII</code></a> character, if it exists.
 This guarantees that if the filename exists, it can be encoded and decoded
 with the default filesystem encoding. This allows tests that require a
-non-ASCII filename to be easily skipped on platforms where they can't work.</p>
+non-ASCII filename to be easily skipped on platforms where they can’t work.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:test.support.os_helper.TESTFN_UNENCODABLE"><code class="sig-name">TESTFN_UNENCODABLE</code></dt>
   <dd><p>Set to a filename (str type) that should not be able to be encoded by file
-system encoding in strict mode.  It may be <code>None</code> if it's not possible to
+system encoding in strict mode.  It may be <code>None</code> if it’s not possible to
 generate such a filename.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:test.support.os_helper.TESTFN_UNDECODABLE"><code class="sig-name">TESTFN_UNDECODABLE</code></dt>
   <dd><p>Set to a filename (bytes type) that should not be able to be decoded by
-file system encoding in strict mode.  It may be <code>None</code> if it's not
+file system encoding in strict mode.  It may be <code>None</code> if it’s not
 possible to generate such a filename.</p>
 </dd>
 </dl>
@@ -2121,7 +2121,7 @@ set <em>quiet</em> to <code>True</code>.</p>
 <p>In this case all warnings are caught and no errors are raised.</p>
 <p>On entry to the context manager, a <a href="#" class="broken-link"><code class="xref py class docutils literal">WarningRecorder</code></a> instance is
 returned. The underlying warnings list from
-<a href="#" class="broken-link"><code class="xref py function docutils literal">catch_warnings</code></a> is available via the recorder object's
+<a href="#" class="broken-link"><code class="xref py function docutils literal">catch_warnings</code></a> is available via the recorder object’s
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">warnings</code></a> attribute.  As a convenience, the attributes of the object
 representing the most recent warning can also be accessed directly through
 the recorder object (see example below).  If no warning has been raised,

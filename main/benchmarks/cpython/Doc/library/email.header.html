@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -489,11 +489,11 @@ initial header value is not set.  You can later append to the header with
 argument to the <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> method.  It also sets the default character set
 for all subsequent <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> calls that omit the <em>charset</em> argument.  If
 <em>charset</em> is not provided in the constructor (the default), the <code>us-ascii</code>
-character set is used both as <em>s</em>'s initial charset and as the default for
+character set is used both as <em>s</em>’s initial charset and as the default for
 subsequent <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> calls.</p>
 <p>The maximum line length can be specified explicitly via <em>maxlinelen</em>.  For
 splitting the first line to a shorter value (to account for the field header
-which isn't included in <em>s</em>, e.g. :mailheader:`Subject`) pass in the name of the
+which isn’t included in <em>s</em>, e.g. :mailheader:`Subject`) pass in the name of the
 field in <em>header_name</em>.  The default <em>maxlinelen</em> is 78, and the default value
 for <em>header_name</em> is <code>None</code>, meaning it is not taken into account for the
 first line of a long, split header.</p>
@@ -531,14 +531,14 @@ long lines and encapsulating non-ASCII parts in base64 or quoted-printable
 encodings.</p>
 <p>Optional <em>splitchars</em> is a string containing characters which should be
 given extra weight by the splitting algorithm during normal header
-wrapping.  This is in very rough support of :RFC:`2822`'s 'higher level
-syntactic breaks':  split points preceded by a splitchar are preferred
+wrapping.  This is in very rough support of <span class="target" id="index-12"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2822.html"><strong>RFC 2822</strong></a>'s ‘higher level
+syntactic breaks’:  split points preceded by a splitchar are preferred
 during line splitting, with the characters preferred in the order in
 which they appear in the string.  Space and tab may be included in the
 string to indicate whether preference should be given to one over the
 other as a split point when other split chars do not appear in the line
-being split.  Splitchars does not affect :RFC:`2047` encoded lines.</p>
-<p><em>maxlinelen</em>, if given, overrides the instance's value for the maximum
+being split.  Splitchars does not affect <span class="target" id="index-13"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2047.html"><strong>RFC 2047</strong></a> encoded lines.</p>
+<p><em>maxlinelen</em>, if given, overrides the instance’s value for the maximum
 line length.</p>
 <p><em>linesep</em> specifies the characters used to separate the lines of the
 folded header.  It defaults to the most useful value for Python

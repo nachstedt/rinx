@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -433,7 +433,7 @@ can then log the event, raise an exception to abort the operation,
 or terminate the process entirely.</p>
 <p>Note that audit hooks are primarily for collecting information about internal
 or otherwise unobservable actions, whether by Python or libraries written in
-Python. They are not suitable for implementing a "sandbox". In particular,
+Python. They are not suitable for implementing a “sandbox”. In particular,
 malicious code can trivially disable or bypass hooks added using this
 function. At a minimum, any security-sensitive hooks must be added using the
 C API <a class="reference internal" href="../c-api/sys.html#c:function:PySys_AddAuditHook"><code class="xref c function docutils literal">PySys_AddAuditHook</code></a> before initialising the runtime, and any
@@ -483,7 +483,7 @@ command line, see the <a class="reference internal" href="fileinput.html#py:modu
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>On Unix, command line arguments are passed by bytes from OS.  Python decodes
-them with filesystem encoding and "surrogateescape" error handler.
+them with filesystem encoding and “surrogateescape” error handler.
 When you need original bytes, you can get it by
 <code>[os.fsencode(arg) for arg in sys.argv]</code>.</p>
 </div>
@@ -598,14 +598,14 @@ release unnecessary references and memory blocks when hunting for leaks.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:sys._current_frames"><code class="sig-name">_current_frames()</code></dt>
-  <dd><p>Return a dictionary mapping each thread's identifier to the topmost stack frame
+  <dd><p>Return a dictionary mapping each thread’s identifier to the topmost stack frame
 currently active in that thread at the time the function is called. Note that
 functions in the <a class="reference internal" href="traceback.html#py:module:traceback" title="traceback: Print or retrieve a stack traceback."><code class="xref py module docutils literal">traceback</code></a> module can build the call stack given such a
 frame.</p>
 <p>This is most useful for debugging deadlock:  this function does not require the
-deadlocked threads' cooperation, and such threads' call stacks are frozen for as
+deadlocked threads’ cooperation, and such threads’ call stacks are frozen for as
 long as they remain deadlocked.  The frame returned for a non-deadlocked thread
-may bear no relationship to that thread's current activity by the time calling
+may bear no relationship to that thread’s current activity by the time calling
 code examines the frame.</p>
 <p>This function should be used for internal and specialized purposes only.</p>
 <div class="directive-error">
@@ -616,7 +616,7 @@ code examines the frame.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:sys._current_exceptions"><code class="sig-name">_current_exceptions()</code></dt>
-  <dd><p>Return a dictionary mapping each thread's identifier to the topmost exception
+  <dd><p>Return a dictionary mapping each thread’s identifier to the topmost exception
 currently active in that thread at the time the function is called.
 If a thread is not currently handling an exception, it is not included in
 the result dictionary.</p>
@@ -648,7 +648,7 @@ its <code>*args</code> and <code>**kws</code> straight through.  Whatever
 :envvar:`PYTHONBREAKPOINT`.  If that is set to <code>"0"</code> then this function
 returns immediately; i.e. it is a no-op.  If the environment variable is
 not set, or is set to the empty string, <code>pdb.set_trace()</code> is called.
-Otherwise this variable should name a function to run, using Python's
+Otherwise this variable should name a function to run, using Python’s
 dotted-import nomenclature, e.g. <code>package.subpackage.module.function</code>.
 In this case, <code>package.subpackage.module</code> would be imported and the
 resulting module must have a callable named <code>function()</code>.  This is run,
@@ -667,7 +667,7 @@ breakpoint is ignored.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:sys._debugmallocstats"><code class="sig-name">_debugmallocstats()</code></dt>
-  <dd><p>Print low-level information to stderr about the state of CPython's memory
+  <dd><p>Print low-level information to stderr about the state of CPython’s memory
 allocator.</p>
 <p>If Python is <a href="../using/configure.html#debug-build">built in debug mode</a> (<a class="reference internal" href="../using/configure.html#std:cmdoption:--with-pydebug"><code class="xref std cmdoption docutils literal">configure
 --with-pydebug option</code></a>), it also performs some expensive
@@ -731,7 +731,7 @@ customized by assigning another one-argument function to <code>sys.displayhook</
 </dl>
 <dl class="py data">
   <dt id="py:data:sys.dont_write_bytecode"><code class="sig-name">dont_write_bytecode</code></dt>
-  <dd><p>If this is true, Python won't try to write <code>.pyc</code> files on the
+  <dd><p>If this is true, Python won’t try to write <code>.pyc</code> files on the
 import of source modules.  This value is initially set to <code>True</code> or
 <code>False</code> depending on the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-B"><code class="xref std cmdoption docutils literal">-B</code></a> command line option and the
 :envvar:`PYTHONDONTWRITEBYTECODE` environment variable, but you can set it
@@ -914,8 +914,8 @@ or <code>None</code>.</p>
   <dd><p>Raise a <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception, signaling an intention to exit the interpreter.</p>
 <p>The optional argument <em>arg</em> can be an integer giving the exit status
 (defaulting to zero), or another type of object.  If it is an integer, zero
-is considered "successful termination" and any nonzero value is considered
-"abnormal termination" by shells and the like.  Most systems require it to be
+is considered “successful termination” and any nonzero value is considered
+“abnormal termination” by shells and the like.  Most systems require it to be
 in the range 0–127, and produce undefined results otherwise.  Some systems
 have a convention for assigning specific meanings to specific exit codes, but
 these are generally underdeveloped; Unix programs generally use 2 for command
@@ -924,7 +924,7 @@ object is passed, <code>None</code> is equivalent to passing zero, and any other
 object is printed to <a class="reference internal" href="sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">stderr</code></a> and results in an exit code of 1.  In
 particular, <code>sys.exit("some error message")</code> is a quick way to exit a
 program when an error occurs.</p>
-<p>Since <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">exit</code></a> ultimately "only" raises an exception, it will only exit
+<p>Since <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">exit</code></a> ultimately “only” raises an exception, it will only exit
 the process when called from the main thread, and the exception is not
 intercepted. Cleanup actions specified by finally clauses of :keyword:`try` statements
 are honored, and it is possible to intercept the exit attempt at an outer level.</p>
@@ -1094,7 +1094,7 @@ attributes are read only.</p>
 </dl>
 </td>
 <td><p><a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X int_max_str_digits</code></a>
-(<a href="stdtypes.html#int_max_str_digits">integer string conversion length limitation</a>)</p>
+(<a href="stdtypes.html#int-max-str-digits">integer string conversion length limitation</a>)</p>
 </td>
 </tr>
 <tr>
@@ -1190,11 +1190,11 @@ Mode</a> and the <code>utf8_mode</code> attribute for the new  <a class="referen
   <dd><p>A <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> holding information about the float type. It
 contains low level information about the precision and internal
 representation.  The values correspond to the various floating-point
-constants defined in the standard header file :file:`float.h` for the 'C'
+constants defined in the standard header file :file:`float.h` for the ‘C’
 programming language; see section 5.2.4.2.2 of the 1999 ISO/IEC C standard
-[C99]_, 'Characteristics of floating types', for details.</p>
+[C99]_, ‘Characteristics of floating types’, for details.</p>
 <table class="list-table">
-<caption>Attributes of the :data:`!float_info` :term:`named tuple`</caption>
+<caption>Attributes of the <code class="xref py data docutils literal">float_info</code> <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a></caption>
 <thead>
 <tr>
 <th><p>attribute</p>
@@ -1369,7 +1369,7 @@ value:</p>
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">3.14159265358979<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>But for strings with more than <a class="reference internal" href="sys.html#py:attribute:sys.float_info.dig"><code class="xref py attribute docutils literal">sys.float_info.dig</code></a> significant digits,
-this isn't always true:</p>
+this isn’t always true:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">9876543211234567<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span>    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 16 significant digits is too many!
 </span></span>
@@ -1396,7 +1396,7 @@ versions of Python prior to 3.1.</p>
   <dt id="py:function:sys.getallocatedblocks"><code class="sig-name">getallocatedblocks()</code></dt>
   <dd><p>Return the number of memory blocks currently allocated by the interpreter,
 regardless of their size.  This function is mainly useful for tracking
-and debugging memory leaks.  Because of the interpreter's internal
+and debugging memory leaks.  Because of the interpreter’s internal
 caches, the result can vary from call to call; you may have to call
 <a class="reference internal" href="sys.html#py:function:sys._clear_internal_caches"><code class="xref py function docutils literal">_clear_internal_caches</code></a> and <a class="reference internal" href="gc.html#py:function:gc.collect"><code class="xref py function docutils literal">gc.collect</code></a> to get more
 predictable results.</p>
@@ -1456,7 +1456,7 @@ filenames. The filesystem error handler is returned from
 <p>For best compatibility, str should be used for filenames in all cases,
 although representing filenames as bytes is also supported. Functions
 accepting or returning filenames should support either str or bytes and
-internally convert to the system's preferred representation.</p>
+internally convert to the system’s preferred representation.</p>
 <p><a class="reference internal" href="os.html#py:function:os.fsencode"><code class="xref py function docutils literal">os.fsencode</code></a> and <a class="reference internal" href="os.html#py:function:os.fsdecode"><code class="xref py function docutils literal">os.fsdecode</code></a> should be used to ensure that
 the correct encoding and errors mode are used.</p>
 <p>The <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a> are configured at Python
@@ -1497,7 +1497,7 @@ startup by the <a class="reference internal" href="../c-api/init_config.html#c:f
 </dl>
 <dl class="py function">
   <dt id="py:function:sys.get_int_max_str_digits"><code class="sig-name">get_int_max_str_digits()</code></dt>
-  <dd><p>Returns the current value for the <a href="stdtypes.html#int_max_str_digits">integer string conversion length
+  <dd><p>Returns the current value for the <a href="stdtypes.html#int-max-str-digits">integer string conversion length
 limitation</a>. See also <a class="reference internal" href="sys.html#py:function:sys.set_int_max_str_digits"><code class="xref py function docutils literal">set_int_max_str_digits</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -1546,7 +1546,7 @@ specific.</p>
 accounted for, not the memory consumption of objects it refers to.</p>
 <p>If given, <em>default</em> will be returned if the object does not provide means to
 retrieve the size.  Otherwise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> will be raised.</p>
-<p><a class="reference internal" href="sys.html#py:function:sys.getsizeof"><code class="xref py function docutils literal">getsizeof</code></a> calls the object's <code>__sizeof__</code> method and adds an
+<p><a class="reference internal" href="sys.html#py:function:sys.getsizeof"><code class="xref py function docutils literal">getsizeof</code></a> calls the object’s <code>__sizeof__</code> method and adds an
 additional garbage collector overhead if the object is managed by the garbage
 collector.</p>
 <p>See <a href="https://code.activestate.com/recipes/577504-compute-memory-footprint-of-an-object-and-its-cont/">recursive sizeof recipe</a>
@@ -1556,7 +1556,7 @@ containers and all their contents.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:sys.getswitchinterval"><code class="sig-name">getswitchinterval()</code></dt>
-  <dd><p>Return the interpreter's "thread switch interval" in seconds; see
+  <dd><p>Return the interpreter’s “thread switch interval” in seconds; see
 <a class="reference internal" href="sys.html#py:function:sys.setswitchinterval"><code class="xref py function docutils literal">setswitchinterval</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1847,7 +1847,7 @@ human-friendly encoding of the same information.</p>
   <dd><p>An object containing information about the implementation of the
 currently running Python interpreter.  The following attributes are
 required to exist in all Python implementations.</p>
-<p><em>name</em> is the implementation's identifier, e.g. <code>'cpython'</code>.  The actual
+<p><em>name</em> is the implementation’s identifier, e.g. <code>'cpython'</code>.  The actual
 string is defined by the Python implementation, but it is guaranteed to be
 lower case.</p>
 <p><em>version</em> is a named tuple, in the same format as
@@ -1863,7 +1863,7 @@ are the same value, since it is the reference implementation.</p>
 <a class="reference internal" href="sys.html#py:data:sys.hexversion"><code class="xref py data docutils literal">sys.hexversion</code></a>.</p>
 <p><em>cache_tag</em> is the tag used by the import machinery in the filenames of
 cached modules.  By convention, it would be a composite of the
-implementation's name and version, like <code>'cpython-33'</code>.  However, a
+implementation’s name and version, like <code>'cpython-33'</code>.  However, a
 Python implementation may use some other value if appropriate.  If
 <code>cache_tag</code> is set to <code>None</code>, it indicates that module caching should
 be disabled.</p>
@@ -1897,7 +1897,7 @@ process. See <span class="target" id="index-17"></span><a class="pep reference e
 </dl>
 <dl class="py data">
   <dt id="py:data:sys.int_info"><code class="sig-name">int_info</code></dt>
-  <dd><p>A <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> that holds information about Python's internal
+  <dd><p>A <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> that holds information about Python’s internal
 representation of integers.  The attributes are read only.</p>
 <dl class="py attribute">
   <dt id="py:attribute:sys.int_info.bits_per_digit"><code class="sig-name">int_info.bits_per_digit</code></dt>
@@ -1953,7 +1953,7 @@ read, so that you can set this hook there.  The <a class="reference internal" hr
 </dl>
 <dl class="py function">
   <dt id="py:function:sys.intern"><code class="sig-name">intern(string)</code></dt>
-  <dd><p>Enter <em>string</em> in the table of "interned" strings and return the interned string
+  <dd><p>Enter <em>string</em> in the table of “interned” strings and return the interned string
 – which is <em>string</em> itself or a copy. Interning strings is useful to gain a
 little performance on dictionary lookup – if the keys in a dictionary are
 interned, and the lookup key is interned, the key comparisons (after hashing)
@@ -1966,7 +1966,7 @@ return value of <a class="reference internal" href="sys.html#py:function:sys.int
 </dl>
 <dl class="py function">
   <dt id="py:function:sys._is_gil_enabled"><code class="sig-name">_is_gil_enabled()</code></dt>
-  <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> is enabled and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if
+  <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> is enabled and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if
 it is disabled.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -2092,7 +2092,7 @@ and vice versa for mortal objects.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:sys._is_interned"><code class="sig-name">_is_interned(string)</code></dt>
-  <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the given string is "interned", <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
+  <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the given string is “interned”, <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
 otherwise.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -2117,7 +2117,7 @@ from <a class="reference internal" href="sys.html#py:function:sys.exc_info"><cod
 <dl class="py data">
   <dt id="py:data:sys.maxsize"><code class="sig-name">maxsize</code></dt>
   <dd><p>An integer giving the maximum value a variable of type <a class="reference internal" href="../c-api/intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> can
-take.  It's usually <code>2**31 - 1</code> on a 32-bit platform and <code>2**63 - 1</code> on a
+take.  It’s usually <code>2**31 - 1</code> on a 32-bit platform and <code>2**63 - 1</code> on a
 64-bit platform.</p>
 </dd>
 </dl>
@@ -2138,10 +2138,10 @@ whether Unicode characters were stored as UCS-2 or UCS-4.</p>
   <dd><p>A list of <a class="reference internal" href="../glossary.html#term-meta-path-finder"><span class="xref std std-term">meta path finder</span></a> objects that have their
 <a class="reference internal" href="importlib.html#py:method:importlib.abc.MetaPathFinder.find_spec"><code class="xref py method docutils literal">find_spec</code></a> methods called to see if one
 of the objects can find the module to be imported. By default, it holds entries
-that implement Python's default import semantics. The
+that implement Python’s default import semantics. The
 <a class="reference internal" href="importlib.html#py:method:importlib.abc.MetaPathFinder.find_spec"><code class="xref py method docutils literal">find_spec</code></a> method is called with at
 least the absolute name of the module being imported. If the module to be
-imported is contained in a package, then the parent package's
+imported is contained in a package, then the parent package’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">__path__</code></a>
 attribute is passed in as a second argument. The method returns a
 <a class="reference internal" href="../glossary.html#term-module-spec"><span class="xref std std-term">module spec</span></a>, or <code>None</code> if the module cannot be found.</p>
@@ -2167,7 +2167,7 @@ instances of.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>Removed the fallback that looked for a <code class="xref py method docutils literal">find_module</code> method
-if a <a class="reference internal" href="sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">meta_path</code></a> entry didn't have a
+if a <a class="reference internal" href="sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">meta_path</code></a> entry didn’t have a
 <a class="reference internal" href="importlib.html#py:method:importlib.abc.MetaPathFinder.find_spec"><code class="xref py method docutils literal">find_spec</code></a> method.</p>
 </div>
 </dd>
@@ -2189,7 +2189,7 @@ other threads.</p>
   <dd><p>The list of the original command line arguments passed to the Python
 executable.</p>
 <p>The elements of <a class="reference internal" href="sys.html#py:data:sys.orig_argv"><code class="xref py data docutils literal">sys.orig_argv</code></a> are the arguments to the Python interpreter,
-while the elements of <a class="reference internal" href="sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> are the arguments to the user's program.
+while the elements of <a class="reference internal" href="sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> are the arguments to the user’s program.
 Arguments consumed by the interpreter itself will be present in <a class="reference internal" href="sys.html#py:data:sys.orig_argv"><code class="xref py data docutils literal">sys.orig_argv</code></a>
 and missing from <a class="reference internal" href="sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a>.</p>
 <div class="versionadded">
@@ -2210,8 +2210,8 @@ of :envvar:`PYTHONPATH`):</p>
 <li><p><code>python -m module</code> command line: prepend the current working
 directory.</p>
 </li>
-<li><p><code>python script.py</code> command line: prepend the script's directory.
-If it's a symbolic link, resolve symbolic links.</p>
+<li><p><code>python script.py</code> command line: prepend the script’s directory.
+If it’s a symbolic link, resolve symbolic links.</p>
 </li>
 <li><p><code>python -c code</code> and <code>python</code> (REPL) command lines: prepend an empty
 string, which means the current working directory.</p>
@@ -2335,12 +2335,12 @@ recommended to use the following idiom:</p>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> SunOS-specific code here...</span></span></pre></div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>On Linux, <a class="reference internal" href="sys.html#py:data:sys.platform"><code class="xref py data docutils literal">sys.platform</code></a> doesn't contain the major version anymore.
+<p>On Linux, <a class="reference internal" href="sys.html#py:data:sys.platform"><code class="xref py data docutils literal">sys.platform</code></a> doesn’t contain the major version anymore.
 It is always <code>'linux'</code>, instead of <code>'linux2'</code> or <code>'linux3'</code>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>On AIX, <a class="reference internal" href="sys.html#py:data:sys.platform"><code class="xref py data docutils literal">sys.platform</code></a> doesn't contain the major version anymore.
+<p>On AIX, <a class="reference internal" href="sys.html#py:data:sys.platform"><code class="xref py data docutils literal">sys.platform</code></a> doesn’t contain the major version anymore.
 It is always <code>'aix'</code>, instead of <code>'aix5'</code> or <code>'aix7'</code>.</p>
 </div>
 <div class="versionchanged">
@@ -2350,7 +2350,7 @@ It is always <code>'aix'</code>, instead of <code>'aix5'</code> or <code>'aix7'<
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>On FreeBSD, <a class="reference internal" href="sys.html#py:data:sys.platform"><code class="xref py data docutils literal">sys.platform</code></a> doesn't contain the major version anymore.
+<p>On FreeBSD, <a class="reference internal" href="sys.html#py:data:sys.platform"><code class="xref py data docutils literal">sys.platform</code></a> doesn’t contain the major version anymore.
 It is always <code>'freebsd'</code>, instead of <code>'freebsd13'</code> or <code>'freebsd14'</code>.</p>
 </div>
 <div class="admonition seealso">
@@ -2358,7 +2358,7 @@ It is always <code>'freebsd'</code>, instead of <code>'freebsd13'</code> or <cod
 <p><a class="reference internal" href="os.html#py:data:os.name"><code class="xref py data docutils literal">os.name</code></a> has a coarser granularity.  <a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname</code></a> gives
 system-dependent version information.</p>
 <p>The <a class="reference internal" href="platform.html#py:module:platform" title="platform: Retrieves as much platform identifying data as possible."><code class="xref py module docutils literal">platform</code></a> module provides detailed checks for the
-system's identity.</p>
+system’s identity.</p>
 </div>
 </dd>
 </dl>
@@ -2395,7 +2395,7 @@ C extension modules of third-party packages</p>
 independent Python files are installed; on Unix, the default is
 :file:`/usr/local`. This can be set at build time with the <a class="reference internal" href="../using/configure.html#std:cmdoption:--prefix"><code class="xref std cmdoption docutils literal">--prefix</code></a>
 argument to the <strong class="program">configure</strong> script.  See
-<a href="sysconfig.html#installation_paths">Installation paths</a> for derived paths.</p>
+<a href="sysconfig.html#installation-paths">Installation paths</a> for derived paths.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If a <a href="venv.html#venv-def">virtual environment</a> is in effect, this <a class="reference internal" href="sys.html#py:data:sys.prefix"><code class="xref py data docutils literal">prefix</code></a>
@@ -2443,7 +2443,7 @@ can be found in the <a class="reference internal" href="os.html#py:module:os" ti
 </dl>
 <dl class="py function">
   <dt id="py:function:sys.set_int_max_str_digits"><code class="sig-name">set_int_max_str_digits(maxdigits)</code></dt>
-  <dd><p>Set the <a href="stdtypes.html#int_max_str_digits">integer string conversion length limitation</a> used by this interpreter. See also
+  <dd><p>Set the <a href="stdtypes.html#int-max-str-digits">integer string conversion length limitation</a> used by this interpreter. See also
 <a class="reference internal" href="sys.html#py:function:sys.get_int_max_str_digits"><code class="xref py function docutils literal">get_int_max_str_digits</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -2453,11 +2453,11 @@ can be found in the <a class="reference internal" href="os.html#py:module:os" ti
 <dl class="py function">
   <dt id="py:function:sys.setprofile"><code class="sig-name">setprofile(profilefunc)</code></dt>
   <dd><span id="index-6"></span>
-<p>Set the system's profile function, which allows you to implement a Python source
+<p>Set the system’s profile function, which allows you to implement a Python source
 code profiler in Python.  See chapter <a href="profile.html#profile">The Python Profilers</a> for more information on the
-Python profiler.  The system's profile function is called similarly to the
-system's trace function (see <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">settrace</code></a>), but it is called with different events,
-for example it isn't called for each executed line of code (only on call and return,
+Python profiler.  The system’s profile function is called similarly to the
+system’s trace function (see <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">settrace</code></a>), but it is called with different events,
+for example it isn’t called for each executed line of code (only on call and return,
 but the return event is reported even when an exception has been set). The function is
 thread-specific, but there is no way for the profiler to know about context switches between
 threads, so it does not make sense to use this in the presence of multiple threads. Also,
@@ -2521,12 +2521,12 @@ low at the current recursion depth.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:sys.setswitchinterval"><code class="sig-name">setswitchinterval(interval)</code></dt>
-  <dd><p>Set the interpreter's thread switch interval (in seconds).  This floating-point
-value determines the ideal duration of the "timeslices" allocated to
+  <dd><p>Set the interpreter’s thread switch interval (in seconds).  This floating-point
+value determines the ideal duration of the “timeslices” allocated to
 concurrently running Python threads.  Please note that the actual value
 can be higher, especially if long-running internal functions or methods
 are used.  Also, which thread becomes scheduled at the end of the interval
-is the operating system's decision.  The interpreter doesn't have its
+is the operating system’s decision.  The interpreter doesn’t have its
 own scheduler.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -2536,7 +2536,7 @@ own scheduler.</p>
 <dl class="py function">
   <dt id="py:function:sys.settrace"><code class="sig-name">settrace(tracefunc)</code></dt>
   <dd><span id="index-7"></span>
-<p>Set the system's trace function, which allows you to implement a Python
+<p>Set the system’s trace function, which allows you to implement a Python
 source code debugger in Python.  The function is thread-specific; for a
 debugger to support multiple threads, it must register a trace function using
 <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">settrace</code></a> for each thread being debugged or use <a class="reference internal" href="threading.html#py:function:threading.settrace"><code class="xref py function docutils literal">threading.settrace</code></a>.</p>
@@ -2546,7 +2546,7 @@ debugger to support multiple threads, it must register a trace function using
 the event type.</p>
 <p>The trace function is invoked (with <em>event</em> set to <code>'call'</code>) whenever a new
 local scope is entered; it should return a reference to a local trace
-function to be used for the new scope, or <code>None</code> if the scope shouldn't be
+function to be used for the new scope, or <code>None</code> if the scope shouldn’t be
 traced.</p>
 <p>The local trace function should return a reference to itself, or to another
 function which would then be used as the local trace function for the scope.</p>
@@ -2577,7 +2577,7 @@ Per-line events may be disabled for a frame by setting
 <dt><code>'return'</code></dt>
 <dd><p>A function (or other code block) is about to return.  The local trace
 function is called; <em>arg</em> is the value that will be returned, or <code>None</code>
-if the event is caused by an exception being raised.  The trace function's
+if the event is caused by an exception being raised.  The trace function’s
 return value is ignored.</p>
 </dd>
 <dt><code>'exception'</code></dt>
@@ -2596,14 +2596,14 @@ requested by setting <a class="reference internal" href="../reference/datamodel.
 </dl>
 <p>Note that as an exception is propagated down the chain of callers, an
 <code>'exception'</code> event is generated at each level.</p>
-<p>For more fine-grained usage, it's possible to set a trace function by
+<p>For more fine-grained usage, it’s possible to set a trace function by
 assigning <code>frame.f_trace = tracefunc</code> explicitly, rather than relying on
 it being set indirectly via the return value from an already installed
 trace function. This is also required for activating the trace function on
-the current frame, which <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">settrace</code></a> doesn't do. Note that in order
+the current frame, which <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">settrace</code></a> doesn’t do. Note that in order
 for this to work, a global tracing function must have been installed
 with <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">settrace</code></a> in order to enable the runtime tracing machinery,
-but it doesn't need to be the same tracing function (e.g. it could be a
+but it doesn’t need to be the same tracing function (e.g. it could be a
 low overhead tracing function that simply returns <code>None</code> to disable
 itself immediately on each frame).</p>
 <p>For more information on code and frame objects, refer to <a href="../reference/datamodel.html#types">The standard type hierarchy</a>.</p>
@@ -2695,7 +2695,7 @@ The only supported backend is <code>"perf"</code>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p><a href="../howto/perf_profiling.html#perf_profiling">Python support for the Linux perf profiler</a></p>
+<li><p><a href="../howto/perf_profiling.html#perf-profiling">Python support for the Linux perf profiler</a></p>
 </li>
 <li><p>https://perf.wiki.kernel.org</p>
 </li>
@@ -2733,11 +2733,11 @@ The only supported backend is <code>"perf"</code>.</p>
   <dd><p>Executes <em>script</em>, a file containing Python code in the remote
 process with the given <em>pid</em>.</p>
 <p>This function returns immediately, and the code will be executed by the
-target process's main thread at the next available opportunity, similarly
+target process’s main thread at the next available opportunity, similarly
 to how signals are handled. There is no interface to determine when the
 code has been executed. The caller is responsible for making sure that
 the file still exists whenever the remote process tries to read it and that
-it hasn't been overwritten.</p>
+it hasn’t been overwritten.</p>
 <p>The remote process must be running a CPython interpreter of the same major
 and minor version as the local process. If either the local or remote
 interpreter is pre-release (alpha, beta, or release candidate) then the
@@ -2773,8 +2773,8 @@ local and remote interpreters must be the same exact version.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:sys._enablelegacywindowsfsencoding"><code class="sig-name">_enablelegacywindowsfsencoding()</code></dt>
-  <dd><p>Changes the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a> to 'mbcs' and
-'replace' respectively, for consistency with versions of Python prior to
+  <dd><p>Changes the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a> to ‘mbcs’ and
+‘replace’ respectively, for consistency with versions of Python prior to
 3.6.</p>
 <p>This is equivalent to defining the :envvar:`PYTHONLEGACYWINDOWSFSENCODING`
 environment variable before launching Python.</p>
@@ -2814,7 +2814,7 @@ input, output and errors:</p>
 <li><p><code>stdout</code> is used for the output of <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a> and <a class="reference internal" href="../glossary.html#term-expression"><span class="xref std std-term">expression</span></a>
 statements and for the prompts of <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input</code></a>;</p>
 </li>
-<li><p>The interpreter's own prompts and its error messages go to <code>stderr</code>.</p>
+<li><p>The interpreter’s own prompts and its error messages go to <code>stderr</code>.</p>
 </li>
 </ul>
 <p>These streams are regular <a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">text files</span></a> like those
@@ -2882,7 +2882,7 @@ replacing it, and restore the saved object.</p>
   <p class="admonition-title">Note</p>
 <p>Under some conditions <code>stdin</code>, <code>stdout</code> and <code>stderr</code> as well as the
 original values <code>__stdin__</code>, <code>__stdout__</code> and <code>__stderr__</code> can be
-<code>None</code>. It is usually the case for Windows GUI apps that aren't connected
+<code>None</code>. It is usually the case for Windows GUI apps that aren’t connected
 to a console and Python apps started with <strong class="program">pythonw</strong>.</p>
 </div>
 </dd>
@@ -2976,7 +2976,7 @@ garbage collection (<a class="reference internal" href="gc.html#py:function:gc.c
 </li>
 </ul>
 <p>The default hook formats <code class="xref py attribute docutils literal">err_msg</code> and <code class="xref py attribute docutils literal">object</code> as:
-<code>f'{err_msg}: {object!r}'</code>; use "Exception ignored in" error message
+<code>f'{err_msg}: {object!r}'</code>; use “Exception ignored in” error message
 if <code class="xref py attribute docutils literal">err_msg</code> is <code>None</code>.</p>
 <p><a class="reference internal" href="sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook</code></a> can be overridden to control how unraisable
 exceptions are handled.</p>

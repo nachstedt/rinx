@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -463,7 +463,7 @@ is not part of either the field name or the field value.  The payload may be a
 simple text message, or a binary object, or a structured sequence of
 sub-messages each with their own set of headers and their own payload.  The
 latter type of payload is indicated by the message having a MIME type such as
-:mimetype:`multipart/*` or :mimetype:`message/rfc822`.</p>
+:mimetype:`multipart/\*` or :mimetype:`message/rfc822`.</p>
 <p>The conceptual model provided by an <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> object is that of an
 ordered dictionary of headers coupled with a <em>payload</em> that represents the
 <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5322.html"><strong>RFC 5322</strong></a> body of the message, which might be a list of sub-<code>EmailMessage</code>
@@ -480,7 +480,7 @@ but unlike a real dict, there can be duplicates.  Additional methods are
 provided for working with headers that have duplicate keys.</p>
 <p>The <em>payload</em> is either a string or bytes object, in the case of simple message
 objects, or a list of <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> objects, for MIME container
-documents such as :mimetype:`multipart/*` and :mimetype:`message/rfc822`
+documents such as :mimetype:`multipart/\*` and :mimetype:`message/rfc822`
 message objects.</p>
 <dl class="py class">
   <dt id="py:class:email.message.EmailMessage"><em class="property">class</em> <code class="sig-name">EmailMessage(policy=default)</code></dt>
@@ -511,7 +511,7 @@ most useful way to serialize messages in your application, especially if
 you are dealing with multiple messages.  See
 <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">email.generator.Generator</code></a> for a more flexible API for
 serializing messages.  Note also that this method is restricted to
-producing messages serialized as "7 bit clean" when
+producing messages serialized as “7 bit clean” when
 <a class="reference internal" href="email.policy.html#py:attribute:email.policy.EmailPolicy.utf8"><code class="xref py attribute docutils literal">utf8</code></a> is <code>False</code>, which is the default.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -561,31 +561,31 @@ bytes object containing the serialized message.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.is_multipart"><code class="sig-name">is_multipart()</code></dt>
-  <dd><p>Return <code>True</code> if the message's payload is a list of
+  <dd><p>Return <code>True</code> if the message’s payload is a list of
 sub-<a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> objects, otherwise return <code>False</code>.  When
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.is_multipart"><code class="xref py method docutils literal">is_multipart</code></a> returns <code>False</code>, the payload should be a string
 object (which might be a CTE encoded binary payload).  Note that
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.is_multipart"><code class="xref py method docutils literal">is_multipart</code></a> returning <code>True</code> does not necessarily mean that
-"msg.get_content_maintype() == 'multipart'" will return the <code>True</code>.
+“msg.get_content_maintype() == ‘multipart’” will return the <code>True</code>.
 For example, <code>is_multipart</code> will return <code>True</code> when the
 <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> is of type <code>message/rfc822</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.set_unixfrom"><code class="sig-name">set_unixfrom(unixfrom)</code></dt>
-  <dd><p>Set the message's envelope header to <em>unixfrom</em>, which should be a
+  <dd><p>Set the message’s envelope header to <em>unixfrom</em>, which should be a
 string.  (See <a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a> for a brief description of
 this header.)</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.get_unixfrom"><code class="sig-name">get_unixfrom()</code></dt>
-  <dd><p>Return the message's envelope header.  Defaults to <code>None</code> if the
+  <dd><p>Return the message’s envelope header.  Defaults to <code>None</code> if the
 envelope header was never set.</p>
 </dd>
 </dl>
 <p>The following methods implement the mapping-like interface for accessing the
-message's headers.  Note that there are some semantic differences
+message’s headers.  Note that there are some semantic differences
 between these methods and a normal mapping (i.e. dictionary) interface.  For
 example, in a dictionary there are no duplicate keys, but here there may be
 duplicate message headers.  Also, in dictionaries there is no guaranteed
@@ -618,7 +618,7 @@ colon.  Used for the <code>in</code> operator.  For example:</p>
   <dd><p>Return the value of the named header field.  <em>name</em> does not include the
 colon field separator.  If the header is missing, <code>None</code> is returned; a
 <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is never raised.</p>
-<p>Note that if the named field appears more than once in the message's
+<p>Note that if the named field appears more than once in the message’s
 headers, exactly which of those field values will be returned is
 undefined.  Use the <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_all"><code class="xref py method docutils literal">get_all</code></a> method to get the values of all the
 extant headers named <em>name</em>.</p>
@@ -629,7 +629,7 @@ instance of a subclass of <a class="reference internal" href="email.headerregist
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.__setitem__"><code class="sig-name">__setitem__(name, val)</code></dt>
   <dd><p>Add a header to the message with field name <em>name</em> and value <em>val</em>.  The
-field is appended to the end of the message's existing headers.</p>
+field is appended to the end of the message’s existing headers.</p>
 <p>Note that this does <em>not</em> overwrite or delete any existing header with the same
 name.  If you want to ensure that the new header is the only one present in the
 message with field name <em>name</em>, delete the field first, e.g.:</p>
@@ -639,31 +639,31 @@ message with field name <em>name</em>, delete the field first, e.g.:</p>
 <p>If the <a class="reference internal" href="email.policy.html#py:module:email.policy" title="email.policy: Controlling the parsing and generating of messages"><code class="xref py module docutils literal">policy</code></a> defines certain headers to be unique (as the standard
 policies do), this method may raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> when an attempt
 is made to assign a value to such a header when one already exists.  This
-behavior is intentional for consistency's sake, but do not depend on it
+behavior is intentional for consistency’s sake, but do not depend on it
 as we may choose to make such assignments do an automatic deletion of the
 existing header in the future.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.__delitem__"><code class="sig-name">__delitem__(name)</code></dt>
-  <dd><p>Delete all occurrences of the field with name <em>name</em> from the message's
-headers.  No exception is raised if the named field isn't present in the
+  <dd><p>Delete all occurrences of the field with name <em>name</em> from the message’s
+headers.  No exception is raised if the named field isn’t present in the
 headers.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.keys"><code class="sig-name">keys()</code></dt>
-  <dd><p>Return a list of all the message's header field names.</p>
+  <dd><p>Return a list of all the message’s header field names.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.values"><code class="sig-name">values()</code></dt>
-  <dd><p>Return a list of all the message's field values.</p>
+  <dd><p>Return a list of all the message’s field values.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.items"><code class="sig-name">items()</code></dt>
-  <dd><p>Return a list of 2-tuples containing all the message's field headers and
+  <dd><p>Return a list of 2-tuples containing all the message’s field headers and
 values.</p>
 </dd>
 </dl>
@@ -724,14 +724,14 @@ original header.  If no matching header is found, raise a
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.get_content_type"><code class="sig-name">get_content_type()</code></dt>
-  <dd><p>Return the message's content type, coerced to lower case of the form
+  <dd><p>Return the message’s content type, coerced to lower case of the form
 :mimetype:`maintype/subtype`.  If there is no :mailheader:`Content-Type`
 header in the message return the value returned by
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_default_type"><code class="xref py method docutils literal">get_default_type</code></a>.  If the :mailheader:`Content-Type` header is
 invalid, return <code>text/plain</code>.</p>
 <p>(According to <span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2045.html"><strong>RFC 2045</strong></a>, messages always have a default type,
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_content_type"><code class="xref py method docutils literal">get_content_type</code></a> will always return a value.  <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2045.html"><strong>RFC 2045</strong></a> defines
-a message's default type to be :mimetype:`text/plain` unless it appears
+a message’s default type to be :mimetype:`text/plain` unless it appears
 inside a :mimetype:`multipart/digest` container, in which case it would
 be :mimetype:`message/rfc822`.  If the :mailheader:`Content-Type` header
 has an invalid type specification, <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2045.html"><strong>RFC 2045</strong></a> mandates that the default
@@ -740,13 +740,13 @@ type be :mimetype:`text/plain`.)</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.get_content_maintype"><code class="sig-name">get_content_maintype()</code></dt>
-  <dd><p>Return the message's main content type.  This is the :mimetype:`maintype`
+  <dd><p>Return the message’s main content type.  This is the :mimetype:`maintype`
 part of the string returned by <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_content_type"><code class="xref py method docutils literal">get_content_type</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.get_content_subtype"><code class="sig-name">get_content_subtype()</code></dt>
-  <dd><p>Return the message's sub-content type.  This is the :mimetype:`subtype`
+  <dd><p>Return the message’s sub-content type.  This is the :mimetype:`subtype`
 part of the string returned by <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_content_type"><code class="xref py method docutils literal">get_content_type</code></a>.</p>
 </dd>
 </dl>
@@ -870,7 +870,7 @@ with <a class="reference internal" href="email.compat32-message.html#py:method:e
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.get_content_disposition"><code class="sig-name">get_content_disposition()</code></dt>
-  <dd><p>Return the lowercased value (without parameters) of the message's
+  <dd><p>Return the lowercased value (without parameters) of the message’s
 :mailheader:`Content-Disposition` header if it has one, or <code>None</code>.  The
 possible values for this method are <em>inline</em>, <em>attachment</em> or <code>None</code>
 if the message follows <span class="target" id="index-10"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2183.html"><strong>RFC 2183</strong></a>.</p>
@@ -887,7 +887,7 @@ if the message follows <span class="target" id="index-10"></span><a class="rfc r
 iterate over all the parts and subparts of a message object tree, in
 depth-first traversal order.  You will typically use <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.walk"><code class="xref py method docutils literal">walk</code></a> as the
 iterator in a <code>for</code> loop; each iteration returns the next subpart.</p>
-<p>Here's an example that prints the MIME type of every part of a multipart
+<p>Here’s an example that prints the MIME type of every part of a multipart
 message structure:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; for part in msg.walk():
@@ -931,7 +931,7 @@ into the subparts.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.get_body"><code class="sig-name">get_body(preferencelist=('related', 'html', 'plain'))</code></dt>
-  <dd><p>Return the MIME part that is the best candidate to be the "body" of the
+  <dd><p>Return the MIME part that is the best candidate to be the “body” of the
 message.</p>
 <p><em>preferencelist</em> must be a sequence of strings from the set <code>related</code>,
 <code>html</code>, and <code>plain</code>, and indicates the order of preference for the
@@ -964,7 +964,7 @@ return unexpected results.</p>
 <dl class="py method">
   <dt id="py:method:email.message.EmailMessage.iter_attachments"><code class="sig-name">iter_attachments()</code></dt>
   <dd><p>Return an iterator over all of the immediate sub-parts of the message
-that are not candidate "body" parts.  That is, skip the first occurrence
+that are not candidate “body” parts.  That is, skip the first occurrence
 of each of <code>text/plain</code>, <code>text/html</code>, <code>multipart/related</code>, or
 <code>multipart/alternative</code> (unless they are explicitly marked as
 attachments via :mailheader:`Content-Disposition: attachment`), and
@@ -972,7 +972,7 @@ return all remaining parts.  When applied directly to a
 <code>multipart/related</code>, return an iterator over the all the related parts
 except the root part (ie: the part pointed to by the <code>start</code> parameter,
 or the first part if there is no <code>start</code> parameter or the <code>start</code>
-parameter doesn't match the :mailheader:`Content-ID` of any of the
+parameter doesn’t match the :mailheader:`Content-ID` of any of the
 parts).  When applied directly to a <code>multipart/alternative</code> or a
 non-<code>multipart</code>, return an empty iterator.</p>
 </dd>
@@ -1096,7 +1096,7 @@ text can become visible.</p>
 <p>The <em>preamble</em> attribute contains this leading extra-armor text for MIME
 documents.  When the <a class="reference internal" href="email.parser.html#py:class:email.parser.Parser"><code class="xref py class docutils literal">Parser</code></a> discovers some text
 after the headers but before the first boundary string, it assigns this
-text to the message's <em>preamble</em> attribute.  When the
+text to the message’s <em>preamble</em> attribute.  When the
 <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> is writing out the plain text
 representation of a MIME message, and it finds the
 message has a <em>preamble</em> attribute, it will write this text in the area

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -400,15 +400,15 @@ controlling terminal programmatically.</p>
 </div>
 <p>Pseudo-terminal handling is highly platform dependent. This code is mainly
 tested on Linux, FreeBSD, and macOS (it is supposed to work on other POSIX
-platforms but it's not been thoroughly tested).</p>
+platforms but it’s not been thoroughly tested).</p>
 <p>The <a class="reference internal" href="pty.html#py:module:pty" title="pty: Pseudo-Terminal Handling for Unix. (Unix)"><code class="xref py module docutils literal">pty</code></a> module defines the following functions:</p>
 <dl class="py function">
   <dt id="py:function:pty.fork"><code class="sig-name">fork()</code></dt>
-  <dd><p>Fork. Connect the child's controlling terminal to a pseudo-terminal. Return
+  <dd><p>Fork. Connect the child’s controlling terminal to a pseudo-terminal. Return
 value is <code>(pid, fd)</code>. Note that the child  gets <em>pid</em> 0, and the <em>fd</em> is
-<em>invalid</em>. The parent's return value is the <em>pid</em> of the child, and <em>fd</em> is a
-file descriptor connected to the child's controlling terminal (and also to the
-child's standard input and output).</p>
+<em>invalid</em>. The parent’s return value is the <em>pid</em> of the child, and <em>fd</em> is a
+file descriptor connected to the child’s controlling terminal (and also to the
+child’s standard input and output).</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>On macOS the use of this function is unsafe when mixed with using
@@ -426,7 +426,7 @@ emulation code for generic Unix systems. Return a pair of file descriptors
 <dl class="py function">
   <dt id="py:function:pty.spawn"><code class="sig-name">spawn(argv[, master_read[, stdin_read]])</code></dt>
   <dd><p>Spawn a process, and connect its controlling terminal with the current
-process's standard io. This is often used to baffle programs which insist on
+process’s standard io. This is often used to baffle programs which insist on
 reading from the controlling terminal. It is expected that the process
 spawned behind the pty will eventually terminate, and when it does <em>spawn</em>
 will return.</p>
@@ -441,7 +441,7 @@ empty byte array should be returned to signal end of file.</p>
 bytes each time the function is called. The <em>master_read</em> callback is passed
 the pseudoterminal’s master file descriptor to read output from the child
 process, and <em>stdin_read</em> is passed file descriptor 0, to read from the
-parent process's standard input.</p>
+parent process’s standard input.</p>
 <p>Returning an empty byte string from either callback is interpreted as an
 end-of-file (EOF) condition, and that callback will not be called after
 that. If <em>stdin_read</em> signals EOF the controlling terminal can no longer
@@ -469,7 +469,7 @@ on the child process.</p>
 </div>
 <p>The following program acts like the Unix command :manpage:`script(1)`, using a
 pseudo-terminal to record all input and output of a terminal session in a
-"typescript".</p>
+“typescript”.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span></span></span>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -568,7 +568,7 @@ most return the response text sent by the server.</p>
 <p>A <a class="reference internal" href="poplib.html#py:class:poplib.POP3"><code class="xref py class docutils literal">POP3</code></a> instance has the following methods:</p>
 <dl class="py method">
   <dt id="py:method:poplib.POP3.set_debuglevel"><code class="sig-name">POP3.set_debuglevel(level)</code></dt>
-  <dd><p>Set the instance's debugging level.  This controls the amount of debugging
+  <dd><p>Set the instance’s debugging level.  This controls the amount of debugging
 output printed.  The default, <code>0</code>, produces no debugging output.  A value of
 <code>1</code> produces a moderate amount of debugging output, generally a single line
 per request.  A value of <code>2</code> or higher produces the maximum amount of
@@ -582,7 +582,7 @@ debugging output, logging each line sent and received on the control connection.
 </dl>
 <dl class="py method">
   <dt id="py:method:poplib.POP3.capa"><code class="sig-name">POP3.capa()</code></dt>
-  <dd><p>Query the server's capabilities as specified in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2449.html"><strong>RFC 2449</strong></a>.
+  <dd><p>Query the server’s capabilities as specified in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2449.html"><strong>RFC 2449</strong></a>.
 Returns a dictionary in the form <code>{'name': ['param'...]}</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -655,8 +655,8 @@ deliberately violates the RFCs by doing pending deletes on any disconnect).</p>
   <dd><p>Retrieves the message header plus <em>howmuch</em> lines of the message after the
 header of message number <em>which</em>. Result is in form <code>(response, ['line', ...],
 octets)</code>.</p>
-<p>The POP3 TOP command this method uses, unlike the RETR command, doesn't set the
-message's seen flag; unfortunately, TOP is poorly specified in the RFCs and is
+<p>The POP3 TOP command this method uses, unlike the RETR command, doesn’t set the
+message’s seen flag; unfortunately, TOP is poorly specified in the RFCs and is
 frequently broken in off-brand servers. Test this method by hand against the
 POP3 servers you will use before trusting it.</p>
 </dd>
@@ -671,7 +671,7 @@ result is list <code>(response, ['mesgnum uid', ...], octets)</code>.</p>
 <dl class="py method">
   <dt id="py:method:poplib.POP3.utf8"><code class="sig-name">POP3.utf8()</code></dt>
   <dd><p>Try to switch to UTF-8 mode. Returns the server response if successful,
-raises <a class="reference internal" href="poplib.html#py:exception:poplib.error_proto"><code class="xref py class docutils literal">error_proto</code></a> if not. Specified in :RFC:`6856`.</p>
+raises <a class="reference internal" href="poplib.html#py:exception:poplib.error_proto"><code class="xref py class docutils literal">error_proto</code></a> if not. Specified in <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6856.html"><strong>RFC 6856</strong></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -679,7 +679,7 @@ raises <a class="reference internal" href="poplib.html#py:exception:poplib.error
 </dl>
 <dl class="py method">
   <dt id="py:method:poplib.POP3.stls"><code class="sig-name">POP3.stls(context=None)</code></dt>
-  <dd><p>Start a TLS session on the active connection as specified in <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2595.html"><strong>RFC 2595</strong></a>.
+  <dd><p>Start a TLS session on the active connection as specified in <span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2595.html"><strong>RFC 2595</strong></a>.
 This is only allowed before user authentication</p>
 <p><em>context</em> parameter is a <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> object which allows
 bundling SSL configuration options, certificates and private keys into

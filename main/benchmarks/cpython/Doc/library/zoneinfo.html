@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -446,7 +446,7 @@
 <hr />
 <p>The <a class="reference internal" href="zoneinfo.html#py:module:zoneinfo" title="zoneinfo: IANA time zone support"><code class="xref py module docutils literal">zoneinfo</code></a> module provides a concrete time zone implementation to
 support the IANA time zone database as originally specified in <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0615/"><strong>PEP 615</strong></a>. By
-default, <a class="reference internal" href="zoneinfo.html#py:module:zoneinfo" title="zoneinfo: IANA time zone support"><code class="xref py module docutils literal">zoneinfo</code></a> uses the system's time zone data if available; if no
+default, <a class="reference internal" href="zoneinfo.html#py:module:zoneinfo" title="zoneinfo: IANA time zone support"><code class="xref py module docutils literal">zoneinfo</code></a> uses the system’s time zone data if available; if no
 system time zone data is available, the library will fall back to using the
 first-party :pypi:`tzdata` package available on PyPI.</p>
 <div class="admonition seealso">
@@ -531,7 +531,7 @@ projects targeting cross-platform compatibility that require time zone data, it
 is recommended to declare a dependency on tzdata. If neither system data nor
 tzdata are available, all calls to <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> will raise
 <a class="reference internal" href="zoneinfo.html#py:exception:zoneinfo.ZoneInfoNotFoundError"><code class="xref py exception docutils literal">ZoneInfoNotFoundError</code></a>.</p>
-<a id="zoneinfo_data_configuration"></a>
+<a id="zoneinfo-data-configuration"></a>
 <h3 id="configuring-the-data-sources">Configuring the data sources</h3>
 <p>When <code>ZoneInfo(key)</code> is called, the constructor first searches the
 directories specified in <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> for a file matching <code>key</code>, and on
@@ -539,18 +539,18 @@ failure looks for a match in the tzdata package. This behavior can be
 configured in three ways:</p>
 <ol class="arabic period">
 <li><p>The default <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> when not otherwise specified can be configured at
-<a href="zoneinfo.html#zoneinfo_data_compile_time_config">compile time</a>.</p>
+<a href="zoneinfo.html#zoneinfo-data-compile-time-config">compile time</a>.</p>
 </li>
-<li><p><a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> can be configured using <a href="zoneinfo.html#zoneinfo_data_environment_var">an environment variable</a>.</p>
+<li><p><a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> can be configured using <a href="zoneinfo.html#zoneinfo-data-environment-var">an environment variable</a>.</p>
 </li>
-<li><p>At <a href="zoneinfo.html#zoneinfo_data_runtime_config">runtime</a>, the search path can be
+<li><p>At <a href="zoneinfo.html#zoneinfo-data-runtime-config">runtime</a>, the search path can be
 manipulated using the <a class="reference internal" href="zoneinfo.html#py:function:zoneinfo.reset_tzpath"><code class="xref py function docutils literal">reset_tzpath</code></a> function.</p>
 </li>
 </ol>
-<a id="zoneinfo_data_compile_time_config"></a>
+<a id="zoneinfo-data-compile-time-config"></a>
 <h4 id="compile-time-configuration">Compile-time configuration</h4>
 <p>The default <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> includes several common deployment locations for the
-time zone database (except on Windows, where there are no "well-known"
+time zone database (except on Windows, where there are no “well-known”
 locations for time zone data). On POSIX systems, downstream distributors and
 those building Python from source who know where their system
 time zone data is deployed may change the default time zone path by specifying
@@ -559,7 +559,7 @@ flag --with-tzpath</code></a>), which should be a string delimited by
 <a class="reference internal" href="os.html#py:data:os.pathsep"><code class="xref py data docutils literal">os.pathsep</code></a>.</p>
 <p>On all platforms, the configured value is available as the <code>TZPATH</code> key in
 <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_var"><code class="xref py function docutils literal">sysconfig.get_config_var</code></a>.</p>
-<a id="zoneinfo_data_environment_var"></a>
+<a id="zoneinfo-data-environment-var"></a>
 <h4 id="environment-configuration">Environment configuration</h4>
 <p>When initializing <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> (either at import time or whenever
 <a class="reference internal" href="zoneinfo.html#py:function:zoneinfo.reset_tzpath"><code class="xref py function docutils literal">reset_tzpath</code></a> is called with no arguments), the <code>zoneinfo</code> module will
@@ -579,7 +579,7 @@ path.</p>
 </div>
 <p>To set the system to ignore the system data and use the tzdata package
 instead, set <code>PYTHONTZPATH=""</code>.</p>
-<a id="zoneinfo_data_runtime_config"></a>
+<a id="zoneinfo-data-runtime-config"></a>
 <h4 id="runtime-configuration">Runtime configuration</h4>
 <p>The TZ search path can also be configured at runtime using the
 <a class="reference internal" href="zoneinfo.html#py:function:zoneinfo.reset_tzpath"><code class="xref py function docutils literal">reset_tzpath</code></a> function. This is generally not an advisable operation,
@@ -619,7 +619,7 @@ Unlike the primary constructor, this always constructs a new object.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:zoneinfo.ZoneInfo.no_cache"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.no_cache(key)</code></dt>
-  <dd><p>An alternate constructor that bypasses the constructor's cache. It is
+  <dd><p>An alternate constructor that bypasses the constructor’s cache. It is
 identical to the primary constructor, but returns a new object on each
 call. This is most likely to be useful for testing or demonstration
 purposes, but it can also be used to create a system with a different cache
@@ -683,7 +683,7 @@ the note on usage in the attribute documentation):</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">dt</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">isoformat</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"> [</span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">dt</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">tzinfo</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python">]<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">2020-04-01T03:15:00+12:00 [Pacific/Kwajalein]<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>For objects constructed from a file without specifying a <code>key</code> parameter,
-<code>str</code> falls back to calling <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>. <code>ZoneInfo</code>'s <code>repr</code> is
+<code>str</code> falls back to calling <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>. <code>ZoneInfo</code>’s <code>repr</code> is
 implementation-defined and not necessarily stable between versions, but it is
 guaranteed not to be a valid <code>ZoneInfo</code> key.</p>
 <a id="pickling"></a>
@@ -742,13 +742,13 @@ pickled in an environment with a different version of the time zone data.</p>
 anywhere on the time zone path. This is recalculated on every call to the
 function.</p>
 <p>This function only includes canonical zone names and does not include
-"special" zones such as those under the <code>posix/</code> and <code>right/</code>
+“special” zones such as those under the <code>posix/</code> and <code>right/</code>
 directories, or the <code>posixrules</code> zone.</p>
 <div class="admonition caution">
   <p class="admonition-title">Caution</p>
 <p>This function may open a large number of files, as the best way to
 determine if a file on the time zone path is a valid time zone is to
-read the "magic string" at the beginning.</p>
+read the “magic string” at the beginning.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -785,7 +785,7 @@ call to <a class="reference internal" href="zoneinfo.html#py:function:zoneinfo.r
 <code>zoneinfo.TZPATH</code> rather than importing <code>TZPATH</code> from <code>zoneinfo</code> or
 assigning a long-lived variable to <code>zoneinfo.TZPATH</code>.</p>
 <p>For more information on configuring the time zone search path, see
-<a href="zoneinfo.html#zoneinfo_data_configuration">Configuring the data sources</a>.</p>
+<a href="zoneinfo.html#zoneinfo-data-configuration">Configuring the data sources</a>.</p>
 </dd>
 </dl>
 <h2 id="exceptions-and-warnings">Exceptions and warnings</h2>

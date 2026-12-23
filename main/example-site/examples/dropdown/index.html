@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -334,6 +339,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../grid/index.html">Grid Directives</a>
             
           </li>
@@ -376,11 +386,11 @@
       
       <a id="dropdown-index"></a>
 <h1 id="dropdown-directives">Dropdown Directives</h1>
-<p><code>.. dropdown::</code> is sphinx-design's collapsible container: a <code>&lt;details&gt;</code>
+<p><code>.. dropdown::</code> is sphinx-design’s collapsible container: a <code>&lt;details&gt;</code>
 element with a clickable summary bar. Unlike every other directive in this
 example site it is not part of docutils or Sphinx, and unlike a
 <code>:collapsible:</code> admonition its title is parsed as inline markup and its ten
-options control the bar's colour, icon, marker, animation and spacing.</p>
+options control the bar’s colour, icon, marker, animation and spacing.</p>
 <p>Both of its states, side by side — the first starts collapsed, the second
 carries <code>:open:</code> so its body shows without being clicked:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
@@ -389,7 +399,7 @@ carries <code>:open:</code> so its body shows without being clicked:</p>
 <span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/></svg></span>
 </summary>
 <div class="sd-summary-content sd-card-body">
-<p class="sd-card-text">A dropdown's body is ordinary block content, so it can hold anything a
+<p class="sd-card-text">A dropdown’s body is ordinary block content, so it can hold anything a
 document can.</p>
 </div>
 </details>
@@ -412,7 +422,7 @@ pages below take the ten options one group at a time.</p>
   <li><a href="reference.html">Referring to a Dropdown</a></li>
 </ul>
 <h2 id="basics">Basics</h2>
-<p>"Basics" shows the title, the body, <code>:open:</code>, and what a dropdown with no
+<p>“Basics” shows the title, the body, <code>:open:</code>, and what a dropdown with no
 title at all looks like. Written with no argument, the summary draws a
 placeholder icon instead of an empty bar, so there is still something to click:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
@@ -426,8 +436,8 @@ placeholder.</p>
 </div>
 </details>
 <h2 id="colours">Colours</h2>
-<p>"Colours" paints the summary bar with each of the eleven <code>:color:</code> values.
-One of them, with the marker taking the bar's own colour:</p>
+<p>“Colours” paints the summary bar with each of the eleven <code>:color:</code> values.
+One of them, with the marker taking the bar’s own colour:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header sd-bg-danger sd-bg-text-danger">
 <span class="sd-summary-text"><code>:color: danger</code></span>
@@ -439,7 +449,7 @@ stays readable on a light bar as well as a dark one.</p>
 </div>
 </details>
 <h2 id="icons">Icons</h2>
-<p>"Icons" puts an octicon before the title with <code>:icon:</code>. The name is checked
+<p>“Icons” puts an octicon before the title with <code>:icon:</code>. The name is checked
 while parsing, so a misspelled one is reported rather than silently missing:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
@@ -452,7 +462,7 @@ text, and the state marker stays on the right.</p>
 </div>
 </details>
 <h2 id="markers-and-animation">Markers and animation</h2>
-<p>"Markers" shows the two <code>:chevron:</code> directions and the two <code>:animate:</code>
+<p>“Markers” shows the two <code>:chevron:</code> directions and the two <code>:animate:</code>
 reveals. Both are only visible in motion, so this one is worth opening:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 sd-fade-in-slide-down">
 <summary class="sd-summary-title sd-card-header">
@@ -465,7 +475,7 @@ faded in while sliding down as it opened.</p>
 </div>
 </details>
 <h2 id="spacing-and-classes">Spacing and classes</h2>
-<p>"Spacing" shows <code>:margin:</code> in both its forms, and the three
+<p>“Spacing” shows <code>:margin:</code> in both its forms, and the three
 <code>:class-container:</code> / <code>:class-title:</code> / <code>:class-body:</code> escape hatches:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mt-0 sd-mb-4 sd-ml-auto sd-mr-auto">
 <summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
@@ -474,12 +484,12 @@ faded in while sliding down as it opened.</p>
 </summary>
 <div class="sd-summary-content sd-card-body example-dropdown-body">
 <p class="sd-card-text">Four values are read as <em>top bottom left right</em> — no space above, a wide gap
-below, centred horizontally. <code>:class-body:</code> is the hook a project's own
+below, centred horizontally. <code>:class-body:</code> is the hook a project’s own
 stylesheet would use; this site defines nothing for it.</p>
 </div>
 </details>
 <h2 id="cross-references">Cross-references</h2>
-<p>"Reference" gives a dropdown a <code>:name:</code> and links to it. The name becomes the
+<p>“Reference” gives a dropdown a <code>:name:</code> and links to it. The name becomes the
 <code>id</code> of the <code>&lt;details&gt;</code>, so a link lands on the summary bar:</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="dropdown-overview-target">
 <summary class="sd-summary-title sd-card-header">

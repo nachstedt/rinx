@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -220,7 +220,7 @@
 <h2 id="invoking-the-interpreter"><span class="section-number">2.1. </span>Invoking the Interpreter</h2>
 <p>The Python interpreter is usually installed as |usr_local_bin_python_x_dot_y_literal|
 on those machines where it is available; putting :file:`/usr/local/bin` in your
-Unix shell's search path makes it possible to start it by typing the command:</p>
+Unix shell’s search path makes it possible to start it by typing the command:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
 python3.14</pre></div>
@@ -234,22 +234,22 @@ the <a href="../using/windows.html#launcher">py.exe launcher</a> installed, you 
 command. See <a href="../using/windows.html#setting-envvars">Python install manager</a> for other ways to launch Python.</p>
 <p>Typing an end-of-file character (:kbd:`Control-D` on Unix, :kbd:`Control-Z` on
 Windows) at the primary prompt causes the interpreter to exit with a zero exit
-status.  If that doesn't work, you can exit the interpreter by typing the
+status.  If that doesn’t work, you can exit the interpreter by typing the
 following command: <code>quit()</code>.</p>
-<p>The interpreter's line-editing features include interactive editing, history
+<p>The interpreter’s line-editing features include interactive editing, history
 substitution and code completion on systems that support the <a href="https://tiswww.case.edu/php/chet/readline/rltop.html">GNU Readline</a> library.
 Perhaps the quickest check to see whether command line editing is supported is
 typing :kbd:`Control-P` to the first Python prompt you get.  If it beeps, you
 have command line editing; see Appendix <a href="interactive.html#tut-interacting">Interactive Input Editing and History Substitution</a> for an
 introduction to the keys.  If nothing appears to happen, or if <code>^P</code> is
-echoed, command line editing isn't available; you'll only be able to use
+echoed, command line editing isn’t available; you’ll only be able to use
 backspace to remove characters from the current line.</p>
 <p>The interpreter operates somewhat like the Unix shell: when called with standard
 input connected to a tty device, it reads and executes commands interactively;
 when called with a file name argument or with a file as standard input, it reads
 and executes a <em>script</em> from that file.</p>
 <p>A second way of starting the interpreter is <code>python -c command [arg] ...</code>,
-which executes the statement(s) in <em>command</em>, analogous to the shell's
+which executes the statement(s) in <em>command</em>, analogous to the shell’s
 <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> option.  Since Python statements often contain spaces or other
 characters that are special to the shell, it is usually advised to quote
 <em>command</em> in its entirety.</p>
@@ -271,7 +271,7 @@ are given, <code>sys.argv[0]</code> is an empty string.  When the script name is
 <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> <em>command</em> is used, <code>sys.argv[0]</code> is set to <code>'-c'</code>.  When
 <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> <em>module</em> is used, <code>sys.argv[0]</code>  is set to the full name of the
 located module.  Options found after  <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> <em>command</em> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a>
-<em>module</em> are not consumed  by the Python interpreter's option processing but
+<em>module</em> are not consumed  by the Python interpreter’s option processing but
 left in <code>sys.argv</code> for  the command or module to handle.</p>
 <a id="tut-interactive"></a>
 <h3 id="interactive-mode"><span class="section-number">2.1.2. </span>Interactive Mode</h3>
@@ -319,7 +319,7 @@ line of your source code file should be:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> -*- coding: cp1252 -*-</span></span></pre></div>
 <p>One exception to the <em>first line</em> rule is when the source code starts with a
-<a href="appendix.html#tut-scripts">UNIX "shebang" line</a>.  In this case, the encoding
+<a href="appendix.html#tut-scripts">UNIX “shebang” line</a>.  In this case, the encoding
 declaration should be added as the second line of the file.  For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>!/usr/bin/env python3

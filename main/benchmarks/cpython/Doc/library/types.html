@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -487,7 +487,7 @@ used when the metaclass does not have a <code>__prepare__</code> method.</p>
 <a class="reference internal" href="functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a>, and returns a tuple where each such object that has
 an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__mro_entries__"><code class="xref py method docutils literal">__mro_entries__</code></a> method is replaced with an unpacked result of
 calling this method.  If a <em>bases</em> item is an instance of <a class="reference internal" href="functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a>,
-or it doesn't have an <code class="xref py method docutils literal">__mro_entries__</code> method, then it is included in
+or it doesn’t have an <code class="xref py method docutils literal">__mro_entries__</code> method, then it is included in
 the return tuple unchanged.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -608,7 +608,7 @@ instantiation of code objects, and is not raised for normal compilation.</p>
 <dl class="py data">
   <dt id="py:data:types.CellType"><code class="sig-name">CellType</code></dt>
   <dd><p>The type for cell objects: such objects are used as containers for
-a function's <a class="reference internal" href="../glossary.html#term-closure-variable"><span class="xref std std-term">closure variables</span></a>.</p>
+a function’s <a class="reference internal" href="../glossary.html#term-closure-variable"><span class="xref std std-term">closure variables</span></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
@@ -623,8 +623,8 @@ a function's <a class="reference internal" href="../glossary.html#term-closure-v
   <dt id="py:data:types.BuiltinFunctionType"><code class="sig-name">BuiltinFunctionType</code></dt>
   <dt id="py:data:types.BuiltinMethodType"><code class="sig-name">BuiltinMethodType</code></dt>
   <dd><p>The type of built-in functions like <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a> or <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a>, and
-methods of built-in classes.  (Here, the term "built-in" means "written in
-C".)</p>
+methods of built-in classes.  (Here, the term “built-in” means “written in
+C”.)</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -777,7 +777,7 @@ data members which use standard conversion functions; it has the same purpose
 as the <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a> type, but for classes defined in extension modules.</p>
 <p>In addition, when a class is defined with a <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__slots__</code></a> attribute, then for
 each slot, an instance of <code class="xref py class docutils literal">MemberDescriptorType</code> will be added as an attribute
-on the class. This allows the slot to appear in the class's <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.</p>
+on the class. This allows the slot to appear in the class’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
 <pre class="directive-error-source">.. impl-detail::
@@ -789,7 +789,7 @@ on the class. This allows the slot to appear in the class's <a class="reference 
 </dl>
 <dl class="py class">
   <dt id="py:class:types.MappingProxyType"><em class="property">class</em> <code class="sig-name">MappingProxyType(mapping)</code></dt>
-  <dd><p>Read-only proxy of a mapping. It provides a dynamic view on the mapping's
+  <dd><p>Read-only proxy of a mapping. It provides a dynamic view on the mapping’s
 entries, which means that when the mapping changes, the view reflects these
 changes.</p>
 <div class="versionadded">
@@ -841,18 +841,18 @@ this method never raises a <a class="reference internal" href="exceptions.html#p
 </dl>
 <dl class="py method">
   <dt id="py:method:types.MappingProxyType.items"><code class="sig-name">items()</code></dt>
-  <dd><p>Return a new view of the underlying mapping's items (<code>(key, value)</code>
+  <dd><p>Return a new view of the underlying mapping’s items (<code>(key, value)</code>
 pairs).</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:types.MappingProxyType.keys"><code class="sig-name">keys()</code></dt>
-  <dd><p>Return a new view of the underlying mapping's keys.</p>
+  <dd><p>Return a new view of the underlying mapping’s keys.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:types.MappingProxyType.values"><code class="sig-name">values()</code></dt>
-  <dd><p>Return a new view of the underlying mapping's values.</p>
+  <dd><p>Return a new view of the underlying mapping’s values.</p>
 </dd>
 </dl>
 <div class="directive-error">
@@ -937,7 +937,7 @@ instead.</p>
 <p>This is a descriptor, used to define attributes that act differently when
 accessed through an instance and through a class.  Instance access remains
 normal, but access to an attribute through a class will be routed to the
-class's __getattr__ method; this is done by raising AttributeError.</p>
+class’s __getattr__ method; this is done by raising AttributeError.</p>
 <p>This allows one to have properties active on an instance, and have virtual
 attributes on the class with the same name (see <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">enum.Enum</code></a> for an example).</p>
 <div class="versionadded">

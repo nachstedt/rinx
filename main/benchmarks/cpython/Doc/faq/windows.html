@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -159,7 +159,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="installed.html">&quot;Why is Python Installed on my Computer?&quot; FAQ</a>
+            <a href="installed.html">“Why is Python Installed on my Computer?” FAQ</a>
             
           </li>
         
@@ -224,10 +224,10 @@ with running programs from the Windows command line then everything will seem
 obvious; otherwise, you might need a little more guidance.</p>
 <p>Unless you use some sort of integrated development environment, you will end up
 <em>typing</em> Windows commands into what is referred to as a
-"Command prompt window".  Usually you can create such a window from your
+“Command prompt window”.  Usually you can create such a window from your
 search bar by searching for <code>cmd</code>.  You should be able to recognize
-when you have started such a window because you will see a Windows "command
-prompt", which usually looks like this:</p>
+when you have started such a window because you will see a Windows “command
+prompt”, which usually looks like this:</p>
 <div class="highlight-doscon notranslate">
 <div class="highlight hl-code"><pre>
 C:\&gt;</pre></div>
@@ -246,7 +246,7 @@ program called the Python <em>interpreter</em>.  The interpreter reads your scri
 compiles it into bytecodes, and then executes the bytecodes to run your
 program. So, how do you arrange for the interpreter to handle your Python?</p>
 <p>First, you need to make sure that your command window recognises the word
-"py" as an instruction to start the interpreter.  If you have opened a
+“py” as an instruction to start the interpreter.  If you have opened a
 command window, you should try entering the command <code>py</code> and hitting
 return:</p>
 <div class="highlight-doscon notranslate">
@@ -260,9 +260,9 @@ Python 3.6.4 (v3.6.4:d48eceb, Dec 19 2017, 06:04:45) [MSC v.1900 32 bit (Intel)]
 Type "help", "copyright", "credits" or "license" for more information.
 &gt;&gt;&gt;</pre></div>
 </div>
-<p>You have started the interpreter in "interactive mode". That means you can enter
+<p>You have started the interpreter in “interactive mode”. That means you can enter
 Python statements or expressions interactively and have them executed or
-evaluated while you wait.  This is one of Python's strongest features.  Check it
+evaluated while you wait.  This is one of Python’s strongest features.  Check it
 by entering a few expressions of your choice and seeing the results:</p>
 <div class="highlight-pycon notranslate">
 <div class="highlight hl-code"><pre>
@@ -274,23 +274,23 @@ Hello
 <p>Many people use the interactive mode as a convenient yet highly programmable
 calculator.  When you want to end your interactive Python session,
 call the <a href="#" class="broken-link"><code class="xref py function docutils literal">exit</code></a> function or hold the :kbd:`Ctrl` key down
-while you enter a :kbd:`Z`, then hit the ":kbd:`Enter`" key to get
+while you enter a :kbd:`Z`, then hit the “:kbd:`Enter`” key to get
 back to your Windows command prompt.</p>
 <p>You may also find that you have a Start-menu entry such as :menuselection:`Start
 --&gt; Programs --&gt; Python 3.x --&gt; Python (command line)` that results in you
 seeing the <code>&gt;&gt;&gt;</code> prompt in a new window.  If so, the window will disappear
 after you call the <a href="#" class="broken-link"><code class="xref py function docutils literal">exit</code></a> function or enter the :kbd:`Ctrl-Z`
-character; Windows is running a single "python"
+character; Windows is running a single “python”
 command in the window, and closes it when you terminate the interpreter.</p>
 <p>Now that we know the <code>py</code> command is recognized, you can give your
-Python script to it. You'll have to give either an absolute or a
-relative path to the Python script. Let's say your Python script is
+Python script to it. You’ll have to give either an absolute or a
+relative path to the Python script. Let’s say your Python script is
 located in your desktop and is named <code>hello.py</code>, and your command
-prompt is nicely opened in your home directory so you're seeing something
+prompt is nicely opened in your home directory so you’re seeing something
 similar to:</p>
 <div class="highlight hl-code"><pre>
 C:\Users\YourName&gt;</pre></div>
-<p>So now you'll ask the <code>py</code> command to give your script to Python by
+<p>So now you’ll ask the <code>py</code> command to give your script to Python by
 typing <code>py</code> followed by your script path:</p>
 <div class="highlight hl-code"><pre>
 C:\Users\YourName&gt; py Desktop\hello.py
@@ -300,7 +300,7 @@ hello</pre></div>
 extension with a file type (Python.File) and gives that file type an open
 command that runs the interpreter (<code>D:\Program Files\Python\python.exe "%1"
 %*</code>).  This is enough to make scripts executable from the command prompt as
-'foo.py'.  If you'd rather be able to execute the script by simple typing 'foo'
+‘foo.py’.  If you’d rather be able to execute the script by simple typing ‘foo’
 with no extension you need to add .py to the PATHEXT environment variable.</p>
 <h2 id="why-does-python-sometimes-take-so-long-to-start">Why does Python sometimes take so long to start?</h2>
 <p>Usually Python starts very quickly on Windows, but occasionally there are bug
@@ -318,9 +318,9 @@ offender.</p>
 <p>See <a href="programming.html#faq-create-standalone-binary">How can I create a stand-alone binary from a Python script?</a> for a list of tools that can be used to
 make executables.</p>
 <h2 id="is-a-pyd-file-the-same-as-a-dll">Is a <code>*.pyd</code> file the same as a DLL?</h2>
-<p>Yes, .pyd files are dll's, but there are a few differences.  If you have a DLL
+<p>Yes, .pyd files are dll’s, but there are a few differences.  If you have a DLL
 named <code>foo.pyd</code>, then it must have a function <code>PyInit_foo()</code>.  You can then
-write Python "import foo", and Python will search for foo.pyd (as well as
+write Python “import foo”, and Python will search for foo.pyd (as well as
 foo.py, foo.pyc) and if it finds it, will attempt to call <code>PyInit_foo()</code> to
 initialize it.  You do not link your .exe with foo.lib, as that would cause
 Windows to require the DLL to be present.</p>
@@ -334,24 +334,24 @@ In a .pyd, linkage is defined in a list of available functions.</p>
 <p>Embedding the Python interpreter in a Windows app can be summarized as follows:</p>
 <ol class="arabic period">
 <li><p>Do <strong>not</strong> build Python into your .exe file directly.  On Windows, Python must
-be a DLL to handle importing modules that are themselves DLL's.  (This is the
+be a DLL to handle importing modules that are themselves DLL’s.  (This is the
 first key undocumented fact.)  Instead, link to :file:`python{NN}.dll`; it is
 typically installed in <code>C:\Windows\System</code>.  <em>NN</em> is the Python version, a
-number such as "33" for Python 3.3.</p>
+number such as “33” for Python 3.3.</p>
 <p>You can link to Python in two different ways.  Load-time linking means
 linking against :file:`python{NN}.lib`, while run-time linking means linking
 against :file:`python{NN}.dll`.  (General note: :file:`python{NN}.lib` is the
-so-called "import lib" corresponding to :file:`python{NN}.dll`.  It merely
+so-called “import lib” corresponding to :file:`python{NN}.dll`.  It merely
 defines symbols for the linker.)</p>
 <p>Run-time linking greatly simplifies link options; everything happens at run
 time.  Your code must load :file:`python{NN}.dll` using the Windows
 <code>LoadLibraryEx()</code> routine.  The code must also use access routines and data
-in :file:`python{NN}.dll` (that is, Python's C API's) using pointers obtained
+in :file:`python{NN}.dll` (that is, Python’s C API’s) using pointers obtained
 by the Windows <code>GetProcAddress()</code> routine.  Macros can make using these
-pointers transparent to any C code that calls routines in Python's C API.</p>
+pointers transparent to any C code that calls routines in Python’s C API.</p>
 </li>
-<li><p>If you use SWIG, it is easy to create a Python "extension module" that will
-make the app's data and methods available to Python.  SWIG will handle just
+<li><p>If you use SWIG, it is easy to create a Python “extension module” that will
+make the app’s data and methods available to Python.  SWIG will handle just
 about all the grungy details for you.  The result is C code that you link
 <em>into</em> your .exe file (!)  You do <strong>not</strong> have to create a DLL file, and this
 also simplifies linking.</p>
@@ -379,11 +379,11 @@ with your extension module.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyRun_SimpleString</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>import myApp<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Import the shadow class.</span></span></pre></div>
 </div>
 </li>
-<li><p>There are two problems with Python's C API which will become apparent if you
+<li><p>There are two problems with Python’s C API which will become apparent if you
 use a compiler other than MSVC, the compiler used to build pythonNN.dll.</p>
-<p>Problem 1: The so-called "Very High Level" functions that take <code>FILE *</code>
+<p>Problem 1: The so-called “Very High Level” functions that take <code>FILE *</code>
 arguments will not work in a multi-compiler environment because each
-compiler's notion of a <code>struct FILE</code> will be different.  From an implementation
+compiler’s notion of a <code>struct FILE</code> will be different.  From an implementation
 standpoint these are very low level functions.</p>
 <p>Problem 2: SWIG generates the following code when generating wrappers to void
 functions:</p>
@@ -400,15 +400,15 @@ fail in a mult-compiler environment.  Replace such code by:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_BuildValue</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span><span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 </div>
-<p>It may be possible to use SWIG's <code>%typemap</code> command to make the change
-automatically, though I have not been able to get this to work (I'm a
+<p>It may be possible to use SWIG’s <code>%typemap</code> command to make the change
+automatically, though I have not been able to get this to work (I’m a
 complete SWIG newbie).</p>
 </li>
 <li><p>Using a Python shell script to put up a Python interpreter window from inside
 your Windows app is not a good idea; the resulting window will be independent
-of your app's windowing system.  Rather, you (or the wxPythonWindow class)
-should create a "native" interpreter window.  It is easy to connect that
-window to the Python interpreter.  You can redirect Python's i/o to _any_
+of your app’s windowing system.  Rather, you (or the wxPythonWindow class)
+should create a “native” interpreter window.  It is easy to connect that
+window to the Python interpreter.  You can redirect Python’s i/o to _any_
 object that supports read and write, so all you need is a Python object
 (defined in your extension module) that contains read() and write() methods.</p>
 </li>
@@ -419,8 +419,8 @@ recommends 4 spaces for distributed Python code; this is also the Emacs
 python-mode default.</p>
 <p>Under any editor, mixing tabs and spaces is a bad idea.  MSVC is no different in
 this respect, and is easily configured to use spaces: Take :menuselection:`Tools
---&gt; Options --&gt; Tabs`, and for file type "Default" set "Tab size" and "Indent
-size" to 4, and select the "Insert spaces" radio button.</p>
+--&gt; Options --&gt; Tabs`, and for file type “Default” set “Tab size” and “Indent
+size” to 4, and select the “Insert spaces” radio button.</p>
 <p>Python raises <a class="reference internal" href="../library/exceptions.html#py:exception:IndentationError"><code class="xref py exception docutils literal">IndentationError</code></a> or <a class="reference internal" href="../library/exceptions.html#py:exception:TabError"><code class="xref py exception docutils literal">TabError</code></a> if mixed tabs
 and spaces are causing problems in leading whitespace.
 You may also run the <a class="reference internal" href="../library/tabnanny.html#py:module:tabnanny" title="tabnanny: Tool for detecting white space related problems in Python source files in a directory tree."><code class="xref py module docutils literal">tabnanny</code></a> module to check a directory tree

@@ -253,6 +253,11 @@
             
           </li>
         
+          <li class="toctree-l2">
+            <a href="csv_table.html#markup-in-the-title">Markup in the Title</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -349,6 +354,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -360,6 +370,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -435,9 +450,9 @@ is tokenized.</p>
 </tbody>
 </table>
 <h2 id="table-with-a-title">Table with a Title</h2>
-<p>The directive's argument, if given, becomes the table's caption:</p>
+<p>The directive’s argument, if given, becomes the table’s caption:</p>
 <table class="csv-table">
-<caption><span class="caption-number">Table 3 </span>Popular Fruits</caption>
+<caption><span class="caption-number">Table 4 </span>Popular Fruits</caption>
 <tbody>
 <tr>
 <td><p>Apple</p>
@@ -482,7 +497,7 @@ is tokenized.</p>
 </table>
 <h2 id="header"><code>:header:</code></h2>
 <p>Supplies header rows as CSV data in the option itself, so the body holds only
-the table's real data. They are prepended to the rows and counted as header
+the table’s real data. They are prepended to the rows and counted as header
 rows automatically:</p>
 <table class="csv-table">
 <thead>
@@ -659,7 +674,7 @@ other internal target in rinx today, the link resolves to this
 </td>
 </tr>
 <tr>
-<td><p>He said "hello"</p>
+<td><p>He said “hello”</p>
 </td>
 <td><p>A doubled quote is one literal quote.</p>
 </td>
@@ -725,7 +740,7 @@ second line</p>
 <table class="csv-table">
 <tbody>
 <tr>
-<td><p>He said "hello"</p>
+<td><p>He said “hello”</p>
 </td>
 <td><p>Red</p>
 </td>
@@ -749,10 +764,10 @@ keeps it in the field text:</p>
 </table>
 <h2 id="file"><code>:file:</code></h2>
 <p>Reads the data from a file instead of the directive body. The path resolves
-relative to this document, and the file must be declared in the library's
-<code>csv_data</code> attribute in <code>BUILD.bazel</code> so it reaches the parse action:</p>
+relative to this document, and the file must be declared in the library’s
+<code>parse_data</code> attribute in <code>BUILD.bazel</code> so it reaches the parse action:</p>
 <table class="csv-table">
-<caption><span class="caption-number">Table 4 </span>Fruits, from a file</caption>
+<caption><span class="caption-number">Table 5 </span>Fruits, from a file</caption>
 <thead>
 <tr>
 <th><p>Fruit</p>
@@ -778,6 +793,45 @@ relative to this document, and the file must be declared in the library's
 <td><p>Grape, Concord</p>
 </td>
 <td><p>Purple</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>A file a Bazel rule generates is declared the same way, and named by its path
+in the workspace, as if it lay beside its source:</p>
+<table class="csv-table">
+<caption><span class="caption-number">Table 6 </span>Fruits, from a file a genrule wrote</caption>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+<tr>
+<td><p>Grape, Concord</p>
+</td>
+<td><p>Purple</p>
+</td>
+</tr>
+<tr>
+<td><p>Quince</p>
+</td>
+<td><p>Golden</p>
 </td>
 </tr>
 </tbody>
@@ -843,6 +897,25 @@ cross-references all work inside a cell:</p>
 <td><p>Reference</p>
 </td>
 <td><p><a href="csv_table.html#fruit-csv-table">fruit-csv-table</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="markup-in-the-title">Markup in the Title</h2>
+<p>A title is inline markup:</p>
+<table class="csv-table">
+<caption><span class="caption-number">Table 7 </span>Sizes in <code>px</code>, <em>rounded</em></caption>
+<tbody>
+<tr>
+<td><p>Small</p>
+</td>
+<td><p>8</p>
+</td>
+</tr>
+<tr>
+<td><p>Large</p>
+</td>
+<td><p>32</p>
 </td>
 </tr>
 </tbody>

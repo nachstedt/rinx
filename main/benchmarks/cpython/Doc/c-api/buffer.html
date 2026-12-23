@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -289,7 +289,7 @@ without intermediate copying.</p>
 <a href="buffer.html#bufferobjects">buffer protocol</a>.  This protocol has two sides:</p>
 <span id="index-1"></span>
 <ul>
-<li><p>on the producer side, a type can export a "buffer interface" which allows
+<li><p>on the producer side, a type can export a “buffer interface” which allows
 objects of that type to expose information about their underlying buffer.
 This interface is described in the section <a href="typeobj.html#buffer-structs">Buffer Object Structures</a>; for
 Python see <a href="../reference/datamodel.html#python-buffer-protocol">Emulating buffer types</a>.</p>
@@ -319,7 +319,7 @@ over a target object:</p>
 </li>
 </ul>
 <p>In both cases, <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a> must be called when the buffer
-isn't needed anymore.  Failure to do so could lead to various issues such as
+isn’t needed anymore.  Failure to do so could lead to various issues such as
 resource leaks.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -327,7 +327,7 @@ resource leaks.</p>
 <a href="../reference/datamodel.html#python-buffer-protocol">Emulating buffer types</a> and <a class="reference internal" href="../library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a>.</p>
 </div>
 <h2 id="buffer-structure">Buffer structure</h2>
-<p>Buffer structures (or simply "buffers") are useful as a way to expose the
+<p>Buffer structures (or simply “buffers”) are useful as a way to expose the
 binary data from another object to the Python programmer.  They can also be
 used as a zero-copy slicing mechanism.  Using their ability to reference a
 block of memory, it is possible to expose any data to the Python programmer
@@ -512,10 +512,10 @@ be filled in correctly. Otherwise, this field MUST be <code>NULL</code>.</p>
 </dd>
 </dl>
 </blockquote>
-<p><a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> can be |'d to any of the flags in the next section.
+<p><a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> can be |’d to any of the flags in the next section.
 Since <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a> is defined as 0, <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a>
 can be used as a stand-alone flag to request a simple writable buffer.</p>
-<p><a class="reference internal" href="buffer.html#c:macro:PyBUF_FORMAT"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> must be |'d to any of the flags except <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a>, because
+<p><a class="reference internal" href="buffer.html#c:macro:PyBUF_FORMAT"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> must be |’d to any of the flags except <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a>, because
 the latter already implies format <code>B</code> (unsigned bytes). <code class="xref c macro docutils literal">PyBUF_FORMAT</code> cannot be
 used on its own.</p>
 <h3 id="shape-strides-suboffsets">shape, strides, suboffsets</h3>
@@ -936,7 +936,7 @@ and suboffsets:</p>
 <dl class="c function">
   <dt id="c:function:PyObject_CheckBuffer"><code class="sig-name">int PyObject_CheckBuffer(PyObject *obj)</code></dt>
   <dd><p>Return <code>1</code> if <em>obj</em> supports the buffer interface otherwise <code>0</code>.  When <code>1</code> is
-returned, it doesn't guarantee that <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a> will
+returned, it doesn’t guarantee that <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a> will
 succeed.  This function always succeeds.</p>
 </dd>
 </dl>
@@ -959,7 +959,7 @@ must be called exactly once.</p>
 <dl class="c function">
   <dt id="c:function:PyBuffer_Release"><code class="sig-name">void PyBuffer_Release(Py_buffer *view)</code></dt>
   <dd><p>Release the buffer <em>view</em> and release the <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>
-(i.e. decrement the reference count) to the view's supporting object,
+(i.e. decrement the reference count) to the view’s supporting object,
 <code>view-&gt;obj</code>. This function MUST be called when the buffer
 is no longer being used, otherwise reference leaks may occur.</p>
 <p>It is an error to call this function on a buffer that was not obtained via

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -520,7 +520,7 @@ write permission, and the mailbox will need to be re-opened to re-obtain write
 permission.</p>
 </dd>
 </dl>
-<p>There's also a subclass for secure connections:</p>
+<p>There’s also a subclass for secure connections:</p>
 <dl class="py class">
   <dt id="py:class:imaplib.IMAP4_SSL"><em class="property">class</em> <code class="sig-name">IMAP4_SSL(host='', port=IMAP4_SSL_PORT, *, ssl_context=None, timeout=None)</code></dt>
   <dd><p>This is a subclass derived from <a class="reference internal" href="imaplib.html#py:class:imaplib.IMAP4"><code class="xref py class docutils literal">IMAP4</code></a> that connects over an SSL
@@ -602,7 +602,7 @@ example of usage.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <p>Documents describing the protocol, sources for servers
-implementing it, by the University of Washington's IMAP Information Center
+implementing it, by the University of Washington’s IMAP Information Center
 can all be found at (<strong>Source Code</strong>) https://github.com/uw-imap/imap (<strong>Not Maintained</strong>).</p>
 </div>
 <h2 id="imap4-objects">IMAP4 Objects</h2>
@@ -610,7 +610,7 @@ can all be found at (<strong>Source Code</strong>) https://github.com/uw-imap/im
 uppercase or lowercase.</p>
 <p>All arguments to commands are converted to strings, except for <code>AUTHENTICATE</code>,
 and the last argument to <code>APPEND</code> which is passed as an IMAP4 literal.  If
-necessary (the string contains IMAP4 protocol-sensitive characters and isn't
+necessary (the string contains IMAP4 protocol-sensitive characters and isn’t
 enclosed with either parentheses or double quotes) each string is quoted.
 However, the <em>password</em> argument to the <code>LOGIN</code> command is always quoted. If
 you want to avoid having an argument string quoted (eg: the <em>flags</em> argument to
@@ -619,7 +619,7 @@ you want to avoid having an argument string quoted (eg: the <em>flags</em> argum
 <code>'OK'</code> or <code>'NO'</code>, and <em>data</em> is either the text from the command response,
 or mandated results from the command. Each <em>data</em> is either a <code>bytes</code>, or a
 tuple. If a tuple, then the first part is the header of the response, and the
-second part contains the data (ie: 'literal' value).</p>
+second part contains the data (ie: ‘literal’ value).</p>
 <p>The <em>message_set</em> options to commands below is a string specifying one or more
 messages to be acted upon.  It may be a simple message number (<code>'1'</code>), a range
 of message numbers (<code>'2:4'</code>), or a group of non-contiguous ranges separated by
@@ -685,10 +685,10 @@ mailbox. This is the recommended command before <code>LOGOUT</code>.</p>
   <dt id="py:method:imaplib.IMAP4.enable"><code class="sig-name">IMAP4.enable(capability)</code></dt>
   <dd><p>Enable <em>capability</em> (see <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5161.html"><strong>RFC 5161</strong></a>).  Most capabilities do not need to be
 enabled.  Currently only the <code>UTF8=ACCEPT</code> capability is supported
-(see :RFC:`6855`).</p>
+(see <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6855.html"><strong>RFC 6855</strong></a>).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
-<p>The <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.enable"><code class="xref py method docutils literal">enable</code></a> method itself, and :RFC:`6855` support.</p>
+<p>The <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.enable"><code class="xref py method docutils literal">enable</code></a> method itself, and <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6855.html"><strong>RFC 6855</strong></a> support.</p>
 </div>
 </dd>
 </dl>
@@ -720,7 +720,7 @@ non-standard, but is supported by the <code>Cyrus</code> server.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.getquota"><code class="sig-name">IMAP4.getquota(root)</code></dt>
-  <dd><p>Get the <code>quota</code> <em>root</em>'s resource usage and limits. This method is part of the
+  <dd><p>Get the <code>quota</code> <em>root</em>’s resource usage and limits. This method is part of the
 IMAP4 QUOTA extension defined in rfc2087.</p>
 </dd>
 </dl>
@@ -733,7 +733,7 @@ of the IMAP4 QUOTA extension defined in rfc2087.</p>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.idle"><code class="sig-name">IMAP4.idle(duration=None)</code></dt>
   <dd><p>Return an <code class="xref py class docutils literal">Idler</code>: an iterable context manager implementing the
-IMAP4 <code>IDLE</code> command as defined in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2177.html"><strong>RFC 2177</strong></a>.</p>
+IMAP4 <code>IDLE</code> command as defined in <span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2177.html"><strong>RFC 2177</strong></a>.</p>
 <p>The returned object sends the <code>IDLE</code> command when activated by the
 :keyword:`with` statement, produces IMAP untagged responses via the
 <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> protocol, and sends <code>DONE</code> upon context exit.</p>
@@ -784,7 +784,7 @@ processing 3 responses...
 </div>
 <div class="admonition tip">
   <p class="admonition-title">Tip</p>
-<p>The <code>IDLE</code> context's maximum duration, as passed to
+<p>The <code>IDLE</code> context’s maximum duration, as passed to
 <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.idle"><code class="xref py method docutils literal">IMAP4.idle</code></a>, is respected when waiting for the first response
 in a burst. Therefore, an expired <code class="xref py class docutils literal">Idler</code> will cause this
 generator to return immediately without producing anything. Callers
@@ -857,7 +857,7 @@ Returned data are tuples of message part envelope and data.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.namespace"><code class="sig-name">IMAP4.namespace()</code></dt>
-  <dd><p>Returns IMAP namespaces as defined in <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2342.html"><strong>RFC 2342</strong></a>.</p>
+  <dd><p>Returns IMAP namespaces as defined in <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2342.html"><strong>RFC 2342</strong></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -895,7 +895,7 @@ envelope and data.</p>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.proxyauth"><code class="sig-name">IMAP4.proxyauth(user)</code></dt>
   <dd><p>Assume authentication as <em>user</em>. Allows an authorised administrator to proxy
-into any user's mailbox.</p>
+into any user’s mailbox.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -974,7 +974,7 @@ supported by the <code>Cyrus</code> server.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.setquota"><code class="sig-name">IMAP4.setquota(root, limits)</code></dt>
-  <dd><p>Set the <code>quota</code> <em>root</em>'s resource <em>limits</em>. This method is part of the IMAP4
+  <dd><p>Set the <code>quota</code> <em>root</em>’s resource <em>limits</em>. This method is part of the IMAP4
 QUOTA extension defined in rfc2087.</p>
 </dd>
 </dl>
@@ -1030,8 +1030,8 @@ best practices.</p>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.store"><code class="sig-name">IMAP4.store(message_set, command, flag_list)</code></dt>
   <dd><p>Alters flag dispositions for messages in mailbox.  <em>command</em> is specified by
-section 6.4.6 of <span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2060.html"><strong>RFC 2060</strong></a> as being one of "FLAGS", "+FLAGS", or "-FLAGS",
-optionally with a suffix of ".SILENT".</p>
+section 6.4.6 of <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2060.html"><strong>RFC 2060</strong></a> as being one of “FLAGS”, “+FLAGS”, or “-FLAGS”,
+optionally with a suffix of “.SILENT”.</p>
 <p>For example, to set the delete flag on all messages:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">typ</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">M</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">search</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ALL<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1040,8 +1040,8 @@ optionally with a suffix of ".SILENT".</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">M</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">expunge</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Creating flags containing ']' (for example: "[test]") violates
-<span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3501.html"><strong>RFC 3501</strong></a> (the IMAP protocol).  However, imaplib has historically
+<p>Creating flags containing ‘]’ (for example: “[test]”) violates
+<span class="target" id="index-9"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3501.html"><strong>RFC 3501</strong></a> (the IMAP protocol).  However, imaplib has historically
 allowed creation of such tags, and popular IMAP servers, such as Gmail,
 accept and produce such flags.  There are non-Python programs which also
 create such tags.  Although it is an RFC violation and IMAP clients and
@@ -1090,7 +1090,7 @@ will be raised.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.unselect"><code class="sig-name">IMAP4.unselect()</code></dt>
-  <dd><p><a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.unselect"><code class="xref py method docutils literal">imaplib.IMAP4.unselect</code></a> frees server's resources associated with the
+  <dd><p><a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.unselect"><code class="xref py method docutils literal">imaplib.IMAP4.unselect</code></a> frees server’s resources associated with the
 selected mailbox and returns the server to the authenticated
 state. This command performs the same actions as <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.close"><code class="xref py method docutils literal">imaplib.IMAP4.close</code></a>, except
 that no messages are permanently removed from the currently

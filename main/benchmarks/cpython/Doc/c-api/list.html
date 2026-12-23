@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -297,7 +297,7 @@ the list type.  This function always succeeds.</p>
   <dd><p>Return a new list of length <em>len</em> on success, or <code>NULL</code> on failure.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>If <em>len</em> is greater than zero, the returned list object's items are
+<p>If <em>len</em> is greater than zero, the returned list object’s items are
 set to <code>NULL</code>. Thus you cannot use abstract API functions such as
 <a class="reference internal" href="sequence.html#c:function:PySequence_SetItem"><code class="xref c function docutils literal">PySequence_SetItem</code></a> or expose the object to Python code before
 setting all items to a real object with <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a> or
@@ -347,7 +347,7 @@ If <em>index</em> is out of bounds, return <code>-1</code> and set an <a class="
 exception.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This function "steals" a reference to <em>item</em> and discards a reference to
+<p>This function “steals” a reference to <em>item</em> and discards a reference to
 an item already in the list at the affected position.</p>
 </div>
 </dd>
@@ -360,7 +360,7 @@ normally only used to fill in new lists where there is no previous content.</p>
 <a href="../using/configure.html#debug-build">debug mode</a> or <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-assertions"><code class="xref std cmdoption docutils literal">with assertions</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This macro "steals" a reference to <em>item</em>, and, unlike
+<p>This macro “steals” a reference to <em>item</em>, and, unlike
 <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a>, does <em>not</em> discard a reference to any item that
 is being replaced; any reference in <em>list</em> at position <em>i</em> will be
 leaked.</p>

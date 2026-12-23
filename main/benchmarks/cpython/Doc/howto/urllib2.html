@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -315,7 +315,7 @@ the <em>urlopen</em> function. This is capable of fetching URLs using a variety 
 different protocols. It also offers a slightly more complex interface for
 handling common situations - like basic authentication, cookies, proxies and so
 on. These are provided by objects called handlers and openers.</p>
-<p>urllib.request supports fetching URLs for many "URL schemes" (identified by the string
+<p>urllib.request supports fetching URLs for many “URL schemes” (identified by the string
 before the <code>":"</code> in URL - for example <code>"ftp"</code> is the URL scheme of
 <code>"ftp://python.org/"</code>) using their associated network protocols (e.g. FTP, HTTP).
 This tutorial focuses on the most common case, HTTP.</p>
@@ -346,8 +346,8 @@ location, you can do so via the <a class="reference internal" href="../library/s
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tmp_file</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">html</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>Many uses of urllib will be that simple (note that instead of an 'http:' URL we
-could have used a URL starting with 'ftp:', 'file:', etc.).  However, it's the
+<p>Many uses of urllib will be that simple (note that instead of an ‘http:’ URL we
+could have used a URL starting with ‘ftp:’, ‘file:’, etc.).  However, it’s the
 purpose of this tutorial to explain the more complicated cases, concentrating on
 HTTP.</p>
 <p>HTTP is based on requests and responses - the client makes requests and servers
@@ -369,13 +369,13 @@ schemes.  For example, you can make an FTP request like so:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">req</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Request</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ftp://example.com/<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>In the case of HTTP, there are two extra things that Request objects allow you
 to do: First, you can pass data to be sent to the server.  Second, you can pass
-extra information ("metadata") <em>about</em> the data or about the request itself, to
-the server - this information is sent as HTTP "headers".  Let's look at each of
+extra information (“metadata”) <em>about</em> the data or about the request itself, to
+the server - this information is sent as HTTP “headers”.  Let’s look at each of
 these in turn.</p>
 <h3 id="data">Data</h3>
 <p>Sometimes you want to send data to a URL (often the URL will refer to a CGI
 (Common Gateway Interface) script or other web application). With HTTP,
-this is often done using what's known as a <strong>POST</strong> request. This is often what
+this is often done using what’s known as a <strong>POST</strong> request. This is often what
 your browser does when you submit a HTML form that you filled in on the web. Not
 all POSTs have to come from forms: you can use a POST to transmit arbitrary data
 to your own application. In the common case of HTML forms, the data needs to be
@@ -402,7 +402,7 @@ forms - see <a href="https://www.w3.org/TR/REC-html40/interact/forms.html#h-17.1
 details).</p>
 <p>If you do not pass the <code>data</code> argument, urllib uses a <strong>GET</strong> request. One
 way in which GET and POST requests differ is that POST requests often have
-"side-effects": they change the state of the system in some way (for example by
+“side-effects”: they change the state of the system in some way (for example by
 placing an order with the website for a hundredweight of tinned spam to be
 delivered to your door).  Though the HTTP standard makes it clear that POSTs are
 intended to <em>always</em> cause side-effects, and GET requests <em>never</em> to cause
@@ -427,7 +427,7 @@ GET request by encoding it in the URL itself.</p>
 <p>Notice that the full URL is created by adding a <code>?</code> to the URL, followed by
 the encoded values.</p>
 <h3 id="headers">Headers</h3>
-<p>We'll discuss here one particular HTTP header, to illustrate how to add headers
+<p>We’ll discuss here one particular HTTP header, to illustrate how to add headers
 to your HTTP request.</p>
 <p>Some websites [#]_ dislike being browsed by programs, or send different versions
 to different browsers [#]_. By default urllib identifies itself as
@@ -466,8 +466,8 @@ HTTP URLs.</p>
 <p>The exception classes are exported from the <a class="reference internal" href="../library/urllib.error.html#py:module:urllib.error" title="urllib.error: Exception classes raised by urllib.request."><code class="xref py module docutils literal">urllib.error</code></a> module.</p>
 <h3 id="urlerror">URLError</h3>
 <p>Often, URLError is raised because there is no network connection (no route to
-the specified server), or the specified server doesn't exist.  In this case, the
-exception raised will have a 'reason' attribute, which is a tuple containing an
+the specified server), or the specified server doesn’t exist.  In this case, the
+exception raised will have a ‘reason’ attribute, which is a tuple containing an
 error code and a text error message.</p>
 <p>e.g.</p>
 <div class="highlight hl-code"><pre>
@@ -479,15 +479,15 @@ error code and a text error message.</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">getaddrinfo failed<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="httperror">HTTPError</h3>
-<p>Every HTTP response from the server contains a numeric "status code". Sometimes
+<p>Every HTTP response from the server contains a numeric “status code”. Sometimes
 the status code indicates that the server is unable to fulfil the request. The
 default handlers will handle some of these responses for you (for example, if
-the response is a "redirection" that requests the client fetch the document from
-a different URL, urllib will handle that for you). For those it can't handle,
-urlopen will raise an <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a>. Typical errors include '404' (page not
-found), '403' (request forbidden), and '401' (authentication required).</p>
+the response is a “redirection” that requests the client fetch the document from
+a different URL, urllib will handle that for you). For those it can’t handle,
+urlopen will raise an <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a>. Typical errors include ‘404’ (page not
+found), ‘403’ (request forbidden), and ‘401’ (authentication required).</p>
 <p>See section 10 of <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2616.html"><strong>RFC 2616</strong></a> for a reference on all the HTTP error codes.</p>
-<p>The <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> instance raised will have an integer 'code' attribute, which
+<p>The <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> instance raised will have an integer ‘code’ attribute, which
 corresponds to the error sent by the server.</p>
 <h4 id="error-codes">Error Codes</h4>
 <p>Because the default handlers handle redirects (codes in the 300 range), and
@@ -589,7 +589,7 @@ fetched, particularly the headers sent by the server. It is currently an
 <a class="reference internal" href="../library/http.client.html#py:class:http.client.HTTPMessage"><code class="xref py class docutils literal">http.client.HTTPMessage</code></a> instance.</p>
 </li>
 </ul>
-<p>Typical headers include 'Content-length', 'Content-type', and so on. See the
+<p>Typical headers include ‘Content-length’, ‘Content-type’, and so on. See the
 <a href="https://jkorpela.fi/http.html">Quick Reference to HTTP Headers</a>
 for a useful listing of HTTP headers with brief explanations of their meaning
 and use.</p>
@@ -597,7 +597,7 @@ and use.</p>
 <p>When you fetch a URL you use an opener (an instance of the perhaps
 confusingly named <a class="reference internal" href="../library/urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">urllib.request.OpenerDirector</code></a>). Normally we have been using
 the default opener - via <code>urlopen</code> - but you can create custom
-openers. Openers use handlers. All the "heavy lifting" is done by the
+openers. Openers use handlers. All the “heavy lifting” is done by the
 handlers. Each handler knows how to open URLs for a particular URL scheme (http,
 ftp, etc.), or how to handle an aspect of URL opening, for example HTTP
 redirections or HTTP cookies.</p>
@@ -616,7 +616,7 @@ and other common but slightly specialised situations.</p>
 opener. This means that calls to <code>urlopen</code> will use the opener you have
 installed.</p>
 <p>Opener objects have an <code>open</code> method, which can be called directly to fetch
-urls in the same way as the <code>urlopen</code> function: there's no need to call
+urls in the same way as the <code>urlopen</code> function: there’s no need to call
 <code>install_opener</code>, except as a convenience.</p>
 <h2 id="basic-authentication">Basic Authentication</h2>
 <p>To illustrate creating and installing a handler we will use the
@@ -625,7 +625,7 @@ including an explanation of how Basic Authentication works - see the <a href="ht
 Authentication Tutorial</a>.</p>
 <p>When authentication is required, the server sends a header (as well as the 401
 error code) requesting authentication.  This specifies the authentication scheme
-and a 'realm'. The header looks like: <code>WWW-Authenticate: SCHEME
+and a ‘realm’. The header looks like: <code>WWW-Authenticate: SCHEME
 realm="REALM"</code>.</p>
 <p>e.g.</p>
 <div class="highlight-none notranslate">
@@ -633,19 +633,19 @@ realm="REALM"</code>.</p>
 WWW-Authenticate: Basic realm="cPanel Users"</pre></div>
 </div>
 <p>The client should then retry the request with the appropriate name and password
-for the realm included as a header in the request. This is 'basic
-authentication'. In order to simplify this process we can create an instance of
+for the realm included as a header in the request. This is ‘basic
+authentication’. In order to simplify this process we can create an instance of
 <code>HTTPBasicAuthHandler</code> and an opener to use this handler.</p>
 <p>The <code>HTTPBasicAuthHandler</code> uses an object called a password manager to handle
 the mapping of URLs and realms to passwords and usernames. If you know what the
 realm is (from the authentication header sent by the server), then you can use a
-<code>HTTPPasswordMgr</code>. Frequently one doesn't care what the realm is. In that
+<code>HTTPPasswordMgr</code>. Frequently one doesn’t care what the realm is. In that
 case, it is convenient to use <code>HTTPPasswordMgrWithDefaultRealm</code>. This allows
 you to specify a default username and password for a URL. This will be supplied
 in the absence of you providing an alternative combination for a specific
 realm. We indicate this by providing <code>None</code> as the realm argument to the
 <code>add_password</code> method.</p>
-<p>The top-level URL is the first URL that requires authentication. URLs "deeper"
+<p>The top-level URL is the first URL that requires authentication. URLs “deeper”
 than the URL you pass to .add_password() will also match.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a password manager
@@ -683,17 +683,17 @@ environment variable is set), <code>UnknownHandler</code>, <code>HTTPHandler</co
 <code>HTTPDefaultErrorHandler</code>, <code>HTTPRedirectHandler</code>, <code>FTPHandler</code>,
 <code>FileHandler</code>, <code>DataHandler</code>, <code>HTTPErrorProcessor</code>.</p>
 </div>
-<p><code>top_level_url</code> is in fact <em>either</em> a full URL (including the 'http:' scheme
+<p><code>top_level_url</code> is in fact <em>either</em> a full URL (including the ‘http:’ scheme
 component and the hostname and optionally the port number)
-e.g. <code>"http://example.com/"</code> <em>or</em> an "authority" (i.e. the hostname,
+e.g. <code>"http://example.com/"</code> <em>or</em> an “authority” (i.e. the hostname,
 optionally including the port number) e.g. <code>"example.com"</code> or <code>"example.com:8080"</code>
 (the latter example includes a port number).  The authority, if present, must
-NOT contain the "userinfo" component - for example <code>"joe:password@example.com"</code> is
+NOT contain the “userinfo” component - for example <code>"joe:password@example.com"</code> is
 not correct.</p>
 <h2 id="proxies">Proxies</h2>
 <p><strong>urllib</strong> will auto-detect your proxy settings and use those. This is through
 the <code>ProxyHandler</code>, which is part of the normal handler chain when a proxy
-setting is detected.  Normally that's a good thing, but there are occasions
+setting is detected.  Normally that’s a good thing, but there are occasions
 when it may not be helpful [#]_. One way to do this is to setup our own
 <code>ProxyHandler</code>, with no proxies defined. This is done using similar steps to
 setting up a <a href="#basic-authentication">Basic Authentication</a> handler:</p>

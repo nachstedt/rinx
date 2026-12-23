@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -517,7 +517,7 @@ similar to that returned by <a class="reference internal" href="functions.html#p
 </dl>
 <dl class="py function">
   <dt id="py:function:bin"><code class="sig-name">bin(integer, /)</code></dt>
-  <dd><p>Convert an integer number to a binary string prefixed with "0b". The result
+  <dd><p>Convert an integer number to a binary string prefixed with “0b”. The result
 is a valid Python expression. If <em>integer</em> is not a Python <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object, it
 has to define an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method that returns an integer. Some
 examples:</p>
@@ -528,7 +528,7 @@ examples:</p>
 &gt;&gt;&gt; bin(-10)
 '-0b1010'</pre></div>
 </blockquote>
-<p>If the prefix "0b" is desired or not, you can use either of the following ways.</p>
+<p>If the prefix “0b” is desired or not, you can use either of the following ways.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; format(14, '#b'), format(14, 'b')
@@ -561,7 +561,7 @@ It cannot be subclassed further.  Its only instances are <code>False</code> and
 it calls <a class="reference internal" href="sys.html#py:function:sys.breakpointhook"><code class="xref py function docutils literal">sys.breakpointhook</code></a>, passing <code>args</code> and <code>kws</code> straight
 through.  By default, <code>sys.breakpointhook()</code> calls
 <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">pdb.set_trace</code></a> expecting no arguments.  In this case, it is
-purely a convenience function so you don't have to explicitly import
+purely a convenience function so you don’t have to explicitly import
 <a class="reference internal" href="pdb.html#py:module:pdb" title="pdb: The Python debugger for interactive interpreters."><code class="xref py module docutils literal">pdb</code></a> or type as much code to enter the debugger.  However,
 <a class="reference internal" href="sys.html#py:function:sys.breakpointhook"><code class="xref py function docutils literal">sys.breakpointhook</code></a> can be set to some other function and
 <a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint</code></a> will automatically call that, allowing you to drop into
@@ -615,7 +615,7 @@ a read-only buffer of the object will be used to initialize the bytes array.</p>
 <dl class="py class">
   <dt><em class="property">class</em> <code class="sig-name">bytes(source=b'')</code></dt>
   <dt><em class="property">class</em> <code class="sig-name">bytes(source, encoding, errors='strict')</code></dt>
-  <dd><p>Return a new "bytes" object which is an immutable sequence of integers in
+  <dd><p>Return a new “bytes” object which is an immutable sequence of integers in
 the range <code>0 &lt;= x &lt; 256</code>.  <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> is an immutable version of
 <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> – it has the same non-mutating methods and the same
 indexing and slicing behavior.</p>
@@ -694,7 +694,7 @@ by <a class="reference internal" href="functions.html#py:function:exec"><code cl
 byte string, or an AST object.  Refer to the <a class="reference internal" href="ast.html#py:module:ast" title="ast: Abstract Syntax Tree classes and manipulation."><code class="xref py module docutils literal">ast</code></a> module documentation
 for information on how to work with AST objects.</p>
 <p>The <em>filename</em> argument should give the file from which the code was read;
-pass some recognizable value if it wasn't read from a file (<code>'&lt;string&gt;'</code> is
+pass some recognizable value if it wasn’t read from a file (<code>'&lt;string&gt;'</code> is
 commonly used).</p>
 <p>The <em>mode</em> argument specifies what kind of code must be compiled; it can be
 <code>'exec'</code> if <em>source</em> consists of a sequence of statements, <code>'eval'</code> if it
@@ -746,7 +746,7 @@ statements in the <a class="reference internal" href="code.html#py:module:code" 
   <p class="admonition-title">Warning</p>
 <p>It is possible to crash the Python interpreter with a
 sufficiently large/complex string when compiling to an AST
-object due to stack depth limitations in Python's AST compiler.</p>
+object due to stack depth limitations in Python’s AST compiler.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
@@ -848,7 +848,7 @@ deprecated; it should only be passed as a single positional argument.</p>
 <dl class="py function">
   <dt id="py:function:delattr"><code class="sig-name">delattr(object, name, /)</code></dt>
   <dd><p>This is a relative of <a class="reference internal" href="functions.html#py:function:setattr"><code class="xref py function docutils literal">setattr</code></a>.  The arguments are an object and a
-string.  The string must be the name of one of the object's attributes.  The
+string.  The string must be the name of one of the object’s attributes.  The
 function deletes the named attribute, provided the object allows it.  For
 example, <code>delattr(x, 'foobar')</code> is equivalent to <code>del x.foobar</code>.
 <em>name</em> need not be a Python identifier (see <a class="reference internal" href="functions.html#py:function:setattr"><code class="xref py function docutils literal">setattr</code></a>).</p>
@@ -877,7 +877,7 @@ must return the list of attributes. This allows objects that implement a custom
 to customize the way
 <a class="reference internal" href="functions.html#py:function:dir"><code class="xref py function docutils literal">dir</code></a> reports their attributes.</p>
 <p>If the object does not provide <a class="reference internal" href="../reference/datamodel.html#py:method:object.__dir__"><code class="xref py method docutils literal">__dir__</code></a>,
-the function tries its best to gather information from the object's
+the function tries its best to gather information from the object’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute, if defined, and
 from its type object.  The resulting list is not necessarily complete and may
 be inaccurate when the object has a custom <a href="#" class="broken-link"><code class="xref py function docutils literal">__getattr__</code></a>.</p>
@@ -885,14 +885,14 @@ be inaccurate when the object has a custom <a href="#" class="broken-link"><code
 objects, as it attempts to produce the most relevant, rather than complete,
 information:</p>
 <ul>
-<li><p>If the object is a module object, the list contains the names of the module's
+<li><p>If the object is a module object, the list contains the names of the module’s
 attributes.</p>
 </li>
 <li><p>If the object is a type or class object, the list contains the names of its
 attributes, and recursively of the attributes of its bases.</p>
 </li>
-<li><p>Otherwise, the list contains the object's attributes' names, the names of its
-class's attributes, and recursively of the attributes of its class's base
+<li><p>Otherwise, the list contains the object’s attributes’ names, the names of its
+class’s attributes, and recursively of the attributes of its class’s base
 classes.</p>
 </li>
 </ul>
@@ -1054,7 +1054,7 @@ user-supplied input may lead to security vulnerabilities.</p>
 either a string or a code object.  If it is a string, the string is parsed as
 a suite of Python statements which is then executed (unless a syntax error
 occurs). [#]_ If it is a code object, it is simply executed.  In all cases,
-the code that's executed is expected to be valid as file input (see the
+the code that’s executed is expected to be valid as file input (see the
 section <a href="../reference/toplevel_components.html#file-input">File input</a> in the Reference Manual). Be aware that the
 :keyword:`nonlocal`, :keyword:`yield`,  and :keyword:`return`
 statements may not be used outside of
@@ -1072,7 +1072,7 @@ that at the module level, globals and locals are the same dictionary.</p>
 <p>When <code>exec</code> gets two separate objects as <em>globals</em> and <em>locals</em>, the
 code will be executed as if it were embedded in a class definition. This
 means functions and classes defined in the executed code will not be able
-to access variables assigned at the top level (as the "top level"
+to access variables assigned at the top level (as the “top level”
 variables are treated as class variables in a class definition).</p>
 </div>
 <p>If the <em>globals</em> dictionary does not contain a value for the key
@@ -1081,9 +1081,9 @@ variables are treated as class variables in a class definition).</p>
 builtins are available to the executed code by inserting your own
 <code>__builtins__</code> dictionary into <em>globals</em> before passing it to <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a>.</p>
 <p>The <em>closure</em> argument specifies a closure–a tuple of cellvars.
-It's only valid when the <em>object</em> is a code object containing
+It’s only valid when the <em>object</em> is a code object containing
 <a class="reference internal" href="../glossary.html#term-closure-variable"><span class="xref std std-term">free (closure) variables</span></a>.
-The length of the tuple must exactly match the length of the code object's
+The length of the tuple must exactly match the length of the code object’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_freevars"><code class="xref py attribute docutils literal">co_freevars</code></a> attribute.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -1173,10 +1173,10 @@ whitespace characters are removed:</p>
    absfloatvalue: `floatnumber` | `infinity` | `nan`
    floatvalue: [`sign`] `absfloatvalue`</pre>
 </div>
-<p>Case is not significant, so, for example, "inf", "Inf", "INFINITY", and
-"iNfINity" are all acceptable spellings for positive infinity.</p>
+<p>Case is not significant, so, for example, “inf”, “Inf”, “INFINITY”, and
+“iNfINity” are all acceptable spellings for positive infinity.</p>
 <p>Otherwise, if the argument is an integer or a floating-point number, a
-floating-point number with the same value (within Python's floating-point
+floating-point number with the same value (within Python’s floating-point
 precision) is returned.  If the argument is outside the range of a Python
 float, an <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> will be raised.</p>
 <p>For a general Python object <code>x</code>, <code>float(x)</code> delegates to
@@ -1202,7 +1202,7 @@ to <a class="reference internal" href="../reference/datamodel.html#py:method:obj
 <span id="index-3"></span>
 <dl class="py function">
   <dt id="py:function:format"><code class="sig-name">format(value, format_spec="", /)</code></dt>
-  <dd><p>Convert a <em>value</em> to a "formatted" representation, as controlled by
+  <dd><p>Convert a <em>value</em> to a “formatted” representation, as controlled by
 <em>format_spec</em>.  The interpretation of <em>format_spec</em> will depend on the type
 of the <em>value</em> argument; however, there is a standard formatting syntax that
 is used by most built-in types: <a href="string.html#formatspec">Format Specification Mini-Language</a>.</p>
@@ -1210,7 +1210,7 @@ is used by most built-in types: <a href="string.html#formatspec">Format Specific
 effect as calling <a href="#" class="broken-link"><code class="xref py function docutils literal">str(value)</code></a>.</p>
 <p>A call to <code>format(value, format_spec)</code> is translated to
 <code>type(value).__format__(value, format_spec)</code> which bypasses the instance
-dictionary when searching for the value's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__</code></a> method.
+dictionary when searching for the value’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__</code></a> method.
 A <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception is raised if the method search reaches
 <a href="#" class="broken-link"><code class="xref py module docutils literal">object</code></a> and the <em>format_spec</em> is non-empty, or if either the
 <em>format_spec</em> or the return value are not strings.</p>
@@ -1236,7 +1236,7 @@ module.</p>
   <dt id="py:function:getattr"><code class="sig-name">getattr(object, name, /)</code></dt>
   <dt><code class="sig-name">getattr(object, name, default, /)</code></dt>
   <dd><p>Return the value of the named attribute of <em>object</em>.  <em>name</em> must be a string.
-If the string is the name of one of the object's attributes, the result is the
+If the string is the name of one of the object’s attributes, the result is the
 value of that attribute.  For example, <code>getattr(x, 'foobar')</code> is equivalent to
 <code>x.foobar</code>.  If the named attribute does not exist, <em>default</em> is returned if
 provided, otherwise <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> is raised.
@@ -1244,7 +1244,7 @@ provided, otherwise <a class="reference internal" href="exceptions.html#py:excep
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Since <a href="../reference/expressions.html#private-name-mangling">private name mangling</a> happens at
-compilation time, one must manually mangle a private attribute's
+compilation time, one must manually mangle a private attribute’s
 (attributes with two leading underscores) name in order to retrieve it with
 <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a>.</p>
 </div>
@@ -1260,7 +1260,7 @@ regardless of where the function is called.</p>
 <dl class="py function">
   <dt id="py:function:hasattr"><code class="sig-name">hasattr(object, name, /)</code></dt>
   <dd><p>The arguments are an object and a string.  The result is <code>True</code> if the
-string is the name of one of the object's attributes, <code>False</code> if not. (This
+string is the name of one of the object’s attributes, <code>False</code> if not. (This
 is implemented by calling <code>getattr(object, name)</code> and seeing whether it
 raises an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> or not.)</p>
 </dd>
@@ -1303,7 +1303,7 @@ signatures for callables are now more comprehensive and consistent.</p>
 <dl class="py function">
   <dt id="py:function:hex"><code class="sig-name">hex(integer, /)</code></dt>
   <dd><p>Convert an integer number to a lowercase hexadecimal string prefixed with
-"0x". If <em>integer</em> is not a Python <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object, it has to define an
+“0x”. If <em>integer</em> is not a Python <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object, it has to define an
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method that returns an integer. Some examples:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1335,7 +1335,7 @@ integer using a base of 16.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:id"><code class="sig-name">id(object, /)</code></dt>
-  <dd><p>Return the "identity" of an object.  This is an integer which
+  <dd><p>Return the “identity” of an object.  This is an integer which
 is guaranteed to be unique and constant for this object during its lifetime.
 Two objects with non-overlapping lifetimes may have the same <a class="reference internal" href="functions.html#py:function:id"><code class="xref py function docutils literal">id</code></a>
 value.</p>
@@ -1446,7 +1446,7 @@ to obtain an integer for the base.  Previous versions used
 help avoid denial of service attacks. A <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised when
 the limit is exceeded while converting a string to an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> or
 when converting an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> into a string would exceed the limit.
-See the <a href="stdtypes.html#int_max_str_digits">integer string conversion length limitation</a> documentation.</p>
+See the <a href="stdtypes.html#int-max-str-digits">integer string conversion length limitation</a> documentation.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
@@ -1553,7 +1553,7 @@ deleting local variables will immediately affect the contents of the
 returned mapping object.</p>
 <p>In an <a class="reference internal" href="../glossary.html#term-optimized-scope"><span class="xref std std-term">optimized scope</span></a> (including functions, generators, and
 coroutines), each call to <code>locals()</code> instead returns a fresh dictionary
-containing the current bindings of the function's local variables and any
+containing the current bindings of the function’s local variables and any
 nonlocal cell references. In this case, name binding changes made via the
 returned dict are <em>not</em> written back to the corresponding local variables
 or nonlocal cell references, and assigning, reassigning, or deleting local
@@ -1561,7 +1561,7 @@ variables and nonlocal cell references does <em>not</em> affect the contents
 of previously returned dictionaries.</p>
 <p>Calling <code>locals()</code> as part of a comprehension in a function, generator, or
 coroutine is equivalent to calling it in the containing scope, except that
-the comprehension's initialised iteration variables will be included. In
+the comprehension’s initialised iteration variables will be included. In
 other scopes, it behaves as if the comprehension were running as a nested
 function.</p>
 <p>Calling <code>locals()</code> as part of a generator expression is equivalent to
@@ -1629,7 +1629,7 @@ such as <code>sorted(iterable, key=keyfunc, reverse=True)[0]</code> and
 <a id="func-memoryview"></a>
 <dl class="py class">
   <dt><em class="property">class</em> <code class="sig-name">memoryview(object)</code></dt>
-  <dd><p>Return a "memory view" object created from the given argument.  See
+  <dd><p>Return a “memory view” object created from the given argument.  See
 <a href="stdtypes.html#typememoryview">Memory Views</a> for more information.</p>
 </dd>
 </dl>
@@ -1679,14 +1679,14 @@ accept any arguments.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> instances do <em>not</em> have <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>
-attributes, so you can't assign arbitrary attributes to an instance of
+attributes, so you can’t assign arbitrary attributes to an instance of
 <a class="reference internal" href="functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:oct"><code class="sig-name">oct(integer, /)</code></dt>
-  <dd><p>Convert an integer number to an octal string prefixed with "0o".  The result
+  <dd><p>Convert an integer number to an octal string prefixed with “0o”.  The result
 is a valid Python expression. If <em>integer</em> is not a Python <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object, it
 has to define an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method that returns an integer. For
 example:</p>
@@ -1698,7 +1698,7 @@ example:</p>
 '-0o70'</pre></div>
 </blockquote>
 <p>If you want to convert an integer number to an octal string either with the prefix
-"0o" or not, you can use either of the following ways.</p>
+“0o” or not, you can use either of the following ways.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; '%#o' % 10, '%o' % 10
@@ -1800,7 +1800,7 @@ first decoded using a platform-dependent encoding or using the specified
 <em>encoding</em> if given.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Python doesn't depend on the underlying operating system's notion of text
+<p>Python doesn’t depend on the underlying operating system’s notion of text
 files; all the processing is done by Python itself, and is therefore
 platform-independent.</p>
 </div>
@@ -1819,7 +1819,7 @@ is <code>max(min(blocksize, 8 MiB), DEFAULT_BUFFER_SIZE)</code>
 when the device block size is available.
 On most systems, the buffer will typically be 128 kilobytes long.</p>
 </li>
-<li><p>"Interactive" text files (files for which <a class="reference internal" href="io.html#py:method:io.IOBase.isatty"><code class="xref py method docutils literal">isatty</code></a>
+<li><p>“Interactive” text files (files for which <a class="reference internal" href="io.html#py:method:io.IOBase.isatty"><code class="xref py method docutils literal">isatty</code></a>
 returns <code>True</code>) use line buffering.  Other text files use the policy
 described above for binary files.</p>
 </li>
@@ -1858,7 +1858,7 @@ unknown encoding.</p>
 Characters not supported by the encoding are replaced with the
 appropriate XML character reference :samp:`&amp;#{nnn};`.</p>
 </li>
-<li><p><code>'backslashreplace'</code> replaces malformed data by Python's backslashed
+<li><p><code>'backslashreplace'</code> replaces malformed data by Python’s backslashed
 escape sequences.</p>
 </li>
 <li><p><code>'namereplace'</code> (also only supported when writing)
@@ -1895,8 +1895,8 @@ file descriptor for the file object is then obtained by calling <em>opener</em> 
 (<em>file</em>, <em>flags</em>). <em>opener</em> must return an open file descriptor (passing
 <a href="#" class="broken-link"><code class="xref py module docutils literal">os.open</code></a> as <em>opener</em> results in functionality similar to passing
 <code>None</code>).</p>
-<p>The newly created file is <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
-<p>The following example uses the <a href="os.html#dir_fd">dir_fd</a> parameter of the
+<p>The newly created file is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
+<p>The following example uses the <a href="os.html#dir-fd">dir_fd</a> parameter of the
 <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a> function to open a file relative to a given directory:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span></span></span>
@@ -2011,7 +2011,7 @@ also be of integer type and <em>mod</em> must be nonzero. If <em>mod</em> is pre
 <em>exp</em> is negative, <em>base</em> must be relatively prime to <em>mod</em>. In that case,
 <code>pow(inv_base, -exp, mod)</code> is returned, where <em>inv_base</em> is an inverse to
 <em>base</em> modulo <em>mod</em>.</p>
-<p>Here's an example of computing an inverse for <code>38</code> modulo <code>97</code>:</p>
+<p>Here’s an example of computing an inverse for <code>38</code> modulo <code>97</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">pow</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">38</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">mod</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">97</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">23</span></span>
@@ -2077,7 +2077,7 @@ value.  And <em>doc</em> creates a docstring for the attribute.</p>
 <p>If <em>c</em> is an instance of <em>C</em>, <code>c.x</code> will invoke the getter,
 <code>c.x = value</code> will invoke the setter, and <code>del c.x</code> the deleter.</p>
 <p>If given, <em>doc</em> will be the docstring of the property attribute. Otherwise, the
-property will copy <em>fget</em>'s docstring (if it exists).  This makes it possible to
+property will copy <em>fget</em>’s docstring (if it exists).  This makes it possible to
 create read-only properties easily using <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a> as a <a class="reference internal" href="../glossary.html#term-decorator"><span class="xref std std-term">decorator</span></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Parrot</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
@@ -2088,9 +2088,9 @@ create read-only properties easily using <a href="#" class="broken-link"><code c
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">voltage</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-comment hl-block hl-documentation hl-python"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-python">&quot;&quot;&quot;</span>Get the current voltage.<span class="hl-punctuation hl-definition hl-comment hl-end hl-python">&quot;&quot;&quot;</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">_voltage</span></span></span></pre></div>
-<p>The <code>@property</code> decorator turns the <code class="xref py method docutils literal">voltage</code> method into a "getter"
+<p>The <code>@property</code> decorator turns the <code class="xref py method docutils literal">voltage</code> method into a “getter”
 for a read-only attribute with the same name, and it sets the docstring for
-<em>voltage</em> to "Get the current voltage."</p>
+<em>voltage</em> to “Get the current voltage.”</p>
 <dl class="py function">
   <dt id="py:function:property.getter"><code class="sig-name">@property.getter</code></dt>
   <dd></dd>
@@ -2202,8 +2202,8 @@ Otherwise, the return value has the same type as <em>number</em>.</p>
   <p class="admonition-title">Note</p>
 <p>The behavior of <a class="reference internal" href="functions.html#py:function:round"><code class="xref py function docutils literal">round</code></a> for floats can be surprising: for example,
 <code>round(2.675, 2)</code> gives <code>2.67</code> instead of the expected <code>2.68</code>.
-This is not a bug: it's a result of the fact that most decimal fractions
-can't be represented exactly as a float.  See <a href="../tutorial/floatingpoint.html#tut-fp-issues">Floating-Point Arithmetic:  Issues and Limitations</a> for
+This is not a bug: it’s a result of the fact that most decimal fractions
+can’t be represented exactly as a float.  See <a href="../tutorial/floatingpoint.html#tut-fp-issues">Floating-Point Arithmetic:  Issues and Limitations</a> for
 more information.</p>
 </div>
 </dd>
@@ -2234,7 +2234,7 @@ the dot notation, but is accessible through <a class="reference internal" href="
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Since <a href="../reference/expressions.html#private-name-mangling">private name mangling</a> happens at
-compilation time, one must manually mangle a private attribute's
+compilation time, one must manually mangle a private attribute’s
 (attributes with two leading underscores) name in order to set it with
 <a class="reference internal" href="functions.html#py:function:setattr"><code class="xref py function docutils literal">setattr</code></a>.</p>
 </div>
@@ -2290,7 +2290,7 @@ compare equal — this is helpful for sorting in multiple passes (for
 example, sort by department, then by salary grade).</p>
 <p>The sort algorithm uses only <code>&lt;</code> comparisons between items.  While
 defining an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__</code></a> method will suffice for sorting,
-:PEP:`8` recommends that all six <a href="../reference/expressions.html#comparisons">rich comparisons</a> be implemented.  This will help avoid bugs when using
+<span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0008/"><strong>PEP 8</strong></a> recommends that all six <a href="../reference/expressions.html#comparisons">rich comparisons</a> be implemented.  This will help avoid bugs when using
 the same data with other ordering tools such as <a class="reference internal" href="functions.html#py:function:max"><code class="xref py function docutils literal">max</code></a> that rely
 on a different underlying method.  Implementing all six comparisons
 also helps avoid confusion for mixed type comparisons which can call
@@ -2353,7 +2353,7 @@ about strings, see <a href="stdtypes.html#textseq">Text Sequence Type — str</a
 <dl class="py function">
   <dt id="py:function:sum"><code class="sig-name">sum(iterable, /, start=0)</code></dt>
   <dd><p>Sums <em>start</em> and the items of an <em>iterable</em> from left to right and returns the
-total.  The <em>iterable</em>'s items are normally numbers, and the start value is not
+total.  The <em>iterable</em>’s items are normally numbers, and the start value is not
 allowed to be a string.</p>
 <p>For some use cases, there are good alternatives to <a class="reference internal" href="functions.html#py:function:sum"><code class="xref py function docutils literal">sum</code></a>.
 The preferred, fast way to concatenate a sequence of strings is by calling
@@ -2397,7 +2397,7 @@ the second argument is an object, <code>isinstance(obj, type)</code> must be tru
 the second argument is a type, <code>issubclass(type2, type)</code> must be true (this
 is useful for classmethods).</p>
 <p>When called directly within an ordinary method of a class, both arguments may
-be omitted ("zero-argument <code class="xref py function docutils literal">super</code>"). In this case, <em>type</em> will be the
+be omitted (“zero-argument <code class="xref py function docutils literal">super</code>”). In this case, <em>type</em> will be the
 enclosing class, and <em>obj</em> will be the first argument of the immediately
 enclosing function (typically <code>self</code>). (This means that zero-argument
 <code class="xref py function docutils literal">super</code> will not work as expected within nested functions, including
@@ -2409,7 +2409,7 @@ closely parallels the use of <em>super</em> in other programming languages.</p>
 <p>The second use case is to support cooperative multiple inheritance in a
 dynamic execution environment.  This use case is unique to Python and is
 not found in statically compiled languages or languages that only support
-single inheritance.  This makes it possible to implement "diamond diagrams"
+single inheritance.  This makes it possible to implement “diamond diagrams”
 where multiple base classes implement the same method.  Good design dictates
 that such implementations have the same calling signature in every case (because the
 order of calls is determined at runtime, because that order adapts
@@ -2442,11 +2442,8 @@ as well as accessing the current instance for ordinary methods.</p>
 <a href="#" class="broken-link"><code class="xref py function docutils literal">super</code></a>, see <a href="https://rhettinger.wordpress.com/2011/05/26/super-considered-super/">guide to using super()</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<dl>
-<dt><a class="reference internal" href="functions.html#py:class:super"><code class="xref py class docutils literal">super</code></a> objects are now <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickleable</code></a> and</dt>
-<dd><p><a class="reference internal" href="copy.html#py:module:copy" title="copy: Shallow and deep copy operations."><code class="xref py module docutils literal">copyable</code></a>.</p>
-</dd>
-</dl>
+<p><a class="reference internal" href="functions.html#py:class:super"><code class="xref py class docutils literal">super</code></a> objects are now <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickleable</code></a> and
+<a class="reference internal" href="copy.html#py:module:copy" title="copy: Shallow and deep copy operations."><code class="xref py module docutils literal">copyable</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -2496,7 +2493,7 @@ definition (besides <em>metaclass</em>) would.</p>
 <p>See also <a href="../reference/datamodel.html#class-customization">Customizing class creation</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Subclasses of <code class="xref py class docutils literal">type</code> which don't override <code>type.__new__</code> may no
+<p>Subclasses of <code class="xref py class docutils literal">type</code> which don’t override <code>type.__new__</code> may no
 longer use the one-argument form to get the type of an object.</p>
 </div>
 </dd>
@@ -2512,7 +2509,7 @@ attribute; however, other objects may have write restrictions on their
 <a class="reference internal" href="types.html#py:class:types.MappingProxyType"><code class="xref py class docutils literal">types.MappingProxyType</code></a> to prevent direct dictionary updates).</p>
 <p>Without an argument, <a class="reference internal" href="functions.html#py:function:vars"><code class="xref py function docutils literal">vars</code></a> acts like <a class="reference internal" href="functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a>.</p>
 <p>A <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception is raised if an object is specified but
-it doesn't have a <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute (for example, if
+it doesn’t have a <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute (for example, if
 its class defines the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__slots__</code></a> attribute).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -2537,7 +2534,7 @@ from each one.</p>
 tuple contains the <em>i</em>-th element from each of the argument iterables.</p>
 <p>Another way to think of <a class="reference internal" href="functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a> is that it turns rows into columns, and
 columns into rows.  This is similar to <a href="https://en.wikipedia.org/wiki/Transpose">transposing a matrix</a>.</p>
-<p><a class="reference internal" href="functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a> is lazy: The elements won't be processed until the iterable is
+<p><a class="reference internal" href="functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a> is lazy: The elements won’t be processed until the iterable is
 iterated on, e.g. by a :keyword:`!for` loop or by wrapping in a
 <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>.</p>
 <p>One thing to consider is that the iterables passed to <a class="reference internal" href="functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a> could have
@@ -2553,7 +2550,7 @@ the result to the length of the shortest iterable:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">fee<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">fi<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">fo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
 </li>
 <li><p><a class="reference internal" href="functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a> is often used in cases where the iterables are assumed to be
-of equal length.  In such cases, it's recommended to use the <code>strict=True</code>
+of equal length.  In such cases, it’s recommended to use the <code>strict=True</code>
 option. Its output is the same as regular <a class="reference internal" href="functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">list</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">zip</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">b<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">strict</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -2621,7 +2618,7 @@ programming, unlike <a class="reference internal" href="importlib.html#py:functi
 replaced (by importing the <a class="reference internal" href="builtins.html#py:module:builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py module docutils literal">builtins</code></a> module and assigning to
 <code>builtins.__import__</code>) in order to change semantics of the
 :keyword:`!import` statement, but doing so is <strong>strongly</strong> discouraged as it
-is usually simpler to use import hooks (see <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a>) to attain the same
+is usually simpler to use import hooks (see <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a>) to attain the same
 goals and does not cause issues with code which assumes the default import
 implementation is in use.  Direct use of <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> is also
 discouraged in favor of <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module</code></a>.</p>
@@ -2634,7 +2631,7 @@ determine the package context of the :keyword:`import` statement.</p>
 <p><em>level</em> specifies whether to use absolute or relative imports. <code>0</code> (the
 default) means only perform absolute imports.  Positive values for
 <em>level</em> indicate the number of parent directories to search relative to the
-directory of the module calling <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> (see <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-0328/"><strong>PEP 328</strong></a> for the
+directory of the module calling <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> (see <span class="target" id="index-16"></span><a class="pep reference external" href="https://peps.python.org/pep-0328/"><strong>PEP 328</strong></a> for the
 details).</p>
 <p>When the <em>name</em> variable is of the form <code>package.module</code>, normally, the
 top-level package (the name up till the first dot) is returned, <em>not</em> the

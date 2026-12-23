@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -405,7 +405,7 @@
 <p><strong>Source code:</strong> :source:`Lib/idlelib/`</p>
 <span id="index-0"></span>
 <hr />
-<p>IDLE is Python's Integrated Development and Learning Environment.</p>
+<p>IDLE is Python’s Integrated Development and Learning Environment.</p>
 <p>IDLE has the following features:</p>
 <ul>
 <li><p>cross-platform: works mostly the same on Windows, Unix, and macOS</p>
@@ -456,10 +456,9 @@ described below are moved around to conform to Apple guidelines.</p>
 <dt>Recent Files</dt>
 <dd><p>Open a list of recent files.  Click one to open it.</p>
 </dd>
-<dt>.. index::</dt>
-<dd><p>single: Module browser
-single: Path browser</p>
-</dd>
+</dl>
+<span id="index-1"></span>
+<dl>
 <dt>Module Browser</dt>
 <dd><p>Show functions, classes, and methods in the current Editor file in a
 tree structure.  In the shell, open a module first.</p>
@@ -478,8 +477,8 @@ do Save As instead.</p>
 <dd><p>Save the current window with a Save As dialog.  The file saved becomes the
 new associated file for the window. (If your file manager is set to hide
 extensions, the current extension will be omitted in the file name box.
-If the new filename has no '.', '.py' and '.txt' will be added for Python
-and text files, except that on macOS Aqua,'.py' is added for all files.)</p>
+If the new filename has no ‘.’, ‘.py’ and ‘.txt’ will be added for Python
+and text files, except that on macOS Aqua,’.py’ is added for all files.)</p>
 </dd>
 <dt>Save Copy As…</dt>
 <dd><p>Save the current window to different file without changing the associated
@@ -598,10 +597,8 @@ non-whitespace character of a line by applying <a class="reference internal" hre
 including lines within multiline strings.  Except for Shell windows,
 remove extra newlines at the end of the file.</p>
 </dd>
-<dt>.. index::</dt>
-<dd><p>single: Run script</p>
-</dd>
 </dl>
+<span id="index-2"></span>
 <h3 id="run-menu-editor-window-only">Run menu (Editor window only)</h3>
 <a id="run-module"></a>
 <dl>
@@ -666,10 +663,9 @@ line.  Use this to view source lines referenced in an exception traceback
 and lines found by Find in Files. Also available in the context menu of
 the Shell window and Output windows.</p>
 </dd>
-<dt>.. index::</dt>
-<dd><p>single: debugger
-single: stack viewer</p>
-</dd>
+</dl>
+<span id="index-3"></span>
+<dl>
 <dt>Debugger (toggle)</dt>
 <dd><p>When activated, code entered in the Shell or run from an Editor will run
 under the debugger.  In the Editor, breakpoints can be set with the context
@@ -740,7 +736,7 @@ and open docs.python.org showing the latest Python documentation.</p>
 <p>Additional help sources may be added here with the Configure IDLE dialog under
 the General tab. See the <a href="idle.html#help-sources">Help sources</a> subsection below
 for more on Help menu choices.</p>
-<span id="index-1"></span>
+<span id="index-4"></span>
 <h3 id="context-menus">Context menus</h3>
 <p>Open a context menu by right-clicking in a window (Control-click on macOS).
 Context menus have the standard clipboard functions also on the Edit menu.</p>
@@ -757,7 +753,7 @@ Context menus have the standard clipboard functions also on the Edit menu.</p>
 </dl>
 <p>Editor windows also have breakpoint functions.  Lines with a breakpoint set are
 specially marked.  Breakpoints only have an effect when running under the
-debugger.  Breakpoints for a file are saved in the user's <code>.idlerc</code>
+debugger.  Breakpoints for a file are saved in the user’s <code>.idlerc</code>
 directory.</p>
 <dl>
 <dt>Set Breakpoint</dt>
@@ -778,7 +774,7 @@ Shell window</em> subsection below.</p>
 <dl>
 <dt>Squeeze</dt>
 <dd><p>If the cursor is over an output line, squeeze all the output between
-the code above and the prompt below down to a 'Squeezed text' label.</p>
+the code above and the prompt below down to a ‘Squeezed text’ label.</p>
 </dd>
 </dl>
 <h2 id="editing-and-navigation">Editing and Navigation</h2>
@@ -788,7 +784,7 @@ and how you start IDLE.  Thereafter, use the File menu.  There can be only
 one open editor window for a given file.</p>
 <p>The title bar contains the name of the file, the full path, and the version
 of Python and IDLE running the window.  The status bar contains the line
-number ('Ln') and column number ('Col').  Line numbers start with 1;
+number (‘Ln’) and column number (‘Col’).  Line numbers start with 1;
 column numbers with 0.</p>
 <p>IDLE assumes that files with a known .py* extension contain Python code
 and that other files do not.  Run Python code with the Run menu.</p>
@@ -800,7 +796,7 @@ the new character is entered in the new space.</p>
 <p>Several non-character keys move the cursor and possibly
 delete characters.  Deletion does not puts text on the clipboard,
 but IDLE has an undo list.  Wherever this doc discusses keys,
-'C' refers to the :kbd:`Control` key on Windows and
+‘C’ refers to the :kbd:`Control` key on Windows and
 Unix and the :kbd:`Command` key on macOS.  (And all such discussions
 assume that the keys have not been re-bound to something else.)</p>
 <ul>
@@ -819,7 +815,7 @@ or next character.</p>
 </li>
 <li><p>:kbd:`C-Backspace` and :kbd:`C-Del` delete one word left or right.</p>
 </li>
-<li><p>:kbd:`C-k` deletes ('kills') everything to the right.</p>
+<li><p>:kbd:`C-k` deletes (‘kills’) everything to the right.</p>
 </li>
 </ul>
 <p>Standard keybindings (like :kbd:`C-c` to copy and :kbd:`C-v` to paste)
@@ -853,7 +849,7 @@ A double click within the box selects and closes.</p>
 predefined interval.  This defaults to 2 seconds; customize it
 in the settings dialog.  (To prevent auto popups, set the delay to a
 large number of milliseconds, such as 100000000.) For imported module
-names or class or function attributes, type '.'.
+names or class or function attributes, type ‘.’.
 For filenames in the root directory, type <a class="reference internal" href="os.html#py:data:os.sep"><code class="xref py data docutils literal">os.sep</code></a> or
 <a class="reference internal" href="os.html#py:data:os.altsep"><code class="xref py data docutils literal">os.altsep</code></a> immediately after an opening quote.  (On Windows,
 one can specify a drive first.)  Move into subdirectories by typing a
@@ -869,27 +865,27 @@ filenames in the current directory instead of a root directory.</p>
 Completions.  (With no prefix, it indents.)  However, if there is only
 one match to the prefix, that match is immediately added to the editor
 text without opening a box.</p>
-<p>Invoking 'Show Completions', or hitting :kbd:`Tab` after a prefix,
-outside of a string and without a preceding '.' opens a box with
+<p>Invoking ‘Show Completions’, or hitting :kbd:`Tab` after a prefix,
+outside of a string and without a preceding ‘.’ opens a box with
 keywords, builtin names, and available module-level names.</p>
 <p>When editing code in an editor (as oppose to Shell), increase the
 available module-level names by running your code
 and not restarting the Shell thereafter.  This is especially useful
 after adding imports at the top of a file.  This also increases
 possible attribute completions.</p>
-<p>Completion boxes initially exclude names beginning with '_' or, for
-modules, not included in '__all__'.  The hidden names can be accessed
-by typing '_' after '.', either before or after the box is opened.</p>
+<p>Completion boxes initially exclude names beginning with ‘_’ or, for
+modules, not included in ‘__all__’.  The hidden names can be accessed
+by typing ‘_’ after ‘.’, either before or after the box is opened.</p>
 <h3 id="calltips">Calltips</h3>
 <p>A calltip is shown automatically when one types :kbd:`(` after the name
 of an <em>accessible</em> function.  A function name expression may include
 dots and subscripts.  A calltip remains until it is clicked, the cursor
 is moved out of the argument area, or :kbd:`)` is typed.  Whenever the
-cursor is in the argument part of a definition, select Edit and "Show
-Call Tip" on the menu or enter its shortcut to display a calltip.</p>
-<p>The calltip consists of the function's signature and docstring up to
-the latter's first blank line or the fifth non-blank line.  (Some builtin
-functions lack an accessible signature.)  A '/' or '*' in the signature
+cursor is in the argument part of a definition, select Edit and “Show
+Call Tip” on the menu or enter its shortcut to display a calltip.</p>
+<p>The calltip consists of the function’s signature and docstring up to
+the latter’s first blank line or the fifth non-blank line.  (Some builtin
+functions lack an accessible signature.)  A ‘/’ or ‘*’ in the signature
 indicates that the preceding or following arguments are passed by
 position or name (keyword) only.  Details are subject to change.</p>
 <p>In Shell, the accessible functions depends on what modules have been
@@ -918,11 +914,11 @@ line to the top of the editor.</p>
 <p>The text and background colors for the context pane can be configured under
 the Highlights tab in the Configure IDLE dialog.</p>
 <h3 id="shell-window">Shell window</h3>
-<p>In IDLE's Shell, enter, edit, and recall complete statements. (Most
+<p>In IDLE’s Shell, enter, edit, and recall complete statements. (Most
 consoles and terminals only work with a single physical line at a time).</p>
 <p>Submit a single-line statement for execution by hitting :kbd:`Return`
 with the cursor anywhere on the line.  If a line is extended with
-Backslash (:kbd:`\`), the cursor must be on the last physical line.
+Backslash (:kbd:`\\`), the cursor must be on the last physical line.
 Submit a multi-line compound statement by entering a blank line after
 the statement.</p>
 <p>When one pastes code into Shell, it is not compiled and possibly executed
@@ -935,7 +931,7 @@ re-started.  This occurs when the user execution process has crashed,
 when one requests a restart on the Shell menu, or when one runs code
 in an editor window.</p>
 <p>The editing features described in previous subsections work when entering
-code interactively.  IDLE's Shell window also responds to the following:</p>
+code interactively.  IDLE’s Shell window also responds to the following:</p>
 <ul>
 <li><p>:kbd:`C-c` attempts to interrupt statement execution (but may fail).</p>
 </li>
@@ -975,9 +971,9 @@ convenient places to store functions that are used frequently from the IDLE
 shell, or for executing import statements to import common modules.</p>
 <p>In addition, <code>Tk</code> also loads a startup file if it is present.  Note that the
 Tk file is loaded unconditionally.  This additional file is <code>.Idle.py</code> and is
-looked for in the user's home directory.  Statements in this file will be
+looked for in the user’s home directory.  Statements in this file will be
 executed in the Tk namespace, so this file is not useful for importing
-functions to be used from IDLE's Python shell.</p>
+functions to be used from IDLE’s Python shell.</p>
 <a id="idlelib-cli"></a>
 <h3 id="command-line-usage">Command-line usage</h3>
 <p>IDLE can be invoked from the command line with various options. The general syntax is:</p>
@@ -1046,11 +1042,11 @@ No editor window is opened, even if that is the default set in the <em>Options</
 <p>IDLE uses a socket to communicate between the IDLE GUI process and the user
 code execution process.  A connection must be established whenever the Shell
 starts or restarts.  (The latter is indicated by a divider line that says
-'RESTART'). If the user process fails to connect to the GUI process, it
-usually displays a <code>Tk</code> error box with a 'cannot connect' message
+‘RESTART’). If the user process fails to connect to the GUI process, it
+usually displays a <code>Tk</code> error box with a ‘cannot connect’ message
 that directs the user here.  It then exits.</p>
 <p>One specific connection failure on Unix systems results from
-misconfigured masquerading rules somewhere in a system's network setup.
+misconfigured masquerading rules somewhere in a system’s network setup.
 When IDLE is started from a terminal, one will see a message starting
 with <code>** Invalid host:</code>.
 The valid value is <code>127.0.0.1 (idlelib.rpc.LOCALHOST)</code>.
@@ -1077,7 +1073,7 @@ initiated by a program crash or Keyboard Interrupt (control-C) may fail
 to connect.  Dismissing the error box or using Restart Shell on the Shell
 menu may fix a temporary problem.</p>
 <p>When IDLE first starts, it attempts to read user configuration files in
-<code>~/.idlerc/</code> (~ is one's home directory).  If there is a problem, an error
+<code>~/.idlerc/</code> (~ is one’s home directory).  If there is a problem, an error
 message should be displayed.  Leaving aside random disk glitches, this can
 be prevented by never editing the files by hand.  Instead, use the
 configuration dialog, under Options.  Once there is an error in a user
@@ -1113,7 +1109,7 @@ For development, this is usually not a problem, but if one wants to
 print faster in IDLE, format and join together everything one wants
 displayed together and then print a single string.  Both format strings
 and <a class="reference internal" href="stdtypes.html#py:method:str.join"><code class="xref py method docutils literal">str.join</code></a> can help combine fields and lines.</p>
-<p>IDLE's standard stream replacements are not inherited by subprocesses
+<p>IDLE’s standard stream replacements are not inherited by subprocesses
 created in the execution process, whether directly by user code or by
 modules such as multiprocessing.  If such subprocess use <code>input</code> from
 sys.stdin or <code>print</code> or <code>write</code> to sys.stdout or sys.stderr,
@@ -1122,7 +1118,7 @@ use <code>python</code> or <code>py</code> rather than <code>pythonw</code> or <
 The secondary subprocess
 will then be attached to that window for input and output.</p>
 <p>If <code>sys</code> is reset by user code, such as with <code>importlib.reload(sys)</code>,
-IDLE's changes are lost and input from the keyboard and output to the screen
+IDLE’s changes are lost and input from the keyboard and output to the screen
 will not work correctly.</p>
 <p>When Shell has the focus, it controls the keyboard and screen.  This is
 normally transparent, but functions that directly access the keyboard
@@ -1137,7 +1133,7 @@ IDLE returns to a Shell prompt instead of exiting.</p>
 <h3 id="user-output-in-shell">User output in Shell</h3>
 <p>When a program outputs text, the result is determined by the
 corresponding output device.  When IDLE executes user code, <code>sys.stdout</code>
-and <code>sys.stderr</code> are connected to the display area of IDLE's Shell.  Some of
+and <code>sys.stderr</code> are connected to the display area of IDLE’s Shell.  Some of
 its features are inherited from the underlying Tk Text widget.  Others
 are programmed additions.  Where it matters, Shell is designed for development
 rather than production runs.</p>
@@ -1146,11 +1142,11 @@ output to Shell will eventually fill memory, resulting in a memory error.
 In contrast, some system text windows only keep the last n lines of output.
 A Windows console, for instance, keeps a user-settable 1 to 9999 lines,
 with 300 the default.</p>
-<p>A Tk Text widget, and hence IDLE's Shell, displays characters (codepoints) in
+<p>A Tk Text widget, and hence IDLE’s Shell, displays characters (codepoints) in
 the BMP (Basic Multilingual Plane) subset of Unicode.  Which characters are
 displayed with a proper glyph and which with a replacement box depends on the
 operating system and installed fonts.  Tab characters cause the following text
-to begin after the next tab stop. (They occur every 8 'characters').  Newline
+to begin after the next tab stop. (They occur every 8 ‘characters’).  Newline
 characters cause following text to appear on a new line.  Other control
 characters are ignored or displayed as a space, box, or something else,
 depending on the operating system and font.  (Moving the text cursor through
@@ -1173,13 +1169,13 @@ replaced with escape codes. As demonstrated above, it allows one to
 identify the characters in a string, regardless of how they are displayed.</p>
 <p>Normal and error output are generally kept separate (on separate lines)
 from code input and each other.  They each get different highlight colors.</p>
-<p>For SyntaxError tracebacks, the normal '^' marking where the error was
+<p>For SyntaxError tracebacks, the normal ‘^’ marking where the error was
 detected is replaced by coloring the text with an error highlight.
 When code run from a file causes other exceptions, one may right click
 on a traceback line to jump to the corresponding line in an IDLE editor.
 The file will be opened if necessary.</p>
 <p>Shell has a special facility for squeezing output lines down to a
-'Squeezed text' label.  This is done automatically
+‘Squeezed text’ label.  This is done automatically
 for output over N lines (N = 50 by default).
 N can be changed in the PyShell section of the General
 page of the Settings dialog.  Output with fewer lines can be squeezed by
@@ -1231,15 +1227,15 @@ with the default subprocess if at all possible.</p>
 </div>
 <h2 id="help-and-preferences">Help and Preferences</h2>
 <h3 id="help-sources">Help sources</h3>
-<p>Help menu entry "IDLE Help" displays a formatted html version of the
+<p>Help menu entry “IDLE Help” displays a formatted html version of the
 IDLE chapter of the Library Reference.  The result, in a read-only
 tkinter text window, is close to what one sees in a web browser.
 Navigate through the text with a mousewheel,
 the scrollbar, or up and down arrow keys held down.
 Or click the TOC (Table of Contents) button and select a section
 header in the opened box.</p>
-<p>Help menu entry "Python Docs" opens the extensive sources of help,
-including tutorials, available at <code>docs.python.org/x.y</code>, where 'x.y'
+<p>Help menu entry “Python Docs” opens the extensive sources of help,
+including tutorials, available at <code>docs.python.org/x.y</code>, where ‘x.y’
 is the currently running Python version.  If your system
 has an off-line copy of the docs (this may be an installation option),
 that will be opened instead.</p>
@@ -1249,7 +1245,7 @@ General tab of the Configure IDLE dialog.</p>
 <h3 id="setting-preferences">Setting preferences</h3>
 <p>The font preferences, highlighting, keys, and general preferences can be
 changed via Configure IDLE on the Option menu.
-Non-default user settings are saved in a <code>.idlerc</code> directory in the user's
+Non-default user settings are saved in a <code>.idlerc</code> directory in the user’s
 home directory.  Problems caused by bad user configuration files are solved
 by editing or deleting one or more of the files in <code>.idlerc</code>.</p>
 <p>On the Font tab, see the text sample for the effect of font face and size
@@ -1263,8 +1259,8 @@ and key set.  To use a newer built-in color theme or key set with older
 IDLEs, save it as a new custom theme or key set and it well be accessible
 to older IDLEs.</p>
 <h3 id="idle-on-macos">IDLE on macOS</h3>
-<p>Under System Preferences: Dock, one can set "Prefer tabs when opening
-documents" to "Always".  This setting is not compatible with the tk/tkinter
+<p>Under System Preferences: Dock, one can set “Prefer tabs when opening
+documents” to “Always”.  This setting is not compatible with the tk/tkinter
 GUI framework used by IDLE, and it breaks a few IDLE features.</p>
 <h3 id="extensions">Extensions</h3>
 <p>IDLE contains an extension facility.  Preferences for extensions can be
@@ -1284,8 +1280,8 @@ of this page for how to use IDLE.</p>
 <p>The files in idlelib are described in idlelib/README.txt.  Access it
 either in idlelib or click Help =&gt; About IDLE on the IDLE menu.  This
 file also maps IDLE menu items to the code that implements the item.
-Except for files listed under 'Startup', the idlelib code is 'private' in
-sense that feature changes can be backported (see <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0434/"><strong>PEP 434</strong></a>).</p>
+Except for files listed under ‘Startup’, the idlelib code is ‘private’ in
+sense that feature changes can be backported (see <span class="target" id="index-5"></span><a class="pep reference external" href="https://peps.python.org/pep-0434/"><strong>PEP 434</strong></a>).</p>
 
       
       <nav class="page-relations">

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -362,7 +362,7 @@
 <p>This module converts between Python values and C structs represented
 as Python <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects.  Compact <a href="struct.html#struct-format-strings">format strings</a>
 describe the intended conversions to/from Python values.
-The module's functions and objects can be used for two largely
+The module’s functions and objects can be used for two largely
 distinct applications, data exchange with external sources (files or
 network connections), or data transfer between the Python application
 and the C layer.</p>
@@ -410,7 +410,7 @@ position <em>offset</em>.  Note that <em>offset</em> is a required argument.</p>
   <dt id="py:function:struct.unpack"><code class="sig-name">unpack(format, buffer)</code></dt>
   <dd><p>Unpack from the buffer <em>buffer</em> (presumably packed by <code>pack(format, ...)</code>)
 according to the format string <em>format</em>.  The result is a tuple even if it
-contains exactly one item.  The buffer's size in bytes must match the
+contains exactly one item.  The buffer’s size in bytes must match the
 size required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize</code></a>.</p>
 </dd>
 </dl>
@@ -418,7 +418,7 @@ size required by the format, as reflected by <a class="reference internal" href=
   <dt id="py:function:struct.unpack_from"><code class="sig-name">unpack_from(format, /, buffer, offset=0)</code></dt>
   <dd><p>Unpack from <em>buffer</em> starting at position <em>offset</em>, according to the format
 string <em>format</em>.  The result is a tuple even if it contains exactly one
-item.  The buffer's size in bytes, starting at position <em>offset</em>, must be at
+item.  The buffer’s size in bytes, starting at position <em>offset</em>, must be at
 least the size required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize</code></a>.</p>
 </dd>
 </dl>
@@ -427,7 +427,7 @@ least the size required by the format, as reflected by <a class="reference inter
   <dd><p>Iteratively unpack from the buffer <em>buffer</em> according to the format
 string <em>format</em>.  This function returns an iterator which will read
 equally sized chunks from the buffer until all its contents have been
-consumed.  The buffer's size in bytes must be a multiple of the size
+consumed.  The buffer’s size in bytes must be a multiple of the size
 required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize</code></a>.</p>
 <p>Each iteration yields a tuple as specified by the format string.</p>
 <div class="versionadded">
@@ -452,7 +452,7 @@ describes the overall properties of the data and one or more format
 characters which describe the actual data values and padding.</p>
 <a id="struct-alignment"></a>
 <h3 id="byte-order-size-and-alignment">Byte Order, Size, and Alignment</h3>
-<p>By default, C types are represented in the machine's native format and byte
+<p>By default, C types are represented in the machine’s native format and byte
 order, and properly aligned by skipping pad bytes if necessary (according to the
 rules used by the C compiler).
 This behavior is chosen so
@@ -554,7 +554,7 @@ b'\xff\x03'</pre></div>
 host system. For example, Intel x86, AMD64 (x86-64), and Apple M1 are
 little-endian; IBM z and many legacy architectures are big-endian.
 Use <a class="reference internal" href="sys.html#py:data:sys.byteorder"><code class="xref py data docutils literal">sys.byteorder</code></a> to check the endianness of your system.</p>
-<p>Native size and alignment are determined using the C compiler's
+<p>Native size and alignment are determined using the C compiler’s
 <code>sizeof</code> expression.  This is always combined with native byte order.</p>
 <p>Standard size depends only on the format character;  see the table in
 the <a href="struct.html#format-characters">Format Characters</a> section.</p>
@@ -570,7 +570,7 @@ appropriate choice of <code>'&lt;'</code> or <code>'&gt;'</code>.</p>
 No padding is added at the beginning or the end of the encoded struct.</p>
 </li>
 <li><p>No padding is added when using non-native size and alignment, e.g.
-with '&lt;', '&gt;', '=', and '!'.</p>
+with ‘&lt;’, ‘&gt;’, ‘=’, and ‘!’.</p>
 </li>
 <li><p>To align the end of a structure to the alignment requirement of a
 particular type, end the format with the code for that type with a repeat
@@ -579,7 +579,7 @@ count of zero.  See <a href="struct.html#struct-examples">Examples</a>.</p>
 </ol>
 <h3 id="format-characters">Format Characters</h3>
 <p>Format characters have the following meaning; the conversion between C and
-Python values should be obvious given their types.  The 'Standard size' column
+Python values should be obvious given their types.  The ‘Standard size’ column
 refers to the size of the packed value in bytes when using standard size; that
 is, when the format string starts with one of <code>'&lt;'</code>, <code>'&gt;'</code>, <code>'!'</code> or
 <code>'='</code>.  When using native size, the size of the packed value is
@@ -862,7 +862,7 @@ long`</p>
 <tr>
 <td><p><code>P</code></p>
 </td>
-<td><p>:c:expr:`void *`</p>
+<td><p>:c:expr:`void \*`</p>
 </td>
 <td><p>integer</p>
 </td>
@@ -915,7 +915,7 @@ order character <code>'='</code> chooses to use little- or big-endian ordering b
 on the host system. The struct module does not interpret this as native
 ordering, so the <code>'P'</code> format is not available.</p>
 </li>
-<li><p>The IEEE 754 binary16 "half precision" type was introduced in the 2008
+<li><p>The IEEE 754 binary16 “half precision” type was introduced in the 2008
 revision of the <a href="#" class="broken-link">IEEE 754 standard</a>. It has a sign
 bit, a 5-bit exponent and 11-bit precision (with 10 bits explicitly stored),
 and can represent numbers between approximately <code>6.1e-05</code> and <code>6.5e+04</code>
@@ -926,7 +926,7 @@ format</a> for more information.</p>
 </li>
 <li><p>When packing, <code>'x'</code> inserts one NUL byte.</p>
 </li>
-<li><p>The <code>'p'</code> format character encodes a "Pascal string", meaning a short
+<li><p>The <code>'p'</code> format character encodes a “Pascal string”, meaning a short
 variable-length string stored in a <em>fixed number of bytes</em>, given by the count.
 The first byte stored is the length of the string, or 255, whichever is
 smaller.  The bytes of the string follow.  If the string passed in to
@@ -982,7 +982,7 @@ any non-zero value will be <code>True</code> when unpacking.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Native byte order examples (designated by the <code>'@'</code> format prefix or
-lack of any prefix character) may not match what the reader's
+lack of any prefix character) may not match what the reader’s
 machine produces as
 that depends on the platform and compiler.</p>
 </div>
@@ -1036,7 +1036,7 @@ In this example, the output was produced on a little endian machine:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">calcsize</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">@ic<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span></span></pre></div>
 <p>The following format <code>'llh0l'</code> results in two pad bytes being added
-at the end, assuming the platform's longs are aligned on 4-byte boundaries:</p>
+at the end, assuming the platform’s longs are aligned on 4-byte boundaries:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">@llh0l<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x01</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x02</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x03</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-constant hl-character hl-escape hl-hex hl-python">\x00</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
@@ -1097,7 +1097,7 @@ are little-endian.  By defining this explicitly, the user need not
 care about the specifics of the platform their code is running on.
 The first character should typically be <code>&lt;</code> or <code>&gt;</code>
 (or <code>!</code>).  Padding is the responsibility of the programmer.  The
-zero-repeat format character won't work.  Instead, the user must
+zero-repeat format character won’t work.  Instead, the user must
 explicitly add <code>'x'</code> pad bytes where needed.  Revisiting the
 examples from the previous section, we have:</p>
 <div class="highlight hl-code"><pre>
@@ -1115,7 +1115,7 @@ examples from the previous section, we have:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">24</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">@llh0l<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&lt;qqh6x<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">True</span></span></pre></div>
-<p>The above results (executed on a 64-bit machine) aren't guaranteed to
+<p>The above results (executed on a 64-bit machine) aren’t guaranteed to
 match when executed on different machines.  For example, the examples
 below were executed on a 32-bit machine:</p>
 <div class="highlight hl-code"><pre>
@@ -1138,7 +1138,7 @@ same format since the format string is only compiled once.</p>
   <p class="admonition-title">Note</p>
 <p>The compiled versions of the most recent format strings passed to
 the module-level functions are cached, so programs that use only a few
-format strings needn't worry about reusing a single <a class="reference internal" href="struct.html#py:class:struct.Struct"><code class="xref py class docutils literal">Struct</code></a>
+format strings needn’t worry about reusing a single <a class="reference internal" href="struct.html#py:class:struct.Struct"><code class="xref py class docutils literal">Struct</code></a>
 instance.</p>
 </div>
 <p>Compiled Struct objects support the following methods and attributes:</p>
@@ -1156,20 +1156,20 @@ instance.</p>
 <dl class="py method">
   <dt id="py:method:struct.Struct.unpack"><code class="sig-name">unpack(buffer)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack"><code class="xref py function docutils literal">unpack</code></a> function, using the compiled format.
-The buffer's size in bytes must equal <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
+The buffer’s size in bytes must equal <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:struct.Struct.unpack_from"><code class="sig-name">unpack_from(buffer, offset=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack_from"><code class="xref py function docutils literal">unpack_from</code></a> function, using the compiled format.
-The buffer's size in bytes, starting at position <em>offset</em>, must be at least
+The buffer’s size in bytes, starting at position <em>offset</em>, must be at least
 <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:struct.Struct.iter_unpack"><code class="sig-name">iter_unpack(buffer)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.iter_unpack"><code class="xref py function docutils literal">iter_unpack</code></a> function, using the compiled format.
-The buffer's size in bytes must be a multiple of <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
+The buffer’s size in bytes must be a multiple of <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>

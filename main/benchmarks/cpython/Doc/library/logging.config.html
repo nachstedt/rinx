@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -186,7 +186,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="platform.html">platform —  Access to underlying platform&#x27;s identifying data</a>
+            <a href="platform.html">platform —  Access to underlying platform’s identifying data</a>
             
           </li>
         
@@ -479,7 +479,7 @@ end user to select from various pre-canned configurations (if the developer
 provides a mechanism to present the choices and load the chosen
 configuration).</p>
 <p>It will raise <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> if the file
-doesn't exist and <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if the file is invalid or
+doesn’t exist and <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if the file is invalid or
 empty.</p>
 <dl>
 <dt>:param fname: A filename, or a file-like object, or an instance derived</dt>
@@ -509,9 +509,9 @@ in the logging configuration.</p>
 <p>:param encoding: The encoding used to open file when <em>fname</em> is filename.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<blockquote>
 <p>An instance of a subclass of <a class="reference internal" href="configparser.html#py:class:configparser.RawConfigParser"><code class="xref py class docutils literal">RawConfigParser</code></a> is
 now accepted as a value for <code>fname</code>. This facilitates:</p>
+<blockquote>
 <ul>
 <li><p>Use of a configuration file where logging configuration is just part
 of the overall application configuration.</p>
@@ -529,7 +529,7 @@ of the runtime environment) before being passed to <code>fileConfig</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>An exception will be thrown if the provided file
-doesn't exist or is invalid or empty.</p>
+doesn’t exist or is invalid or empty.</p>
 </div>
 </div>
 </dd>
@@ -537,7 +537,7 @@ doesn't exist or is invalid or empty.</p>
 <dl class="py function">
   <dt id="py:function:logging.config.listen"><code class="sig-name">listen(port=DEFAULT_LOGGING_CONFIG_PORT, verify=None)</code></dt>
   <dd><p>Starts up a socket server on the specified port, and listens for new
-configurations. If no port is specified, the module's default
+configurations. If no port is specified, the module’s default
 <a href="#" class="broken-link"><code class="xref py data docutils literal">DEFAULT_LOGGING_CONFIG_PORT</code></a> is used. Logging configurations will be
 sent as a file suitable for processing by <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> or
 <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>. Returns a <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> instance on which
@@ -568,9 +568,9 @@ untrusted code could be run under the account of the process which calls
 <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a>. Specifically, if the process calling <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a> runs
 on a multi-user machine where users cannot trust each other, then a
 malicious user could arrange to run essentially arbitrary code in a
-victim user's process, simply by connecting to the victim's
+victim user’s process, simply by connecting to the victim’s
 <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a> socket and sending a configuration which runs whatever
-code the attacker wants to have executed in the victim's process. This is
+code the attacker wants to have executed in the victim’s process. This is
 especially easy to do if the default port is used, but not hard even if a
 different port is used. To avoid the risk of this happening, use the
 <code>verify</code> argument to <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a> to prevent unrecognised
@@ -582,7 +582,7 @@ configurations from being applied.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>If you want to send configurations to the listener which don't
+<p>If you want to send configurations to the listener which don’t
 disable existing loggers, you will need to use a JSON format for
 the configuration, which will use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> for configuration.
 This method allows you to specify <code>disable_existing_loggers</code> as
@@ -611,9 +611,9 @@ them.</p>
 <h2 id="configuration-dictionary-schema">Configuration dictionary schema</h2>
 <p>Describing a logging configuration requires listing the various
 objects to create and the connections between them; for example, you
-may create a handler named 'console' and then say that the logger
-named 'startup' will send its messages to the 'console' handler.
-These objects aren't limited to those provided by the <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a>
+may create a handler named ‘console’ and then say that the logger
+named ‘startup’ will send its messages to the ‘console’ handler.
+These objects aren’t limited to those provided by the <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a>
 module because you might write your own formatter or handler class.
 The parameters to these classes may also need to include external
 objects such as <code>sys.stderr</code>.  The syntax for describing these
@@ -630,7 +630,7 @@ compatibility.</p>
 </li>
 </ul>
 <p>All other keys are optional, but if present they will be interpreted
-as described below.  In all cases below where a 'configuring dict' is
+as described below.  In all cases below where a ‘configuring dict’ is
 mentioned, it will be checked for the special <code>'()'</code> key to see if a
 custom instantiation is required.  If so, the mechanism described in
 <a href="logging.config.html#logging-config-dict-userdef">User-defined objects</a> below is used to create an instance;
@@ -655,7 +655,7 @@ which correspond to the arguments passed to create a
 <li><p><code>defaults</code> (since version &gt;=3.12)</p>
 </li>
 </ul>
-<p>An optional <code>class</code> key indicates the name of the formatter's
+<p>An optional <code>class</code> key indicates the name of the formatter’s
 class (as a dotted module and class name).  The instantiation
 arguments are as for <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a>, thus this key is
 most useful for instantiating a customised subclass of
@@ -693,7 +693,7 @@ handler.</p>
 </li>
 </ul>
 <p>All <em>other</em> keys are passed through as keyword arguments to the
-handler's constructor.  For example, given the snippet:</p>
+handler’s constructor.  For example, given the snippet:</p>
 <div class="highlight-yaml notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">handlers</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
@@ -793,7 +793,7 @@ source, and the handler the destination, of a connection between the
 two.  Of course in the configured objects this is represented by the
 logger holding a reference to the handler.  In the configuration dict,
 this is done by giving each destination object an id which identifies
-it unambiguously, and then using the id in the source object's
+it unambiguously, and then using the id in the source object’s
 configuration to indicate that a connection exists between the source
 and the destination object with that id.</p>
 <p>So, for example, consider the following YAML snippet:</p>
@@ -823,7 +823,7 @@ and the destination object with that id.</p>
 </span></span>
 <span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">handlers</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-meta hl-flow-sequence hl-yaml"><span class="hl-punctuation hl-definition hl-sequence hl-begin hl-yaml">[</span><span class="hl-string hl-unquoted hl-plain hl-in hl-yaml">h1</span><span class="hl-punctuation hl-separator hl-sequence hl-yaml">,</span> <span class="hl-string hl-unquoted hl-plain hl-in hl-yaml">h2</span><span class="hl-punctuation hl-definition hl-sequence hl-end hl-yaml">]</span></span></span></pre></div>
 </div>
-<p>(Note: YAML used here because it's a little more readable than the
+<p>(Note: YAML used here because it’s a little more readable than the
 equivalent Python source form for the dictionary.)</p>
 <p>The ids for loggers are the logger names which would be used
 programmatically to obtain a reference to those loggers, e.g.
@@ -849,10 +849,10 @@ will be able to infer from the context how an object is to be
 instantiated, but when a user-defined object is to be instantiated,
 the system will not know how to do this.  In order to provide complete
 flexibility for user-defined object instantiation, the user needs
-to provide a 'factory' - a callable which is called with a
+to provide a ‘factory’ - a callable which is called with a
 configuration dictionary and which returns the instantiated object.
 This is signalled by an absolute import path to the factory being
-made available under the special key <code>'()'</code>.  Here's a concrete
+made available under the special key <code>'()'</code>.  Here’s a concrete
 example:</p>
 <div class="highlight-yaml notranslate">
 <div class="highlight hl-code"><pre>
@@ -1072,7 +1072,7 @@ it with <a class="reference internal" href="functions.html#py:function:staticmet
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">logging</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">config</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">BaseConfigurator</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">BaseConfigurator</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">importer</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">staticmethod</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">import_module</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>You don't need to wrap with <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a> if you're setting the import
+<p>You don’t need to wrap with <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a> if you’re setting the import
 callable on a configurator <em>instance</em>.</p>
 <a id="configure-queue"></a>
 <h3 id="configuring-queuehandler-and-queuelistener">Configuring QueueHandler and QueueListener</h3>
@@ -1165,8 +1165,8 @@ filtering of messages beyond simple integer levels, using <a class="reference in
 If you need to have instances of <a class="reference internal" href="logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> in your logging
 configuration, you will need to use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>. Note that future
 enhancements to configuration functionality will be added to
-<a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>, so it's worth considering transitioning to this newer
-API when it's convenient to do so.</p>
+<a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>, so it’s worth considering transitioning to this newer
+API when it’s convenient to do so.</p>
 </div>
 <p>Examples of these sections in the file are given below.</p>
 <div class="highlight-ini notranslate">
@@ -1200,7 +1200,7 @@ root logger section is given below.</p>
 <p>The <code>level</code> entry can be one of <code>DEBUG, INFO, WARNING, ERROR, CRITICAL</code> or
 <code>NOTSET</code>. For the root logger only, <code>NOTSET</code> means that all messages will be
 logged. Level values are <a href="functions.html#func-eval">evaluated</a> in the context of the <code>logging</code>
-package's namespace.</p>
+package’s namespace.</p>
 <p>The <code>handlers</code> entry is a comma-separated list of handler names, which must
 appear in the <code>[handlers]</code> section. These names must appear in the
 <code>[handlers]</code> section and have corresponding sections in the configuration
@@ -1220,7 +1220,7 @@ This is illustrated by the following example.</p>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">qualname</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">compiler.parser</span></span></span></span></pre></div>
 </div>
 <p>The <code>level</code> and <code>handlers</code> entries are interpreted as for the root logger,
-except that if a non-root logger's level is specified as <code>NOTSET</code>, the system
+except that if a non-root logger’s level is specified as <code>NOTSET</code>, the system
 consults loggers higher up the hierarchy to determine the effective level of the
 logger. The <code>propagate</code> entry is set to 1 to indicate that messages must
 propagate to handlers higher up the logger hierarchy from this logger, or 0 to
@@ -1240,20 +1240,20 @@ say the name used by the application to get the logger.</p>
 </span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(sys.stdout,)</span></span></span></span></pre></div>
 </div>
-<p>The <code>class</code> entry indicates the handler's class (as determined by <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>
-in the <code>logging</code> package's namespace). The <code>level</code> is interpreted as for
-loggers, and <code>NOTSET</code> is taken to mean 'log everything'.</p>
+<p>The <code>class</code> entry indicates the handler’s class (as determined by <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>
+in the <code>logging</code> package’s namespace). The <code>level</code> is interpreted as for
+loggers, and <code>NOTSET</code> is taken to mean ‘log everything’.</p>
 <p>The <code>formatter</code> entry indicates the key name of the formatter for this
 handler. If blank, a default formatter (<code>logging._defaultFormatter</code>) is used.
 If a name is specified, it must appear in the <code>[formatters]</code> section and have
 a corresponding section in the configuration file.</p>
 <p>The <code>args</code> entry, when <a href="functions.html#func-eval">evaluated</a> in the context of the <code>logging</code>
-package's namespace, is the list of arguments to the constructor for the handler
+package’s namespace, is the list of arguments to the constructor for the handler
 class. Refer to the constructors for the relevant handlers, or to the examples
 below, to see how typical entries are constructed. If not provided, it defaults
 to <code>()</code>.</p>
 <p>The optional <code>kwargs</code> entry, when <a href="functions.html#func-eval">evaluated</a> in the context of the
-<code>logging</code> package's namespace, is the keyword argument dict to the constructor
+<code>logging</code> package’s namespace, is the keyword argument dict to the constructor
 for the handler class. If not provided, it defaults to <code>{}</code>.</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
@@ -1377,7 +1377,7 @@ for the handler class. If not provided, it defaults to <code>{}</code>.</p>
 <p>The arguments for the formatter configuration are the same as the keys
 in the dictionary schema <a href="logging.config.html#logging-config-dictschema-formatters">formatters section</a>.</p>
 <p>The <code>defaults</code> entry, when <a href="functions.html#func-eval">evaluated</a> in the context of
-the <code>logging</code> package's namespace, is a dictionary of default values for
+the <code>logging</code> package’s namespace, is a dictionary of default values for
 custom formatting fields. If not provided, it defaults to <code>None</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>

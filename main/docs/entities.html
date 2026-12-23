@@ -182,7 +182,7 @@
       <h1 id="entities">Entities</h1>
 <p>An <strong>entity</strong> is a typed, identified, attributed thing that can be referenced
 from prose and can point at other such things.</p>
-<p>That shape is not new. A sphinx-needs requirement is one. CPython's
+<p>That shape is not new. A sphinx-needs requirement is one. CPython’s
 <code>.. audit-event::</code> is one. A Python class, as far as the documentation build is
 concerned, is one. What differs between them is vocabulary, not structure — so
 rinx lets a project declare its own vocabulary in a schema file and
@@ -268,7 +268,7 @@ reach for is most of learning the model.</p>
 <p>If the thing you want to record is a string, a number, a choice from a fixed
 set, or a list of those, it is an attribute. If it is prose that deserves
 paragraphs, a code sample, a nested <code>.. note::</code> or a cross-reference, it is a
-section. A requirement's <code>status</code> is an attribute; its verification criteria
+section. A requirement’s <code>status</code> is an attribute; its verification criteria
 are a section.</p>
 <p>This is why the two are separate concepts rather than one field kind with a
 <code>parsed = true</code> flag: they differ in every later phase, not just at parse time.</p>
@@ -340,15 +340,15 @@ must):</p>
 <span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">pattern</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>^JIRA-[0-9]+$<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
 </div>
 <p>A value that does not match is reported as <code>entity.invalid-attribute-value</code> and
-left unset, exactly like a value outside an enum's <code>values</code> — whether it was
+left unset, exactly like a value outside an enum’s <code>values</code> — whether it was
 written as an option, imported from a <code>needs.json</code> or set by an
-<code>.. entity-update::</code>. The pattern is <em>searched for</em>, as JSON Schema's <code>pattern</code>
-keyword is, so write <code>^…$</code> to constrain the whole value. See "Patterns" under
-"Identity" for the dialect. A <code>pattern</code> on any other type is refused when the
+<code>.. entity-update::</code>. The pattern is <em>searched for</em>, as JSON Schema’s <code>pattern</code>
+keyword is, so write <code>^…$</code> to constrain the whole value. See “Patterns” under
+“Identity” for the dialect. A <code>pattern</code> on any other type is refused when the
 schema loads.</p>
 <h3 id="the-title-convention">The <code>title</code> convention</h3>
 <p>Nothing in the schema privileges any attribute name. The <em>rendering</em> convention
-is that an attribute called <code>title</code> becomes the entity's heading instead of a
+is that an attribute called <code>title</code> becomes the entity’s heading instead of a
 row in its field table. Declare it like any other attribute; a type that has no
 title — <code>audit-event</code>, say — simply does not declare one, and its links fall
 back to showing the id.</p>
@@ -359,7 +359,7 @@ back to showing the id.</p>
 shape.</p>
 </li>
 <li><p><code>{ fields = ["name", "args", "version"], split = "comma" }</code> — a
-comma-separated signature. CPython's <code>.. audit-event::</code> shape.</p>
+comma-separated signature. CPython’s <code>.. audit-event::</code> shape.</p>
 </li>
 <li><p>omitted — the type takes no argument, and one given is diagnosed.</p>
 </li>
@@ -370,10 +370,10 @@ count. <em>More</em> parts than declared is an error: there is nowhere to put th
 and dropping them silently is exactly the degradation these diagnostics exist
 to catch.</p>
 <h2 id="identity">Identity</h2>
-<p>An entity's id is determined three ways, in this order:</p>
+<p>An entity’s id is determined three ways, in this order:</p>
 <ol class="arabic period">
 <li><p><strong>An explicit ``:id:``.</strong> Used exactly as written. An illegal one is reported
-rather than repaired — silently rewriting it would leave the author's
+rather than repaired — silently rewriting it would leave the author’s
 <code>:id:</code> and their <code>:links:</code> naming different things.</p>
 </li>
 <li><p><strong>Derived from attributes</strong>, via <code>id = { from = ["name"] }</code>. The named
@@ -394,7 +394,7 @@ line above an entity changes its generated id. That only affects entities whose
 ids were never shown to anyone — give an entity an explicit <code>:id:</code> if you mean
 to link to it.</p>
 <h3 id="patterns">Patterns</h3>
-<p><code>id = { pattern = "^REQ_[0-9]+$" }</code> declares the naming convention a type's ids
+<p><code>id = { pattern = "^REQ_[0-9]+$" }</code> declares the naming convention a type’s ids
 should follow — sphinx-needs expresses the same thing as an <code>id</code> property in a
 <code>schemas.json</code> rule. It is checked against the <strong>final</strong> id, however it was
 determined: explicit, derived, generated or imported, prefix included. A
@@ -408,7 +408,7 @@ author can make. The separate code also lets a project migrating a large corpus
 silence the convention on its own with a <code>.. noqa:</code>, as sphinx-needs lets such a
 rule be <code>severity = "info"</code>.</p>
 <p>Patterns, here and on attributes, are compiled when the schema loads, in the
-dialect of Rust's <code>regex</code> crate. That is JSON Schema's ECMA-262 syntax for
+dialect of Rust’s <code>regex</code> crate. That is JSON Schema’s ECMA-262 syntax for
 everything a naming convention needs — anchors, classes, alternation,
 repetition — but <strong>not</strong> lookaround or backreferences; a pattern using them is
 refused when the schema loads rather than silently matching nothing.</p>
@@ -459,7 +459,7 @@ refused when the schema loads rather than silently matching nothing.</p>
 <p>An attribute that is both <code>required</code> and <code>default</code>-ed is refused at load: it
 could never be missing, so one of the two is a mistake.</p>
 <h2 id="sections">Sections</h2>
-<p>A section is a sub-directive written inside an entity's body. Its content is
+<p>A section is a sub-directive written inside an entity’s body. Its content is
 fully-parsed RST.</p>
 <ul>
 <li><p>The unnamed prose before the first section directive is the <strong>content
@@ -486,7 +486,7 @@ directive that renders as nothing.</p>
 directive needs fields, not paragraphs, and keeping prose out is what bounds
 the index on a project with thousands of requirements.</p>
 <h2 id="relations-and-back-links">Relations and back-links</h2>
-<p>A relation is declared on the type that <strong>carries</strong> it, beside that type's
+<p>A relation is declared on the type that <strong>carries</strong> it, beside that type’s
 attributes. There is no <code>from</code> list, because the source is wherever the option
 is written — which removes a whole class of error where a declared source
 drifts from actual use.</p>
@@ -502,9 +502,9 @@ drifts from actual use.</p>
 </div>
 <p><strong>Back-links are derived, not declared.</strong> A <code>req</code> never says it can be
 <code>verified_by</code> something; that falls out of <code>test.verifies</code> pointing at it. So
-reading the <code>req</code> block alone does not tell you it will show a "Verified by"
+reading the <code>req</code> block alone does not tell you it will show a “Verified by”
 list — the accepted cost of declaring relations where they are used.</p>
-<p>Derivation happens project-wide while the index is built, because an entity's
+<p>Derivation happens project-wide while the index is built, because an entity’s
 incoming edges come from documents it has never heard of.</p>
 <h3 id="what-must-agree">What must agree</h3>
 <p>A shared <strong>outgoing</strong> name constrains nothing. <code>req.links</code> and <code>spec.links</code> are
@@ -541,7 +541,7 @@ sphinx-needs project migrate by choosing a schema rather than by editing
 every document.</p>
 </li>
 </ol>
-<p>Roles are declared at the schema's top level, not inside a type, because the
+<p>Roles are declared at the schema’s top level, not inside a type, because the
 relation is many-to-many: <code>:need:</code> refers to four types at once.</p>
 <div class="highlight-toml notranslate">
 <div class="highlight hl-code"><pre>
@@ -556,7 +556,7 @@ relation is many-to-many: <code>:need:</code> refers to four types at once.</p>
 <span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">role</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
 <span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span>  <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>anything<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span>     <span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> omit `types` to accept any entity</span></span></pre></div>
 </div>
-<p>A reference with no explicit title shows the entity's title, falling back to
+<p>A reference with no explicit title shows the entity’s title, falling back to
 its id. <code>:req:`the boot budget &lt;REQ_001&gt;`</code> overrides that.</p>
 <h2 id="presentation">Presentation</h2>
 <p>With no configuration, an entity renders as a titled block carrying:</p>
@@ -598,7 +598,7 @@ type: a project that declares a new <code>.. req::</code> needs no CSS of its ow
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">entity_templates</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//examples/entities:entity_audit_event.html<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </div>
-<p>The split is ADR-001's rule — a sandboxed build relocates files, so a path in
+<p>The split is ADR-001’s rule — a sandboxed build relocates files, so a path in
 config would break. A template a type names but the site does not supply fails
 the build rather than silently falling back.</p>
 <p>The template receives:</p>
@@ -615,13 +615,15 @@ the build rather than silently falling back.</p>
 <tr>
 <td><p><code>id</code>, <code>type</code>, <code>label</code>, <code>title</code></p>
 </td>
-<td><p>the entity's identity; <code>title</code> may be absent</p>
+<td><p>the entity’s identity; <code>title</code> may be absent</p>
 </td>
 </tr>
 <tr>
 <td><p><code>anchor</code></p>
 </td>
-<td><p>the <code>id</code> attribute a link to this entity targets</p>
+<td><p>the <code>id</code> attribute a link to this entity targets, never empty and never
+twice on a page: a second entity declared under the same id
+(<code>entity.duplicate-id</code>) gets a number after it (<code>entity-REQ_001-1</code>)</p>
 </td>
 </tr>
 <tr>
@@ -663,7 +665,7 @@ the build rather than silently falling back.</p>
 </tbody>
 </table>
 <p>Four separate namespaces, so a back-link named <code>title</code> cannot shadow the
-entity's own — which is why no reserved words are needed. Hyphens in section
+entity’s own — which is why no reserved words are needed. Hyphens in section
 and relation names become underscores (<code>sections.verification_criteria</code>),
 because a hyphen is a subtraction in a Jinja expression.</p>
 <p>Section bodies arrive as <strong>already-rendered HTML</strong>: MiniJinja cannot render
@@ -713,8 +715,8 @@ That is the price of parse-time diagnostics.</p>
 existed, byte for byte.</p>
 <h2 id="editor-support-for-the-schema-file">Editor support for the schema file</h2>
 <p>TOML has no schema language of its own, so <code>schemas/entities.schema.json</code> is a
-JSON Schema over TOML's data model. Editors with TOML support — <code>taplo</code>, and
-through it VS Code's <em>Even Better TOML</em> — pick it up two ways: <code>.taplo.toml</code>
+JSON Schema over TOML’s data model. Editors with TOML support — <code>taplo</code>, and
+through it VS Code’s <em>Even Better TOML</em> — pick it up two ways: <code>.taplo.toml</code>
 associates every <code>**/entities.toml</code> in this repository, and a file outside it
 can point at the schema itself:</p>
 <div class="highlight-toml notranslate">
@@ -728,10 +730,10 @@ flags a mistyped key while you write it.</p>
 <p><strong>It validates the grammar, not the semantics.</strong> The schema knows about table
 structure, field names and types, required versus optional, the seven <code>type</code>
 spellings, the two <code>split</code> values, and unknown keys. It cannot know that a
-relation's <code>to</code> names a declared entity type, that <code>argument.fields</code> names a
+relation’s <code>to</code> names a declared entity type, that <code>argument.fields</code> names a
 declared attribute, that two types share a name, or any of the other rules in
 the <em>Cardinality</em> and <em>Relations</em> sections above — JSON Schema has no way to
-say "this string must name something declared elsewhere in this document".</p>
+say “this string must name something declared elsewhere in this document”.</p>
 <p>So a clean editor means the shape is right, not that the schema loads. The
 loader remains the authority, and it is what the build runs.</p>
 <p>The schema is <strong>generated</strong> from the types the loader deserializes into, and
@@ -781,7 +783,7 @@ renders empty.</p>
 <tr>
 <td><p><code>id</code></p>
 </td>
-<td><p>the entity's id</p>
+<td><p>the entity’s id</p>
 </td>
 </tr>
 <tr>
@@ -793,7 +795,7 @@ renders empty.</p>
 <tr>
 <td><p><code>type_name</code></p>
 </td>
-<td><p>the schema's <em>label</em> — <code>Requirement</code></p>
+<td><p>the schema’s <em>label</em> — <code>Requirement</code></p>
 </td>
 </tr>
 <tr>
@@ -810,14 +812,14 @@ renders empty.</p>
 </tr>
 </tbody>
 </table>
-<p><code>type</code> and <code>type_name</code> read backwards, and are sphinx-needs' own names kept
-deliberately, so a migrating project's filters mean here what they meant there.
+<p><code>type</code> and <code>type_name</code> read backwards, and are sphinx-needs’ own names kept
+deliberately, so a migrating project’s filters mean here what they meant there.
 A built-in wins over a same-named attribute.</p>
 <p>Since one table may list several types, a field only some of them declare is
 perfectly good: it is simply missing on the others, which is what makes
 <code>status == "open"</code> skip an entity whose type has no status rather than fail.</p>
 <h3 id="the-filter-language">The filter language</h3>
-<p>Python's spelling, over the subset that real filters use:</p>
+<p>Python’s spelling, over the subset that real filters use:</p>
 <table class="list-table">
 <thead>
 <tr>
@@ -876,8 +878,8 @@ negation of <code>==</code>, and <code>in</code> against a missing haystack is f
 for the two affix tests, which are measured over the text <code>in</code> already sees —
 so <code>"F" in id</code> and <code>id.startswith("F")</code> cannot disagree about what a
 non-text field is worth.</p>
-<p><code>startswith</code> and <code>endswith</code> are the one place this language admits Python's
-<code>.</code>, and they earned it by measurement: eight wedges of the benchmark corpus'
+<p><code>startswith</code> and <code>endswith</code> are the one place this language admits Python’s
+<code>.</code>, and they earned it by measurement: eight wedges of the benchmark corpus’
 pie charts select by id prefix, and refusing them left each one counting the
 whole project. Every <em>other</em> method and every bare attribute access is still
 refused by name.</p>
@@ -1008,8 +1010,8 @@ to be deterministic rather than merely stable within one run.</p>
 <code>entity-table.empty-result</code> — an empty listing is far more often a filter that
 no longer matches than a deliberate statement.</p>
 <p><code>needflow</code>, <code>needsequence</code>, <code>needpie</code> and <code>needbar</code> <em>are</em> implemented — see
-"Flowcharts of the graph", "Sequence diagrams of the graph" and "Charting the
-graph" below, which ask about this same graph and draw the answer instead of
+“Flowcharts of the graph”, “Sequence diagrams of the graph” and “Charting the
+graph” below, which ask about this same graph and draw the answer instead of
 tabulating it. <code>needlist</code> is not. It is the same question again with a
 different presentation, and would reuse this filter language unchanged.</p>
 <h2 id="flowcharts-of-the-graph">Flowcharts of the graph</h2>
@@ -1064,7 +1066,7 @@ is generated.</p>
 <tr>
 <td><p><code>:config:</code></p>
 </td>
-<td><p>a <code>PlantUML</code> preamble: sphinx-needs' built-in <code>lefttoright</code>/<code>toptobottom</code>, or one declared under <code>[uml_configs]</code></p>
+<td><p>a <code>PlantUML</code> preamble: sphinx-needs’ built-in <code>lefttoright</code>/<code>toptobottom</code>, or one declared under <code>[uml_configs]</code></p>
 </td>
 </tr>
 <tr>
@@ -1084,7 +1086,7 @@ is generated.</p>
 <p>Each node is the same clickable rectangle <code>flow(id)</code> draws in a written
 diagram, so clicking one lands on exactly the anchor a <code>:ref:</code> to that entity
 would, and a <code>:name:</code> makes the picture itself a <code>:ref:</code> target.</p>
-<p>Three defaults differ from sphinx-needs', because a schema here declares its own
+<p>Three defaults differ from sphinx-needs’, because a schema here declares its own
 vocabulary:</p>
 <ul>
 <li><p><strong>An omitted ``:relations:`` draws every relation the schema declares</strong>, where
@@ -1095,19 +1097,19 @@ subgraph, and drawing the edge would make <code>PlantUML</code> invent an unlabe
 for every entity the author filtered out.</p>
 </li>
 <li><p><code>:direction:</code> takes <code>TB</code> or <code>LR</code> only. <code>PlantUML</code> has two layout
-directions; graphviz' <code>RL</code> and <code>BT</code> are reported rather than ignored.</p>
+directions; graphviz’ <code>RL</code> and <code>BT</code> are reported rather than ignored.</p>
 </li>
 </ul>
 <p>A filter matching nothing is <code>entity-flow.empty-result</code> and no picture is
 compiled — <code>PlantUML</code> rejects an empty diagram, so the build would otherwise
 fail with a syntax error naming a generated file nobody wrote.</p>
-<p>sphinx-needs' <code>:show_filters:</code>, <code>:show_legend:</code>, <code>:highlight:</code>,
+<p>sphinx-needs’ <code>:show_filters:</code>, <code>:show_legend:</code>, <code>:highlight:</code>,
 <code>:border_color:</code>, <code>:filter-func:</code>, <code>:engine:</code>, the <code>:root_id:</code> family and the
 legacy <code>:tags:</code>/<code>:status:</code>/<code>:types:</code> filters are each reported by name as
 <code>directive.unsupported-option</code>, with what to write instead, rather than
 silently doing nothing.</p>
 <p>A flowchart is a diagram, so its library needs <code>diagrams = True</code> exactly as the
-written ones do — see the build wiring under "Diagramming entities" below. See
+written ones do — see the build wiring under “Diagramming entities” below. See
 <code>docs/decisions/014-entity-flow.md</code>.</p>
 <h2 id="sequence-diagrams-of-the-graph">Sequence diagrams of the graph</h2>
 <p><code>.. entity-sequence::</code> — sphinx-needs spells it <code>.. needsequence::</code> — draws the
@@ -1115,7 +1117,7 @@ messages entities send each other. Where a flowchart <em>filters</em> the graph,
 sequence diagram <em>walks</em> it: from each <code>:start:</code> entity, a relation named in
 <code>:relations:</code> leads to a <strong>message</strong> entity, and the same relations lead on from
 the message to its <strong>receivers</strong>. Every hop is an arrow labelled with the
-message's title, and every receiver not yet seen is walked in turn, depth
+message’s title, and every receiver not yet seen is walked in turn, depth
 first — so the arrows read in the order the walk reaches them, as they do in
 sphinx-needs.</p>
 <p>A schema declares the shape by giving both types the same relation:</p>
@@ -1199,12 +1201,12 @@ sphinx-needs.</p>
 </tr>
 </tbody>
 </table>
-<p>Each lifeline links to its entity's anchor, as a flowchart's node does.</p>
+<p>Each lifeline links to its entity’s anchor, as a flowchart’s node does.</p>
 <p>Where this departs from sphinx-needs:</p>
 <ul>
 <li><p><code>:relations:</code> is mandatory. sphinx-needs defaults it to <code>links</code>, a name a
-schema here need not have; and unlike a flowchart's, "every relation the
-schema declares" is no sensible default for a walk, since it would follow
+schema here need not have; and unlike a flowchart’s, “every relation the
+schema declares” is no sensible default for a walk, since it would follow
 edges that are no message at all. A diagram without it is an error block
 whose diagnostic lists the relations the schema does declare.</p>
 </li>
@@ -1226,7 +1228,7 @@ is compiled. A walk <code>:max-items:</code> cut short still draws, notes beneat
 picture how many of how many messages it shows, and reports
 <code>entity-sequence.truncated</code> so the build log says so too — silence it with a
 <code>.. noqa:</code> when the cap is deliberate.</p>
-<p>sphinx-needs' <code>:show_filters:</code>, <code>:show_legend:</code>, <code>:show_link_names:</code>,
+<p>sphinx-needs’ <code>:show_filters:</code>, <code>:show_legend:</code>, <code>:show_link_names:</code>,
 <code>:highlight:</code>, <code>:filter-func:</code>, <code>:sort_by:</code>, <code>:export_id:</code>,
 <code>:filter_warning:</code>, <code>:height:</code>, <code>:engine:</code> and the legacy
 <code>:tags:</code>/<code>:status:</code>/<code>:types:</code> filters are each reported by name as
@@ -1249,7 +1251,7 @@ is one filter, and the wedge it draws is how many entities that filter selects.<
 <span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   type == &quot;req&quot; and status == &quot;in_progress&quot;</span></span>
 <span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   type == &quot;req&quot; and status == &quot;closed&quot;</span></span></pre></div>
 </div>
-<p>Its shape is unlike either sibling's: an <code>.. entity-table::</code> takes no argument
+<p>Its shape is unlike either sibling’s: an <code>.. entity-table::</code> takes no argument
 and an <code>.. entity-flow::</code> takes no content, while a chart takes <strong>both</strong>. The
 argument is the title, and <code>:labels:</code> pairs with the content lines <strong>by
 position</strong>.</p>
@@ -1301,7 +1303,7 @@ position</strong>.</p>
 </tr>
 </tbody>
 </table>
-<p>A body line that is a plain <strong>number</strong> is used as the wedge's size directly,
+<p>A body line that is a plain <strong>number</strong> is used as the wedge’s size directly,
 for a chart whose data does not come from the graph at all. A chart of numbers
 alone never reads the index.</p>
 <p><strong>A chart needs no ``diagrams = True``.</strong> It is the one picture here that is not
@@ -1316,7 +1318,7 @@ picture is drawn, for the reason an empty table is reported: a filter that no
 longer matches is far likelier than a deliberate statement.</p>
 </li>
 <li><p><strong>A body with no content line at all</strong> is <code>entity-pie.no-slices</code>, reported
-while parsing — the body is this document's own text, so no index is needed.</p>
+while parsing — the body is this document’s own text, so no index is needed.</p>
 </li>
 <li><p><code>:labels:</code> disagreeing with the wedge count is
 <code>entity-pie.label-count-mismatch</code>. They pair by position, so a mismatch means
@@ -1324,14 +1326,14 @@ at least one wedge is named wrongly, and the labels alone do not show it. The
 wedges are drawn either way.</p>
 </li>
 </ul>
-<p>sphinx-needs' <code>:explode:</code>, <code>:shadow:</code>, <code>:style:</code> and <code>:filter-func:</code> are each
+<p>sphinx-needs’ <code>:explode:</code>, <code>:shadow:</code>, <code>:style:</code> and <code>:filter-func:</code> are each
 reported by name as <code>directive.unsupported-option</code>, with what to write
 instead. See <code>docs/decisions/017-entity-pie.md</code>.</p>
 <h3 id="bar-charts">Bar charts</h3>
 <p><code>.. entity-bar::</code> — sphinx-needs spells it <code>.. needbar::</code> — asks the same
 question in two dimensions. Each body line is one <strong>series</strong> (a legend entry,
 drawn in one colour), split on <code>:separator:</code> into one cell per <strong>category</strong>
-along the axis. A cell is a filter whose count is the bar's height, or a number
+along the axis. A cell is a filter whose count is the bar’s height, or a number
 written outright.</p>
 <div class="highlight-rst notranslate">
 <div class="highlight hl-code"><pre>
@@ -1359,13 +1361,13 @@ written outright.</p>
 <tr>
 <td><p><code>:xlabels:</code></p>
 </td>
-<td><p>the category names, comma-separated — or <code>FROM_DATA</code> to take them from the body's first line</p>
+<td><p>the category names, comma-separated — or <code>FROM_DATA</code> to take them from the body’s first line</p>
 </td>
 </tr>
 <tr>
 <td><p><code>:ylabels:</code></p>
 </td>
-<td><p>the series names, comma-separated — or <code>FROM_DATA</code> to take them from each line's first cell</p>
+<td><p>the series names, comma-separated — or <code>FROM_DATA</code> to take them from each line’s first cell</p>
 </td>
 </tr>
 <tr>
@@ -1383,7 +1385,7 @@ written outright.</p>
 <tr>
 <td><p><code>:stacked:</code></p>
 </td>
-<td><p>pile a category's series on top of each other rather than side by side</p>
+<td><p>pile a category’s series on top of each other rather than side by side</p>
 </td>
 </tr>
 <tr>
@@ -1395,13 +1397,13 @@ written outright.</p>
 <tr>
 <td><p><code>:show_sum:</code></p>
 </td>
-<td><p>write each bar's value in its middle</p>
+<td><p>write each bar’s value in its middle</p>
 </td>
 </tr>
 <tr>
 <td><p><code>:show_top_sum:</code></p>
 </td>
-<td><p>write each bar's value past its end — stacked, the stack's total</p>
+<td><p>write each bar’s value past its end — stacked, the stack’s total</p>
 </td>
 </tr>
 <tr>
@@ -1413,7 +1415,7 @@ written outright.</p>
 <tr>
 <td><p><code>:xlabels_rotation:</code> <code>:ylabels_rotation:</code> <code>:sum_rotation:</code></p>
 </td>
-<td><p>turn the axes' labels or the written values by any whole number of degrees</p>
+<td><p>turn the axes’ labels or the written values by any whole number of degrees</p>
 </td>
 </tr>
 <tr>
@@ -1482,7 +1484,7 @@ beside them.</p>
 <tr>
 <td><p><code>need(id)</code></p>
 </td>
-<td><p>one entity's fields</p>
+<td><p>one entity’s fields</p>
 </td>
 </tr>
 <tr>
@@ -1506,7 +1508,7 @@ beside them.</p>
 <tr>
 <td><p><code>uml(id, key)</code></p>
 </td>
-<td><p>another entity's diagram, expanded here</p>
+<td><p>another entity’s diagram, expanded here</p>
 </td>
 </tr>
 <tr>
@@ -1517,13 +1519,13 @@ beside them.</p>
 </tr>
 </tbody>
 </table>
-<p><code>filter()</code> is the very language "Listing entities" describes, so a filter means
+<p><code>filter()</code> is the very language “Listing entities” describes, so a filter means
 the same thing in a table and in a diagram. <code>flow()</code> and <code>ref()</code> build the same
 href a <code>:ref:</code> to that entity would, so a clickable node lands on the anchor the
 page actually has.</p>
-<p>An entity's attributes, relations and derived back-links share one namespace
+<p>An entity’s attributes, relations and derived back-links share one namespace
 with the built-in <code>id</code>, <code>type</code>, <code>type_name</code>, <code>docname</code> and <code>title</code> — so a
-<code>.. req::</code>'s <code>:owner:</code> reads as <code>need.owner</code>. A built-in name always wins, so a
+<code>.. req::</code>’s <code>:owner:</code> reads as <code>need.owner</code>. A built-in name always wins, so a
 schema declaring an attribute called <code>id</code> cannot change what <code>need.id</code> means.</p>
 <h3 id="architecture-diagrams">Architecture diagrams</h3>
 <p><code>.. entity-arch::</code> (sphinx-needs: <code>.. needarch::</code>) is written <em>inside</em> an entity
@@ -1551,7 +1553,7 @@ another diagram can import it:</p>
 <p>This is what makes architecture diagrams compositional: a component draws
 itself once, and every diagram that reaches it pulls that picture in. A diagram
 written inside a <em>section</em> still knows its entity, even though a section body
-deliberately forgets the entity's type.</p>
+deliberately forgets the entity’s type.</p>
 <p>An import that reaches itself — directly or around a cycle — is
 <code>uml.recursive-import</code>, reported with the route it took. Importing the same
 picture twice side by side is ordinary composition, not a cycle.</p>
@@ -1561,7 +1563,7 @@ finished picture, exactly as they place an <code>.. image::</code>; a <code>:nam
 a <code>:ref:</code> target. <code>:extra:</code> binds comma-separated <code>name: value</code> pairs into the
 template. <code>:debug:</code> shows the expanded PlantUML below the picture — the text
 that was actually compiled, which is what you need when a diagram comes out
-wrong. <code>:config:</code> names a preamble declared under <code>[uml_configs]</code> in the site's
+wrong. <code>:config:</code> names a preamble declared under <code>[uml_configs]</code> in the site’s
 <code>rinx.toml</code>, or one of the two sphinx-needs ships — <code>lefttoright</code> and
 <code>toptobottom</code> — which need nothing declared anywhere; a site entry of the same
 name redefines one.</p>
@@ -1571,8 +1573,8 @@ a <code>filter()</code> matching no entity, say — is reported as <code>uml.emp
 the page simply shows no picture, the same way an empty <code>.. entity-table::</code>
 renders its headings and warns.</p>
 <p><code>:save:</code> is reported as <code>directive.unsupported-option</code>: a sandboxed build action may
-only write files declared before it runs. Build the site's <code>diagram_sources</code>
-output group to get every diagram's expanded source instead.</p>
+only write files declared before it runs. Build the site’s <code>diagram_sources</code>
+output group to get every diagram’s expanded source instead.</p>
 <h3 id="build-wiring-1">Build wiring</h3>
 <p>Diagrams are <strong>opt-in per library</strong>: a library whose documents draw anything
 sets <code>diagrams = True</code>, and one that does not pays nothing for the feature.</p>
@@ -1597,18 +1599,18 @@ sets <code>diagrams = True</code>, and one that does not pays nothing for the fe
 <p>Forgetting the attribute is not silent: a diagram in a library without it
 fails the parse as <code>uml.diagrams-disabled</code> — a flowchart as
 <code>entity-flow.diagrams-disabled</code>, a sequence diagram as
-<code>entity-sequence.diagrams-disabled</code> — on the directive's own line, naming the
+<code>entity-sequence.diagrams-disabled</code> — on the directive’s own line, naming the
 attribute to set.</p>
-<p>A diagram's text depends on the whole entity graph, so it cannot be expanded
+<p>A diagram’s text depends on the whole entity graph, so it cannot be expanded
 until every document has been indexed. Compilation therefore belongs to
 <code>rinx_site</code>, not to any <code>rinx_library</code> — including for a plain
 <code>.. plantuml::</code>, which goes the same way so that the set of diagrams the build
 compiles and the set it validates cannot drift apart. The render action writes
-each diagram's expanded source, and a per-document compile turns it into an
-SVG; an edit that leaves a diagram's text unchanged starts no JVM. The layout
+each diagram’s expanded source, and a per-document compile turns it into an
+SVG; an edit that leaves a diagram’s text unchanged starts no JVM. The layout
 engine is ELK, which ships inside the PlantUML jar, and the text is measured
 with DejaVu fonts the build brings, so neither a Graphviz <code>dot</code> nor any fonts
-need to be installed, and a diagram looks the same on every Linux machine. See
+need to be installed, and a diagram looks the same on every machine. See
 <code>docs/decisions/012-entity-diagrams.md</code>.</p>
 <h2 id="migrating-from-sphinx-needs">Migrating from sphinx-needs</h2>
 <p><code>examples/entities/entities.toml</code> reproduces the built-in vocabulary — <code>req</code>,
@@ -1618,7 +1620,7 @@ unchanged.</p>
 <p>Deliberately <strong>not</strong> supported:</p>
 <ul>
 <li><p><strong>Python filter strings.</strong> <code>.. needtable::</code> and its <code>:filter:</code> <em>are</em>
-supported — see "Listing entities" above — but through this build's own
+supported — see “Listing entities” above — but through this build’s own
 typed filter language rather than a Python interpreter. It covers the
 operators real filters use and diagnoses everything else by name, so a filter
 calling <code>len()</code> is reported rather than silently matching nothing.</p>
@@ -1626,9 +1628,9 @@ calling <code>len()</code> is reported rather than silently matching nothing.</p
 <li><p><strong>The remaining listing directive</strong> (<code>needlist</code>) — a later increment. It
 would reuse the same filter language. <code>needtable</code>, <code>needflow</code>,
 <code>needsequence</code>, <code>needpie</code>, <code>needbar</code>, <code>needuml</code> and <code>needarch</code> <em>are</em>
-supported; see "Listing entities", "Flowcharts of the
-graph", "Sequence diagrams of the graph", "Charting the graph" and
-"Diagramming entities".</p>
+supported; see “Listing entities”, “Flowcharts of the
+graph”, “Sequence diagrams of the graph”, “Charting the graph” and
+“Diagramming entities”.</p>
 </li>
 <li><p><strong>Dynamic functions</strong> (<code>[[copy('id')]]</code>) and <code>needservice</code>. The latter is
 refused by name as <code>needservice.unsupported</code> rather than reported as an
@@ -1637,16 +1639,16 @@ sandboxed action cannot do, and its warning names the route instead — save
 the needs to a <code>needs.json</code> (a last Sphinx build exports every
 service-fetched need in one), declare it in <code>parse_data</code>, and read it with
 <code>.. needimport::</code>. <code>needimport</code>
-<em>is</em> supported — see "Importing from sphinx-needs" below — and so is
-<code>needextend</code>, under this build's own name <code>.. entity-update::</code>; see
+<em>is</em> supported — see “Importing from sphinx-needs” below — and so is
+<code>needextend</code>, under this build’s own name <code>.. entity-update::</code>; see
 <code>docs/decisions/019-entity-update.md</code>.</p>
 </li>
 </ul>
 <h2 id="importing-from-sphinx-needs">Importing from sphinx-needs</h2>
 <p><code>.. needimport::</code> reads a sphinx-needs <code>needs.json</code> and turns every need in it
 into an entity of the importing document. It is a <strong>migration bridge</strong>: it
-keeps an existing project's import lines working, and deliberately does not
-take a name of this build's own — <code>entity-import</code> is left free for a richer
+keeps an existing project’s import lines working, and deliberately does not
+take a name of this build’s own — <code>entity-import</code> is left free for a richer
 construct later. <em>(Why it is built this way:
 ``docs/decisions/016-needimport.md``.)</em></p>
 <div class="highlight-rst notranslate">
@@ -1661,7 +1663,7 @@ construct later. <em>(Why it is built this way:
 <p>Because the file is read <em>while parsing</em>, an imported need is an ordinary
 entity in every later phase: it is indexed, it is a <code>:ref:</code> target, its
 relations contribute derived back-links, and <code>.. entity-table::</code> and
-<code>.. entity-flow::</code> list and draw it. There is no notion of an "external"
+<code>.. entity-flow::</code> list and draw it. There is no notion of an “external”
 entity.</p>
 <h3 id="options-2">Options</h3>
 <table class="list-table">
@@ -1683,7 +1685,7 @@ entity.</p>
 <tr>
 <td><p><code>:version:</code></p>
 </td>
-<td><p>which version block to import; defaults to the file's <code>current_version</code>, or to its sole version</p>
+<td><p>which version block to import; defaults to the file’s <code>current_version</code>, or to its sole version</p>
 </td>
 </tr>
 <tr>
@@ -1707,7 +1709,7 @@ entity.</p>
 <tr>
 <td><p><code>:tags:</code></p>
 </td>
-<td><p>add these values to each imported entity's <code>tags</code> attribute</p>
+<td><p>add these values to each imported entity’s <code>tags</code> attribute</p>
 </td>
 </tr>
 </tbody>
@@ -1715,20 +1717,20 @@ entity.</p>
 <h3 id="what-the-schema-decides">What the schema decides</h3>
 <p>The schema is the authority over the file, not the other way round:</p>
 <ul>
-<li><p>A need's <code>type</code> must name a declared entity type; one that does not is
+<li><p>A need’s <code>type</code> must name a declared entity type; one that does not is
 reported and skipped.</p>
 </li>
 <li><p>Its other fields must be attributes or relations that type declares. Values
 go through the same validation a written <code>:option:</code> does, so an <code>enum</code>
 cannot accept something when imported that it would refuse when typed.</p>
 </li>
-<li><p>sphinx-needs' own bookkeeping keys are ignored by design — <code>docname</code>,
+<li><p>sphinx-needs’ own bookkeeping keys are ignored by design — <code>docname</code>,
 <code>lineno</code>, <code>is_need</code>, <code>is_external</code>, <code>sections</code>, <code>parent_needs</code>, <code>layout</code>,
 <code>constraints*</code>, the whole <code>type_*</code> family and some thirty more. A field that
 is neither bookkeeping nor declared is <strong>reported</strong>, not dropped, since the
 likeliest cause is a project attribute the schema has not declared yet.</p>
 </li>
-<li><p>A need's body comes from its <code>content</code> field, parsed as reStructuredText
+<li><p>A need’s body comes from its <code>content</code> field, parsed as reStructuredText
 into the unnamed content section. Named sections cannot be imported: the
 format has no way to express one.</p>
 </li>
@@ -1737,11 +1739,11 @@ for every need, most of them empty, so an undeclared field with an empty
 value or an explicit <code>null</code> is ignored rather than reported — the author
 wrote neither. A field carrying a real value is still reported. A back-link
 this project <em>derives</em> is ignored for the same reason: the incoming side is
-computed project-wide, so a file's stored copy of it is discarded.</p>
+computed project-wide, so a file’s stored copy of it is discarded.</p>
 </li>
 </ul>
 <h3 id="importing-by-name">Importing by name</h3>
-<p>An argument may be a <em>name</em> instead of a path, declared in the schema's
+<p>An argument may be a <em>name</em> instead of a path, declared in the schema’s
 top-level <code>[import_keys]</code> table — sphinx-needs spells the same thing
 <code>needs_import_keys</code> in its <code>conf.py</code>:</p>
 <div class="highlight-toml notranslate">
@@ -1763,10 +1765,10 @@ order sphinx-needs resolves in, so a key may be spelled with a <code>.json</code
 and still win over a file of that name.</p>
 <h3 id="build-wiring-2">Build wiring</h3>
 <p>The file is ordinary <code>parse_data</code> — a file the parser opens, like the <code>.csv</code>
-behind a <code>.. csv-table::</code>'s <code>:file:</code>, not a dependency on another library. A
+behind a <code>.. csv-table::</code>’s <code>:file:</code>, not a dependency on another library. A
 file named through <code>[import_keys]</code> needs its entry too: a config file can say
 what a name means, but only the build system can put the file in the parse
-action's sandbox.</p>
+action’s sandbox.</p>
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_library</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
@@ -1790,7 +1792,7 @@ opened as a file, so a forgotten <code>[import_keys]</code> entry warns where a
 forgotten <code>parse_data</code> entry fails the build.</p>
 </li>
 <li><p><code>:hide:</code>, <code>:collapse:</code>, <code>:layout:</code> and <code>:style:</code> are refused by name.
-Presentation comes from the schema's per-type <code>template</code> and the render-time
+Presentation comes from the schema’s per-type <code>template</code> and the render-time
 site config.</p>
 </li>
 <li><p><code>:setup:</code>, <code>:pre_template:</code> and <code>:post_template:</code> are refused by name.
@@ -1798,7 +1800,7 @@ They run Python.</p>
 </li>
 <li><p><strong>A ``.. noqa:`` cannot silence a diagnostic from imported prose</strong>, which
 carries no position — JSON has no line to point at. The <code>needimport.*</code>
-diagnostics themselves are reported against the directive's own line and
+diagnostics themselves are reported against the directive’s own line and
 suppress normally.</p>
 </li>
 </ul>
@@ -1849,7 +1851,7 @@ name.</p>
 <tr>
 <td><p><code>entity.id-pattern-mismatch</code></p>
 </td>
-<td><p>a legal id outside its type's <code>id.pattern</code>; the entity keeps it</p>
+<td><p>a legal id outside its type’s <code>id.pattern</code>; the entity keeps it</p>
 </td>
 </tr>
 <tr>
@@ -1890,7 +1892,7 @@ name.</p>
 </tr>
 </tbody>
 </table>
-<p>And, for a <code>.. needimport::</code>, reported against the directive's own line, since
+<p>And, for a <code>.. needimport::</code>, reported against the directive’s own line, since
 a <code>needs.json</code> has no line of its own to name:</p>
 <table class="list-table">
 <thead>
@@ -1995,7 +1997,7 @@ a <code>needs.json</code> has no line of its own to name:</p>
 </tbody>
 </table>
 <p>And, for an <code>.. entity-sequence::</code>, against the offending option line — or the
-directive's own line for a missing option:</p>
+directive’s own line for a missing option:</p>
 <table class="list-table">
 <thead>
 <tr>
@@ -2096,7 +2098,7 @@ entity:</p>
 <tr>
 <td><p><code>entity.disallowed-relation</code></p>
 </td>
-<td><p>a target whose type is outside the relation's <code>to</code></p>
+<td><p>a target whose type is outside the relation’s <code>to</code></p>
 </td>
 </tr>
 <tr>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -306,7 +306,7 @@ This bears repeating:</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>The <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_VECTORCALL"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_VECTORCALL</code></a> flag is now removed from a class
-when the class's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> method is reassigned.
+when the class’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> method is reassigned.
 (This internally sets <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_call"><code class="xref c member docutils literal">tp_call</code></a> only, and thus
 may make it behave differently than the vectorcall function.)
 In earlier Python versions, vectorcall should only be used with
@@ -411,7 +411,7 @@ which can be done by checking <code>PyVectorcall_Function(op) != NULL</code>.</p
 </dl>
 <dl class="c function">
   <dt id="c:function:PyVectorcall_Call"><code class="sig-name">PyObject* PyVectorcall_Call(PyObject *callable, PyObject *tuple, PyObject *dict)</code></dt>
-  <dd><p>Call <em>callable</em>'s <a class="reference internal" href="call.html#c:type:vectorcallfunc"><code class="xref c type docutils literal">vectorcallfunc</code></a> with positional and keyword
+  <dd><p>Call <em>callable</em>’s <a class="reference internal" href="call.html#c:type:vectorcallfunc"><code class="xref c type docutils literal">vectorcallfunc</code></a> with positional and keyword
 arguments given in a tuple and dict, respectively.</p>
 <p>This is a specialized function, intended to be put in the
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_call"><code class="xref c member docutils literal">tp_call</code></a> slot or be used in an implementation of <code>tp_call</code>.
@@ -436,7 +436,7 @@ please see individual documentation for details.</p>
 <tr>
 <th><p>Function</p>
 </th>
-<th colspan="2"><p>callable</p>
+<th><p>callable</p>
 </th>
 <th><p>args</p>
 </th>
@@ -448,7 +448,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_Call"><code class="xref c function docutils literal">PyObject_Call</code></a></p>
 </td>
-<td colspan="2"><p><code>PyObject *</code></p>
+<td><p><code>PyObject *</code></p>
 </td>
 <td><p>tuple</p>
 </td>
@@ -458,7 +458,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallNoArgs"><code class="xref c function docutils literal">PyObject_CallNoArgs</code></a></p>
 </td>
-<td colspan="2"><p><code>PyObject *</code></p>
+<td><p><code>PyObject *</code></p>
 </td>
 <td><p>—</p>
 </td>
@@ -468,7 +468,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallOneArg"><code class="xref c function docutils literal">PyObject_CallOneArg</code></a></p>
 </td>
-<td colspan="2"><p><code>PyObject *</code></p>
+<td><p><code>PyObject *</code></p>
 </td>
 <td><p>1 object</p>
 </td>
@@ -478,7 +478,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a></p>
 </td>
-<td colspan="2"><p><code>PyObject *</code></p>
+<td><p><code>PyObject *</code></p>
 </td>
 <td><p>tuple/<code>NULL</code></p>
 </td>
@@ -488,7 +488,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallFunction"><code class="xref c function docutils literal">PyObject_CallFunction</code></a></p>
 </td>
-<td colspan="2"><p><code>PyObject *</code></p>
+<td><p><code>PyObject *</code></p>
 </td>
 <td><p>format</p>
 </td>
@@ -498,7 +498,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallMethod"><code class="xref c function docutils literal">PyObject_CallMethod</code></a></p>
 </td>
-<td colspan="2"><p>obj + <code>char*</code></p>
+<td><p>obj + <code>char*</code></p>
 </td>
 <td><p>format</p>
 </td>
@@ -508,7 +508,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallFunctionObjArgs"><code class="xref c function docutils literal">PyObject_CallFunctionObjArgs</code></a></p>
 </td>
-<td colspan="2"><p><code>PyObject *</code></p>
+<td><p><code>PyObject *</code></p>
 </td>
 <td><p>variadic</p>
 </td>
@@ -518,7 +518,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallMethodObjArgs"><code class="xref c function docutils literal">PyObject_CallMethodObjArgs</code></a></p>
 </td>
-<td colspan="2"><p>obj + name</p>
+<td><p>obj + name</p>
 </td>
 <td><p>variadic</p>
 </td>
@@ -528,7 +528,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallMethodNoArgs"><code class="xref c function docutils literal">PyObject_CallMethodNoArgs</code></a></p>
 </td>
-<td colspan="2"><p>obj + name</p>
+<td><p>obj + name</p>
 </td>
 <td><p>—</p>
 </td>
@@ -538,7 +538,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_CallMethodOneArg"><code class="xref c function docutils literal">PyObject_CallMethodOneArg</code></a></p>
 </td>
-<td colspan="2"><p>obj + name</p>
+<td><p>obj + name</p>
 </td>
 <td><p>1 object</p>
 </td>
@@ -548,7 +548,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_Vectorcall"><code class="xref c function docutils literal">PyObject_Vectorcall</code></a></p>
 </td>
-<td colspan="2"><p><code>PyObject *</code></p>
+<td><p><code>PyObject *</code></p>
 </td>
 <td><p>vectorcall</p>
 </td>
@@ -558,7 +558,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_VectorcallDict"><code class="xref c function docutils literal">PyObject_VectorcallDict</code></a></p>
 </td>
-<td colspan="2"><p><code>PyObject *</code></p>
+<td><p><code>PyObject *</code></p>
 </td>
 <td><p>vectorcall</p>
 </td>
@@ -568,7 +568,7 @@ please see individual documentation for details.</p>
 <tr>
 <td><p><a class="reference internal" href="call.html#c:function:PyObject_VectorcallMethod"><code class="xref c function docutils literal">PyObject_VectorcallMethod</code></a></p>
 </td>
-<td colspan="2"><p>arg + name</p>
+<td><p>arg + name</p>
 </td>
 <td><p>vectorcall</p>
 </td>

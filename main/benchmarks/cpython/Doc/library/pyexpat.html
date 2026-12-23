@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -463,13 +463,13 @@ parser.  Direct use of the <a href="#" class="broken-link"><code class="xref py 
 <dl class="py function">
   <dt id="py:function:xml.parsers.expat.ParserCreate"><code class="sig-name">ParserCreate(encoding=None, namespace_separator=None)</code></dt>
   <dd><p>Creates and returns a new <a href="#" class="broken-link"><code class="xref py class docutils literal">xmlparser</code></a> object.   <em>encoding</em>, if specified,
-must be a string naming the encoding  used by the XML data.  Expat doesn't
-support as many encodings as Python does, and its repertoire of encodings can't
+must be a string naming the encoding  used by the XML data.  Expat doesn’t
+support as many encodings as Python does, and its repertoire of encodings can’t
 be extended; it supports UTF-8, UTF-16, ISO-8859-1 (Latin1), and ASCII.  If
 <em>encoding</em> [1]_ is given it will override the implicit or explicit encoding of the
 document.</p>
 <a id="xmlparser-non-root"></a>
-<p>Parsers created through <code class="xref py function docutils literal">ParserCreate</code> are called "root" parsers,
+<p>Parsers created through <code class="xref py function docutils literal">ParserCreate</code> are called “root” parsers,
 in the sense that they do not have any parent parser attached. Non-root
 parsers are created by <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.ExternalEntityParserCreate"><code class="xref py method docutils literal">parser.ExternalEntityParserCreate</code></a>.</p>
 <p>Expat can optionally do XML namespace processing for you, enabled by providing a
@@ -528,7 +528,7 @@ not the submission of multiple files.
 <dl class="py method">
   <dt id="py:method:xml.parsers.expat.xmlparser.ParseFile"><code class="sig-name">xmlparser.ParseFile(file)</code></dt>
   <dd><p>Parse XML data reading from the object <em>file</em>.  <em>file</em> only needs to provide
-the <code>read(nbytes)</code> method, returning the empty string when there's no more
+the <code>read(nbytes)</code> method, returning the empty string when there’s no more
 data.</p>
 </dd>
 </dl>
@@ -544,7 +544,7 @@ value will be passed through as the <em>base</em> argument to the
 <dl class="py method">
   <dt id="py:method:xml.parsers.expat.xmlparser.GetBase"><code class="sig-name">xmlparser.GetBase()</code></dt>
   <dd><p>Returns a string containing the base set by a previous call to <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase</code></a>,
-or <code>None</code> if  <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase</code></a> hasn't been called.</p>
+or <code>None</code> if  <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase</code></a> hasn’t been called.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -556,7 +556,7 @@ event handler is not active, the return value is <code>None</code>.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:xml.parsers.expat.xmlparser.ExternalEntityParserCreate"><code class="sig-name">xmlparser.ExternalEntityParserCreate(context[, encoding])</code></dt>
-  <dd><p>Create a "child" parser which can be used to parse an external parsed entity
+  <dd><p>Create a “child” parser which can be used to parse an external parsed entity
 referred to by content parsed by the parent parser.  The <em>context</em> parameter
 should be the string passed to the <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.ExternalEntityRefHandler"><code class="xref py method docutils literal">ExternalEntityRefHandler</code></a> handler
 function, described below. The child parser is created with the
@@ -597,7 +597,7 @@ methods are called; calling it after either of those have been called causes
 as detailed below; please make sure to understand these consequences
 prior to using the <code>SetReparseDeferralEnabled</code> method.</p>
 </div>
-<p>Expat 2.6.0 introduced a security mechanism called "reparse deferral"
+<p>Expat 2.6.0 introduced a security mechanism called “reparse deferral”
 where instead of causing denial of service through quadratic runtime
 from reparsing large tokens, reparsing of unfinished tokens is now delayed
 by default until a sufficient amount of input is reached.
@@ -775,7 +775,7 @@ otherwise stated.</p>
   <dt id="py:method:xml.parsers.expat.xmlparser.XmlDeclHandler"><code class="sig-name">xmlparser.XmlDeclHandler(version, encoding, standalone)</code></dt>
   <dd><p>Called when the XML declaration is parsed.  The XML declaration is the
 (optional) declaration of the applicable version of the XML recommendation, the
-encoding of the document text, and an optional "standalone" declaration.
+encoding of the document text, and an optional “standalone” declaration.
 <em>version</em> and <em>encoding</em> will be strings, and <em>standalone</em> will be <code>1</code> if the
 document is declared standalone, <code>0</code> if it is declared not to be standalone,
 or <code>-1</code> if the standalone clause was omitted. This is only available with
@@ -823,7 +823,7 @@ true. This requires Expat version 1.95.0 or newer.</p>
   <dd><p>Called for the start of every element.  <em>name</em> is a string containing the
 element name, and <em>attributes</em> is the element attributes. If
 <a class="reference internal" href="pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.ordered_attributes"><code class="xref py attribute docutils literal">ordered_attributes</code></a> is true, this is a list (see
-<a class="reference internal" href="pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.ordered_attributes"><code class="xref py attribute docutils literal">ordered_attributes</code></a> for a full description). Otherwise it's a
+<a class="reference internal" href="pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.ordered_attributes"><code class="xref py attribute docutils literal">ordered_attributes</code></a> for a full description). Otherwise it’s a
 dictionary mapping names to values.</p>
 </dd>
 </dl>
@@ -889,7 +889,7 @@ on which declarations are placed.</p>
 namespace declaration.  This is called once for each namespace declaration on
 the element in the reverse of the order for which the
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">StartNamespaceDeclHandler</code></a> was called to indicate the start of each
-namespace declaration's scope.  Calls to this handler are made after the
+namespace declaration’s scope.  Calls to this handler are made after the
 corresponding <a href="#" class="broken-link"><code class="xref py attribute docutils literal">EndElementHandler</code></a> for the end of the element.</p>
 </dd>
 </dl>
@@ -920,14 +920,14 @@ could be reported, but for which no handler has been supplied.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:xml.parsers.expat.xmlparser.DefaultHandlerExpand"><code class="sig-name">xmlparser.DefaultHandlerExpand(data)</code></dt>
-  <dd><p>This is the same as the <a href="#" class="broken-link"><code class="xref py function docutils literal">DefaultHandler</code></a>,  but doesn't inhibit expansion
+  <dd><p>This is the same as the <a href="#" class="broken-link"><code class="xref py function docutils literal">DefaultHandler</code></a>,  but doesn’t inhibit expansion
 of internal entities. The entity reference will not be passed to the default
 handler.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:xml.parsers.expat.xmlparser.NotStandaloneHandler"><code class="sig-name">xmlparser.NotStandaloneHandler()</code></dt>
-  <dd><p>Called if the XML document hasn't been declared as being a standalone document.
+  <dd><p>Called if the XML document hasn’t been declared as being a standalone document.
 This happens when there is an external subset or a reference to a parameter
 entity, but the XML declaration does not set standalone to <code>yes</code> in an XML
 declaration.  If this handler returns <code>0</code>, then the parser will raise an
@@ -971,9 +971,9 @@ continue.</p>
 <p><a class="reference internal" href="pyexpat.html#py:exception:xml.parsers.expat.ExpatError"><code class="xref py exception docutils literal">ExpatError</code></a> exceptions have a number of interesting attributes:</p>
 <dl class="py attribute">
   <dt id="py:attribute:xml.parsers.expat.ExpatError.code"><code class="sig-name">ExpatError.code</code></dt>
-  <dd><p>Expat's internal error number for the specific error.  The
+  <dd><p>Expat’s internal error number for the specific error.  The
 <a class="reference internal" href="pyexpat.html#py:data:xml.parsers.expat.errors.messages"><code class="xref py data docutils literal">errors.messages</code></a> dictionary maps
-these error numbers to Expat's error messages.  For example:</p>
+these error numbers to Expat’s error messages.  For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">xml</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">parsers</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">expat</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">ParserCreate</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">ExpatError</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">errors</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -1114,7 +1114,7 @@ indicated with this model type.  This is used for models such as <code>(A, B, C)
 <p>The following constants are provided in the <a class="reference internal" href="pyexpat.html#py:module:xml.parsers.expat.errors" title="xml.parsers.expat.errors"><code class="xref py module docutils literal">xml.parsers.expat.errors</code></a>
 module.  These constants are useful in interpreting some of the attributes of
 the <a href="#" class="broken-link"><code class="xref py exception docutils literal">ExpatError</code></a> exception objects raised when an error has occurred.
-Since for backwards compatibility reasons, the constants' value is the error
+Since for backwards compatibility reasons, the constants’ value is the error
 <em>message</em> and not the numeric error <em>code</em>, you do this by comparing its
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">code</code></a> attribute with
 :samp:`errors.codes[errors.XML_ERROR_{CONSTANT_NAME}]`.</p>
@@ -1148,7 +1148,7 @@ of an internal entity.</p>
 <dl class="py data">
   <dt id="py:data:xml.parsers.expat.errors.XML_ERROR_BAD_CHAR_REF"><code class="sig-name">XML_ERROR_BAD_CHAR_REF</code></dt>
   <dd><p>A character reference referred to a character which is illegal in XML (for
-example, character <code>0</code>, or '<code>&amp;#0;</code>').</p>
+example, character <code>0</code>, or ‘<code>&amp;#0;</code>’).</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -1246,7 +1246,7 @@ the next token was encountered.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:xml.parsers.expat.errors.XML_ERROR_NOT_STANDALONE"><code class="sig-name">XML_ERROR_NOT_STANDALONE</code></dt>
-  <dd><p>The parser determined that the document was not "standalone" though it declared
+  <dd><p>The parser determined that the document was not “standalone” though it declared
 itself to be in the XML declaration, and the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">NotStandaloneHandler</code></a> was
 set and returned <code>0</code>.</p>
 </dd>
@@ -1306,7 +1306,7 @@ prefix.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:xml.parsers.expat.errors.XML_ERROR_SUSPENDED"><code class="sig-name">XML_ERROR_SUSPENDED</code></dt>
-  <dd><p>The requested operation was made on a suspended parser, but isn't allowed.  This
+  <dd><p>The requested operation was made on a suspended parser, but isn’t allowed.  This
 includes attempts to provide additional input or to stop the parser.</p>
 </dd>
 </dl>
@@ -1323,7 +1323,7 @@ includes attempts to provide additional input or to stop the parser.</p>
 <dl class="py data">
   <dt id="py:data:xml.parsers.expat.errors.XML_ERROR_FINISHED"><code class="sig-name">XML_ERROR_FINISHED</code></dt>
   <dd><p>The requested operation was made on a parser which was finished parsing input,
-but isn't allowed.  This includes attempts to provide additional input or to
+but isn’t allowed.  This includes attempts to provide additional input or to
 stop the parser.</p>
 </dd>
 </dl>

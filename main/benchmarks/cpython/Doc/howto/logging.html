@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -296,7 +296,7 @@
 logging cookbook, please see <a href="logging.html#tutorial-ref-links">Other resources</a>.</p>
 <h2 id="basic-logging-tutorial">Basic Logging Tutorial</h2>
 <p>Logging is a means of tracking events that happen when some software runs. The
-software's developer adds logging calls to their code to indicate that certain
+software’s developer adds logging calls to their code to indicate that certain
 events have occurred. An event is described by a descriptive message which can
 optionally contain variable data (i.e. data that is potentially different for
 each occurrence of the event). Events also have an importance which the
@@ -304,7 +304,7 @@ developer ascribes to the event; the importance can also be called the <em>level
 or <em>severity</em>.</p>
 <h3 id="when-to-use-logging">When to use logging</h3>
 <p>You can access logging functionality by creating a logger via <code>logger =
-getLogger(__name__)</code>, and then calling the logger's <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug</code></a>,
+getLogger(__name__)</code>, and then calling the logger’s <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug</code></a>,
 <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.info"><code class="xref py method docutils literal">info</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.warning"><code class="xref py method docutils literal">warning</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.error"><code class="xref py method docutils literal">error</code></a> and
 <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.critical"><code class="xref py method docutils literal">critical</code></a> methods. To determine when to use logging, and to see
 which logger methods to use when, see the table below. It states, for each of a
@@ -333,7 +333,7 @@ normal operation of a program (e.g.
 for status monitoring or fault
 investigation)</p>
 </td>
-<td><p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.info"><code class="xref py method docutils literal">info</code></a> (or
+<td><p>A logger’s <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.info"><code class="xref py method docutils literal">info</code></a> (or
 <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug</code></a> method for very
 detailed output for diagnostic
 purposes)</p>
@@ -347,7 +347,7 @@ particular runtime event</p>
 code if the issue is avoidable and
 the client application should be
 modified to eliminate the warning</p>
-<p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.warning"><code class="xref py method docutils literal">warning</code></a>
+<p>A logger’s <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.warning"><code class="xref py method docutils literal">warning</code></a>
 method if there is nothing the client
 application can do about the
 situation, but the event should still
@@ -367,7 +367,7 @@ without raising an exception (e.g.
 error handler in a long-running
 server process)</p>
 </td>
-<td><p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.error"><code class="xref py method docutils literal">error</code></a>,
+<td><p>A logger’s <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.error"><code class="xref py method docutils literal">error</code></a>,
 <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.exception"><code class="xref py method docutils literal">exception</code></a> or
 <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.critical"><code class="xref py method docutils literal">critical</code></a> method as
 appropriate for the specific error
@@ -388,7 +388,7 @@ described below (in increasing order of severity):</p>
 <tr>
 <th><p>Level</p>
 </th>
-<th><p>When it's used</p>
+<th><p>When it’s used</p>
 </th>
 </tr>
 </thead>
@@ -412,7 +412,7 @@ expected.</p>
 </td>
 <td><p>An indication that something unexpected
 happened, or indicative of some problem in
-the near future (e.g. 'disk space low').
+the near future (e.g. ‘disk space low’).
 The software is still working as expected.</p>
 </td>
 </tr>
@@ -445,27 +445,27 @@ is to write them to a disk file.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">warning</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Watch out!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> will print a message to the console
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">info</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">I told you so<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> will not print anything</span></span></pre></div>
-<p>If you type these lines into a script and run it, you'll see:</p>
+<p>If you type these lines into a script and run it, you’ll see:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
 WARNING:root:Watch out!</pre></div>
 </div>
-<p>printed out on the console. The <code>INFO</code> message doesn't appear because the
+<p>printed out on the console. The <code>INFO</code> message doesn’t appear because the
 default level is <code>WARNING</code>. The printed message includes the indication of the
 level and the description of the event provided in the logging call, i.e.
-'Watch out!'. The actual output can be formatted quite flexibly if you need
+‘Watch out!’. The actual output can be formatted quite flexibly if you need
 that; formatting options will also be explained later.</p>
 <p>Notice that in this example, we use functions directly on the <code>logging</code>
 module, like <code>logging.debug</code>, rather than creating a logger and calling
 functions on it. These functions operate on the root logger, but can be useful
 as they will call <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> for you if it has not been called yet, like in
-this example.  In larger programs you'll usually want to control the logging
-configuration explicitly however - so for that reason as well as others, it's
+this example.  In larger programs you’ll usually want to control the logging
+configuration explicitly however - so for that reason as well as others, it’s
 better to create loggers and call their methods.</p>
 <h3 id="logging-to-a-file">Logging to a file</h3>
-<p>A very common situation is that of recording logging events in a file, so let's
+<p>A very common situation is that of recording logging events in a file, so let’s
 look at that next. Be sure to try the following in a newly started Python
-interpreter, and don't just continue from the session described above:</p>
+interpreter, and don’t just continue from the session described above:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getLogger</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -503,7 +503,7 @@ threshold for tracking. In this case, because we set the threshold to
 <em>loglevel</em>, you can use:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">getattr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loglevel</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">upper</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>to get the value which you'll pass to <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> via the <em>level</em>
+<p>to get the value which you’ll pass to <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> via the <em>level</em>
 argument. You may want to error check any user input value, perhaps as in the
 following example:</p>
 <div class="highlight hl-code"><pre>
@@ -517,7 +517,7 @@ following example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">isinstance</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">numeric_level</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">ValueError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Invalid log level: <span class="hl-constant hl-other hl-placeholder hl-python">%s</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loglevel</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">basicConfig</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">level</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">numeric_level</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The call to <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> should come <em>before</em> any calls to a logger's
+<p>The call to <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> should come <em>before</em> any calls to a logger’s
 methods such as <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.info"><code class="xref py method docutils literal">info</code></a>, etc. Otherwise,
 that logging event may not be handled in the desired manner.</p>
 <p>If you run the above script several times, the messages from successive runs
@@ -561,14 +561,14 @@ DEBUG:This message should appear on the console
 INFO:So should this
 WARNING:And this, too</pre></div>
 </div>
-<p>Notice that the 'root' which appeared in earlier examples has disappeared. For
+<p>Notice that the ‘root’ which appeared in earlier examples has disappeared. For
 a full set of things that can appear in format strings, you can refer to the
 documentation for <a href="../library/logging.html#logrecord-attributes">LogRecord attributes</a>, but for simple usage, you just
 need the <em>levelname</em> (severity), <em>message</em> (event description, including
 variable data) and perhaps to display when the event occurred. This is
 described in the next section.</p>
 <h3 id="displaying-the-date-time-in-messages">Displaying the date/time in messages</h3>
-<p>To display the date and time of an event, you would place '%(asctime)s' in
+<p>To display the date and time of an event, you would place ‘%(asctime)s’ in
 your format string:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span></span></span>
@@ -595,12 +595,12 @@ a <em>datefmt</em> argument to <code>basicConfig</code>, as in this example:</p>
 <a class="reference internal" href="../library/time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>.</p>
 <h3 id="next-steps">Next Steps</h3>
 <p>That concludes the basic tutorial. It should be enough to get you up and
-running with logging. There's a lot more that the logging package offers, but
-to get the best out of it, you'll need to invest a little more of your time in
-reading the following sections. If you're ready for that, grab some of your
+running with logging. There’s a lot more that the logging package offers, but
+to get the best out of it, you’ll need to invest a little more of your time in
+reading the following sections. If you’re ready for that, grab some of your
 favourite beverage and carry on.</p>
 <p>If your logging needs are simple, then use the above examples to incorporate
-logging into your own scripts, and if you run into problems or don't understand
+logging into your own scripts, and if you run into problems or don’t understand
 something, please post a question in the Help category of the <a href="https://discuss.python.org/c/help/7">Python
 discussion forum</a> and you should receive
 help before too long.</p>
@@ -628,20 +628,20 @@ formatters in a <a class="reference internal" href="../library/logging.html#py:c
 <p>Logging is performed by calling methods on instances of the <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a>
 class (hereafter called :dfn:`loggers`). Each instance has a name, and they are
 conceptually arranged in a namespace hierarchy using dots (periods) as
-separators. For example, a logger named 'scan' is the parent of loggers
-'scan.text', 'scan.html' and 'scan.pdf'. Logger names can be anything you want,
+separators. For example, a logger named ‘scan’ is the parent of loggers
+‘scan.text’, ‘scan.html’ and ‘scan.pdf’. Logger names can be anything you want,
 and indicate the area of an application in which a logged message originates.</p>
 <p>A good convention to use when naming loggers is to use a module-level logger,
 in each module which uses logging, named as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getLogger</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>This means that logger names track the package/module hierarchy, and it's
+<p>This means that logger names track the package/module hierarchy, and it’s
 intuitively obvious where events are logged just from the logger name.</p>
-<p>The root of the hierarchy of loggers is called the root logger. That's the
+<p>The root of the hierarchy of loggers is called the root logger. That’s the
 logger used by the functions <a class="reference internal" href="../library/logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug</code></a>, <a class="reference internal" href="../library/logging.html#py:function:logging.info"><code class="xref py function docutils literal">info</code></a>, <a class="reference internal" href="../library/logging.html#py:function:logging.warning"><code class="xref py function docutils literal">warning</code></a>,
 <a class="reference internal" href="../library/logging.html#py:function:logging.error"><code class="xref py function docutils literal">error</code></a> and <a class="reference internal" href="../library/logging.html#py:function:logging.critical"><code class="xref py function docutils literal">critical</code></a>, which just call the same-named method of
 the root logger. The functions and the methods have the same signatures. The
-root logger's name is printed as 'root' in the logged output.</p>
+root logger’s name is printed as ‘root’ in the logged output.</p>
 <p>It is, of course, possible to log messages to different destinations. Support
 is included in the package for writing log messages to files, HTTP GET/POST
 locations, email via SMTP, generic sockets, queues, or OS-specific logging
@@ -744,7 +744,7 @@ objects from the logger object.  Filters are covered in more detail in
 <a href="../library/logging.html#filter">Filter Objects</a>.</p>
 </li>
 </ul>
-<p>You don't need to always call these methods on every logger you create. See the
+<p>You don’t need to always call these methods on every logger you create. See the
 last two paragraphs in this section.</p>
 <p>With the logger object configured, the following methods create log messages:</p>
 <ul>
@@ -780,7 +780,7 @@ If the parent has no explicit level set, <em>its</em> parent is examined, and so
 all ancestors are searched until an explicitly set level is found. The root
 logger always has an explicit level set (<code>WARNING</code> by default). When deciding
 whether to process an event, the effective level of the logger is used to
-determine whether the event is passed to the logger's handlers.</p>
+determine whether the event is passed to the logger’s handlers.</p>
 <p>Child loggers propagate messages up to the handlers associated with their
 ancestor loggers. Because of this, it is unnecessary to define and configure
 handlers for all the loggers an application uses. It is sufficient to
@@ -790,7 +790,7 @@ attribute of a logger to <code>False</code>.)</p>
 <a id="handler-basic"></a>
 <h3 id="handlers">Handlers</h3>
 <p><a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> objects are responsible for dispatching the
-appropriate log messages (based on the log messages' severity) to the handler's
+appropriate log messages (based on the log messages’ severity) to the handler’s
 specified destination.  <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> objects can add zero or more handler
 objects to themselves with an <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.addHandler"><code class="xref py method docutils literal">addHandler</code></a> method.  As an example
 scenario, an application may want to send all log messages to a log file, all
@@ -1046,7 +1046,7 @@ or, if you have access to YAML processing functionality, a file in YAML
 format, to populate the configuration dictionary. Or, of course, you can
 construct the dictionary in Python code, receive it in pickled form over a
 socket, or use whatever approach makes sense for your application.</p>
-<p>Here's an example of the same configuration as above, in YAML format for
+<p>Here’s an example of the same configuration as above, in YAML format for
 the new dictionary-based approach:</p>
 <div class="highlight-yaml notranslate">
 <div class="highlight hl-code"><pre>
@@ -1075,13 +1075,13 @@ the new dictionary-based approach:</p>
 <p>If no logging configuration is provided, it is possible to have a situation
 where a logging event needs to be output, but no handlers can be found to
 output the event.</p>
-<p>The event is output using a 'handler of last resort', stored in
+<p>The event is output using a ‘handler of last resort’, stored in
 <a class="reference internal" href="../library/logging.html#py:data:logging.lastResort"><code class="xref py data docutils literal">lastResort</code></a>. This internal handler is not associated with any
 logger, and acts like a <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> which writes the
 event description message to the current value of <code>sys.stderr</code> (therefore
 respecting any redirections which may be in effect). No formatting is
 done on the message - just the bare event description message is printed.
-The handler's level is set to <code>WARNING</code>, so all events at this and
+The handler’s level is set to <code>WARNING</code>, so all events at this and
 greater severities will be output.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
@@ -1091,7 +1091,7 @@ greater severities will be output.</p>
 silently dropped.</p>
 </li>
 <li><p>If <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>True</code> (development mode), a message
-'No handlers could be found for logger X.Y.Z' is printed once.</p>
+‘No handlers could be found for logger X.Y.Z’ is printed once.</p>
 </li>
 </ul>
 <p>To obtain the pre-3.2 behaviour,
@@ -1106,10 +1106,10 @@ If the using application does not use logging, and library code makes logging
 calls, then (as described in the previous section) events of severity
 <code>WARNING</code> and greater will be printed to <code>sys.stderr</code>. This is regarded as
 the best default behaviour.</p>
-<p>If for some reason you <em>don't</em> want these messages printed in the absence of
+<p>If for some reason you <em>don’t</em> want these messages printed in the absence of
 any logging configuration, you can attach a do-nothing handler to the top-level
 logger for your library. This avoids the message being printed, since a handler
-will always be found for the library's events: it just doesn't produce any
+will always be found for the library’s events: it just doesn’t produce any
 output. If the library user configures logging for application use, presumably
 that configuration will add some handlers, and if levels are suitably
 configured then logging calls made in library code will send output to those
@@ -1117,21 +1117,21 @@ handlers, as normal.</p>
 <p>A do-nothing handler is included in the logging package:
 <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> (since Python 3.1). An instance of this handler
 could be added to the top-level logger of the logging namespace used by the
-library (<em>if</em> you want to prevent your library's logged events being output to
+library (<em>if</em> you want to prevent your library’s logged events being output to
 <code>sys.stderr</code> in the absence of logging configuration). If all logging by a
-library <em>foo</em> is done using loggers with names matching 'foo.x', 'foo.x.y',
+library <em>foo</em> is done using loggers with names matching ‘foo.x’, ‘foo.x.y’,
 etc. then the code:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getLogger</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">addHandler</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">NullHandler</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>should have the desired effect. If an organisation produces a number of
-libraries, then the logger name specified can be 'orgname.foo' rather than
-just 'foo'.</p>
+libraries, then the logger name specified can be ‘orgname.foo’ rather than
+just ‘foo’.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>It is strongly advised that you <em>do not log to the root logger</em>
 in your library. Instead, use a logger with a unique and easily
-identifiable name, such as the <code>__name__</code> for your library's top-level package
+identifiable name, such as the <code>__name__</code> for your library’s top-level package
 or module. Logging to the root logger will make it difficult or impossible for
 the application developer to configure the logging verbosity or handlers of
 your library as they wish.</p>
@@ -1139,11 +1139,11 @@ your library as they wish.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>It is strongly advised that you <em>do not add any handlers other
-than</em> <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> <em>to your library's loggers</em>. This is
+than</em> <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> <em>to your library’s loggers</em>. This is
 because the configuration of handlers is the prerogative of the application
 developer who uses your library. The application developer knows their
 target audience and what handlers are most appropriate for their
-application: if you add handlers 'under the hood', you might well interfere
+application: if you add handlers ‘under the hood’, you might well interfere
 with their ability to carry out unit tests and deliver logs which suit their
 requirements.</p>
 </div>
@@ -1204,7 +1204,7 @@ name is lost.</p>
 <p>Levels can also be associated with loggers, being set either by the developer or
 through loading a saved logging configuration. When a logging method is called
 on a logger, the logger compares its own level with the level associated with
-the method call. If the logger's level is higher than the method call's, no
+the method call. If the logger’s level is higher than the method call’s, no
 logging message is actually generated. This is the basic mechanism controlling
 the verbosity of logging output.</p>
 <p>Logging messages are encoded as instances of the <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>
@@ -1223,8 +1223,8 @@ handlers directly associated with a logger, <em>all handlers associated with all
 ancestors of the logger</em> are called to dispatch the message (unless the
 <em>propagate</em> flag for a logger is set to a false value, at which point the
 passing to ancestor handlers stops).</p>
-<p>Just as for loggers, handlers can have levels associated with them. A handler's
-level acts as a filter in the same way as a logger's level does. If a handler
+<p>Just as for loggers, handlers can have levels associated with them. A handler’s
+level acts as a filter in the same way as a logger’s level does. If a handler
 decides to actually dispatch an event, the <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.emit"><code class="xref py method docutils literal">emit</code></a> method is used
 to send the message to its destination. Most user-defined subclasses of
 <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> will need to override this <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.emit"><code class="xref py method docutils literal">emit</code></a>.</p>
@@ -1233,7 +1233,7 @@ to send the message to its destination. Most user-defined subclasses of
 existing levels have been chosen on the basis of practical experience.
 However, if you are convinced that you need custom levels, great care should
 be exercised when doing this, and it is possibly <em>a very bad idea to define
-custom levels if you are developing a library</em>. That's because if multiple
+custom levels if you are developing a library</em>. That’s because if multiple
 library authors all define their own custom levels, there is a chance that
 the logging output from such multiple libraries used together will be
 difficult for the using developer to control and/or interpret, because a
@@ -1288,8 +1288,8 @@ support the underlying mechanism used.</p>
 those implemented in the <a class="reference internal" href="../library/queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> or <a class="reference internal" href="../library/multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> modules.</p>
 </li>
 <li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> instances do nothing with error messages. They are used
-by library developers who want to use logging, but want to avoid the 'No
-handlers could be found for logger <em>XXX</em>' message which can be displayed if
+by library developers who want to use logging, but want to avoid the ‘No
+handlers could be found for logger <em>XXX</em>’ message which can be displayed if
 the library user has not configured logging. See <a href="logging.html#library-config">Configuring Logging for a Library</a> for
 more information.</p>
 </li>
@@ -1340,7 +1340,7 @@ swallowed.</p>
   <p class="admonition-title">Note</p>
 <p>The default value of <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>True</code>. This is
 because during development, you typically want to be notified of any
-exceptions that occur. It's advised that you set <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> to
+exceptions that occur. It’s advised that you set <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> to
 <code>False</code> for production usage.</p>
 </div>
 <a id="arbitrary-object-messages"></a>
@@ -1365,12 +1365,12 @@ You can write code like this:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">isEnabledFor</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">DEBUG</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">debug</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Message with <span class="hl-constant hl-other hl-placeholder hl-python">%s</span>, <span class="hl-constant hl-other hl-placeholder hl-python">%s</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">expensive_func1</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                                        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">expensive_func2</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>so that if the logger's threshold is set above <code>DEBUG</code>, the calls to
+<p>so that if the logger’s threshold is set above <code>DEBUG</code>, the calls to
 <code>expensive_func1</code> and <code>expensive_func2</code> are never made.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>In some cases, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.isEnabledFor"><code class="xref py method docutils literal">isEnabledFor</code></a> can itself be more
-expensive than you'd like (e.g. for deeply nested loggers where an explicit
+expensive than you’d like (e.g. for deeply nested loggers where an explicit
 level is only set high up in the logger hierarchy). In such cases (or if you
 want to avoid calling a method in tight loops), you can cache the result of a
 call to <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.isEnabledFor"><code class="xref py method docutils literal">isEnabledFor</code></a> in a local or instance variable, and use
@@ -1379,13 +1379,13 @@ need to be recomputed when the logging configuration changes dynamically
 while the application is running (which is not all that common).</p>
 </div>
 <p>There are other optimizations which can be made for specific applications which
-need more precise control over what logging information is collected. Here's a
-list of things you can do to avoid processing during logging which you don't
+need more precise control over what logging information is collected. Here’s a
+list of things you can do to avoid processing during logging which you don’t
 need:</p>
 <table>
 <thead>
 <tr>
-<th><p>What you don't want to collect</p>
+<th><p>What you don’t want to collect</p>
 </th>
 <th><p>How to avoid collecting it</p>
 </th>
@@ -1398,7 +1398,7 @@ need:</p>
 <td><p>Set <code>logging._srcfile</code> to <code>None</code>.
 This avoids calling <a class="reference internal" href="../library/sys.html#py:function:sys._getframe"><code class="xref py function docutils literal">sys._getframe</code></a>, which
 may help to speed up your code in environments
-like PyPy (which can't speed up code that uses
+like PyPy (which can’t speed up code that uses
 <a class="reference internal" href="../library/sys.html#py:function:sys._getframe"><code class="xref py function docutils literal">sys._getframe</code></a>).</p>
 </td>
 </tr>
@@ -1431,7 +1431,7 @@ to manage multiple processes.</p>
 </tbody>
 </table>
 <p>Also note that the core logging module only includes the basic handlers. If
-you don't import <a class="reference internal" href="../library/logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> and <a class="reference internal" href="../library/logging.config.html#py:module:logging.config" title="logging.config: Configuration of the logging module."><code class="xref py module docutils literal">logging.config</code></a>, they won't
+you don’t import <a class="reference internal" href="../library/logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> and <a class="reference internal" href="../library/logging.config.html#py:module:logging.config" title="logging.config: Configuration of the logging module."><code class="xref py module docutils literal">logging.config</code></a>, they won’t
 take up any memory.</p>
 <a id="tutorial-ref-links"></a>
 <h2 id="other-resources">Other resources</h2>

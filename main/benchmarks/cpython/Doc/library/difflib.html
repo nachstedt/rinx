@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -419,15 +419,15 @@ diffs. For comparing directories and files, see also, the <a class="reference in
   <dt><em class="property">class</em> <code class="sig-name">SequenceMatcher</code></dt>
   <dd><p>This is a flexible class for comparing pairs of sequences of any type, so long
 as the sequence elements are <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>.  The basic algorithm predates, and is a
-little fancier than, an algorithm published in the late 1980's by Ratcliff and
-Obershelp under the hyperbolic name "gestalt pattern matching."  The idea is to
-find the longest contiguous matching subsequence that contains no "junk"
-elements; these "junk" elements are ones that are uninteresting in some
+little fancier than, an algorithm published in the late 1980’s by Ratcliff and
+Obershelp under the hyperbolic name “gestalt pattern matching.”  The idea is to
+find the longest contiguous matching subsequence that contains no “junk”
+elements; these “junk” elements are ones that are uninteresting in some
 sense, such as blank lines or whitespace.  (Handling junk is an
 extension to the Ratcliff and Obershelp algorithm.) The same
 idea is then applied recursively to the pieces of the sequences to the left and
 to the right of the matching subsequence.  This does not yield minimal edit
-sequences, but does tend to yield matches that "look right" to people.</p>
+sequences, but does tend to yield matches that “look right” to people.</p>
 <p><strong>Timing:</strong> The basic Ratcliff-Obershelp algorithm is cubic time in the worst
 case and quadratic time in the expected case. <a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a> is
 quadratic time for the worst case and has expected-case behavior dependent in a
@@ -435,9 +435,9 @@ complicated way on how many elements the sequences have in common; best case
 time is linear.</p>
 <p><strong>Automatic junk heuristic:</strong> <a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a> supports a heuristic that
 automatically treats certain sequence items as junk. The heuristic counts how many
-times each individual item appears in the sequence. If an item's duplicates (after
+times each individual item appears in the sequence. If an item’s duplicates (after
 the first one) account for more than 1% of the sequence and the sequence is at least
-200 items long, this item is marked as "popular" and is treated as junk for
+200 items long, this item is marked as “popular” and is treated as junk for
 the purpose of sequence matching. This heuristic can be turned off by setting
 the <code>autojunk</code> argument to <code>False</code> when creating the <a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a>.</p>
 <div class="versionchanged">
@@ -456,7 +456,7 @@ within similar (near-matching) lines.</p>
 <table>
 <thead>
 <tr>
-<th colspan="2"><p>Code</p>
+<th><p>Code</p>
 </th>
 <th><p>Meaning</p>
 </th>
@@ -464,32 +464,32 @@ within similar (near-matching) lines.</p>
 </thead>
 <tbody>
 <tr>
-<td colspan="2"><p><code>'- '</code></p>
+<td><p><code>'- '</code></p>
 </td>
 <td><p>line unique to sequence 1</p>
 </td>
 </tr>
 <tr>
-<td colspan="2"><p><code>'+ '</code></p>
+<td><p><code>'+ '</code></p>
 </td>
 <td><p>line unique to sequence 2</p>
 </td>
 </tr>
 <tr>
-<td colspan="2"><p><code>'  '</code></p>
+<td><p><code>'  '</code></p>
 </td>
 <td><p>line common to both sequences</p>
 </td>
 </tr>
 <tr>
-<td colspan="2"><p><code>'? '</code></p>
+<td><p><code>'? '</code></p>
 </td>
 <td><p>line not present in either input sequence</p>
 </td>
 </tr>
 </tbody>
 </table>
-<p>Lines beginning with '<code>?</code>' attempt to guide the eye to intraline differences,
+<p>Lines beginning with ‘<code>?</code>’ attempt to guide the eye to intraline differences,
 and were not present in either input sequence. These lines can be confusing if
 the sequences contain whitespace characters, such as spaces, tabs or line breaks.</p>
 </dd>
@@ -527,7 +527,7 @@ column header strings (both default to an empty string).</p>
 is <code>True</code> <em>numlines</em> controls the number of context lines which surround the
 difference highlights.  When <em>context</em> is <code>False</code> <em>numlines</em> controls the
 number of lines which are shown before a difference highlight when using the
-"next" hyperlinks (setting to zero would cause the "next" hyperlinks to place
+“next” hyperlinks (setting to zero would cause the “next” hyperlinks to place
 the next difference highlight at the top of the browser without any leading
 context).</p>
 <div class="admonition note">
@@ -599,13 +599,13 @@ strings default to blanks.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:difflib.get_close_matches"><code class="sig-name">get_close_matches(word, possibilities, n=3, cutoff=0.6)</code></dt>
-  <dd><p>Return a list of the best "good enough" matches.  <em>word</em> is a sequence for which
+  <dd><p>Return a list of the best “good enough” matches.  <em>word</em> is a sequence for which
 close matches are desired (typically a string), and <em>possibilities</em> is a list of
 sequences against which to match <em>word</em> (typically a list of strings).</p>
 <p>Optional argument <em>n</em> (default <code>3</code>) is the maximum number of close matches to
 return; <em>n</em> must be greater than <code>0</code>.</p>
 <p>Optional argument <em>cutoff</em> (default <code>0.6</code>) is a float in the range [0, 1].
-Possibilities that don't score at least that similar to <em>word</em> are ignored.</p>
+Possibilities that don’t score at least that similar to <em>word</em> are ignored.</p>
 <p>The best (no more than <em>n</em>) matches among the possibilities are returned in a
 list, sorted by similarity score, most similar first.</p>
 <blockquote>
@@ -638,7 +638,7 @@ usually works better than using this function.</p>
 <p><em>charjunk</em>: A function that accepts a character (a string of length 1), and
 returns if the character is junk, or false if not. The default is module-level
 function <a class="reference internal" href="difflib.html#py:function:difflib.IS_CHARACTER_JUNK"><code class="xref py function docutils literal">IS_CHARACTER_JUNK</code></a>, which filters out whitespace characters (a
-blank or tab; it's a bad idea to include newline in this!).</p>
+blank or tab; it’s a bad idea to include newline in this!).</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; diff = ndiff('one\ntwo\nthree\n'.splitlines(keepends=True),
@@ -754,7 +754,7 @@ parameter <em>charjunk</em> in <a class="reference internal" href="difflib.html#
 <dl>
 <dt><a href="https://jacobfilipp.com/DrDobbs/articles/DDJ/1988/8807/8807c/8807c.htm">Pattern Matching: The Gestalt Approach</a></dt>
 <dd><p>Discussion of a similar algorithm by John W. Ratcliff and D. E. Metzener. This
-was published in Dr. Dobb's Journal in July, 1988.</p>
+was published in Dr. Dobb’s Journal in July, 1988.</p>
 </dd>
 </dl>
 </div>
@@ -765,12 +765,12 @@ was published in Dr. Dobb's Journal in July, 1988.</p>
   <dt id="py:class:difflib.SequenceMatcher"><em class="property">class</em> <code class="sig-name">SequenceMatcher(isjunk=None, a='', b='', autojunk=True)</code></dt>
   <dd><p>Optional argument <em>isjunk</em> must be <code>None</code> (the default) or a one-argument
 function that takes a sequence element and returns true if and only if the
-element is "junk" and should be ignored. Passing <code>None</code> for <em>isjunk</em> is
+element is “junk” and should be ignored. Passing <code>None</code> for <em>isjunk</em> is
 equivalent to passing <code>lambda x: False</code>; in other words, no elements are ignored.
 For example, pass:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-storage hl-type hl-function hl-inline hl-python"><span class="hl-keyword hl-declaration hl-function hl-inline hl-python">lambda</span></span></span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-meta hl-function hl-inline hl-parameters hl-python"> <span class="hl-variable hl-parameter hl-python">x</span><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span><span class="hl-meta hl-function hl-inline hl-body hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"> <span class="hl-constant hl-character hl-escape hl-python">\t</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span></span></pre></div>
-<p>if you're comparing lines as sequences of characters, and don't want to synch up
+<p>if you’re comparing lines as sequences of characters, and don’t want to synch up
 on blanks or hard tabs.</p>
 <p>The optional arguments <em>a</em> and <em>b</em> are sequences to be compared; both default to
 empty strings.  The elements of both sequences must be <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>.</p>
@@ -835,7 +835,7 @@ in the block.  Then that block is extended as far as possible by matching
 (only) junk elements on both sides. So the resulting block never matches
 on junk except as identical junk happens to be adjacent to an interesting
 match.</p>
-<p>Here's the same example as before, but considering blanks to be junk. That
+<p>Here’s the same example as before, but considering blanks to be junk. That
 prevents <code>' abcd'</code> from matching the <code>' abcd'</code> at the tail end of the
 second sequence directly.  Instead only the <code>'abcd'</code> can match, and
 matches the leftmost <code>'abcd'</code> in the second sequence:</p>
@@ -944,13 +944,13 @@ have no changes.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:difflib.SequenceMatcher.ratio"><code class="sig-name">ratio()</code></dt>
-  <dd><p>Return a measure of the sequences' similarity as a float in the range [0,
+  <dd><p>Return a measure of the sequences’ similarity as a float in the range [0,
 1].</p>
 <p>Where T is the total number of elements in both sequences, and M is the
 number of matches, this is 2.0*M / T. Note that this is <code>1.0</code> if the
 sequences are identical, and <code>0.0</code> if they have nothing in common.</p>
 <p>This is expensive to compute if <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="xref py method docutils literal">get_matching_blocks</code></a> or
-<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes</code></a> hasn't already been called, in which case you may want
+<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes</code></a> hasn’t already been called, in which case you may want
 to try <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.quick_ratio"><code class="xref py method docutils literal">quick_ratio</code></a> or <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.real_quick_ratio"><code class="xref py method docutils literal">real_quick_ratio</code></a> first to get an
 upper bound.</p>
 <div class="admonition note">
@@ -992,7 +992,7 @@ are always at least as large as <a class="reference internal" href="difflib.html
 1.0</pre></div>
 </blockquote>
 <h2 id="sequencematcher-examples">SequenceMatcher Examples</h2>
-<p>This example compares two strings, considering blanks to be "junk":</p>
+<p>This example compares two strings, considering blanks to be “junk”:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; s = SequenceMatcher(lambda x: x == " ",
@@ -1007,7 +1007,7 @@ sequences are close matches:</p>
 &gt;&gt;&gt; print(round(s.ratio(), 3))
 0.866</pre></div>
 </blockquote>
-<p>If you're only interested in where the sequences match,
+<p>If you’re only interested in where the sequences match,
 <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="xref py method docutils literal">get_matching_blocks</code></a> is handy:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1062,7 +1062,7 @@ meaning that no character is considered junk.</p>
 <p>These junk-filtering functions speed up matching to find
 differences and do not cause any differing lines or characters to
 be ignored.  Read the description of the
-<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.find_longest_match"><code class="xref py method docutils literal">find_longest_match</code></a> method's <em>isjunk</em>
+<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.find_longest_match"><code class="xref py method docutils literal">find_longest_match</code></a> method’s <em>isjunk</em>
 parameter for an explanation.</p>
 <p><a class="reference internal" href="difflib.html#py:class:difflib.Differ"><code class="xref py class docutils literal">Differ</code></a> objects are used (deltas generated) via a single method:</p>
 <dl class="py method">
@@ -1106,14 +1106,14 @@ obtained from the <a class="reference internal" href="io.html#py:method:io.IOBas
 &gt;&gt;&gt; d = Differ()</pre></div>
 </blockquote>
 <p>Note that when instantiating a <a class="reference internal" href="difflib.html#py:class:difflib.Differ"><code class="xref py class docutils literal">Differ</code></a> object we may pass functions to
-filter out line and character "junk."  See the <a href="#" class="broken-link"><code class="xref py method docutils literal">Differ</code></a> constructor for
+filter out line and character “junk.”  See the <a href="#" class="broken-link"><code class="xref py method docutils literal">Differ</code></a> constructor for
 details.</p>
 <p>Finally, we compare the two:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; result = list(d.compare(text1, text2))</pre></div>
 </blockquote>
-<p><code>result</code> is a list of strings, so let's pretty-print it:</p>
+<p><code>result</code> is a list of strings, so let’s pretty-print it:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from pprint import pprint

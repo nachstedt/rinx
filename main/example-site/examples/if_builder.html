@@ -289,6 +289,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -300,6 +305,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -358,19 +368,19 @@ page.</p>
 <p>The name is matched case-insensitively, so this block is included too:</p>
 <p>Written as <code>HTML</code>, included all the same.</p>
 <h2 id="a-block-for-another-builder">A block for another builder</h2>
-<p>The next block names sphinx-simplepdf's own PDF builder, so nothing between
+<p>The next block names sphinx-simplepdf’s own PDF builder, so nothing between
 here and the following section reaches the page — and nothing in it is
 reported, because naming another builder is the ordinary use of the directive
 rather than a mistake.</p>
 <h2 id="the-body-is-spliced-not-wrapped">The body is spliced, not wrapped</h2>
-<p>This is what <code>.. if-builder::</code> offers over Sphinx's own <code>.. only::</code>, and
-why sphinx-simplepdf's documentation recommends it: an included body is
+<p>This is what <code>.. if-builder::</code> offers over Sphinx’s own <code>.. only::</code>, and
+why sphinx-simplepdf’s documentation recommends it: an included body is
 contributed to the enclosing document rather than nested inside a container, so
 headings, hyperlink targets and toctrees written inside it are real structure.</p>
 <a id="if-builder-spliced-target"></a>
 <h2 id="a-heading-written-inside-the-block">A heading written inside the block</h2>
 <p>The heading above is a genuine section of this page — it appears in the
-navigation and takes its level from this document's own adornment sequence.
+navigation and takes its level from this document’s own adornment sequence.
 The target above it is a document target, so <a href="if_builder.html#if-builder-spliced-target">this reference</a> resolves to it from outside the block.</p>
 <h2 id="nested-blocks">Nested blocks</h2>
 <p>The directive nests, and each level is decided on its own.</p>

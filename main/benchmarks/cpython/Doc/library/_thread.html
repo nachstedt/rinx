@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -431,7 +431,7 @@ A thread can use this function to interrupt the main thread, though
 there is no guarantee that the interruption will happen immediately.</p>
 <p>If given, <em>signum</em> is the number of the signal to simulate.
 If <em>signum</em> is not given, <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> is simulated.</p>
-<p>If the given signal isn't handled by Python (it was set to
+<p>If the given signal isn’t handled by Python (it was set to
 <a class="reference internal" href="signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">signal.SIG_DFL</code></a> or <a class="reference internal" href="signal.html#py:data:signal.SIG_IGN"><code class="xref py data docutils literal">signal.SIG_IGN</code></a>), this function does
 nothing.</p>
 <div class="versionchanged">
@@ -460,7 +460,7 @@ initially unlocked.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:_thread.get_ident"><code class="sig-name">get_ident()</code></dt>
-  <dd><p>Return the 'thread identifier' of the current thread.  This is a nonzero
+  <dd><p>Return the ‘thread identifier’ of the current thread.  This is a nonzero
 integer.  Its value has no direct meaning; it is intended as a magic cookie to
 be used e.g. to index a dictionary of thread-specific data.  Thread identifiers
 may be recycled when a thread exits and another thread is created.</p>
@@ -524,7 +524,7 @@ than this value will raise an <a class="reference internal" href="exceptions.htm
   <dt id="py:method:_thread.lock.acquire"><code class="sig-name">lock.acquire(blocking=True, timeout=-1)</code></dt>
   <dd><p>Without any optional argument, this method acquires the lock unconditionally, if
 necessary waiting until it is released by another thread (only one thread at a
-time can acquire a lock — that's their reason for existence).</p>
+time can acquire a lock — that’s their reason for existence).</p>
 <p>If the <em>blocking</em> argument is present, the action depends on its
 value: if it is false, the lock is only acquired if it can be acquired
 immediately without waiting, while if it is true, the lock is acquired

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -445,10 +445,10 @@
 decimal floating-point arithmetic. It offers several advantages over the
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> datatype:</p>
 <ul>
-<li><p>Decimal "is based on a floating-point model which was designed with people
+<li><p>Decimal “is based on a floating-point model which was designed with people
 in mind, and necessarily has a paramount guiding principle – computers must
 provide an arithmetic that works in the same way as the arithmetic that
-people learn at school." – excerpt from the decimal arithmetic specification.</p>
+people learn at school.” – excerpt from the decimal arithmetic specification.</p>
 </li>
 <li><p>Decimal numbers can be represented exactly.  In contrast, numbers like
 <code>1.1</code> and <code>2.2</code> do not have exact representations in binary
@@ -465,7 +465,7 @@ equality invariants.</p>
 <li><p>The decimal module incorporates a notion of significant places so that <code>1.30
 + 1.20</code> is <code>2.50</code>.  The trailing zero is kept to indicate significance.
 This is the customary presentation for monetary applications. For
-multiplication, the "schoolbook" approach uses all the figures in the
+multiplication, the “schoolbook” approach uses all the figures in the
 multiplicands.  For instance, <code>1.3 * 1.2</code> gives <code>1.56</code> while <code>1.30 *
 1.20</code> gives <code>1.5600</code>.</p>
 </li>
@@ -490,9 +490,9 @@ When needed, the programmer has full control over rounding and signal handling.
 This includes an option to enforce exact arithmetic by using exceptions
 to block any inexact operations.</p>
 </li>
-<li><p>The decimal module was designed to support "without prejudice, both exact
+<li><p>The decimal module was designed to support “without prejudice, both exact
 unrounded decimal arithmetic (sometimes called fixed-point arithmetic)
-and rounded floating-point arithmetic."  – excerpt from the decimal
+and rounded floating-point arithmetic.”  – excerpt from the decimal
 arithmetic specification.</p>
 </li>
 </ul>
@@ -522,7 +522,7 @@ reset them before monitoring a calculation.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p>IBM's General Decimal Arithmetic Specification, <a href="https://speleotrove.com/decimal/decarith.html">The General Decimal Arithmetic
+<li><p>IBM’s General Decimal Arithmetic Specification, <a href="https://speleotrove.com/decimal/decarith.html">The General Decimal Arithmetic
 Specification</a>.</p>
 </li>
 </ul>
@@ -543,7 +543,7 @@ precision, rounding, or enabled traps:</p>
 <p>Decimal instances can be constructed from integers, strings, floats, or tuples.
 Construction from an integer or a float performs an exact conversion of the
 value of that integer or float.  Decimal numbers include special values such as
-<code>NaN</code> which stands for "Not a number", positive and negative
+<code>NaN</code> which stands for “Not a number”, positive and negative
 <code>Infinity</code>, and <code>-0</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getcontext</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">prec</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">28</span></span>
@@ -809,7 +809,7 @@ specification.</p>
 instances of <a class="reference internal" href="fractions.html#py:class:fractions.Fraction"><code class="xref py class docutils literal">fractions.Fraction</code></a> in arithmetic operations:
 an attempt to add a <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> to a <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, for
 example, will raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.  However, it is possible to
-use Python's comparison operators to compare a <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>
+use Python’s comparison operators to compare a <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>
 instance <code>x</code> with another number <code>y</code>.  This avoids confusing results
 when doing equality comparisons between numbers of different types.</p>
 <div class="versionchanged">
@@ -821,7 +821,7 @@ numeric types are now fully supported.</p>
 objects also have a number of specialized methods:</p>
 <dl class="py method">
   <dt id="py:method:decimal.Decimal.adjusted"><code class="sig-name">adjusted()</code></dt>
-  <dd><p>Return the adjusted exponent after shifting out the coefficient's
+  <dd><p>Return the adjusted exponent after shifting out the coefficient’s
 rightmost digits until only the lead digit remains:
 <code>Decimal('321e+5').adjusted()</code> returns seven.  Used for determining the
 position of the most significant digit with respect to the decimal point.</p>
@@ -1092,7 +1092,7 @@ returned.</p>
 <dl class="py method">
   <dt id="py:method:decimal.Decimal.logical_and"><code class="sig-name">logical_and(other, context=None)</code></dt>
   <dd><p><a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_and"><code class="xref py method docutils literal">logical_and</code></a> is a logical operation which takes two <em>logical
-operands</em> (see <a href="decimal.html#logical_operands_label">Logical operands</a>).  The result is the
+operands</em> (see <a href="decimal.html#logical-operands-label">Logical operands</a>).  The result is the
 digit-wise <code>and</code> of the two operands.</p>
 </dd>
 </dl>
@@ -1105,14 +1105,14 @@ result is the digit-wise inversion of the operand.</p>
 <dl class="py method">
   <dt id="py:method:decimal.Decimal.logical_or"><code class="sig-name">logical_or(other, context=None)</code></dt>
   <dd><p><a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_or"><code class="xref py method docutils literal">logical_or</code></a> is a logical operation which takes two <em>logical
-operands</em> (see <a href="decimal.html#logical_operands_label">Logical operands</a>).  The result is the
+operands</em> (see <a href="decimal.html#logical-operands-label">Logical operands</a>).  The result is the
 digit-wise <code>or</code> of the two operands.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:decimal.Decimal.logical_xor"><code class="sig-name">logical_xor(other, context=None)</code></dt>
   <dd><p><a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_xor"><code class="xref py method docutils literal">logical_xor</code></a> is a logical operation which takes two <em>logical
-operands</em> (see <a href="decimal.html#logical_operands_label">Logical operands</a>).  The result is the
+operands</em> (see <a href="decimal.html#logical-operands-label">Logical operands</a>).  The result is the
 digit-wise exclusive or of the two operands.</p>
 </dd>
 </dl>
@@ -1147,14 +1147,14 @@ absolute values of the operands.</p>
 <dl class="py method">
   <dt id="py:method:decimal.Decimal.next_minus"><code class="sig-name">next_minus(context=None)</code></dt>
   <dd><p>Return the largest number representable in the given context (or in the
-current thread's context if no context is given) that is smaller than the
+current thread’s context if no context is given) that is smaller than the
 given operand.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:decimal.Decimal.next_plus"><code class="sig-name">next_plus(context=None)</code></dt>
   <dd><p>Return the smallest number representable in the given context (or in the
-current thread's context if no context is given) that is larger than the
+current thread’s context if no context is given) that is larger than the
 given operand.</p>
 </dd>
 </dl>
@@ -1229,7 +1229,7 @@ the result is subnormal and inexact.</p>
 then rounding may be necessary.  In this case, the rounding mode is
 determined by the <code>rounding</code> argument if given, else by the given
 <code>context</code> argument; if neither argument is given the rounding mode of
-the current thread's context is used.</p>
+the current thread’s context is used.</p>
 <p>An error is returned whenever the resulting exponent is greater than
 <a class="reference internal" href="decimal.html#py:attribute:decimal.Context.Emax"><code class="xref py attribute docutils literal">Emax</code></a> or less than <a class="reference internal" href="decimal.html#py:method:decimal.Context.Etiny"><code class="xref py method docutils literal">Etiny</code></a>.</p>
 </dd>
@@ -1382,7 +1382,7 @@ rounding method in either the supplied <em>context</em> or the current context.<
 </div>
 </dd>
 </dl>
-<a id="logical_operands_label"></a>
+<a id="logical-operands-label"></a>
 <h3 id="logical-operands">Logical operands</h3>
 <p>The <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_and"><code class="xref py method docutils literal">logical_and</code></a>, <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_invert"><code class="xref py method docutils literal">logical_invert</code></a>, <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_or"><code class="xref py method docutils literal">logical_or</code></a>,
 and <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_xor"><code class="xref py method docutils literal">logical_xor</code></a> methods expect their arguments to be <em>logical
@@ -1432,7 +1432,7 @@ performs a calculation, and then automatically restores the previous context:</p
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">localcontext</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">prec</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">ctx</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">calculate_something</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span></span></pre></div>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if <em>kwargs</em> supplies an attribute that <a class="reference internal" href="decimal.html#py:class:decimal.Context"><code class="xref py class docutils literal">Context</code></a> doesn't
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if <em>kwargs</em> supplies an attribute that <a class="reference internal" href="decimal.html#py:class:decimal.Context"><code class="xref py class docutils literal">Context</code></a> doesn’t
 support.  Raises either <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>kwargs</em> supplies an
 invalid value for an attribute.</p>
 <div class="versionchanged">
@@ -1779,12 +1779,12 @@ recounted here.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:decimal.Context.logb"><code class="sig-name">logb(x, /)</code></dt>
-  <dd><p>Returns the exponent of the magnitude of the operand's MSD.</p>
+  <dd><p>Returns the exponent of the magnitude of the operand’s MSD.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:decimal.Context.logical_and"><code class="sig-name">logical_and(x, y, /)</code></dt>
-  <dd><p>Applies the logical operation <em>and</em> between each operand's digits.</p>
+  <dd><p>Applies the logical operation <em>and</em> between each operand’s digits.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1794,12 +1794,12 @@ recounted here.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:decimal.Context.logical_or"><code class="sig-name">logical_or(x, y, /)</code></dt>
-  <dd><p>Applies the logical operation <em>or</em> between each operand's digits.</p>
+  <dd><p>Applies the logical operation <em>or</em> between each operand’s digits.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:decimal.Context.logical_xor"><code class="sig-name">logical_xor(x, y, /)</code></dt>
-  <dd><p>Applies the logical operation <em>xor</em> between each operand's digits.</p>
+  <dd><p>Applies the logical operation <em>xor</em> between each operand’s digits.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1869,7 +1869,7 @@ identity operation.</p>
   <dd><p>Return <code>x</code> to the power of <code>y</code>, reduced modulo <code>modulo</code> if given.</p>
 <p>With two arguments, compute <code>x**y</code>.  If <code>x</code> is negative then <code>y</code>
 must be integral.  The result will be inexact unless <code>y</code> is integral and
-the result is finite and can be expressed exactly in 'precision' digits.
+the result is finite and can be expressed exactly in ‘precision’ digits.
 The rounding mode of the context is used. Results are always correctly rounded
 in the Python version.</p>
 <p><code>Decimal(0) ** Decimal(0)</code> results in <code>InvalidOperation</code>, and if <code>InvalidOperation</code>
@@ -1878,7 +1878,7 @@ is not trapped, then results in <code>Decimal('NaN')</code>.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>The C module computes <a class="reference internal" href="decimal.html#py:method:decimal.Context.power"><code class="xref py method docutils literal">power</code></a> in terms of the correctly rounded
 <a class="reference internal" href="decimal.html#py:method:decimal.Context.exp"><code class="xref py method docutils literal">exp</code></a> and <a class="reference internal" href="decimal.html#py:method:decimal.Context.ln"><code class="xref py method docutils literal">ln</code></a> functions. The result is well-defined but
-only "almost always correctly rounded".</p>
+only “almost always correctly rounded”.</p>
 </div>
 <p>With three arguments, compute <code>(x**y) % modulo</code>.  For the three argument
 form, the following restrictions on the arguments hold:</p>
@@ -1889,7 +1889,7 @@ form, the following restrictions on the arguments hold:</p>
 </li>
 <li><p>at least one of <code>x</code> or <code>y</code> must be nonzero</p>
 </li>
-<li><p><code>modulo</code> must be nonzero and have at most 'precision' digits</p>
+<li><p><code>modulo</code> must be nonzero and have at most ‘precision’ digits</p>
 </li>
 </ul>
 <p>The value resulting from <code>Context.power(x, y, modulo)</code> is
@@ -2114,14 +2114,14 @@ one context flag and one context trap enabler.</p>
 computation, flags may be checked for informational purposes (for instance, to
 determine whether a computation was exact). After checking the flags, be sure to
 clear all flags before starting the next computation.</p>
-<p>If the context's trap enabler is set for the signal, then the condition causes a
+<p>If the context’s trap enabler is set for the signal, then the condition causes a
 Python exception to be raised.  For example, if the <a class="reference internal" href="decimal.html#py:class:decimal.DivisionByZero"><code class="xref py class docutils literal">DivisionByZero</code></a> trap
 is set, then a <a class="reference internal" href="decimal.html#py:class:decimal.DivisionByZero"><code class="xref py exception docutils literal">DivisionByZero</code></a> exception is raised upon encountering the
 condition.</p>
 <dl class="py class">
   <dt id="py:class:decimal.Clamped"><em class="property">class</em> <code class="sig-name">Clamped</code></dt>
   <dd><p>Altered an exponent to fit representation constraints.</p>
-<p>Typically, clamping occurs when an exponent falls outside the context's
+<p>Typically, clamping occurs when an exponent falls outside the context’s
 <a class="reference internal" href="decimal.html#py:attribute:decimal.Context.Emin"><code class="xref py attribute docutils literal">Emin</code></a> and <a class="reference internal" href="decimal.html#py:attribute:decimal.Context.Emax"><code class="xref py attribute docutils literal">Emax</code></a> limits.  If possible, the exponent is reduced to
 fit by adding zeros to the coefficient.</p>
 </dd>
@@ -2279,7 +2279,7 @@ where they get treated as very large, indeterminate numbers.  For instance,
 adding a constant to infinity gives another infinite result.</p>
 <p>Some operations are indeterminate and return <code>NaN</code>, or if the
 <a class="reference internal" href="decimal.html#py:class:decimal.InvalidOperation"><code class="xref py exception docutils literal">InvalidOperation</code></a> signal is trapped, raise an exception.  For example,
-<code>0/0</code> returns <code>NaN</code> which means "not a number".  This variety of
+<code>0/0</code> returns <code>NaN</code> which means “not a number”.  This variety of
 <code>NaN</code> is quiet and, once created, will flow through other computations
 always resulting in another <code>NaN</code>.  This behavior can be useful for a
 series of computations that occasionally have missing inputs — it allows the
@@ -2287,7 +2287,7 @@ calculation to proceed while flagging specific results as invalid.</p>
 <p>A variant is <code>sNaN</code> which signals rather than remaining quiet after every
 operation.  This is a useful return value when an invalid result needs to
 interrupt a calculation for special handling.</p>
-<p>The behavior of Python's comparison operators can be a little surprising where a
+<p>The behavior of Python’s comparison operators can be a little surprising where a
 <code>NaN</code> is involved.  A test for equality where one of the operands is a
 quiet or signaling <code>NaN</code> always returns <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> (even when doing
 <code>Decimal('NaN')==Decimal('NaN')</code>), while a test for inequality always returns
@@ -2332,7 +2332,7 @@ is true, new threads will start with a copy of context from the caller of
 <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">threading.Thread.start</code></a>.</p>
 <p>To control the defaults so that each thread will use the same values throughout
 the application, directly modify the <em>DefaultContext</em> object. This should be
-done <em>before</em> any threads are started so that there won't be a race condition
+done <em>before</em> any threads are started so that there won’t be a race condition
 between threads calling <a class="reference internal" href="decimal.html#py:function:decimal.getcontext"><code class="xref py function docutils literal">getcontext</code></a>. For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set applicationwide defaults for all threads about to be launched
@@ -2610,7 +2610,7 @@ to get a non-exponential representation?</p>
 <p>A: For some values, exponential notation is the only way to express the number
 of significant places in the coefficient.  For example, expressing
 <code>5.0E+3</code> as <code>5000</code> keeps the value constant but cannot show the
-original's two-place significance.</p>
+original’s two-place significance.</p>
 <p>If an application does not care about tracking significance, it is easy to
 remove the exponent and trailing zeroes, losing significance, but keeping the
 value unchanged:</p>
@@ -2629,7 +2629,7 @@ suggest:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; Decimal(math.pi)
 Decimal('3.141592653589793115997963468544185161590576171875')</pre></div>
-<p>Q: Within a complex calculation, how can I make sure that I haven't gotten a
+<p>Q: Within a complex calculation, how can I make sure that I haven’t gotten a
 spurious result because of insufficient precision or rounding anomalies.</p>
 <p>A: The decimal module makes it easy to test results.  A best practice is to
 re-run calculations using greater precision and with various rounding modes.
@@ -2640,8 +2640,8 @@ not to the inputs.  Is there anything to watch out for when mixing values of
 different precisions?</p>
 <p>A: Yes.  The principle is that all values are considered to be exact and so is
 the arithmetic on those values.  Only the results are rounded.  The advantage
-for inputs is that "what you type is what you get".  A disadvantage is that the
-results can look odd if you forget that the inputs haven't been rounded:</p>
+for inputs is that “what you type is what you get”.  A disadvantage is that the
+results can look odd if you forget that the inputs haven’t been rounded:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; getcontext().prec = 3
 &gt;&gt;&gt; Decimal('3.104') + Decimal('2.104')

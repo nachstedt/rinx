@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -270,18 +270,18 @@ regardless of whether the module is implemented in Python, C, or something
 else.  To help organize modules and provide a naming hierarchy, Python has a
 concept of <a class="reference internal" href="../glossary.html#term-package"><span class="xref std std-term">packages</span></a>.</p>
 <p>You can think of packages as the directories on a file system and modules as
-files within directories, but don't take this analogy too literally since
+files within directories, but don’t take this analogy too literally since
 packages and modules need not originate from the file system.  For the
-purposes of this documentation, we'll use this convenient analogy of
+purposes of this documentation, we’ll use this convenient analogy of
 directories and files.  Like file system directories, packages are organized
 hierarchically, and packages may themselves contain subpackages, as well as
 regular modules.</p>
-<p>It's important to keep in mind that all packages are modules, but not all
+<p>It’s important to keep in mind that all packages are modules, but not all
 modules are packages.  Or put another way, packages are just a special kind of
 module.  Specifically, any module that contains a <code>__path__</code> attribute is
 considered a package.</p>
 <p>All modules have a name.  Subpackage names are separated from their parent
-package name by a dot, akin to Python's standard attribute access syntax.  Thus
+package name by a dot, akin to Python’s standard attribute access syntax.  Thus
 you might have a package called <a class="reference internal" href="../library/email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a>, which in turn has a subpackage
 called <a class="reference internal" href="../library/email.mime.html#py:module:email.mime" title="email.mime: Build MIME messages."><code class="xref py module docutils literal">email.mime</code></a> and a module within that subpackage called
 <a class="reference internal" href="../library/email.mime.html#py:module:email.mime.text" title="email.mime.text"><code class="xref py module docutils literal">email.mime.text</code></a>.</p>
@@ -292,7 +292,7 @@ packages are traditional packages as they existed in Python 3.2 and earlier.
 A regular package is typically implemented as a directory containing an
 <code>__init__.py</code> file.  When a regular package is imported, this
 <code>__init__.py</code> file is implicitly executed, and the objects it defines are
-bound to names in the package's namespace.  The <code>__init__.py</code> file can
+bound to names in the package’s namespace.  The <code>__init__.py</code> file can
 contain the same Python code that any other module can contain, and Python
 will add some additional attributes to the module when it is imported.</p>
 <p>For example, the following file system layout defines a top level <code>parent</code>
@@ -365,13 +365,13 @@ of the module to result in a <a class="reference internal" href="../library/exce
 invalidate its cache entry in <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>, and then re-import the
 named module, the two module objects will <em>not</em> be the same. By contrast,
 <a class="reference internal" href="../library/importlib.html#py:function:importlib.reload"><code class="xref py function docutils literal">importlib.reload</code></a> will reuse the <em>same</em> module object, and simply
-reinitialise the module contents by rerunning the module's code.</p>
+reinitialise the module contents by rerunning the module’s code.</p>
 <h3 id="finders-and-loaders"><span class="section-number">5.3.2. </span>Finders and loaders</h3>
 <span id="index-5"></span>
-<p>If the named module is not found in <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>, then Python's import
+<p>If the named module is not found in <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>, then Python’s import
 protocol is invoked to find and load the module.  This protocol consists of
 two conceptual objects, <a class="reference internal" href="../glossary.html#term-finder"><span class="xref std std-term">finders</span></a> and <a class="reference internal" href="../glossary.html#term-loader"><span class="xref std std-term">loaders</span></a>.
-A finder's job is to determine whether it can find the named module using
+A finder’s job is to determine whether it can find the named module using
 whatever strategy it knows about. Objects that implement both of these
 interfaces are referred to as <a class="reference internal" href="../glossary.html#term-importer"><span class="xref std std-term">importers</span></a> - they return
 themselves when they find that they can load the requested module.</p>
@@ -384,7 +384,7 @@ for any locatable resource, such as those identified by URLs.</p>
 <p>The import machinery is extensible, so new finders can be added to extend the
 range and scope of module searching.</p>
 <p>Finders do not actually load modules.  If they can find the named module, they
-return a :dfn:`module spec`, an encapsulation of the module's import-related
+return a :dfn:`module spec`, an encapsulation of the module’s import-related
 information, which the import machinery then uses when loading the module.</p>
 <p>The following sections describe the protocol for finders and loaders in more
 detail, including how you can create and register new ones to extend the
@@ -429,7 +429,7 @@ finders is called with two or three arguments.  The first is the fully
 qualified name of the module being imported, for example <code>foo.bar.baz</code>.
 The second argument is the path entries to use for the module search.  For
 top-level modules, the second argument is <code>None</code>, but for submodules or
-subpackages, the second argument is the value of the parent package's
+subpackages, the second argument is the value of the parent package’s
 <code>__path__</code> attribute. If the appropriate <code>__path__</code> attribute cannot
 be accessed, a <a class="reference internal" href="../library/exceptions.html#py:exception:ModuleNotFoundError"><code class="xref py exception docutils literal">ModuleNotFoundError</code></a> is raised.  The third argument
 is an existing module object that will be the target of loading later.
@@ -446,7 +446,7 @@ imported, the final traversal will call
 <p>Some meta path finders only support top level imports. These importers will
 always return <code>None</code> when anything other than <code>None</code> is passed as the
 second argument.</p>
-<p>Python's default <a class="reference internal" href="../library/sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a> has three meta path finders, one that
+<p>Python’s default <a class="reference internal" href="../library/sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a> has three meta path finders, one that
 knows how to import built-in modules, one that knows how to import frozen
 modules, and one that knows how to import modules from an <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">import path</span></a>
 (i.e. the <a class="reference internal" href="../glossary.html#term-path-based-finder"><span class="xref std std-term">path based finder</span></a>).</p>
@@ -523,11 +523,11 @@ as a side-effect, must remain in the cache.  This contrasts with
 reloading where even the failing module is left in <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>.</p>
 </li>
 <li><p>After the module is created but before execution, the import machinery
-sets the import-related module attributes ("_init_module_attrs" in
+sets the import-related module attributes (“_init_module_attrs” in
 the pseudo-code example above), as summarized in a
 <a href="datamodel.html#import-mod-attrs">later section</a>.</p>
 </li>
-<li><p>Module execution is the key moment of loading in which the module's
+<li><p>Module execution is the key moment of loading in which the module’s
 namespace gets populated.  Execution is entirely delegated to the
 loader, which gets to decide what gets populated and how.</p>
 </li>
@@ -549,8 +549,8 @@ returned from <a class="reference internal" href="../library/importlib.html#py:m
 <p>Loaders must satisfy the following requirements:</p>
 <ul>
 <li><p>If the module is a Python module (as opposed to a built-in module or a
-dynamically loaded extension), the loader should execute the module's code
-in the module's global name space (<code>module.__dict__</code>).</p>
+dynamically loaded extension), the loader should execute the module’s code
+in the module’s global name space (<code>module.__dict__</code>).</p>
 </li>
 <li><p>If the loader cannot execute the module, it should raise an
 <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>, although any other exception raised during
@@ -617,10 +617,10 @@ explicitly.</p>
 <h3 id="submodules"><span class="section-number">5.4.2. </span>Submodules</h3>
 <p>When a submodule is loaded using any mechanism (e.g. <code>importlib</code> APIs, the
 <code>import</code> or <code>import-from</code> statements, or built-in <code>__import__()</code>) a
-binding is placed in the parent module's namespace to the submodule object.
+binding is placed in the parent module’s namespace to the submodule object.
 For example, if package <code>spam</code> has a submodule <code>foo</code>, after importing
 <code>spam.foo</code>, <code>spam</code> will have an attribute <code>foo</code> which is bound to the
-submodule.  Let's say you have the following directory structure:</p>
+submodule.  Let’s say you have the following directory structure:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">spam</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-magic hl-python">__init__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">py</span></span></span>
@@ -636,26 +636,26 @@ submodule.  Let's say you have the following directory structure:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">spam.foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> </span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/tmp/imports/spam/foo.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">spam</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">Foo</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">spam.foo.Foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>Given Python's familiar name binding rules this might seem surprising, but
-it's actually a fundamental feature of the import system.  The invariant
+<p>Given Python’s familiar name binding rules this might seem surprising, but
+it’s actually a fundamental feature of the import system.  The invariant
 holding is that if you have <code>sys.modules['spam']</code> and
 <code>sys.modules['spam.foo']</code> (as you would after the above import), the latter
 must appear as the <code>foo</code> attribute of the former.</p>
 <h3 id="module-specs"><span class="section-number">5.4.3. </span>Module specs</h3>
 <p>The import machinery uses a variety of information about each module
 during import, especially before loading.  Most of the information is
-common to all modules.  The purpose of a module's spec is to encapsulate
+common to all modules.  The purpose of a module’s spec is to encapsulate
 this import-related information on a per-module basis.</p>
 <p>Using a spec during import allows state to be transferred between import
 system components, e.g. between the finder that creates the module spec
 and the loader that executes it.  Most importantly, it allows the
 import machinery to perform the boilerplate operations of loading,
 whereas without a module spec the loader had that responsibility.</p>
-<p>The module's spec is exposed as <a class="reference internal" href="datamodel.html#py:attribute:module.__spec__"><code class="xref py attribute docutils literal">module.__spec__</code></a>. Setting
+<p>The module’s spec is exposed as <a class="reference internal" href="datamodel.html#py:attribute:module.__spec__"><code class="xref py attribute docutils literal">module.__spec__</code></a>. Setting
 <code class="xref py attribute docutils literal">__spec__</code> appropriately applies equally to
 <a href="toplevel_components.html#programs">modules initialized during interpreter startup</a>.
 The one exception is <code>__main__</code>, where <code class="xref py attribute docutils literal">__spec__</code> is
-<a href="import.html#main_spec">set to None in some cases</a>.</p>
+<a href="import.html#main-spec">set to None in some cases</a>.</p>
 <p>See <a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">ModuleSpec</code></a> for details on the contents of
 the module spec.</p>
 <div class="versionadded">
@@ -664,19 +664,19 @@ the module spec.</p>
 <a id="package-path-rules"></a>
 <h3 id="path-attributes-on-modules"><span class="section-number">5.4.4. </span>__path__ attributes on modules</h3>
 <p>The <a class="reference internal" href="datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">__path__</code></a> attribute should be a (possibly empty)
-<a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">sequence</span></a> of strings enumerating the locations where the package's
+<a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">sequence</span></a> of strings enumerating the locations where the package’s
 submodules will be found. By definition, if a module has a <code class="xref py attribute docutils literal">__path__</code>
 attribute, it is a <a class="reference internal" href="../glossary.html#term-package"><span class="xref std std-term">package</span></a>.</p>
-<p>A package's <a class="reference internal" href="datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">__path__</code></a> attribute is used during imports of its
+<p>A package’s <a class="reference internal" href="datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">__path__</code></a> attribute is used during imports of its
 subpackages.
 Within the import machinery, it functions much the same as <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>,
 i.e. providing a list of locations to search for modules during import.
 However, <code class="xref py attribute docutils literal">__path__</code> is typically much more constrained than
 <code class="xref py data docutils literal">sys.path</code>.</p>
-<p>The same rules used for <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> also apply to a package's
+<p>The same rules used for <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> also apply to a package’s
 <code class="xref py attribute docutils literal">__path__</code>. <a class="reference internal" href="../library/sys.html#py:data:sys.path_hooks"><code class="xref py data docutils literal">sys.path_hooks</code></a> (described below) are
-consulted when traversing a package's <code class="xref py attribute docutils literal">__path__</code>.</p>
-<p>A package's <code>__init__.py</code> file may set or alter the package's
+consulted when traversing a package’s <code class="xref py attribute docutils literal">__path__</code>.</p>
+<p>A package’s <code>__init__.py</code> file may set or alter the package’s
 <a class="reference internal" href="datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">__path__</code></a>
 attribute, and this was typically the way namespace packages were implemented
 prior to <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a>.  With the adoption of <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a>, namespace packages no
@@ -685,7 +685,7 @@ manipulation code; the import machinery automatically sets <code class="xref py 
 correctly for the namespace package.</p>
 <h3 id="module-reprs"><span class="section-number">5.4.5. </span>Module reprs</h3>
 <p>By default, all modules have a usable repr, however depending on the
-attributes set above, and in the module's spec, you can more explicitly
+attributes set above, and in the module’s spec, you can more explicitly
 control the repr of module objects.</p>
 <p>If the module has a spec (<code>__spec__</code>), the import machinery will try
 to generate a repr from it.  If that fails or there is no spec, the import
@@ -696,34 +696,34 @@ with defaults for whatever information is missing.</p>
 <p>Here are the exact rules used:</p>
 <ul>
 <li><p>If the module has a <code>__spec__</code> attribute, the information in the spec
-is used to generate the repr.  The "name", "loader", "origin", and
-"has_location" attributes are consulted.</p>
+is used to generate the repr.  The “name”, “loader”, “origin”, and
+“has_location” attributes are consulted.</p>
 </li>
 <li><p>If the module has a <code>__file__</code> attribute, this is used as part of the
-module's repr.</p>
+module’s repr.</p>
 </li>
 <li><p>If the module has no <code>__file__</code> but does have a <code>__loader__</code> that is not
-<code>None</code>, then the loader's repr is used as part of the module's repr.</p>
+<code>None</code>, then the loader’s repr is used as part of the module’s repr.</p>
 </li>
-<li><p>Otherwise, just use the module's <code>__name__</code> in the repr.</p>
+<li><p>Otherwise, just use the module’s <code>__name__</code> in the repr.</p>
 </li>
 </ul>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>Use of <code class="xref py method docutils literal">module_repr</code>, having been deprecated since Python 3.4, was
 removed in Python 3.12 and is no longer called during the resolution of a
-module's repr.</p>
+module’s repr.</p>
 </div>
 <a id="pyc-invalidation"></a>
 <h3 id="cached-bytecode-invalidation"><span class="section-number">5.4.6. </span>Cached bytecode invalidation</h3>
 <p>Before Python loads cached bytecode from a <code>.pyc</code> file, it checks whether the
 cache is up-to-date with the source <code>.py</code> file. By default, Python does this
-by storing the source's last-modified timestamp and size in the cache file when
+by storing the source’s last-modified timestamp and size in the cache file when
 writing it. At runtime, the import system then validates the cache file by
-checking the stored metadata in the cache file against the source's
+checking the stored metadata in the cache file against the source’s
 metadata.</p>
-<p>Python also supports "hash-based" cache files, which store a hash of the source
-file's contents rather than its metadata. There are two variants of hash-based
+<p>Python also supports “hash-based” cache files, which store a hash of the source
+file’s contents rather than its metadata. There are two variants of hash-based
 <code>.pyc</code> files: checked and unchecked. For checked hash-based <code>.pyc</code> files,
 Python validates the cache file by hashing the source file and comparing the
 resulting hash with the hash in the cache file. If a checked hash-based cache
@@ -744,7 +744,7 @@ One of these, called the <a class="reference internal" href="../glossary.html#te
 (<a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.PathFinder"><code class="xref py class docutils literal">PathFinder</code></a>), searches an <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">import path</span></a>,
 which contains a list of <a class="reference internal" href="../glossary.html#term-path-entry"><span class="xref std std-term">path entries</span></a>.  Each path
 entry names a location to search for modules.</p>
-<p>The path based finder itself doesn't know how to import anything. Instead, it
+<p>The path based finder itself doesn’t know how to import anything. Instead, it
 traverses the individual path entries, associating each of them with a
 path entry finder that knows how to handle that particular kind of path.</p>
 <p>The default set of path entry finders implement all the semantics for finding
@@ -767,7 +767,7 @@ web.</p>
 distinguishing between them by using the terms <a class="reference internal" href="../glossary.html#term-meta-path-finder"><span class="xref std std-term">meta path finder</span></a> and
 <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">path entry finder</span></a>.  These two types of finders are very similar,
 support similar protocols, and function in similar ways during the import
-process, but it's important to keep in mind that they are subtly different.
+process, but it’s important to keep in mind that they are subtly different.
 In particular, meta path finders operate at the beginning of the import
 process, as keyed off the <a class="reference internal" href="../library/sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a> traversal.</p>
 <p>By contrast, path entry finders are in a sense an implementation detail
@@ -792,16 +792,16 @@ that the import machinery can be customized.</p>
 modules and packages.  It is initialized from the :envvar:`PYTHONPATH`
 environment variable and various other installation- and
 implementation-specific defaults.  Entries in <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> can name
-directories on the file system, zip files, and potentially other "locations"
+directories on the file system, zip files, and potentially other “locations”
 (see the <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module) that should be searched for modules, such as
 URLs, or database queries.  Only strings should be present on
 <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>; all other data types are ignored.</p>
 <p>The <a class="reference internal" href="../glossary.html#term-path-based-finder"><span class="xref std std-term">path based finder</span></a> is a <a class="reference internal" href="../glossary.html#term-meta-path-finder"><span class="xref std std-term">meta path finder</span></a>, so the import
 machinery begins the <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">import path</span></a> search by calling the path
-based finder's <a class="reference internal" href="../library/importlib.html#py:method:importlib.machinery.PathFinder.find_spec"><code class="xref py method docutils literal">find_spec</code></a> method as
+based finder’s <a class="reference internal" href="../library/importlib.html#py:method:importlib.machinery.PathFinder.find_spec"><code class="xref py method docutils literal">find_spec</code></a> method as
 described previously.  When the <code>path</code> argument to
 <a class="reference internal" href="../library/importlib.html#py:method:importlib.machinery.PathFinder.find_spec"><code class="xref py method docutils literal">find_spec</code></a> is given, it will be a
-list of string paths to traverse - typically a package's <code>__path__</code>
+list of string paths to traverse - typically a package’s <code>__path__</code>
 attribute for an import within that package.  If the <code>path</code> argument is
 <code>None</code>, this indicates a top level import and <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> is used.</p>
 <p>The path based finder iterates over every entry in the search path, and
@@ -813,7 +813,7 @@ a cache mapping path entries to path entry finders.  This cache is maintained
 in <a class="reference internal" href="../library/sys.html#py:data:sys.path_importer_cache"><code class="xref py data docutils literal">sys.path_importer_cache</code></a> (despite the name, this cache actually
 stores finder objects rather than being limited to <a class="reference internal" href="../glossary.html#term-importer"><span class="xref std std-term">importer</span></a> objects).
 In this way, the expensive search for a particular <a class="reference internal" href="../glossary.html#term-path-entry"><span class="xref std std-term">path entry</span></a>
-location's <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">path entry finder</span></a> need only be done once.  User code is
+location’s <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">path entry finder</span></a> need only be done once.  User code is
 free to remove cache entries from <a class="reference internal" href="../library/sys.html#py:data:sys.path_importer_cache"><code class="xref py data docutils literal">sys.path_importer_cache</code></a> forcing
 the path based finder to perform the path entry search again.</p>
 <p>If the path entry is not present in the cache, the path based finder iterates
@@ -830,7 +830,7 @@ is up to the hook (e.g. it may be a file system encoding, UTF-8, or something
 else), and if the hook cannot decode the argument, it should raise
 <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>.</p>
 <p>If <a class="reference internal" href="../library/sys.html#py:data:sys.path_hooks"><code class="xref py data docutils literal">sys.path_hooks</code></a> iteration ends with no <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">path entry finder</span></a>
-being returned, then the path based finder's
+being returned, then the path based finder’s
 <a class="reference internal" href="../library/importlib.html#py:method:importlib.machinery.PathFinder.find_spec"><code class="xref py method docutils literal">find_spec</code></a> method will store <code>None</code>
 in <a class="reference internal" href="../library/sys.html#py:data:sys.path_importer_cache"><code class="xref py data docutils literal">sys.path_importer_cache</code></a> (to indicate that there is no finder for
 this path entry) and return <code>None</code>, indicating that this
@@ -854,7 +854,7 @@ the <a class="reference internal" href="../library/importlib.html#py:method:impo
 <p><a class="reference internal" href="../library/importlib.html#py:method:importlib.abc.PathEntryFinder.find_spec"><code class="xref py method docutils literal">find_spec</code></a> takes two arguments: the
 fully qualified name of the module being imported, and the (optional) target
 module.  <code>find_spec()</code> returns a fully populated spec for the module.
-This spec will always have "loader" set (with one exception).</p>
+This spec will always have “loader” set (with one exception).</p>
 <p>To indicate to the import machinery that the spec represents a namespace
 <a class="reference internal" href="../glossary.html#term-portion"><span class="xref std std-term">portion</span></a>, the path entry finder sets <code>submodule_search_locations</code> to
 a list containing the portion.</p>
@@ -944,14 +944,13 @@ for this is that:</p>
 not a valid expression.</p>
 <a id="import-dunder-main"></a>
 <h2 id="special-considerations-for-main"><span class="section-number">5.8. </span>Special considerations for __main__</h2>
-<p>The <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module is a special case relative to Python's import
+<p>The <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module is a special case relative to Python’s import
 system.  As noted <a href="toplevel_components.html#programs">elsewhere</a>, the <code>__main__</code> module
 is directly initialized at interpreter startup, much like <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> and
-<a class="reference internal" href="../library/builtins.html#py:module:builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py module docutils literal">builtins</code></a>.  However, unlike those two, it doesn't strictly
+<a class="reference internal" href="../library/builtins.html#py:module:builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py module docutils literal">builtins</code></a>.  However, unlike those two, it doesn’t strictly
 qualify as a built-in module.  This is because the manner in which
 <code>__main__</code> is initialized depends on the flags and other options with
 which the interpreter is invoked.</p>
-<a id="main_spec"></a>
 <h3 id="main-spec"><span class="section-number">5.8.1. </span>__main__.__spec__</h3>
 <p>Depending on how <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> is initialized, <code>__main__.__spec__</code>
 gets set appropriately or to <code>None</code>.</p>
@@ -977,12 +976,12 @@ directory, zipfile or other <a class="reference internal" href="../library/sys.h
 instead. Use the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> switch if valid module metadata is desired
 in <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a>.</p>
 <p>Note also that even when <code>__main__</code> corresponds with an importable module
-and <code>__main__.__spec__</code> is set accordingly, they're still considered
+and <code>__main__.__spec__</code> is set accordingly, they’re still considered
 <em>distinct</em> modules. This is due to the fact that blocks guarded by
 <code>if __name__ == "__main__":</code> checks only execute when the module is used
 to populate the <code>__main__</code> namespace, and not during normal import.</p>
 <h2 id="references"><span class="section-number">5.9. </span>References</h2>
-<p>The import machinery has evolved considerably since Python's early days.  The
+<p>The import machinery has evolved considerably since Python’s early days.  The
 original <a href="https://www.python.org/doc/essays/packages/">specification for packages</a> is still available to read,
 although some details have changed since the writing of that document.</p>
 <p>The original specification for <a class="reference internal" href="../library/sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a> was <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a>, with

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -191,7 +191,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="dbm.html">dbm — Interfaces to Unix &quot;databases&quot;</a>
+            <a href="dbm.html">dbm — Interfaces to Unix “databases”</a>
             
           </li>
         
@@ -423,13 +423,13 @@
 <span id="index-0"></span>
 <hr />
 <p>The <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module implements binary protocols for serializing and
-de-serializing a Python object structure.  <em>"Pickling"</em> is the process
+de-serializing a Python object structure.  <em>“Pickling”</em> is the process
 whereby a Python object hierarchy is converted into a byte stream, and
-<em>"unpickling"</em> is the inverse operation, whereby a byte stream
+<em>“unpickling”</em> is the inverse operation, whereby a byte stream
 (from a <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">binary file</span></a> or <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) is converted
 back into an object hierarchy.  Pickling (and unpickling) is alternatively
-known as "serialization", "marshalling," [#]_ or "flattening"; however, to
-avoid confusion, the terms used here are "pickling" and "unpickling".</p>
+known as “serialization”, “marshalling,” [#]_ or “flattening”; however, to
+avoid confusion, the terms used here are “pickling” and “unpickling”.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>The <code>pickle</code> module <strong>is not secure</strong>. Only unpickle data you trust.</p>
@@ -445,13 +445,13 @@ you are processing untrusted data. See <a href="pickle.html#comparison-with-json
 <h3 id="comparison-with-marshal">Comparison with <code>marshal</code></h3>
 <p>Python has a more primitive serialization module called <a class="reference internal" href="marshal.html#py:module:marshal" title="marshal: Convert Python objects to streams of bytes and back (with different constraints)."><code class="xref py module docutils literal">marshal</code></a>, but in
 general <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> should always be the preferred way to serialize Python
-objects.  <a class="reference internal" href="marshal.html#py:module:marshal" title="marshal: Convert Python objects to streams of bytes and back (with different constraints)."><code class="xref py module docutils literal">marshal</code></a> exists primarily to support Python's :file:`.pyc`
+objects.  <a class="reference internal" href="marshal.html#py:module:marshal" title="marshal: Convert Python objects to streams of bytes and back (with different constraints)."><code class="xref py module docutils literal">marshal</code></a> exists primarily to support Python’s :file:`.pyc`
 files.</p>
 <p>The <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module differs from <a class="reference internal" href="marshal.html#py:module:marshal" title="marshal: Convert Python objects to streams of bytes and back (with different constraints)."><code class="xref py module docutils literal">marshal</code></a> in several significant ways:</p>
 <ul>
 <li><p>The <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module keeps track of the objects it has already serialized,
-so that later references to the same object won't be serialized again.
-<a class="reference internal" href="marshal.html#py:module:marshal" title="marshal: Convert Python objects to streams of bytes and back (with different constraints)."><code class="xref py module docutils literal">marshal</code></a> doesn't do this.</p>
+so that later references to the same object won’t be serialized again.
+<a class="reference internal" href="marshal.html#py:module:marshal" title="marshal: Convert Python objects to streams of bytes and back (with different constraints)."><code class="xref py module docutils literal">marshal</code></a> doesn’t do this.</p>
 <p>This has implications both for recursive objects and object sharing.  Recursive
 objects are objects that contain references to themselves.  These are not
 handled by marshal, and in fact, attempting to marshal recursive objects will
@@ -492,7 +492,7 @@ while pickle is Python-specific;</p>
 <li><p>JSON, by default, can only represent a subset of the Python built-in
 types, and no custom classes; pickle can represent an extremely large
 number of Python types (many of them automatically, by clever usage
-of Python's introspection facilities; complex cases can be tackled by
+of Python’s introspection facilities; complex cases can be tackled by
 implementing <a href="pickle.html#pickle-inst">specific object APIs</a>);</p>
 </li>
 <li><p>Unlike pickle, deserializing untrusted JSON does not in itself create an
@@ -509,7 +509,7 @@ serialization and deserialization.</p>
 <span id="index-1"></span>
 <p>The data format used by <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> is Python-specific.  This has the
 advantage that there are no restrictions imposed by external standards such as
-JSON (which can't represent pointer sharing); however it means that
+JSON (which can’t represent pointer sharing); however it means that
 non-Python programs may not be able to reconstruct pickled Python objects.</p>
 <p>By default, the <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> data format uses a relatively compact binary
 representation.  If you need optimal size characteristics, you can efficiently
@@ -521,7 +521,7 @@ comments about opcodes used by pickle protocols.</p>
 The higher the protocol used, the more recent the version of Python needed
 to read the pickle produced.</p>
 <ul>
-<li><p>Protocol version 0 is the original "human-readable" protocol and is
+<li><p>Protocol version 0 is the original “human-readable” protocol and is
 backwards compatible with earlier versions of Python.</p>
 </li>
 <li><p>Protocol version 1 is an old binary format which is also compatible with
@@ -730,7 +730,7 @@ of <code class="xref py class docutils literal">Pickler</code>.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:pickle.Pickler.dispatch_table"><code class="sig-name">dispatch_table</code></dt>
-  <dd><p>A pickler object's dispatch table is a registry of <em>reduction
+  <dd><p>A pickler object’s dispatch table is a registry of <em>reduction
 functions</em> of the kind which can be declared using
 <a class="reference internal" href="copyreg.html#py:function:copyreg.pickle"><code class="xref py function docutils literal">copyreg.pickle</code></a>.  It is a mapping whose keys are classes
 and whose values are reduction functions.  A reduction function
@@ -758,7 +758,7 @@ method has priority over any reducer in the <a class="reference internal" href="
 should conform to the same interface as a <a class="reference internal" href="pickle.html#py:method:object.__reduce__"><code class="xref py method docutils literal">__reduce__</code></a> method, and
 can optionally return <a class="reference internal" href="constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a> to fallback on
 <a class="reference internal" href="pickle.html#py:attribute:pickle.Pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a>-registered reducers to pickle <code>obj</code>.</p>
-<p>For a detailed example, see <a href="pickle.html#reducer_override">Custom Reduction for Types, Functions, and Other Objects</a>.</p>
+<p>For a detailed example, see <a href="pickle.html#reducer-override">Custom Reduction for Types, Functions, and Other Objects</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
@@ -776,7 +776,7 @@ recurse infinitely.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:pickle.Pickler.clear_memo"><code class="sig-name">clear_memo()</code></dt>
-  <dd><p>Clears the pickler's "memo".</p>
+  <dd><p>Clears the pickler’s “memo”.</p>
 <p>The memo is the data structure that remembers which objects the
 pickler has already seen, so that shared or recursive objects
 are pickled by reference and not by value.  This method is
@@ -801,8 +801,8 @@ to control compatibility support for pickle stream generated by Python 2.
 If <em>fix_imports</em> is true, pickle will try to map the old Python 2 names
 to the new names used in Python 3.  The <em>encoding</em> and <em>errors</em> tell
 pickle how to decode 8-bit string instances pickled by Python 2;
-these default to 'ASCII' and 'strict', respectively.  The <em>encoding</em> can
-be 'bytes' to read these 8-bit string instances as bytes objects.
+these default to ‘ASCII’ and ‘strict’, respectively.  The <em>encoding</em> can
+be ‘bytes’ to read these 8-bit string instances as bytes objects.
 Using <code>encoding='latin1'</code> is required for unpickling NumPy arrays and
 instances of <a class="reference internal" href="datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a>, <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">date</code></a> and
 <a class="reference internal" href="datetime.html#py:class:datetime.time"><code class="xref py class docutils literal">time</code></a> pickled by Python 2.</p>
@@ -917,11 +917,11 @@ raised in this case.  You can carefully raise this limit with
 <p>Note that functions (built-in and user-defined) are pickled by fully
 <a class="reference internal" href="../glossary.html#term-qualified-name"><span class="xref std std-term">qualified name</span></a>, not by value. [#]_  This means that only the function name is
 pickled, along with the name of the containing module and classes.  Neither
-the function's code, nor any of its function attributes are pickled.  Thus the
+the function’s code, nor any of its function attributes are pickled.  Thus the
 defining module must be importable in the unpickling environment, and the module
 must contain the named object, otherwise an exception will be raised. [#]_</p>
 <p>Similarly, classes are pickled by fully qualified name, so the same restrictions in
-the unpickling environment apply.  Note that none of the class's code or data is
+the unpickling environment apply.  Note that none of the class’s code or data is
 pickled, so in the following example the class attribute <code>attr</code> is not
 restored in the unpickling environment:</p>
 <div class="highlight hl-code"><pre>
@@ -931,13 +931,13 @@ restored in the unpickling environment:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">picklestring</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pickle</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dumps</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>These restrictions are why picklable functions and classes must be defined at
 the top level of a module.</p>
-<p>Similarly, when class instances are pickled, their class's code and data are not
+<p>Similarly, when class instances are pickled, their class’s code and data are not
 pickled along with them.  Only the instance data are pickled.  This is done on
 purpose, so you can fix bugs in a class or add methods to the class and still
 load objects that were created with an earlier version of the class.  If you
 plan to have long-lived objects that will see many versions of a class, it may
 be worthwhile to put a version number in the objects so that suitable
-conversions can be made by the class's <a class="reference internal" href="pickle.html#py:method:object.__setstate__"><code class="xref py method docutils literal">__setstate__</code></a> method.</p>
+conversions can be made by the class’s <a class="reference internal" href="pickle.html#py:method:object.__setstate__"><code class="xref py method docutils literal">__setstate__</code></a> method.</p>
 <a id="pickle-inst"></a>
 <h2 id="pickling-class-instances">Pickling Class Instances</h2>
 <p>In this section, we describe the general mechanisms available to you to define,
@@ -1027,7 +1027,7 @@ to slot values described in the previous bullet.</p>
   <dd><p>Upon unpickling, if the class defines <a class="reference internal" href="pickle.html#py:method:object.__setstate__"><code class="xref py method docutils literal">__setstate__</code></a>, it is called with
 the unpickled state.  In that case, there is no requirement for the state
 object to be a dictionary.  Otherwise, the pickled state must be a dictionary
-and its items are assigned to the new instance's dictionary.</p>
+and its items are assigned to the new instance’s dictionary.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If <a class="reference internal" href="pickle.html#py:method:object.__reduce__"><code class="xref py method docutils literal">__reduce__</code></a> returns a state with value <code>None</code> at pickling,
@@ -1062,11 +1062,11 @@ or both.</p>
   <dt id="py:method:object.__reduce__"><code class="sig-name">object.__reduce__()</code></dt>
   <dd><p>The interface is currently defined as follows.  The <a class="reference internal" href="pickle.html#py:method:object.__reduce__"><code class="xref py method docutils literal">__reduce__</code></a> method
 takes no argument and shall return either a string or preferably a tuple (the
-returned object is often referred to as the "reduce value").</p>
+returned object is often referred to as the “reduce value”).</p>
 <p>If a string is returned, the string should be interpreted as the name of a
-global variable.  It should be the object's local name relative to its
+global variable.  It should be the object’s local name relative to its
 module; the pickle module searches the module namespace to determine the
-object's module.  This behaviour is typically useful for singletons.</p>
+object’s module.  This behaviour is typically useful for singletons.</p>
 <p>When a tuple is returned, it must be between two and six items long.
 Optional items can either be omitted, or <code>None</code> can be provided as their
 value.  The semantics of each item are in order:</p>
@@ -1077,10 +1077,10 @@ object.</p>
 <li><p>A tuple of arguments for the callable object.  An empty tuple must be given
 if the callable does not accept any argument.</p>
 </li>
-<li><p>Optionally, the object's state, which will be passed to the object's
+<li><p>Optionally, the object’s state, which will be passed to the object’s
 <a class="reference internal" href="pickle.html#py:method:object.__setstate__"><code class="xref py method docutils literal">__setstate__</code></a> method as previously described.  If the object has no
 such method then, the value must be a dictionary and it will be added to
-the object's <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute.</p>
+the object’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute.</p>
 </li>
 <li><p>Optionally, an iterator (and not a sequence) yielding successive items.
 These items will be appended to the object either using
@@ -1099,9 +1099,9 @@ by other classes as long as they implement <a class="reference internal" href=".
 </li>
 <li><p>Optionally, a callable with a <code>(obj, state)</code> signature. This
 callable allows the user to programmatically control the state-updating
-behavior of a specific object, instead of using <code>obj</code>'s static
+behavior of a specific object, instead of using <code>obj</code>’s static
 <a class="reference internal" href="pickle.html#py:method:object.__setstate__"><code class="xref py method docutils literal">__setstate__</code></a> method. If not <code>None</code>, this callable will have
-priority over <code>obj</code>'s <a class="reference internal" href="pickle.html#py:method:object.__setstate__"><code class="xref py method docutils literal">__setstate__</code></a>.</p>
+priority over <code>obj</code>’s <a class="reference internal" href="pickle.html#py:method:object.__setstate__"><code class="xref py method docutils literal">__setstate__</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 <p>The optional sixth tuple item, <code>(obj, state)</code>, was added.</p>
@@ -1287,7 +1287,7 @@ share the private dispatch table.  On the other hand, the code</p>
 <a id="pickle-state"></a>
 <h3 id="handling-stateful-objects">Handling Stateful Objects</h3>
 <span id="index-4"></span>
-<p>Here's an example that shows how to modify pickling behavior for a class.
+<p>Here’s an example that shows how to modify pickling behavior for a class.
 The <code class="xref py class docutils literal">TextReader</code> class below opens a text file, and returns the line number and
 line contents each time its <code class="xref py method docutils literal">readline</code> method is called. If a
 <code class="xref py class docutils literal">TextReader</code> instance is pickled, all attributes <em>except</em> the file object
@@ -1349,14 +1349,14 @@ reading resumes from the last location. The <code class="xref py method docutils
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">new_reader</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pickle</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">loads</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pickle</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dumps</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">reader</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">new_reader</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">readline</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">3: Goodbye!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<a id="reducer_override"></a>
+<a id="reducer-override"></a>
 <h2 id="custom-reduction-for-types-functions-and-other-objects">Custom Reduction for Types, Functions, and Other Objects</h2>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
 <p>Sometimes, <a class="reference internal" href="pickle.html#py:attribute:pickle.Pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a> may not be flexible enough.
 In particular we may want to customize pickling based on another criterion
-than the object's type, or we may want to customize the pickling of
+than the object’s type, or we may want to customize the pickling of
 functions and classes.</p>
 <p>For those cases, it is possible to subclass from the <a class="reference internal" href="pickle.html#py:class:pickle.Pickler"><code class="xref py class docutils literal">Pickler</code></a> class and
 implement a <a class="reference internal" href="pickle.html#py:method:pickle.Pickler.reducer_override"><code class="xref py method docutils literal">reducer_override</code></a> method. This method can return an
@@ -1365,14 +1365,13 @@ arbitrary reduction tuple (see <a class="reference internal" href="pickle.html#p
 <p>If both the <a class="reference internal" href="pickle.html#py:attribute:pickle.Pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a> and
 <a class="reference internal" href="pickle.html#py:method:pickle.Pickler.reducer_override"><code class="xref py method docutils literal">reducer_override</code></a> are defined, then
 <a class="reference internal" href="pickle.html#py:method:pickle.Pickler.reducer_override"><code class="xref py method docutils literal">reducer_override</code></a> method takes priority.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'Note'</p>
-<pre class="directive-error-source">.. Note::
-   For performance reasons, :meth:`~Pickler.reducer_override` may not be
-   called for the following objects: ``None``, ``True``, ``False``, and
-   exact instances of :class:`int`, :class:`float`, :class:`bytes`,
-   :class:`str`, :class:`dict`, :class:`set`, :class:`frozenset`, :class:`list`
-   and :class:`tuple`.</pre>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>For performance reasons, <a class="reference internal" href="pickle.html#py:method:pickle.Pickler.reducer_override"><code class="xref py method docutils literal">reducer_override</code></a> may not be
+called for the following objects: <code>None</code>, <code>True</code>, <code>False</code>, and
+exact instances of <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>, <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>,
+<a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>, <a class="reference internal" href="stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a>, <a class="reference internal" href="stdtypes.html#py:class:frozenset"><code class="xref py class docutils literal">frozenset</code></a>, <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>
+and <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a>.</p>
 </div>
 <p>Here is a simple example where we allow pickling and reconstructing
 a given class:</p>
@@ -1478,7 +1477,7 @@ able to participate in out-of-band buffer pickling:</p>
 <span class="hl-source hl-python">                <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">                <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-variable hl-language hl-python">cls</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The reconstructor (the <code>_reconstruct</code> class method) returns the buffer's
+<p>The reconstructor (the <code>_reconstruct</code> class method) returns the buffer’s
 providing object if it has the right type.  This is an easy way to simulate
 zero-copy behaviour on this toy example.</p>
 <p>On the consumer side, we can pickle those objects the usual way, which
@@ -1502,7 +1501,7 @@ buffers when unserializing, we are able to get back the original object:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">b</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">new_b</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> True: no copy was made</span></span></pre></div>
 <p>This example is limited by the fact that <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> allocates its
 own memory: you cannot create a <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> instance that is backed
-by another object's memory.  However, third-party datatypes such as NumPy
+by another object’s memory.  However, third-party datatypes such as NumPy
 arrays do not have this limitation, and allow use of zero-copy pickling
 (or making as few copies as possible) when transferring between distinct
 processes or systems.</p>
@@ -1523,7 +1522,7 @@ this hand-crafted pickle data stream does when loaded:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">hello</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">world</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span></pre></div>
 <p>In this example, the unpickler imports the <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system</code></a> function and then
-apply the string argument "echo hello world".  Although this example is
+apply the string argument “echo hello world”.  Although this example is
 inoffensive, it is not difficult to imagine one that could damage your system.</p>
 <p>For this reason, you may want to control what gets unpickled by customizing
 <a class="reference internal" href="pickle.html#py:method:pickle.Unpickler.find_class"><code class="xref py method docutils literal">Unpickler.find_class</code></a>.  Unlike its name suggests,

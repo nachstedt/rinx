@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -480,7 +480,7 @@
       
       <a id="asyncio-dev"></a>
 <h1 id="developing-with-asyncio">Developing with asyncio</h1>
-<p>Asynchronous programming is different from classic "sequential"
+<p>Asynchronous programming is different from classic “sequential”
 programming.</p>
 <p>This page lists common mistakes and traps and explains how
 to avoid them.</p>
@@ -523,7 +523,7 @@ perform an I/O operation.</p>
 </li>
 <li><p>Callbacks taking longer than 100 milliseconds are logged.  The
 <a class="reference internal" href="asyncio-eventloop.html#py:attribute:asyncio.loop.slow_callback_duration"><code class="xref py attribute docutils literal">loop.slow_callback_duration</code></a> attribute can be used to set the
-minimum execution duration in seconds that is considered "slow".</p>
+minimum execution duration in seconds that is considered “slow”.</p>
 </li>
 </ul>
 <a id="asyncio-multithreading"></a>
@@ -539,7 +539,7 @@ the event loop executes the next Task.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">call_soon_threadsafe</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">callback</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-sequence hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Almost all asyncio objects are not thread safe, which is typically
 not a problem unless there is code that works with them from outside
-of a Task or a callback.  If there's a need for such code to call a
+of a Task or a callback.  If there’s a need for such code to call a
 low-level asyncio API, the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon_threadsafe"><code class="xref py method docutils literal">loop.call_soon_threadsafe</code></a> method
 should be used, e.g.:</p>
 <div class="highlight hl-code"><pre>
@@ -569,7 +569,7 @@ that the event loop runs in.</p>
 from a different process (such as one started with
 <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a>). The <a href="asyncio-eventloop.html#asyncio-event-loop-methods">Event Loop Methods</a>
 section lists APIs that can read from pipes and watch file descriptors
-without blocking the event loop. In addition, asyncio's
+without blocking the event loop. In addition, asyncio’s
 <a href="asyncio-subprocess.html#asyncio-subprocess">Subprocess</a> APIs provide a way to start a
 process and communicate with it from the event loop. Lastly, the
 aforementioned <a href="#" class="broken-link"><code class="xref py method docutils literal">loop.run_in_executor</code></a> method can also be used

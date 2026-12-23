@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -486,7 +486,7 @@ are transmitted, while the protocol determines <em>which</em> bytes to
 transmit (and to some extent when).</p>
 <p>A different way of saying the same thing: a transport is an
 abstraction for a socket (or similar I/O endpoint) while a protocol
-is an abstraction for an application, from the transport's point
+is an abstraction for an application, from the transport’s point
 of view.</p>
 <p>Yet another view is the transport and protocol interfaces
 together define an abstract interface for using network I/O and
@@ -528,7 +528,7 @@ various kinds of communication channels.</p>
 <p>Transport objects are always instantiated by an
 <a href="asyncio-eventloop.html#asyncio-event-loop">asyncio event loop</a>.</p>
 <p>asyncio implements transports for TCP, UDP, SSL, and subprocess pipes.
-The methods available on a transport depend on the transport's kind.</p>
+The methods available on a transport depend on the transport’s kind.</p>
 <p>The transport classes are <a href="asyncio-dev.html#asyncio-multithreading">not thread safe</a>.</p>
 <h3 id="transports-hierarchy">Transports Hierarchy</h3>
 <dl class="py class">
@@ -591,7 +591,7 @@ event loop methods <a class="reference internal" href="asyncio-eventloop.html#py
 <p>If the transport has a buffer for outgoing
 data, buffered data will be flushed asynchronously.  No more data
 will be received.  After all buffered data is flushed, the
-protocol's <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.connection_lost"><code class="xref py method docutils literal">protocol.connection_lost()</code></a> method will be called with
+protocol’s <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.connection_lost"><code class="xref py method docutils literal">protocol.connection_lost()</code></a> method will be called with
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> as its argument. The transport should not be
 used once it is closed.</p>
 </dd>
@@ -627,7 +627,7 @@ connected, result of <a class="reference internal" href="socket.html#py:method:s
 </li>
 <li><p><code>'socket'</code>: <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket.socket</code></a> instance</p>
 </li>
-<li><p><code>'sockname'</code>: the socket's own address,
+<li><p><code>'sockname'</code>: the socket’s own address,
 result of <a class="reference internal" href="socket.html#py:method:socket.socket.getsockname"><code class="xref py method docutils literal">socket.socket.getsockname</code></a></p>
 </li>
 </ul>
@@ -635,7 +635,7 @@ result of <a class="reference internal" href="socket.html#py:method:socket.socke
 <li><p>SSL socket:</p>
 <ul>
 <li><p><code>'compression'</code>: the compression algorithm being used as a
-string, or <code>None</code> if the connection isn't compressed; result
+string, or <code>None</code> if the connection isn’t compressed; result
 of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">ssl.SSLSocket.compression</code></a></p>
 </li>
 <li><p><code>'cipher'</code>: a three-value tuple containing the name of the
@@ -692,7 +692,7 @@ protocols are documented to support the switch.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.ReadTransport.pause_reading"><code class="sig-name">ReadTransport.pause_reading()</code></dt>
   <dd><p>Pause the receiving end of the transport.  No data will be passed to
-the protocol's <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.data_received"><code class="xref py method docutils literal">protocol.data_received()</code></a>
+the protocol’s <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.data_received"><code class="xref py method docutils literal">protocol.data_received()</code></a>
 method until <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.ReadTransport.resume_reading"><code class="xref py method docutils literal">resume_reading</code></a> is called.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
@@ -703,7 +703,7 @@ transport is already paused or closed.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:asyncio.ReadTransport.resume_reading"><code class="sig-name">ReadTransport.resume_reading()</code></dt>
-  <dd><p>Resume the receiving end.  The protocol's
+  <dd><p>Resume the receiving end.  The protocol’s
 <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.data_received"><code class="xref py method docutils literal">protocol.data_received()</code></a> method
 will be called once again if some data is available for reading.</p>
 <div class="versionchanged">
@@ -718,7 +718,7 @@ transport is already reading.</p>
   <dt id="py:method:asyncio.WriteTransport.abort"><code class="sig-name">WriteTransport.abort()</code></dt>
   <dd><p>Close the transport immediately, without waiting for pending operations
 to complete.  Buffered data will be lost.  No more data will be received.
-The protocol's <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.connection_lost"><code class="xref py method docutils literal">protocol.connection_lost()</code></a> method will eventually be
+The protocol’s <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.connection_lost"><code class="xref py method docutils literal">protocol.connection_lost()</code></a> method will eventually be
 called with <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> as its argument.</p>
 </dd>
 </dl>
@@ -748,7 +748,7 @@ bytes.</p>
   <dt id="py:method:asyncio.WriteTransport.set_write_buffer_limits"><code class="sig-name">WriteTransport.set_write_buffer_limits(high=None, low=None)</code></dt>
   <dd><p>Set the <em>high</em> and <em>low</em> watermarks for write flow control.</p>
 <p>These two values (measured in number of
-bytes) control when the protocol's
+bytes) control when the protocol’s
 <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.pause_writing"><code class="xref py method docutils literal">protocol.pause_writing()</code></a>
 and <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.resume_writing"><code class="xref py method docutils literal">protocol.resume_writing()</code></a>
 methods are called. If specified, the low watermark must be less
@@ -792,7 +792,7 @@ efficiently.</p>
   <dd><p>Close the write end of the transport after flushing all buffered data.
 Data may still be received.</p>
 <p>This method can raise <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> if the transport
-(e.g. SSL) doesn't support half-closed connections.</p>
+(e.g. SSL) doesn’t support half-closed connections.</p>
 </dd>
 </dl>
 <h3 id="datagram-transports">Datagram Transports</h3>
@@ -816,7 +816,7 @@ control is also updated to account for the datagram header.</p>
   <dt id="py:method:asyncio.DatagramTransport.abort"><code class="sig-name">DatagramTransport.abort()</code></dt>
   <dd><p>Close the transport immediately, without waiting for pending
 operations to complete.  Buffered data will be lost.
-No more data will be received.  The protocol's
+No more data will be received.  The protocol’s
 <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.connection_lost"><code class="xref py method docutils literal">protocol.connection_lost()</code></a>
 method will eventually be called with <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> as its argument.</p>
 </dd>
@@ -850,7 +850,7 @@ or <a class="reference internal" href="constants.html#py:data:None"><code class=
 <dl class="py method">
   <dt id="py:method:asyncio.SubprocessTransport.get_returncode"><code class="sig-name">SubprocessTransport.get_returncode()</code></dt>
   <dd><p>Return the subprocess return code as an integer or <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>
-if it hasn't returned, which is similar to the
+if it hasn’t returned, which is similar to the
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">subprocess.Popen.returncode</code></a> attribute.</p>
 </dd>
 </dl>
@@ -880,7 +880,7 @@ stop the subprocess.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.SubprocessTransport.close"><code class="sig-name">SubprocessTransport.close()</code></dt>
   <dd><p>Kill the subprocess by calling the <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.kill"><code class="xref py method docutils literal">kill</code></a> method.</p>
-<p>If the subprocess hasn't returned yet, and close transports of
+<p>If the subprocess hasn’t returned yet, and close transports of
 <em>stdin</em>, <em>stdout</em>, and <em>stderr</em> pipes.</p>
 </dd>
 </dl>
@@ -959,12 +959,12 @@ resume writing performed by the protocol.</p>
 method for more details.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.BaseProtocol.pause_writing"><code class="sig-name">BaseProtocol.pause_writing()</code></dt>
-  <dd><p>Called when the transport's buffer goes over the high watermark.</p>
+  <dd><p>Called when the transport’s buffer goes over the high watermark.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:asyncio.BaseProtocol.resume_writing"><code class="sig-name">BaseProtocol.resume_writing()</code></dt>
-  <dd><p>Called when the transport's buffer drains below the low watermark.</p>
+  <dd><p>Called when the transport’s buffer drains below the low watermark.</p>
 </dd>
 </dl>
 <p>If the buffer size equals the high watermark,
@@ -985,7 +985,7 @@ accept factories that return streaming protocols.</p>
   <dd><p>Called when some data is received.  <em>data</em> is a non-empty bytes
 object containing the incoming data.</p>
 <p>Whether the data is buffered, chunked or reassembled depends on
-the transport.  In general, you shouldn't rely on specific semantics
+the transport.  In general, you shouldn’t rely on specific semantics
 and instead make your parsing generic and flexible. However,
 data is always received in the correct order.</p>
 <p>The method can be called an arbitrary number of times while
@@ -997,7 +997,7 @@ is called at most once.  Once <code>eof_received()</code> is called,
 </dl>
 <dl class="py method">
   <dt id="py:method:asyncio.Protocol.eof_received"><code class="sig-name">Protocol.eof_received()</code></dt>
-  <dd><p>Called when the other end signals it won't send any more data
+  <dd><p>Called when the other end signals it won’t send any more data
 (for example by calling <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.write_eof"><code class="xref py method docutils literal">transport.write_eof()</code></a>, if the other end also uses
 asyncio).</p>
 <p>This method may return a false value (including <code>None</code>), in which case
@@ -1005,7 +1005,7 @@ the transport will close itself.  Conversely, if this method returns a
 true value, the protocol used determines whether to close the transport.
 Since the default implementation returns <code>None</code>, it implicitly closes the
 connection.</p>
-<p>Some transports, including SSL, don't support half-closed connections,
+<p>Some transports, including SSL, don’t support half-closed connections,
 in which case returning true from this method will result in the connection
 being closed.</p>
 </dd>
@@ -1057,7 +1057,7 @@ can be arbitrary. It is an error to return a buffer with a zero size.</p>
 <p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.get_buffer"><code class="xref py method docutils literal">get_buffer</code></a> can be called an arbitrary number
 of times during a connection.  However, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.eof_received"><code class="xref py method docutils literal">protocol.eof_received()</code></a> is called at most once
 and, if called, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.get_buffer"><code class="xref py method docutils literal">get_buffer</code></a> and
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.buffer_updated"><code class="xref py method docutils literal">buffer_updated</code></a> won't be called after it.</p>
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.buffer_updated"><code class="xref py method docutils literal">buffer_updated</code></a> won’t be called after it.</p>
 <p>State machine:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
@@ -1093,7 +1093,7 @@ dropped.</p>
 <p>On BSD systems (macOS, FreeBSD, etc.) flow control is not supported
 for datagram protocols, because there is no reliable way to detect send
 failures caused by writing too many packets.</p>
-<p>The socket always appears 'ready' and excess packets are dropped. An
+<p>The socket always appears ‘ready’ and excess packets are dropped. An
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py class docutils literal">OSError</code></a> with <code>errno</code> set to <a class="reference internal" href="errno.html#py:data:errno.ENOBUFS"><code class="xref py data docutils literal">errno.ENOBUFS</code></a> may
 or may not be raised; if it is raised, it will be reported to
 <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.DatagramProtocol.error_received"><code class="xref py method docutils literal">DatagramProtocol.error_received</code></a> but otherwise ignored.</p>
@@ -1126,7 +1126,7 @@ is closed.</p>
 </dd>
 </dl>
 <h2 id="examples">Examples</h2>
-<a id="asyncio_example_tcp_echo_server_protocol"></a>
+<a id="asyncio-example-tcp-echo-server-protocol"></a>
 <h3 id="tcp-echo-server">TCP Echo Server</h3>
 <p>Create a TCP echo server using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">loop.create_server</code></a> method, send back
 received data, and close the connection:</p>
@@ -1172,7 +1172,7 @@ received data, and close the connection:</p>
 <p>The <a href="asyncio-stream.html#asyncio-tcp-echo-server-streams">TCP echo server using streams</a>
 example uses the high-level <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.start_server"><code class="xref py function docutils literal">asyncio.start_server</code></a> function.</p>
 </div>
-<a id="asyncio_example_tcp_echo_client_protocol"></a>
+<a id="asyncio-example-tcp-echo-client-protocol"></a>
 <h3 id="tcp-echo-client">TCP Echo Client</h3>
 <p>A TCP echo client using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a> method, sends
 data, and waits until the connection is closed:</p>
@@ -1325,7 +1325,7 @@ method, sends data and closes the transport when it receives the answer:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<a id="asyncio_example_create_connection"></a>
+<a id="asyncio-example-create-connection"></a>
 <h3 id="connecting-existing-sockets">Connecting Existing Sockets</h3>
 <p>Wait until a socket receives data using the
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a> method with a protocol:</p>
@@ -1388,12 +1388,12 @@ method, sends data and closes the transport when it receives the answer:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>The <a href="asyncio-eventloop.html#asyncio_example_watch_fd">watch a file descriptor for read events</a> example uses the low-level
+<p>The <a href="asyncio-eventloop.html#asyncio-example-watch-fd">watch a file descriptor for read events</a> example uses the low-level
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_reader"><code class="xref py method docutils literal">loop.add_reader</code></a> method to register an FD.</p>
-<p>The <a href="asyncio-stream.html#asyncio_example_create_connection-streams">register an open socket to wait for data using streams</a> example uses high-level streams
+<p>The <a href="asyncio-stream.html#asyncio-example-create-connection-streams">register an open socket to wait for data using streams</a> example uses high-level streams
 created by the <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_connection"><code class="xref py function docutils literal">open_connection</code></a> function in a coroutine.</p>
 </div>
-<a id="asyncio_example_subprocess_proto"></a>
+<a id="asyncio-example-subprocess-proto"></a>
 <h3 id="loop-subprocess-exec-and-subprocessprotocol">loop.subprocess_exec() and SubprocessProtocol</h3>
 <p>An example of a subprocess protocol used to get the output of a
 subprocess and to wait for the subprocess exit.</p>
@@ -1468,7 +1468,7 @@ subprocess and to wait for the subprocess exit.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">date</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_date</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python">Current date: </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">date</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>See also the <a href="asyncio-subprocess.html#asyncio_example_create_subprocess_exec">same example</a>
+<p>See also the <a href="asyncio-subprocess.html#asyncio-example-create-subprocess-exec">same example</a>
 written using high-level APIs.</p>
 
       

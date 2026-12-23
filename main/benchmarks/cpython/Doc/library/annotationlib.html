@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -689,7 +689,7 @@ a function, class, or module. If provided, it is used in the
 object that carries more information.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>:PEP:`PEP 649 &lt;649#the-stringizer-and-the-fake-globals-environment&gt;`
+<p><span class="target" id="index-12"></span><a class="pep reference external" href="https://peps.python.org/pep-0649/#the-stringizer-and-the-fake-globals-environment"><strong>PEP 649</strong></a>
 contains an explanation of the implementation technique used by this
 function.</p>
 </div>
@@ -796,7 +796,7 @@ If <a class="reference internal" href="annotationlib.html#py:attribute:annotatio
 </li>
 </ul>
 <p>Returns a dict. <code class="xref py function docutils literal">get_annotations</code> returns a new dict every time
-it's called; calling it twice on the same object will return two
+it’s called; calling it twice on the same object will return two
 different but equivalent dicts.</p>
 <p>This function handles several details for you:</p>
 <ul>
@@ -806,14 +806,14 @@ for use with stringized annotations
 (<code>from __future__ import annotations</code>). It is an error
 to set <em>eval_str</em> to true with formats other than <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">Format.VALUE</code></a>.</p>
 </li>
-<li><p>If <em>obj</em> doesn't have an annotations dict, returns an
+<li><p>If <em>obj</em> doesn’t have an annotations dict, returns an
 empty dict. (Functions and methods always have an
 annotations dict; classes, modules, and other types of
 callables may not.)</p>
 </li>
 <li><p>Ignores inherited annotations on classes, as well as annotations
 on metaclasses. If a class
-doesn't have its own annotations dict, returns an empty dict.</p>
+doesn’t have its own annotations dict, returns an empty dict.</p>
 </li>
 <li><p>All accesses to object members and dict values are done
 using <code>getattr()</code> and <code>dict.get()</code> for safety.</p>
@@ -823,7 +823,7 @@ using <code>getattr()</code> and <code>dict.get()</code> for safety.</p>
 replaced with the result of calling <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> on those values:</p>
 <ul>
 <li><p>If eval_str is true, <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> is called on values of type
-<code class="xref py class docutils literal">str</code>. (Note that <code class="xref py function docutils literal">get_annotations</code> doesn't catch
+<code class="xref py class docutils literal">str</code>. (Note that <code class="xref py function docutils literal">get_annotations</code> doesn’t catch
 exceptions; if <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> raises an exception, it will unwind
 the stack past the <code class="xref py function docutils literal">get_annotations</code> call.)</p>
 </li>

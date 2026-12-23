@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -443,7 +443,7 @@ command line argument handling in <code>getopt</code>-based C applications.</p>
 <p><a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> should be considered as an alternative to <a class="reference internal" href="argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> in the
 following cases:</p>
 <ul>
-<li><p>an application is already using <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> and doesn't want to risk the
+<li><p>an application is already using <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> and doesn’t want to risk the
 subtle behavioural changes that may arise when migrating to <a class="reference internal" href="argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a></p>
 </li>
 <li><p>the application requires additional control over the way options and
@@ -532,7 +532,7 @@ you create an instance of <a class="reference internal" href="optparse.html#py:c
 populate it with options, and parse the command line.
 <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> allows users to specify options in the conventional
 GNU/POSIX syntax, and additionally generates usage and help messages for you.</p>
-<p>Here's an example of using <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> in a simple script:</p>
+<p>Here’s an example of using <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> in a simple script:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">optparse</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">OptionParser</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
@@ -544,7 +544,7 @@ GNU/POSIX syntax, and additionally generates usage and help messages for you.</p
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                  <span class="hl-variable hl-parameter hl-python">help</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">don&#39;t print status messages to stdout<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">parse_args</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>With these few lines of code, users of your script can now do the "usual thing"
+<p>With these few lines of code, users of your script can now do the “usual thing”
 on the command-line, for example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">yourscript</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">file</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">outfile</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">q</span></span></span></pre></div>
@@ -565,7 +565,7 @@ equivalent to the above example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">yourscript</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">h</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">yourscript</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">help</span></span></span></pre></div>
-<p>and <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> will print out a brief summary of your script's options:</p>
+<p>and <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> will print out a brief summary of your script’s options:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
 Usage: &lt;yourscript&gt; [options]
@@ -592,16 +592,16 @@ reading this section will allow you to acquaint yourself with them.</p>
 <dd><p>a string entered on the command-line, and passed by the shell to <code>execl()</code>
 or <code>execv()</code>.  In Python, arguments are elements of <code>sys.argv[1:]</code>
 (<code>sys.argv[0]</code> is the name of the program being executed).  Unix shells
-also use the term "word".</p>
+also use the term “word”.</p>
 <p>It is occasionally desirable to substitute an argument list other than
-<code>sys.argv[1:]</code>, so you should read "argument" as "an element of
+<code>sys.argv[1:]</code>, so you should read “argument” as “an element of
 <code>sys.argv[1:]</code>, or of some other list provided as a substitute for
-<code>sys.argv[1:]</code>".</p>
+<code>sys.argv[1:]</code>”.</p>
 </dd>
 <dt>option</dt>
 <dd><p>an argument used to supply extra information to guide or customize the
 execution of a program.  There are many different syntaxes for options; the
-traditional Unix syntax is a hyphen ("-") followed by a single letter,
+traditional Unix syntax is a hyphen (“-”) followed by a single letter,
 e.g. <code>-x</code> or <code>-F</code>.  Also, traditional Unix syntax allows multiple
 options to be merged into a single argument, e.g. <code>-x -F</code> is equivalent
 to <code>-xF</code>.  The GNU project introduced <code>--</code> followed by a series of
@@ -613,7 +613,7 @@ only two option syntaxes provided by <a class="reference internal" href="optpars
 as multiple options merged into a single argument)</p>
 </li>
 <li><p>a hyphen followed by a whole word, e.g. <code>-file</code> (this is technically
-equivalent to the previous syntax, but they aren't usually seen in the same
+equivalent to the previous syntax, but they aren’t usually seen in the same
 program)</p>
 </li>
 <li><p>a plus sign followed by a single letter, or a few letters, or a word, e.g.
@@ -625,7 +625,7 @@ program)</p>
 </ul>
 <p>These option syntaxes are not supported by <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>, and they never
 will be.  This is deliberate: the first three are non-standard on any
-environment, and the last only makes sense if you're exclusively targeting
+environment, and the last only makes sense if you’re exclusively targeting
 Windows or certain legacy platforms (e.g. VMS, MS-DOS).</p>
 </dd>
 <dt>option argument</dt>
@@ -644,9 +644,9 @@ their option:</p>
 -ffoo
 --file=foo</pre></div>
 </div>
-<p>Typically, a given option either takes an argument or it doesn't. Lots of
-people want an "optional option arguments" feature, meaning that some options
-will take an argument if they see it, and won't if they don't.  This is
+<p>Typically, a given option either takes an argument or it doesn’t. Lots of
+people want an “optional option arguments” feature, meaning that some options
+will take an argument if they see it, and won’t if they don’t.  This is
 somewhat controversial, because it makes parsing ambiguous: if <code>-a</code> takes
 an optional argument and <code>-b</code> is another option entirely, how do we
 interpret <code>-ab</code>?  Because of this ambiguity, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> does not
@@ -659,8 +659,8 @@ argument list.</p>
 </dd>
 <dt>required option</dt>
 <dd><p>an option that must be supplied on the command-line; note that the phrase
-"required option" is self-contradictory in English.  <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> doesn't
-prevent you from implementing required options, but doesn't give you much
+“required option” is self-contradictory in English.  <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> doesn’t
+prevent you from implementing required options, but doesn’t give you much
 help at it either.</p>
 </dd>
 </dl>
@@ -673,18 +673,18 @@ takes one argument, <code>report.txt</code> is an option argument.  <code>foo</c
 <a id="optparse-what-options-for"></a>
 <h3 id="what-are-options-for">What are options for?</h3>
 <p>Options are used to provide extra information to tune or customize the execution
-of a program.  In case it wasn't clear, options are usually <em>optional</em>.  A
+of a program.  In case it wasn’t clear, options are usually <em>optional</em>.  A
 program should be able to run just fine with no options whatsoever.  (Pick a
 random program from the Unix or GNU toolsets.  Can it run without any options at
 all and still make sense?  The main exceptions are <code>find</code>, <code>tar</code>, and
 <code>dd</code>—all of which are mutant oddballs that have been rightly criticized
 for their non-standard syntax and confusing interfaces.)</p>
-<p>Lots of people want their programs to have "required options".  Think about it.
-If it's required, then it's <em>not optional</em>!  If there is a piece of information
-that your program absolutely requires in order to run successfully, that's what
+<p>Lots of people want their programs to have “required options”.  Think about it.
+If it’s required, then it’s <em>not optional</em>!  If there is a piece of information
+that your program absolutely requires in order to run successfully, that’s what
 positional arguments are for.</p>
 <p>As an example of good command-line interface design, consider the humble <code>cp</code>
-utility, for copying files.  It doesn't make much sense to try to copy files
+utility, for copying files.  It doesn’t make much sense to try to copy files
 without supplying a destination and at least one source. Hence, <code>cp</code> fails if
 you run it with no arguments.  However, it has a flexible, useful syntax that
 does not require any options at all:</p>
@@ -703,22 +703,22 @@ directory.</p>
 absolutely, positively requires to run.</p>
 <p>A good user interface should have as few absolute requirements as possible.  If
 your program requires 17 distinct pieces of information in order to run
-successfully, it doesn't much matter <em>how</em> you get that information from the
+successfully, it doesn’t much matter <em>how</em> you get that information from the
 user—most people will give up and walk away before they successfully run the
 program.  This applies whether the user interface is a command-line, a
 configuration file, or a GUI: if you make that many demands on your users, most
 of them will simply give up.</p>
 <p>In short, try to minimize the amount of information that users are absolutely
 required to supply—use sensible defaults whenever possible.  Of course, you
-also want to make your programs reasonably flexible.  That's what options are
-for.  Again, it doesn't matter if they are entries in a config file, widgets in
-the "Preferences" dialog of a GUI, or command-line options—the more options
+also want to make your programs reasonably flexible.  That’s what options are
+for.  Again, it doesn’t matter if they are entries in a config file, widgets in
+the “Preferences” dialog of a GUI, or command-line options—the more options
 you implement, the more flexible your program is, and the more complicated its
 implementation becomes.  Too much flexibility has drawbacks as well, of course;
 too many options can overwhelm users and make your code much harder to maintain.</p>
 <a id="optparse-tutorial"></a>
 <h2 id="tutorial">Tutorial</h2>
-<p>While <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> is quite flexible and powerful, it's also straightforward
+<p>While <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> is quite flexible and powerful, it’s also straightforward
 to use in most cases.  This section covers the code patterns that are common to
 any <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>-based program.</p>
 <p>First, you need to import the OptionParser class; then, early in the main
@@ -738,7 +738,7 @@ to do when it encounters that option on the command line.</p>
 string, e.g.:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-f<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">--file<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>You're free to define as many short option strings and as many long option
+<p>You’re free to define as many short option strings and as many long option
 strings as you like (including zero), as long as there is at least one option
 string overall.</p>
 <p>The option strings passed to <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.add_option"><code class="xref py method docutils literal">OptionParser.add_option</code></a> are effectively
@@ -747,11 +747,11 @@ option defined by that call.  For brevity, we will frequently refer to
 <em>encountering an option</em> on the command line; in reality, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>
 encounters <em>option strings</em> and looks up options from them.</p>
 <p>Once all of your options are defined, instruct <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> to parse your
-program's command line:</p>
+program’s command line:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">parse_args</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>(If you like, you can pass a custom argument list to <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a>, but
-that's rarely necessary: by default it uses <code>sys.argv[1:]</code>.)</p>
+that’s rarely necessary: by default it uses <code>sys.argv[1:]</code>.)</p>
 <p><a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> returns two values:</p>
 <ul>
 <li><p><code>options</code>, an object containing values for all of your options—e.g. if
@@ -774,7 +774,7 @@ adding new actions is an advanced topic covered in section
 <a href="optparse.html#optparse-extending-optparse">Extending optparse</a>.  Most actions tell <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> to store
 a value in some variable—for example, take a string from the command line and
 store it in an attribute of <code>options</code>.</p>
-<p>If you don't specify an option action, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> defaults to <code>store</code>.</p>
+<p>If you don’t specify an option action, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> defaults to <code>store</code>.</p>
 <a id="optparse-store-action"></a>
 <h3 id="the-store-action">The store action</h3>
 <p>The most common option action is <code>store</code>, which tells <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> to take
@@ -784,7 +784,7 @@ of the correct type, and store it to your chosen destination.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-f<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">--file<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                  <span class="hl-variable hl-parameter hl-python">action</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">store<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">type</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">string<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">dest</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">filename<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Now let's make up a fake command line and ask <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> to parse it:</p>
+<p>Now let’s make up a fake command line and ask <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> to parse it:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-f<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">foo.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">parse_args</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -792,24 +792,24 @@ of the correct type, and store it to your chosen destination.</p>
 argument, <code>foo.txt</code>, and stores it in <code>options.filename</code>.  So, after this
 call to <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a>, <code>options.filename</code> is <code>"foo.txt"</code>.</p>
 <p>Some other option types supported by <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> are <code>int</code> and <code>float</code>.
-Here's an option that expects an integer argument:</p>
+Here’s an option that expects an integer argument:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-n<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">type</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">int<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">dest</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">num<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Note that this option has no long option string, which is perfectly acceptable.
-Also, there's no explicit action, since the default is <code>store</code>.</p>
-<p>Let's parse another fake command-line.  This time, we'll jam the option argument
+Also, there’s no explicit action, since the default is <code>store</code>.</p>
+<p>Let’s parse another fake command-line.  This time, we’ll jam the option argument
 right up against the option: since <code>-n42</code> (one argument) is equivalent to
 <code>-n 42</code> (two arguments), the code</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">parse_args</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-n42<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">num</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>will print <code>42</code>.</p>
-<p>If you don't specify a type, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> assumes <code>string</code>.  Combined with
+<p>If you don’t specify a type, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> assumes <code>string</code>.  Combined with
 the fact that the default action is <code>store</code>, that means our first example can
 be a lot shorter:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-f<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">--file<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">dest</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">filename<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>If you don't supply a destination, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> figures out a sensible
+<p>If you don’t supply a destination, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> figures out a sensible
 default from the option strings: if the first long option string is
 <code>--foo-bar</code>, then the default destination is <code>foo_bar</code>.  If there are no
 long option strings, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> looks at the first short option string: the
@@ -839,7 +839,7 @@ values—see below.)</p>
 <dd><p>store a constant value, pre-set via <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.const"><code class="xref py attribute docutils literal">Option.const</code></a></p>
 </dd>
 <dt><code>"append"</code></dt>
-<dd><p>append this option's argument to a list</p>
+<dd><p>append this option’s argument to a list</p>
 </dd>
 <dt><code>"count"</code></dt>
 <dd><p>increment a counter by one</p>
@@ -852,9 +852,9 @@ values—see below.)</p>
 and section <a href="optparse.html#optparse-option-callbacks">Option Callbacks</a>.</p>
 <a id="optparse-default-values"></a>
 <h3 id="default-values">Default values</h3>
-<p>All of the above examples involve setting some variable (the "destination") when
+<p>All of the above examples involve setting some variable (the “destination”) when
 certain command-line options are seen.  What happens if those options are never
-seen?  Since we didn't supply any defaults, they are all set to <code>None</code>.  This
+seen?  Since we didn’t supply any defaults, they are all set to <code>None</code>.  This
 is usually fine, but sometimes you want more control.  <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> lets you
 supply a default value for each destination, which is assigned before the
 command line is parsed.</p>
@@ -887,10 +887,10 @@ that counts.  For clarity, try to use one method or the other of setting default
 values, not both.</p>
 <a id="optparse-generating-help"></a>
 <h3 id="generating-help">Generating help</h3>
-<p><a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>'s ability to generate help and usage text automatically is
+<p><a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s ability to generate help and usage text automatically is
 useful for creating user-friendly command-line interfaces.  All you have to do
 is supply a <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.help"><code class="xref py attribute docutils literal">help</code></a> value for each option, and optionally a short
-usage message for your whole program.  Here's an OptionParser populated with
+usage message for your whole program.  Here’s an OptionParser populated with
 user-friendly (documented) options:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">usage</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">usage: <span class="hl-constant hl-other hl-placeholder hl-python">%p</span>rog [options] arg1 arg2<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
@@ -925,7 +925,7 @@ Options:
 </div>
 <p>(If the help output is triggered by a help option, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> exits after
 printing the help text.)</p>
-<p>There's a lot going on here to help <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> generate the best possible
+<p>There’s a lot going on here to help <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> generate the best possible
 help message:</p>
 <ul>
 <li><p>the script defines its own usage message:</p>
@@ -934,34 +934,34 @@ help message:</p>
 <p><a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> expands <code>%prog</code> in the usage string to the name of the
 current program, i.e. <code>os.path.basename(sys.argv[0])</code>.  The expanded string
 is then printed before the detailed option help.</p>
-<p>If you don't supply a usage string, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> uses a bland but sensible
-default: <code>"Usage: %prog [options]"</code>, which is fine if your script doesn't
+<p>If you don’t supply a usage string, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> uses a bland but sensible
+default: <code>"Usage: %prog [options]"</code>, which is fine if your script doesn’t
 take any positional arguments.</p>
 </li>
-<li><p>every option defines a help string, and doesn't worry about
+<li><p>every option defines a help string, and doesn’t worry about
 line-wrapping—<a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> takes care of wrapping lines and making
 the help output look good.</p>
 </li>
 <li><p>options that take a value indicate this fact in their automatically generated
-help message, e.g. for the "mode" option:</p>
+help message, e.g. for the “mode” option:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">MODE</span></span>, <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mode</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">MODE</span></span></span></pre></div>
-<p>Here, "MODE" is called the meta-variable: it stands for the argument that the
+<p>Here, “MODE” is called the meta-variable: it stands for the argument that the
 user is expected to supply to <code>-m</code>/<code>--mode</code>.  By default,
 <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> converts the destination variable name to uppercase and uses
-that for the meta-variable.  Sometimes, that's not what you want—for
+that for the meta-variable.  Sometimes, that’s not what you want—for
 example, the <code>--filename</code> option explicitly sets <code>metavar="FILE"</code>,
 resulting in this automatically generated option description:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">FILE</span></span>, <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">filename</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">FILE</span></span></span></pre></div>
 <p>This is important for more than just saving space, though: the manually
 written help text uses the meta-variable <code>FILE</code> to clue the user in that
-there's a connection between the semi-formal syntax <code>-f FILE</code> and the informal
-semantic description "write output to FILE". This is a simple but effective
+there’s a connection between the semi-formal syntax <code>-f FILE</code> and the informal
+semantic description “write output to FILE”. This is a simple but effective
 way to make your help text a lot clearer and more useful for end users.</p>
 </li>
 <li><p>options that have a default value can include <code>%default</code> in the help
-string—<a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> will replace it with <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> of the option's
+string—<a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> will replace it with <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> of the option’s
 default value.  If an option has no default value (or the default value is
 <code>None</code>), <code>%default</code> expands to <code>none</code>.</p>
 </li>
@@ -1065,7 +1065,7 @@ option groups is:</p>
   <dt id="py:method:optparse.OptionParser.get_option_group"><code class="sig-name">OptionParser.get_option_group(opt_str)</code></dt>
   <dd><p>Return the <a class="reference internal" href="optparse.html#py:class:optparse.OptionGroup"><code class="xref py class docutils literal">OptionGroup</code></a> to which the short or long option
 string <em>opt_str</em> (e.g. <code>'-o'</code> or <code>'--option'</code>) belongs. If
-there's no such <a class="reference internal" href="optparse.html#py:class:optparse.OptionGroup"><code class="xref py class docutils literal">OptionGroup</code></a>, return <code>None</code>.</p>
+there’s no such <a class="reference internal" href="optparse.html#py:class:optparse.OptionGroup"><code class="xref py class docutils literal">OptionGroup</code></a>, return <code>None</code>.</p>
 </dd>
 </dl>
 <a id="optparse-printing-version-string"></a>
@@ -1122,7 +1122,7 @@ condition:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">b</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">error</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">options -a and -b are mutually exclusive<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>In either case, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> handles the error the same way: it prints the
-program's usage message and an error message to standard error and exits with
+program’s usage message and an error message to standard error and exits with
 error status 2.</p>
 <p>Consider the first example above, where the user passes <code>4x</code> to an option
 that takes an integer:</p>
@@ -1144,12 +1144,12 @@ foo: error: -n option requires an argument</pre></div>
 <p><a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>-generated error messages take care always to mention the
 option involved in the error; be sure to do the same when calling
 <a href="#" class="broken-link"><code class="xref py function docutils literal">OptionParser.error</code></a> from your application code.</p>
-<p>If <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>'s default error-handling behaviour does not suit your needs,
-you'll need to subclass OptionParser and override its <a href="#" class="broken-link"><code class="xref py method docutils literal">exit</code></a>
+<p>If <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s default error-handling behaviour does not suit your needs,
+you’ll need to subclass OptionParser and override its <a href="#" class="broken-link"><code class="xref py method docutils literal">exit</code></a>
 and/or <a href="#" class="broken-link"><code class="xref py method docutils literal">error</code></a> methods.</p>
 <a id="optparse-putting-it-all-together"></a>
 <h3 id="putting-it-all-together">Putting it all together</h3>
-<p>Here's what <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>-based scripts usually look like:</p>
+<p>Here’s what <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>-based scripts usually look like:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">optparse</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">OptionParser</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
@@ -1284,12 +1284,12 @@ important option attribute is <a class="reference internal" href="optparse.html#
 determines which other attributes are relevant or required.  If you pass
 irrelevant option attributes, or fail to pass required ones, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>
 raises an <a class="reference internal" href="optparse.html#py:exception:optparse.OptionError"><code class="xref py exception docutils literal">OptionError</code></a> exception explaining your mistake.</p>
-<p>An option's <em>action</em> determines what <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> does when it encounters
+<p>An option’s <em>action</em> determines what <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> does when it encounters
 this option on the command-line.  The standard option actions hard-coded into
 <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> are:</p>
 <dl>
 <dt><code>"store"</code></dt>
-<dd><p>store this option's argument (default)</p>
+<dd><p>store this option’s argument (default)</p>
 </dd>
 <dt><code>"store_const"</code></dt>
 <dd><p>store a constant value, pre-set via <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.const"><code class="xref py attribute docutils literal">Option.const</code></a></p>
@@ -1301,7 +1301,7 @@ this option on the command-line.  The standard option actions hard-coded into
 <dd><p>store <code>False</code></p>
 </dd>
 <dt><code>"append"</code></dt>
-<dd><p>append this option's argument to a list</p>
+<dd><p>append this option’s argument to a list</p>
 </dd>
 <dt><code>"append_const"</code></dt>
 <dd><p>append a constant value to a list, pre-set via <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.const"><code class="xref py attribute docutils literal">Option.const</code></a></p>
@@ -1316,7 +1316,7 @@ this option on the command-line.  The standard option actions hard-coded into
 <dd><p>print a usage message including all options and the documentation for them</p>
 </dd>
 </dl>
-<p>(If you don't supply an action, the default is <code>"store"</code>.  For this action,
+<p>(If you don’t supply an action, the default is <code>"store"</code>.  For this action,
 you may also supply <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.type"><code class="xref py attribute docutils literal">type</code></a> and <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.dest"><code class="xref py attribute docutils literal">dest</code></a> option
 attributes; see <a href="optparse.html#optparse-standard-option-actions">Standard option actions</a>.)</p>
 </dd>
@@ -1374,7 +1374,7 @@ relevant to a particular option, or fail to pass a required option attribute,
 <dl class="py attribute">
   <dt id="py:attribute:optparse.Option.action"><code class="sig-name">Option.action</code></dt>
   <dd><p>(default: <code>"store"</code>)</p>
-<p>Determines <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>'s behaviour when this option is seen on the
+<p>Determines <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s behaviour when this option is seen on the
 command line; the available options are documented <a href="optparse.html#optparse-standard-option-actions">here</a>.</p>
 </dd>
 </dl>
@@ -1388,7 +1388,7 @@ the available option types are documented <a href="optparse.html#optparse-standa
 <dl class="py attribute">
   <dt id="py:attribute:optparse.Option.dest"><code class="sig-name">Option.dest</code></dt>
   <dd><p>(default: derived from option strings)</p>
-<p>If the option's action implies writing or modifying a value somewhere, this
+<p>If the option’s action implies writing or modifying a value somewhere, this
 tells <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> where to write it: <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.dest"><code class="xref py attribute docutils literal">dest</code></a> names an
 attribute of the <code>options</code> object that <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> builds as it parses
 the command line.</p>
@@ -1396,7 +1396,7 @@ the command line.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:optparse.Option.default"><code class="sig-name">Option.default</code></dt>
-  <dd><p>The value to use for this option's destination if the option is not seen on
+  <dd><p>The value to use for this option’s destination if the option is not seen on
 the command line.  See also <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.set_defaults"><code class="xref py method docutils literal">OptionParser.set_defaults</code></a>.</p>
 </dd>
 </dl>
@@ -1452,7 +1452,7 @@ section <a href="optparse.html#optparse-tutorial">Tutorial</a> for an example.</
 <h3 id="standard-option-actions">Standard option actions</h3>
 <p>The various option actions all have slightly different requirements and effects.
 Most actions have several relevant option attributes which you may specify to
-guide <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>'s behaviour; a few have required attributes, which you
+guide <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s behaviour; a few have required attributes, which you
 must specify for any option using that action.</p>
 <ul>
 <li><p><code>"store"</code> [relevant: <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.type"><code class="xref py attribute docutils literal">type</code></a>, <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.dest"><code class="xref py attribute docutils literal">dest</code></a>,
@@ -1575,7 +1575,7 @@ equivalent of:</p>
 <li><p><code>"help"</code></p>
 <p>Prints a complete help message for all the options in the current option
 parser.  The help message is constructed from the <code>usage</code> string passed to
-OptionParser's constructor and the <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.help"><code class="xref py attribute docutils literal">help</code></a> string passed to every
+OptionParser’s constructor and the <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.help"><code class="xref py attribute docutils literal">help</code></a> string passed to every
 option.</p>
 <p>If no <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.help"><code class="xref py attribute docutils literal">help</code></a> string is supplied for an option, it will still be
 listed in the help message.  To omit an option entirely, use the special value
@@ -1685,13 +1685,13 @@ instance created by <a class="reference internal" href="optparse.html#py:module:
 for every option argument stored to an option destination) and returned by
 <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a>.</p>
 <p>If <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> encounters any errors in the argument list, it calls the
-OptionParser's <a href="#" class="broken-link"><code class="xref py method docutils literal">error</code></a> method with an appropriate end-user error message.
+OptionParser’s <a href="#" class="broken-link"><code class="xref py method docutils literal">error</code></a> method with an appropriate end-user error message.
 This ultimately terminates your process with an exit status of 2 (the
 traditional Unix exit status for command-line errors).</p>
 <a id="optparse-querying-manipulating-option-parser"></a>
 <h3 id="querying-and-manipulating-your-option-parser">Querying and manipulating your option parser</h3>
 <p>The default behavior of the option parser can be customized slightly, and you
-can also poke around your option parser and see what's there.  OptionParser
+can also poke around your option parser and see what’s there.  OptionParser
 provides several methods to help you out:</p>
 <dl class="py method">
   <dt id="py:method:optparse.OptionParser.disable_interspersed_args"><code class="sig-name">OptionParser.disable_interspersed_args()</code></dt>
@@ -1707,7 +1707,7 @@ normally accepts this syntax:</p>
 restores traditional Unix syntax, where option parsing stops with the first
 non-option argument.</p>
 <p>Use this if you have a command processor which runs another command which has
-options of its own and you want to make sure these options don't get
+options of its own and you want to make sure these options don’t get
 confused.  For example, each command might have a different set of options.</p>
 </dd>
 </dl>
@@ -1739,13 +1739,13 @@ option belonging to this <a class="reference internal" href="optparse.html#py:cl
 </dl>
 <a id="optparse-conflicts-between-options"></a>
 <h3 id="conflicts-between-options">Conflicts between options</h3>
-<p>If you're not careful, it's easy to define options with conflicting option
+<p>If you’re not careful, it’s easy to define options with conflicting option
 strings:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-n<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">--dry-run<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-n<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">--noisy<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>(This is particularly true if you've defined your own OptionParser subclass with
+<p>(This is particularly true if you’ve defined your own OptionParser subclass with
 some standard options.)</p>
 <p>Every time you add an option, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> checks for conflicts with existing
 options.  If it finds any, it invokes the current conflict-handling mechanism.
@@ -1767,7 +1767,7 @@ You can set the conflict-handling mechanism either in the constructor:</p>
 </dd>
 </dl>
 </blockquote>
-<p>As an example, let's define an <a class="reference internal" href="optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a> that resolves conflicts
+<p>As an example, let’s define an <a class="reference internal" href="optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a> that resolves conflicts
 intelligently and add conflicting options to it:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">OptionParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">conflict_handler</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">resolve<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1775,7 +1775,7 @@ intelligently and add conflicting options to it:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-n<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">--noisy<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">help</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">be noisy<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>At this point, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> detects that a previously added option is already
 using the <code>-n</code> option string.  Since <code>conflict_handler</code> is <code>"resolve"</code>,
-it resolves the situation by removing <code>-n</code> from the earlier option's list of
+it resolves the situation by removing <code>-n</code> from the earlier option’s list of
 option strings.  Now <code>--dry-run</code> is the only way for the user to activate
 that option.  If the user asks for help, the help message will reflect that:</p>
 <div class="highlight hl-code"><pre>
@@ -1783,10 +1783,10 @@ that option.  If the user asks for help, the help message will reflect that:</p>
 <span class="hl-source hl-python">  <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">dry</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">do</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">no</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">harm</span></span></span>
 <span class="hl-source hl-python">  <span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python">  <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span>, <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">noisy</span></span>   <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">be</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">noisy</span></span></span></pre></div>
-<p>It's possible to whittle away the option strings for a previously added option
+<p>It’s possible to whittle away the option strings for a previously added option
 until there are none left, and the user has no way of invoking that option from
 the command-line.  In that case, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> removes that option completely,
-so it doesn't show up in help text or anywhere else. Carrying on with our
+so it doesn’t show up in help text or anywhere else. Carrying on with our
 existing OptionParser:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">--dry-run<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">help</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">new dry-run option<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1800,7 +1800,7 @@ accessible, so <a class="reference internal" href="optparse.html#py:module:optpa
 <a id="optparse-cleanup"></a>
 <h3 id="cleanup">Cleanup</h3>
 <p>OptionParser instances have several cyclic references.  This should not be a
-problem for Python's garbage collector, but you may wish to break the cyclic
+problem for Python’s garbage collector, but you may wish to break the cyclic
 references explicitly by calling <a href="#" class="broken-link"><code class="xref py method docutils literal">destroy</code></a> on your
 OptionParser once you are done with it.  This is particularly useful in
 long-running applications where large object graphs are reachable from your
@@ -1834,7 +1834,7 @@ printing it.</p>
   <dd><p>Set default values for several option destinations at once.  Using
 <a class="reference internal" href="optparse.html#py:method:optparse.OptionParser.set_defaults"><code class="xref py method docutils literal">set_defaults</code></a> is the preferred way to set default values for options,
 since multiple options can share the same destination.  For example, if
-several "mode" options all set the same destination, any one of them can set
+several “mode” options all set the same destination, any one of them can set
 the default, and the last one wins:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">--advanced<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">action</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">store_const<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
@@ -1855,7 +1855,7 @@ the default, and the last one wins:</p>
 </dl>
 <a id="optparse-option-callbacks"></a>
 <h2 id="option-callbacks">Option Callbacks</h2>
-<p>When <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>'s built-in actions and types aren't quite enough for your
+<p>When <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s built-in actions and types aren’t quite enough for your
 needs, you have two choices: extend <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> or define a callback option.
 Extending <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> is more general, but overkill for a lot of simple
 cases.  Quite often a simple callback is all you need.</p>
@@ -1876,12 +1876,12 @@ only option attribute you must specify is <code>callback</code>, the function to
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">action</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">callback<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">callback</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">my_callback</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p><code>callback</code> is a function (or other callable object), so you must have already
 defined <code>my_callback()</code> when you create this callback option. In this simple
-case, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> doesn't even know if <code>-c</code> takes any arguments,
+case, <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> doesn’t even know if <code>-c</code> takes any arguments,
 which usually means that the option takes no arguments—the mere presence of
 <code>-c</code> on the command-line is all it needs to know.  In some
 circumstances, though, you might want your callback to consume an arbitrary
 number of command-line arguments.  This is where writing callbacks gets tricky;
-it's covered later in this section.</p>
+it’s covered later in this section.</p>
 <p><a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> always passes four particular arguments to your callback, and it
 will only pass additional arguments if you specify them via
 <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.callback_args"><code class="xref py attribute docutils literal">callback_args</code></a> and <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.callback_kwargs"><code class="xref py attribute docutils literal">callback_kwargs</code></a>.  Thus, the
@@ -1919,10 +1919,10 @@ callback.</p>
 <p>where</p>
 <dl>
 <dt><code>option</code></dt>
-<dd><p>is the Option instance that's calling the callback</p>
+<dd><p>is the Option instance that’s calling the callback</p>
 </dd>
 <dt><code>opt_str</code></dt>
-<dd><p>is the option string seen on the command-line that's triggering the callback.
+<dd><p>is the option string seen on the command-line that’s triggering the callback.
 (If an abbreviated long option was used, <code>opt_str</code> will be the full,
 canonical option string—e.g. if the user puts <code>--foo</code> on the
 command-line as an abbreviation for <code>--foobar</code>, then <code>opt_str</code> will be
@@ -1931,7 +1931,7 @@ command-line as an abbreviation for <code>--foobar</code>, then <code>opt_str</c
 <dt><code>value</code></dt>
 <dd><p>is the argument to this option seen on the command-line.  <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> will
 only expect an argument if <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.type"><code class="xref py attribute docutils literal">type</code></a> is set; the type of <code>value</code> will be
-the type implied by the option's type.  If <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.type"><code class="xref py attribute docutils literal">type</code></a> for this option is
+the type implied by the option’s type.  If <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.type"><code class="xref py attribute docutils literal">type</code></a> for this option is
 <code>None</code> (no argument expected), then <code>value</code> will be <code>None</code>.  If <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.nargs"><code class="xref py attribute docutils literal">nargs</code></a>
 &gt; 1, <code>value</code> will be a tuple of values of the appropriate type.</p>
 </dd>
@@ -1954,7 +1954,7 @@ arguments.</p>
 <dt><code>parser.values</code></dt>
 <dd><p>the object where option values are by default stored (an instance of
 optparse.OptionValues).  This lets callbacks use the same mechanism as the
-rest of <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> for storing option values; you don't need to mess
+rest of <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> for storing option values; you don’t need to mess
 around with globals or closures.  You can also access or modify the
 value(s) of any options already encountered on the command-line.</p>
 </dd>
@@ -1978,7 +1978,7 @@ message should be clear, concise, accurate, and mention the option at fault.
 Otherwise, the user will have a hard time figuring out what they did wrong.</p>
 <a id="optparse-callback-example-1"></a>
 <h3 id="callback-example-1-trivial-callback">Callback example 1: trivial callback</h3>
-<p>Here's an example of a callback option that takes no arguments, and simply
+<p>Here’s an example of a callback option that takes no arguments, and simply
 records that the option was seen:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">record_foo_seen</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">option</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">opt_str</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">value</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">parser</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1988,7 +1988,7 @@ records that the option was seen:</p>
 <p>Of course, you could do that with the <code>"store_true"</code> action.</p>
 <a id="optparse-callback-example-2"></a>
 <h3 id="callback-example-2-check-option-order">Callback example 2: check option order</h3>
-<p>Here's a slightly more interesting example: record the fact that <code>-a</code> is
+<p>Here’s a slightly more interesting example: record the fact that <code>-a</code> is
 seen, but blow up if it comes after <code>-b</code> in the command-line.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">check_order</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">option</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">opt_str</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">value</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">parser</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -2014,7 +2014,7 @@ message and the flag that it sets must be generalized.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">action</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">callback<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">callback</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">check_order</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">dest</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <a id="optparse-callback-example-4"></a>
 <h3 id="callback-example-4-check-arbitrary-condition">Callback example 4: check arbitrary condition</h3>
-<p>Of course, you could put any condition in there—you're not limited to checking
+<p>Of course, you could put any condition in there—you’re not limited to checking
 the values of already-defined options.  For example, if you have options that
 should not be called when the moon is full, all you have to do is this:</p>
 <div class="highlight hl-code"><pre>
@@ -2035,7 +2035,7 @@ is similar to defining a <code>"store"</code> or <code>"append"</code> option: i
 <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.type"><code class="xref py attribute docutils literal">type</code></a>, then the option takes one argument that must be
 convertible to that type; if you further define <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.nargs"><code class="xref py attribute docutils literal">nargs</code></a>, then the
 option takes <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.nargs"><code class="xref py attribute docutils literal">nargs</code></a> arguments.</p>
-<p>Here's an example that just emulates the standard <code>"store"</code> action:</p>
+<p>Here’s an example that just emulates the standard <code>"store"</code> action:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">store_value</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">option</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">opt_str</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">value</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">parser</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">setattr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">values</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">option</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">dest</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -2045,11 +2045,11 @@ option takes <a class="reference internal" href="optparse.html#py:attribute:optp
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                  <span class="hl-variable hl-parameter hl-python">type</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">int<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">nargs</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">dest</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Note that <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> takes care of consuming 3 arguments and converting
 them to integers for you; all you have to do is store them.  (Or whatever;
-obviously you don't need a callback for this example.)</p>
+obviously you don’t need a callback for this example.)</p>
 <a id="optparse-callback-example-6"></a>
 <h3 id="callback-example-6-variable-arguments">Callback example 6: variable arguments</h3>
 <p>Things get hairy when you want an option to take a variable number of arguments.
-For this case, you must write a callback, as <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> doesn't provide any
+For this case, you must write a callback, as <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> doesn’t provide any
 built-in capabilities for it.  And you have to deal with certain intricacies of
 conventional Unix command-line parsing that <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> normally handles for
 you.  In particular, callbacks should implement the conventional rules for bare
@@ -2066,10 +2066,10 @@ processing but keep the <code>-</code> (append it to <code>parser.largs</code>)<
 </ul>
 <p>If you want an option that takes a variable number of arguments, there are
 several subtle, tricky issues to worry about.  The exact implementation you
-choose will be based on which trade-offs you're willing to make for your
-application (which is why <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> doesn't support this sort of thing
+choose will be based on which trade-offs you’re willing to make for your
+application (which is why <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> doesn’t support this sort of thing
 directly).</p>
-<p>Nevertheless, here's a stab at a callback for an option with variable
+<p>Nevertheless, here’s a stab at a callback for an option with variable
 arguments:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">vararg_callback</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">option</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">opt_str</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">value</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">parser</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -2107,9 +2107,9 @@ command-line options are the action and type of each option, the most likely
 direction of extension is to add new actions and new types.</p>
 <a id="optparse-adding-new-types"></a>
 <h3 id="adding-new-types">Adding new types</h3>
-<p>To add new types, you need to define your own subclass of <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>'s
+<p>To add new types, you need to define your own subclass of <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s
 <a class="reference internal" href="optparse.html#py:class:optparse.Option"><code class="xref py class docutils literal">Option</code></a> class.  This class has a couple of attributes that define
-<a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>'s types: <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPES"><code class="xref py attribute docutils literal">TYPES</code></a> and <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPE_CHECKER"><code class="xref py attribute docutils literal">TYPE_CHECKER</code></a>.</p>
+<a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s types: <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPES"><code class="xref py attribute docutils literal">TYPES</code></a> and <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPE_CHECKER"><code class="xref py attribute docutils literal">TYPE_CHECKER</code></a>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:optparse.Option.TYPES"><code class="sig-name">Option.TYPES</code></dt>
   <dd><p>A tuple of type names; in your subclass, simply define a new tuple
@@ -2131,12 +2131,12 @@ by <a class="reference internal" href="optparse.html#py:method:optparse.OptionPa
 <code>value</code> parameter.</p>
 <p>Your type-checking function should raise <a class="reference internal" href="optparse.html#py:exception:optparse.OptionValueError"><code class="xref py exception docutils literal">OptionValueError</code></a> if it
 encounters any problems.  <a class="reference internal" href="optparse.html#py:exception:optparse.OptionValueError"><code class="xref py exception docutils literal">OptionValueError</code></a> takes a single string
-argument, which is passed as-is to <a class="reference internal" href="optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a>'s <a href="#" class="broken-link"><code class="xref py method docutils literal">error</code></a>
+argument, which is passed as-is to <a class="reference internal" href="optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a>’s <a href="#" class="broken-link"><code class="xref py method docutils literal">error</code></a>
 method, which in turn prepends the program name and the string <code>"error:"</code>
 and prints everything to stderr before terminating the process.</p>
 </dd>
 </dl>
-<p>Here's a silly example that demonstrates adding a <code>"complex"</code> option type to
+<p>Here’s a silly example that demonstrates adding a <code>"complex"</code> option type to
 parse Python-style complex numbers on the command line.  (This is even sillier
 than it used to be, because <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> 1.3 added built-in support for
 complex numbers, but never mind.)</p>
@@ -2144,7 +2144,7 @@ complex numbers, but never mind.)</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">copy</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">copy</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">optparse</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Option</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">OptionValueError</span></span></span></pre></div>
-<p>You need to define your type-checker first, since it's referred to later (in the
+<p>You need to define your type-checker first, since it’s referred to later (in the
 <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPE_CHECKER"><code class="xref py attribute docutils literal">TYPE_CHECKER</code></a> class attribute of your Option subclass):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">check_complex</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">option</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">opt</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">value</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -2159,18 +2159,18 @@ complex numbers, but never mind.)</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">TYPES</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Option</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">TYPES</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">complex<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">TYPE_CHECKER</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">copy</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Option</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">TYPE_CHECKER</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">TYPE_CHECKER</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">complex<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">check_complex</span></span></span></pre></div>
-<p>(If we didn't make a <a href="#" class="broken-link"><code class="xref py function docutils literal">copy</code></a> of <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPE_CHECKER"><code class="xref py attribute docutils literal">Option.TYPE_CHECKER</code></a>, we would end
-up modifying the <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPE_CHECKER"><code class="xref py attribute docutils literal">TYPE_CHECKER</code></a> attribute of <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>'s
+<p>(If we didn’t make a <a href="#" class="broken-link"><code class="xref py function docutils literal">copy</code></a> of <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPE_CHECKER"><code class="xref py attribute docutils literal">Option.TYPE_CHECKER</code></a>, we would end
+up modifying the <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.TYPE_CHECKER"><code class="xref py attribute docutils literal">TYPE_CHECKER</code></a> attribute of <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>’s
 Option class.  This being Python, nothing stops you from doing that except good
 manners and common sense.)</p>
-<p>That's it!  Now you can write a script that uses the new option type just like
+<p>That’s it!  Now you can write a script that uses the new option type just like
 any other <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>-based script, except you have to instruct your
 OptionParser to use MyOption instead of Option:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">OptionParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">option_class</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">MyOption</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">type</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">complex<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Alternately, you can build your own option list and pass it to OptionParser; if
-you don't use <a href="#" class="broken-link"><code class="xref py method docutils literal">add_option</code></a> in the above way, you don't need to tell
+you don’t use <a href="#" class="broken-link"><code class="xref py method docutils literal">add_option</code></a> in the above way, you don’t need to tell
 OptionParser which option class to use:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">option_list</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MyOption</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">action</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">store<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">type</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">complex<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">dest</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
@@ -2180,20 +2180,20 @@ OptionParser which option class to use:</p>
 <p>Adding new actions is a bit trickier, because you have to understand that
 <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> has a couple of classifications for actions:</p>
 <dl>
-<dt>"store" actions</dt>
+<dt>“store” actions</dt>
 <dd><p>actions that result in <a class="reference internal" href="optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> storing a value to an attribute of the
 current OptionValues instance; these options require a <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.dest"><code class="xref py attribute docutils literal">dest</code></a>
 attribute to be supplied to the Option constructor.</p>
 </dd>
-<dt>"typed" actions</dt>
+<dt>“typed” actions</dt>
 <dd><p>actions that take a value from the command line and expect it to be of a
 certain type; or rather, a string that can be converted to a certain type.
 These options require a <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.type"><code class="xref py attribute docutils literal">type</code></a> attribute to the Option
 constructor.</p>
 </dd>
 </dl>
-<p>These are overlapping sets: some default "store" actions are <code>"store"</code>,
-<code>"store_const"</code>, <code>"append"</code>, and <code>"count"</code>, while the default "typed"
+<p>These are overlapping sets: some default “store” actions are <code>"store"</code>,
+<code>"store_const"</code>, <code>"append"</code>, and <code>"count"</code>, while the default “typed”
 actions are <code>"store"</code>, <code>"append"</code>, and <code>"callback"</code>.</p>
 <p>When you add an action, you need to categorize it by listing it in at least one
 of the following class attributes of Option (all are lists of strings):</p>
@@ -2204,12 +2204,12 @@ of the following class attributes of Option (all are lists of strings):</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:optparse.Option.STORE_ACTIONS"><code class="sig-name">Option.STORE_ACTIONS</code></dt>
-  <dd><p>"store" actions are additionally listed here.</p>
+  <dd><p>“store” actions are additionally listed here.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:optparse.Option.TYPED_ACTIONS"><code class="sig-name">Option.TYPED_ACTIONS</code></dt>
-  <dd><p>"typed" actions are additionally listed here.</p>
+  <dd><p>“typed” actions are additionally listed here.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -2220,9 +2220,9 @@ assigns the default type, <code>"string"</code>, to options with no explicit typ
 whose action is listed in <a class="reference internal" href="optparse.html#py:attribute:optparse.Option.ALWAYS_TYPED_ACTIONS"><code class="xref py attribute docutils literal">ALWAYS_TYPED_ACTIONS</code></a>.</p>
 </dd>
 </dl>
-<p>In order to actually implement your new action, you must override Option's
+<p>In order to actually implement your new action, you must override Option’s
 <a href="#" class="broken-link"><code class="xref py method docutils literal">take_action</code></a> method and add a case that recognizes your action.</p>
-<p>For example, let's add an <code>"extend"</code> action.  This is similar to the standard
+<p>For example, let’s add an <code>"extend"</code> action.  This is similar to the standard
 <code>"append"</code> action, but instead of taking a single value from the command-line
 and appending it to an existing list, <code>"extend"</code> will take multiple values in
 a single comma-delimited string, and extend an existing list with them.  That
@@ -2268,15 +2268,15 @@ the very useful <a href="#" class="broken-link"><code class="xref py method docu
 essentially <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a> with a safety valve; it is called as</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">values</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ensure_value</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">attr</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>If the <code>attr</code> attribute of <code>values</code> doesn't exist or is <code>None</code>, then
+<p>If the <code>attr</code> attribute of <code>values</code> doesn’t exist or is <code>None</code>, then
 ensure_value() first sets it to <code>value</code>, and then returns <code>value</code>. This is
 very handy for actions like <code>"extend"</code>, <code>"append"</code>, and <code>"count"</code>, all
 of which accumulate data in a variable and expect that variable to be of a
 certain type (a list for the first two, an integer for the latter).  Using
-<a href="#" class="broken-link"><code class="xref py method docutils literal">ensure_value</code></a> means that scripts using your action don't have to worry
+<a href="#" class="broken-link"><code class="xref py method docutils literal">ensure_value</code></a> means that scripts using your action don’t have to worry
 about setting a default value for the option destinations in question; they
 can just leave the default as <code>None</code> and <a href="#" class="broken-link"><code class="xref py method docutils literal">ensure_value</code></a> will take care of
-getting it right when it's needed.</p>
+getting it right when it’s needed.</p>
 </li>
 </ul>
 <h2 id="exceptions">Exceptions</h2>

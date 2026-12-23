@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -450,7 +450,7 @@ only remaining references to a referent are weak references,
 for something else.  However, until the object is actually destroyed the weak
 reference may return the object even if there are no strong references to it.</p>
 <p>A primary use for weak references is to implement caches or
-mappings holding large objects, where it's desired that a large object not be
+mappings holding large objects, where it’s desired that a large object not be
 kept alive solely because it appears in a cache or mapping.</p>
 <p>For example, if you have a number of large binary image objects, you may wish to
 associate a name with each.  If you used a Python dictionary to map names to
@@ -458,7 +458,7 @@ images, or images to names, the image objects would remain alive just because
 they appeared as values or keys in the dictionaries.  The
 <a class="reference internal" href="weakref.html#py:class:weakref.WeakKeyDictionary"><code class="xref py class docutils literal">WeakKeyDictionary</code></a> and <a class="reference internal" href="weakref.html#py:class:weakref.WeakValueDictionary"><code class="xref py class docutils literal">WeakValueDictionary</code></a> classes supplied by
 the <a class="reference internal" href="weakref.html#py:module:weakref" title="weakref: Support for weak references and weak dictionaries."><code class="xref py module docutils literal">weakref</code></a> module are an alternative, using weak references to construct
-mappings that don't keep objects alive solely because they appear in the mapping
+mappings that don’t keep objects alive solely because they appear in the mapping
 objects.  If, for example, an image object is a value in a
 <a class="reference internal" href="weakref.html#py:class:weakref.WeakValueDictionary"><code class="xref py class docutils literal">WeakValueDictionary</code></a>, then when the last remaining references to that
 image object are the weak references held by weak mappings, garbage collection
@@ -476,7 +476,7 @@ This is simpler to use than setting up a callback function on a raw
 weak reference, since the module automatically ensures that the finalizer
 remains alive until the object is collected.</p>
 <p>Most programs should find that using one of these weak container types
-or <a class="reference internal" href="weakref.html#py:class:weakref.finalize"><code class="xref py class docutils literal">finalize</code></a> is all they need – it's not usually necessary to
+or <a class="reference internal" href="weakref.html#py:class:weakref.finalize"><code class="xref py class docutils literal">finalize</code></a> is all they need – it’s not usually necessary to
 create your own weak references directly.  The low-level machinery is
 exposed by the <a class="reference internal" href="weakref.html#py:module:weakref" title="weakref: Support for weak references and weak dictionaries."><code class="xref py module docutils literal">weakref</code></a> module for the benefit of advanced uses.</p>
 <p>Not all objects can be weakly referenced. Objects which support weak references
@@ -522,7 +522,7 @@ Callbacks registered for each weak reference will be called from the most
 recently registered callback to the oldest registered callback.</p>
 <p>Exceptions raised by the callback will be noted on the standard error output,
 but cannot be propagated; they are handled in exactly the same way as exceptions
-raised from an object's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method.</p>
+raised from an object’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method.</p>
 <p>Weak references are <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> if the <em>object</em> is hashable.  They will
 maintain their hash value even after the <em>object</em> was deleted.  If
 <a class="reference internal" href="functions.html#py:function:hash"><code class="xref py function docutils literal">hash</code></a> is called the first time only after the <em>object</em> was deleted,
@@ -615,7 +615,7 @@ also deletes the entry in the dictionary:</p>
 </dl>
 <p><a class="reference internal" href="weakref.html#py:class:weakref.WeakKeyDictionary"><code class="xref py class docutils literal">WeakKeyDictionary</code></a> objects have an additional method that
 exposes the internal references directly.  The references are not guaranteed to
-be "live" at the time they are used, so the result of calling the references
+be “live” at the time they are used, so the result of calling the references
 needs to be checked before being used.  This can be used to avoid creating
 references that will cause the garbage collector to keep the keys around longer
 than needed.</p>
@@ -691,7 +691,7 @@ whereas calling a dead finalizer returns <a class="reference internal" href="con
 <p>Exceptions raised by finalizer callbacks during garbage collection
 will be shown on the standard error output, but cannot be
 propagated.  They are handled in the same way as exceptions raised
-from an object's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method or a weak reference's
+from an object’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method or a weak reference’s
 callback.</p>
 <p>When the program exits, each remaining live finalizer is called
 unless its <a class="reference internal" href="weakref.html#py:attribute:weakref.finalize.atexit"><code class="xref py attribute docutils literal">atexit</code></a> attribute has been set to false.  They
@@ -814,7 +814,7 @@ a reference object should follow this pattern:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Object is still live!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">o</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">do_something_useful</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Using a separate test for "liveness" creates race conditions in threaded
+<p>Using a separate test for “liveness” creates race conditions in threaded
 applications; another thread can cause a weak reference to become invalidated
 before the weak reference is called; the idiom shown above is safe in threaded
 applications as well as single-threaded applications.</p>
@@ -824,7 +824,7 @@ the memory overhead for each entry in the mapping.  This may be most useful to
 associate additional information with a reference, but could also be used to
 insert additional processing on calls to retrieve the referent.</p>
 <p>This example shows how a subclass of <a class="reference internal" href="weakref.html#py:class:weakref.ref"><code class="xref py class docutils literal">ref</code></a> can be used to store
-additional information about an object and affect the value that's returned when
+additional information about an object and affect the value that’s returned when
 the referent is accessed:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">weakref</span></span></span></span>
@@ -928,7 +928,7 @@ when the first of the following events occurs:</p>
 <ul>
 <li><p>the object is garbage collected,</p>
 </li>
-<li><p>the object's <code class="xref py method docutils literal">remove</code> method is called, or</p>
+<li><p>the object’s <code class="xref py method docutils literal">remove</code> method is called, or</p>
 </li>
 <li><p>the program exits.</p>
 </li>
@@ -956,7 +956,7 @@ reference cycles from being garbage collected, and module globals are
 no longer forced to <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> during <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">interpreter shutdown</span></a>.
 So this code should work without any issues on CPython.</p>
 <p>However, handling of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> methods is notoriously implementation
-specific, since it depends on internal details of the interpreter's garbage
+specific, since it depends on internal details of the interpreter’s garbage
 collector implementation.</p>
 <p>A more robust alternative can be to define a finalizer which only references
 the specific functions and objects that it needs, rather than having access

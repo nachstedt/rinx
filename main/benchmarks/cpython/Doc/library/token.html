@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -214,7 +214,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="symtable.html">symtable — Access to the compiler&#x27;s symbol tables</a>
+            <a href="symtable.html">symtable — Access to the compiler’s symbol tables</a>
             
           </li>
         
@@ -365,7 +365,7 @@
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="symtable.html">&larr; symtable — Access to the compiler&#x27;s symbol tables</a>
+        <a class="prev" href="symtable.html">&larr; symtable — Access to the compiler’s symbol tables</a>
         <a class="next" href="keyword.html">keyword — Testing for Python keywords &rarr;</a>
       </nav>
       
@@ -387,7 +387,7 @@ the language grammar.  The specific numeric values which the names map to may
 change between Python versions.</p>
 <p>The module also provides a mapping from numeric codes to names and some
 functions.  The functions mirror definitions in the Python C header files.</p>
-<p>Note that a token's value may depend on tokenizer options. For example, a
+<p>Note that a token’s value may depend on tokenizer options. For example, a
 <code>"+"</code> token may be reported as either <a class="reference internal" href="token.html#py:data:token.PLUS"><code class="xref py data docutils literal">PLUS</code></a> or <a class="reference internal" href="token.html#py:data:token.OP"><code class="xref py data docutils literal">OP</code></a>, or
 a <code>"match"</code> token may be either <a class="reference internal" href="token.html#py:data:token.NAME"><code class="xref py data docutils literal">NAME</code></a> or <a class="reference internal" href="token.html#py:data:token.SOFT_KEYWORD"><code class="xref py data docutils literal">SOFT_KEYWORD</code></a>.</p>
 <dl class="py data">
@@ -603,7 +603,7 @@ with the <a class="reference internal" href="ast.html#py:data:ast.PyCF_TYPE_COMM
   <dt id="py:data:token.SOFT_KEYWORD"><code class="sig-name">SOFT_KEYWORD</code></dt>
   <dd><p>Token value indicating a <a href="../reference/lexical_analysis.html#soft-keywords">soft keyword</a>.</p>
 <p>The tokenizer never produces this value.
-To check for a soft keyword, pass a <a class="reference internal" href="token.html#py:data:token.NAME"><code class="xref py data docutils literal">NAME</code></a> token's string to
+To check for a soft keyword, pass a <a class="reference internal" href="token.html#py:data:token.NAME"><code class="xref py data docutils literal">NAME</code></a> token’s string to
 <a class="reference internal" href="keyword.html#py:function:keyword.issoftkeyword"><code class="xref py function docutils literal">keyword.issoftkeyword</code></a>.</p>
 </dd>
 </dl>
@@ -616,7 +616,7 @@ It can also emit tokens such as <a class="reference internal" href="token.html#p
 are later rejected by the parser.</p>
 </dd>
 </dl>
-<a id="token_operators_delimiters"></a>
+<a id="token-operators-delimiters"></a>
 <p>The remaining tokens represent specific <a href="../reference/lexical_analysis.html#operators">operators</a> and
 <a href="../reference/lexical_analysis.html#delimiters">delimiters</a>.
 (The <a class="reference internal" href="tokenize.html#py:module:tokenize" title="tokenize: Lexical scanner for Python source code."><code class="xref py module docutils literal">tokenize</code></a> module reports these as <a class="reference internal" href="token.html#py:data:token.OP"><code class="xref py data docutils literal">OP</code></a>; see <code>exact_type</code>
@@ -1089,13 +1089,13 @@ in the <a class="reference internal" href="tokenize.html#py:module:tokenize" tit
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>Removed <code class="xref py data docutils literal">AWAIT</code> and <code class="xref py data docutils literal">ASYNC</code> tokens. "async" and "await" are
+<p>Removed <code class="xref py data docutils literal">AWAIT</code> and <code class="xref py data docutils literal">ASYNC</code> tokens. “async” and “await” are
 now tokenized as <a class="reference internal" href="token.html#py:data:token.NAME"><code class="xref py data docutils literal">NAME</code></a> tokens.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Added <a class="reference internal" href="token.html#py:data:token.TYPE_COMMENT"><code class="xref py data docutils literal">TYPE_COMMENT</code></a>, <a class="reference internal" href="token.html#py:data:token.TYPE_IGNORE"><code class="xref py data docutils literal">TYPE_IGNORE</code></a>, <a class="reference internal" href="token.html#py:data:token.COLONEQUAL"><code class="xref py data docutils literal">COLONEQUAL</code></a>.
-Added <code class="xref py data docutils literal">AWAIT</code> and <code class="xref py data docutils literal">ASYNC</code> tokens back (they're needed
+Added <code class="xref py data docutils literal">AWAIT</code> and <code class="xref py data docutils literal">ASYNC</code> tokens back (they’re needed
 to support parsing older Python versions for <a class="reference internal" href="ast.html#py:function:ast.parse"><code class="xref py function docutils literal">ast.parse</code></a> with
 <code>feature_version</code> set to 6 or lower).</p>
 </div>
@@ -1110,7 +1110,7 @@ to support parsing older Python versions for <a class="reference internal" href=
 
       
       <nav class="page-relations">
-        <a class="prev" href="symtable.html">&larr; symtable — Access to the compiler&#x27;s symbol tables</a>
+        <a class="prev" href="symtable.html">&larr; symtable — Access to the compiler’s symbol tables</a>
         <a class="next" href="keyword.html">keyword — Testing for Python keywords &rarr;</a>
       </nav>
       

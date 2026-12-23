@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -248,14 +248,14 @@
       
       <a id="life-cycle"></a>
 <h1 id="object-life-cycle">Object Life Cycle</h1>
-<p>This section explains how a type's slots relate to each other throughout the
+<p>This section explains how a type’s slots relate to each other throughout the
 life of an object.  It is not intended to be a complete canonical reference for
 the slots; instead, refer to the slot-specific documentation in
 <a href="typeobj.html#type-structs">Type Object Structures</a> for details about a particular slot.</p>
 <h2 id="life-events">Life Events</h2>
 <p>The figure below illustrates the order of events that can occur throughout an
-object's life.  An arrow from <em>A</em> to <em>B</em> indicates that event <em>B</em> can occur
-after event <em>A</em> has occurred, with the arrow's label indicating the condition
+object’s life.  An arrow from <em>A</em> to <em>B</em> indicates that event <em>B</em> can occur
+after event <em>A</em> has occurred, with the arrow’s label indicating the condition
 that must be true for <em>B</em> to occur after <em>A</em>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'only'</p>
@@ -414,7 +414,7 @@ means the objects are not yet isolated.</p>
 </li>
 <li><p><strong>Unreachable but consistent:</strong> The final reference from outside the cyclic
 group of objects has been removed, causing the objects to become isolated
-(thus a cyclic isolate is born).  None of the group's objects have been
+(thus a cyclic isolate is born).  None of the group’s objects have been
 finalized or cleared yet.  The cyclic isolate remains at this stage until
 some future run of the garbage collector (not necessarily the next run
 because the next run might not scan every object).</p>
@@ -431,9 +431,9 @@ an arbitrary subset of its referents.</p>
 of them are cleared.</p>
 </li>
 <li><p><strong>Mix of finalized and cleared:</strong> The objects can be cleared serially or
-concurrently (but with the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> held); either way, some will finish
+concurrently (but with the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> held); either way, some will finish
 before others.  A finalized object must be able to tolerate the clearing of
-a subset of its referents.  <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0442/"><strong>PEP 442</strong></a> calls this stage "cyclic trash".</p>
+a subset of its referents.  <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0442/"><strong>PEP 442</strong></a> calls this stage “cyclic trash”.</p>
 </li>
 <li><p><strong>Leaked:</strong> If a cyclic isolate still exists after all objects in the group
 have been finalized and cleared, then the objects remain indefinitely
@@ -453,7 +453,7 @@ enough to detangle them from each other, then
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> is called to complete the destruction.</p>
 <p>Unlike clearing, finalization is not a phase of destruction.  A finalized
 object must still behave properly by continuing to fulfill its design
-contracts.  An object's finalizer is allowed to execute arbitrary Python code,
+contracts.  An object’s finalizer is allowed to execute arbitrary Python code,
 and is even allowed to prevent the impending destruction by adding a reference.
 The finalizer is only related to destruction by call order—if it runs, it runs
 before destruction, which starts with <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> (if
@@ -462,7 +462,7 @@ called) and concludes with <a class="reference internal" href="typeobj.html#c:me
 cyclic isolate, but its existence makes it easier to design types that behave
 in a sane manner when objects are cleared.  Clearing an object might
 necessarily leave it in a broken, partially destroyed state—it might be
-unsafe to call any of the cleared object's methods or access any of its
+unsafe to call any of the cleared object’s methods or access any of its
 attributes.  With finalization, only finalized objects can possibly interact
 with cleared objects; non-finalized objects are guaranteed to interact with
 only non-cleared (but potentially finalized) objects.</p>
@@ -503,8 +503,8 @@ change in the future.</p>
 <dl class="c function">
   <dt id="c:function:PyObject_CallFinalizerFromDealloc"><code class="sig-name">int PyObject_CallFinalizerFromDealloc(PyObject *op)</code></dt>
   <dd><p>Same as <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizer"><code class="xref c function docutils literal">PyObject_CallFinalizer</code></a> but meant to be called at the
-beginning of the object's destructor (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>).
-There must not be any references to the object.  If the object's finalizer
+beginning of the object’s destructor (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>).
+There must not be any references to the object.  If the object’s finalizer
 resurrects the object, this function returns -1; no further destruction
 should happen.  Otherwise, this function returns 0 and destruction can
 continue normally.</p>

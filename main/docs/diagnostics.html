@@ -99,7 +99,7 @@ follows it:</p>
 <code>.. noqa:</code>, it is part of that document, so a code is never renamed lightly.</p>
 <h2 id="link">link</h2>
 <h3 id="link-broken-ref">link.broken-ref</h3>
-<p>A <code>:ref:</code> whose label is in no document's index.</p>
+<p>A <code>:ref:</code> whose label is in no document’s index.</p>
 <h3 id="link-broken-hyperlink">link.broken-hyperlink</h3>
 <p>A named hyperlink with no matching target.</p>
 <h3 id="link-broken-anonymous">link.broken-anonymous</h3>
@@ -126,17 +126,18 @@ domain object, here or in any inventory it may search.</p>
 deliberately left unresolved rather than linked to one of them.</p>
 <h3 id="link-ambiguous-target">link.ambiguous-target</h3>
 <p>A reference to a name several documents define, so it links to none of them.
-Each definition is reported on its own page, under its family's <code>duplicate</code>
-code.</p>
+Each definition is reported on its own page, under its family’s <code>duplicate</code>
+code. Or a <code>:term:</code> written in a case no term has, which several terms match
+without it.</p>
 <h3 id="link-type-mismatch">link.type-mismatch</h3>
 <p>A domain-object role that resolved only via an object-type alias — the
-definition's own type differs from the one the role asked for.</p>
+definition’s own type differs from the one the role asked for.</p>
 <h3 id="link-unknown-inventory">link.unknown-inventory</h3>
 <p>An <code>:external+name:</code> role naming an inventory the build never declared.</p>
 <h3 id="link-broken-numref">link.broken-numref</h3>
-<p>A <code>:numref:</code> whose label is in no document's index, or labels something
+<p>A <code>:numref:</code> whose label is in no document’s index, or labels something
 <code>numfig</code> never numbers — a paragraph, an uncaptioned code block. Sphinx calls
-both an "undefined label".</p>
+both an “undefined label”.</p>
 <h2 id="numref">numref</h2>
 <h3 id="numref-disabled">numref.disabled</h3>
 <p>A <code>:numref:</code> to a figure, table or code block while <code>numfig</code> is off in
@@ -153,21 +154,21 @@ caption, no toctree reaches its document, or its section is not numbered.</p>
 <p>An <code>:external:numref:</code> — an inventory holds no numbers.</p>
 <h2 id="pep">pep</h2>
 <h3 id="pep-invalid-number">pep.invalid-number</h3>
-<p>A <code>:pep:</code> whose target is not a PEP number — Sphinx's "invalid PEP number".
+<p>A <code>:pep:</code> whose target is not a PEP number — Sphinx’s “invalid PEP number”.
 The role is shown as its source text.</p>
 <h2 id="pep-reference">pep-reference</h2>
 <h3 id="pep-reference-invalid-number">pep-reference.invalid-number</h3>
-<p>A <code>:pep-reference:</code> whose target is not a number from 0 to 9999 — docutils'
-"PEP number must be a number from 0 to 9999". The role is shown as its source
+<p>A <code>:pep-reference:</code> whose target is not a number from 0 to 9999 — docutils’
+“PEP number must be a number from 0 to 9999”. The role is shown as its source
 text.</p>
 <h2 id="rfc">rfc</h2>
 <h3 id="rfc-invalid-number">rfc.invalid-number</h3>
-<p>An <code>:rfc:</code> whose target is not an RFC number — Sphinx's "invalid RFC number".
+<p>An <code>:rfc:</code> whose target is not an RFC number — Sphinx’s “invalid RFC number”.
 The role is shown as its source text.</p>
 <h2 id="rfc-reference">rfc-reference</h2>
 <h3 id="rfc-reference-invalid-number">rfc-reference.invalid-number</h3>
-<p>An <code>:rfc-reference:</code> whose target is not a number of at least 1 — docutils'
-"RFC number must be a number greater than or equal to 1". The role is shown as
+<p>An <code>:rfc-reference:</code> whose target is not a number of at least 1 — docutils’
+“RFC number must be a number greater than or equal to 1”. The role is shown as
 its source text.</p>
 <h2 id="cve">cve</h2>
 <h3 id="cve-invalid-id">cve.invalid-id</h3>
@@ -176,7 +177,7 @@ its source text.</p>
 text.</p>
 <h2 id="cwe">cwe</h2>
 <h3 id="cwe-invalid-number">cwe.invalid-number</h3>
-<p>A <code>:cwe:</code> whose target is not a CWE number — Sphinx's "invalid CWE number".
+<p>A <code>:cwe:</code> whose target is not a CWE number — Sphinx’s “invalid CWE number”.
 The role is shown as its source text.</p>
 <h2 id="index-role">index-role</h2>
 <h3 id="index-role-invalid-single">index-role.invalid-single</h3>
@@ -192,68 +193,75 @@ The role is shown as its source text.</p>
 <p>An <code>:index:</code> whose <code>seealso:</code> entry has no two <code>;</code>-separated parts.</p>
 <h2 id="heading">heading</h2>
 <h3 id="heading-underline-too-short">heading.underline-too-short</h3>
-<p>A section adornment shorter than the title's display width, which docutils
+<p>A section adornment shorter than the title’s display width, which docutils
 accepts and reports rather than rejecting.</p>
 <h3 id="heading-overline-mismatch">heading.overline-mismatch</h3>
 <p>An overlined title whose underline differs from its overline in length or
-character — docutils' "Title overline &amp; underline mismatch". The title is still
+character — docutils’ “Title overline &amp; underline mismatch”. The title is still
 a heading.</p>
 <h3 id="heading-missing-underline">heading.missing-underline</h3>
-<p>An overline over a title with no underline below it — docutils' "Missing
-matching underline for section title overline", and its "Incomplete section
-title" at the end of a file. The lines stay text.</p>
+<p>An overline over a title with no underline below it — docutils’ “Missing
+matching underline for section title overline”, and its “Incomplete section
+title” at the end of a file. The lines stay text.</p>
 <h3 id="heading-adornment-without-title">heading.adornment-without-title</h3>
 <p>Two adornment lines directly on top of each other, with no title between them —
-docutils' "Invalid section title or transition marker". The lines stay text.</p>
+docutils’ “Invalid section title or transition marker”. The lines stay text.</p>
 <h3 id="heading-unexpected">heading.unexpected</h3>
 <p>A section title where none may stand: inside a block quote, list, table or
-directive body — docutils' "Unexpected section title". The title is still a
-heading, but sets no level for the document's own.</p>
+directive body — docutils’ “Unexpected section title”. The title is still a
+heading, but sets no level for the document’s own.</p>
+<h3 id="heading-no-blank-line">heading.no-blank-line</h3>
+<p>A section title directly below the text of a paragraph, with no blank line in
+between. The lines are read as part of the paragraph, as in docutils, which
+does not report it.</p>
 <h2 id="transition">transition</h2>
 <h3 id="transition-at-document-start">transition.at-document-start</h3>
-<p>A transition (horizontal rule) as the document's first element, which docutils
+<p>A transition (horizontal rule) as the document’s first element, which docutils
 forbids.</p>
 <h3 id="transition-adjacent">transition.adjacent</h3>
 <p>A transition directly following another transition, with nothing between them.</p>
 <h3 id="transition-at-document-end">transition.at-document-end</h3>
-<p>A transition as the document's last element, which docutils forbids.</p>
+<p>A transition as the document’s last element, which docutils forbids.</p>
 <h2 id="table">table</h2>
 <h3 id="table-grid-inconsistent-indent">table.grid.inconsistent-indent</h3>
-<p>A grid table line indented differently from the table's top border.</p>
+<p>A grid table line indented further than the table’s top border.</p>
 <h3 id="table-grid-width-mismatch">table.grid.width-mismatch</h3>
-<p>A grid table line whose width differs from the top border's, usually a
+<p>A grid table line whose width differs from the top border’s, usually a
 misaligned <code>+</code> or <code>|</code> column boundary.</p>
 <h3 id="table-grid-unterminated">table.grid.unterminated</h3>
 <p>A grid table not closed by a border line.</p>
 <h3 id="table-grid-multiple-header-separators">table.grid.multiple-header-separators</h3>
 <p>A grid table with more than one <code>=</code> header/body separator line.</p>
-<h3 id="table-grid-no-rows">table.grid.no-rows</h3>
-<p>A grid table with no row content between its borders.</p>
 <h3 id="table-grid-no-body-rows">table.grid.no-body-rows</h3>
 <p>A grid table whose every row is a header row, leaving no body.</p>
-<h3 id="table-grid-no-columns">table.grid.no-columns</h3>
-<p>A grid table whose top border defines no columns.</p>
 <h3 id="table-grid-inconsistent-column-boundary">table.grid.inconsistent-column-boundary</h3>
-<p>A grid table whose <code>|</code> column boundaries do not line up from row to row.</p>
+<p>A grid table whose <code>+</code>, <code>-</code> and <code>|</code> borders do not close into cells,
+usually because one is misaligned or interrupted.</p>
+<h3 id="table-grid-no-blank-line">table.grid.no-blank-line</h3>
+<p>A grid table ended at its bottom border by a line directly after it, with no
+blank line in between.</p>
 <h3 id="table-simple-under-indented">table.simple.under-indented</h3>
-<p>A simple table line indented less than the table's top border.</p>
+<p>A simple table line indented less than the table’s top border.</p>
 <h3 id="table-simple-border-width-mismatch">table.simple.border-width-mismatch</h3>
-<p>A simple table border whose width differs from the top border's.</p>
+<p>A simple table border whose width differs from the top border’s.</p>
 <h3 id="table-simple-no-bottom-border">table.simple.no-bottom-border</h3>
 <p>A simple table with no bottom border, or with no blank line after it.</p>
 <h3 id="table-simple-multiple-header-separators">table.simple.multiple-header-separators</h3>
 <p>A simple table with more than one header/body separator; only one is allowed.</p>
 <h3 id="table-simple-incomplete-column-span">table.simple.incomplete-column-span</h3>
-<p>A simple table column span (a <code>-</code> underline) that does not reach the table's
+<p>A simple table column span (a <code>-</code> underline) that does not reach the table’s
 right edge.</p>
 <h3 id="table-simple-text-in-margin">table.simple.text-in-margin</h3>
 <p>Simple table text written in the blank margin between two columns.</p>
 <h3 id="table-simple-unaligned-column-span">table.simple.unaligned-column-span</h3>
-<p>A simple table column span whose edges do not line up with the table's columns.</p>
+<p>A simple table column span whose edges do not line up with the table’s columns.</p>
 <h3 id="table-simple-empty-first-cell">table.simple.empty-first-cell</h3>
 <p>A simple table line with an empty first cell, which docutils reads as a
 continuation and drops — start the row with an escaped space (a backslash, then
 a space) instead.</p>
+<h3 id="table-simple-no-blank-line">table.simple.no-blank-line</h3>
+<p>A simple table ended at its bottom border by a line directly after it, with no
+blank line in between.</p>
 <h2 id="list">list</h2>
 <h3 id="list-bullet-changed">list.bullet-changed</h3>
 <p>Adjacent bullet lists with different bullet characters and no blank line
@@ -273,6 +281,13 @@ blank line in between.</p>
 <h3 id="list-option-no-blank-line">list.option-no-blank-line</h3>
 <p>An option list ended by a less-indented line directly after it, with no blank
 line in between, such as <code>-a  Description</code> directly over a paragraph.</p>
+<h3 id="list-definition-no-blank-line">list.definition-no-blank-line</h3>
+<p>A definition list ended by a line directly after it that is no further term,
+with no blank line in between, such as a paragraph directly below a definition.</p>
+<h3 id="list-field-no-blank-line">list.field-no-blank-line</h3>
+<p>A field list ended by an unindented line directly after it that is no further
+field, with no blank line in between, such as <code>:orphan:</code> directly over a
+section title.</p>
 <h2 id="literal-block">literal-block</h2>
 <h3 id="literal-block-expected">literal-block.expected</h3>
 <p>A paragraph ending in <code>::</code> followed by neither an indented nor a quoted
@@ -284,6 +299,19 @@ which is read as the next block instead.</p>
 <h3 id="literal-block-unexpected-indentation">literal-block.unexpected-indentation</h3>
 <p>A quoted literal block ended by an indented line, which is read as a block
 quote instead.</p>
+<h3 id="literal-block-no-blank-line">literal-block.no-blank-line</h3>
+<p>An indented literal block ended by an unindented line directly after it, with
+no blank line in between.</p>
+<h2 id="paragraph">paragraph</h2>
+<h3 id="paragraph-unexpected-indentation">paragraph.unexpected-indentation</h3>
+<p>A paragraph ended by an indented line directly after it, with no blank line in
+between. The indented lines are read as a block of their own, a block quote
+unless the paragraph ends in <code>::</code>.</p>
+<h2 id="explicit-markup">explicit-markup</h2>
+<h3 id="explicit-markup-no-blank-line">explicit-markup.no-blank-line</h3>
+<p>A directive, comment, target or other <code>..</code> block ended by a less-indented
+line directly after it that opens no further one, with no blank line in
+between.</p>
 <h2 id="block-quote">block-quote</h2>
 <h3 id="block-quote-unindent-no-blank-line">block-quote.unindent-no-blank-line</h3>
 <p>A block quote ended because a less-indented line followed it directly, with no
@@ -292,12 +320,20 @@ blank line in between.</p>
 <h3 id="line-block-ends-without-blank-line">line-block.ends-without-blank-line</h3>
 <p>A line block ended because a non-<code>|</code> line followed it directly, with no blank
 line in between.</p>
+<h2 id="block">block</h2>
+<h3 id="block-depth-exceeded">block.depth-exceeded</h3>
+<p>Blocks nested more than 32 deep: lists, block quotes, table cells and
+directives inside each other, each <code>.. include::</code> around them counting as
+one. The blocks below that are shown as written, and the lines of a line block
+at its deepest level.</p>
 <h2 id="directive">directive</h2>
 <h3 id="directive-unknown">directive.unknown</h3>
 <p>A directive name this build does not recognize. Its body is never parsed, so
 everything inside it is lost to every later phase — which is why this is
 reported rather than left to the visible error block the renderer draws in its
-place.</p>
+place. Also reported where docutils silently reads a comment, for a name that
+differs from a directive’s only in blanks or punctuation, such as
+<code>code block</code> for <code>code-block</code>.</p>
 <h3 id="directive-unknown-option">directive.unknown-option</h3>
 <p>An option the directive does not take. The option is ignored.</p>
 <h3 id="directive-unsupported-option">directive.unsupported-option</h3>
@@ -325,7 +361,7 @@ not take the rest of the line — <code>.. code-block:: python extra</code>. The
 words are ignored.</p>
 <h3 id="directive-content-not-permitted">directive.content-not-permitted</h3>
 <p>Content written for a directive that takes none — below an <code>.. image::</code>, or
-text after a <code>.. sectnum::</code>'s <code>::</code>. The content is ignored.</p>
+text after a <code>.. sectnum::</code>’s <code>::</code>. The content is ignored.</p>
 <h2 id="table-1">table</h2>
 <h3 id="table-data-widths-count-mismatch">table.data.widths-count-mismatch</h3>
 <p>A <code>list-table</code> or <code>csv-table</code> whose <code>:widths:</code> gives a different number
@@ -338,17 +374,17 @@ of values than the table has columns.</p>
 <p>A <code>:header-rows:</code> or <code>:stub-columns:</code> value that is not a non-negative
 integer.</p>
 <h3 id="table-data-row-cell-count">table.data.row-cell-count</h3>
-<p>A <code>list-table</code> row with a different number of cells than the table's first
+<p>A <code>list-table</code> row with a different number of cells than the table’s first
 row.</p>
 <h3 id="table-data-not-a-bullet-list">table.data.not-a-bullet-list</h3>
 <p>A <code>list-table</code> whose body is not a single bullet list of rows, each itself a
 bullet list of cells.</p>
 <h3 id="table-directive-no-content">table.directive.no-content</h3>
-<p>The directive's content is empty (after its option lines).</p>
+<p>The directive’s content is empty (after its option lines).</p>
 <h3 id="table-directive-not-a-table">table.directive.not-a-table</h3>
-<p>The directive's content parses, but isn't a table.</p>
+<p>The directive’s content parses, but isn’t a table.</p>
 <h3 id="table-directive-multiple-blocks">table.directive.multiple-blocks</h3>
-<p>The directive's content is more than just the one wrapped table.</p>
+<p>The directive’s content is more than just the one wrapped table.</p>
 <h2 id="csv">csv</h2>
 <h3 id="csv-url-unsupported">csv.url-unsupported</h3>
 <p>A <code>csv-table</code> with a <code>:url:</code> option. Fetching over the network would make
@@ -385,12 +421,12 @@ version, such as <code>&gt;= 3.10</code>.</p>
 <h3 id="doctest-flag-missing-sign">doctest.flag-missing-sign</h3>
 <p>A doctest flag in <code>:options:</code> not starting with <code>+</code> or <code>-</code>.</p>
 <h3 id="doctest-unknown-flag">doctest.unknown-flag</h3>
-<p>A doctest flag in <code>:options:</code> that Python's <code>doctest</code> module does not
+<p>A doctest flag in <code>:options:</code> that Python’s <code>doctest</code> module does not
 define.</p>
 <h3 id="doctest-no-code">doctest.no-code</h3>
 <p>A doctest-family directive with an empty body, so there is nothing to run.</p>
 <h3 id="doctest-empty-group">doctest.empty-group</h3>
-<p>An empty group name in a doctest-family directive's group argument. The block
+<p>An empty group name in a doctest-family directive’s group argument. The block
 joins the <code>default</code> group.</p>
 <h2 id="math">math</h2>
 <h3 id="math-invalid-latex">math.invalid-latex</h3>
@@ -438,17 +474,35 @@ was.</p>
 <p>A role written both before and after the same text, as in <code>:sub:`2`:sup:</code>,
 which docutils allows only one of; shown as written.</p>
 <h3 id="interpreted-role-and-reference">interpreted.role-and-reference</h3>
-<p>A role and a hyperlink reference's <code>_</code> on the same text, as in <code>:ref:`x`_</code>,
+<p>A role and a hyperlink reference’s <code>_</code> on the same text, as in <code>:ref:`x`_</code>,
 which cannot both apply; shown as written.</p>
 <h3 id="interpreted-unknown-role">interpreted.unknown-role</h3>
 <p>A role name this build does not know — not one of its own, not one the entity
 schema declares, not one a <code>.. role::</code> defined above — so the text is shown
-as written. A role a declared Sphinx extension provides is lowered to
-<em>Information</em> by the language server.</p>
+as written. The bare name of another domain’s role is one too: where <code>py</code> is
+the default domain, <code>:macro:</code> must be written <code>:c:macro:</code>. A role a
+declared Sphinx extension provides is lowered to <em>Information</em> by the language
+server.</p>
 <h3 id="interpreted-unsupported-role">interpreted.unsupported-role</h3>
 <p>A role docutils or Sphinx defines that this build does not implement yet, such
 as <code>:kbd:</code> or <code>:envvar:</code>, so the text is shown as written. The language
 server reports it as <em>Information</em> in a Sphinx project.</p>
+<h3 id="interpreted-unclosed">interpreted.unclosed</h3>
+<p>A backquote opening interpreted text or a phrase reference that no backquote
+closes, as in <code>`foo</code>; shown as written, and the text after it is read as if
+it started there.</p>
+<h2 id="emphasis">emphasis</h2>
+<h3 id="emphasis-unclosed">emphasis.unclosed</h3>
+<p>A <code>*</code> opening emphasis that no <code>*</code> closes, as in <code>*foo</code>; shown as
+written, and the text after it is read as if it started there.</p>
+<h2 id="strong">strong</h2>
+<h3 id="strong-unclosed">strong.unclosed</h3>
+<p>A <code>**</code> opening strong emphasis that no <code>**</code> closes, as in <code>**foo</code>; shown
+as written, and the text after it is read as if it started there.</p>
+<h2 id="literal">literal</h2>
+<h3 id="literal-unclosed">literal.unclosed</h3>
+<p>A <code>``</code> opening an inline literal that no <code>``</code> closes; shown as written, and
+the text after it is read as if it started there.</p>
 <h2 id="code-role">code-role</h2>
 <h3 id="code-role-unknown-language">code-role.unknown-language</h3>
 <p>A language with no grammar behind it, so the code was left unhighlighted.
@@ -463,14 +517,14 @@ measurement, or that uses a unit CSS does not have.</p>
 <h3 id="image-invalid-scale">image.invalid-scale</h3>
 <p>A <code>:scale:</code> that is not a non-negative integer percentage.</p>
 <h3 id="image-invalid-align">image.invalid-align</h3>
-<p>An <code>:align:</code> naming none of <code>left</code>/<code>center</code>/<code>right</code> — including the
-three vertical alignments, which docutils accepts only on an image inside a
-substitution definition.</p>
+<p>An <code>:align:</code> naming none of <code>left</code>/<code>center</code>/<code>right</code> or, on an image
+inside a substitution definition, none of <code>top</code>/<code>middle</code>/<code>bottom</code>. As in
+docutils, neither place accepts the other’s values.</p>
 <h3 id="image-invalid-loading">image.invalid-loading</h3>
 <p>A <code>:loading:</code> naming none of <code>embed</code>/<code>link</code>/<code>lazy</code>.</p>
 <h3 id="image-scale-no-dimensions">image.scale-no-dimensions</h3>
 <p>A <code>:scale:</code> with no <code>:width:</code> or <code>:height:</code> to apply it to. docutils
-would read the image file's own dimensions here; this build never opens the
+would read the image file’s own dimensions here; this build never opens the
 file while rendering, so the option is dropped rather than silently mis-sizing
 the image (see <code>docs/decisions/007-image-assets.md</code>).</p>
 <h3 id="image-embed-external">image.embed-external</h3>
@@ -479,40 +533,47 @@ during the build, which would stop the build being hermetic, so the image is
 linked instead.</p>
 <h3 id="image-embed-unavailable">image.embed-unavailable</h3>
 <p>A <code>:loading: embed</code> whose bytes never reached the renderer — in a Bazel
-build, an image missing from the library's <code>images</code> attribute. Reported while
+build, an image missing from the library’s <code>images</code> attribute. Reported while
 rendering, since only there is the asset sidecar known.</p>
 <h2 id="download">download</h2>
 <h3 id="download-undeclared">download.undeclared</h3>
-<p>A <code>:download:</code> naming a project file that never reached the site's
-<code>_downloads/</code> directory — in a Bazel build, a file missing from the library's
+<p>A <code>:download:</code> naming a project file that never reached the site’s
+<code>_downloads/</code> directory — in a Bazel build, a file missing from the library’s
 <code>downloads</code> attribute. Fails the build rather than warning, as an undeclared
 image does: the page would otherwise ship a link to nothing. Reported by the
-site's asset validation, the one step that sees both the documents and the
+site’s asset validation, the one step that sees both the documents and the
 bundle.</p>
 <h2 id="image-1">image</h2>
 <h3 id="image-undeclared">image.undeclared</h3>
 <p>A <code>.. image::</code>, <code>.. figure::</code> or <code>.. |name| image::</code> naming a project
-file that never reached the site's <code>_images/</code> directory — in a Bazel build, a
+file that never reached the site’s <code>_images/</code> directory — in a Bazel build, a
 file missing from the <code>images</code> attribute of every library of the site. Fails
 the build: the page would otherwise show a broken picture.</p>
 <h2 id="include">include</h2>
 <h3 id="include-file-unreadable">include.file-unreadable</h3>
 <p>The named file could not be read — in a Bazel build, usually one missing from
-the library's <code>parse_data</code> attribute.</p>
+the library’s <code>parse_data</code> attribute.</p>
 <h3 id="include-cycle">include.cycle</h3>
 <p>A file that includes itself, directly or through a chain of other files. The
 chain is named in the message, since the offending edit may be in any link of
-it.</p>
+it. A file may include another part of itself, selected by other options, and
+may show itself with <code>:literal:</code> or <code>:code:</code>.</p>
 <h3 id="include-depth-exceeded">include.depth-exceeded</h3>
 <p>Includes nested more deeply than the parser will follow. Distinct from
 <code>include.cycle</code>: a very deep but finite chain is not a mistake in the same
 way, and the fix is different.</p>
+<h3 id="include-total-exceeded">include.total-exceeded</h3>
+<p>The files a document includes more than once add up to more than 16 MiB, each
+include but a file’s first counting for at least 1 KiB. Files that include each
+other, or parts of themselves, several times over multiply with every level.</p>
 <h3 id="include-text-not-found">include.text-not-found</h3>
 <p>A <code>:start-after:</code>, <code>:end-before:</code>, <code>:start-at:</code> or <code>:end-at:</code> whose
-text appears nowhere in the file, so the selection could not be made.</p>
+text is not in the file, or an end marker that is not below the start marker,
+so the selection could not be made.</p>
 <h3 id="include-invalid-line-range">include.invalid-line-range</h3>
 <p>A <code>:start-line:</code>/<code>:end-line:</code>/<code>:lines:</code> naming a range the file does not
-have, or one that ends before it begins.</p>
+have, or one that ends before it begins. <code>:lines:</code> counts within the part any
+markers select, and the lines that do exist are still shown.</p>
 <h3 id="include-empty-selection">include.empty-selection</h3>
 <p>Selection options that between them select nothing, so the directive would
 silently contribute an empty block.</p>
@@ -520,6 +581,11 @@ silently contribute an empty block.</p>
 <p>An <code>:encoding:</code> other than UTF-8 or a subset of it.</p>
 <h3 id="include-invalid-tab-width">include.invalid-tab-width</h3>
 <p>A <code>:tab-width:</code> that is not an integer.</p>
+<h3 id="include-conflicting-options">include.conflicting-options</h3>
+<p>Two options that contradict each other, on <code>.. include::</code> or
+<code>.. literalinclude::</code>: <code>:start-after:</code> with <code>:start-at:</code>, <code>:diff:</code> with
+one selecting or numbering lines. Sphinx refuses the directive; here it is
+shown without the option the message names as ignored.</p>
 <h2 id="literalinclude">literalinclude</h2>
 <h3 id="literalinclude-diff-unreadable">literalinclude.diff-unreadable</h3>
 <p>The <code>:diff:</code> file could not be read. Separate from
@@ -551,7 +617,7 @@ navigation and only the first position orders it.</p>
 <p>A document no toctree reaches, so a reader can only arrive at it by following a
 cross-reference. Suppress with a leading <code>:orphan:</code> field.</p>
 <h3 id="toctree-undeclared-dependency">toctree.undeclared-dependency</h3>
-<p>An entry naming a document of no library in its own library's <code>deps</code>. In a
+<p>An entry naming a document of no library in its own library’s <code>deps</code>. In a
 Bazel build a toctree is a dependency, so this fails the build even when
 another library of the site holds the document; <code>.. noqa:</code> cannot silence it,
 being a fault of the build file, not the document.</p>
@@ -562,20 +628,44 @@ pattern is expanded against the declared documents.</p>
 <h2 id="target">target</h2>
 <h3 id="target-malformed">target.malformed</h3>
 <p>A <code>.. _</code> line that is no hyperlink target: its name is not ended by a colon
-followed by a blank or the end of the line (<code>.. _name</code>, <code>.. _a:b</code>), or
-opens a backquote it never closes. docutils' "malformed hyperlink target". The
-line stays on the page as a paragraph. A name holding such a colon is written
-escaped (<code>.. _a\: b: url</code>) or in backquotes (<code>.. _`a: b`: url</code>).</p>
+followed by a blank or the end of the line (<code>.. _name</code>, <code>.. _a:b</code>), opens
+with an underscore (<code>.. __a: url</code>), or opens a backquote it never closes.
+docutils’ “malformed hyperlink target”. The line stays on the page as a
+paragraph. A name holding such a colon or underscore is written escaped
+(<code>.. _a\: b: url</code>) or in backquotes (<code>.. _`a: b`: url</code>).</p>
+<h3 id="target-unclosed">target.unclosed</h3>
+<p>A <code>_`</code> opening an inline internal target that no backquote closes, as in
+<code>_`foo</code>; shown as written, and the text after it is read as if it started
+there.</p>
 <h3 id="target-duplicate-name">target.duplicate-name</h3>
 <p>A label, <code>:name:</code> or other <code>:ref:</code> target another document defines too, or
-an explicit target name — a label, <code>:name:</code>, external target or embedded
-<code>`text &lt;url&gt;`_</code> — its own document gives two meanings. Neither is a target
-until one is renamed: whichever won would depend on the order the definitions
-were read in. Repeating one URL under one name is fine.</p>
+an explicit target name — a label, inline target, <code>:name:</code>, external target
+or embedded <code>`text &lt;url&gt;`_</code> — its own document gives two meanings. Neither is
+a target until one is renamed: whichever won would depend on the order the
+definitions were read in. Repeating one URL under one name is fine.</p>
 <h2 id="glossary">glossary</h2>
 <h3 id="glossary-duplicate-term">glossary.duplicate-term</h3>
 <p>A glossary term another document defines too, or its own document defines
 twice. Neither definition is reached by <code>:term:</code> until one is removed.</p>
+<h3 id="glossary-no-blank-line">glossary.no-blank-line</h3>
+<p>A <code>.. glossary::</code> term directly below the definition of the one before it.
+Sphinx’s “glossary term must be preceded by empty line”. It is read as a term
+all the same.</p>
+<h3 id="glossary-separated-terms">glossary.separated-terms</h3>
+<p>A <code>.. glossary::</code> term below another one and a blank line, where the first
+has no definition. Sphinx’s “glossary terms must not be separated by empty
+lines”. Both terms share the definition that follows, so a term whose
+definition is missing gets the next one’s.</p>
+<h3 id="glossary-definition-without-term">glossary.definition-without-term</h3>
+<p>Indented text in a <code>.. glossary::</code> above its first term. Sphinx’s “glossary
+seems to be misformatted, check indentation”, which drops the text. Here it is
+shown, as a definition without a term.</p>
+<h3 id="glossary-dropped-markup">glossary.dropped-markup</h3>
+<p>A directive, target or substitution definition between the entries of a
+<code>.. glossary::</code>, which holds only terms and definitions. Sphinx drops it, and
+the lines indented below it, without a word, as it does a comment. It is
+dropped here too. Indent it to make it part of a definition, or move it out of
+the glossary.</p>
 <h2 id="object">object</h2>
 <h3 id="object-duplicate-description">object.duplicate-description</h3>
 <p>A domain object (a function, class, option, …) another document describes too,
@@ -640,23 +730,23 @@ unpainted rather than given a class no stylesheet defines.</p>
 class at all for that pair, so the option silently does nothing — reported for
 the reason <code>uml.unusable-scale</code> is.</p>
 <h3 id="button-link-nested-reference">button-link.nested-reference</h3>
-<p>A reference role written inside a button's label, which would nest one link
+<p>A reference role written inside a button’s label, which would nest one link
 inside another. The reference is rendered as its text alone.</p>
 <h2 id="sectnum">sectnum</h2>
 <h3 id="sectnum-depth-invalid">sectnum.depth-invalid</h3>
 <p>A <code>:depth:</code> whose value is not a positive integer. Treated as no depth limit,
-matching <code>.. contents::</code>'s own <code>:depth:</code>.</p>
+matching <code>.. contents::</code>’s own <code>:depth:</code>.</p>
 <h3 id="sectnum-start-invalid">sectnum.start-invalid</h3>
 <p>A <code>:start:</code> whose value is not a positive integer (<code>0</code> included — there is
 no sensible number to display at that value). The default of <code>1</code> is kept
 instead.</p>
 <h2 id="index">index</h2>
 <h3 id="index-invalid-single">index.invalid-single</h3>
-<p>A <code>single:</code> entry with no value — Sphinx's "invalid single index entry". No
+<p>A <code>single:</code> entry with no value — Sphinx’s “invalid single index entry”. No
 entry is made.</p>
 <h3 id="index-invalid-pair">index.invalid-pair</h3>
-<p>A <code>pair:</code> entry without two <code>;</code>-separated parts — Sphinx's "invalid pair
-index entry". No entry is made.</p>
+<p>A <code>pair:</code> entry without two <code>;</code>-separated parts — Sphinx’s “invalid pair
+index entry”. No entry is made.</p>
 <h3 id="index-invalid-triple">index.invalid-triple</h3>
 <p>A <code>triple:</code> entry without three <code>;</code>-separated parts. No entry is made.</p>
 <h3 id="index-invalid-see">index.invalid-see</h3>
@@ -674,26 +764,48 @@ so the name came from the fallback heuristic.</p>
 <h3 id="substitution-undefined">substitution.undefined</h3>
 <p>A <code>|name|</code> reference matching no substitution definition, in this document or
 case-insensitively.</p>
+<h3 id="substitution-malformed">substitution.malformed</h3>
+<p>A <code>.. |name|</code> line that is no well-formed substitution definition: no <code>|</code>
+directly after the name and before a blank ends it (<code>.. |name</code>), no directive
+follows it (<code>.. |name| text</code>), or its <code>replace</code> holds no text, a second
+paragraph or a target (<code>_`text`</code>), which each use of the substitution would
+define again. docutils’ “malformed substitution definition”, “Substitution
+definition empty or invalid” and “Targets … are not supported in a substitution
+definition”. The source stays on the page or, when only a blank is out of place
+(<code>.. |name|replace:: text</code>), a paragraph too many or a target its text, the
+name is defined all the same.</p>
 <h3 id="substitution-duplicate-definition">substitution.duplicate-definition</h3>
 <p>The same substitution name defined more than once. The first definition wins;
 the rest are reported and ignored.</p>
 <h3 id="substitution-circular-reference">substitution.circular-reference</h3>
 <p>A <code>replace</code> substitution whose content refers back to itself, directly or
 through a chain of other substitutions.</p>
+<h3 id="substitution-depth-exceeded">substitution.depth-exceeded</h3>
+<p>A chain of more than 32 <code>replace</code> substitutions, each holding a reference to
+the next. The reference below that is shown as written.</p>
+<h3 id="substitution-total-exceeded">substitution.total-exceeded</h3>
+<p>The content put in place of a document’s substitution references adds up to
+more than 16 MiB, counted as it is stored in the <code>.ast</code> file and including
+references inside definitions. Definitions that each use the next one several
+times over multiply with every level. A reference that does not fit is shown as
+written.</p>
 <h3 id="substitution-invalid-unicode-code">substitution.invalid-unicode-code</h3>
-<p>A <code>unicode</code> substitution's codepoint token was neither a decimal number, a
-recognized hexadecimal form, nor an XML character entity.</p>
+<p>A number in a <code>unicode</code> substitution that is the code of no character text
+can hold, such as <code>U+110000</code> or <code>0</code>; shown as written.</p>
 <h3 id="substitution-image-name-not-allowed">substitution.image-name-not-allowed</h3>
 <p>A <code>:name:</code> on an image inside a substitution definition. docutils refuses
 this: a substitution may be referenced more than once, but a name must be
 unique.</p>
+<h3 id="substitution-unclosed">substitution.unclosed</h3>
+<p>A <code>|</code> opening a substitution reference that no <code>|</code> closes, as in <code>|foo</code>;
+shown as written, and the text after it is read as if it started there.</p>
 <h2 id="entity">entity</h2>
 <h3 id="entity-unknown-attribute">entity.unknown-attribute</h3>
 <p>An option on an entity directive that its type declares as neither an attribute
 nor a relation.</p>
 <h3 id="entity-invalid-attribute-value">entity.invalid-attribute-value</h3>
 <p>An attribute value that does not fit its declared type — a word where an
-<code>int</code> was declared, a value outside an <code>enum</code>'s permitted set.</p>
+<code>int</code> was declared, a value outside an <code>enum</code>’s permitted set.</p>
 <h3 id="entity-missing-required-attribute">entity.missing-required-attribute</h3>
 <p>A <code>required</code> attribute the entity did not give a value for.</p>
 <h3 id="entity-malformed-argument">entity.malformed-argument</h3>
@@ -703,7 +815,7 @@ parts than the type declares fields.</p>
 <p>An <code>:id:</code> that is not a legal entity id, or one that could not be derived
 because a source attribute had no value.</p>
 <h3 id="entity-id-pattern-mismatch">entity.id-pattern-mismatch</h3>
-<p>A legal id that does not match its type's declared <code>id.pattern</code>. Kept apart
+<p>A legal id that does not match its type’s declared <code>id.pattern</code>. Kept apart
 from <code>entity.invalid-id</code> because the entity keeps this id and links to it
 resolve: what is broken is a naming convention, which a migrating project may
 want to silence on its own.</p>
@@ -714,7 +826,7 @@ every document. Neither entity is indexed until one id is changed.</p>
 <h3 id="entity-unknown-target">entity.unknown-target</h3>
 <p>A relation or role naming an entity that no document declares.</p>
 <h3 id="entity-disallowed-relation">entity.disallowed-relation</h3>
-<p>A relation target whose type is outside the relation's declared <code>to</code>.</p>
+<p>A relation target whose type is outside the relation’s declared <code>to</code>.</p>
 <h3 id="entity-missing-required-relation">entity.missing-required-relation</h3>
 <p>A <code>required</code> relation the entity named no target for.</p>
 <h3 id="entity-multiple-relation-targets">entity.multiple-relation-targets</h3>
@@ -737,7 +849,7 @@ built with — a build misconfiguration that would otherwise produce quietly
 wrong output.</p>
 <h2 id="entity-table">entity-table</h2>
 <h3 id="entity-table-invalid-filter">entity-table.invalid-filter</h3>
-<p>A <code>:filter:</code> this build's filter language cannot evaluate — either a syntax
+<p>A <code>:filter:</code> this build’s filter language cannot evaluate — either a syntax
 error, or a Python construct it deliberately does not support. The table still
 renders, listing everything, rather than vanishing.</p>
 <h3 id="entity-table-unknown-field">entity-table.unknown-field</h3>
@@ -761,7 +873,7 @@ JavaScript feature. A static table is rendered instead.</p>
 is far more often a mistaken filter than an intended statement.</p>
 <h2 id="entity-flow">entity-flow</h2>
 <h3 id="entity-flow-invalid-filter">entity-flow.invalid-filter</h3>
-<p>A <code>:filter:</code> this build's filter language cannot evaluate. The flowchart
+<p>A <code>:filter:</code> this build’s filter language cannot evaluate. The flowchart
 still draws, showing everything, for the reason <code>entity-table.invalid-filter</code>
 still lists everything.</p>
 <h3 id="entity-flow-unknown-field">entity-flow.unknown-field</h3>
@@ -775,7 +887,7 @@ edge.</p>
 <p>A <code>:direction:</code> naming a layout <code>PlantUML</code> cannot draw. The default is used
 instead.</p>
 <h3 id="entity-flow-invalid-align">entity-flow.invalid-align</h3>
-<p>An <code>:align:</code> that is not one of docutils' three.</p>
+<p>An <code>:align:</code> that is not one of docutils’ three.</p>
 <h3 id="entity-flow-invalid-scale">entity-flow.invalid-scale</h3>
 <p>A <code>:scale:</code> that is not a non-negative percentage.</p>
 <h3 id="entity-flow-invalid-width">entity-flow.invalid-width</h3>
@@ -804,13 +916,13 @@ nowhere to begin the walk, so the directive degrades to an error block.</p>
 are still walked.</p>
 <h3 id="entity-sequence-missing-relations">entity-sequence.missing-relations</h3>
 <p>A sequence diagram with no <code>:relations:</code>/<code>:link_types:</code>. Mandatory, unlike
-sphinx-needs' default of <code>links</code>: neither that name nor "every relation the
-schema declares" describes which edges are messages.</p>
+sphinx-needs’ default of <code>links</code>: neither that name nor “every relation the
+schema declares” describes which edges are messages.</p>
 <h3 id="entity-sequence-unknown-relation">entity-sequence.unknown-relation</h3>
 <p>A <code>:relations:</code> entry naming a relation no entity type declares. The
 remaining entries are still walked.</p>
 <h3 id="entity-sequence-invalid-filter">entity-sequence.invalid-filter</h3>
-<p>A <code>:filter:</code> this build's filter language cannot evaluate. The diagram still
+<p>A <code>:filter:</code> this build’s filter language cannot evaluate. The diagram still
 draws, keeping every receiver.</p>
 <h3 id="entity-sequence-unknown-field">entity-sequence.unknown-field</h3>
 <p>A <code>:filter:</code> naming a field no entity type declares and that is none of the
@@ -818,13 +930,13 @@ built-in ones.</p>
 <h3 id="entity-sequence-invalid-max-items">entity-sequence.invalid-max-items</h3>
 <p>A <code>:max-items:</code> that is not a non-negative whole number.</p>
 <h3 id="entity-sequence-invalid-align">entity-sequence.invalid-align</h3>
-<p>An <code>:align:</code> that is not one of docutils' three.</p>
+<p>An <code>:align:</code> that is not one of docutils’ three.</p>
 <h3 id="entity-sequence-invalid-scale">entity-sequence.invalid-scale</h3>
 <p>A <code>:scale:</code> that is not a non-negative percentage.</p>
 <h3 id="entity-sequence-invalid-width">entity-sequence.invalid-width</h3>
 <p>A <code>:width:</code> that is not a length or a percentage.</p>
 <h3 id="entity-sequence-unusable-scale">entity-sequence.unusable-scale</h3>
-<p>A <code>:scale:</code> with no <code>:width:</code> to apply to, for <code>uml.unusable-scale</code>'s
+<p>A <code>:scale:</code> with no <code>:width:</code> to apply to, for <code>uml.unusable-scale</code>’s
 reason.</p>
 <h3 id="entity-sequence-unknown-start">entity-sequence.unknown-start</h3>
 <p>A <code>:start:</code> entry naming no entity in the project. The other starts are still
@@ -841,10 +953,10 @@ sphinx-needs does, so whoever runs the build learns of it without reading every
 page; a deliberate cap is silenced with <code>.. noqa:</code>.</p>
 <h3 id="entity-sequence-diagrams-disabled">entity-sequence.diagrams-disabled</h3>
 <p>A sequence diagram written in a library that did not opt in to diagrams, for
-<code>entity-flow.diagrams-disabled</code>'s reason.</p>
+<code>entity-flow.diagrams-disabled</code>’s reason.</p>
 <h2 id="entity-pie">entity-pie</h2>
 <h3 id="entity-pie-invalid-filter">entity-pie.invalid-filter</h3>
-<p>A slice's filter, or the chart's own <code>:filter:</code>, that this build's filter
+<p>A slice’s filter, or the chart’s own <code>:filter:</code>, that this build’s filter
 language cannot evaluate. The slice still counts, selecting everything, for the
 reason <code>entity-table.invalid-filter</code> still lists everything: the diagnostic
 says what is wrong, and an empty wedge on top of it would hide what the author
@@ -855,7 +967,7 @@ built-in ones. Reported while parsing, where the schema is in hand.</p>
 <h3 id="entity-pie-no-slices">entity-pie.no-slices</h3>
 <p>A chart whose body holds no content line at all, so there is nothing to count
 and no chart to draw. Reported while parsing, unlike
-<code>entity-pie.empty-result</code>, because the body is this document's own text.</p>
+<code>entity-pie.empty-result</code>, because the body is this document’s own text.</p>
 <h3 id="entity-pie-label-count-mismatch">entity-pie.label-count-mismatch</h3>
 <p>More or fewer <code>:labels:</code> than content lines. They pair by position, so a
 mismatch means at least one wedge is named wrongly or not at all — the wedges
@@ -864,7 +976,7 @@ are still drawn, and the surplus labels dropped.</p>
 <p>A <code>:colors:</code> entry that is not a colour this build can draw with. The
 built-in palette is used for that wedge instead.</p>
 <h3 id="entity-pie-invalid-align">entity-pie.invalid-align</h3>
-<p>An <code>:align:</code> that is not one of docutils' three.</p>
+<p>An <code>:align:</code> that is not one of docutils’ three.</p>
 <h3 id="entity-pie-invalid-scale">entity-pie.invalid-scale</h3>
 <p>A <code>:scale:</code> that is not a non-negative percentage.</p>
 <h3 id="entity-pie-invalid-width">entity-pie.invalid-width</h3>
@@ -879,15 +991,15 @@ renderer can raise it: whether a filter selects anything depends on every
 document in the project.</p>
 <h2 id="entity-bar">entity-bar</h2>
 <h3 id="entity-bar-invalid-filter">entity-bar.invalid-filter</h3>
-<p>A cell's filter, or the chart's own <code>:filter:</code>, that this build's filter
+<p>A cell’s filter, or the chart’s own <code>:filter:</code>, that this build’s filter
 language cannot evaluate. The cell still counts, selecting everything, for
-<code>entity-pie.invalid-filter</code>'s reason.</p>
+<code>entity-pie.invalid-filter</code>’s reason.</p>
 <h3 id="entity-bar-unknown-field">entity-bar.unknown-field</h3>
 <p>A filter naming a field no entity type declares and that is none of the
 built-in ones. Reported while parsing, where the schema is in hand.</p>
 <h3 id="entity-bar-no-data">entity-bar.no-data</h3>
 <p>A chart whose body holds no values at all once label rows and columns are taken
-out. Reported while parsing, because the body is this document's own text.</p>
+out. Reported while parsing, because the body is this document’s own text.</p>
 <h3 id="entity-bar-ragged-row">entity-bar.ragged-row</h3>
 <p>A content line with a different number of cells from the first. The grid is
 widened to its longest row with zero cells, rather than refused as sphinx-needs
@@ -904,7 +1016,7 @@ draw with.</p>
 not a whole number of degrees. sphinx-needs silently ignores one; here the text
 is drawn unrotated and the line reported.</p>
 <h3 id="entity-bar-invalid-align">entity-bar.invalid-align</h3>
-<p>An <code>:align:</code> that is not one of docutils' three.</p>
+<p>An <code>:align:</code> that is not one of docutils’ three.</p>
 <h3 id="entity-bar-invalid-scale">entity-bar.invalid-scale</h3>
 <p>A <code>:scale:</code> that is not a non-negative percentage.</p>
 <h3 id="entity-bar-invalid-width">entity-bar.invalid-width</h3>
@@ -913,7 +1025,7 @@ is drawn unrotated and the line reported.</p>
 <p>A <code>:scale:</code> with no <code>:width:</code> to apply to.</p>
 <h3 id="entity-bar-empty-result">entity-bar.empty-result</h3>
 <p>A chart every one of whose cells counted zero, so there are no bars to draw.
-Only the renderer can raise it, for <code>entity-pie.empty-result</code>'s reason.</p>
+Only the renderer can raise it, for <code>entity-pie.empty-result</code>’s reason.</p>
 <h2 id="entity-update">entity-update</h2>
 <h3 id="entity-update-invalid-argument">entity-update.invalid-argument</h3>
 <p>An argument that is neither a legal entity id nor a filter this build can
@@ -923,15 +1035,15 @@ evaluate — including an empty one.</p>
 identity fields this directive refuses to mutate.</p>
 <h3 id="entity-update-section-not-supported">entity-update.section-not-supported</h3>
 <p>An option naming a <em>declared section</em>, not an attribute or relation. Sections
-are documents, deliberately excluded from the index this directive's effects
+are documents, deliberately excluded from the index this directive’s effects
 live in, so they cannot be mutated this way.</p>
 <h3 id="entity-update-unknown-field">entity-update.unknown-field</h3>
 <p>An option naming a field no entity type declares at all.</p>
 <h3 id="entity-update-field-not-applicable">entity-update.field-not-applicable</h3>
-<p>A field this directive matched an entity for, but that entity's own declared
+<p>A field this directive matched an entity for, but that entity’s own declared
 type does not have.</p>
 <h3 id="entity-update-invalid-value">entity-update.invalid-value</h3>
-<p>A value that does not fit its matched field's declared type.</p>
+<p>A value that does not fit its matched field’s declared type.</p>
 <h3 id="entity-update-list-operation-on-scalar">entity-update.list-operation-on-scalar</h3>
 <p>A <code>+</code>/<code>-</code> operation on a field that is not list-valued.</p>
 <h3 id="entity-update-invalid-strict">entity-update.invalid-strict</h3>
@@ -970,7 +1082,7 @@ naming one.</p>
 <p>A need whose <code>type</code> names no declared entity type. The need is skipped, since
 there is no vocabulary to read its fields against.</p>
 <h3 id="needimport-unknown-field">needimport.unknown-field</h3>
-<p>A need carrying a field that is neither one of sphinx-needs' own bookkeeping
+<p>A need carrying a field that is neither one of sphinx-needs’ own bookkeeping
 keys nor an attribute or relation the type declares.</p>
 <h3 id="needimport-invalid-value">needimport.invalid-value</h3>
 <p>A field whose JSON value has no spelling an option could have been written with
@@ -981,7 +1093,7 @@ with no id cannot be indexed or referred to.</p>
 <h3 id="needimport-unknown-id">needimport.unknown-id</h3>
 <p>An <code>:ids:</code> entry naming a need the chosen version does not hold.</p>
 <h3 id="needimport-invalid-filter">needimport.invalid-filter</h3>
-<p>A <code>:filter:</code> this build's filter language could not parse. Listed separately
+<p>A <code>:filter:</code> this build’s filter language could not parse. Listed separately
 from the field check for the reason <code>entity-table.invalid-filter</code> is.</p>
 <h3 id="needimport-unknown-filter-field">needimport.unknown-filter-field</h3>
 <p>A <code>:filter:</code> naming a field no entity type declares and that is none of the
@@ -1011,7 +1123,7 @@ renders unaligned rather than not at all.</p>
 <h3 id="uml-unusable-scale">uml.unusable-scale</h3>
 <p>A <code>:scale:</code> with no <code>:width:</code> for it to apply to. Reported for the same
 reason <code>.. image::</code> reports one: this build never opens the picture while
-rendering, so there is no natural size to scale, and dropping an author's
+rendering, so there is no natural size to scale, and dropping an author’s
 explicit instruction in silence is what diagnostics exist to prevent.</p>
 <h3 id="uml-invalid-extra">uml.invalid-extra</h3>
 <p>An <code>:extra:</code> that is not a comma-separated list of <code>name: value</code> pairs. The
@@ -1022,10 +1134,10 @@ left out rather than compiled from half-expanded text, which would fail in
 <code>PlantUML</code> with a message about a construct the author never wrote.</p>
 <h3 id="uml-unknown-entity">uml.unknown-entity</h3>
 <p>A template asking for an entity no document declares. Reported while rendering,
-because only then is the whole project's entity graph known.</p>
+because only then is the whole project’s entity graph known.</p>
 <h3 id="uml-invalid-filter">uml.invalid-filter</h3>
-<p>A <code>filter()</code> this build's filter language cannot evaluate — the same
-language, and the same refusals, a listing directive's <code>:filter:</code> uses.</p>
+<p>A <code>filter()</code> this build’s filter language cannot evaluate — the same
+language, and the same refusals, a listing directive’s <code>:filter:</code> uses.</p>
 <h3 id="uml-arch-outside-entity">uml.arch-outside-entity</h3>
 <p>An <code>.. entity-arch::</code> written outside any entity, where the <code>need</code> it
 exists to draw would be bound to nothing.</p>
@@ -1043,7 +1155,7 @@ whole build with a message about a generated file the author never wrote.</p>
 <p>Diagram compilation is opt-in per library so that a project drawing nothing
 pays nothing for it — Bazel cannot know which documents hold a diagram before
 reading them, so the build must be told. This is what keeps the opt-in honest:
-a forgotten attribute fails on the directive's own line rather than shipping a
+a forgotten attribute fails on the directive’s own line rather than shipping a
 page with a broken picture.</p>
 <h3 id="uml-unknown-config">uml.unknown-config</h3>
 <p>A <code>:config:</code> naming a <code>PlantUML</code> preamble the site config does not declare.
@@ -1055,7 +1167,7 @@ asked for looks finished and is wrong.</p>
 the parse then runs on the <em>unrendered</em> text, so the page is still built, but
 every <code>{% %}</code> in it stays visible as the tell.</p>
 <h3 id="jinja-undefined-value">jinja.undefined-value</h3>
-<p>A template reading a name bound by neither a <code>{% set %}</code> nor the library's
+<p>A template reading a name bound by neither a <code>{% set %}</code> nor the library’s
 <code>jinja_context</code>. Jinja2 would substitute the empty string; a page silently
 missing a value it asked for looks finished and is wrong.</p>
 <h3 id="jinja-render-error">jinja.render-error</h3>
@@ -1063,7 +1175,7 @@ missing a value it asked for looks finished and is wrong.</p>
 nor an undefined value.</p>
 <h3 id="jinja-template-not-found">jinja.template-not-found</h3>
 <p>An <code>{% include %}</code> naming a template the build did not declare. Carries the
-loader's own explanation, which names the <code>parse_data</code> attribute the file
+loader’s own explanation, which names the <code>parse_data</code> attribute the file
 belongs in.</p>
 <h3 id="jinja-whitespace-control">jinja.whitespace-control</h3>
 <p>A whitespace-control modifier (<code>{%-</code>, <code>-%}</code>), which this build refuses:
@@ -1093,7 +1205,7 @@ that was selected.</p>
 <h3 id="conf-unread-setting">conf.unread-setting</h3>
 <p>A setting the language server reads from <code>conf.py</code> whose value is not a
 literal — computed, imported, or bound only inside an <code>if</code> — so the editor
-uses the setting's default. The server reads <code>conf.py</code> without running it.</p>
+uses the setting’s default. The server reads <code>conf.py</code> without running it.</p>
 <h3 id="conf-modified-setting">conf.modified-setting</h3>
 <p>A statement changing a setting after its literal value — <code>+=</code>,
 <code>.append(…)</code>, an assignment inside an <code>if</code> — which the editor does not run:
@@ -1101,8 +1213,8 @@ the literal applies, and this change does not.</p>
 <h3 id="conf-invalid-value">conf.invalid-value</h3>
 <p>A setting whose literal value is not one the setting takes, or not one rinx
 supports: the wrong type, a role or a domain rinx does not know, a source
-suffix read by a parser other than reStructuredText's. The editor uses the
-setting's default, or leaves the entry out.</p>
+suffix read by a parser other than reStructuredText’s. The editor uses the
+setting’s default, or leaves the entry out.</p>
 <h3 id="conf-wildcard-import">conf.wildcard-import</h3>
 <p>A <code>from … import *</code> in <code>conf.py</code>, which may set any setting without the
 editor seeing it.</p>
@@ -1140,13 +1252,13 @@ does not take — an unknown key, a role it cannot ignore. The editor reads the
 project as if there were none.</p>
 <h2 id="bazel">bazel</h2>
 <h3 id="bazel-manifest-unreadable">bazel.manifest-unreadable</h3>
-<p>The language server's manifest of a <code>rinx_site</code> — what its <code>lsp_manifest</code>
+<p>The language server’s manifest of a <code>rinx_site</code> — what its <code>lsp_manifest</code>
 output group writes — could not be read: it is missing, is no JSON of the
-manifest's shape, or was written by a version of the rules this editor does not
-know. The site's documents are read as the folder's instead.</p>
+manifest’s shape, or was written by a version of the rules this editor does not
+know. The site’s documents are read as the folder’s instead.</p>
 <h3 id="bazel-file-unreadable">bazel.file-unreadable</h3>
-<p>A file the manifest names — the site's <code>rinx.toml</code>, an entity schema, a
-library's <code>rst_prolog</code> or <code>rst_epilog</code> — could not be read; the setting it
+<p>A file the manifest names — the site’s <code>rinx.toml</code>, an entity schema, a
+library’s <code>rst_prolog</code> or <code>rst_epilog</code> — could not be read; the setting it
 holds keeps its default.</p>
 <h3 id="bazel-invalid-setting">bazel.invalid-setting</h3>
 <p>A setting the manifest records that the build itself would refuse — an invalid

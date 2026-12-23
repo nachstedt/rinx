@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -422,7 +422,7 @@ expression matching on a large body of text) may run uninterrupted for an
 arbitrary amount of time, regardless of any signals received.  The Python
 signal handlers will be called when the calculation finishes.</p>
 </li>
-<li><p>If the handler raises an exception, it will be raised "out of thin air" in
+<li><p>If the handler raises an exception, it will be raised “out of thin air” in
 the main thread. See the <a href="signal.html#handlers-and-exceptions">note below</a> for a
 discussion.</p>
 </li>
@@ -430,7 +430,7 @@ discussion.</p>
 <h3 id="signals-and-threads">Signals and threads</h3>
 <p>Python signal handlers are always executed in the main Python thread of the main interpreter,
 even if the signal was received in another thread.  This means that signals
-can't be used as a means of inter-thread communication.  You can use
+can’t be used as a means of inter-thread communication.  You can use
 the synchronization primitives from the <a class="reference internal" href="threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module instead.</p>
 <p>Besides, only the main thread of the main interpreter is allowed to set a new signal handler.</p>
 <h2 id="module-contents">Module contents</h2>
@@ -699,7 +699,7 @@ can only be raised in user space.</p>
   <dd><p>All the signal numbers are defined symbolically.  For example, the hangup signal
 is defined as <a class="reference internal" href="signal.html#py:data:signal.SIGHUP"><code class="xref py data docutils literal">signal.SIGHUP</code></a>; the variable names are identical to the
 names used in C programs, as found in <code>&lt;signal.h&gt;</code>.  The Unix man page for
-'<code>signal</code>' lists the existing signals (on some systems this is
+‘<code>signal</code>’ lists the existing signals (on some systems this is
 :manpage:`signal(2)`, on others the list is in :manpage:`signal(7)`). Note that
 not all systems define the same set of signal names; only those names defined by
 the system are defined by this module.</p>
@@ -828,7 +828,7 @@ installed from Python.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:signal.strsignal"><code class="sig-name">strsignal(signalnum)</code></dt>
-  <dd><p>Returns the description of signal <em>signalnum</em>, such as "Interrupt"
+  <dd><p>Returns the description of signal <em>signalnum</em>, such as “Interrupt”
 for <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">SIGINT</code></a>. Returns <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if <em>signalnum</em> has no
 description. Raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>signalnum</em> is invalid.</p>
 <div class="versionadded">
@@ -986,7 +986,7 @@ and <a class="reference internal" href="signal.html#py:data:signal.ITIMER_PROF">
   <dt id="py:function:signal.set_wakeup_fd"><code class="sig-name">set_wakeup_fd(fd, *, warn_on_full_buffer=True)</code></dt>
   <dd><p>Set the wakeup file descriptor to <em>fd</em>.  When a signal your program has
 registered a signal handler for is received, the signal number is written as
-a single byte into the fd.  If you haven't registered a signal handler for
+a single byte into the fd.  If you haven’t registered a signal handler for
 the signals you care about, then nothing will be written to the wakeup fd.
 This can be used by a library to wakeup a poll or select call, allowing the
 signal to be fully processed.</p>
@@ -1002,7 +1002,7 @@ exception to be raised.</p>
 you use the fd to wake up when a signal arrives, but then they
 differ in how they determine <em>which</em> signal or signals have
 arrived.</p>
-<p>In the first approach, we read the data out of the fd's buffer, and
+<p>In the first approach, we read the data out of the fd’s buffer, and
 the byte values give you the signal numbers. This is simple, but in
 rare cases it can run into a problem: generally the fd will have a
 limited amount of buffer space, and if too many signals arrive too
@@ -1012,8 +1012,8 @@ lost. If you use this approach, then you should set
 to be printed to stderr when signals are lost.</p>
 <p>In the second approach, we use the wakeup fd <em>only</em> for wakeups,
 and ignore the actual byte values. In this case, all we care about
-is whether the fd's buffer is empty or non-empty; a full buffer
-doesn't indicate a problem at all. If you use this approach, then
+is whether the fd’s buffer is empty or non-empty; a full buffer
+doesn’t indicate a problem at all. If you use this approach, then
 you should set <code>warn_on_full_buffer=False</code>, so that your users
 are not confused by spurious warning messages.</p>
 <div class="versionchanged">
@@ -1214,7 +1214,7 @@ case, wrap your entry point to catch this exception as follows:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Do not set <a class="reference internal" href="signal.html#py:data:signal.SIGPIPE"><code class="xref py data docutils literal">SIGPIPE</code></a>'s disposition to <a class="reference internal" href="signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">SIG_DFL</code></a> in
+<p>Do not set <a class="reference internal" href="signal.html#py:data:signal.SIGPIPE"><code class="xref py data docutils literal">SIGPIPE</code></a>’s disposition to <a class="reference internal" href="signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">SIG_DFL</code></a> in
 order to avoid <a class="reference internal" href="exceptions.html#py:exception:BrokenPipeError"><code class="xref py exception docutils literal">BrokenPipeError</code></a>.  Doing that would cause
 your program to exit unexpectedly whenever any socket
 connection is interrupted while your program is still writing to

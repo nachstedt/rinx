@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -273,35 +273,76 @@
 <h1 id="descriptor-guide">Descriptor Guide</h1>
 <p>:Author: Raymond Hettinger
 :Contact: &lt;python at rcn dot com&gt;</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'Contents'</p>
-<pre class="directive-error-source">.. Contents::</pre>
+<div class="contents topic" id="contents">
+<p class="topic-title">Contents</p>
+<ul>
+<li><a id="toc-entry-1" href="#primer">Primer</a>
+<ul>
+<li><a id="toc-entry-2" href="#simple-example-a-descriptor-that-returns-a-constant">Simple example: A descriptor that returns a constant</a></li>
+<li><a id="toc-entry-3" href="#dynamic-lookups">Dynamic lookups</a></li>
+<li><a id="toc-entry-4" href="#managed-attributes">Managed attributes</a></li>
+<li><a id="toc-entry-5" href="#customized-names">Customized names</a></li>
+<li><a id="toc-entry-6" href="#closing-thoughts">Closing thoughts</a></li>
+</ul>
+</li>
+<li><a id="toc-entry-7" href="#complete-practical-example">Complete Practical Example</a>
+<ul>
+<li><a id="toc-entry-8" href="#validator-class">Validator class</a></li>
+<li><a id="toc-entry-9" href="#custom-validators">Custom validators</a></li>
+<li><a id="toc-entry-10" href="#practical-application">Practical application</a></li>
+</ul>
+</li>
+<li><a id="toc-entry-11" href="#technical-tutorial">Technical Tutorial</a>
+<ul>
+<li><a id="toc-entry-12" href="#abstract">Abstract</a></li>
+<li><a id="toc-entry-13" href="#definition-and-introduction">Definition and introduction</a></li>
+<li><a id="toc-entry-14" href="#descriptor-protocol">Descriptor protocol</a></li>
+<li><a id="toc-entry-15" href="#overview-of-descriptor-invocation">Overview of descriptor invocation</a></li>
+<li><a id="toc-entry-16" href="#invocation-from-an-instance">Invocation from an instance</a></li>
+<li><a id="toc-entry-17" href="#invocation-from-a-class">Invocation from a class</a></li>
+<li><a id="toc-entry-18" href="#invocation-from-super">Invocation from super</a></li>
+<li><a id="toc-entry-19" href="#summary-of-invocation-logic">Summary of invocation logic</a></li>
+<li><a id="toc-entry-20" href="#automatic-name-notification">Automatic name notification</a></li>
+<li><a id="toc-entry-21" href="#orm-example">ORM example</a></li>
+</ul>
+</li>
+<li><a id="toc-entry-22" href="#pure-python-equivalents">Pure Python Equivalents</a>
+<ul>
+<li><a id="toc-entry-23" href="#properties">Properties</a></li>
+<li><a id="toc-entry-24" href="#functions-and-methods">Functions and methods</a></li>
+<li><a id="toc-entry-25" href="#kinds-of-methods">Kinds of methods</a></li>
+<li><a id="toc-entry-26" href="#static-methods">Static methods</a></li>
+<li><a id="toc-entry-27" href="#class-methods">Class methods</a></li>
+<li><a id="toc-entry-28" href="#member-objects-and-slots">Member objects and __slots__</a></li>
+</ul>
+</li>
+</ul>
 </div>
 <p><a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">Descriptors</span></a> let objects customize attribute lookup,
 storage, and deletion.</p>
 <p>This guide has four major sections:</p>
 <ol class="arabic rparen" style="counter-reset: rsl 0">
-<li><p>The "primer" gives a basic overview, moving gently from simple examples,
-adding one feature at a time.  Start here if you're new to descriptors.</p>
+<li><p>The “primer” gives a basic overview, moving gently from simple examples,
+adding one feature at a time.  Start here if you’re new to descriptors.</p>
 </li>
 <li><p>The second section shows a complete, practical descriptor example.  If you
 already know the basics, start there.</p>
 </li>
 <li><p>The third section provides a more technical tutorial that goes into the
-detailed mechanics of how descriptors work.  Most people don't need this
+detailed mechanics of how descriptors work.  Most people don’t need this
 level of detail.</p>
 </li>
 <li><p>The last section has pure Python equivalents for built-in descriptors that
-are written in C.  Read this if you're curious about how functions turn
+are written in C.  Read this if you’re curious about how functions turn
 into bound methods or about the implementation of common tools like
 <a class="reference internal" href="../library/functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a>, <a class="reference internal" href="../library/functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a>, <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a>, and
 <a class="reference internal" href="../glossary.html#term-__slots__"><span class="xref std std-term">__slots__</span></a>.</p>
 </li>
 </ol>
-<h2 id="primer">Primer</h2>
-<p>In this primer, we start with the most basic possible example and then we'll
+<h2 id="primer"><a class="toc-backref" href="#toc-entry-1">Primer</a></h2>
+<p>In this primer, we start with the most basic possible example and then we’ll
 add new capabilities one by one.</p>
-<h3 id="simple-example-a-descriptor-that-returns-a-constant">Simple example: A descriptor that returns a constant</h3>
+<h3 id="simple-example-a-descriptor-that-returns-a-constant"><a class="toc-backref" href="#toc-entry-2">Simple example: A descriptor that returns a constant</a></h3>
 <p>The <code class="xref py class docutils literal">Ten</code> class is a descriptor whose <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> method always
 returns the constant <code>10</code>:</p>
 <div class="highlight hl-code"><pre>
@@ -328,10 +369,10 @@ finds a descriptor instance, recognized by its <code>__get__</code> method.
 Calling that method returns <code>10</code>.</p>
 <p>Note that the value <code>10</code> is not stored in either the class dictionary or the
 instance dictionary.  Instead, the value <code>10</code> is computed on demand.</p>
-<p>This example shows how a simple descriptor works, but it isn't very useful.
+<p>This example shows how a simple descriptor works, but it isn’t very useful.
 For retrieving constants, normal attribute lookup would be better.</p>
-<p>In the next section, we'll create something more useful, a dynamic lookup.</p>
-<h3 id="dynamic-lookups">Dynamic lookups</h3>
+<p>In the next section, we’ll create something more useful, a dynamic lookup.</p>
+<h3 id="dynamic-lookups"><a class="toc-backref" href="#toc-entry-3">Dynamic lookups</a></h3>
 <p>Interesting descriptors typically run computations instead of returning
 constants:</p>
 <div class="highlight hl-code"><pre>
@@ -371,11 +412,11 @@ parameter is <em>size</em>, an instance of <em>DirectorySize</em>.  The <em>obj<
 either <em>g</em> or <em>s</em>, an instance of <em>Directory</em>.  It is the <em>obj</em> parameter that
 lets the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> method learn the target directory.  The <em>objtype</em>
 parameter is the class <em>Directory</em>.</p>
-<h3 id="managed-attributes">Managed attributes</h3>
+<h3 id="managed-attributes"><a class="toc-backref" href="#toc-entry-4">Managed attributes</a></h3>
 <p>A popular use for descriptors is managing access to instance data.  The
 descriptor is assigned to a public attribute in the class dictionary while the
 actual data is stored as a private attribute in the instance dictionary.  The
-descriptor's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> methods are triggered when
+descriptor’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> methods are triggered when
 the public attribute is accessed.</p>
 <p>In the following example, <em>age</em> is the public attribute and <em>_age</em> is the
 private attribute.  When the public attribute is accessed, the descriptor logs
@@ -437,8 +478,8 @@ INFO:root:Accessing 'age' giving 40
 <p>One major issue with this example is that the private name <em>_age</em> is hardwired in
 the <em>LoggedAgeAccess</em> class.  That means that each instance can only have one
 logged attribute and that its name is unchangeable.  In the next example,
-we'll fix that problem.</p>
-<h3 id="customized-names">Customized names</h3>
+we’ll fix that problem.</p>
+<h3 id="customized-names"><a class="toc-backref" href="#toc-entry-5">Customized names</a></h3>
 <p>When a class uses descriptors, it can inform each descriptor about which
 variable name was used.</p>
 <p>In this example, the <code class="xref py class docutils literal">Person</code> class has two descriptor instances,
@@ -502,7 +543,7 @@ INFO:root:Updating 'age' to 20</pre></div>
 {'_name': 'Peter P', '_age': 10}
 &gt;&gt;&gt; vars(kate)
 {'_name': 'Catherine C', '_age': 20}</pre></div>
-<h3 id="closing-thoughts">Closing thoughts</h3>
+<h3 id="closing-thoughts"><a class="toc-backref" href="#toc-entry-6">Closing thoughts</a></h3>
 <p>A <a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a> is what we call any object that defines <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a>,
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a>, or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__</code></a>.</p>
 <p>Optionally, descriptors can have a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set_name__"><code class="xref py method docutils literal">__set_name__</code></a> method.  This is only
@@ -523,13 +564,13 @@ have a say in the matter.</p>
 bound methods.  Common tools like <a class="reference internal" href="../library/functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a>, <a class="reference internal" href="../library/functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a>,
 <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a>, and <a class="reference internal" href="../library/functools.html#py:function:functools.cached_property"><code class="xref py function docutils literal">functools.cached_property</code></a> are all implemented as
 descriptors.</p>
-<h2 id="complete-practical-example">Complete Practical Example</h2>
+<h2 id="complete-practical-example"><a class="toc-backref" href="#toc-entry-7">Complete Practical Example</a></h2>
 <p>In this example, we create a practical and powerful tool for locating
 notoriously hard to find data corruption bugs.</p>
-<h3 id="validator-class">Validator class</h3>
+<h3 id="validator-class"><a class="toc-backref" href="#toc-entry-8">Validator class</a></h3>
 <p>A validator is a descriptor for managed attribute access.  Prior to storing
 any data, it verifies that the new value meets various type and range
-restrictions.  If those restrictions aren't met, it raises an exception to
+restrictions.  If those restrictions aren’t met, it raises an exception to
 prevent data corruption at its source.</p>
 <p>This <code class="xref py class docutils literal">Validator</code> class is both an <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base class</span></a> and a
 managed attribute descriptor:</p>
@@ -553,7 +594,7 @@ managed attribute descriptor:</p>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
 <p>Custom validators need to inherit from <code class="xref py class docutils literal">Validator</code> and must supply a
 <code class="xref py method docutils literal">validate</code> method to test various restrictions as needed.</p>
-<h3 id="custom-validators">Custom validators</h3>
+<h3 id="custom-validators"><a class="toc-backref" href="#toc-entry-9">Custom validators</a></h3>
 <p>Here are three practical data validation utilities:</p>
 <ol class="arabic rparen" style="counter-reset: rsl 0">
 <li><p><code class="xref py class docutils literal">OneOf</code> verifies that a value is one of a restricted set of options.</p>
@@ -619,8 +660,8 @@ user-defined <a href="https://en.wikipedia.org/wiki/Predicate_(mathematical_logi
 <span class="hl-source hl-python">            <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">ValueError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                <span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python">Expected </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">predicate</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> to be true for </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span></span><span class="hl-storage hl-modifier hl-conversion hl-python">!r</span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">            <span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span></pre></div>
-<h3 id="practical-application">Practical application</h3>
-<p>Here's how the data validators can be used in a real class:</p>
+<h3 id="practical-application"><a class="toc-backref" href="#toc-entry-10">Practical application</a></h3>
+<p>Here’s how the data validators can be used in a real class:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Component</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -655,21 +696,21 @@ Traceback (most recent call last):
 TypeError: Expected 'V' to be an int or float
 
 &gt;&gt;&gt; c = Component('WIDGET', 'metal', 5)  # Allowed:  The inputs are valid</pre></div>
-<h2 id="technical-tutorial">Technical Tutorial</h2>
+<h2 id="technical-tutorial"><a class="toc-backref" href="#toc-entry-11">Technical Tutorial</a></h2>
 <p>What follows is a more technical tutorial for the mechanics and details of how
 descriptors work.</p>
-<h3 id="abstract">Abstract</h3>
+<h3 id="abstract"><a class="toc-backref" href="#toc-entry-12">Abstract</a></h3>
 <p>Defines descriptors, summarizes the protocol, and shows how descriptors are
 called.  Provides an example showing how object relational mappings work.</p>
 <p>Learning about descriptors not only provides access to a larger toolset, it
 creates a deeper understanding of how Python works.</p>
-<h3 id="definition-and-introduction">Definition and introduction</h3>
+<h3 id="definition-and-introduction"><a class="toc-backref" href="#toc-entry-13">Definition and introduction</a></h3>
 <p>In general, a descriptor is an attribute value that has one of the methods in
 the descriptor protocol.  Those methods are <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a>,
 and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__</code></a>.  If any of those methods are defined for an
 attribute, it is said to be a <a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a>.</p>
 <p>The default behavior for attribute access is to get, set, or delete the
-attribute from an object's dictionary.  For instance, <code>a.x</code> has a lookup chain
+attribute from an object’s dictionary.  For instance, <code>a.x</code> has a lookup chain
 starting with <code>a.__dict__['x']</code>, then <code>type(a).__dict__['x']</code>, and
 continuing through the method resolution order of <code>type(a)</code>. If the
 looked-up value is an object defining one of the descriptor methods, then Python
@@ -681,7 +722,7 @@ behind properties, methods, static methods, class methods, and
 <a href="#" class="broken-link"><code class="xref py function docutils literal">super</code></a>.  They are used throughout Python itself.  Descriptors
 simplify the underlying C code and offer a flexible set of new tools for
 everyday Python programs.</p>
-<h3 id="descriptor-protocol">Descriptor protocol</h3>
+<h3 id="descriptor-protocol"><a class="toc-backref" href="#toc-entry-14">Descriptor protocol</a></h3>
 <p><code>descr.__get__(self, obj, type=None)</code></p>
 <p><code>descr.__set__(self, obj, value)</code></p>
 <p><code>descr.__delete__(self, obj)</code></p>
@@ -693,15 +734,15 @@ a data descriptor.  Descriptors that only define <a class="reference internal" h
 non-data descriptors (they are often used for methods but other uses are
 possible).</p>
 <p>Data and non-data descriptors differ in how overrides are calculated with
-respect to entries in an instance's dictionary.  If an instance's dictionary
+respect to entries in an instance’s dictionary.  If an instance’s dictionary
 has an entry with the same name as a data descriptor, the data descriptor
-takes precedence.  If an instance's dictionary has an entry with the same
+takes precedence.  If an instance’s dictionary has an entry with the same
 name as a non-data descriptor, the dictionary entry takes precedence.</p>
 <p>To make a read-only data descriptor, define both <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> and
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> with the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> raising an <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> when
 called.  Defining the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> method with an exception raising
 placeholder is enough to make it a data descriptor.</p>
-<h3 id="overview-of-descriptor-invocation">Overview of descriptor invocation</h3>
+<h3 id="overview-of-descriptor-invocation"><a class="toc-backref" href="#toc-entry-15">Overview of descriptor invocation</a></h3>
 <p>A descriptor can be called directly with <code>desc.__get__(obj)</code> or
 <code>desc.__get__(None, cls)</code>.</p>
 <p>But it is more common for a descriptor to be invoked automatically from
@@ -712,7 +753,7 @@ instance <a class="reference internal" href="../reference/datamodel.html#py:attr
 invoked according to the precedence rules listed below.</p>
 <p>The details of invocation depend on whether <code>obj</code> is an object, class, or
 instance of super.</p>
-<h3 id="invocation-from-an-instance">Invocation from an instance</h3>
+<h3 id="invocation-from-an-instance"><a class="toc-backref" href="#toc-entry-16">Invocation from an instance</a></h3>
 <p>Instance lookup scans through a chain of namespaces giving data descriptors
 the highest priority, followed by instance variables, then non-data
 descriptors, then class variables, and lastly <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> if it is
@@ -766,16 +807,16 @@ function:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">hasattr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__getattr__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__getattr__</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>             <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> __getattr__</span></span></pre></div>
-<h3 id="invocation-from-a-class">Invocation from a class</h3>
+<h3 id="invocation-from-a-class"><a class="toc-backref" href="#toc-entry-17">Invocation from a class</a></h3>
 <p>The logic for a dotted lookup such as <code>A.x</code> is in
 <code class="xref py method docutils literal">type.__getattribute__</code>.  The steps are similar to those for
 <code class="xref py method docutils literal">object.__getattribute__</code> but the instance dictionary lookup is replaced
-by a search through the class's <a class="reference internal" href="../glossary.html#term-method-resolution-order"><span class="xref std std-term">method resolution order</span></a>.</p>
+by a search through the class’s <a class="reference internal" href="../glossary.html#term-method-resolution-order"><span class="xref std std-term">method resolution order</span></a>.</p>
 <p>If a descriptor is found, it is invoked with <code>desc.__get__(None, A)</code>.</p>
 <p>The full C implementation can be found in <code class="xref c function docutils literal">type_getattro</code> and
 <code class="xref c function docutils literal">_PyType_Lookup</code> in :source:`Objects/typeobject.c`.</p>
-<h3 id="invocation-from-super">Invocation from super</h3>
-<p>The logic for super's dotted lookup is in the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a> method for
+<h3 id="invocation-from-super"><a class="toc-backref" href="#toc-entry-18">Invocation from super</a></h3>
+<p>The logic for super’s dotted lookup is in the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a> method for
 object returned by <a href="#" class="broken-link"><code class="xref py function docutils literal">super</code></a>.</p>
 <p>A dotted lookup such as <code>super(A, obj).m</code> searches <code>obj.__class__.__mro__</code>
 for the base class <code>B</code> immediately following <code>A</code> and then returns
@@ -783,8 +824,8 @@ for the base class <code>B</code> immediately following <code>A</code> and then 
 unchanged.</p>
 <p>The full C implementation can be found in <code class="xref c function docutils literal">super_getattro</code> in
 :source:`Objects/typeobject.c`.  A pure Python equivalent can be found in
-<a href="https://www.python.org/download/releases/2.2.3/descrintro/#cooperation">Guido's Tutorial</a>.</p>
-<h3 id="summary-of-invocation-logic">Summary of invocation logic</h3>
+<a href="https://www.python.org/download/releases/2.2.3/descrintro/#cooperation">Guido’s Tutorial</a>.</p>
+<h3 id="summary-of-invocation-logic"><a class="toc-backref" href="#toc-entry-19">Summary of invocation logic</a></h3>
 <p>The mechanism for descriptors is embedded in the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a>
 methods for <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a>, <a class="reference internal" href="../library/functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a>, and <a href="#" class="broken-link"><code class="xref py function docutils literal">super</code></a>.</p>
 <p>The important points to remember are:</p>
@@ -807,7 +848,7 @@ includes the class.</p>
 <li><p>Non-data descriptors may be overridden by instance dictionaries.</p>
 </li>
 </ul>
-<h3 id="automatic-name-notification">Automatic name notification</h3>
+<h3 id="automatic-name-notification"><a class="toc-backref" href="#toc-entry-20">Automatic name notification</a></h3>
 <p>Sometimes it is desirable for a descriptor to know what class variable name it
 was assigned to.  When a new class is created, the <a class="reference internal" href="../library/functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a> metaclass
 scans the dictionary of the new class.  If any of the entries are descriptors
@@ -819,11 +860,11 @@ arguments.  The <em>owner</em> is the class where the descriptor is used, and th
 <p>Since the update logic is in <code class="xref py method docutils literal">type.__new__</code>, notifications only take
 place at the time of class creation.  If descriptors are added to the class
 afterwards, <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set_name__"><code class="xref py method docutils literal">__set_name__</code></a> will need to be called manually.</p>
-<h3 id="orm-example">ORM example</h3>
+<h3 id="orm-example"><a class="toc-backref" href="#toc-entry-21">ORM example</a></h3>
 <p>The following code is a simplified skeleton showing how data descriptors could
 be used to implement an <a href="https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping">object relational mapping</a>.</p>
 <p>The essential idea is that the data is stored in an external database.  The
-Python instances only hold keys to the database's tables.  Descriptors take
+Python instances only hold keys to the database’s tables.  Descriptors take
 care of lookups or updates:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Field</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
@@ -880,12 +921,12 @@ it can be updated:</p>
 &gt;&gt;&gt; Movie('Star Wars').director = 'J.J. Abrams'
 &gt;&gt;&gt; Movie('Star Wars').director
 'J.J. Abrams'</pre></div>
-<h2 id="pure-python-equivalents">Pure Python Equivalents</h2>
+<h2 id="pure-python-equivalents"><a class="toc-backref" href="#toc-entry-22">Pure Python Equivalents</a></h2>
 <p>The descriptor protocol is simple and offers exciting possibilities.  Several
 use cases are so common that they have been prepackaged into built-in tools.
 Properties, bound methods, static methods, class methods, and __slots__ are
 all based on the descriptor protocol.</p>
-<h3 id="properties">Properties</h3>
+<h3 id="properties"><a class="toc-backref" href="#toc-entry-23">Properties</a></h3>
 <p>Calling <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a> is a succinct way of building a data descriptor that
 triggers a function call upon access to an attribute.  Its signature is:</p>
 <div class="highlight hl-code"><pre>
@@ -958,8 +999,8 @@ to wrap access to the value attribute in a property data descriptor:</p>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">_value</span></span></span></pre></div>
 <p>Either the built-in <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a> or our <code class="xref py function docutils literal">Property</code> equivalent would
 work in this example.</p>
-<h3 id="functions-and-methods">Functions and methods</h3>
-<p>Python's object oriented features are built upon a function based environment.
+<h3 id="functions-and-methods"><a class="toc-backref" href="#toc-entry-24">Functions and methods</a></h3>
+<p>Python’s object oriented features are built upon a function based environment.
 Using non-data descriptors, the two are merged seamlessly.</p>
 <p>Functions stored in class dictionaries get turned into methods when invoked.
 Methods only differ from regular functions in that the object instance is
@@ -996,7 +1037,7 @@ roughly equivalent to:</p>
 <p>To support automatic creation of methods, functions include the
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> method for binding methods during attribute access.  This
 means that functions are non-data descriptors that return bound methods
-during dotted lookup from an instance.  Here's how it works:</p>
+during dotted lookup from an instance.  Here’s how it works:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Function</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span>
@@ -1045,7 +1086,7 @@ instance:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">__main__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">D</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">object</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">at</span></span> <span class="hl-constant hl-numeric hl-integer hl-hexadecimal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0x</span>00B18C90</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>If you have ever wondered where <em>self</em> comes from in regular methods or where
 <em>cls</em> comes from in class methods, this is it!</p>
-<h3 id="kinds-of-methods">Kinds of methods</h3>
+<h3 id="kinds-of-methods"><a class="toc-backref" href="#toc-entry-25">Kinds of methods</a></h3>
 <p>Non-data descriptors provide a simple mechanism for variations on the usual
 patterns of binding functions into methods.</p>
 <p>To recap, functions have a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> method so that they can be converted
@@ -1095,7 +1136,7 @@ class</p>
 </tbody>
 </table>
 </blockquote>
-<h3 id="static-methods">Static methods</h3>
+<h3 id="static-methods"><a class="toc-backref" href="#toc-entry-26">Static methods</a></h3>
 <p>Static methods return the underlying function without changes.  Calling either
 <code>c.f</code> or <code>C.f</code> is the equivalent of a direct lookup into
 <code>object.__getattribute__(c, "f")</code> or <code>object.__getattribute__(C, "f")</code>. As a
@@ -1149,7 +1190,7 @@ that refers to the underlying function.  Also it carries forward
 the attributes necessary to make the wrapper look like the wrapped
 function, including <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">__name__</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__qualname__"><code class="xref py attribute docutils literal">__qualname__</code></a>,
 and <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__doc__"><code class="xref py attribute docutils literal">__doc__</code></a>.</p>
-<h3 id="class-methods">Class methods</h3>
+<h3 id="class-methods"><a class="toc-backref" href="#toc-entry-27">Class methods</a></h3>
 <p>Unlike static methods, class methods prepend the class reference to the
 argument list before calling the function.  This format is the same
 for whether the caller is an object or a class:</p>
@@ -1206,7 +1247,7 @@ it carries forward the attributes necessary to make the wrapper look
 like the wrapped function: <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">__name__</code></a>,
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__qualname__"><code class="xref py attribute docutils literal">__qualname__</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__doc__"><code class="xref py attribute docutils literal">__doc__</code></a>,
 and <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__annotations__"><code class="xref py attribute docutils literal">__annotations__</code></a>.</p>
-<h3 id="member-objects-and-slots">Member objects and __slots__</h3>
+<h3 id="member-objects-and-slots"><a class="toc-backref" href="#toc-entry-28">Member objects and __slots__</a></h3>
 <p>When a class defines <code>__slots__</code>, it replaces instance dictionaries with a
 fixed-length array of slot values.  From a user point of view that has
 several effects:</p>

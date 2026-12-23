@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -496,11 +496,8 @@ not granted to execute <a class="reference internal" href="os.html#py:function:o
 if the <em>path</em> physically exists.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<dl>
-<dt><em>path</em> can now be an integer: <code>True</code> is returned if it is an</dt>
-<dd><p>open file descriptor, <code>False</code> otherwise.</p>
-</dd>
-</dl>
+<p><em>path</em> can now be an integer: <code>True</code> is returned if it is an
+open file descriptor, <code>False</code> otherwise.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -523,16 +520,16 @@ broken symbolic links.   Equivalent to <a class="reference internal" href="os.pa
 <dl class="py function">
   <dt id="py:function:os.path.expanduser"><code class="sig-name">expanduser(path)</code></dt>
   <dd><p>On Unix and Windows, return the argument with an initial component of <code>~</code> or
-<code>~user</code> replaced by that <em>user</em>'s home directory.</p>
+<code>~user</code> replaced by that <em>user</em>’s home directory.</p>
 <span id="index-2"></span>
 <p>On Unix, an initial <code>~</code> is replaced by the environment variable :envvar:`HOME`
-if it is set; otherwise the current user's home directory is looked up in the
+if it is set; otherwise the current user’s home directory is looked up in the
 password directory through the built-in module <a class="reference internal" href="pwd.html#py:module:pwd" title="pwd: The password database (getpwnam() and friends). (Unix)"><code class="xref py module docutils literal">pwd</code></a>. An initial <code>~user</code>
 is looked up directly in the password directory.</p>
 <p>On Windows, :envvar:`USERPROFILE` will be used if set, otherwise a combination
 of :envvar:`HOMEPATH` and :envvar:`HOMEDRIVE` will be used.  An initial
 <code>~user</code> is handled by checking that the last directory component of the current
-user's home directory matches :envvar:`USERNAME`, and replacing it if so.</p>
+user’s home directory matches :envvar:`USERNAME`, and replacing it if so.</p>
 <p>If the expansion fails or if the path does not begin with a tilde, the path is
 returned unchanged.</p>
 <div class="versionchanged">
@@ -580,7 +577,7 @@ Raise <a class="reference internal" href="exceptions.html#py:exception:OSError">
 </dl>
 <dl class="py function">
   <dt id="py:function:os.path.getctime"><code class="sig-name">getctime(path, /)</code></dt>
-  <dd><p>Return the system's ctime which, on some systems (like Unix) is the time of the
+  <dd><p>Return the system’s ctime which, on some systems (like Unix) is the time of the
 last metadata change, and, on others (like Windows), is the creation time for <em>path</em>.
 The return value is a number giving the number of seconds since the epoch (see
 the  <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module).  Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or
@@ -664,12 +661,12 @@ supported by the Python runtime.</p>
   <dt id="py:function:os.path.ismount"><code class="sig-name">ismount(path)</code></dt>
   <dd><p>Return <code>True</code> if pathname <em>path</em> is a :dfn:`mount point`: a point in a
 file system where a different file system has been mounted.  On POSIX, the
-function checks whether <em>path</em>'s parent, :file:`{path}/..`, is on a different
+function checks whether <em>path</em>’s parent, :file:`{path}/..`, is on a different
 device than <em>path</em>, or whether :file:`{path}/..` and <em>path</em> point to the same
 i-node on the same device — this should detect mount points for all Unix
 and POSIX variants.  It is not able to reliably detect bind mounts on the
 same filesystem. On Linux systems, it will always return <code>True</code> for btrfs
-subvolumes, even if they aren't mount points. On Windows, a drive letter root
+subvolumes, even if they aren’t mount points. On Windows, a drive letter root
 and a share UNC are always mount points, and for any other path
 <code>GetVolumePathName</code> is called to see if it is different from the input path.</p>
 <div class="versionchanged">
@@ -706,10 +703,10 @@ for information on enabling and creating Dev Drives.</p>
   <dt id="py:function:os.path.isreserved"><code class="sig-name">isreserved(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> is a reserved pathname on the current system.</p>
 <p>On Windows, reserved filenames include those that end with a space or dot;
-those that contain colons (i.e. file streams such as "name:stream"),
+those that contain colons (i.e. file streams such as “name:stream”),
 wildcard characters (i.e. <code>'*?"&lt;&gt;'</code>), pipe, or ASCII control characters;
-as well as DOS device names such as "NUL", "CON", "CONIN$", "CONOUT$",
-"AUX", "PRN", "COM1", and "LPT1".</p>
+as well as DOS device names such as “NUL”, “CON”, “CONIN$”, “CONOUT$”,
+“AUX”, “PRN”, “COM1”, and “LPT1”.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function approximates rules for reserved paths on most Windows
@@ -740,7 +737,7 @@ joining continues from the absolute path segment.</p>
 absolute path, all previous segments are ignored and the drive is reset. Note
 that since there is a current directory for each drive,
 <code>os.path.join("c:", "foo")</code> represents a path relative to the current
-directory on drive :file:`C:` (:file:`c:foo`), not :file:`c:\foo`.</p>
+directory on drive :file:`C:` (:file:`c:foo`), not :file:`c:\\foo`.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a> for <em>path</em> and <em>paths</em>.</p>
@@ -789,8 +786,8 @@ style names such as <code>C:\\PROGRA~1</code> to <code>C:\\Program Files</code>.
 <p>By default, the path is evaluated up to the first component that does not
 exist, is a symlink loop, or whose evaluation raises <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.
 All such components are appended unchanged to the existing part of the path.</p>
-<p>Some errors that are handled this way include "access denied", "not a
-directory", or "bad argument to internal function". Thus, the
+<p>Some errors that are handled this way include “access denied”, “not a
+directory”, or “bad argument to internal function”. Thus, the
 resulting path may be missing or inaccessible, may still contain
 links or loops, and may traverse non-directories.</p>
 <p>This behavior can be modified by keyword arguments:</p>
@@ -804,10 +801,10 @@ Thus, the returned path will not contain any symbolic links, but the named
 file and some of its parent directories may be missing.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This function emulates the operating system's procedure for making a path
+<p>This function emulates the operating system’s procedure for making a path
 canonical, which differs slightly between Windows and UNIX with respect
 to how links and subsequent path components interact.</p>
-<p>Operating system APIs make paths canonical as needed, so it's not
+<p>Operating system APIs make paths canonical as needed, so it’s not
 normally necessary to call this function.</p>
 </div>
 <div class="versionchanged">

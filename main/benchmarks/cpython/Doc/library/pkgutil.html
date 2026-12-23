@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -370,7 +370,7 @@
 support.</p>
 <dl class="py class">
   <dt id="py:class:pkgutil.ModuleInfo"><em class="property">class</em> <code class="sig-name">ModuleInfo(module_finder, name, ispkg)</code></dt>
-  <dd><p>A namedtuple that holds a brief summary of a module's info.</p>
+  <dd><p>A namedtuple that holds a brief summary of a module’s info.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
 </div>
@@ -379,21 +379,21 @@ support.</p>
 <dl class="py function">
   <dt id="py:function:pkgutil.extend_path"><code class="sig-name">extend_path(path, name)</code></dt>
   <dd><p>Extend the search path for the modules which comprise a package.  Intended
-use is to place the following code in a package's :file:`__init__.py`:</p>
+use is to place the following code in a package’s :file:`__init__.py`:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">pkgutil</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">extend_path</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">__path__</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">extend_path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">__path__</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>For each directory on <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> that has a subdirectory that matches the
-package name, add the subdirectory to the package's
+package name, add the subdirectory to the package’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">__path__</code></a>. This is useful
 if one wants to distribute different parts of a single logical package as multiple
 directories.</p>
-<p>It also looks for :file:`*.pkg` files beginning where <code>*</code> matches the
-<em>name</em> argument.  This feature is similar to :file:`*.pth` files (see the
-<a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module for more information), except that it doesn't special-case
-lines starting with <code>import</code>.  A :file:`*.pkg` file is trusted at face
+<p>It also looks for :file:`\*.pkg` files beginning where <code>*</code> matches the
+<em>name</em> argument.  This feature is similar to :file:`\*.pth` files (see the
+<a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module for more information), except that it doesn’t special-case
+lines starting with <code>import</code>.  A :file:`\*.pkg` file is trusted at face
 value: apart from skipping blank lines and ignoring comments, all entries
-found in a :file:`*.pkg` file are added to the path, regardless of whether
+found in a :file:`\*.pkg` file are added to the path, regardless of whether
 they exist on the filesystem (this is a feature).</p>
 <p>If the input path is not a list (as is the case for frozen packages) it is
 returned unchanged.  The input path is not modified; an extended copy is
@@ -534,7 +534,7 @@ for a literal period in these pseudo-regexes:</p>
 some part of the dotted name is a package, and the rest is an object
 somewhere within that package, possibly nested inside other objects.
 Because the place where the package stops and the object hierarchy starts
-can't be inferred by inspection, repeated attempts to import must be done
+can’t be inferred by inspection, repeated attempts to import must be done
 with this form.</p>
 <p>In the second form, the caller makes the division point clear through the
 provision of a single colon: the dotted name to the left of the colon is a
@@ -543,8 +543,8 @@ hierarchy within that package. Only one import is needed in this form. If
 it ends with the colon, then a module object is returned.</p>
 <p>The function will return an object (which might be a module), or raise one
 of the following exceptions:</p>
-<p><a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> – if <em>name</em> isn't in a recognised format.</p>
-<p><a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> – if an import failed when it shouldn't have.</p>
+<p><a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> – if <em>name</em> isn’t in a recognised format.</p>
+<p><a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> – if an import failed when it shouldn’t have.</p>
 <p><a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> – If a failure occurred when traversing the object
 hierarchy within the imported package to get to the desired object.</p>
 <div class="versionadded">

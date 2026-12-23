@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -563,13 +563,13 @@ best practices.</p>
 <dl class="py class">
   <dt id="py:class:smtplib.LMTP"><em class="property">class</em> <code class="sig-name">LMTP(host='', port=LMTP_PORT, local_hostname=None, source_address=None[, timeout])</code></dt>
   <dd><p>The LMTP protocol, which is very similar to ESMTP, is heavily based on the
-standard SMTP client. It's common to use Unix sockets for LMTP, so our
+standard SMTP client. It’s common to use Unix sockets for LMTP, so our
 <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect</code></a> method must support that as well as a regular host:port
 server. The optional arguments <em>local_hostname</em> and <em>source_address</em> have the
 same meaning as they do in the <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> class. To specify a Unix
-socket, you must use an absolute path for <em>host</em>, starting with a '/'.</p>
+socket, you must use an absolute path for <em>host</em>, starting with a ‘/’.</p>
 <p>Authentication is supported, using the regular SMTP mechanism. When using a
-Unix socket, LMTP generally don't support or require any authentication, but
+Unix socket, LMTP generally don’t support or require any authentication, but
 your mileage might vary.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -614,7 +614,7 @@ are generated in some instances when the SMTP server returns an error code.</p>
 <dl class="py exception">
   <dt id="py:exception:smtplib.SMTPSenderRefused"><em class="property">exception</em> <code class="sig-name">SMTPSenderRefused</code></dt>
   <dd><p>Sender address refused.  In addition to the attributes set by on all
-<a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPResponseException"><code class="xref py exception docutils literal">SMTPResponseException</code></a> exceptions, this sets 'sender' to the string that
+<a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPResponseException"><code class="xref py exception docutils literal">SMTPResponseException</code></a> exceptions, this sets ‘sender’ to the string that
 the SMTP server refused.</p>
 </dd>
 </dl>
@@ -655,7 +655,7 @@ each recipient.</p>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:smtplib.SMTPAuthenticationError"><em class="property">exception</em> <code class="sig-name">SMTPAuthenticationError</code></dt>
-  <dd><p>SMTP authentication went wrong.  Most probably the server didn't accept the
+  <dd><p>SMTP authentication went wrong.  Most probably the server didn’t accept the
 username/password combination provided.</p>
 </dd>
 </dl>
@@ -748,7 +748,7 @@ previous <code>EHLO</code> or <code>HELO</code> command this session.  It tries 
 first.</p>
 <dl>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPHeloError"><code class="xref py exception docutils literal">SMTPHeloError</code></a></dt>
-<dd><p>The server didn't reply properly to the <code>HELO</code> greeting.</p>
+<dd><p>The server didn’t reply properly to the <code>HELO</code> greeting.</p>
 </dd>
 </dl>
 </dd>
@@ -780,10 +780,10 @@ first. This method will return normally if the authentication was successful, or
 may raise the following exceptions:</p>
 <dl>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPHeloError"><code class="xref py exception docutils literal">SMTPHeloError</code></a></dt>
-<dd><p>The server didn't reply properly to the <code>HELO</code> greeting.</p>
+<dd><p>The server didn’t reply properly to the <code>HELO</code> greeting.</p>
 </dd>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPAuthenticationError"><code class="xref py exception docutils literal">SMTPAuthenticationError</code></a></dt>
-<dd><p>The server didn't accept the username/password combination.</p>
+<dd><p>The server didn’t accept the username/password combination.</p>
 </dd>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPNotSupportedError"><code class="xref py exception docutils literal">SMTPNotSupportedError</code></a></dt>
 <dd><p>The <code>AUTH</code> command is not supported by the server.</p>
@@ -797,7 +797,7 @@ turn if they are advertised as supported by the server.  See <a class="reference
 for a list of supported authentication methods.  <em>initial_response_ok</em> is
 passed through to <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.auth"><code class="xref py method docutils literal">auth</code></a>.</p>
 <p>Optional keyword argument <em>initial_response_ok</em> specifies whether, for
-authentication methods that support it, an "initial response" as specified
+authentication methods that support it, an “initial response” as specified
 in <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4954.html"><strong>RFC 4954</strong></a> can be sent along with the <code>AUTH</code> command, rather than
 requiring a challenge/response.</p>
 <div class="versionchanged">
@@ -819,13 +819,13 @@ those listed in the <code>auth</code> element of <a class="reference internal" h
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">authobject</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">challenge</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If optional keyword argument <em>initial_response_ok</em> is true,
 <code>authobject()</code> will be called first with no argument.  It can return the
-<span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4954.html"><strong>RFC 4954</strong></a> "initial response" ASCII <code>str</code> which will be encoded and sent with
+<span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4954.html"><strong>RFC 4954</strong></a> “initial response” ASCII <code>str</code> which will be encoded and sent with
 the <code>AUTH</code> command as below.  If the <code>authobject()</code> does not support an
 initial response (e.g. because it requires a challenge), it should return
 <code>None</code> when called with <code>challenge=None</code>.  If <em>initial_response_ok</em> is
 false, then <code>authobject()</code> will not be called first with <code>None</code>.</p>
 <p>If the initial response check returns <code>None</code>, or if <em>initial_response_ok</em> is
-false, <code>authobject()</code> will be called to process the server's challenge
+false, <code>authobject()</code> will be called to process the server’s challenge
 response; the <em>challenge</em> argument it is passed will be a <code>bytes</code>.  It
 should return ASCII <code>str</code> <em>data</em> that will be base64 encoded and sent to the
 server.</p>
@@ -862,7 +862,7 @@ this method tries ESMTP <code>EHLO</code> first.</p>
 </div>
 <dl>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPHeloError"><code class="xref py exception docutils literal">SMTPHeloError</code></a></dt>
-<dd><p>The server didn't reply properly to the <code>HELO</code> greeting.</p>
+<dd><p>The server didn’t reply properly to the <code>HELO</code> greeting.</p>
 </dd>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPNotSupportedError"><code class="xref py exception docutils literal">SMTPNotSupportedError</code></a></dt>
 <dd><p>The server does not support the STARTTLS extension.</p>
@@ -870,20 +870,23 @@ this method tries ESMTP <code>EHLO</code> first.</p>
 <dt><a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a></dt>
 <dd><p>SSL/TLS support is not available to your Python interpreter.</p>
 </dd>
-<dt>.. versionchanged:: 3.3</dt>
-<dd><p><em>context</em> was added.</p>
-</dd>
-<dt>.. versionchanged:: 3.4</dt>
-<dd><p>The method now supports hostname check with
+</dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
+<p><em>context</em> was added.</p>
+</div>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
+<p>The method now supports hostname check with
 <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLContext.check_hostname"><code class="xref py attribute docutils literal">ssl.SSLContext.check_hostname</code></a> and <em>Server Name Indicator</em> (see
 <a class="reference internal" href="ssl.html#py:data:ssl.HAS_SNI"><code class="xref py data docutils literal">HAS_SNI</code></a>).</p>
-</dd>
-<dt>.. versionchanged:: 3.5</dt>
-<dd><p>The error raised for lack of STARTTLS support is now the
+</div>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
+<p>The error raised for lack of STARTTLS support is now the
 <a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPNotSupportedError"><code class="xref py exception docutils literal">SMTPNotSupportedError</code></a> subclass instead of the base
 <a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPException"><code class="xref py exception docutils literal">SMTPException</code></a>.</p>
-</dd>
-</dl>
+</div>
 </dd>
 </dl>
 <dl class="py method">
@@ -925,10 +928,10 @@ and the accompanying error message sent by the server.</p>
 <dd><p>All recipients were refused.  Nobody got the mail.</p>
 </dd>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPHeloError"><code class="xref py exception docutils literal">SMTPHeloError</code></a></dt>
-<dd><p>The server didn't reply properly to the <code>HELO</code> greeting.</p>
+<dd><p>The server didn’t reply properly to the <code>HELO</code> greeting.</p>
 </dd>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPSenderRefused"><code class="xref py exception docutils literal">SMTPSenderRefused</code></a></dt>
-<dd><p>The server didn't accept the <em>from_addr</em>.</p>
+<dd><p>The server didn’t accept the <em>from_addr</em>.</p>
 </dd>
 <dt><a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPDataError"><code class="xref py exception docutils literal">SMTPDataError</code></a></dt>
 <dd><p>The server replied with an unexpected error code (other than a refusal of a
@@ -1023,11 +1026,11 @@ see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo
 </dd>
 </dl>
 <h2 id="smtp-example">SMTP Example</h2>
-<p>This example prompts the user for addresses needed in the message envelope ('To'
-and 'From' addresses), and the message to be delivered.  Note that the headers
+<p>This example prompts the user for addresses needed in the message envelope (‘To’
+and ‘From’ addresses), and the message to be delivered.  Note that the headers
 to be included with the message must be included in the message as entered; this
-example doesn't do any processing of the <span class="target" id="index-12"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc822.html"><strong>RFC 822</strong></a> headers.  In particular, the
-'To' and 'From' addresses must be included in the message headers explicitly:</p>
+example doesn’t do any processing of the <span class="target" id="index-12"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc822.html"><strong>RFC 822</strong></a> headers.  In particular, the
+‘To’ and ‘From’ addresses must be included in the message headers explicitly:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">smtplib</span></span></span></span>
 <span class="hl-source hl-python"></span>
@@ -1058,7 +1061,7 @@ example doesn't do any processing of the <span class="target" id="index-12"></sp
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">server</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">quit</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>In general, you will want to use the <a class="reference internal" href="email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a> package's features to
+<p>In general, you will want to use the <a class="reference internal" href="email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a> package’s features to
 construct an email message, which you can then send
 via <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.send_message"><code class="xref py method docutils literal">send_message</code></a>; see <a href="email.examples.html#email-examples">email: Examples</a>.</p>
 </div>

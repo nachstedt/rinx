@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -487,7 +487,7 @@ waiting for more input (such as reading an email message from a socket).  The
 returns the root object when you close the parser.</p>
 <p>Note that the parser can be extended in limited ways, and of course you can
 implement your own parser completely from scratch.  All of the logic that
-connects the <a class="reference internal" href="email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a> package's bundled parser and the
+connects the <a class="reference internal" href="email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a> package’s bundled parser and the
 <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> class is embodied in the <a class="reference internal" href="email.policy.html#py:class:email.policy.Policy"><code class="xref py class docutils literal">Policy</code></a>
 class, so a custom parser can create message object trees any way it finds
 necessary by implementing custom versions of the appropriate <code class="xref py class docutils literal">Policy</code>
@@ -501,12 +501,12 @@ course be used to parse an email message fully contained in a <a class="referenc
 object</span></a>, string, or file, but the <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesParser"><code class="xref py class docutils literal">BytesParser</code></a> API may be more
 convenient for such use cases.  The semantics and results of the two parser
 APIs are identical.</p>
-<p>The <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesFeedParser"><code class="xref py class docutils literal">BytesFeedParser</code></a>'s API is simple; you create an instance, feed it a
-bunch of bytes until there's no more to feed it, then close the parser to
+<p>The <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesFeedParser"><code class="xref py class docutils literal">BytesFeedParser</code></a>’s API is simple; you create an instance, feed it a
+bunch of bytes until there’s no more to feed it, then close the parser to
 retrieve the root message object.  The <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesFeedParser"><code class="xref py class docutils literal">BytesFeedParser</code></a> is extremely
 accurate when parsing standards-compliant messages, and it does a very good job
 of parsing non-compliant messages, providing information about how a message
-was deemed broken.  It will populate a message object's
+was deemed broken.  It will populate a message object’s
 <a class="reference internal" href="email.message.html#py:attribute:email.message.EmailMessage.defects"><code class="xref py attribute docutils literal">defects</code></a> attribute with a list of any
 problems it found in a message.  See the <a class="reference internal" href="email.errors.html#py:module:email.errors" title="email.errors: The exception classes used by the email package."><code class="xref py module docutils literal">email.errors</code></a> module for the
 list of defects that it can find.</p>
@@ -575,7 +575,7 @@ provides an API that can be used to parse a message when the complete contents
 of the message are available in a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or file.  The
 <a class="reference internal" href="email.parser.html#py:module:email.parser" title="email.parser: Parse flat text email messages to produce a message object structure."><code class="xref py module docutils literal">email.parser</code></a> module also provides <a class="reference internal" href="email.parser.html#py:class:email.parser.Parser"><code class="xref py class docutils literal">Parser</code></a> for parsing strings,
 and header-only parsers, <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesHeaderParser"><code class="xref py class docutils literal">BytesHeaderParser</code></a> and
-<a class="reference internal" href="email.parser.html#py:class:email.parser.HeaderParser"><code class="xref py class docutils literal">HeaderParser</code></a>, which can be used if you're only interested in the
+<a class="reference internal" href="email.parser.html#py:class:email.parser.HeaderParser"><code class="xref py class docutils literal">HeaderParser</code></a>, which can be used if you’re only interested in the
 headers of the message.  <a class="reference internal" href="email.parser.html#py:class:email.parser.BytesHeaderParser"><code class="xref py class docutils literal">BytesHeaderParser</code></a> and <a class="reference internal" href="email.parser.html#py:class:email.parser.HeaderParser"><code class="xref py class docutils literal">HeaderParser</code></a>
 can be much faster in these situations, since they do not attempt to parse the
 message body, instead setting the payload to the raw body.</p>
@@ -733,7 +733,7 @@ interpreted as with the <a class="reference internal" href="email.parser.html#py
 </div>
 </dd>
 </dl>
-<p>Here's an example of how you might use <a class="reference internal" href="email.parser.html#py:function:email.message_from_bytes"><code class="xref py function docutils literal">message_from_bytes</code></a> at an
+<p>Here’s an example of how you might use <a class="reference internal" href="email.parser.html#py:function:email.message_from_bytes"><code class="xref py function docutils literal">message_from_bytes</code></a> at an
 interactive Python prompt:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">email</span></span></span></span>
@@ -752,7 +752,7 @@ container message will return <code>True</code> for
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.is_multipart"><code class="xref py method docutils literal">is_multipart</code></a>, and
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.iter_parts"><code class="xref py method docutils literal">iter_parts</code></a> will yield a list of subparts.</p>
 </li>
-<li><p>Most messages with a content type of :mimetype:`message/*` (such as
+<li><p>Most messages with a content type of :mimetype:`message/\*` (such as
 :mimetype:`message/delivery-status` and :mimetype:`message/rfc822`) will also
 be parsed as container object containing a list payload of length 1.  Their
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.is_multipart"><code class="xref py method docutils literal">is_multipart</code></a> method will return <code>True</code>.

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -333,7 +333,7 @@ optionally in parentheses, the object is assigned to that target.</p>
 <li><p>Else:</p>
 <ul>
 <li><p>If the target list contains one target prefixed with an asterisk, called a
-"starred" target: The object must be an iterable with at least as many items
+“starred” target: The object must be an iterable with at least as many items
 as there are targets in the target list, minus one.  The first items of the
 iterable are assigned, from left to right, to the targets before the starred
 target.  The final items of the iterable are assigned to the targets after
@@ -396,14 +396,14 @@ or a mapping object (such as a dictionary).  Next, the subscript expression is
 evaluated.</p>
 <span id="index-10"></span>
 <p>If the primary is a mutable sequence object (such as a list), the subscript
-must yield an integer.  If it is negative, the sequence's length is added to
+must yield an integer.  If it is negative, the sequence’s length is added to
 it.  The resulting value must be a nonnegative integer less than the
-sequence's length, and the sequence is asked to assign the assigned object to
+sequence’s length, and the sequence is asked to assign the assigned object to
 its item with that index.  If the index is out of range, <a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is
 raised (assignment to a subscripted sequence cannot add new items to a list).</p>
 <span id="index-11"></span>
 <p>If the primary is a mapping object (such as a dictionary), the subscript must
-have a type compatible with the mapping's key type, and the mapping is then
+have a type compatible with the mapping’s key type, and the mapping is then
 asked to create a key/value pair which maps the subscript to the assigned
 object.  This can either replace an existing key/value pair with the same key
 value, or insert a new key/value pair (if no key with the same value existed).</p>
@@ -415,9 +415,9 @@ appropriate arguments.</p>
 evaluated.  It should yield a mutable sequence object (such as a list).  The
 assigned object should be a sequence object of the same type.  Next, the lower
 and upper bound expressions are evaluated, insofar they are present; defaults
-are zero and the sequence's length.  The bounds should evaluate to integers.
-If either bound is negative, the sequence's length is added to it.  The
-resulting bounds are clipped to lie between zero and the sequence's length,
+are zero and the sequence’s length.  The bounds should evaluate to integers.
+If either bound is negative, the sequence’s length is added to it.  The
+resulting bounds are clipped to lie between zero and the sequence’s length,
 inclusive.  Finally, the sequence object is asked to replace the slice with
 the items of the assigned sequence.  The length of the slice may be different
 from the length of the assigned sequence, thus changing the length of the
@@ -433,7 +433,7 @@ target sequence, if the target sequence allows it.</p>
    phase, causing less detailed error messages.</pre>
 </div>
 <p>Although the definition of assignment implies that overlaps between the
-left-hand side and the right-hand side are 'simultaneous' (for example <code>a, b =
+left-hand side and the right-hand side are ‘simultaneous’ (for example <code>a, b =
 b, a</code> swaps two variables), overlaps <em>within</em> the collection of assigned-to
 variables occur left-to-right, sometimes resulting in confusion.  For instance,
 the following program prints <code>[0, 2]</code>:</p>
@@ -498,7 +498,7 @@ statement, of a variable or attribute annotation and an optional assignment stat
                             : ["=" (`starred_expression` | `yield_expression`)]</pre>
 </div>
 <p>The difference from normal <a href="simple_stmts.html#assignment">Assignment statements</a> is that only a single target is allowed.</p>
-<p>The assignment target is considered "simple" if it consists of a single
+<p>The assignment target is considered “simple” if it consists of a single
 name that is not enclosed in parentheses.
 For simple assignment targets, if in class or module scope,
 the annotations are gathered in a lazily evaluated
@@ -672,13 +672,13 @@ generator function instead of a normal function.</p>
 </div>
 <p>If no expressions are present, :keyword:`raise` re-raises the
 exception that is currently being handled, which is also known as the <em>active exception</em>.
-If there isn't currently an active exception, a <a class="reference internal" href="../library/exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> exception is raised
+If there isn’t currently an active exception, a <a class="reference internal" href="../library/exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> exception is raised
 indicating that this is an error.</p>
 <p>Otherwise, :keyword:`raise` evaluates the first expression as the exception
 object.  It must be either a subclass or an instance of <a class="reference internal" href="../library/exceptions.html#py:exception:BaseException"><code class="xref py class docutils literal">BaseException</code></a>.
 If it is a class, the exception instance will be obtained when needed by
 instantiating the class with no arguments.</p>
-<p>The :dfn:`type` of the exception is the exception instance's class, the
+<p>The :dfn:`type` of the exception is the exception instance’s class, the
 :dfn:`value` is the instance itself.</p>
 <span id="index-25"></span>
 <p>A traceback object is normally created automatically when an exception is raised
@@ -721,7 +721,7 @@ RuntimeError: Something bad happened</pre></div>
 an exception is already being handled.  An exception may be handled
 when an :keyword:`except` or :keyword:`finally` clause, or a
 :keyword:`with` statement, is used.  The previous exception is then
-attached as the new exception's <a class="reference internal" href="../library/exceptions.html#py:attribute:BaseException.__context__"><code class="xref py attribute docutils literal">__context__</code></a> attribute:</p>
+attached as the new exception’s <a class="reference internal" href="../library/exceptions.html#py:attribute:BaseException.__context__"><code class="xref py attribute docutils literal">__context__</code></a> attribute:</p>
 <div class="highlight-pycon notranslate">
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; try:
@@ -837,7 +837,7 @@ which also describes the various types of packages and modules that can
 be imported, as well as all the hooks that can be used to customize
 the import system. Note that failures in this step may indicate either
 that the module could not be located, <em>or</em> that an error occurred while
-initializing the module, which includes execution of the module's code.</p>
+initializing the module, which includes execution of the module’s code.</p>
 <p>If the requested module is retrieved successfully, it will be made
 available in the local namespace in one of three ways:</p>
 <span id="index-32"></span>
@@ -846,7 +846,7 @@ available in the local namespace in one of three ways:</p>
 following :keyword:`!as` is bound directly to the imported module.</p>
 </li>
 <li><p>If no other name is specified, and the module being imported is a top
-level module, the module's name is bound in the local namespace as a
+level module, the module’s name is bound in the local namespace as a
 reference to the imported module</p>
 </li>
 <li><p>If the module being imported is <em>not</em> a top level module, then the name
@@ -897,12 +897,12 @@ where the :keyword:`import` statement occurs.</p>
   <dt id="py:attribute:module.__all__"><code class="sig-name">module.__all__</code></dt>
   <dd></dd>
 </dl>
-<p>The <em>public names</em> defined by a module are determined by checking the module's
+<p>The <em>public names</em> defined by a module are determined by checking the module’s
 namespace for a variable named <code>__all__</code>; if defined, it must be a sequence
 of strings which are names defined or imported by that module.  The names
 given in <code>__all__</code> are all considered public and are required to exist.  If
 <code>__all__</code> is not defined, the set of public names includes all names found
-in the module's namespace which do not begin with an underscore character
+in the module’s namespace which do not begin with an underscore character
 (<code>'_'</code>).  <code>__all__</code> should contain the entire public API. It is intended
 to avoid accidentally exporting items that are not part of the API (such as
 library modules which were imported and used within the module).</p>
@@ -985,7 +985,7 @@ future statement.</p>
 <p>Note that there is nothing special about the statement:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">__future__</span></span> </span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-invalid hl-illegal hl-name hl-python">as</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-invalid hl-illegal hl-stray hl-brace hl-square hl-python">]</span></span></pre></div>
-<p>That is not a future statement; it's an ordinary import statement with no
+<p>That is not a future statement; it’s an ordinary import statement with no
 special semantics or syntax restrictions.</p>
 <p>Code compiled by calls to the built-in functions <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> and <a class="reference internal" href="../library/functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>
 that occur in a module <code class="xref py module docutils literal">M</code> containing a future statement will, by default,
@@ -1025,9 +1025,9 @@ assigned to prior to its global declaration in the scope.</p>
 statement has no effect.
 However, variables must still not be used or
 assigned to prior to their :keyword:`!global` declaration.
-This requirement is relaxed in the interactive prompt (<a class="reference internal" href="../glossary.html#term-repl"><span class="xref std std-term">REPL</span></a>).</p>
+This requirement is relaxed in the interactive prompt (<a class="reference internal" href="../glossary.html#term-REPL"><span class="xref std std-term">REPL</span></a>).</p>
 <span id="index-39"></span>
-<p><strong>Programmer's note:</strong> :keyword:`global` is a directive to the parser.  It
+<p><strong>Programmer’s note:</strong> :keyword:`global` is a directive to the parser.  It
 applies only to code parsed at the same time as the :keyword:`!global` statement.
 In particular, a :keyword:`!global` statement contained in a string or code
 object supplied to the built-in <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> function does not affect the code
@@ -1061,7 +1061,7 @@ assigned to prior to its nonlocal declaration in the scope.</p>
 </dd>
 </dl>
 </div>
-<p><strong>Programmer's note:</strong> :keyword:`nonlocal` is a directive to the parser
+<p><strong>Programmer’s note:</strong> :keyword:`nonlocal` is a directive to the parser
 and applies only to code parsed along with it.  See the note for the
 :keyword:`global` statement.</p>
 <a id="type"></a>
@@ -1086,7 +1086,7 @@ of <a class="reference internal" href="../library/typing.html#py:class:typing.Ty
 mostly like a function, but with several small differences.</p>
 <p>The value of the
 type alias is evaluated in the annotation scope. It is not evaluated when the
-type alias is created, but only when the value is accessed through the type alias's
+type alias is created, but only when the value is accessed through the type alias’s
 <code class="xref py attribute docutils literal">__value__</code> attribute (see <a href="executionmodel.html#lazy-evaluation">Lazy evaluation</a>).
 This allows the type alias to refer to names that are not yet defined.</p>
 <p>Type aliases may be made generic by adding a <a href="compound_stmts.html#type-params">type parameter list</a>

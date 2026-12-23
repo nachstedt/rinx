@@ -269,6 +269,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -280,6 +285,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -327,14 +337,14 @@
       <a id="doc-role-example"></a>
 <h1 id="the-doc-role">The <code>:doc:</code> Role</h1>
 <p><code>:doc:</code> links a whole page by its document name — the path of its source
-file without the <code>.rst</code> — and shows the page's title.</p>
+file without the <code>.rst</code> — and shows the page’s title.</p>
 <h2 id="naming-a-document">Naming a document</h2>
 <ul>
 <li><p>Relative to this page, as a <code>.. toctree::</code> entry is:
 <a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a>, and into a subdirectory, <a class="reference internal" href="toctree/entry_forms.html"><span class="doc">Entry Forms</span></a>.</p>
 </li>
 <li><p>From the source root, with a leading <code>/</code> — which for a Bazel build is the
-workspace root, where every document's path starts, so this site's pages
+workspace root, where every document’s path starts, so this site’s pages
 are under <code>/examples</code>: <a class="reference internal" href="any_role.html"><span class="doc">The :any: Role</span></a>.</p>
 </li>
 <li><p>Spelled with its domain, as Sphinx also accepts it: <a class="reference internal" href="index.html"><span class="doc">Rinx Example Site</span></a>.</p>
@@ -345,7 +355,7 @@ are under <code>/examples</code>: <a class="reference internal" href="any_role.h
 </ul>
 <h2 id="the-link-text">The link text</h2>
 <ul>
-<li><p>A bare <code>:doc:</code> shows the target page's title: <a class="reference internal" href="math.html"><span class="doc">Math</span></a>.</p>
+<li><p>A bare <code>:doc:</code> shows the target page’s title: <a class="reference internal" href="math.html"><span class="doc">Math</span></a>.</p>
 </li>
 <li><p>An explicit title wins: <a class="reference internal" href="glossary.html"><span class="doc">the glossary page</span></a>.</p>
 </li>

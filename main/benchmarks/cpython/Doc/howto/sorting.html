@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -313,8 +313,8 @@ returns a new sorted list:</p>
 &gt;&gt;&gt; sorted([5, 2, 3, 1, 4])
 [1, 2, 3, 4, 5]</pre></div>
 <p>You can also use the <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a> method. It modifies the list
-in-place (and returns <code>None</code> to avoid confusion). Usually it's less convenient
-than <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a> - but if you don't need the original list, it's slightly
+in-place (and returns <code>None</code> to avoid confusion). Usually it’s less convenient
+than <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a> - but if you don’t need the original list, it’s slightly
 more efficient.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; a = [5, 2, 3, 1, 4]
@@ -332,7 +332,7 @@ lists. In contrast, the <a class="reference internal" href="../library/functions
 <a class="reference internal" href="../library/heapq.html#py:function:heapq.nlargest"><code class="xref py function docutils literal">heapq.nlargest</code></a> have a <em>key</em> parameter to specify a function (or
 other callable) to be called on each list element prior to making
 comparisons.</p>
-<p>For example, here's a case-insensitive string comparison using
+<p>For example, here’s a case-insensitive string comparison using
 <a class="reference internal" href="../library/stdtypes.html#py:method:str.casefold"><code class="xref py method docutils literal">str.casefold</code></a>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; sorted("This is a test string from Andrew".split(), key=str.casefold)
@@ -341,7 +341,7 @@ comparisons.</p>
 takes a single argument and returns a key to use for sorting purposes. This
 technique is fast because the key function is called exactly once for each
 input record.</p>
-<p>A common pattern is to sort complex objects using some of the object's indices
+<p>A common pattern is to sort complex objects using some of the object’s indices
 as keys. For example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; student_tuples = [
@@ -522,8 +522,8 @@ Here are some strategies that can help:</p>
 &gt;&gt;&gt; data = [3.3, float('nan'), 1.1, 2.2]
 &gt;&gt;&gt; sorted(filterfalse(isnan, data))
 [1.1, 2.2, 3.3]</pre></div>
-<p>This is needed because the <a href="https://en.wikipedia.org/wiki/IEEE_754">IEEE-754 standard</a> specifies that, "Every NaN
-shall compare unordered with everything, including itself."</p>
+<p>This is needed because the <a href="https://en.wikipedia.org/wiki/IEEE_754">IEEE-754 standard</a> specifies that, “Every NaN
+shall compare unordered with everything, including itself.”</p>
 <p>Likewise, <code>None</code> can be stripped from datasets as well:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; data = [3.3, None, 1.1, 2.2]
@@ -555,7 +555,7 @@ either <code>['a', 'b']</code> or <code>['b', 'a']</code>.</p>
 <ul>
 <li><p>For locale aware sorting, use <a class="reference internal" href="../library/locale.html#py:function:locale.strxfrm"><code class="xref py function docutils literal">locale.strxfrm</code></a> for a key function or
 <a class="reference internal" href="../library/locale.html#py:function:locale.strcoll"><code class="xref py function docutils literal">locale.strcoll</code></a> for a comparison function.  This is necessary
-because "alphabetical" sort orderings can vary across cultures even
+because “alphabetical” sort orderings can vary across cultures even
 if the underlying alphabet is the same.</p>
 </li>
 <li><p>The <em>reverse</em> parameter still maintains sort stability (so that records with

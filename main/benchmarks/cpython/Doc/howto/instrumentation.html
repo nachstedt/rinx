@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -294,8 +294,8 @@ domain-specific languages allowing a user to write scripts which:</p>
 <li><p>generate reports on the data</p>
 </li>
 </ul>
-<p>As of Python 3.6, CPython can be built with embedded "markers", also
-known as "probes", that can be observed by a DTrace or SystemTap script,
+<p>As of Python 3.6, CPython can be built with embedded “markers”, also
+known as “probes”, that can be observed by a DTrace or SystemTap script,
 making it easier to monitor what the CPython processes on a system are
 doing.</p>
 <div class="directive-error">
@@ -339,11 +339,11 @@ $ sudo dtrace -l -P python$!  # or: dtrace -l -m python3.6
 29570 python18035        python3.6          _PyEval_EvalFrameDefault line
 29571 python18035        python3.6                 maybe_dtrace_line line</pre></div>
 <p>On Linux, you can verify if the SystemTap static markers are present in
-the built binary by seeing if it contains a ".note.stapsdt" section.</p>
+the built binary by seeing if it contains a “.note.stapsdt” section.</p>
 <div class="highlight hl-code"><pre>
 $ readelf -S ./python | grep .note.stapsdt
 [30] .note.stapsdt        NOTE         0000000000000000 00308d78</pre></div>
-<p>If you've built Python as a shared library
+<p>If you’ve built Python as a shared library
 (with the <a class="reference internal" href="../using/configure.html#std:cmdoption:--enable-shared"><code class="xref std cmdoption docutils literal">--enable-shared</code></a> configure option), you
 need to look instead within the shared library.  For example:</p>
 <div class="highlight hl-code"><pre>
@@ -391,7 +391,7 @@ tracing hooks used by a SystemTap script.</p>
 <h2 id="static-dtrace-probes">Static DTrace probes</h2>
 <p>The following example DTrace script can be used to show the call/return
 hierarchy of a Python script, only tracing within the invocation of
-a function called "start". In other words, import-time function
+a function called “start”. In other words, import-time function
 invocations are not going to be listed:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
@@ -504,7 +504,7 @@ $ stap \
 </ul>
 <p>and the remainder indicates the call/return hierarchy as the script executes.</p>
 <p>For a <a class="reference internal" href="../using/configure.html#std:cmdoption:--enable-shared"><code class="xref std cmdoption docutils literal">--enable-shared</code></a> build of CPython, the markers are contained within the
-libpython shared library, and the probe's dotted path needs to reflect this. For
+libpython shared library, and the probe’s dotted path needs to reflect this. For
 example, this line from the above example:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
@@ -600,8 +600,8 @@ probe process("python").library("libpython3.6dm.so.1.0").mark("function__entry")
    .. versionadded:: 3.8</pre>
 </div>
 <h2 id="systemtap-tapsets">SystemTap Tapsets</h2>
-<p>The higher-level way to use the SystemTap integration is to use a "tapset":
-SystemTap's equivalent of a library, which hides some of the lower-level
+<p>The higher-level way to use the SystemTap integration is to use a “tapset”:
+SystemTap’s equivalent of a library, which hides some of the lower-level
 details of the static markers.</p>
 <p>Here is a tapset file, based on a non-shared build of CPython:</p>
 <div class="highlight-none notranslate">
@@ -625,7 +625,7 @@ probe python.function.return = process("python").mark("function__return")
     frameptr = $arg4
 }</pre></div>
 </div>
-<p>If this file is installed in SystemTap's tapset directory (e.g.
+<p>If this file is installed in SystemTap’s tapset directory (e.g.
 <code>/usr/share/systemtap/tapset</code>), then these additional probepoints become
 available:</p>
 <div class="directive-error">

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -442,7 +442,7 @@ deterministic, it is not suitable for all purposes, and is completely unsuitable
 for cryptographic purposes.</p>
 <p>The functions supplied by this module are actually bound methods of a hidden
 instance of the <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">random.Random</code></a> class.  You can instantiate your own
-instances of <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">Random</code></a> to get generators that don't share state.</p>
+instances of <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">Random</code></a> to get generators that don’t share state.</p>
 <p>Class <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">Random</code></a> can also be subclassed if you want to use a different
 basic generator of your own devising: see the documentation on that class for
 more details.</p>
@@ -457,8 +457,8 @@ security purposes.  For security or cryptographic uses, see the
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>M. Matsumoto and T. Nishimura, "Mersenne Twister: A 623-dimensionally
-equidistributed uniform pseudorandom number generator", ACM Transactions on
+<p>M. Matsumoto and T. Nishimura, “Mersenne Twister: A 623-dimensionally
+equidistributed uniform pseudorandom number generator”, ACM Transactions on
 Modeling and Computer Simulation Vol. 8, No. 1, January pp.3–30 1998.</p>
 <p><a href="https://code.activestate.com/recipes/576707-long-period-random-number-generator/">Complementary-Multiply-with-Carry recipe</a> for a compatible alternative
 random number generator with a long period and comparatively simple update
@@ -675,7 +675,7 @@ The result is an integer in the range <code>0 &lt;= X &lt;= n</code>.</p>
 </dl>
 <h2 id="real-valued-distributions">Real-valued distributions</h2>
 <p>The following functions generate specific real-valued distributions. Function
-parameters are named after the corresponding variables in the distribution's
+parameters are named after the corresponding variables in the distribution’s
 equation, as used in common mathematical practice; most of these equations can
 be found in any statistics text.</p>
 <dl class="py function">
@@ -710,7 +710,7 @@ between the bounds, giving a symmetric distribution.</p>
   <dt id="py:function:random.expovariate"><code class="sig-name">expovariate(lambd = 1.0)</code></dt>
   <dd><p>Exponential distribution.  <em>lambd</em> is 1.0 divided by the desired
 mean.  It should be nonzero.  (The parameter would be called
-"lambda", but that is a reserved word in Python.)  Returned values
+“lambda”, but that is a reserved word in Python.)  Returned values
 range from 0 to positive infinity if <em>lambd</em> is positive, and from
 negative infinity to 0 if <em>lambd</em> is negative.</p>
 <div class="versionchanged">
@@ -723,18 +723,13 @@ negative infinity to 0 if <em>lambd</em> is negative.</p>
   <dt id="py:function:random.gammavariate"><code class="sig-name">gammavariate(alpha, beta)</code></dt>
   <dd><p>Gamma distribution.  (<em>Not</em> the gamma function!)  The shape and
 scale parameters, <em>alpha</em> and <em>beta</em>, must have positive values.
-(Calling conventions vary and some sources define 'beta'
+(Calling conventions vary and some sources define ‘beta’
 as the inverse of the scale).</p>
 <p>The probability distribution function is:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">alpha</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">math</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exp</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">beta</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<blockquote>
-<dl>
-<dt>pdf(x) =  ————————————–</dt>
-<dd><p>math.gamma(alpha) * beta ** alpha</p>
-</dd>
-</dl>
-</blockquote>
+<span class="hl-source hl-python">          <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">alpha</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">math</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exp</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">beta</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pdf</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span>  <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span></span>
+<span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">math</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">gamma</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">alpha</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">beta</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">alpha</span></span></span></pre></div>
 </dd>
 </dl>
 <dl class="py function">
@@ -758,7 +753,7 @@ slower, but thread-safe <a class="reference internal" href="random.html#py:funct
 <dl class="py function">
   <dt id="py:function:random.lognormvariate"><code class="sig-name">lognormvariate(mu, sigma)</code></dt>
   <dd><p>Log normal distribution.  If you take the natural logarithm of this
-distribution, you'll get a normal distribution with mean <em>mu</em> and standard
+distribution, you’ll get a normal distribution with mean <em>mu</em> and standard
 deviation <em>sigma</em>.  <em>mu</em> can have any value, and <em>sigma</em> must be greater than
 zero.</p>
 </dd>
@@ -857,13 +852,13 @@ The <a href="#" class="broken-link"><code class="xref py method docutils literal
 <p>Sometimes it is useful to be able to reproduce the sequences given by a
 pseudo-random number generator.  By reusing a seed value, the same sequence should be
 reproducible from run to run as long as multiple threads are not running.</p>
-<p>Most of the random module's algorithms and seeding functions are subject to
+<p>Most of the random module’s algorithms and seeding functions are subject to
 change across Python versions, but two aspects are guaranteed not to change:</p>
 <ul>
 <li><p>If a new seeding method is added, then a backward compatible seeder will be
 offered.</p>
 </li>
-<li><p>The generator's <a class="reference internal" href="random.html#py:method:random.Random.random"><code class="xref py method docutils literal">random</code></a> method will continue to produce the same
+<li><p>The generator’s <a class="reference internal" href="random.html#py:method:random.Random.random"><code class="xref py method docutils literal">random</code></a> method will continue to produce the same
 sequence when the compatible seeder is given the same seed.</p>
 </li>
 </ul>
@@ -1050,7 +1045,7 @@ from the combinatoric iterators in the <a class="reference internal" href="itert
 <em>0.0 ≤ x &lt; 1.0</em>.  All such numbers are evenly spaced and are exactly
 representable as Python floats.  However, many other representable
 floats in that interval are not possible selections.  For example,
-<code>0.05954861408025609</code> isn't an integer multiple of 2⁻⁵³.</p>
+<code>0.05954861408025609</code> isn’t an integer multiple of 2⁻⁵³.</p>
 <p>The following recipe takes a different approach.  All floats in the
 interval are possible selections.  The mantissa comes from a uniform
 distribution of integers in the range <em>2⁵² ≤ mantissa &lt; 2⁵³</em>.  The

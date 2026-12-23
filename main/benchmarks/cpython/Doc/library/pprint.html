@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -426,14 +426,14 @@
 </div>
 <p><strong>Source code:</strong> :source:`Lib/pprint.py`</p>
 <hr />
-<p>The <a class="reference internal" href="pprint.html#py:module:pprint" title="pprint: Data pretty printer."><code class="xref py module docutils literal">pprint</code></a> module provides a capability to "pretty-print" arbitrary
+<p>The <a class="reference internal" href="pprint.html#py:module:pprint" title="pprint: Data pretty printer."><code class="xref py module docutils literal">pprint</code></a> module provides a capability to “pretty-print” arbitrary
 Python data structures in a form which can be used as input to the interpreter.
 If the formatted structures include objects which are not fundamental Python
 types, the representation may not be loadable.  This may be the case if objects
 such as files, sockets or classes are included, as well as many other
 objects which are not representable as Python literals.</p>
 <p>The formatted representation keeps objects on a single line if it can, and
-breaks them onto multiple lines if they don't fit within the allowed width,
+breaks them onto multiple lines if they don’t fit within the allowed width,
 adjustable by the <em>width</em> parameter defaulting to 80 characters.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -518,7 +518,7 @@ otherwise underscores are not displayed (the default).</p>
 <dl class="py function">
   <dt id="py:function:pprint.pprint"><code class="sig-name">pprint(object, stream=None, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
   <dd><p>Alias for <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a> with <em>sort_dicts</em> set to <code>True</code> by default,
-which would automatically sort the dictionaries' keys,
+which would automatically sort the dictionaries’ keys,
 you might want to use <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a> instead where it is <code>False</code> by default.</p>
 </dd>
 </dl>
@@ -533,7 +533,7 @@ and their meanings are as described in the documentation above.</p>
 <dl class="py function">
   <dt id="py:function:pprint.isreadable"><code class="sig-name">isreadable(object)</code></dt>
   <dd><span id="index-0"></span>
-<p>Determine if the formatted representation of <em>object</em> is "readable", or can be
+<p>Determine if the formatted representation of <em>object</em> is “readable”, or can be
 used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>.  This always returns <code>False</code>
 for recursive objects.</p>
 <blockquote>
@@ -626,12 +626,12 @@ followed by a newline.</p>
 </dl>
 <p>The following methods provide the implementations for the corresponding
 functions of the same names.  Using these methods on an instance is slightly
-more efficient since new <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> objects don't need to be
+more efficient since new <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> objects don’t need to be
 created.</p>
 <dl class="py method">
   <dt id="py:method:pprint.PrettyPrinter.isreadable"><code class="sig-name">PrettyPrinter.isreadable(object)</code></dt>
   <dd><span id="index-2"></span>
-<p>Determine if the formatted representation of the object is "readable," or can be
+<p>Determine if the formatted representation of the object is “readable,” or can be
 used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>.  Note that this returns
 <code>False</code> for recursive objects.  If the <em>depth</em> parameter of the
 <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> is set and the object is deeper than allowed, this
@@ -666,7 +666,7 @@ should be passed a value less than that of the current call.</p>
 <a id="pprint-example"></a>
 <h2 id="example">Example</h2>
 <p>To demonstrate several uses of the <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a> function and its parameters,
-let's fetch information about a project from <a href="https://pypi.org">PyPI</a>:</p>
+let’s fetch information about a project from <a href="https://pypi.org">PyPI</a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">json</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pprint</span></span></span></span>

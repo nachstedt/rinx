@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -243,15 +243,15 @@ handlers and/or cleanup code for a group of statements, while the
 finalization code around a block of code.  Function and class definitions are
 also syntactically compound statements.</p>
 <span id="index-1"></span>
-<p>A compound statement consists of one or more 'clauses.'  A clause consists of a
-header and a 'suite.'  The clause headers of a particular compound statement are
+<p>A compound statement consists of one or more ‘clauses.’  A clause consists of a
+header and a ‘suite.’  The clause headers of a particular compound statement are
 all at the same indentation level. Each clause header begins with a uniquely
 identifying keyword and ends with a colon.  A suite is a group of statements
 controlled by a clause.  A suite can be one or more semicolon-separated simple
-statements on the same line as the header, following the header's colon, or it
+statements on the same line as the header, following the header’s colon, or it
 can be one or more indented statements on subsequent lines.  Only the latter
 form of a suite can contain nested compound statements; the following is illegal,
-mostly because it wouldn't be clear to which :keyword:`if` clause a following
+mostly because it wouldn’t be clear to which :keyword:`if` clause a following
 :keyword:`else` clause would belong:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test1</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span> <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test2</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -283,7 +283,7 @@ executed:</p>
 <p>Note that statements always end in a <code>NEWLINE</code> possibly followed by a
 <code>DEDENT</code>.  Also note that optional continuation clauses always begin with a
 keyword that cannot start a statement, thus there are no ambiguities (the
-'dangling :keyword:`else`' problem is solved in Python by requiring nested
+‘dangling :keyword:`else`’ problem is solved in Python by requiring nested
 :keyword:`if` statements to be indented).</p>
 <p>The formatting of the grammar rules in the following sections places each clause
 on a separate line for clarity.</p>
@@ -322,7 +322,7 @@ suite of the :keyword:`!else` clause, if present, is executed and the loop
 terminates.</p>
 <span id="index-5"></span>
 <p>A :keyword:`break` statement executed in the first suite terminates the loop
-without executing the :keyword:`!else` clause's suite.  A :keyword:`continue`
+without executing the :keyword:`!else` clause’s suite.  A :keyword:`continue`
 statement executed in the first suite skips the rest of the suite and goes back
 to testing the expression.</p>
 <a id="for"></a>
@@ -346,7 +346,7 @@ the suite in the :keyword:`!else` clause,
 if present, is executed, and the loop terminates.</p>
 <span id="index-7"></span>
 <p>A :keyword:`break` statement executed in the first suite terminates the loop
-without executing the :keyword:`!else` clause's suite.  A :keyword:`continue`
+without executing the :keyword:`!else` clause’s suite.  A :keyword:`continue`
 statement executed in the first suite skips the rest of the suite and continues
 with the next item, or with the :keyword:`!else` clause if there is no next
 item.</p>
@@ -424,7 +424,7 @@ as if the entire :keyword:`try` statement raised the exception).</p>
 <p>When a matching :keyword:`!except` clause is found,
 the exception is assigned to the target
 specified after the :keyword:`!as` keyword in that :keyword:`!except` clause,
-if present, and the :keyword:`!except` clause's suite is executed.
+if present, and the :keyword:`!except` clause’s suite is executed.
 All :keyword:`!except` clauses must have an executable block.
 When the end of this block is reached, execution continues
 normally after the entire :keyword:`try` statement.
@@ -449,7 +449,7 @@ Exceptions are cleared because with the
 traceback attached to them, they form a reference cycle with the stack frame,
 keeping all locals in that frame alive until the next garbage collection occurs.</p>
 <span id="index-11"></span>
-<p>Before an :keyword:`!except` clause's suite is executed,
+<p>Before an :keyword:`!except` clause’s suite is executed,
 the exception is stored in the <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> module, where it can be accessed
 from within the body of the :keyword:`!except` clause by calling
 <a class="reference internal" href="../library/sys.html#py:function:sys.exception"><code class="xref py function docutils literal">sys.exception</code></a>. When leaving an exception handler, the exception
@@ -473,7 +473,7 @@ stored in the <a class="reference internal" href="../library/sys.html#py:module:
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exception</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">None</span></span></pre></div>
 <span id="index-12"></span>
-<a id="except_star"></a>
+<a id="except-star"></a>
 <h3 id="keyword-except-clause-1"><span class="section-number">8.4.2. </span>:keyword:`!except*` clause</h3>
 <p>The :keyword:`!except*` clause(s) specify one or more handlers for groups of
 exceptions (<a class="reference internal" href="../library/exceptions.html#py:exception:BaseExceptionGroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a> instances). A :keyword:`try` statement
@@ -529,7 +529,7 @@ type of the target <code>e</code> is consistently <a class="reference internal" 
 <p>:keyword:`break`, :keyword:`continue` and :keyword:`return`
 cannot appear in an :keyword:`!except*` clause.</p>
 <span id="index-13"></span>
-<a id="except_else"></a>
+<a id="except-else"></a>
 <h3 id="keyword-else-clause"><span class="section-number">8.4.3. </span>:keyword:`!else` clause</h3>
 <p>The optional :keyword:`!else` clause is executed if the control flow leaves the
 :keyword:`try` suite, no exception was raised, and no :keyword:`return`,
@@ -539,7 +539,7 @@ clauses.</p>
 <span id="index-14"></span>
 <a id="finally"></a>
 <h3 id="keyword-finally-clause"><span class="section-number">8.4.4. </span>:keyword:`!finally` clause</h3>
-<p>If :keyword:`!finally` is present, it specifies a 'cleanup' handler.  The
+<p>If :keyword:`!finally` is present, it specifies a ‘cleanup’ handler.  The
 :keyword:`try` clause is executed, including any :keyword:`except`
 and :keyword:`else &lt;except_else&gt;` clauses.
 If an exception occurs in any of the clauses and is not handled,
@@ -564,11 +564,11 @@ the :keyword:`!finally` clause.</p>
 <span id="index-15"></span>
 <p>When a :keyword:`return`, :keyword:`break` or :keyword:`continue` statement is
 executed in the :keyword:`try` suite of a :keyword:`!try`…:keyword:`!finally`
-statement, the :keyword:`!finally` clause is also executed 'on the way out.'</p>
+statement, the :keyword:`!finally` clause is also executed ‘on the way out.’</p>
 <p>The return value of a function is determined by the last :keyword:`return`
 statement executed.  Since the :keyword:`!finally` clause always executes, a
 :keyword:`!return` statement executed in the :keyword:`!finally` clause will
-always be the last one executed. The following function returns 'finally'.</p>
+always be the last one executed. The following function returns ‘finally’.</p>
 <div class="highlight-python3 notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">foo</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -603,16 +603,16 @@ usage patterns to be encapsulated for convenient reuse.</p>
    with_stmt_contents: `with_item` ("," `with_item`)*
    with_item: `expression` ["as" `target`]</pre>
 </div>
-<p>The execution of the :keyword:`with` statement with one "item" proceeds as follows:</p>
+<p>The execution of the :keyword:`with` statement with one “item” proceeds as follows:</p>
 <ol class="arabic period">
 <li><p>The context expression (the expression given in the
 :token:`~python-grammar:with_item`) is evaluated to obtain a context manager.</p>
 </li>
-<li><p>The context manager's <a class="reference internal" href="datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> is loaded for later use.</p>
+<li><p>The context manager’s <a class="reference internal" href="datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> is loaded for later use.</p>
 </li>
-<li><p>The context manager's <a class="reference internal" href="datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> is loaded for later use.</p>
+<li><p>The context manager’s <a class="reference internal" href="datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> is loaded for later use.</p>
 </li>
-<li><p>The context manager's <a class="reference internal" href="datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method is invoked.</p>
+<li><p>The context manager’s <a class="reference internal" href="datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method is invoked.</p>
 </li>
 <li><p>If a target was included in the :keyword:`with` statement, the return value
 from <a class="reference internal" href="datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> is assigned to it.</p>
@@ -627,7 +627,7 @@ be. See step 7 below.</p>
 </li>
 <li><p>The suite is executed.</p>
 </li>
-<li><p>The context manager's <a class="reference internal" href="datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method is invoked.  If an exception
+<li><p>The context manager’s <a class="reference internal" href="datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method is invoked.  If an exception
 caused the suite to be exited, its type, value, and traceback are passed as
 arguments to <a class="reference internal" href="datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a>. Otherwise, three <a class="reference internal" href="../library/constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> arguments are
 supplied.</p>
@@ -691,7 +691,7 @@ the items are surrounded by parentheses. For example:</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-37"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a> - The "with" statement</dt>
+<dt><span class="target" id="index-37"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a> - The “with” statement</dt>
 <dd><p>The specification, background, and examples for the Python :keyword:`with`
 statement.</p>
 </dd>
@@ -739,7 +739,7 @@ further discussed below.</p>
 </ul>
 </div>
 <h3 id="overview"><span class="section-number">8.6.1. </span>Overview</h3>
-<p>Here's an overview of the logical flow of a match statement:</p>
+<p>Here’s an overview of the logical flow of a match statement:</p>
 <ol class="arabic period">
 <li><p>The subject expression <code>subject_expr</code> is evaluated and a resulting subject
 value obtained. If the subject expression contains a comma, a tuple is
@@ -831,10 +831,10 @@ bubbles up.</p>
 </ol>
 <p>Guards are allowed to have side effects as they are expressions.  Guard
 evaluation must proceed from the first to the last case block, one at a time,
-skipping case blocks whose pattern(s) don't all succeed. (I.e.,
+skipping case blocks whose pattern(s) don’t all succeed. (I.e.,
 guard evaluation must happen in order.) Guard evaluation must stop once a case
 block is selected.</p>
-<a id="irrefutable_case"></a>
+<a id="irrefutable-case"></a>
 <h3 id="irrefutable-case-blocks"><span class="section-number">8.6.3. </span>Irrefutable Case Blocks</h3>
 <span id="index-19"></span>
 <p>An irrefutable case block is a match-all case block.  A match statement may have
@@ -882,7 +882,7 @@ irrefutable:</p>
                  : | `mapping_pattern`
                  : | `class_pattern`</pre>
 </div>
-<p>The descriptions below will include a description "in simple terms" of what a pattern
+<p>The descriptions below will include a description “in simple terms” of what a pattern
 does for illustration purposes (credits to Raymond Hettinger for a document that
 inspired most of the descriptions). Note that these descriptions are purely for
 illustration purposes and <strong>may not</strong> reflect
@@ -895,7 +895,7 @@ bars <code>|</code>.  Syntax:</p>
 <pre class="directive-error-source">.. productionlist:: python-grammar
    or_pattern: "|".`closed_pattern`+</pre>
 </div>
-<p>Only the final subpattern may be <a href="compound_stmts.html#irrefutable_case">irrefutable</a>, and each
+<p>Only the final subpattern may be <a href="compound_stmts.html#irrefutable-case">irrefutable</a>, and each
 subpattern must bind the same set of names to avoid ambiguity.</p>
 <p>An OR pattern matches each of its subpatterns in turn to the subject value,
 until one succeeds.  The OR pattern is then considered successful.  Otherwise,
@@ -955,7 +955,7 @@ expresses). It is instead treated as a
 <p>Capture patterns always succeed.  The binding follows scoping rules
 established by the assignment expression operator in <span class="target" id="index-40"></span><a class="pep reference external" href="https://peps.python.org/pep-0572/"><strong>PEP 572</strong></a>; the
 name becomes a local variable in the closest containing function scope unless
-there's an applicable :keyword:`global` or :keyword:`nonlocal` statement.</p>
+there’s an applicable :keyword:`global` or :keyword:`nonlocal` statement.</p>
 <p>In simple terms <code>NAME</code> will always succeed and it will set <code>NAME = &lt;subject&gt;</code>.</p>
 <h4 id="wildcard-patterns"><span class="section-number">8.6.4.5. </span>Wildcard Patterns</h4>
 <p>A wildcard pattern always succeeds (matches anything)
@@ -980,7 +980,7 @@ Syntax:</p>
    name_or_attr: `attr` | NAME</pre>
 </div>
 <p>The dotted name in the pattern is looked up using standard Python
-<a href="executionmodel.html#resolve_names">name resolution rules</a>.  The pattern succeeds if the
+<a href="executionmodel.html#resolve-names">name resolution rules</a>.  The pattern succeeds if the
 value found compares equal to the subject value (using the <code>==</code> equality
 operator).</p>
 <p>In simple terms <code>NAME1.NAME2</code> will succeed only if <code>&lt;subject&gt; == NAME1.NAME2</code></p>
@@ -1123,7 +1123,7 @@ values; or a <a class="reference internal" href="../library/exceptions.html#py:e
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Key-value pairs are matched using the two-argument form of the mapping
-subject's <code>get()</code> method.  Matched key-value pairs must already be present
+subject’s <code>get()</code> method.  Matched key-value pairs must already be present
 in the mapping, and not created on-the-fly via <a class="reference internal" href="datamodel.html#py:method:object.__missing__"><code class="xref py method docutils literal">__missing__</code></a>
 or <a class="reference internal" href="datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a>.</p>
 </div>
@@ -1179,7 +1179,7 @@ exception bubbles up.</p>
 <li><p>If this raises <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>, the class pattern has failed.</p>
 </li>
 <li><p>Else, the subpattern associated with the keyword pattern is matched
-against the subject's attribute value.  If this fails, the class
+against the subject’s attribute value.  If this fails, the class
 pattern fails; if this succeeds, the match proceeds to the next keyword.</p>
 </li>
 </ul>
@@ -1331,9 +1331,9 @@ are applied in nested fashion. For example, the following code</p>
 much more restrictive; see <span class="target" id="index-43"></span><a class="pep reference external" href="https://peps.python.org/pep-0614/"><strong>PEP 614</strong></a> for details.</p>
 </div>
 <p>A list of <a href="compound_stmts.html#type-params">type parameters</a> may be given in square brackets
-between the function's name and the opening parenthesis for its parameter list.
+between the function’s name and the opening parenthesis for its parameter list.
 This indicates to static type checkers that the function is generic. At runtime,
-the type parameters can be retrieved from the function's
+the type parameters can be retrieved from the function’s
 <a class="reference internal" href="datamodel.html#py:attribute:function.__type_params__"><code class="xref py attribute docutils literal">__type_params__</code></a>
 attribute. See <a href="compound_stmts.html#generic-functions">Generic functions</a> for more.</p>
 <div class="versionchanged">
@@ -1342,15 +1342,15 @@ attribute. See <a href="compound_stmts.html#generic-functions">Generic functions
 </div>
 <span id="index-24"></span>
 <p>When one or more <a class="reference internal" href="../glossary.html#term-parameter"><span class="xref std std-term">parameters</span></a> have the form <em>parameter</em> <code>=</code>
-<em>expression</em>, the function is said to have "default parameter values."  For a
+<em>expression</em>, the function is said to have “default parameter values.”  For a
 parameter with a default value, the corresponding <a class="reference internal" href="../glossary.html#term-argument"><span class="xref std std-term">argument</span></a> may be
 omitted from a call, in which
-case the parameter's default value is substituted.  If a parameter has a default
-value, all following parameters up until the "<code>*</code>" must also have a default
+case the parameter’s default value is substituted.  If a parameter has a default
+value, all following parameters up until the “<code>*</code>” must also have a default
 value — this is a syntactic restriction that is not expressed by the grammar.</p>
 <p><strong>Default parameter values are evaluated from left to right when the function
 definition is executed.</strong> This means that the expression is evaluated once, when
-the function is defined, and that the same "pre-computed" value is used for each
+the function is defined, and that the same “pre-computed” value is used for each
 call.  This is especially important to understand when a default parameter value is a
 mutable object, such as a list or a dictionary: if the function modifies the
 object (e.g. by appending an item to a list), the default parameter value is in effect
@@ -1367,13 +1367,13 @@ e.g.:</p>
 <p>Function call semantics are described in more detail in section <a href="expressions.html#calls">Calls</a>. A
 function call always assigns values to all parameters mentioned in the parameter
 list, either from positional arguments, from keyword arguments, or from default
-values.  If the form "<code>*identifier</code>" is present, it is initialized to a tuple
+values.  If the form “<code>*identifier</code>” is present, it is initialized to a tuple
 receiving any excess positional parameters, defaulting to the empty tuple.
-If the form "<code>**identifier</code>" is present, it is initialized to a new
+If the form “<code>**identifier</code>” is present, it is initialized to a new
 ordered mapping receiving any excess keyword arguments, defaulting to a
-new empty mapping of the same type.  Parameters after "<code>*</code>" or
-"<code>*identifier</code>" are keyword-only parameters and may only be passed
-by keyword arguments.  Parameters before "<code>/</code>" are positional-only parameters
+new empty mapping of the same type.  Parameters after “<code>*</code>” or
+“<code>*identifier</code>” are keyword-only parameters and may only be passed
+by keyword arguments.  Parameters before “<code>/</code>” are positional-only parameters
 and may only be passed by positional arguments.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -1381,27 +1381,27 @@ and may only be passed by positional arguments.</p>
 parameters. See <span class="target" id="index-44"></span><a class="pep reference external" href="https://peps.python.org/pep-0570/"><strong>PEP 570</strong></a> for details.</p>
 </div>
 <span id="index-26"></span>
-<p>Parameters may have an <a class="reference internal" href="../glossary.html#term-function-annotation"><span class="xref std std-term">annotation</span></a> of the form "<code>: expression</code>"
+<p>Parameters may have an <a class="reference internal" href="../glossary.html#term-function-annotation"><span class="xref std std-term">annotation</span></a> of the form “<code>: expression</code>”
 following the parameter name.  Any parameter may have an annotation, even those of the form
 <code>*identifier</code> or <code>**identifier</code>. (As a special case, parameters of the form
-<code>*identifier</code> may have an annotation "<code>: *expression</code>".) Functions may have "return" annotation of
-the form "<code>-&gt; expression</code>" after the parameter list.  These annotations can be
+<code>*identifier</code> may have an annotation “<code>: *expression</code>”.) Functions may have “return” annotation of
+the form “<code>-&gt; expression</code>” after the parameter list.  These annotations can be
 any valid Python expression.  The presence of annotations does not change the
 semantics of a function. See <a href="compound_stmts.html#annotations">Annotations</a> for more information on annotations.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p>Parameters of the form "<code>*identifier</code>" may have an annotation
-"<code>: *expression</code>". See <span class="target" id="index-45"></span><a class="pep reference external" href="https://peps.python.org/pep-0646/"><strong>PEP 646</strong></a>.</p>
+<p>Parameters of the form “<code>*identifier</code>” may have an annotation
+“<code>: *expression</code>”. See <span class="target" id="index-45"></span><a class="pep reference external" href="https://peps.python.org/pep-0646/"><strong>PEP 646</strong></a>.</p>
 </div>
 <span id="index-27"></span>
 <p>It is also possible to create anonymous functions (functions not bound to a
 name), for immediate use in expressions.  This uses lambda expressions, described in
 section <a href="expressions.html#lambda">Lambdas</a>.  Note that the lambda expression is merely a shorthand for a
-simplified function definition; a function defined in a ":keyword:`def`"
+simplified function definition; a function defined in a “:keyword:`def`”
 statement can be passed around or assigned to another name just like a function
-defined by a lambda expression.  The ":keyword:`!def`" form is actually more powerful
+defined by a lambda expression.  The “:keyword:`!def`” form is actually more powerful
 since it allows the execution of multiple statements and annotations.</p>
-<p><strong>Programmer's note:</strong> Functions are first-class objects.  A "<code>def</code>" statement
+<p><strong>Programmer’s note:</strong> Functions are first-class objects.  A “<code>def</code>” statement
 executed inside a function definition defines a local function that can be
 returned or passed around.  Free variables used in the nested function can
 access the local variables of the function containing the def.  See section
@@ -1452,16 +1452,16 @@ base class <a class="reference internal" href="../library/functions.html#py:clas
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">object</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>The class's suite is then executed in a new execution frame (see <a href="executionmodel.html#naming">Naming and binding</a>),
+<p>The class’s suite is then executed in a new execution frame (see <a href="executionmodel.html#naming">Naming and binding</a>),
 using a newly created local namespace and the original global namespace.
-(Usually, the suite contains mostly function definitions.)  When the class's
+(Usually, the suite contains mostly function definitions.)  When the class’s
 suite finishes execution, its execution frame is discarded but its local
 namespace is saved. [#]_ A class object is then created using the inheritance
 list for the base classes and the saved local namespace for the attribute
 dictionary.  The class name is bound to this class object in the original local
 namespace.</p>
 <p>The order in which attributes are defined in the class body is preserved
-in the new class's <a class="reference internal" href="datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.  Note that this is reliable only right
+in the new class’s <a class="reference internal" href="datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.  Note that this is reliable only right
 after the class is created and only for classes that were defined using
 the definition syntax.</p>
 <p>Class creation can be customized heavily using <a href="datamodel.html#metaclasses">metaclasses</a>.</p>
@@ -1484,18 +1484,18 @@ decorators.  The result is then bound to the class name.</p>
 much more restrictive; see <span class="target" id="index-52"></span><a class="pep reference external" href="https://peps.python.org/pep-0614/"><strong>PEP 614</strong></a> for details.</p>
 </div>
 <p>A list of <a href="compound_stmts.html#type-params">type parameters</a> may be given in square brackets
-immediately after the class's name.
+immediately after the class’s name.
 This indicates to static type checkers that the class is generic. At runtime,
-the type parameters can be retrieved from the class's
+the type parameters can be retrieved from the class’s
 <a class="reference internal" href="datamodel.html#py:attribute:type.__type_params__"><code class="xref py attribute docutils literal">__type_params__</code></a> attribute. See <a href="compound_stmts.html#generic-classes">Generic classes</a> for more.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>Type parameter lists are new in Python 3.12.</p>
 </div>
-<p><strong>Programmer's note:</strong> Variables defined in the class definition are class
+<p><strong>Programmer’s note:</strong> Variables defined in the class definition are class
 attributes; they are shared by instances.  Instance attributes can be set in a
 method with <code>self.name = value</code>.  Both class and instance attributes are
-accessible through the notation "<code>self.name</code>", and an instance attribute hides
+accessible through the notation “<code>self.name</code>”, and an instance attribute hides
 a class attribute with the same name when accessed in this way.  Class
 attributes can be used as defaults for instance attributes, but using mutable
 values there can lead to unexpected results.  <a href="datamodel.html#descriptors">Descriptors</a>
@@ -1520,7 +1520,7 @@ were introduced in <span class="target" id="index-55"></span><a class="pep refer
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
 <span id="index-30"></span>
-<a id="async def"></a>
+<a id="async-def"></a>
 <h3 id="coroutine-function-definition"><span class="section-number">8.9.1. </span>Coroutine function definition</h3>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'productionlist'</p>
@@ -1547,7 +1547,7 @@ of a coroutine function.</p>
 treated as such inside the body of a coroutine function.</p>
 </div>
 <span id="index-32"></span>
-<a id="async for"></a>
+<a id="async-for"></a>
 <h3 id="the-keyword-async-for-statement"><span class="section-number">8.9.2. </span>The :keyword:`!async for` statement</h3>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'productionlist'</p>
@@ -1584,7 +1584,7 @@ iterables.</p>
 <p>It is a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> to use an <code>async for</code> statement outside the
 body of a coroutine function.</p>
 <span id="index-33"></span>
-<a id="async with"></a>
+<a id="async-with"></a>
 <h3 id="the-keyword-async-with-statement"><span class="section-number">8.9.3. </span>The :keyword:`!async with` statement</h3>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'productionlist'</p>
@@ -1646,7 +1646,7 @@ and added supporting syntax.</p>
    typevartuple: "*" `identifier` ("=" `expression`)?
    paramspec: "**" `identifier` ("=" `expression`)?</pre>
 </div>
-<p><a href="compound_stmts.html#def">Functions</a> (including <a href="compound_stmts.html#async def">coroutines</a>),
+<p><a href="compound_stmts.html#def">Functions</a> (including <a href="compound_stmts.html#async-def">coroutines</a>),
 <a href="compound_stmts.html#class">classes</a> and <a href="simple_stmts.html#type">type aliases</a> may
 contain a type parameter list:</p>
 <div class="highlight hl-code"><pre>
@@ -1710,7 +1710,7 @@ or constraints.</p>
 when the type parameter is not explicitly provided. This is added by appending
 a single equals sign (<code>=</code>) followed by an expression. Like the bounds and
 constraints of type variables, the default value is not evaluated when the
-object is created, but only when the type parameter's <code>__default__</code> attribute
+object is created, but only when the type parameter’s <code>__default__</code> attribute
 is accessed. To this end, the default value is evaluated in a separate
 <a href="executionmodel.html#annotation-scopes">annotation scope</a>. If no default value is specified
 for a type parameter, the <code>__default__</code> attribute is set to the special
@@ -1749,7 +1749,7 @@ other liberty is taken in the translation: the syntax does not go through
 attribute access on the <a class="reference internal" href="../library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> module, but creates an instance of
 <a href="#" class="broken-link"><code class="xref py data docutils literal">typing.TypeVar</code></a> directly.)</p>
 <p>The annotations of generic functions are evaluated within the annotation scope
-used for declaring the type parameters, but the function's defaults and
+used for declaring the type parameters, but the function’s defaults and
 decorators are not.</p>
 <p>The following example illustrates the scoping rules for these cases,
 as well as for additional flavors of type parameters:</p>

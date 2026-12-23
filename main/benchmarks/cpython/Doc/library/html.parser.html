@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -418,7 +418,7 @@ parsing text files formatted in HTML (HyperText Mark-up Language) and XHTML.</p>
 references (except the ones in elements like <code>script</code> and <code>style</code>) are
 automatically converted to the corresponding Unicode characters.</p>
 <p>If <em>scripting</em> is false (the default), the content of the <code>noscript</code>
-element is parsed normally; if it's true, it's returned as is without
+element is parsed normally; if it’s true, it’s returned as is without
 being parsed.</p>
 <p>An <a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> instance is fed HTML data and calls handler methods
 when start tags, end tags, text, comments, and other markup elements are
@@ -505,8 +505,8 @@ instantiation time.</p>
 <dl class="py method">
   <dt id="py:method:html.parser.HTMLParser.get_starttag_text"><code class="sig-name">HTMLParser.get_starttag_text()</code></dt>
   <dd><p>Return the text of the most recently opened start tag.  This should not normally
-be needed for structured processing, but may be useful in dealing with HTML "as
-deployed" or for re-generating input with minimal changes (whitespace between
+be needed for structured processing, but may be useful in dealing with HTML “as
+deployed” or for re-generating input with minimal changes (whitespace between
 attributes can be preserved, etc.).</p>
 </dd>
 </dl>
@@ -518,7 +518,7 @@ implementations do nothing (except for <a class="reference internal" href="html.
   <dd><p>This method is called to handle the start tag of an element (e.g. <code>&lt;div id="main"&gt;</code>).</p>
 <p>The <em>tag</em> argument is the name of the tag converted to lower case. The <em>attrs</em>
 argument is a list of <code>(name, value)</code> pairs containing the attributes found
-inside the tag's <code>&lt;&gt;</code> brackets.  The <em>name</em> will be translated to lower case,
+inside the tag’s <code>&lt;&gt;</code> brackets.  The <em>name</em> will be translated to lower case,
 and quotes in the <em>value</em> have been removed, and character and entity references
 have been replaced.</p>
 <p>For instance, for the tag <code>&lt;A HREF="https://www.cwi.nl/"&gt;</code>, this method

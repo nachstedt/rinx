@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -507,7 +507,7 @@ exceptions described below, nothing in <code>@dataclass</code>
 examines the type specified in the variable annotation.</p>
 <p>The order of the fields in all of the generated methods is the
 order in which they appear in the class definition.</p>
-<p>The <code>@dataclass</code> decorator will add various "dunder" methods to
+<p>The <code>@dataclass</code> decorator will add various “dunder” methods to
 the class, described below.  If any of the added methods already
 exist in the class, the behavior depends on the parameter, as documented
 below. The decorator returns the same class that it is called on; no new
@@ -570,7 +570,7 @@ The default value is <code>False</code>.</p>
 <p><code class="xref py method docutils literal">__hash__</code> is used by built-in <a href="#" class="broken-link"><code class="xref py method docutils literal">hash</code></a>, and when objects are
 added to hashed collections such as dictionaries and sets.  Having a
 <code class="xref py method docutils literal">__hash__</code> implies that instances of the class are immutable.
-Mutability is a complicated property that depends on the programmer's
+Mutability is a complicated property that depends on the programmer’s
 intent, the existence and behavior of <code class="xref py method docutils literal">__eq__</code>, and the values of
 the <em>eq</em> and <em>frozen</em> flags in the <code>@dataclass</code> decorator.</p>
 <p>By default, <code>@dataclass</code> will not implicitly add a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a>
@@ -663,7 +663,7 @@ base class <code class="xref py attribute docutils literal">__slots__</code> may
 </blockquote>
 <ul>
 <li><p><em>weakref_slot</em>: If true (the default is <code>False</code>), add a slot
-named "__weakref__", which is required to make an instance
+named “__weakref__”, which is required to make an instance
 <a href="#" class="broken-link"><code class="xref py function docutils literal">weakref-able</code></a>.
 It is an error to specify <code>weakref_slot=True</code>
 without also specifying <code>slots=True</code>.</p>
@@ -732,12 +732,12 @@ included in the generated <a class="reference internal" href="../reference/datam
 this field is excluded from the generated <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a>.
 If <code>None</code> (the default), use the value of <em>compare</em>: this would
 normally be the expected behavior, since a field should be included
-in the hash if it's used for comparisons.  Setting this value to anything
+in the hash if it’s used for comparisons.  Setting this value to anything
 other than <code>None</code> is discouraged.</p>
 <p>One possible reason to set <code>hash=False</code> but <code>compare=True</code>
 would be if a field is expensive to compute a hash value for,
 that field is needed for equality testing, and there are other
-fields that contribute to the type's hash value.  Even if a field
+fields that contribute to the type’s hash value.  Even if a field
 is excluded from the hash, it will still be used for comparisons.</p>
 </li>
 <li><p><em>compare</em>: If true (the default), this field is included in the
@@ -753,7 +753,7 @@ Multiple third-parties can each have their own key, to use as a
 namespace in the metadata.</p>
 </li>
 <li><p><em>kw_only</em>: If true, this field will be marked as keyword-only.
-This is used when the generated <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method's
+This is used when the generated <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method’s
 parameters are computed.</p>
 <p>Keyword-only fields are also not included in <code class="xref py attribute docutils literal">__match_args__</code>.</p>
 </li>
@@ -939,7 +939,7 @@ defined as having <code>init=False</code>.  A <a class="reference internal" href
 in this case.</p>
 <p>Be forewarned about how <code>init=False</code> fields work during a call to
 <code class="xref py function docutils literal">replace</code>.  They are not copied from the source object, but
-rather are initialized in <a href="#" class="broken-link"><code class="xref py method docutils literal">__post_init__</code></a>, if they're
+rather are initialized in <a href="#" class="broken-link"><code class="xref py method docutils literal">__post_init__</code></a>, if they’re
 initialized at all.  It is expected that <code>init=False</code> fields will
 be rarely and judiciously used.  If they are used, it might be wise
 to have alternate class constructors, or perhaps a custom
@@ -1038,7 +1038,7 @@ that has to be called, it is common to call this method in a
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__post_init__</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">super</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__init__</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">side</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">side</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Note, however, that in general the dataclass-generated <code class="xref py method docutils literal">__init__</code> methods
-don't need to be called, since the derived dataclass will take care of
+don’t need to be called, since the derived dataclass will take care of
 initializing all fields of any base class that is a dataclass itself.</p>
 <p>See the section below on init-only variables for ways to pass
 parameters to <code class="xref py method docutils literal">__post_init__</code>.  Also see the warning about how
@@ -1092,7 +1092,7 @@ must use <code class="xref py method docutils literal">object.__setattr__</code>
 <a id="dataclasses-inheritance"></a>
 <h2 id="inheritance">Inheritance</h2>
 <p>When the dataclass is being created by the :deco:`dataclass` decorator,
-it looks through all of the class's base classes in reverse MRO (that
+it looks through all of the class’s base classes in reverse MRO (that
 is, starting at <a class="reference internal" href="functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a>) and, for each dataclass that it finds,
 adds the fields from that base class to an ordered mapping of fields.
 After all of the base class fields are added, it adds its own fields
@@ -1218,19 +1218,19 @@ mutability.</p>
 <p>Fields that are assigned <a href="../reference/datamodel.html#descriptors">descriptor objects</a> as their
 default value have the following special behaviors:</p>
 <ul>
-<li><p>The value for the field passed to the dataclass's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method is
-passed to the descriptor's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> method rather than overwriting the
+<li><p>The value for the field passed to the dataclass’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method is
+passed to the descriptor’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> method rather than overwriting the
 descriptor object.</p>
 </li>
-<li><p>Similarly, when getting or setting the field, the descriptor's
+<li><p>Similarly, when getting or setting the field, the descriptor’s
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> or <code class="xref py method docutils literal">__set__</code> method is called rather than returning or
 overwriting the descriptor object.</p>
 </li>
 <li><p>To determine whether a field contains a default value, :deco:`dataclass`
-will call the descriptor's <code class="xref py method docutils literal">__get__</code> method using its class access
+will call the descriptor’s <code class="xref py method docutils literal">__get__</code> method using its class access
 form: <code>descriptor.__get__(obj=None, type=cls)</code>.  If the
 descriptor returns a value in this case, it will be used as the
-field's default. On the other hand, if the descriptor raises
+field’s default. On the other hand, if the descriptor raises
 <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> in this situation, no default value will be
 provided for the field.</p>
 </li>

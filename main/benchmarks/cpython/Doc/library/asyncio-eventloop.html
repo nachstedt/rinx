@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -601,7 +601,7 @@ loop APIs.</p>
 completed.</p>
 <p>If the argument is a <a href="asyncio-task.html#coroutine">coroutine object</a> it
 is implicitly scheduled to run as a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">asyncio.Task</code></a>.</p>
-<p>Return the Future's result or raise its exception.</p>
+<p>Return the Future’s result or raise its exception.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -715,7 +715,7 @@ another thread, this function <em>must</em> be used, since <a class="reference i
 thread-safe.</p>
 <p>This function is safe to be called from a reentrant context or signal handler,
 however, it is not safe or fruitful to use the returned handle in such contexts.</p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if called on a loop that's been closed.
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if called on a loop that’s been closed.
 This can happen on a secondary thread when the main application is
 shutting down.</p>
 <p>See the <a href="asyncio-dev.html#asyncio-multithreading">concurrency and multithreading</a>
@@ -730,7 +730,7 @@ for more details.</p>
 <a id="asyncio-pass-keywords"></a>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Most <a class="reference internal" href="asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> scheduling functions don't allow passing
+<p>Most <a class="reference internal" href="asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> scheduling functions don’t allow passing
 keyword arguments.  To do that, use <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> will schedule &quot;print(&quot;Hello&quot;, flush=True)&quot;
@@ -785,7 +785,7 @@ This has been fixed in Python 3.8.</p>
   <dd><p>Schedule <em>callback</em> to be called at the given absolute timestamp
 <em>when</em> (an int or a float), using the same time reference as
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.time"><code class="xref py method docutils literal">loop.time</code></a>.</p>
-<p>This method's behavior is the same as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_later"><code class="xref py method docutils literal">call_later</code></a>.</p>
+<p>This method’s behavior is the same as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_later"><code class="xref py method docutils literal">call_later</code></a>.</p>
 <p>An instance of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.TimerHandle"><code class="xref py class docutils literal">asyncio.TimerHandle</code></a> is returned which can
 be used to cancel the callback.</p>
 <div class="admonition note">
@@ -810,7 +810,7 @@ one day.  This has been fixed in Python 3.8.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.loop.time"><code class="sig-name">loop.time()</code></dt>
   <dd><p>Return the current time, as a <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> value, according to
-the event loop's internal monotonic clock.</p>
+the event loop’s internal monotonic clock.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -950,7 +950,7 @@ from <a class="reference internal" href="ssl.html#py:function:ssl.create_default
 </div>
 </li>
 <li><p><em>server_hostname</em> sets or overrides the hostname that the target
-server's certificate will be matched against.  Should only be passed
+server’s certificate will be matched against.  Should only be passed
 if <em>ssl</em> is not <code>None</code>.  By default the value of the <em>host</em> argument
 is used.  If <em>host</em> is empty, there is no default and you must pass a
 value for <em>server_hostname</em>.  If <em>server_hostname</em> is an empty
@@ -966,7 +966,7 @@ If given, these should all be integers from the corresponding
 connection. It should
 be a floating-point number representing the amount of time in seconds
 to wait for a connection attempt to complete, before starting the next
-attempt in parallel. This is the "Connection Attempt Delay" as defined
+attempt in parallel. This is the “Connection Attempt Delay” as defined
 in <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc8305.html"><strong>RFC 8305</strong></a>. A sensible default value recommended by the RFC is <code>0.25</code>
 (250 milliseconds).</p>
 </li>
@@ -975,7 +975,7 @@ multiple IP addresses.
 If <code>0</code> or unspecified, no reordering is done, and addresses are
 tried in the order returned by <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.getaddrinfo"><code class="xref py method docutils literal">getaddrinfo</code></a>. If a positive integer
 is specified, the addresses are interleaved by address family, and the
-given integer is interpreted as "First Address Family Count" as defined
+given integer is interpreted as “First Address Family Count” as defined
 in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc8305.html"><strong>RFC 8305</strong></a>. The default is <code>0</code> if <em>happy_eyeballs_delay</em> is not
 specified, and <code>1</code> if it is.</p>
 </li>
@@ -987,7 +987,7 @@ and <em>local_addr</em> should be specified.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <em>sock</em> argument transfers ownership of the socket to the
-transport created. To close the socket, call the transport's
+transport created. To close the socket, call the transport’s
 <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.close"><code class="xref py method docutils literal">close</code></a> method.</p>
 </div>
 </li>
@@ -1028,7 +1028,7 @@ for all TCP connections.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Added the <em>happy_eyeballs_delay</em> and <em>interleave</em> parameters.</p>
 <p>Happy Eyeballs Algorithm: Success with Dual-Stack Hosts.
-When a server's IPv4 path and protocol are working, but the server's
+When a server’s IPv4 path and protocol are working, but the server’s
 IPv6 path and protocol are not working, a dual-stack client
 application experiences significant connection delay compared to an
 IPv4-only client.  This is undesirable because it causes the
@@ -1100,7 +1100,7 @@ transport. If specified, <em>local_addr</em> and <em>remote_addr</em> should be 
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <em>sock</em> argument transfers ownership of the socket to the
-transport created. To close the socket, call the transport's
+transport created. To close the socket, call the transport’s
 <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.close"><code class="xref py method docutils literal">close</code></a> method.</p>
 </div>
 </li>
@@ -1167,7 +1167,7 @@ The <em>path</em> parameter can now be a <a class="reference internal" href="../
 </dd>
 </dl>
 <h3 id="creating-network-servers"><a class="toc-backref" href="#toc-entry-6">Creating network servers</a></h3>
-<a id="loop_create_server"></a>
+<a id="loop-create-server"></a>
 <dl class="py method">
   <dt id="py:method:asyncio.loop.create_server"><em class="property">async</em> <code class="sig-name">loop.create_server(protocol_factory, host=None, port=None, *, family=socket.AF_UNSPEC, flags=socket.AI_PASSIVE, sock=None, backlog=100, ssl=None, reuse_address=None, reuse_port=None, keep_alive=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True)</code></dt>
   <dd><p>Create a TCP server (socket type <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a>) listening
@@ -1210,7 +1210,7 @@ socket object. If specified, <em>host</em> and <em>port</em> must not be specifi
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <em>sock</em> argument transfers ownership of the socket to the
-server created. To close the socket, call the server's
+server created. To close the socket, call the server’s
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.Server.close"><code class="xref py method docutils literal">close</code></a> method.</p>
 </div>
 </li>
@@ -1327,7 +1327,7 @@ of asyncio but that use asyncio to handle them.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <em>sock</em> argument transfers ownership of the socket to the
-transport created. To close the socket, call the transport's
+transport created. To close the socket, call the transport’s
 <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.close"><code class="xref py method docutils literal">close</code></a> method.</p>
 </div>
 </li>
@@ -1405,7 +1405,7 @@ may return <code>None</code>.</p>
 upgraded (like the one created by <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">create_server</code></a>).</p>
 </li>
 <li><p><em>server_hostname</em>: sets or overrides the host name that the target
-server's certificate will be matched against.</p>
+server’s certificate will be matched against.</p>
 </li>
 <li><p><em>ssl_handshake_timeout</em> is (for a TLS connection) the time in seconds to
 wait for the TLS handshake to complete before aborting the connection.
@@ -1625,7 +1625,7 @@ the file when the platform does not support the sendfile syscall
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Both <em>getaddrinfo</em> and <em>getnameinfo</em> internally utilize their synchronous
-versions through the loop's default thread pool executor.
+versions through the loop’s default thread pool executor.
 When this executor is saturated, these methods may experience delays,
 which higher-level networking libraries may report as increased timeouts.
 To mitigate this, consider using a custom executor for other user tasks,
@@ -1676,7 +1676,7 @@ Windows.  Use <a class="reference internal" href="asyncio-eventloop.html#py:clas
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell</code></a> methods.</p>
 </div>
 <h3 id="unix-signals"><a class="toc-backref" href="#toc-entry-13">Unix signals</a></h3>
-<a id="loop_add_signal_handler"></a>
+<a id="loop-add-signal-handler"></a>
 <dl class="py method">
   <dt id="py:method:asyncio.loop.add_signal_handler"><code class="sig-name">loop.add_signal_handler(signum, callback, *args)</code></dt>
   <dd><p>Set <em>callback</em> as the handler for the <em>signum</em> signal.</p>
@@ -1844,28 +1844,28 @@ handler that wants to defer to the default handler behavior.</p>
 <p><em>context</em> is a <code>dict</code> object containing the following keys
 (new keys may be introduced in future Python versions):</p>
 <ul>
-<li><p>'message': Error message;</p>
+<li><p>‘message’: Error message;</p>
 </li>
-<li><p>'exception' (optional): Exception object;</p>
+<li><p>‘exception’ (optional): Exception object;</p>
 </li>
-<li><p>'future' (optional): <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">asyncio.Future</code></a> instance;</p>
+<li><p>‘future’ (optional): <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">asyncio.Future</code></a> instance;</p>
 </li>
-<li><p>'task' (optional): <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">asyncio.Task</code></a> instance;</p>
+<li><p>‘task’ (optional): <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">asyncio.Task</code></a> instance;</p>
 </li>
-<li><p>'handle' (optional): <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.Handle"><code class="xref py class docutils literal">asyncio.Handle</code></a> instance;</p>
+<li><p>‘handle’ (optional): <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.Handle"><code class="xref py class docutils literal">asyncio.Handle</code></a> instance;</p>
 </li>
-<li><p>'protocol' (optional): <a href="asyncio-protocol.html#asyncio-protocol">Protocol</a> instance;</p>
+<li><p>‘protocol’ (optional): <a href="asyncio-protocol.html#asyncio-protocol">Protocol</a> instance;</p>
 </li>
-<li><p>'transport' (optional): <a href="asyncio-protocol.html#asyncio-transport">Transport</a> instance;</p>
+<li><p>‘transport’ (optional): <a href="asyncio-protocol.html#asyncio-transport">Transport</a> instance;</p>
 </li>
-<li><p>'socket' (optional): <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket.socket</code></a> instance;</p>
+<li><p>‘socket’ (optional): <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket.socket</code></a> instance;</p>
 </li>
-<li><p>'source_traceback' (optional): Traceback of the source;</p>
+<li><p>‘source_traceback’ (optional): Traceback of the source;</p>
 </li>
-<li><p>'handle_traceback' (optional): Traceback of the handle;</p>
+<li><p>‘handle_traceback’ (optional): Traceback of the handle;</p>
 </li>
 <li><dl>
-<dt>'asyncgen' (optional): Asynchronous generator that caused</dt>
+<dt>‘asyncgen’ (optional): Asynchronous generator that caused</dt>
 <dd><p>the exception.</p>
 </dd>
 </dl>
@@ -1901,8 +1901,8 @@ to enable the debug mode.</p>
 <dl class="py attribute">
   <dt id="py:attribute:asyncio.loop.slow_callback_duration"><code class="sig-name">loop.slow_callback_duration</code></dt>
   <dd><p>This attribute can be used to set the
-minimum execution duration in seconds that is considered "slow".
-When debug mode is enabled, "slow" callbacks are logged.</p>
+minimum execution duration in seconds that is considered “slow”.
+When debug mode is enabled, “slow” callbacks are logged.</p>
 <p>Default value is 100 milliseconds.</p>
 </dd>
 </dl>
@@ -1922,7 +1922,7 @@ subprocesses, whereas <a class="reference internal" href="asyncio-eventloop.html
 <a href="asyncio-platforms.html#asyncio-windows-subprocess">Subprocess Support on Windows</a> for
 details.</p>
 </div>
-<a id="loop_subprocess_exec"></a>
+<a id="loop-subprocess-exec"></a>
 <dl class="py method">
   <dt id="py:method:asyncio.loop.subprocess_exec"><em class="property">async</em> <code class="sig-name">loop.subprocess_exec(protocol_factory, *args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)</code></dt>
   <dd><p>Create a subprocess from one or more string arguments specified by
@@ -1993,7 +1993,7 @@ descriptor from this process</p>
 special <a class="reference internal" href="os.html#py:data:os.devnull"><code class="xref py data docutils literal">os.devnull</code></a> file will be used</p>
 </li>
 <li><p>the <a class="reference internal" href="subprocess.html#py:data:subprocess.STDOUT"><code class="xref py data docutils literal">subprocess.STDOUT</code></a> constant which will connect the standard
-error stream to the process' standard output stream</p>
+error stream to the process’ standard output stream</p>
 </li>
 </ul>
 </li>
@@ -2024,7 +2024,7 @@ is killed if it is still running.</p>
   <dd><p>Create a subprocess from <em>cmd</em>, which can be a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or a
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> string encoded to the
 <a href="os.html#filesystem-encoding">filesystem encoding</a>,
-using the platform's "shell" syntax.</p>
+using the platform’s “shell” syntax.</p>
 <p>This is similar to the standard library <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">subprocess.Popen</code></a>
 class called with <code>shell=True</code>.</p>
 <p>The <em>protocol_factory</em> must be a callable returning a subclass of the
@@ -2040,7 +2040,7 @@ is killed if it is still running.</p>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>It is the application's responsibility to ensure that all whitespace
+<p>It is the application’s responsibility to ensure that all whitespace
 and special characters are quoted appropriately to avoid <a href="https://en.wikipedia.org/wiki/Shell_injection#Shell_injection">shell injection</a>
 vulnerabilities. The <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">shlex.quote</code></a> function can be used to
 properly escape whitespace and special characters in strings that
@@ -2101,7 +2101,7 @@ and <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.
 <dl class="py class">
   <dt id="py:class:asyncio.Server"><em class="property">class</em> <code class="sig-name">Server</code></dt>
   <dd><p><em>Server</em> objects are asynchronous context managers.  When used in an
-<code>async with</code> statement, it's guaranteed that the Server object is
+<code>async with</code> statement, it’s guaranteed that the Server object is
 closed and not accepting new connections when the <code>async with</code>
 statement is completed:</p>
 <div class="highlight hl-code"><pre>
@@ -2266,7 +2266,7 @@ exact selector implementation to be used:</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:asyncio.ProactorEventLoop"><em class="property">class</em> <code class="sig-name">ProactorEventLoop</code></dt>
-  <dd><p>A subclass of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">AbstractEventLoop</code></a> for Windows that uses "I/O Completion Ports" (IOCP).</p>
+  <dd><p>A subclass of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">AbstractEventLoop</code></a> for Windows that uses “I/O Completion Ports” (IOCP).</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows.</pre>
@@ -2303,7 +2303,7 @@ to use the low-level event loop APIs, such as <a class="reference internal" href
 and <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon</code></a>.  Modern asyncio applications rarely
 need to be written this way; consider using the high-level functions
 like <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run</code></a>.</p>
-<a id="asyncio_example_lowlevel_helloworld"></a>
+<a id="asyncio-example-lowlevel-helloworld"></a>
 <h3 id="hello-world-with-call-soon">Hello World with call_soon()</h3>
 <p>An example using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon</code></a> method to schedule a
 callback. The callback displays <code>"Hello World"</code> and then stops the
@@ -2333,7 +2333,7 @@ event loop:</p>
 <p>A similar <a href="asyncio-task.html#coroutine">Hello World</a>
 example created with a coroutine and the <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">run</code></a> function.</p>
 </div>
-<a id="asyncio_example_call_later"></a>
+<a id="asyncio-example-call-later"></a>
 <h3 id="display-the-current-date-with-call-later">Display the current date with call_later()</h3>
 <p>An example of a callback displaying the current date every second. The
 callback uses the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_later"><code class="xref py method docutils literal">loop.call_later</code></a> method to reschedule itself
@@ -2364,10 +2364,10 @@ after 5 seconds, and then stops the event loop:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>A similar <a href="asyncio-task.html#asyncio_example_sleep">current date</a> example
+<p>A similar <a href="asyncio-task.html#asyncio-example-sleep">current date</a> example
 created with a coroutine and the <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">run</code></a> function.</p>
 </div>
-<a id="asyncio_example_watch_fd"></a>
+<a id="asyncio-example-watch-fd"></a>
 <h3 id="watch-a-file-descriptor-for-read-events">Watch a file descriptor for read events</h3>
 <p>Wait until a file descriptor received some data using the
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_reader"><code class="xref py method docutils literal">loop.add_reader</code></a> method and then close the event loop:</p>
@@ -2414,17 +2414,17 @@ created with a coroutine and the <a class="reference internal" href="asyncio-run
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p>A similar <a href="asyncio-protocol.html#asyncio_example_create_connection">example</a>
+<li><p>A similar <a href="asyncio-protocol.html#asyncio-example-create-connection">example</a>
 using transports, protocols, and the
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a> method.</p>
 </li>
-<li><p>Another similar <a href="asyncio-stream.html#asyncio_example_create_connection-streams">example</a>
+<li><p>Another similar <a href="asyncio-stream.html#asyncio-example-create-connection-streams">example</a>
 using the high-level <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_connection"><code class="xref py function docutils literal">asyncio.open_connection</code></a> function
 and streams.</p>
 </li>
 </ul>
 </div>
-<a id="asyncio_example_unix_signals"></a>
+<a id="asyncio-example-unix-signals"></a>
 <h3 id="set-signal-handlers-for-sigint-and-sigterm">Set signal handlers for SIGINT and SIGTERM</h3>
 <p>(This <code>signals</code> example only works on Unix.)</p>
 <p>Register handlers for signals <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">SIGINT</code></a> and <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a>

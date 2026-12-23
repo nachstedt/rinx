@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -344,7 +344,7 @@ and <a href="#" class="broken-link"><code class="xref c macro docutils literal">
   <dt id="c:function:PyOS_string_to_double"><code class="sig-name">double PyOS_string_to_double(const char *s, char **endptr, PyObject *overflow_exception)</code></dt>
   <dd><p>Convert a string <code>s</code> to a :c:expr:`double`, raising a Python
 exception on failure.  The set of accepted strings corresponds to
-the set of strings accepted by Python's <a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a> constructor,
+the set of strings accepted by Python’s <a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a> constructor,
 except that <code>s</code> must not have leading or trailing whitespace.
 The conversion is independent of the current locale.</p>
 <p>If <code>endptr</code> is <code>NULL</code>, convert the whole string.  Raise
@@ -359,7 +359,7 @@ to the beginning of the string, raise ValueError, and return
 <p>If <code>s</code> represents a value that is too large to store in a float
 (for example, <code>"1e500"</code> is such a string on many platforms) then
 if <code>overflow_exception</code> is <code>NULL</code> return <code>Py_INFINITY</code> (with
-an appropriate sign) and don't set any exception.  Otherwise,
+an appropriate sign) and don’t set any exception.  Otherwise,
 <code>overflow_exception</code> must point to a Python exception object;
 raise that exception and return <code>-1.0</code>.  In both cases, set
 <code>*endptr</code> to point to the first character after the converted value.</p>
@@ -393,7 +393,7 @@ character, even if <em>val</em> is non-negative.</p>
 </dl>
 <dl class="c macro">
   <dt id="c:macro:Py_DTSF_ALT"><code class="sig-name">Py_DTSF_ALT</code></dt>
-  <dd><p>Apply "alternate" formatting rules.
+  <dd><p>Apply “alternate” formatting rules.
 See the documentation for the <a class="reference internal" href="conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> <code>'#'</code> specifier for
 details.</p>
 </dd>

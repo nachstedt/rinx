@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -547,11 +547,11 @@ To get a copy of the current context use the
 <a class="reference internal" href="contextvars.html#py:function:contextvars.copy_context"><code class="xref py function docutils literal">copy_context</code></a> function.</p>
 <p>Each thread has its own effective stack of <code class="xref py class docutils literal">Context</code> objects.  The
 <a class="reference internal" href="../glossary.html#term-current-context"><span class="xref std std-term">current context</span></a> is the <code class="xref py class docutils literal">Context</code> object at the top of the
-current thread's stack.  All <code class="xref py class docutils literal">Context</code> objects in the stacks are
+current thread’s stack.  All <code class="xref py class docutils literal">Context</code> objects in the stacks are
 considered to be <em>entered</em>.</p>
 <p><em>Entering</em> a context, which can be done by calling its <a class="reference internal" href="contextvars.html#py:method:contextvars.Context.run"><code class="xref py method docutils literal">run</code></a>
 method, makes the context the current context by pushing it onto the top of
-the current thread's context stack.</p>
+the current thread’s context stack.</p>
 <p><em>Exiting</em> from the current context, which can be done by returning from the
 callback passed to the <a class="reference internal" href="contextvars.html#py:method:contextvars.Context.run"><code class="xref py method docutils literal">run</code></a> method, restores the current
 context to what it was before the context was entered by popping the context
@@ -572,7 +572,7 @@ context).</p>
 <dl class="py method">
   <dt id="py:method:contextvars.Context.run"><code class="sig-name">run(callable, *args, **kwargs)</code></dt>
   <dd><p>Enters the Context, executes <code>callable(*args, **kwargs)</code>, then exits the
-Context.  Returns <em>callable</em>'s return value, or propagates an exception if
+Context.  Returns <em>callable</em>’s return value, or propagates an exception if
 one occurred.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
@@ -669,7 +669,7 @@ return <code>None</code>.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:contextvars.Context.values"><code class="sig-name">values()</code></dt>
-  <dd><p>Return a list of all variables' values in the context object.</p>
+  <dd><p>Return a list of all variables’ values in the context object.</p>
 </dd>
 </dl>
 <dl class="py method">

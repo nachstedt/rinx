@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -353,7 +353,7 @@ single Unicode characters, use <a class="reference internal" href="unicode.html#
   <dt id="c:type:PyCompactUnicodeObject"><code class="sig-name">PyCompactUnicodeObject</code></dt>
   <dt id="c:type:PyUnicodeObject"><code class="sig-name">PyUnicodeObject</code></dt>
   <dd><p>These subtypes of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represent a Python Unicode object.  In
-almost all cases, they shouldn't be used directly, since all API functions
+almost all cases, they shouldn’t be used directly, since all API functions
 that deal with Unicode objects take and return <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> pointers.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -377,7 +377,7 @@ subtype.  This function always succeeds.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_GET_LENGTH"><code class="sig-name">Py_ssize_t PyUnicode_GET_LENGTH(PyObject *unicode)</code></dt>
   <dd><p>Return the length of the Unicode string, in code points.  <em>unicode</em> has to be a
-Unicode object in the "canonical" representation (not checked).</p>
+Unicode object in the “canonical” representation (not checked).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -414,7 +414,7 @@ canonical representation has the correct character size; use
   <dt id="c:function:PyUnicode_KIND"><code class="sig-name">int PyUnicode_KIND(PyObject *unicode)</code></dt>
   <dd><p>Return one of the PyUnicode kind constants (see above) that indicate how many
 bytes per character this Unicode object uses to store its data.  <em>unicode</em> has to
-be a Unicode object in the "canonical" representation (not checked).</p>
+be a Unicode object in the “canonical” representation (not checked).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -423,7 +423,7 @@ be a Unicode object in the "canonical" representation (not checked).</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_DATA"><code class="sig-name">void* PyUnicode_DATA(PyObject *unicode)</code></dt>
   <dd><p>Return a void pointer to the raw Unicode buffer.  <em>unicode</em> has to be a Unicode
-object in the "canonical" representation (not checked).</p>
+object in the “canonical” representation (not checked).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -455,7 +455,7 @@ and is intended for usage in loops.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyUnicode_READ_CHAR"><code class="sig-name">Py_UCS4 PyUnicode_READ_CHAR(PyObject *unicode, Py_ssize_t index)</code></dt>
-  <dd><p>Read a character from a Unicode object <em>unicode</em>, which must be in the "canonical"
+  <dd><p>Read a character from a Unicode object <em>unicode</em>, which must be in the “canonical”
 representation.  This is less efficient than <a class="reference internal" href="unicode.html#c:function:PyUnicode_READ"><code class="xref c function docutils literal">PyUnicode_READ</code></a> if you
 do multiple consecutive reads.</p>
 <div class="versionadded">
@@ -466,7 +466,7 @@ do multiple consecutive reads.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_MAX_CHAR_VALUE"><code class="sig-name">Py_UCS4 PyUnicode_MAX_CHAR_VALUE(PyObject *unicode)</code></dt>
   <dd><p>Return the maximum code point that is suitable for creating another string
-based on <em>unicode</em>, which must be in the "canonical" representation.  This is
+based on <em>unicode</em>, which must be in the “canonical” representation.  This is
 always an approximation but more efficient than iterating over the string.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -636,13 +636,13 @@ nearest value in the sequence 127, 255, 65535, 1114111.</p>
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_CopyCharacters"><code class="xref c function docutils literal">PyUnicode_CopyCharacters</code></a>, <a class="reference internal" href="unicode.html#c:function:PyUnicode_Fill"><code class="xref c function docutils literal">PyUnicode_Fill</code></a>,
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_WRITE"><code class="xref c function docutils literal">PyUnicode_WRITE</code></a> or similar.
 Since strings are supposed to be immutable, take care to not “use” the
-result while it is being modified. In particular, before it's filled
+result while it is being modified. In particular, before it’s filled
 with its final contents, a string:</p>
 <ul>
 <li><p>must not be hashed,</p>
 </li>
 <li><p>must not be <a class="reference internal" href="unicode.html#c:function:PyUnicode_AsUTF8AndSize"><code class="xref c function docutils literal">converted to UTF-8</code></a>,
-or another non-"canonical" representation,</p>
+or another non-“canonical” representation,</p>
 </li>
 <li><p>must not have its reference count changed,</p>
 </li>
@@ -896,7 +896,7 @@ that the type of the argument is :c:expr:`const wchar_t*`.</p>
 </td>
 <td><p>The hex representation of a C  pointer.
 Mostly equivalent to <code>printf("%p")</code> except that it is guaranteed to
-start with the literal <code>0x</code> regardless of what the platform's
+start with the literal <code>0x</code> regardless of what the platform’s
 <code>printf</code> yields.</p>
 </td>
 </tr>
@@ -1058,14 +1058,14 @@ values (see <a href="unicode.html#builtincodecs">Built-in Codecs</a> for details
 <p>All other objects, including Unicode objects, cause a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> to be
 set.</p>
 <p>The API returns <code>NULL</code> if there was an error.  The caller is responsible for
-decref'ing the returned objects.</p>
+decref’ing the returned objects.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyUnicode_Append"><code class="sig-name">void PyUnicode_Append(PyObject **p_left, PyObject *right)</code></dt>
   <dd><p>Append the string <em>right</em> to the end of <em>p_left</em>.
 <em>p_left</em> must point to a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to a Unicode object;
-<code class="xref c function docutils literal">PyUnicode_Append</code> releases ("steals") this reference.</p>
+<code class="xref c function docutils literal">PyUnicode_Append</code> releases (“steals”) this reference.</p>
 <p>On error, set <em>*p_left</em> to <code>NULL</code> and set an exception.</p>
 <p>On success, set <em>*p_left</em> to a new strong reference to the result.</p>
 </dd>
@@ -1126,7 +1126,7 @@ a new string and copying characters), or create a new string.</p>
 <p><em>*unicode</em> is modified to point to the new (resized) object and <code>0</code> is
 returned on success. Otherwise, <code>-1</code> is returned and an exception is set,
 and <em>*unicode</em> is left untouched.</p>
-<p>The function doesn't check string content, the result may not be a
+<p>The function doesn’t check string content, the result may not be a
 string in canonical representation.</p>
 </dd>
 </dl>
@@ -1150,7 +1150,7 @@ exception on error.</p>
   <dd><p>Write a <em>character</em> to the string <em>unicode</em> at the zero-based <em>index</em>.
 Return <code>0</code> on success, <code>-1</code> on error with an exception set.</p>
 <p>This function checks that <em>unicode</em> is a Unicode object, that the index is
-not out of bounds, and that the object's reference count is one.
+not out of bounds, and that the object’s reference count is one.
 See <a class="reference internal" href="unicode.html#c:function:PyUnicode_WRITE"><code class="xref c function docutils literal">PyUnicode_WRITE</code></a> for a version that skips these checks,
 making them your responsibility.</p>
 <p>The string must not have been “used” yet.
@@ -1437,7 +1437,7 @@ which is UTF-8.  The file system calls should use
 <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a> internally.</p>
 <p>Error handling is set by errors which may also be set to <code>NULL</code> meaning to use
 the default handling defined for the codec.  Default error handling for all
-built-in codecs is "strict" (<a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised).</p>
+built-in codecs is “strict” (<a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised).</p>
 <p>The codecs all use a similar interface.  Only deviations from the following
 generic ones are documented for simplicity.</p>
 <h3 id="generic-codecs">Generic Codecs</h3>
@@ -1446,7 +1446,7 @@ generic ones are documented for simplicity.</p>
   <dt id="c:macro:Py_UNICODE_REPLACEMENT_CHARACTER"><code class="sig-name">Py_UNICODE_REPLACEMENT_CHARACTER</code></dt>
   <dd><p>The Unicode code point <code>U+FFFD</code> (replacement character).</p>
 <p>This Unicode character is used as the replacement character during
-decoding if the <em>errors</em> argument is set to "replace".</p>
+decoding if the <em>errors</em> argument is set to “replace”.</p>
 </dd>
 </dl>
 <p>These are the generic codec APIs:</p>
@@ -1487,7 +1487,7 @@ that have been decoded will be stored in <em>consumed</em>.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsUTF8String"><code class="sig-name">PyObject* PyUnicode_AsUTF8String(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using UTF-8 and return the result as Python bytes
-object.  Error handling is "strict".  Return <code>NULL</code> if an exception was
+object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
 <p>The function fails if the string contains surrogate code points
 (<code>U+D800</code> - <code>U+DFFF</code>).</p>
@@ -1500,7 +1500,7 @@ store the size of the encoded representation (in bytes) in <em>size</em>.  The
 <em>size</em> argument can be <code>NULL</code>; in this case no size will be stored.  The
 returned buffer always has an extra null byte appended (not included in
 <em>size</em>), regardless of whether there are any other null code points.</p>
-<p>On error, set an exception, set <em>size</em> to <code>-1</code> (if it's not NULL) and
+<p>On error, set an exception, set <em>size</em> to <code>-1</code> (if it’s not NULL) and
 return <code>NULL</code>.</p>
 <p>The function fails if the string contains surrogate code points
 (<code>U+D800</code> - <code>U+DFFF</code>).</p>
@@ -1548,7 +1548,7 @@ instead.</p>
   <dt id="c:function:PyUnicode_DecodeUTF32"><code class="sig-name">PyObject* PyUnicode_DecodeUTF32(const char *str, Py_ssize_t size, const char *errors, int *byteorder)</code></dt>
   <dd><p>Decode <em>size</em> bytes from a UTF-32 encoded buffer string and return the
 corresponding Unicode object.  <em>errors</em> (if non-<code>NULL</code>) defines the error
-handling. It defaults to "strict".</p>
+handling. It defaults to “strict”.</p>
 <p>If <em>byteorder</em> is non-<code>NULL</code>, the decoder starts decoding using the given byte
 order:</p>
 <div class="highlight hl-code"><pre>
@@ -1577,7 +1577,7 @@ that have been decoded will be stored in <em>consumed</em>.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsUTF32String"><code class="sig-name">PyObject* PyUnicode_AsUTF32String(PyObject *unicode)</code></dt>
   <dd><p>Return a Python byte string using the UTF-32 encoding in native byte
-order. The string always starts with a BOM mark.  Error handling is "strict".
+order. The string always starts with a BOM mark.  Error handling is “strict”.
 Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
@@ -1587,7 +1587,7 @@ Return <code>NULL</code> if an exception was raised by the codec.</p>
   <dt id="c:function:PyUnicode_DecodeUTF16"><code class="sig-name">PyObject* PyUnicode_DecodeUTF16(const char *str, Py_ssize_t size, const char *errors, int *byteorder)</code></dt>
   <dd><p>Decode <em>size</em> bytes from a UTF-16 encoded buffer string and return the
 corresponding Unicode object.  <em>errors</em> (if non-<code>NULL</code>) defines the error
-handling. It defaults to "strict".</p>
+handling. It defaults to “strict”.</p>
 <p>If <em>byteorder</em> is non-<code>NULL</code>, the decoder starts decoding using the given byte
 order:</p>
 <div class="highlight hl-code"><pre>
@@ -1617,7 +1617,7 @@ number of bytes that have been decoded will be stored in <em>consumed</em>.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsUTF16String"><code class="sig-name">PyObject* PyUnicode_AsUTF16String(PyObject *unicode)</code></dt>
   <dd><p>Return a Python byte string using the UTF-16 encoding in native byte
-order. The string always starts with a BOM mark.  Error handling is "strict".
+order. The string always starts with a BOM mark.  Error handling is “strict”.
 Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
@@ -1638,7 +1638,7 @@ bytes that have been decoded will be stored in <em>consumed</em>.</p>
 </dd>
 </dl>
 <h3 id="unicode-escape-codecs">Unicode-Escape Codecs</h3>
-<p>These are the "Unicode Escape" codec APIs:</p>
+<p>These are the “Unicode Escape” codec APIs:</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_DecodeUnicodeEscape"><code class="sig-name">PyObject* PyUnicode_DecodeUnicodeEscape(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the Unicode-Escape encoded
@@ -1648,12 +1648,12 @@ string <em>str</em>.  Return <code>NULL</code> if an exception was raised by the
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsUnicodeEscapeString"><code class="sig-name">PyObject* PyUnicode_AsUnicodeEscapeString(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using Unicode-Escape and return the result as a
-bytes object.  Error handling is "strict".  Return <code>NULL</code> if an exception was
+bytes object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
 </dd>
 </dl>
 <h3 id="raw-unicode-escape-codecs">Raw-Unicode-Escape Codecs</h3>
-<p>These are the "Raw Unicode Escape" codec APIs:</p>
+<p>These are the “Raw Unicode Escape” codec APIs:</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_DecodeRawUnicodeEscape"><code class="sig-name">PyObject* PyUnicode_DecodeRawUnicodeEscape(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the Raw-Unicode-Escape
@@ -1663,7 +1663,7 @@ encoded string <em>str</em>.  Return <code>NULL</code> if an exception was raise
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsRawUnicodeEscapeString"><code class="sig-name">PyObject* PyUnicode_AsRawUnicodeEscapeString(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using Raw-Unicode-Escape and return the result as
-a bytes object.  Error handling is "strict".  Return <code>NULL</code> if an exception
+a bytes object.  Error handling is “strict”.  Return <code>NULL</code> if an exception
 was raised by the codec.</p>
 </dd>
 </dl>
@@ -1679,7 +1679,7 @@ ordinals and only these are accepted by the codecs during encoding.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsLatin1String"><code class="sig-name">PyObject* PyUnicode_AsLatin1String(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using Latin-1 and return the result as Python bytes
-object.  Error handling is "strict".  Return <code>NULL</code> if an exception was
+object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
 </dd>
 </dl>
@@ -1695,7 +1695,7 @@ codes generate errors.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsASCIIString"><code class="sig-name">PyObject* PyUnicode_AsASCIIString(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using ASCII and return the result as Python bytes
-object.  Error handling is "strict".  Return <code>NULL</code> if an exception was
+object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
 </dd>
 </dl>
@@ -1723,12 +1723,12 @@ an error.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsCharmapString"><code class="sig-name">PyObject* PyUnicode_AsCharmapString(PyObject *unicode, PyObject *mapping)</code></dt>
   <dd><p>Encode a Unicode object using the given <em>mapping</em> object and return the
-result as a bytes object.  Error handling is "strict".  Return <code>NULL</code> if an
+result as a bytes object.  Error handling is “strict”.  Return <code>NULL</code> if an
 exception was raised by the codec.</p>
 <p>The <em>mapping</em> object must map Unicode ordinal integers to bytes objects,
 integers in the range from 0 to 255 or <code>None</code>.  Unmapped character
 ordinals (ones which cause a <a class="reference internal" href="../library/exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a>) as well as mapped to
-<code>None</code> are treated as "undefined mapping" and cause an error.</p>
+<code>None</code> are treated as “undefined mapping” and cause an error.</p>
 </dd>
 </dl>
 <p>The following codec API is special in that maps Unicode to Unicode.</p>
@@ -1774,7 +1774,7 @@ specified by <em>code_page</em>.</p>
 <dl class="c function">
   <dt id="c:function:PyUnicode_AsMBCSString"><code class="sig-name">PyObject* PyUnicode_AsMBCSString(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using MBCS and return the result as Python bytes
-object.  Error handling is "strict".  Return <code>NULL</code> if an exception was
+object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
 </dd>
 </dl>
@@ -2019,7 +2019,7 @@ You must keep a reference to the result to benefit from interning.</p>
   <dt id="c:function:PyUnicode_InternFromString"><code class="sig-name">PyObject* PyUnicode_InternFromString(const char *str)</code></dt>
   <dd><p>A combination of <a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString</code></a> and
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternInPlace"><code class="xref c function docutils literal">PyUnicode_InternInPlace</code></a>, meant for statically allocated strings.</p>
-<p>Return a new ("owned") reference to either a new Unicode string object
+<p>Return a new (“owned”) reference to either a new Unicode string object
 that has been interned, or an earlier interned string object with the
 same value.</p>
 <p>Python may keep a reference to the result, or make it <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>,
@@ -2187,7 +2187,7 @@ Please use <a href="#" class="broken-link"><code class="xref c type docutils lit
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>In previous versions, this was a 16-bit type or a 32-bit type depending on
-whether you selected a "narrow" or "wide" Unicode version of Python at
+whether you selected a “narrow” or “wide” Unicode version of Python at
 build time.</p>
 </div>
 <div class="directive-error">

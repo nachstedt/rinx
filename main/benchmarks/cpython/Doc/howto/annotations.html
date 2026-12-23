@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -306,21 +306,21 @@
 <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a>.  In Python versions 3.10
 through 3.13, calling this function is the best practice for
 accessing the annotations dict of any object that supports
-annotations.  This function can also "un-stringize"
+annotations.  This function can also “un-stringize”
 stringized annotations for you.</p>
 <p>In Python 3.14, there is a new <a class="reference internal" href="../library/annotationlib.html#py:module:annotationlib" title="annotationlib: Functionality for introspecting annotations"><code class="xref py module docutils literal">annotationlib</code></a> module
 with functionality for working with annotations. This
 includes a <a class="reference internal" href="../library/annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations</code></a> function,
 which supersedes <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a>.</p>
-<p>If for some reason <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a> isn't
+<p>If for some reason <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a> isn’t
 viable for your use case, you may access the
 <code>__annotations__</code> data member manually.  Best practice
 for this changed in Python 3.10 as well: as of Python 3.10,
 <code>o.__annotations__</code> is guaranteed to <em>always</em> work
-on Python functions, classes, and modules.  If you're
-certain the object you're examining is one of these three
+on Python functions, classes, and modules.  If you’re
+certain the object you’re examining is one of these three
 <em>specific</em> objects, you may simply use <code>o.__annotations__</code>
-to get at the object's annotations dict.</p>
+to get at the object’s annotations dict.</p>
 <p>However, other types of callables–for example,
 callables created by <a class="reference internal" href="../library/functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a>–may
 not have an <code>__annotations__</code> attribute defined.  When
@@ -330,8 +330,8 @@ newer is to call <a class="reference internal" href="../library/functions.html#p
 for example <code>getattr(o, '__annotations__', None)</code>.</p>
 <p>Before Python 3.10, accessing <code>__annotations__</code> on a class that
 defines no annotations but that has a parent class with
-annotations would return the parent's <code>__annotations__</code>.
-In Python 3.10 and newer, the child class's annotations
+annotations would return the parent’s <code>__annotations__</code>.
+In Python 3.10 and newer, the child class’s annotations
 will be an empty dict instead.</p>
 <h2 id="accessing-the-annotations-dict-of-an-object-in-python-3-9-and-older">Accessing The Annotations Dict Of An Object In Python 3.9 And Older</h2>
 <p>In Python 3.9 and older, accessing the annotations dict
@@ -340,11 +340,11 @@ The problem is a design flaw in these older versions of Python,
 specifically to do with class annotations.</p>
 <p>Best practice for accessing the annotations dict of other
 objects–functions, other callables, and modules–is the same
-as best practice for 3.10, assuming you aren't calling
+as best practice for 3.10, assuming you aren’t calling
 <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a>: you should use three-argument
-<a class="reference internal" href="../library/functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a> to access the object's <code>__annotations__</code>
+<a class="reference internal" href="../library/functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a> to access the object’s <code>__annotations__</code>
 attribute.</p>
-<p>Unfortunately, this isn't best practice for classes.  The problem
+<p>Unfortunately, this isn’t best practice for classes.  The problem
 is that, since <code>__annotations__</code> is optional on classes, and
 because classes can inherit attributes from their base classes,
 accessing the <code>__annotations__</code> attribute of a class may
@@ -362,10 +362,10 @@ As an example:</p>
 <p>This will print the annotations dict from <code>Base</code>, not
 <code>Derived</code>.</p>
 <p>Your code will have to have a separate code path if the object
-you're examining is a class (<code>isinstance(o, type)</code>).
+you’re examining is a class (<code>isinstance(o, type)</code>).
 In that case, best practice relies on an implementation detail
 of Python 3.9 and before: if a class has annotations defined,
-they are stored in the class's <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> dictionary.  Since
+they are stored in the class’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> dictionary.  Since
 the class may or may not have annotations defined, best practice
 is to call the <a class="reference internal" href="../library/stdtypes.html#py:method:dict.get"><code class="xref py method docutils literal">get</code></a> method on the class dict.</p>
 <p>To put it all together, here is some sample code that safely
@@ -377,21 +377,21 @@ object in Python 3.9 and before:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ann</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">getattr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">o</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__annotations__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>After running this code, <code>ann</code> should be either a
-dictionary or <code>None</code>.  You're encouraged to double-check
+dictionary or <code>None</code>.  You’re encouraged to double-check
 the type of <code>ann</code> using <a class="reference internal" href="../library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> before further
 examination.</p>
 <p>Note that some exotic or malformed type objects may not have
 a <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute, so for extra safety you may also wish
 to use <a class="reference internal" href="../library/functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a> to access <code class="xref py attribute docutils literal">__dict__</code>.</p>
 <h2 id="manually-un-stringizing-stringized-annotations">Manually Un-Stringizing Stringized Annotations</h2>
-<p>In situations where some annotations may be "stringized",
+<p>In situations where some annotations may be “stringized”,
 and you wish to evaluate those strings to produce the
 Python values they represent, it really is best to
 call <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a> to do this work
 for you.</p>
-<p>If you're using Python 3.9 or older, or if for some reason
-you can't use <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a>, you'll need
-to duplicate its logic.  You're encouraged to examine the
+<p>If you’re using Python 3.9 or older, or if for some reason
+you can’t use <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a>, you’ll need
+to duplicate its logic.  You’re encouraged to examine the
 implementation of <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a> in the
 current Python version and follow a similar approach.</p>
 <p>In a nutshell, if you wish to evaluate a stringized annotation
@@ -419,18 +419,18 @@ be successfully turned into Python values by <a class="reference internal" href=
 String values could theoretically contain any valid string,
 and in practice there are valid use cases for type hints that
 require annotating with string values that specifically
-<em>can't</em> be evaluated.  For example:</p>
+<em>can’t</em> be evaluated.  For example:</p>
 <ul>
 <li><p><span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0604/"><strong>PEP 604</strong></a> union types using <code>|</code>, before support for this
 was added to Python 3.10.</p>
 </li>
-<li><p>Definitions that aren't needed at runtime, only imported
+<li><p>Definitions that aren’t needed at runtime, only imported
 when <a class="reference internal" href="../library/typing.html#py:data:typing.TYPE_CHECKING"><code class="xref py data docutils literal">typing.TYPE_CHECKING</code></a> is true.</p>
 </li>
 </ul>
 <p>If <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> attempts to evaluate such values, it will
 fail and raise an exception.  So, when designing a library
-API that works with annotations, it's recommended to only
+API that works with annotations, it’s recommended to only
 attempt to evaluate string values when explicitly requested
 to by the caller.</p>
 <h2 id="best-practices-for-annotations-in-any-python-version">Best Practices For <code>__annotations__</code> In Any Python Version</h2>
@@ -446,7 +446,7 @@ Instead, use <a class="reference internal" href="../library/annotationlib.html#p
 or <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a> (Python 3.10+).</p>
 </li>
 <li><p>If you do directly access the <code>__annotations__</code> member
-of an object, you should ensure that it's a
+of an object, you should ensure that it’s a
 dictionary before attempting to examine its contents.</p>
 </li>
 <li><p>You should avoid modifying <code>__annotations__</code> dicts.</p>
@@ -484,15 +484,15 @@ itself be quoted.  In effect the annotation is quoted
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">foo</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">a</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">str<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span> <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">foo</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__annotations__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>This prints <code>{'a': "'str'"}</code>.  This shouldn't really be considered
-a "quirk"; it's mentioned here simply because it might be surprising.</p>
+<p>This prints <code>{'a': "'str'"}</code>.  This shouldn’t really be considered
+a “quirk”; it’s mentioned here simply because it might be surprising.</p>
 <p>If you use a class with a custom metaclass and access <code>__annotations__</code>
 on the class, you may observe unexpected behavior; see
 <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0749/#pep749-metaclasses"><strong>749</strong></a> for some examples. You can avoid these
 quirks by using <a class="reference internal" href="../library/annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations</code></a> on Python 3.14+ or
 <a class="reference internal" href="../library/inspect.html#py:function:inspect.get_annotations"><code class="xref py function docutils literal">inspect.get_annotations</code></a> on Python 3.10+. On earlier versions of
 Python, you can avoid these bugs by accessing the annotations from the
-class's <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>
+class’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>
 (for example, <code>cls.__dict__.get('__annotations__', None)</code>).</p>
 <p>In some versions of Python, instances of classes may have an <code>__annotations__</code>
 attribute. However, this is not supported functionality. If you need the

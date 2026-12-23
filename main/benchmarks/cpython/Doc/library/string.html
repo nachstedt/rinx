@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -481,7 +481,7 @@ an arbitrary set of positional and keyword arguments.
 It is just a wrapper that calls <a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>A format string argument is now <a href="../glossary.html#positional-only_parameter">positional-only</a>.</p>
+<p>A format string argument is now <a href="../glossary.html#positional-only-parameter">positional-only</a>.</p>
 </div>
 </dd>
 </dl>
@@ -519,7 +519,7 @@ auto-numbering of non-numbered positional fields is done by <a class="reference 
 Auto-numbering of <em>field_name</em> returned from <a class="reference internal" href="string.html#py:method:string.Formatter.parse"><code class="xref py method docutils literal">parse</code></a> is done by
 <a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a> before calling this method.  Returns a tuple (obj, used_key).
 The default version takes strings of the form defined in <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-3101/"><strong>PEP 3101</strong></a>,
-such as "0[name]" or "label.title". <em>args</em> and <em>kwargs</em> are as passed in to
+such as “0[name]” or “label.title”. <em>args</em> and <em>kwargs</em> are as passed in to
 <a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>. The return value <em>used_key</em> has the same meaning
 as the <em>key</em> parameter to <a class="reference internal" href="string.html#py:method:string.Formatter.get_value"><code class="xref py method docutils literal">get_value</code></a>.</p>
 </dd>
@@ -536,7 +536,7 @@ keyword arguments.</p>
 <p>For compound field names, these functions are only called for the first
 component of the field name; subsequent components are handled through
 normal attribute and indexing operations.</p>
-<p>So for example, the field expression '0.name' would cause
+<p>So for example, the field expression ‘0.name’ would cause
 <a class="reference internal" href="string.html#py:method:string.Formatter.get_value"><code class="xref py method docutils literal">get_value</code></a> to be called with a <em>key</em> argument of 0.  The <code>name</code>
 attribute will be looked up after <a class="reference internal" href="string.html#py:method:string.Formatter.get_value"><code class="xref py method docutils literal">get_value</code></a> returns by calling the
 built-in <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a> function.</p>
@@ -565,7 +565,7 @@ method is provided so that subclasses can override it.</p>
   <dt id="py:method:string.Formatter.convert_field"><code class="sig-name">convert_field(value, conversion)</code></dt>
   <dd><p>Converts the value (returned by <a class="reference internal" href="string.html#py:method:string.Formatter.get_field"><code class="xref py method docutils literal">get_field</code></a>) given a conversion type
 (as in the tuple returned by the <a class="reference internal" href="string.html#py:method:string.Formatter.parse"><code class="xref py method docutils literal">parse</code></a> method).  The default
-version understands 's' (str), 'r' (repr) and 'a' (ascii) conversion
+version understands ‘s’ (str), ‘r’ (repr) and ‘a’ (ascii) conversion
 types.</p>
 </dd>
 </dl>
@@ -580,7 +580,7 @@ related to that of <a href="../reference/lexical_analysis.html#f-strings">format
 <a href="../reference/lexical_analysis.html#t-strings">template string literals</a>, but it is less sophisticated
 and, in particular, does not support arbitrary expressions in interpolations.</p>
 <span id="index-0"></span>
-<p>Format strings contain "replacement fields" surrounded by curly braces <code>{}</code>.
+<p>Format strings contain “replacement fields” surrounded by curly braces <code>{}</code>.
 Anything that is not contained in braces is considered literal text, which is
 copied unchanged to the output.  If you need to include a brace character in the
 literal text, it can be escaped by doubling: <code>{{</code> and <code>}}</code>.</p>
@@ -605,7 +605,7 @@ preceded by an exclamation point <code>'!'</code>, and a <em>format_spec</em>, w
 by a colon <code>':'</code>.  These specify a non-default format for the replacement value.</p>
 <p>See also the <a href="string.html#formatspec">Format Specification Mini-Language</a> section.</p>
 <p>The <em>field_name</em> itself begins with an <em>arg_name</em> that is either a number or a
-keyword.  If it's a number, it refers to a positional argument, and if it's a keyword,
+keyword.  If it’s a number, it refers to a positional argument, and if it’s a keyword,
 it refers to a named keyword argument. An <em>arg_name</em> is treated as a number if
 a call to <a class="reference internal" href="stdtypes.html#py:method:str.isdecimal"><code class="xref py method docutils literal">str.isdecimal</code></a> on the string would return true.
 If the numerical arg_names in a format string
@@ -658,8 +658,8 @@ on the value, <code>'!r'</code> which calls <a class="reference internal" href="
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">More <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span><span class="hl-storage hl-modifier hl-conversion hl-python">!a</span><span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span>                      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Calls ascii() on the argument first</span></span></pre></div>
 <p>The <em>format_spec</em> field contains a specification of how the value should be
 presented, including such details as field width, alignment, padding, decimal
-precision and so on.  Each value type can define its own "formatting
-mini-language" or interpretation of the <em>format_spec</em>.</p>
+precision and so on.  Each value type can define its own “formatting
+mini-language” or interpretation of the <em>format_spec</em>.</p>
 <p>Most built-in types support a common formatting mini-language, which is
 described in the next section.</p>
 <p>A <em>format_spec</em> field can also include nested replacement fields within it.
@@ -671,7 +671,7 @@ This allows the formatting of a value to be dynamically specified.</p>
 <p>See the <a href="string.html#formatexamples">Format examples</a> section for some examples.</p>
 <a id="formatspec"></a>
 <h3 id="format-specification-mini-language">Format Specification Mini-Language</h3>
-<p>"Format specifications" are used within replacement fields contained within a
+<p>“Format specifications” are used within replacement fields contained within a
 format string to define how individual values are presented (see
 <a href="string.html#formatstrings">Format String Syntax</a>, <a href="../reference/lexical_analysis.html#f-strings">f-strings</a>, and <a href="../reference/lexical_analysis.html#t-strings">t-strings</a>).
 They can also be passed directly to the built-in
@@ -702,10 +702,10 @@ non-empty format specification typically modifies the result.</p>
 </div>
 <p>If a valid <em>align</em> value is specified, it can be preceded by a <em>fill</em>
 character that can be any character and defaults to a space if omitted.
-It is not possible to use a literal curly brace ("<code>{</code>" or "<code>}</code>") as
+It is not possible to use a literal curly brace (”<code>{</code>” or “<code>}</code>”) as
 the <em>fill</em> character in a <a href="../reference/lexical_analysis.html#f-strings">formatted string literal</a> or when using the <a class="reference internal" href="stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a>
 method.  However, it is possible to insert a curly brace
-with a nested replacement field.  This limitation doesn't
+with a nested replacement field.  This limitation doesn’t
 affect the <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format</code></a> function.</p>
 <p>The meaning of the various alignment options is as follows:</p>
 <span id="index-1"></span>
@@ -714,7 +714,7 @@ affect the <a class="reference internal" href="functions.html#py:function:format
 <tr>
 <th><p>Option</p>
 </th>
-<th colspan="2"><p>Meaning</p>
+<th><p>Meaning</p>
 </th>
 </tr>
 </thead>
@@ -722,32 +722,32 @@ affect the <a class="reference internal" href="functions.html#py:function:format
 <tr>
 <td><p><code>'&lt;'</code></p>
 </td>
-<td colspan="2"><p>Forces the field to be left-aligned within the available
+<td><p>Forces the field to be left-aligned within the available
 space (this is the default for most objects).</p>
 </td>
 </tr>
 <tr>
 <td><p><code>'&gt;'</code></p>
 </td>
-<td colspan="2"><p>Forces the field to be right-aligned within the
+<td><p>Forces the field to be right-aligned within the
 available space (this is the default for numbers).</p>
 </td>
 </tr>
 <tr>
 <td><p><code>'='</code></p>
 </td>
-<td colspan="2"><p>Forces the padding to be placed after the sign (if any)
+<td><p>Forces the padding to be placed after the sign (if any)
 but before the digits.  This is used for printing fields
-in the form '+000000120'. This alignment option is only
+in the form ‘+000000120’. This alignment option is only
 valid for numeric types, excluding <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a>.
-It becomes the default for numbers when '0' immediately
+It becomes the default for numbers when ‘0’ immediately
 precedes the field width.</p>
 </td>
 </tr>
 <tr>
 <td><p><code>'^'</code></p>
 </td>
-<td colspan="2"><p>Forces the field to be centered within the available
+<td><p>Forces the field to be centered within the available
 space.</p>
 </td>
 </tr>
@@ -762,7 +762,7 @@ following:</p>
 <table>
 <thead>
 <tr>
-<th colspan="2"><p>Option</p>
+<th><p>Option</p>
 </th>
 <th><p>Meaning</p>
 </th>
@@ -770,21 +770,21 @@ following:</p>
 </thead>
 <tbody>
 <tr>
-<td colspan="2"><p><code>'+'</code></p>
+<td><p><code>'+'</code></p>
 </td>
 <td><p>Indicates that a sign should be used for both
 positive as well as negative numbers.</p>
 </td>
 </tr>
 <tr>
-<td colspan="2"><p><code>'-'</code></p>
+<td><p><code>'-'</code></p>
 </td>
 <td><p>Indicates that a sign should be used only for negative
 numbers (this is the default behavior).</p>
 </td>
 </tr>
 <tr>
-<td colspan="2"><p>space</p>
+<td><p>space</p>
 </td>
 <td><p>Indicates that a leading space should be used on
 positive numbers, and a minus sign on negative numbers.</p>
@@ -801,7 +801,7 @@ floating-point presentation types.</p>
 <p>Added the <code>'z'</code> option (see also <span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0682/"><strong>PEP 682</strong></a>).</p>
 </div>
 <span id="index-4"></span>
-<p>The <code>'#'</code> option causes the "alternate form" to be used for the
+<p>The <code>'#'</code> option causes the “alternate form” to be used for the
 conversion.  The alternate form is defined differently for different
 types.  This option is only valid for integer, float and complex
 types. For integers, when binary, octal, or hexadecimal output
@@ -994,7 +994,7 @@ integer to a floating-point number before formatting.</p>
 <tr>
 <th><p>Type</p>
 </th>
-<th colspan="2"><p>Meaning</p>
+<th><p>Meaning</p>
 </th>
 </tr>
 </thead>
@@ -1002,9 +1002,9 @@ integer to a floating-point number before formatting.</p>
 <tr>
 <td><p><code>'e'</code></p>
 </td>
-<td colspan="2"><p>Scientific notation. For a given precision <code>p</code>,
+<td><p>Scientific notation. For a given precision <code>p</code>,
 formats the number in scientific notation with the
-letter 'e' separating the coefficient from the exponent.
+letter ‘e’ separating the coefficient from the exponent.
 The coefficient has one digit before and <code>p</code> digits
 after the decimal point, for a total of <code>p + 1</code>
 significant digits. With no precision given, uses a
@@ -1017,14 +1017,14 @@ point is omitted unless the <code>#</code> option is used.</p>
 <tr>
 <td><p><code>'E'</code></p>
 </td>
-<td colspan="2"><p>Scientific notation. Same as <code>'e'</code> except it uses
-an upper case 'E' as the separator character.</p>
+<td><p>Scientific notation. Same as <code>'e'</code> except it uses
+an upper case ‘E’ as the separator character.</p>
 </td>
 </tr>
 <tr>
 <td><p><code>'f'</code></p>
 </td>
-<td colspan="2"><p>Fixed-point notation. For a given precision <code>p</code>,
+<td><p>Fixed-point notation. For a given precision <code>p</code>,
 formats the number as a decimal number with exactly
 <code>p</code> digits following the decimal point. With no
 precision given, uses a precision of <code>6</code> digits after
@@ -1037,14 +1037,14 @@ point is omitted unless the <code>#</code> option is used.</p>
 <tr>
 <td><p><code>'F'</code></p>
 </td>
-<td colspan="2"><p>Fixed-point notation. Same as <code>'f'</code>, but converts
+<td><p>Fixed-point notation. Same as <code>'f'</code>, but converts
 <code>nan</code> to  <code>NAN</code> and <code>inf</code> to <code>INF</code>.</p>
 </td>
 </tr>
 <tr>
 <td><p><code>'g'</code></p>
 </td>
-<td colspan="2"><p>General format.  For a given precision <code>p &gt;= 1</code>,
+<td><p>General format.  For a given precision <code>p &gt;= 1</code>,
 this rounds the number to <code>p</code> significant digits and
 then formats the result in either fixed-point format
 or in scientific notation, depending on its magnitude.
@@ -1079,7 +1079,7 @@ the precision.</p>
 <tr>
 <td><p><code>'G'</code></p>
 </td>
-<td colspan="2"><p>General format. Same as <code>'g'</code> except switches to
+<td><p>General format. Same as <code>'g'</code> except switches to
 <code>'E'</code> if the number gets too large. The
 representations of infinity and NaN are uppercased, too.</p>
 </td>
@@ -1087,7 +1087,7 @@ representations of infinity and NaN are uppercased, too.</p>
 <tr>
 <td><p><code>'n'</code></p>
 </td>
-<td colspan="2"><p>Number. This is the same as <code>'g'</code>, except that it uses
+<td><p>Number. This is the same as <code>'g'</code>, except that it uses
 the current locale setting to insert the appropriate
 digit group separators
 for the integral part of a number.</p>
@@ -1096,14 +1096,14 @@ for the integral part of a number.</p>
 <tr>
 <td><p><code>'%'</code></p>
 </td>
-<td colspan="2"><p>Percentage. Multiplies the number by 100 and displays
+<td><p>Percentage. Multiplies the number by 100 and displays
 in fixed (<code>'f'</code>) format, followed by a percent sign.</p>
 </td>
 </tr>
 <tr>
 <td><p>None</p>
 </td>
-<td colspan="2"><p>For <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> this is like the <code>'g'</code> type, except
+<td><p>For <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> this is like the <code>'g'</code> type, except
 that when fixed-point notation is used to format the
 result, it always includes at least one digit past the
 decimal point, and switches to the scientific notation
@@ -1163,7 +1163,7 @@ following examples.</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">coord</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">latitude<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">37.24N<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">longitude<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">-115.81W<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Coordinates: <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>latitude<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span>, <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>longitude<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">format</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">coord</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Coordinates: 37.24N, -115.81W<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p>Accessing arguments' attributes:</p>
+<p>Accessing arguments’ attributes:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-imaginary hl-decimal hl-python">5<span class="hl-storage hl-type hl-numeric hl-python">j</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">The complex number <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>0<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span> is formed from the real part <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>0.real<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span> <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></span>
@@ -1177,7 +1177,7 @@ following examples.</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">str</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Point</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Point(4, 2)<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p>Accessing arguments' items:</p>
+<p>Accessing arguments’ items:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">coord</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">X: <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>0[0]<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span>;  Y: <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>0[1]<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">format</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">coord</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1335,7 +1335,7 @@ and there are duplicates, the placeholders from <em>kwds</em> take precedence.</
 original placeholder will appear in the resulting string intact.  Also,
 unlike with <a class="reference internal" href="string.html#py:method:string.Template.substitute"><code class="xref py method docutils literal">substitute</code></a>, any other appearances of the <code>$</code> will
 simply return <code>$</code> instead of raising <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
-<p>While other exceptions may still occur, this method is called "safe"
+<p>While other exceptions may still occur, this method is called “safe”
 because it always tries to return a usable string instead of
 raising an exception.  In another sense, <a class="reference internal" href="string.html#py:method:string.Template.safe_substitute"><code class="xref py method docutils literal">safe_substitute</code></a> may be
 anything other than safe, since it will silently ignore malformed
@@ -1364,8 +1364,8 @@ they first appear, ignoring any invalid identifiers.</p>
 <p><a class="reference internal" href="string.html#py:class:string.Template"><code class="xref py class docutils literal">Template</code></a> instances also provide one public data attribute:</p>
 <dl class="py attribute">
   <dt id="py:attribute:string.Template.template"><code class="sig-name">template</code></dt>
-  <dd><p>This is the object passed to the constructor's <em>template</em> argument.  In
-general, you shouldn't change it, but read-only access is not enforced.</p>
+  <dd><p>This is the object passed to the constructor’s <em>template</em> argument.  In
+general, you shouldn’t change it, but read-only access is not enforced.</p>
 </dd>
 </dl>
 </dd>
@@ -1397,7 +1397,7 @@ introducing delimiter.  The default value is <code>$</code>.  Note that this sho
 <em>not</em> be a regular expression, as the implementation will call
 <a href="#" class="broken-link"><code class="xref py method docutils literal">re.escape</code></a> on this string as needed.  Note further that you cannot
 change the delimiter after class creation (i.e. a different delimiter must
-be set in the subclass's class namespace).</p>
+be set in the subclass’s class namespace).</p>
 </li>
 <li><p><em>idpattern</em> – This is the regular expression describing the pattern for
 non-braced placeholders.  The default value is the regular expression
@@ -1406,7 +1406,7 @@ non-braced placeholders.  The default value is the regular expression
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Since default <em>flags</em> is <code>re.IGNORECASE</code>, pattern <code>[a-z]</code> can match
-with some non-ASCII characters. That's why we use the local <code>a</code> flag
+with some non-ASCII characters. That’s why we use the local <code>a</code> flag
 here.</p>
 </div>
 <div class="versionchanged">

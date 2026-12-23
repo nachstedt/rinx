@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -450,16 +450,16 @@ keyword and using <code class="xref py class docutils literal">ABCMeta</code> di
   <dd><p>Metaclass for defining Abstract Base Classes (ABCs).</p>
 <p>Use this metaclass to create an ABC.  An ABC can be subclassed directly, and
 then acts as a mix-in class.  You can also register unrelated concrete
-classes (even built-in classes) and unrelated ABCs as "virtual subclasses" –
+classes (even built-in classes) and unrelated ABCs as “virtual subclasses” –
 these and their descendants will be considered subclasses of the registering
 ABC by the built-in <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a> function, but the registering ABC
-won't show up in their MRO (Method Resolution Order) nor will method
+won’t show up in their MRO (Method Resolution Order) nor will method
 implementations defined by the registering ABC be callable (not even via
 <a href="#" class="broken-link"><code class="xref py function docutils literal">super</code></a>). [#]_</p>
 <p>Classes created with a metaclass of <code class="xref py class docutils literal">ABCMeta</code> have the following method:</p>
 <dl class="py method">
   <dt id="py:method:abc.ABCMeta.register"><code class="sig-name">register(subclass)</code></dt>
-  <dd><p>Register <em>subclass</em> as a "virtual subclass" of this ABC. For
+  <dd><p>Register <em>subclass</em> as a “virtual subclass” of this ABC. For
 example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">abc</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-variable hl-other hl-constant hl-python">ABC</span></span></span>
@@ -547,17 +547,17 @@ available as a method of <code>Foo</code>, so it is provided separately.</p>
 <dl class="py function">
   <dt id="py:function:abc.abstractmethod"><code class="sig-name">@abstractmethod</code></dt>
   <dd><p>A decorator indicating abstract methods.</p>
-<p>Using this decorator requires that the class's metaclass is <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a>
+<p>Using this decorator requires that the class’s metaclass is <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a>
 or is derived from it.  A class that has a metaclass derived from
 <code class="xref py class docutils literal">ABCMeta</code> cannot be instantiated unless all of its abstract methods
 and properties are overridden.  The abstract methods can be called using any
-of the normal 'super' call mechanisms.  <code class="xref py function docutils literal">abstractmethod</code> may be used
+of the normal ‘super’ call mechanisms.  <code class="xref py function docutils literal">abstractmethod</code> may be used
 to declare abstract methods for properties and descriptors.</p>
 <p>Dynamically adding abstract methods to a class, or attempting to modify the
 abstraction status of a method or class once it is created, are only
 supported using the <a class="reference internal" href="abc.html#py:function:abc.update_abstractmethods"><code class="xref py function docutils literal">update_abstractmethods</code></a> function.  The
 <code class="xref py function docutils literal">abstractmethod</code> only affects subclasses derived using regular
-inheritance; "virtual subclasses" registered with the ABC's
+inheritance; “virtual subclasses” registered with the ABC’s
 <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">register</code></a> method are not affected.</p>
 <p>When <code class="xref py function docutils literal">abstractmethod</code> is applied in combination with other method
 descriptors, it should be applied as the innermost decorator, as shown in
@@ -596,7 +596,7 @@ the following usage examples:</p>
 the descriptor must identify itself as abstract using
 <code class="xref py attribute docutils literal">__isabstractmethod__</code>. In general, this attribute should be <code>True</code>
 if any of the methods used to compose the descriptor are abstract. For
-example, Python's built-in <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a> does the equivalent of:</p>
+example, Python’s built-in <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a> does the equivalent of:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Descriptor</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span>
@@ -717,15 +717,15 @@ The token changes with every call to <a class="reference internal" href="abc.htm
 </dl>
 <dl class="py function">
   <dt id="py:function:abc.update_abstractmethods"><code class="sig-name">update_abstractmethods(cls)</code></dt>
-  <dd><p>A function to recalculate an abstract class's abstraction status. This
-function should be called if a class's abstract methods have been
+  <dd><p>A function to recalculate an abstract class’s abstraction status. This
+function should be called if a class’s abstract methods have been
 implemented or changed after it was created. Usually, this function should
 be called from within a class decorator.</p>
 <p>Returns <em>cls</em>, to allow usage as a class decorator.</p>
 <p>If <em>cls</em> is not an instance of <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a>, does nothing.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This function assumes that <em>cls</em>'s superclasses are already updated.
+<p>This function assumes that <em>cls</em>’s superclasses are already updated.
 It does not update any subclasses.</p>
 </div>
 <div class="versionadded">

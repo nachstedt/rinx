@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -298,11 +298,11 @@ by various programs.  Display terminals support various control codes
 to perform common operations such as moving the cursor, scrolling the
 screen, and erasing areas.  Different terminals use widely differing
 codes, and often have their own minor quirks.</p>
-<p>In a world of graphical displays, one might ask "why bother"?  It's
+<p>In a world of graphical displays, one might ask “why bother”?  It’s
 true that character-cell display terminals are an obsolete technology,
 but there are niches in which being able to do fancy things with them
 are still valuable.  One niche is on small-footprint or embedded
-Unixes that don't run an X server.  Another is tools such as OS
+Unixes that don’t run an X server.  Another is tools such as OS
 installers and kernel configurators that may have to run before any
 graphical support is available.</p>
 <p>The curses library provides fairly basic functionality, providing the
@@ -311,31 +311,31 @@ non-overlapping windows of text.  The contents of a window can be
 changed in various ways—adding text, erasing it, changing its
 appearance—and the curses library will figure out what control codes
 need to be sent to the terminal to produce the right output.  curses
-doesn't provide many user-interface concepts such as buttons, checkboxes,
+doesn’t provide many user-interface concepts such as buttons, checkboxes,
 or dialogs; if you need such features, consider a user interface library such as
 :pypi:`Urwid`.</p>
 <p>The curses library was originally written for BSD Unix; the later System V
 versions of Unix from AT&amp;T added many enhancements and new functions. BSD curses
 is no longer maintained, having been replaced by ncurses, which is an
-open-source implementation of the AT&amp;T interface.  If you're using an
+open-source implementation of the AT&amp;T interface.  If you’re using an
 open-source Unix such as Linux or FreeBSD, your system almost certainly uses
 ncurses.  Since most current commercial Unix versions are based on System V
 code, all the functions described here will probably be available.  The older
 versions of curses carried by some proprietary Unixes may not support
 everything, though.</p>
-<p>The Windows version of Python doesn't include the <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a>
+<p>The Windows version of Python doesn’t include the <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a>
 module.  A ported version called :pypi:`UniCurses` is available.</p>
 <h3 id="the-python-curses-module">The Python curses module</h3>
 <p>The Python module is a fairly simple wrapper over the C functions provided by
-curses; if you're already familiar with curses programming in C, it's really
+curses; if you’re already familiar with curses programming in C, it’s really
 easy to transfer that knowledge to Python.  The biggest difference is that the
 Python interface makes things simpler by merging different C functions such as
 <code class="xref c function docutils literal">addstr</code>, <code class="xref c function docutils literal">mvaddstr</code>, and <code class="xref c function docutils literal">mvwaddstr</code> into a single
-<a class="reference internal" href="../library/curses.html#py:method:curses.window.addstr"><code class="xref py method docutils literal">addstr</code></a> method.  You'll see this covered in more
+<a class="reference internal" href="../library/curses.html#py:method:curses.window.addstr"><code class="xref py method docutils literal">addstr</code></a> method.  You’ll see this covered in more
 detail later.</p>
 <p>This HOWTO is an introduction to writing text-mode programs with curses
-and Python. It doesn't attempt to be a complete guide to the curses API; for
-that, see the Python library guide's section on ncurses, and the C manual pages
+and Python. It doesn’t attempt to be a complete guide to the curses API; for
+that, see the Python library guide’s section on ncurses, and the C manual pages
 for ncurses.  It will, however, give you the basic ideas.</p>
 <h2 id="starting-and-ending-a-curses-application">Starting and ending a curses application</h2>
 <p>Before doing anything, curses must be initialized.  This is done by
@@ -363,11 +363,11 @@ mode, as opposed to the usual buffered input mode.</p>
 keys such as Page Up and Home, as a multibyte escape sequence.  While you could
 write your application to expect such sequences and process them accordingly,
 curses can do it for you, returning a special value such as
-<a class="reference internal" href="../library/curses.html#py:data:curses.KEY_LEFT"><code class="xref py data docutils literal">curses.KEY_LEFT</code></a>.  To get curses to do the job, you'll have to enable
+<a class="reference internal" href="../library/curses.html#py:data:curses.KEY_LEFT"><code class="xref py data docutils literal">curses.KEY_LEFT</code></a>.  To get curses to do the job, you’ll have to enable
 keypad mode.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">stdscr</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">keypad</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Terminating a curses application is much easier than starting one. You'll need
+<p>Terminating a curses application is much easier than starting one. You’ll need
 to call:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">curses</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">nocbreak</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -410,8 +410,8 @@ Once the callable returns, <code class="xref py function docutils literal">wrapp
 state of the terminal.  The callable is called inside a
 :keyword:`try`…:keyword:`except` that catches exceptions, restores
 the state of the terminal, and then re-raises the exception.  Therefore
-your terminal won't be left in a funny state on exception and you'll be
-able to read the exception's message and traceback.</p>
+your terminal won’t be left in a funny state on exception and you’ll be
+able to read the exception’s message and traceback.</p>
 <h2 id="windows-and-pads">Windows and Pads</h2>
 <p>Windows are the basic abstraction in curses.  A window object represents a
 rectangular area of the screen, and supports methods to display text,
@@ -431,13 +431,13 @@ Coordinates are always passed in the order <em>y,x</em>, and the top-left
 corner of a window is coordinate (0,0).  This breaks the normal
 convention for handling coordinates where the <em>x</em> coordinate comes
 first.  This is an unfortunate difference from most other computer
-applications, but it's been part of curses since it was first written,
-and it's too late to change things now.</p>
+applications, but it’s been part of curses since it was first written,
+and it’s too late to change things now.</p>
 <p>Your application can determine the size of the screen by using the
 <a class="reference internal" href="../library/curses.html#py:data:curses.LINES"><code class="xref py data docutils literal">curses.LINES</code></a> and <a class="reference internal" href="../library/curses.html#py:data:curses.COLS"><code class="xref py data docutils literal">curses.COLS</code></a> variables to obtain the <em>y</em> and
 <em>x</em> sizes.  Legal coordinates will then extend from <code>(0,0)</code> to
 <code>(curses.LINES - 1, curses.COLS - 1)</code>.</p>
-<p>When you call a method to display or erase text, the effect doesn't
+<p>When you call a method to display or erase text, the effect doesn’t
 immediately show up on the display.  Instead you must call the
 <a class="reference internal" href="../library/curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a> method of window objects to update the
 screen.</p>
@@ -447,9 +447,9 @@ time required to redraw the screen was very important.  Instead curses
 accumulates changes to the screen and displays them in the most
 efficient manner when you call <code class="xref py method docutils literal">refresh</code>.  For example, if your
 program displays some text in a window and then clears the window,
-there's no need to send the original text because they're never
+there’s no need to send the original text because they’re never
 visible.</p>
-<p>In practice, explicitly telling curses to redraw a window doesn't
+<p>In practice, explicitly telling curses to redraw a window doesn’t
 really complicate programming with curses much. Most programs go into a flurry
 of activity, and then pause waiting for a keypress or some other action on the
 part of the user.  All you have to do is to be sure that the screen has been
@@ -458,7 +458,7 @@ redrawn before pausing to wait for user input, by first calling
 window.</p>
 <p>A pad is a special case of a window; it can be larger than the actual display
 screen, and only a portion of the pad displayed at a time. Creating a pad
-requires the pad's height and width, while refreshing a pad requires giving the
+requires the pad’s height and width, while refreshing a pad requires giving the
 coordinates of the on-screen area where a subsection of the pad will be
 displayed.</p>
 <div class="highlight hl-code"><pre>
@@ -506,7 +506,7 @@ physical screen to match the desired state recorded in the data structure.</p>
 update the data structure, and then call <code class="xref py function docutils literal">doupdate</code> to update
 the screen.</p>
 <h2 id="displaying-text">Displaying Text</h2>
-<p>From a C programmer's point of view, curses may sometimes look like a
+<p>From a C programmer’s point of view, curses may sometimes look like a
 twisty maze of functions, all subtly different.  For example,
 <code class="xref c function docutils literal">addstr</code> displays a string at the current cursor location in
 the <code>stdscr</code> window, while <code class="xref c function docutils literal">mvaddstr</code> moves to a given y,x
@@ -560,12 +560,12 @@ display <em>str</em> or <em>ch</em>, using attribute <em>attr</em></p>
 </tbody>
 </table>
 <p>Attributes allow displaying text in highlighted forms such as boldface,
-underline, reverse code, or in color.  They'll be explained in more detail in
+underline, reverse code, or in color.  They’ll be explained in more detail in
 the next subsection.</p>
 <p>The <a class="reference internal" href="../library/curses.html#py:method:curses.window.addstr"><code class="xref py method docutils literal">addstr</code></a> method takes a Python string or
 bytestring as the value to be displayed.  The contents of bytestrings
 are sent to the terminal as-is.  Strings are encoded to bytes using
-the value of the window's <a class="reference internal" href="../library/curses.html#py:attribute:curses.window.encoding"><code class="xref py attribute docutils literal">encoding</code></a> attribute; this defaults to
+the value of the window’s <a class="reference internal" href="../library/curses.html#py:attribute:curses.window.encoding"><code class="xref py attribute docutils literal">encoding</code></a> attribute; this defaults to
 the default system encoding as returned by <a class="reference internal" href="../library/locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding</code></a>.</p>
 <p>The <a class="reference internal" href="../library/curses.html#py:method:curses.window.addch"><code class="xref py method docutils literal">addch</code></a> methods take a character, which can be
 either a string of length 1, a bytestring of length 1, or an integer.</p>
@@ -579,14 +579,14 @@ leave out the <em>y,x</em> coordinates, the string or character will be displaye
 wherever the last operation left off.  You can also move the cursor with the
 <code>move(y,x)</code> method.  Because some terminals always display a flashing cursor,
 you may want to ensure that the cursor is positioned in some location where it
-won't be distracting; it can be confusing to have the cursor blinking at some
+won’t be distracting; it can be confusing to have the cursor blinking at some
 apparently random location.</p>
-<p>If your application doesn't need a blinking cursor at all, you can
+<p>If your application doesn’t need a blinking cursor at all, you can
 call <code>curs_set(False)</code> to make it invisible.  For compatibility
-with older curses versions, there's a <code>leaveok(bool)</code> function
-that's a synonym for <a class="reference internal" href="../library/curses.html#py:function:curses.curs_set"><code class="xref py function docutils literal">curs_set</code></a>.  When <em>bool</em> is true, the
+with older curses versions, there’s a <code>leaveok(bool)</code> function
+that’s a synonym for <a class="reference internal" href="../library/curses.html#py:function:curses.curs_set"><code class="xref py function docutils literal">curs_set</code></a>.  When <em>bool</em> is true, the
 curses library will attempt to suppress the flashing cursor, and you
-won't need to worry about leaving it in odd locations.</p>
+won’t need to worry about leaving it in odd locations.</p>
 <h3 id="attributes-and-color">Attributes and Color</h3>
 <p>Characters can be displayed in different ways.  Status lines in a text-based
 application are commonly shown in reverse video, or a text viewer may need to
@@ -594,9 +594,9 @@ highlight certain words.  curses supports this by allowing you to specify an
 attribute for each cell on the screen.</p>
 <p>An attribute is an integer, each bit representing a different
 attribute.  You can try to display text with multiple attribute bits
-set, but curses doesn't guarantee that all the possible combinations
-are available, or that they're all visually distinct.  That depends on
-the ability of the terminal being used, so it's safest to stick to the
+set, but curses doesn’t guarantee that all the possible combinations
+are available, or that they’re all visually distinct.  That depends on
+the ability of the terminal being used, so it’s safest to stick to the
 most commonly available attributes, listed here.</p>
 <table>
 <thead>
@@ -657,17 +657,17 @@ most common such terminal is probably the Linux console, followed by color
 xterms.</p>
 <p>To use color, you must call the <a class="reference internal" href="../library/curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color</code></a> function soon
 after calling <a class="reference internal" href="../library/curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a>, to initialize the default color set
-(the <a class="reference internal" href="../library/curses.html#py:function:curses.wrapper"><code class="xref py function docutils literal">curses.wrapper</code></a> function does this automatically).  Once that's
+(the <a class="reference internal" href="../library/curses.html#py:function:curses.wrapper"><code class="xref py function docutils literal">curses.wrapper</code></a> function does this automatically).  Once that’s
 done, the <a class="reference internal" href="../library/curses.html#py:function:curses.has_colors"><code class="xref py function docutils literal">has_colors</code></a> function returns TRUE if the terminal
 in use can
-actually display color.  (Note: curses uses the American spelling 'color',
-instead of the Canadian/British spelling 'colour'.  If you're used to the
-British spelling, you'll have to resign yourself to misspelling it for the sake
+actually display color.  (Note: curses uses the American spelling ‘color’,
+instead of the Canadian/British spelling ‘colour’.  If you’re used to the
+British spelling, you’ll have to resign yourself to misspelling it for the sake
 of these functions.)</p>
 <p>The curses library maintains a finite number of color pairs, containing a
 foreground (or text) color and a background color.  You can get the attribute
 value corresponding to a color pair with the <a class="reference internal" href="../library/curses.html#py:function:curses.color_pair"><code class="xref py function docutils literal">color_pair</code></a>
-function; this can be bitwise-OR'ed with other attributes such as
+function; this can be bitwise-OR’ed with other attributes such as
 <a class="reference internal" href="../library/curses.html#py:data:curses.A_REVERSE"><code class="xref py data docutils literal">A_REVERSE</code></a>, but again, such combinations are not guaranteed to work
 on all terminals.</p>
 <p>An example, which displays a line of text using color pair 1:</p>
@@ -683,7 +683,7 @@ colors when it activates color mode.  They are: 0:black, 1:red,
 2:green, 3:yellow, 4:blue, 5:magenta, 6:cyan, and 7:white.  The <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a>
 module defines named constants for each of these colors:
 <a class="reference internal" href="../library/curses.html#py:data:curses.COLOR_BLACK"><code class="xref py data docutils literal">curses.COLOR_BLACK</code></a>, <a class="reference internal" href="../library/curses.html#py:data:curses.COLOR_RED"><code class="xref py data docutils literal">curses.COLOR_RED</code></a>, and so forth.</p>
-<p>Let's put all this together. To change color 1 to red text on a white
+<p>Let’s put all this together. To change color 1 to red text on a white
 background, you would call:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">curses</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">init_pair</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">curses</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">COLOR_RED</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">curses</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">COLOR_WHITE</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -694,14 +694,14 @@ with:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">stdscr</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">addstr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">RED ALERT!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">curses</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">color_pair</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Very fancy terminals can change the definitions of the actual colors to a given
 RGB value.  This lets you change color 1, which is usually red, to purple or
-blue or any other color you like.  Unfortunately, the Linux console doesn't
-support this, so I'm unable to try it out, and can't provide any examples.  You
+blue or any other color you like.  Unfortunately, the Linux console doesn’t
+support this, so I’m unable to try it out, and can’t provide any examples.  You
 can check if your terminal can do this by calling
 <a class="reference internal" href="../library/curses.html#py:function:curses.can_change_color"><code class="xref py function docutils literal">can_change_color</code></a>, which returns <code>True</code> if the capability is
-there.  If you're lucky enough to have such a talented terminal, consult your
-system's man pages for more information.</p>
+there.  If you’re lucky enough to have such a talented terminal, consult your
+system’s man pages for more information.</p>
 <h2 id="user-input">User Input</h2>
-<p>The C curses library offers only very simple input mechanisms. Python's
+<p>The C curses library offers only very simple input mechanisms. Python’s
 <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module adds a basic text-input widget.  (Other libraries
 such as :pypi:`Urwid` have more extensive collections of widgets.)</p>
 <p>There are two methods for getting input from a window:</p>
@@ -717,16 +717,16 @@ integer to a string.  Individual characters are returned as
 longer strings containing a key name such as <code>KEY_UP</code> or <code>^G</code>.</p>
 </li>
 </ul>
-<p>It's possible to not wait for the user using the
+<p>It’s possible to not wait for the user using the
 <a class="reference internal" href="../library/curses.html#py:method:curses.window.nodelay"><code class="xref py method docutils literal">nodelay</code></a> window method. After <code>nodelay(True)</code>,
 <code class="xref py method docutils literal">getch</code> and <code class="xref py method docutils literal">getkey</code> for the window become
 non-blocking. To signal that no input is ready, <code class="xref py method docutils literal">getch</code> returns
 <code>curses.ERR</code> (a value of -1) and <code class="xref py method docutils literal">getkey</code> raises an exception.
-There's also a <a class="reference internal" href="../library/curses.html#py:function:curses.halfdelay"><code class="xref py function docutils literal">halfdelay</code></a> function, which can be used to (in
+There’s also a <a class="reference internal" href="../library/curses.html#py:function:curses.halfdelay"><code class="xref py function docutils literal">halfdelay</code></a> function, which can be used to (in
 effect) set a timer on each <code class="xref py method docutils literal">getch</code>; if no input becomes
 available within a specified delay (measured in tenths of a second),
 curses raises an exception.</p>
-<p>The <code class="xref py method docutils literal">getch</code> method returns an integer; if it's between 0 and 255, it
+<p>The <code class="xref py method docutils literal">getch</code> method returns an integer; if it’s between 0 and 255, it
 represents the ASCII code of the key pressed.  Values greater than 255 are
 special keys such as Page Up, Home, or the cursor keys. You can compare the
 value returned to constants such as <a class="reference internal" href="../library/curses.html#py:data:curses.KEY_PPAGE"><code class="xref py data docutils literal">curses.KEY_PPAGE</code></a>,
@@ -748,8 +748,8 @@ writing more readable tests for such loops.  It also supplies
 conversion functions  that take either integer or 1-character-string arguments
 and return the same type.  For example, <a class="reference internal" href="../library/curses.ascii.html#py:function:curses.ascii.ctrl"><code class="xref py function docutils literal">curses.ascii.ctrl</code></a> returns the
 control character corresponding to its argument.</p>
-<p>There's also a method to retrieve an entire string,
-<a class="reference internal" href="../library/curses.html#py:method:curses.window.getstr"><code class="xref py method docutils literal">getstr</code></a>.  It isn't used very often, because its
+<p>There’s also a method to retrieve an entire string,
+<a class="reference internal" href="../library/curses.html#py:method:curses.window.getstr"><code class="xref py method docutils literal">getstr</code></a>.  It isn’t used very often, because its
 functionality is quite limited; the only editing keys available are
 the backspace key and the Enter key, which terminates the string.  It
 can optionally be limited to a fixed number of characters.</p>
@@ -764,7 +764,7 @@ can optionally be limited to a fixed number of characters.</p>
 Emacs-like set of keybindings.  Various methods of the
 <a class="reference internal" href="../library/curses.html#py:class:curses.textpad.Textbox"><code class="xref py class docutils literal">Textbox</code></a> class support editing with input
 validation and gathering the edit results either with or without
-trailing spaces.  Here's an example:</p>
+trailing spaces.  Here’s an example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">curses</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">curses</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">textpad</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Textbox</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">rectangle</span></span></span>
@@ -787,22 +787,22 @@ trailing spaces.  Here's an example:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">message</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">box</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">gather</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>See the library documentation on <a class="reference internal" href="../library/curses.html#py:module:curses.textpad" title="curses.textpad: Emacs-like input editing in a curses window."><code class="xref py module docutils literal">curses.textpad</code></a> for more details.</p>
 <h2 id="for-more-information">For More Information</h2>
-<p>This HOWTO doesn't cover some advanced topics, such as reading the
+<p>This HOWTO doesn’t cover some advanced topics, such as reading the
 contents of the screen or capturing mouse events from an xterm
 instance, but the Python library page for the <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module is now
 reasonably complete.  You should browse it next.</p>
-<p>If you're in doubt about the detailed behavior of the curses
+<p>If you’re in doubt about the detailed behavior of the curses
 functions, consult the manual pages for your curses implementation,
-whether it's ncurses or a proprietary Unix vendor's.  The manual pages
+whether it’s ncurses or a proprietary Unix vendor’s.  The manual pages
 will document any quirks, and provide complete lists of all the
 functions, attributes, and <a href="../library/curses.html#curses-acs-codes">ACS_*</a> characters available to
 you.</p>
-<p>Because the curses API is so large, some functions aren't supported in
-the Python interface.  Often this isn't because they're difficult to
+<p>Because the curses API is so large, some functions aren’t supported in
+the Python interface.  Often this isn’t because they’re difficult to
 implement, but because no one has needed them yet.  Also, Python
-doesn't yet support the menu library associated with ncurses.
+doesn’t yet support the menu library associated with ncurses.
 Patches adding support for these would be welcome; see
-<a href="https://devguide.python.org/">the Python Developer's Guide</a> to
+<a href="https://devguide.python.org/">the Python Developer’s Guide</a> to
 learn more about submitting patches to Python.</p>
 <ul>
 <li><p><a href="https://invisible-island.net/ncurses/ncurses-intro.html">Writing Programs with NCURSES</a>:
@@ -812,10 +812,10 @@ a lengthy tutorial for C programmers.</p>
 </li>
 <li><p><a href="https://invisible-island.net/ncurses/ncurses.faq.html">The ncurses FAQ</a></p>
 </li>
-<li><p><a href="https://www.youtube.com/watch?v=eN1eZtjLEnU">"Use curses... don't swear"</a>:
+<li><p><a href="https://www.youtube.com/watch?v=eN1eZtjLEnU">“Use curses… don’t swear”</a>:
 video of a PyCon 2013 talk on controlling terminals using curses or Urwid.</p>
 </li>
-<li><p><a href="https://pyvideo.org/video/1568/console-applications-with-urwid">"Console Applications with Urwid"</a>:
+<li><p><a href="https://pyvideo.org/video/1568/console-applications-with-urwid">“Console Applications with Urwid”</a>:
 video of a PyCon CA 2012 talk demonstrating some applications written using
 Urwid.</p>
 </li>

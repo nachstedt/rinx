@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -399,7 +399,7 @@ the information <a class="reference internal" href="mimetypes.html#py:function:m
 <p>Guess the type of a file based on its filename, path or URL, given by <em>url</em>.
 URL can be a string or a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
 <p>The return value is a tuple <code>(type, encoding)</code> where <em>type</em> is <code>None</code> if the
-type can't be guessed (missing or unknown suffix) or a string of the form
+type can’t be guessed (missing or unknown suffix) or a string of the form
 <code>'type/subtype'</code>, usable for a MIME :mailheader:`content-type` header.</p>
 <p><em>encoding</em> is <code>None</code> for no encoding or the name of the program used to encode
 (e.g. <strong class="program">compress</strong> or <strong class="program">gzip</strong>). The encoding is suitable for use
@@ -411,7 +411,7 @@ sensitively, then case insensitively.</p>
 is limited to only the official types <a href="https://www.iana.org/assignments/media-types/media-types.xhtml">registered with IANA</a>.
 However, the behavior of this module also depends on the underlying operating
 system. Only file types recognized by the OS or explicitly registered with
-Python's internal database can be identified. When <em>strict</em> is <code>True</code> (the
+Python’s internal database can be identified. When <em>strict</em> is <code>True</code> (the
 default), only the IANA types are supported; when <em>strict</em> is <code>False</code>, some
 additional non-standard but commonly used MIME types are also recognized.</p>
 <div class="versionchanged">
@@ -558,7 +558,7 @@ that provided by the module, and may be extended by loading additional
 <a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.readfp"><code class="xref py method docutils literal">readfp</code></a> methods.  The mapping dictionaries may also be cleared before
 loading additional data if the default data is not desired.</p>
 <p>The optional <em>filenames</em> parameter can be used to cause additional files to be
-loaded "on top" of the default database.</p>
+loaded “on top” of the default database.</p>
 <dl class="py attribute">
   <dt id="py:attribute:mimetypes.MimeTypes.suffix_map"><code class="sig-name">MimeTypes.suffix_map</code></dt>
   <dd><p>Dictionary mapping suffixes to suffixes.  This is used to allow recognition of
@@ -650,7 +650,7 @@ types, else to the list of non-standard types.</p>
 <dl class="py method">
   <dt id="py:method:mimetypes.MimeTypes.add_type"><code class="sig-name">MimeTypes.add_type(type, ext, strict=True)</code></dt>
   <dd><p>Add a mapping from the MIME type <em>type</em> to the extension <em>ext</em>.
-Valid extensions start with a '.' or are empty. When the
+Valid extensions start with a ‘.’ or are empty. When the
 extension is already known, the new type will replace the old one. When the type
 is already known the extension will be added to the list of known extensions.</p>
 <p>When <em>strict</em> is <code>True</code> (the default), the mapping will be added to the

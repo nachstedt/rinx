@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -415,7 +415,7 @@ to create a SHA-256 hash object. You can now feed this object with
 the <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">update</code></a> method.  At any point you can ask it for the
 :dfn:`digest` of the concatenation of the data fed to it so far using the
 <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.digest"><code class="xref py method docutils literal">digest()</code></a> or <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.hexdigest"><code class="xref py method docutils literal">hexdigest()</code></a> methods.</p>
-<p>To allow multithreading, the Python <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> is released while computing a
+<p>To allow multithreading, the Python <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> is released while computing a
 hash supplied more than 2047 bytes of data at once in its constructor or
 <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">.update</code></a> method.</p>
 <span id="index-1"></span>
@@ -424,9 +424,9 @@ hash supplied more than 2047 bytes of data at once in its constructor or
 <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_224"><code class="xref py function docutils literal">sha3_224</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_256"><code class="xref py function docutils literal">sha3_256</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_384"><code class="xref py function docutils literal">sha3_384</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_512"><code class="xref py function docutils literal">sha3_512</code></a>,
 <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_128"><code class="xref py function docutils literal">shake_128</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_256"><code class="xref py function docutils literal">shake_256</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.blake2b"><code class="xref py function docutils literal">blake2b</code></a>, and <a class="reference internal" href="hashlib.html#py:function:hashlib.blake2s"><code class="xref py function docutils literal">blake2s</code></a>.
 <a class="reference internal" href="hashlib.html#py:function:hashlib.md5"><code class="xref py function docutils literal">md5</code></a> is normally available as well, though it may be missing or blocked
-if you are using a rare "FIPS compliant" build of Python.
+if you are using a rare “FIPS compliant” build of Python.
 These correspond to <a class="reference internal" href="hashlib.html#py:data:hashlib.algorithms_guaranteed"><code class="xref py data docutils literal">algorithms_guaranteed</code></a>.</p>
-<p>Additional algorithms may also be available if your Python distribution's
+<p>Additional algorithms may also be available if your Python distribution’s
 <a class="reference internal" href="hashlib.html#py:module:hashlib" title="hashlib: Secure hash and message digest algorithms."><code class="xref py module docutils literal">hashlib</code></a> was linked against a build of OpenSSL that provides others.
 Others <em>are not guaranteed available</em> on all installations and will only be
 accessible by name via <a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new</code></a>.  See <a class="reference internal" href="hashlib.html#py:data:hashlib.algorithms_available"><code class="xref py data docutils literal">algorithms_available</code></a>.</p>
@@ -544,8 +544,8 @@ library may offer.</p>
 <dl class="py data">
   <dt id="py:data:hashlib.algorithms_guaranteed"><code class="sig-name">algorithms_guaranteed</code></dt>
   <dd><p>A set containing the names of the hash algorithms guaranteed to be supported
-by this module on all platforms.  Note that 'md5' is in this list despite
-some upstream vendors offering an odd "FIPS compliant" Python build that
+by this module on all platforms.  Note that ‘md5’ is in this list despite
+some upstream vendors offering an odd “FIPS compliant” Python build that
 excludes it.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -615,7 +615,7 @@ exchange the value safely in email or other non-binary environments.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:hashlib.hash.copy"><code class="sig-name">hash.copy()</code></dt>
-  <dd><p>Return a copy ("clone") of the hash object.  This can be used to efficiently
+  <dd><p>Return a copy (“clone”) of the hash object.  This can be used to efficiently
 compute the digests of data sharing a common initial substring.</p>
 </dd>
 </dl>
@@ -664,7 +664,7 @@ It accepts file objects from  builtin <a class="reference internal" href="functi
 instances, SocketIO objects from <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">socket.socket.makefile</code></a>, and
 similar. <em>fileobj</em> must be opened in blocking mode, otherwise a
 <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> may be raised.</p>
-<p>The function may bypass Python's I/O and use the file descriptor
+<p>The function may bypass Python’s I/O and use the file descriptor
 from <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> directly. <em>fileobj</em> must be assumed to be
 in an unknown state after this function returns or raises. It is up to
 the caller to close <em>fileobj</em>.</p>
@@ -710,7 +710,7 @@ include a <a href="https://en.wikipedia.org/wiki/Salt_%28cryptography%29">salt</
   <dd><p>The function provides PKCS#5 password-based key derivation function 2. It
 uses HMAC as pseudorandom function.</p>
 <p>The string <em>hash_name</em> is the desired name of the hash digest algorithm for
-HMAC, e.g. 'sha1' or 'sha256'. <em>password</em> and <em>salt</em> are interpreted as
+HMAC, e.g. ‘sha1’ or ‘sha256’. <em>password</em> and <em>salt</em> are interpreted as
 buffers of bytes. Applications and libraries should limit <em>password</em> to
 a sensible length (e.g. 1024). <em>salt</em> should be about 16 or more bytes from
 a proper source, e.g. <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom</code></a>.</p>
@@ -772,7 +772,7 @@ size between 1 and 32 bytes.</p>
 </ul>
 <p>BLAKE2 supports <strong>keyed mode</strong> (a faster and simpler replacement for <a href="https://en.wikipedia.org/wiki/Hash-based_message_authentication_code">HMAC</a>),
 <strong>salted hashing</strong>, <strong>personalization</strong>, and <strong>tree hashing</strong>.</p>
-<p>Hash objects from this module follow the API of standard library's
+<p>Hash objects from this module follow the API of standard library’s
 <a class="reference internal" href="hashlib.html#py:module:hashlib" title="hashlib: Secure hash and message digest algorithms."><code class="xref py module docutils literal">hashlib</code></a> objects.</p>
 <h3 id="creating-hash-objects">Creating hash objects</h3>
 <p>New hash objects are created by calling constructor functions:</p>
@@ -1000,7 +1000,7 @@ message <code>b'message data'</code> with key <code>b'pseudorandom key'</code>:<
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">h</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">hexdigest</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">3d363ff7401e02026f4a4687d4863ced<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>As a practical example, a web application can symmetrically sign cookies sent
-to users and later verify them to make sure they weren't tampered with:</p>
+to users and later verify them to make sure they weren’t tampered with:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">hashlib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">blake2b</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">hmac</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">compare_digest</span></span></span>
@@ -1027,7 +1027,7 @@ to users and later verify them to make sure they weren't tampered with:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">False</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">verify</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cookie</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">0102030405060708090a0b0c0d0e0f00<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">False</span></span></pre></div>
-<p>Even though there's a native keyed hashing mode, BLAKE2 can, of course, be used
+<p>Even though there’s a native keyed hashing mode, BLAKE2 can, of course, be used
 in HMAC construction with <a class="reference internal" href="hmac.html#py:module:hmac" title="hmac: Keyed-Hashing for Message Authentication (HMAC) implementation"><code class="xref py module docutils literal">hmac</code></a> module:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">hmac</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">hashlib</span></span></span></span>
@@ -1058,7 +1058,7 @@ it is practical to find collisions for the hash function. However, the use
 of randomized hashing may reduce the amount of security provided by a
 digital signature when all portions of the message are prepared
 by the signer.</p>
-<p>(<a href="https://csrc.nist.gov/pubs/sp/800/106/final">NIST SP-800-106 "Randomized Hashing for Digital Signatures"</a>)</p>
+<p>(<a href="https://csrc.nist.gov/pubs/sp/800/106/final">NIST SP-800-106 “Randomized Hashing for Digital Signatures”</a>)</p>
 </blockquote>
 <p>In BLAKE2 the salt is processed as a one-time input to the hash function during
 initialization, rather than as an input to each compression function.</p>
@@ -1069,6 +1069,23 @@ cryptographic hash function, such as SHA-256, is not suitable for hashing
 passwords.  See <a href="https://www.blake2.net/#qa">BLAKE2 FAQ</a> for more
 information.</p>
 </div>
+<blockquote>
+<div class="highlight hl-code"><pre>
+&gt;&gt;&gt; import os
+&gt;&gt;&gt; from hashlib import blake2b
+&gt;&gt;&gt; msg = b'some message'
+&gt;&gt;&gt; # Calculate the first hash with a random salt.
+&gt;&gt;&gt; salt1 = os.urandom(blake2b.SALT_SIZE)
+&gt;&gt;&gt; h1 = blake2b(salt=salt1)
+&gt;&gt;&gt; h1.update(msg)
+&gt;&gt;&gt; # Calculate the second hash with a different random salt.
+&gt;&gt;&gt; salt2 = os.urandom(blake2b.SALT_SIZE)
+&gt;&gt;&gt; h2 = blake2b(salt=salt2)
+&gt;&gt;&gt; h2.update(msg)
+&gt;&gt;&gt; # The digests are different.
+&gt;&gt;&gt; h1.digest() != h2.digest()
+True</pre></div>
+</blockquote>
 <h4 id="personalization">Personalization</h4>
 <p>Sometimes it is useful to force hash function to produce different digests for
 the same input for different purposes. Quoting the authors of the Skein hash
@@ -1111,15 +1128,11 @@ rbPb15S/Z9t+agffno5wuhB77VbRi6F9Iv2qIxU7WHw=
 G9GtHFE1YluXY1zWPlYk1e/nWfu0WSEb0KRcjhDeP/o=</pre></div>
 </blockquote>
 <h4 id="tree-mode">Tree mode</h4>
-<p>Here's an example of hashing a minimal tree with two leaf nodes:</p>
+<p>Here’s an example of hashing a minimal tree with two leaf nodes:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span></span></pre></div>
-<blockquote>
-<p>/  </p>
-</blockquote>
-<blockquote>
-<p>00  01</p>
-</blockquote>
+<span class="hl-source hl-python">  <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span></span>
+<span class="hl-source hl-python"> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span>  <span class="hl-punctuation hl-separator hl-continuation hl-line hl-python">\</span></span>
+<span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-octal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0</span>0</span>  <span class="hl-constant hl-numeric hl-integer hl-octal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0</span>1</span></span></pre></div>
 <p>This example uses 64-byte internal digests, and returns the 32-byte final
 digest:</p>
 <div class="highlight hl-code"><pre>
@@ -1153,7 +1166,7 @@ digest:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">3ad2a9b37c6070e374c7a8c508fe20ca86b6ed54e286e93a0318e95e881db5aa<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <h3 id="credits">Credits</h3>
 <p><a href="https://www.blake2.net">BLAKE2</a> was designed by <em>Jean-Philippe Aumasson</em>, <em>Samuel Neves</em>, <em>Zooko
-Wilcox-O'Hearn</em>, and <em>Christian Winnerlein</em> based on <a href="https://en.wikipedia.org/wiki/Secure_Hash_Algorithms">SHA-3</a> finalist <a href="https://web.archive.org/web/20200918190133/https://131002.net/blake/">BLAKE</a>
+Wilcox-O’Hearn</em>, and <em>Christian Winnerlein</em> based on <a href="https://en.wikipedia.org/wiki/Secure_Hash_Algorithms">SHA-3</a> finalist <a href="https://web.archive.org/web/20200918190133/https://131002.net/blake/">BLAKE</a>
 created by <em>Jean-Philippe Aumasson</em>, <em>Luca Henzen</em>, <em>Willi Meier</em>, and
 <em>Raphael C.-W. Phan</em>.</p>
 <p>It uses core algorithm from <a href="https://cr.yp.to/chacha.html">ChaCha</a> cipher designed by <em>Daniel J.  Bernstein</em>.</p>

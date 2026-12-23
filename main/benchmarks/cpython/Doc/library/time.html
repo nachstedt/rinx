@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -181,7 +181,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="platform.html">platform —  Access to underlying platform&#x27;s identifying data</a>
+            <a href="platform.html">platform —  Access to underlying platform’s identifying data</a>
             
           </li>
         
@@ -443,7 +443,7 @@ source of True Wisdom in this respect.</p>
 </li>
 <li><p>The precision of the various real-time functions may be less than suggested by
 the units in which their value or argument is expressed. E.g. on most Unix
-systems, the clock "ticks" only 50 or 100 times a second.</p>
+systems, the clock “ticks” only 50 or 100 times a second.</p>
 </li>
 <li><p>On the other hand, the precision of <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> and <a class="reference internal" href="time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep</code></a> is better
 than their Unix equivalents: times are expressed as floating-point numbers,
@@ -699,7 +699,7 @@ flag is set to <code>1</code> when DST applies to the given time.</p>
 <p><a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> may raise <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>, if the timestamp is
 outside the range of values supported by the platform C <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime</code></a>
 or <a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> functions, and <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> on <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime</code></a> or
-<a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> failure. It's common for this to be restricted to years
+<a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> failure. It’s common for this to be restricted to years
 between 1970 and 2038.</p>
 </dd>
 </dl>
@@ -854,7 +854,7 @@ which provides resolution of 100 nanoseconds. If <em>secs</em> is zero, <code>Sl
 </ul>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>To emulate a "no-op", use :keyword:`pass` instead of <code>time.sleep(0)</code>.</p>
+<p>To emulate a “no-op”, use :keyword:`pass` instead of <code>time.sleep(0)</code>.</p>
 <p>To voluntarily relinquish the CPU, specify a real-time <a href="os.html#os-scheduling-policy">scheduling
 policy</a> and use <a class="reference internal" href="os.html#py:function:os.sched_yield"><code class="xref py function docutils literal">os.sched_yield</code></a> instead.</p>
 </div>
@@ -897,7 +897,7 @@ by the indicated characters in the <a class="reference internal" href="time.html
 <tr>
 <th><p>Directive</p>
 </th>
-<th colspan="3"><p>Meaning</p>
+<th><p>Meaning</p>
 </th>
 <th><p>Notes</p>
 </th>
@@ -907,35 +907,35 @@ by the indicated characters in the <a class="reference internal" href="time.html
 <tr>
 <td><p><code>%a</code></p>
 </td>
-<td colspan="3"><p>Locale's abbreviated weekday name.</p>
+<td><p>Locale’s abbreviated weekday name.</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%A</code></p>
 </td>
-<td colspan="3"><p>Locale's full weekday name.</p>
+<td><p>Locale’s full weekday name.</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%b</code></p>
 </td>
-<td colspan="3"><p>Locale's abbreviated month name.</p>
+<td><p>Locale’s abbreviated month name.</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%B</code></p>
 </td>
-<td colspan="3"><p>Locale's full month name.</p>
+<td><p>Locale’s full month name.</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%c</code></p>
 </td>
-<td colspan="3"><p>Locale's appropriate date and time
+<td><p>Locale’s appropriate date and time
 representation.</p>
 </td>
 <td></td>
@@ -943,14 +943,14 @@ representation.</p>
 <tr>
 <td><p><code>%d</code></p>
 </td>
-<td colspan="3"><p>Day of the month as a decimal number [01,31].</p>
+<td><p>Day of the month as a decimal number [01,31].</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%f</code></p>
 </td>
-<td colspan="3"><dl>
+<td><dl>
 <dt>Microseconds as a decimal number</dt>
 <dd><p>[000000,999999].</p>
 </dd>
@@ -962,7 +962,7 @@ representation.</p>
 <tr>
 <td><p><code>%H</code></p>
 </td>
-<td colspan="3"><p>Hour (24-hour clock) as a decimal number
+<td><p>Hour (24-hour clock) as a decimal number
 [00,23].</p>
 </td>
 <td></td>
@@ -970,7 +970,7 @@ representation.</p>
 <tr>
 <td><p><code>%I</code></p>
 </td>
-<td colspan="3"><p>Hour (12-hour clock) as a decimal number
+<td><p>Hour (12-hour clock) as a decimal number
 [01,12].</p>
 </td>
 <td></td>
@@ -978,28 +978,28 @@ representation.</p>
 <tr>
 <td><p><code>%j</code></p>
 </td>
-<td colspan="3"><p>Day of the year as a decimal number [001,366].</p>
+<td><p>Day of the year as a decimal number [001,366].</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%m</code></p>
 </td>
-<td colspan="3"><p>Month as a decimal number [01,12].</p>
+<td><p>Month as a decimal number [01,12].</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%M</code></p>
 </td>
-<td colspan="3"><p>Minute as a decimal number [00,59].</p>
+<td><p>Minute as a decimal number [00,59].</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%p</code></p>
 </td>
-<td colspan="3"><p>Locale's equivalent of either AM or PM.</p>
+<td><p>Locale’s equivalent of either AM or PM.</p>
 </td>
 <td><p>(2)</p>
 </td>
@@ -1007,7 +1007,7 @@ representation.</p>
 <tr>
 <td><p><code>%S</code></p>
 </td>
-<td colspan="3"><p>Second as a decimal number [00,61].</p>
+<td><p>Second as a decimal number [00,61].</p>
 </td>
 <td><p>(3)</p>
 </td>
@@ -1015,7 +1015,7 @@ representation.</p>
 <tr>
 <td><p><code>%U</code></p>
 </td>
-<td colspan="3"><p>Week number of the year (Sunday as the first
+<td><p>Week number of the year (Sunday as the first
 day of the week) as a decimal number [00,53].
 All days in a new year preceding the first
 Sunday are considered to be in week 0.</p>
@@ -1026,7 +1026,7 @@ Sunday are considered to be in week 0.</p>
 <tr>
 <td><p><code>%u</code></p>
 </td>
-<td colspan="3"><p>Day of the week (Monday is 1; Sunday is 7)
+<td><p>Day of the week (Monday is 1; Sunday is 7)
 as a decimal number [1, 7].</p>
 </td>
 <td></td>
@@ -1034,14 +1034,14 @@ as a decimal number [1, 7].</p>
 <tr>
 <td><p><code>%w</code></p>
 </td>
-<td colspan="3"><p>Weekday as a decimal number [0(Sunday),6].</p>
+<td><p>Weekday as a decimal number [0(Sunday),6].</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%W</code></p>
 </td>
-<td colspan="3"><p>Week number of the year (Monday as the first
+<td><p>Week number of the year (Monday as the first
 day of the week) as a decimal number [00,53].
 All days in a new year preceding the first
 Monday are considered to be in week 0.</p>
@@ -1052,21 +1052,21 @@ Monday are considered to be in week 0.</p>
 <tr>
 <td><p><code>%x</code></p>
 </td>
-<td colspan="3"><p>Locale's appropriate date representation.</p>
+<td><p>Locale’s appropriate date representation.</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%X</code></p>
 </td>
-<td colspan="3"><p>Locale's appropriate time representation.</p>
+<td><p>Locale’s appropriate time representation.</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%y</code></p>
 </td>
-<td colspan="3"><p>Year without century as a decimal number
+<td><p>Year without century as a decimal number
 [00,99].</p>
 </td>
 <td></td>
@@ -1074,14 +1074,14 @@ Monday are considered to be in week 0.</p>
 <tr>
 <td><p><code>%Y</code></p>
 </td>
-<td colspan="3"><p>Year with century as a decimal number.</p>
+<td><p>Year with century as a decimal number.</p>
 </td>
 <td></td>
 </tr>
 <tr>
 <td><p><code>%z</code></p>
 </td>
-<td colspan="3"><p>Time zone offset indicating a positive or
+<td><p>Time zone offset indicating a positive or
 negative time difference from UTC/GMT of the
 form +HHMM or -HHMM, where H represents decimal
 hour digits and M represents decimal minute
@@ -1092,7 +1092,7 @@ digits [-23:59, +23:59]. [1]_</p>
 <tr>
 <td><p><code>%Z</code></p>
 </td>
-<td colspan="3"><p>Time zone name (no characters if no time zone
+<td><p>Time zone name (no characters if no time zone
 exists). Deprecated. [1]_</p>
 </td>
 <td></td>
@@ -1100,7 +1100,7 @@ exists). Deprecated. [1]_</p>
 <tr>
 <td><p><code>%G</code></p>
 </td>
-<td colspan="3"><p>ISO 8601 year (similar to <code>%Y</code> but follows
+<td><p>ISO 8601 year (similar to <code>%Y</code> but follows
 the rules for the ISO 8601 calendar year).
 The year starts with the week that contains
 the first Thursday of the calendar year.</p>
@@ -1110,7 +1110,7 @@ the first Thursday of the calendar year.</p>
 <tr>
 <td><p><code>%V</code></p>
 </td>
-<td colspan="3"><p>ISO 8601 week number (as a decimal number
+<td><p>ISO 8601 week number (as a decimal number
 [01,53]). The first week of the year is the
 one that contains the first Thursday of the
 year. Weeks start on Monday.</p>
@@ -1120,7 +1120,7 @@ year. Weeks start on Monday.</p>
 <tr>
 <td><p><code>%%</code></p>
 </td>
-<td colspan="3"><p>A literal <code>'%'</code> character.</p>
+<td><p>A literal <code>'%'</code> character.</p>
 </td>
 <td></td>
 </tr>
@@ -1450,7 +1450,7 @@ propagated into time.tzname</p>
 </dd>
 <dt><code>offset</code></dt>
 <dd><p>The offset has the form: <code>± hh[:mm[:ss]]</code>. This indicates the value
-added the local time to arrive at UTC.  If preceded by a '-', the timezone
+added the local time to arrive at UTC.  If preceded by a ‘-’, the timezone
 is east of the Prime Meridian; otherwise, it is west. If no offset follows
 dst, summer time is assumed to be one hour ahead of standard time.</p>
 </dd>
@@ -1467,15 +1467,15 @@ all years February 28 is day 59 and March 1 is day 60.</p>
 it is possible to refer to February 29.</p>
 </dd>
 <dt>:samp:`M{m}.{n}.{d}`</dt>
-<dd><p>The <em>d</em>'th day (0 &lt;= <em>d</em> &lt;= 6) of week <em>n</em> of month <em>m</em> of the year (1
-&lt;= <em>n</em> &lt;= 5, 1 &lt;= <em>m</em> &lt;= 12, where week 5 means "the last <em>d</em> day in
-month <em>m</em>" which may occur in either the fourth or the fifth
-week). Week 1 is the first week in which the <em>d</em>'th day occurs. Day
+<dd><p>The <em>d</em>’th day (0 &lt;= <em>d</em> &lt;= 6) of week <em>n</em> of month <em>m</em> of the year (1
+&lt;= <em>n</em> &lt;= 5, 1 &lt;= <em>m</em> &lt;= 12, where week 5 means “the last <em>d</em> day in
+month <em>m</em>” which may occur in either the fourth or the fifth
+week). Week 1 is the first week in which the <em>d</em>’th day occurs. Day
 zero is a Sunday.</p>
 </dd>
 </dl>
 <p><code>time</code> has the same format as <code>offset</code> except that no leading sign
-('-' or '+') is allowed. The default, if time is not given, is 02:00:00.</p>
+(‘-’ or ‘+’) is allowed. The default, if time is not given, is 02:00:00.</p>
 </dd>
 </dl>
 <div class="highlight hl-code"><pre>
@@ -1488,10 +1488,10 @@ zero is a Sunday.</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">time</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">strftime</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-constant hl-other hl-placeholder hl-python">%X</span> <span class="hl-constant hl-other hl-placeholder hl-python">%x</span> <span class="hl-constant hl-other hl-placeholder hl-python">%Z</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">16:08:12 05/08/03 AEST<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>On many Unix systems (including *BSD, Linux, Solaris, and Darwin), it is more
-convenient to use the system's zoneinfo (:manpage:`tzfile(5)`)  database to
+convenient to use the system’s zoneinfo (:manpage:`tzfile(5)`)  database to
 specify the timezone rules. To do this, set the  :envvar:`TZ` environment
 variable to the path of the required timezone  datafile, relative to the root of
-the systems 'zoneinfo' timezone database, usually located at
+the systems ‘zoneinfo’ timezone database, usually located at
 :file:`/usr/share/zoneinfo`. For example,  <code>'US/Eastern'</code>,
 <code>'Australia/Melbourne'</code>, <code>'Egypt'</code> or  <code>'Europe/Amsterdam'</code>.</p>
 <div class="highlight hl-code"><pre>

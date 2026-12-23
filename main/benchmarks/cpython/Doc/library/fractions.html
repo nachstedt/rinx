@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -391,7 +391,7 @@ argument to <code>Fraction(1.1)</code> is not exactly equal to 11/10, and so
 The usual form for this instance is:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sign</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">numerator</span></span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">denominator</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span></pre></div>
-<p>where the optional <code>sign</code> may be either '+' or '-' and
+<p>where the optional <code>sign</code> may be either ‘+’ or ‘-’ and
 <code>numerator</code> and <code>denominator</code> (if present) are strings of
 decimal digits (underscores may be used to delimit digits as with
 integral literals in code).  In addition, any string that represents a finite
@@ -443,7 +443,7 @@ Previously, the GCD type depended on <em>numerator</em> and <em>denominator</em>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>Underscores are now permitted when creating a <a class="reference internal" href="fractions.html#py:class:fractions.Fraction"><code class="xref py class docutils literal">Fraction</code></a> instance
-from a string, following :PEP:`515` rules.</p>
+from a string, following <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0515/"><strong>PEP 515</strong></a> rules.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
@@ -545,7 +545,7 @@ rational approximations to a given floating-point number:</p>
 &gt;&gt;&gt; Fraction('3.1415926535897932').limit_denominator(1000)
 Fraction(355, 113)</pre></div>
 </blockquote>
-<p>or for recovering a rational number that's represented as a float:</p>
+<p>or for recovering a rational number that’s represented as a float:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from math import pi, cos
@@ -595,8 +595,8 @@ method can also be accessed through the <a class="reference internal" href="func
 of the presentation types <code>'e'</code>, <code>'E'</code>, <code>'f'</code>, <code>'F'</code>, <code>'g'</code>,
 <code>'G'</code> or <code>'%'</code> then formatting follows the general rules for fill,
 alignment, sign handling, minimum width, and grouping as described in the
-<a href="string.html#formatspec">format specification mini-language</a>. The "alternate
-form" flag <code>'#'</code> is supported: if present, it forces the output string
+<a href="string.html#formatspec">format specification mini-language</a>. The “alternate
+form” flag <code>'#'</code> is supported: if present, it forces the output string
 to always include an explicit denominator, even when the value being
 formatted is an exact integer. The zero-fill flag <code>'0'</code> is not
 supported.</p>

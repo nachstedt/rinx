@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -367,8 +367,8 @@ If it is missing from your copy of CPython,
 look for documentation from your distributor (that is,
 whoever provided Python to you).
 If you are the distributor, see <a href="../using/configure.html#optional-module-requirements">Requirements for optional modules</a>.</p>
-<p>zlib's functions have many options and often need to be used in a particular
-order.  This documentation doesn't attempt to cover all of the permutations;
+<p>zlib’s functions have many options and often need to be used in a particular
+order.  This documentation doesn’t attempt to cover all of the permutations;
 consult the <a href="https://www.zlib.net/manual.html">zlib manual</a> for authoritative
 information.</p>
 <p>For reading and writing <code>.gz</code> files see the <a class="reference internal" href="gzip.html#py:module:gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py module docutils literal">gzip</code></a> module.</p>
@@ -404,7 +404,7 @@ See <a class="reference internal" href="zlib.html#py:data:zlib.Z_BEST_SPEED"><co
 <a class="reference internal" href="zlib.html#py:data:zlib.Z_DEFAULT_COMPRESSION"><code class="xref py data docutils literal">Z_DEFAULT_COMPRESSION</code></a> (<code>-1</code>) for more information about these values.</p>
 <a id="compress-wbits"></a>
 <p>The <em>wbits</em> argument controls the size of the history buffer (or the
-"window size") used when compressing data, and whether a header and
+“window size”) used when compressing data, and whether a header and
 trailer is included in the output.  It can take several ranges of values,
 defaulting to <code>15</code> (<a class="reference internal" href="zlib.html#py:data:zlib.MAX_WBITS"><code class="xref py data docutils literal">MAX_WBITS</code></a>):</p>
 <ul>
@@ -436,7 +436,7 @@ compression type.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:zlib.compressobj"><code class="sig-name">compressobj(level=Z_DEFAULT_COMPRESSION, method=DEFLATED, wbits=MAX_WBITS, memLevel=DEF_MEM_LEVEL, strategy=Z_DEFAULT_STRATEGY[, zdict])</code></dt>
-  <dd><p>Returns a compression object, to be used for compressing data streams that won't
+  <dd><p>Returns a compression object, to be used for compressing data streams that won’t
 fit into memory at once.</p>
 <p><em>level</em> is the compression level – an integer from <code>0</code> to <code>9</code> or <code>-1</code>.
 See <a class="reference internal" href="zlib.html#py:data:zlib.Z_BEST_SPEED"><code class="xref py data docutils literal">Z_BEST_SPEED</code></a> (<code>1</code>), <a class="reference internal" href="zlib.html#py:data:zlib.Z_BEST_COMPRESSION"><code class="xref py data docutils literal">Z_BEST_COMPRESSION</code></a> (<code>9</code>),
@@ -445,7 +445,7 @@ See <a class="reference internal" href="zlib.html#py:data:zlib.Z_BEST_SPEED"><co
 <p><em>method</em> is the compression algorithm. Currently, the only supported value is
 <a class="reference internal" href="zlib.html#py:data:zlib.DEFLATED"><code class="xref py data docutils literal">DEFLATED</code></a>.</p>
 <p>The <em>wbits</em> parameter controls the size of the history buffer (or the
-"window size"), and what header and trailer format will be used. It has
+“window size”), and what header and trailer format will be used. It has
 the same meaning as <a href="#compress-wbits">described for compress()</a>.</p>
 <p>The <em>memLevel</em> argument controls the amount of memory used for the
 internal compression state. Valid values range from <code>1</code> to <code>9</code>.
@@ -489,7 +489,7 @@ If <em>bufsize</em> is given, it is used as the initial size of the output
 buffer.  Raises the <a class="reference internal" href="zlib.html#py:exception:zlib.error"><code class="xref py exception docutils literal">error</code></a> exception if any error occurs.</p>
 <a id="decompress-wbits"></a>
 <p>The <em>wbits</em> parameter controls the size of the history buffer
-(or "window size"), and what header and trailer format is expected.
+(or “window size”), and what header and trailer format is expected.
 It is similar to the parameter for <a class="reference internal" href="zlib.html#py:function:zlib.compressobj"><code class="xref py function docutils literal">compressobj</code></a>, but accepts
 more ranges of values:</p>
 <ul>
@@ -518,7 +518,7 @@ corresponds to the largest window size and requires a zlib header and
 trailer to be included.</p>
 <p><em>bufsize</em> is the initial size of the buffer used to hold decompressed data.  If
 more space is required, the buffer size will be increased as needed, so you
-don't have to get this value exactly right; tuning it will only save a few calls
+don’t have to get this value exactly right; tuning it will only save a few calls
 to <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -529,9 +529,9 @@ to <a href="#" class="broken-link"><code class="xref c function docutils literal
 <dl class="py function">
   <dt id="py:function:zlib.decompressobj"><code class="sig-name">decompressobj(wbits=MAX_WBITS[, zdict])</code></dt>
   <dd><p>Returns a decompression object, to be used for decompressing data streams that
-won't fit into memory at once.</p>
+won’t fit into memory at once.</p>
 <p>The <em>wbits</em> parameter controls the size of the history buffer (or the
-"window size"), and what header and trailer format is expected.  It has
+“window size”), and what header and trailer format is expected.  It has
 the same meaning as <a href="#decompress-wbits">described for decompress()</a>.</p>
 <p>The <em>zdict</em> parameter specifies a predefined compression dictionary. If
 provided, this must be the same dictionary as was used by the compressor that
@@ -540,7 +540,7 @@ produced the data that is to be decompressed.</p>
   <p class="admonition-title">Note</p>
 <p>If <em>zdict</em> is a mutable object (such as a <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>), you must not
 modify its contents between the call to <a class="reference internal" href="zlib.html#py:function:zlib.decompressobj"><code class="xref py function docutils literal">decompressobj</code></a> and the first
-call to the decompressor's <code>decompress()</code> method.</p>
+call to the decompressor’s <code>decompress()</code> method.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -821,7 +821,7 @@ provided by zlib-ng.</p>
 <dd><p>The zlib library home page.</p>
 </dd>
 <dt>https://www.zlib.net/manual.html</dt>
-<dd><p>The zlib manual explains  the semantics and usage of the library's many
+<dd><p>The zlib manual explains  the semantics and usage of the library’s many
 functions.</p>
 </dd>
 </dl>

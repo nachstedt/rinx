@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -497,7 +497,7 @@ and should ideally only be called once. It is recommended to use
 Passing <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.EventLoop"><code class="xref py class docutils literal">asyncio.EventLoop</code></a> allows running asyncio without the
 policy system.</p>
 <p>The executor is given a timeout duration of 5 minutes to shutdown.
-If the executor hasn't finished within that duration, a warning is
+If the executor hasn’t finished within that duration, a warning is
 emitted and the executor is closed.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
@@ -565,8 +565,8 @@ current event loop with <a class="reference internal" href="asyncio-eventloop.ht
 <p>If the argument is a coroutine, it is wrapped in a Task.</p>
 <p>An optional keyword-only <em>context</em> argument allows specifying a
 custom <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> for the code to run in.
-The runner's default context is used if context is <code>None</code>.</p>
-<p>Returns the awaitable's result or raises an exception.</p>
+The runner’s default context is used if context is <code>None</code>.</p>
+<p>Returns the awaitable’s result or raises an exception.</p>
 <p>This function cannot be called when another asyncio event loop is
 running in the same thread.</p>
 <div class="versionchanged">
@@ -589,7 +589,7 @@ and release embedded <a class="reference internal" href="contextvars.html#py:cla
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="asyncio-runner.html#py:class:asyncio.Runner"><code class="xref py class docutils literal">Runner</code></a> uses the lazy initialization strategy, its constructor doesn't
+<p><a class="reference internal" href="asyncio-runner.html#py:class:asyncio.Runner"><code class="xref py class docutils literal">Runner</code></a> uses the lazy initialization strategy, its constructor doesn’t
 initialize underlying low-level structures.</p>
 <p>Embedded <em>loop</em> and <em>context</em> are created at the :keyword:`with` body entering
 or the first call of <a class="reference internal" href="asyncio-runner.html#py:method:asyncio.Runner.run"><code class="xref py method docutils literal">run</code></a> or <a class="reference internal" href="asyncio-runner.html#py:method:asyncio.Runner.get_loop"><code class="xref py method docutils literal">get_loop</code></a>.</p>
@@ -601,7 +601,7 @@ or the first call of <a class="reference internal" href="asyncio-runner.html#py:
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
 <p>When <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> is raised by :kbd:`Ctrl-C`, <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>
-exception is raised in the main thread by default. However this doesn't work with
+exception is raised in the main thread by default. However this doesn’t work with
 <a class="reference internal" href="asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> because it can interrupt asyncio internals and can hang the program from
 exiting.</p>
 <p>To mitigate this issue, <a class="reference internal" href="asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> handles <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> as follows:</p>

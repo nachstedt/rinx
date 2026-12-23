@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -508,7 +508,7 @@ a string.  If no argument is given, input will be taken from <code>sys.stdin</co
 The second optional argument is a filename string, which sets the initial
 value of the <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.infile"><code class="xref py attribute docutils literal">infile</code></a> attribute.  If the <em>instream</em>
 argument is omitted or equal to <code>sys.stdin</code>, this second argument
-defaults to "stdin".  The <em>posix</em> argument defines the operational mode:
+defaults to “stdin”.  The <em>posix</em> argument defines the operational mode:
 when <em>posix</em> is not true (default), the <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance will
 operate in compatibility mode.  When operating in POSIX mode,
 <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> will try to be as close as possible to the POSIX shell
@@ -522,7 +522,7 @@ characters, those characters will be used as the punctuation characters.  Any
 characters in the <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.wordchars"><code class="xref py attribute docutils literal">wordchars</code></a> attribute that appear in
 <em>punctuation_chars</em> will be removed from <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.wordchars"><code class="xref py attribute docutils literal">wordchars</code></a>.  See
 <a href="shlex.html#improved-shell-compatibility">Improved Compatibility with Shells</a> for more information. <em>punctuation_chars</em>
-can be set only upon <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance creation and can't be
+can be set only upon <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance creation and can’t be
 modified later.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -578,7 +578,7 @@ component. (Note: this is the reverse of the order of arguments in instance
 initialization!)</p>
 <p>This hook is exposed so that you can use it to implement directory search paths,
 addition of file extensions, and other namespace hacks. There is no
-corresponding 'close' hook, but a shlex instance will call the
+corresponding ‘close’ hook, but a shlex instance will call the
 <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> method of the sourced input stream when it returns
 EOF.</p>
 <p>For more explicit control of source stacking, use the <a class="reference internal" href="shlex.html#py:method:shlex.shlex.push_source"><code class="xref py method docutils literal">push_source</code></a> and
@@ -722,7 +722,7 @@ to use this, you can read the module source code to learn the details.</p>
   <dt id="py:attribute:shlex.shlex.punctuation_chars"><code class="sig-name">shlex.punctuation_chars</code></dt>
   <dd><p>A read-only property. Characters that will be considered punctuation. Runs of
 punctuation characters will be returned as a single token. However, note that no
-semantic validity checking will be performed: for example, '&gt;&gt;&gt;' could be
+semantic validity checking will be performed: for example, ‘&gt;&gt;&gt;’ could be
 returned as a token, even though it may not be recognised as such by shells.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -752,7 +752,7 @@ split words in whitespaces;</p>
 </li>
 <li><p>EOF is signaled with an empty string (<code>''</code>);</p>
 </li>
-<li><p>It's not possible to parse empty strings, even if quoted.</p>
+<li><p>It’s not possible to parse empty strings, even if quoted.</p>
 </li>
 </ul>
 <p>When operating in POSIX mode, <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> will try to obey to the
@@ -808,7 +808,7 @@ otherwise.  To illustrate, you can see the difference in the following snippet:<
 &gt;&gt;&gt; list(s)
 ['a', '&amp;&amp;', 'b', ';', 'c', '&amp;&amp;', 'd', '||', 'e', ';', 'f', '&gt;', 'abc', ';',
 '(', 'def', 'ghi', ')']</pre></div>
-<p>Of course, tokens will be returned which are not valid for shells, and you'll
+<p>Of course, tokens will be returned which are not valid for shells, and you’ll
 need to implement your own error checks on the returned tokens.</p>
 <p>Instead of passing <code>True</code> as the value for the punctuation_chars parameter,
 you can pass a string with specific characters, which will be used to determine

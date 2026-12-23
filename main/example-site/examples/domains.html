@@ -299,6 +299,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -310,6 +315,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -369,7 +379,7 @@ type, and <code>py</code> additionally has <code>module</code>, <code>data</code
 <dl class="py function">
   <dt id="py:function:farewell"><code class="sig-name">farewell(name)</code></dt>
   <dd><p>Says goodbye to the given name. Written without an explicit domain
-prefix — this library's default domain is <code>py</code> (the default), so this
+prefix — this library’s default domain is <code>py</code> (the default), so this
 resolves to <code>py:function</code>.</p>
 </dd>
 </dl>
@@ -382,7 +392,7 @@ long to respond.</p>
 <h3 id="multiple-signatures-per-directive">Multiple Signatures Per Directive</h3>
 <p>One definition directive may declare several argument lines, each an
 independently referenceable alias for the same documented object, all
-sharing a single docstring. This is the shape CPython's <code>library/socket.rst</code>
+sharing a single docstring. This is the shape CPython’s <code>library/socket.rst</code>
 uses for its address families and <code>library/re.rst</code> for its flag aliases.</p>
 <dl class="py data">
   <dt id="py:data:AF_UNIX"><code class="sig-name">AF_UNIX</code></dt>
@@ -402,7 +412,7 @@ environment variables.</p>
 </dd>
 </dl>
 <p>A signature too long for one line wraps with a trailing backslash, and stays
-one signature — the shape CPython's <code>library/asyncio-stream.rst</code> writes:</p>
+one signature — the shape CPython’s <code>library/asyncio-stream.rst</code> writes:</p>
 <dl class="py function">
   <dt id="py:function:open_greeting_channel"><code class="sig-name">open_greeting_channel(host=None, port=None, *, limit=None, ssl=None)</code></dt>
   <dd><p>Opens a channel greetings can be sent over. Only
@@ -418,7 +428,7 @@ one signature — the shape CPython's <code>library/asyncio-stream.rst</code> wr
 <h3 id="describing-an-object-twice">Describing an Object Twice</h3>
 <p>An object documented in a second place takes <code>:no-index:</code> (or its legacy
 spelling <code>:noindex:</code>) there, so that only its main description is a
-cross-reference target — as CPython's <code>library/functions.rst</code> does for the
+cross-reference target — as CPython’s <code>library/functions.rst</code> does for the
 built-in types. It is still typeset, with no anchor:</p>
 <dl class="py function">
   <dt><code class="sig-name">greet(name)</code></dt>
@@ -429,7 +439,7 @@ the top of this page.</p>
 <h3 id="the-greeter-class">The <code>Greeter</code> Class</h3>
 <p>Nesting a <code>py:method</code> (or any domain object) directive inside a
 <code>py:class</code> body automatically qualifies its cross-reference name with the
-enclosing class's name — the signatures below are written unqualified
+enclosing class’s name — the signatures below are written unqualified
 (<code>greet</code>, not <code>Greeter.greet</code>), and still resolve as <code>Greeter.greet</code>
 when cross-referenced, exactly like real Sphinx.</p>
 <dl class="py class">
@@ -478,12 +488,12 @@ regardless of the order the options were written in.</p>
 <h4 id="legacy-classmethod-staticmethod-directives">Legacy <code>.. classmethod::</code> / <code>.. staticmethod::</code> Directives</h4>
 <p>Real Sphinx also accepts the legacy directive spellings <code>.. classmethod::</code>
 and <code>.. staticmethod::</code> as aliases for <code>.. py:method::</code> with the
-corresponding option pre-set (this is the shape CPython's own <code>zoneinfo</code>
+corresponding option pre-set (this is the shape CPython’s own <code>zoneinfo</code>
 docs use, e.g. <code>.. classmethod:: ZoneInfo.clear_cache</code>). They are
 <code>py</code>-domain only and index and cross-reference exactly like a
 <code>.. py:method::</code> carrying <code>:classmethod:</code>/<code>:staticmethod:</code>, so the
 <code>from_nickname</code> and <code>anonymous</code> methods below — written with the legacy
-spelling and qualified by hand (<code>Greeter.</code>) since they're documented as
+spelling and qualified by hand (<code>Greeter.</code>) since they’re documented as
 siblings of the class rather than nested in it — resolve as
 <code>Greeter.from_nickname</code> and <code>Greeter.anonymous</code>, and render with the same
 <code>classmethod</code>/<code>staticmethod</code> prefix labels the nested methods above do.</p>
@@ -501,11 +511,11 @@ siblings of the class rather than nested in it — resolve as
 </dl>
 <h4 id="decorator-directives">Decorator Directives</h4>
 <p>Real Sphinx also has <code>.. decorator::</code>/<code>.. decoratormethod::</code> directives
-for documenting decorators — CPython's own <code>Doc/reference/datamodel</code>
+for documenting decorators — CPython’s own <code>Doc/reference/datamodel</code>
 documents the <code>classmethod</code>/<code>staticmethod</code> builtins this way. Both are
 directive-name aliases too, but onto <code>py:function</code>/<code>py:method</code> rather
 than forcing an option flag the way <code>.. classmethod::</code>/<code>.. staticmethod::</code>
-do: real Sphinx's <code>PyDecoratorFunction</code>/<code>PyDecoratorMethod</code> register
+do: real Sphinx’s <code>PyDecoratorFunction</code>/<code>PyDecoratorMethod</code> register
 exactly as <code>py:function</code>/<code>py:method</code> (so plain <code>:func:</code>/<code>:meth:</code>
 references resolve them, with no dedicated <code>:deco:</code> role — real Sphinx
 defines none), and additionally prefix the rendered signature with a literal
@@ -522,7 +532,7 @@ Written with <code>.. decorator::</code> rather than <code>.. function::</code>.
 <dl class="py method">
   <dt id="py:method:Registry.register"><code class="sig-name">@register(cls)</code></dt>
   <dd><p>Registers <em>cls</em> as a plugin, for use as <code>@Registry.register</code>. Nested
-inside <code>Registry</code> like an ordinary method, so it's indexed and
+inside <code>Registry</code> like an ordinary method, so it’s indexed and
 cross-referenced as <code>Registry.register</code>.</p>
 </dd>
 </dl>
@@ -543,7 +553,7 @@ anything nested inside <em>it</em> would be qualified two levels deep.</p>
 </dd>
 </dl>
 <h3 id="custom-exceptions">Custom Exceptions</h3>
-<p><code>py:exception</code> shares <code>py:class</code>'s signature grammar and <code>:final:</code>
+<p><code>py:exception</code> shares <code>py:class</code>’s signature grammar and <code>:final:</code>
 option, and — since exceptions are classes in Python — the same
 nesting-based cross-reference qualification for any domain object
 documented inside its body.</p>
@@ -555,7 +565,7 @@ documented inside its body.</p>
 <dl class="py exception">
   <dt id="py:exception:InvalidNameError"><em class="property">final</em> <em class="property">exception</em> <code class="sig-name">InvalidNameError(GreeterError)</code></dt>
   <dd><p>A <code>:final:</code> exception class, rendered with a <code>final</code> prefix label
-before <code>exception</code>, exactly like <code>py:class</code>'s <code>:final:</code> label.</p>
+before <code>exception</code>, exactly like <code>py:class</code>’s <code>:final:</code> label.</p>
 <dl class="py method">
   <dt id="py:method:InvalidNameError.reason"><code class="sig-name">reason(self)</code></dt>
   <dd><p>Returns why the name was rejected. Nesting it inside
@@ -568,7 +578,7 @@ before <code>exception</code>, exactly like <code>py:class</code>'s <code>:final
 <h3 id="role-target-aliasing-class-exception">Role-Target Aliasing (<code>class</code> / <code>exception</code>)</h3>
 <p>Real Sphinx treats <code>class</code> and <code>exception</code> as mutually resolvable role
 targets: a <code>.. py:class::</code> definition can be referenced via <code>:exc:</code> as
-well as <code>:class:</code>, and vice versa. This mirrors CPython's own
+well as <code>:class:</code>, and vice versa. This mirrors CPython’s own
 <code>xmlrpc.client</code> docs, which define <code>Fault</code> via <code>.. class::</code> but
 reference it via <code>:exc:`Fault`</code> throughout.</p>
 <dl class="py class">
@@ -577,7 +587,7 @@ reference it via <code>:exc:`Fault`</code> throughout.</p>
 </dd>
 </dl>
 <h3 id="py-data-definitions-inside-a-table"><code>py:data</code> Definitions Inside a Table</h3>
-<p>Real Sphinx projects (e.g. CPython's <code>curses</code> module docs) commonly define
+<p>Real Sphinx projects (e.g. CPython’s <code>curses</code> module docs) commonly define
 a whole family of constants as <code>.. data::</code> directives nested inside a grid
 table cell, one per row, rather than as standalone top-level directives.
 Definitions nested this way are still indexed for cross-referencing, not
@@ -603,7 +613,7 @@ just rendered:</p>
 </tbody>
 </table>
 <h3 id="the-greetings-module">The <a class="reference internal" href="domains.html#py:module:greetings" title="greetings: Greeting utilities. (deprecated) (Unix, Windows)"><code class="xref py module docutils literal">greetings</code></a> Module</h3>
-<p>This heading's title itself contains a cross-reference role, proving that
+<p>This heading’s title itself contains a cross-reference role, proving that
 inline markup and domain-object roles resolve inside headings, not just in
 paragraph text — the heading text above renders as a working link to the
 module definition, not literal <code>:py:mod:`greetings`</code> text.</p>
@@ -621,11 +631,11 @@ and as the tooltip of every link to the module, like <a class="reference interna
   <dd><p>Greets the given name loudly. Written unqualified — a domain object
 documented as a sibling <em>after</em> a <code>py:module</code> directive (real Sphinx
 docs never nest them; <code>py:module</code> has no indented content of its own)
-is automatically qualified with that module's name for cross-referencing,
+is automatically qualified with that module’s name for cross-referencing,
 so this resolves as <code>greetings.shout</code> without writing the prefix by
 hand, exactly like real Sphinx. This is also why the <code>greetings</code>
-module is documented last among this page's <code>py</code> domain objects —
-real Sphinx's module context is sequential and stays in effect for the
+module is documented last among this page’s <code>py</code> domain objects —
+real Sphinx’s module context is sequential and stays in effect for the
 rest of the document until changed, so anything documented after a
 <code>py:module</code> directive is implicitly considered part of it.</p>
 </dd>
@@ -635,7 +645,7 @@ rest of the document until changed, so anything documented after a
 (which has no such option — it <em>is</em> the module declaration) accepts a
 <code>:module:</code> option that overrides the ambient module context for that one
 definition and its nested body only, then restores it afterward. Real
-CPython docs use this to document a class on a <em>different</em> module's page
+CPython docs use this to document a class on a <em>different</em> module’s page
 than the one it lives under — <code>Doc/library/multiprocessing.shared_memory.rst</code>
 documents <code>SharedMemoryManager</code> this way, which is the shape reproduced
 below.</p>
@@ -672,7 +682,7 @@ the enclosing <code>multiprocessing.shared_memory</code> module, qualifying as
 </dd>
 </dl>
 <p>Restores the current module to <code>greetings</code> for the rest of this page —
-real Sphinx's module context is sequential and document-order, so without
+real Sphinx’s module context is sequential and document-order, so without
 this the bare <code>shout</code> references further below would resolve against
 <code>multiprocessing.shared_memory</code> instead.</p>
 <h2 id="c-domain">C Domain</h2>
@@ -684,10 +694,10 @@ this the bare <code>shout</code> references further below would resolve against
 <dl class="c function">
   <dt id="c:function:duplicate_greeting"><code class="sig-name">char *duplicate_greeting(const char *name)</code></dt>
   <dd><p>Returns a newly-allocated greeting string for <em>name</em>. Demonstrates a
-pointer-return-type signature (the return type's <code>*</code> glued to the
-function name, as real-world C API docs like CPython's
+pointer-return-type signature (the return type’s <code>*</code> glued to the
+function name, as real-world C API docs like CPython’s
 <code>PyUnicode_FromString</code> commonly write it). <code>c:function</code> is
-unaffected by <code>py:module</code>'s current-module tracking above — module
+unaffected by <code>py:module</code>’s current-module tracking above — module
 context is a <code>py</code>-domain-only concept in real Sphinx, so it never
 qualifies objects in other domains, even when documented afterward in
 the same file.</p>
@@ -714,9 +724,9 @@ same way a <code>py:method</code> written inside <code>py:class</code> picks up 
 prefix.</p>
 <p>Referencing <a class="reference internal" href="domains.html#c:member:Data.count"><code class="xref c member docutils literal">count</code></a> right here, unqualified and with no leading
 dot, resolves against the enclosing <code>c:struct</code> scope — it was written
-this way in real CPython docs (see <code>c-api/long.rst</code>'s <code>digits</code>) and
+this way in real CPython docs (see <code>c-api/long.rst</code>’s <code>digits</code>) and
 used to be a broken link, since resolution only ever consulted the
-<code>py</code> domain's scope, never the <code>c</code> domain's own container nesting.</p>
+<code>py</code> domain’s scope, never the <code>c</code> domain’s own container nesting.</p>
 <dl class="c member">
   <dt id="c:member:Data.count"><code class="sig-name">int count</code></dt>
   <dd><p>A count, indexed as <code>Data.count</code> even though the signature above
@@ -732,14 +742,14 @@ rest.</p>
 <code>c:union</code> exactly like it does under <code>c:struct</code>.</p>
 <dl class="c member">
   <dt id="c:member:Number.as_int"><code class="sig-name">int as_int</code></dt>
-  <dd><p>The integer view of the union's value, indexed as <code>Number.as_int</code>.</p>
+  <dd><p>The integer view of the union’s value, indexed as <code>Number.as_int</code>.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="c member">
   <dt id="c:member:PyTypeObject.tp_bases"><code class="sig-name">PyObject *PyTypeObject.tp_bases</code></dt>
-  <dd><p>The type's base classes. The real CPython-docs shape: no enclosing
+  <dd><p>The type’s base classes. The real CPython-docs shape: no enclosing
 <code>.. c:struct::</code> at all — the struct name is simply written as part of
 the dotted signature instead of relying on nesting.</p>
 </dd>
@@ -772,34 +782,34 @@ nor the <code>:no-index:</code> member above.</p>
   <dd><p>Enumeration of possible memory allocator domains, the real-world CPython
 <code>c-api/memory.rst</code> shape that motivated <code>c:type</code> support (previously
 every definition nested inside a <code>c:type</code> body was silently dropped,
-since the directive wasn't recognized at all).</p>
+since the directive wasn’t recognized at all).</p>
 <dl class="c macro">
   <dt id="c:macro:PYMEM_DOMAIN_RAW"><code class="sig-name">PYMEM_DOMAIN_RAW</code></dt>
   <dd><p>The raw domain. Nesting a <code>c:macro</code> inside <code>c:type</code> would normally
 qualify its name with the enclosing type, exactly like <code>c:member</code>
 does — every <code>c</code>-domain object qualifies against the same enclosing
-scope, matching real Sphinx's C domain, which nests <em>any</em> declaration
-generically off whatever declaration it's indented under.</p>
+scope, matching real Sphinx’s C domain, which nests <em>any</em> declaration
+generically off whatever declaration it’s indented under.</p>
 <p>The <code>.. c:namespace:: NULL</code> above resets that scope back to global,
 so this constant is indexed bare as <code>PYMEM_DOMAIN_RAW</code> rather than
 <code>PyMemAllocatorDomain.PYMEM_DOMAIN_RAW</code>. This is verbatim the shape
-real CPython's <code>c-api/memory.rst</code> uses, and the reason its enum-style
+real CPython’s <code>c-api/memory.rst</code> uses, and the reason its enum-style
 constants document under their bare names despite being written inside
-the type's body.</p>
+the type’s body.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="c type">
   <dt id="c:type:ulong"><code class="sig-name">unsigned long ulong</code></dt>
-  <dd><p>A <code>type name</code> typedef-alias signature, real Sphinx's other <code>c:type</code>
-form (as opposed to <code>PyMemAllocatorDomain</code>'s bare-name form above).</p>
+  <dd><p>A <code>type name</code> typedef-alias signature, real Sphinx’s other <code>c:type</code>
+form (as opposed to <code>PyMemAllocatorDomain</code>’s bare-name form above).</p>
 </dd>
 </dl>
 <dl class="c type">
   <dt id="c:type:Py_tracefunc"><code class="sig-name">int (*Py_tracefunc)(PyObject *obj, PyFrameObject *frame, int what, PyObject *arg)</code></dt>
-  <dd><p>A function-pointer typedef, real Sphinx's third <code>c:type</code> signature
-form and the shape CPython's <code>c-api/init.rst</code> declares <code>Py_tracefunc</code>
+  <dd><p>A function-pointer typedef, real Sphinx’s third <code>c:type</code> signature
+form and the shape CPython’s <code>c-api/init.rst</code> declares <code>Py_tracefunc</code>
 with. The declared name sits inside the <code>(*NAME)</code> group rather than
 before the first parenthesis, so recovering it takes a real C declarator
 parse — a heuristic reading the text before the first <code>(</code> would index
@@ -808,7 +818,7 @@ this under the return type <code>int</code> instead.</p>
 </dl>
 <dl class="c type">
   <dt id="c:type:unaryfunc"><code class="sig-name">PyObject *(*unaryfunc)(PyObject *)</code></dt>
-  <dd><p>The same shape with a pointer return type, as CPython's
+  <dd><p>The same shape with a pointer return type, as CPython’s
 <code>c-api/typeobj.rst</code> declares its slot typedefs.</p>
 </dd>
 </dl>
@@ -839,7 +849,7 @@ documenting anything itself — the <code>c</code>-domain counterpart to
 <code>py:currentmodule</code>. It shares one scope with the automatic nesting the
 <code>c:struct</code>/<code>c:union</code>/<code>c:type</code> bodies above establish, which is what
 lets the <code>.. c:namespace:: NULL</code> inside <code>PyMemAllocatorDomain</code> reset
-that body's qualification.</p>
+that body’s qualification.</p>
 <p><code>.. c:namespace::</code> sets the scope <em>absolutely</em> and resets the push/pop
 stack:</p>
 <dl class="c macro">
@@ -878,29 +888,29 @@ sections below.</p>
 <p>Call <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">greet</code></a> to greet someone, or <a class="reference internal" href="domains.html#c:function:add"><code class="xref c function docutils literal">add</code></a> to add two numbers.
 See <a class="reference internal" href="domains.html#c:function:duplicate_greeting"><code class="xref c function docutils literal">duplicate_greeting</code></a> for the pointer-return-type function above.
 The bare role <a class="reference internal" href="domains.html#py:function:farewell"><code class="xref py function docutils literal">farewell</code></a> also resolves to the <code>py</code> domain, since
-that is this library's default. The <a class="reference internal" href="domains.html#py:module:greetings" title="greetings: Greeting utilities. (deprecated) (Unix, Windows)"><code class="xref py module docutils literal">greetings</code></a> module holds both
+that is this library’s default. The <a class="reference internal" href="domains.html#py:module:greetings" title="greetings: Greeting utilities. (deprecated) (Unix, Windows)"><code class="xref py module docutils literal">greetings</code></a> module holds both
 of them.</p>
-<p>See also Team A's <a class="reference internal" href="team_a/index.html#c:function:subtract"><code class="xref c function docutils literal">subtract</code></a>, defined in a library whose
+<p>See also Team A’s <a class="reference internal" href="team_a/index.html#c:function:subtract"><code class="xref c function docutils literal">subtract</code></a>, defined in a library whose
 <code>default_domain</code> is set to <code>c</code>.</p>
 <p>The <a class="reference internal" href="domains.html#c:macro:PY_SSIZE_T_MAX"><code class="xref c macro docutils literal">PY_SSIZE_T_MAX</code></a> macro and the <a class="reference internal" href="domains.html#c:macro:MAX"><code class="xref c macro docutils literal">MAX</code></a> function-like
 macro are both defined above. Like <code>:c:func:</code>, <code>:c:macro:</code> is C-only —
 there is no <code>py:macro</code> equivalent.</p>
 <p><a class="reference internal" href="domains.html#c:macro:PY_SSIZE_T_MAX"><code class="xref c member docutils literal">PY_SSIZE_T_MAX</code></a> and <a class="reference internal" href="domains.html#c:macro:PY_SSIZE_T_MAX"><code class="xref c member docutils literal">PY_SSIZE_T_MAX</code></a> both resolve against
 the <code>.. c:macro::</code> definition above rather than a <code>.. c:member::</code>/
-<code>.. c:var::</code> definition of their own — real Sphinx's C domain resolves a
-role by name without checking it against the matched declaration's actual
-object type, and real-world docs like CPython's <code>c-api/module.rst</code> rely on
+<code>.. c:var::</code> definition of their own — real Sphinx’s C domain resolves a
+role by name without checking it against the matched declaration’s actual
+object type, and real-world docs like CPython’s <code>c-api/module.rst</code> rely on
 exactly this to reference macro-defined slot constants (e.g.
 <code>Py_mod_exec</code>) via <code>:c:data:</code>.</p>
 <p>The same looseness runs between <code>c:function</code> and <code>c:macro</code>, in both
 directions. <a class="reference internal" href="domains.html#c:macro:MAX"><code class="xref c function docutils literal">MAX</code></a> resolves against the <code>.. c:macro:: MAX(a, b)</code>
-definition above, the shape CPython's <code>c-api/gcsupport.rst</code> uses when it
+definition above, the shape CPython’s <code>c-api/gcsupport.rst</code> uses when it
 documents the function-like macro <code>Py_VISIT</code> with <code>.. c:macro::</code> and then
 references it as <code>:c:func:`Py_VISIT`</code>. Conversely <a class="reference internal" href="domains.html#c:function:add"><code class="xref c macro docutils literal">add</code></a> resolves
 against the <code>.. c:function:: int add(int a, int b)</code> definition, the shape
 <code>c-api/structures.rst</code> uses when it references <code>Py_REFCNT</code> — declared
 <code>.. c:function::</code> over in <code>c-api/refcounting.rst</code> — as
-<code>:c:macro:`Py_REFCNT`</code>. Both files build clean under real Sphinx's
+<code>:c:macro:`Py_REFCNT`</code>. Both files build clean under real Sphinx’s
 nit-picky mode, so both really do resolve there.</p>
 <p>Aliasing is mutual but <em>not</em> chained: <code>c:function</code> and <code>c:macro</code> accept
 each other, and <code>c:macro</code> and <code>c:member</code> accept each other, yet
@@ -919,7 +929,7 @@ type — unlike the <code>PY_SSIZE_T_MAX</code> case above, this one <em>does</e
 <a class="reference internal" href="domains.html#c:member:Data.count"><code class="xref c member docutils literal">count</code></a>, finds the same nested member via suffix search without
 repeating <code>Data.</code> at all — the same mechanism that lets <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a>
 (demonstrated further below) reach into a module it never names. An
-unqualified target written <em>inside</em> <code>Data</code>'s own body (see the
+unqualified target written <em>inside</em> <code>Data</code>’s own body (see the
 <code>c:struct</code> above) resolves too, via the enclosing <code>c:struct</code> container
 scope rather than the suffix search.</p>
 <p><a class="reference internal" href="domains.html#c:member:PyTypeObject.tp_bases"><code class="xref c member docutils literal">PyTypeObject.tp_bases</code></a> references the flat, non-nested member
@@ -927,9 +937,9 @@ defined above, and <a class="reference internal" href="domains.html#c:member:err
 confirming it produced the same kind of definition <code>.. c:member::</code> does.</p>
 <p><a class="reference internal" href="domains.html#c:type:PyMemAllocatorDomain"><code class="xref c type docutils literal">PyMemAllocatorDomain</code></a> and <a class="reference internal" href="domains.html#c:type:ulong"><code class="xref c type docutils literal">unsigned long ulong</code></a>
 reference the two <code>c:type</code> definitions above — the second using explicit-title
-syntax, since <code>ulong</code>'s own two-token signature isn't a valid target by
+syntax, since <code>ulong</code>’s own two-token signature isn’t a valid target by
 itself. <a class="reference internal" href="domains.html#c:macro:PYMEM_DOMAIN_RAW"><code class="xref c macro docutils literal">PYMEM_DOMAIN_RAW</code></a> reaches the macro nested inside
-<code>PyMemAllocatorDomain</code>'s body by its <em>bare</em> name, confirming that the
+<code>PyMemAllocatorDomain</code>’s body by its <em>bare</em> name, confirming that the
 <code>.. c:namespace:: NULL</code> written in that body reset the qualification the
 enclosing <code>c:type</code> would otherwise have applied. Unlike the
 <code>c:macro</code>/<code>c:member</code> and <code>c:function</code>/<code>c:macro</code> pairs above,
@@ -944,7 +954,7 @@ than being dropped.</p>
 <p>The <a class="reference internal" href="domains.html#py:data:DEFAULT_TIMEOUT"><code class="xref py data docutils literal">DEFAULT_TIMEOUT</code></a> data item has no equivalent <code>py:const</code>
 directive in real Sphinx — instead, <a class="reference internal" href="domains.html#py:data:DEFAULT_TIMEOUT"><code class="xref py data docutils literal">DEFAULT_TIMEOUT</code></a> is simply
 an alternate role spelling for the same object, used when the author wants
-to emphasize that it's a constant. Both roles resolve to the same
+to emphasize that it’s a constant. Both roles resolve to the same
 <code>.. py:data::</code> definition above.</p>
 <p>Every name a multi-signature directive declares resolves independently:
 <a class="reference internal" href="domains.html#py:data:AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>, <a class="reference internal" href="domains.html#py:data:AF_INET"><code class="xref py data docutils literal">AF_INET</code></a>, and <a class="reference internal" href="domains.html#py:data:AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a> all link to
@@ -953,25 +963,25 @@ the same description, as do <a class="reference internal" href="domains.html#py:
 correctly even though both are defined inside the table above rather than as
 top-level directives — nested definitions like these are indexed for
 cross-referencing, not just rendered on the page.</p>
-<p>A domain-object role's target may be prefixed with <code>!</code> to suppress the
+<p>A domain-object role’s target may be prefixed with <code>!</code> to suppress the
 link entirely — e.g. <code class="xref py function docutils literal">not_a_real_function</code> renders as plain text
 with no warning, even though no such function is defined. A <code>~</code> prefix
 instead keeps the link but shortens the displayed text to the last dotted
 component — e.g. <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a> links to <code>greetings.shout</code>
 but displays only <code>shout</code>.</p>
-<p>A domain-object role's target may also use Sphinx's explicit-title syntax,
+<p>A domain-object role’s target may also use Sphinx’s explicit-title syntax,
 <code>text &lt;target&gt;</code>, to display custom text while resolving against a
-different target — e.g. <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">the greet function</code></a> displays "the
-greet function" but links to the <code>greet</code> function defined above, exactly
+different target — e.g. <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">the greet function</code></a> displays “the
+greet function” but links to the <code>greet</code> function defined above, exactly
 like <a href="index.html#home-index">the site home</a> already does for <code>:ref:</code>.</p>
 <p>A target may also carry a trailing <code>()</code>, so the reference reads as a call at
-the point of use — the shape CPython's C API docs use throughout, e.g.
+the point of use — the shape CPython’s C API docs use throughout, e.g.
 <code>:c:func:`Py_TYPE()`</code>. The parens are markup, not part of any name:
 <a class="reference internal" href="domains.html#c:function:add"><code class="xref c function docutils literal">add()</code></a> and <a class="reference internal" href="domains.html#c:macro:MAX"><code class="xref c macro docutils literal">MAX()</code></a> resolve against the plain
 <code>.. c:function:: int add(int a, int b)</code> and <code>.. c:macro:: MAX(a, b)</code>
-definitions above, because a declaration's name is always cut at its first
+definitions above, because a declaration’s name is always cut at its first
 <code>(</code>. The reader still sees <code>add()</code> and <code>MAX()</code>. This is not a C-domain
-quirk: <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">greet()</code></a> resolves the same way, since Sphinx's Python domain
+quirk: <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">greet()</code></a> resolves the same way, since Sphinx’s Python domain
 strips a trailing <code>()</code> from the target too.</p>
 <p>The two domains differ in exactly one respect, and that difference is
 reproduced rather than smoothed over. The C domain skips whitespace before the
@@ -991,14 +1001,14 @@ Sphinx docs actually use (e.g. every CPython module page cross-references its
 own members unqualified): resolution first tries the reference against the
 current module/class scope (here, <code>greetings</code>, still in effect from the
 <code>py:module</code> directive above) before falling back to a global, unqualified
-lookup, mirroring how <code>shout</code>'s own definition was qualified when indexed.</p>
+lookup, mirroring how <code>shout</code>’s own definition was qualified when indexed.</p>
 <p>Call <a class="reference internal" href="domains.html#py:method:Greeter.greet"><code class="xref py method docutils literal">Greeter.greet</code></a> to greet someone synchronously, or await
 <a class="reference internal" href="domains.html#py:method:Greeter.greet_async"><code class="xref py method docutils literal">Greeter.greet_async</code></a> for the asynchronous variant. The bare role
 <a class="reference internal" href="domains.html#py:method:Greeter.create"><code class="xref py method docutils literal">Greeter.create</code></a> also resolves to the <code>py</code> domain, like the other
 bare roles above. As with <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a>, the <code>~</code> prefix
 shortens the display text — <a class="reference internal" href="domains.html#py:method:Greeter.validate"><code class="xref py method docutils literal">validate</code></a> links to
 <code>Greeter.validate</code> but displays only <code>validate</code>. Note that none of these
-targets are written qualified anywhere in the <code>Greeter</code> class's own
+targets are written qualified anywhere in the <code>Greeter</code> class’s own
 directives above — the qualification comes entirely from nesting.</p>
 <p>The <a class="reference internal" href="domains.html#py:method:Greeter.from_nickname"><code class="xref py method docutils literal">Greeter.from_nickname</code></a> classmethod and <a class="reference internal" href="domains.html#py:method:Greeter.anonymous"><code class="xref py method docutils literal">Greeter.anonymous</code></a>
 staticmethod — both defined above with the legacy <code>.. classmethod::</code> /
@@ -1035,11 +1045,11 @@ definition above, even though it was documented as a <code>class</code>, not an
 <code>exception</code> — proving the two object types alias each other for
 cross-reference purposes, exactly as real Sphinx does.</p>
 <h2 id="the-flat-clock-now-classmethod">The Flat <code>clock.now</code> Classmethod</h2>
-<p>Real-world Sphinx docs (CPython's own <code>datetime</code> module is the canonical
-example) sometimes document a class's members as flat, column-0 siblings of
+<p>Real-world Sphinx docs (CPython’s own <code>datetime</code> module is the canonical
+example) sometimes document a class’s members as flat, column-0 siblings of
 the class itself — and give the class the <em>same name</em> as its own module
-(CPython's <code>datetime</code> module defines a class also named <code>datetime</code>).
-When that happens, a flat signature repeating the module's name is the
+(CPython’s <code>datetime</code> module defines a class also named <code>datetime</code>).
+When that happens, a flat signature repeating the module’s name is the
 <em>class</em> name, not a repeat of the module, and must not be collapsed away:
 <code>.. py:classmethod:: clock.now</code> below is written as a sibling of both
 <code>.. py:module:: clock</code> and <code>.. py:class:: clock</code> (never nested inside the
@@ -1068,9 +1078,9 @@ nested instead.</p>
 </dl>
 <p><a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.clock.now</code></a> resolves to the classmethod above, proving the
 module and class prefixes are both preserved rather than collapsed into each
-other just because they're spelled the same.</p>
+other just because they’re spelled the same.</p>
 <h2 id="target-resolution-order">Target Resolution Order</h2>
-<p>Sphinx searches a role's target in one of two orders, chosen by whether the
+<p>Sphinx searches a role’s target in one of two orders, chosen by whether the
 target is written with a leading dot. Without a dot, the target is tried
 unqualified first and only then against progressively more of the enclosing
 scope, so a global name wins; with a dot, that order is reversed, so the
@@ -1078,7 +1088,7 @@ nearby name wins. The <code>clock</code> module above is the ideal place to show
 difference, because a module and a class there share the same name:</p>
 <p><a class="reference internal" href="domains.html#py:module:clock" title="clock"><code class="xref py module docutils literal">clock</code></a> — no dot — matches the unqualified name first, which is the
 <code>py:module</code> itself. <a class="reference internal" href="domains.html#py:class:clock.clock"><code class="xref py class docutils literal">clock</code></a> — same spelling, leading dot — tries
-the current module's scope first instead and so reaches the <code>py:class</code>
+the current module’s scope first instead and so reaches the <code>py:class</code>
 <code>clock.clock</code>. The dot is markup: it steers the lookup and is never shown
 to the reader, so both of those render as <code>clock</code>.</p>
 <p>A dotted target may also be qualified further: <a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.now</code></a> resolves
@@ -1098,11 +1108,12 @@ built with <code>strict_links</code>.</p>
 <h2 id="standard-domain">Standard Domain</h2>
 <p>The <code>std</code> domain has no language affiliation. <code>.. option::</code> (and its
 legacy directive-name alias <code>.. cmdoption::</code>) documents a command-line
-flag; <code>.. program::</code> sets the "current program" flags are scoped under, so
+flag; <code>.. program::</code> sets the “current program” flags are scoped under, so
 the same flag name (e.g. <code>-h</code>) can be documented once per tool without
-colliding. Neither is gated by this library's <code>default_domain</code> the way
+colliding. Neither is gated by this library’s <code>default_domain</code> the way
 <code>py</code>/<code>c</code> directives are — both are recognized unconditionally, and
-neither affects the <code>py</code>/<code>c</code> scope state used above on this page.</p>
+neither affects the <code>py</code>/<code>c</code> scope state used above on this page. Each
+may also be spelled with its domain, as <code>.. std:option::</code>.</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:greet.-c"><a id="std:cmdoption:greet.--config"></a><code class="sig-name">-c &lt;name&gt;, --config &lt;name&gt;</code></dt>
   <dd><p>Load configuration from <em>name</em>. Comma-separated specs on one line share a
@@ -1125,6 +1136,12 @@ sharing this description — unlike the comma-joined pair above.</p>
 set above: indexed as <code>greet.-h</code>.</p>
 </dd>
 </dl>
+<dl class="std cmdoption">
+  <dt id="std:cmdoption:greet.-v"><code class="sig-name">-v</code></dt>
+  <dd><p>Greet verbosely. Spelled with its domain, and otherwise the same: indexed
+as <code>greet.-v</code>, and referenced as <a class="reference internal" href="domains.html#std:cmdoption:greet.-v"><code class="xref std cmdoption docutils literal">-v</code></a> or <a class="reference internal" href="domains.html#std:cmdoption:greet.-v"><code class="xref std cmdoption docutils literal">-v</code></a>.</p>
+</dd>
+</dl>
 <p><a class="reference internal" href="domains.html#std:cmdoption:greet.-h"><code class="xref std cmdoption docutils literal">-h</code></a> and <a class="reference internal" href="domains.html#std:cmdoption:greet.--config"><code class="xref std cmdoption docutils literal">--config</code></a> both resolve here, against the ambient
 <code>.. program:: greet</code> in effect at this point in the document — the same
 document-order persistence <code>.. py:currentmodule::</code>/<code>.. c:namespace::</code>
@@ -1133,7 +1150,7 @@ already have. The explicit-title form also works:
 displays different text.</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:-x"><code class="sig-name">-x</code></dt>
-  <dd><p>A bare, no-program option — the shape CPython's own top-level
+  <dd><p>A bare, no-program option — the shape CPython’s own top-level
 <code>using/cmdline.rst</code> uses for e.g. <code>-X</code>: no <code>.. program::</code> at all.
 Indexed as a bare <code>-x</code>, the <code>.. program:: None</code> reset form above
 having cleared the ambient program.</p>
@@ -1143,11 +1160,11 @@ having cleared the ambient program.</p>
 can also <em>name</em> a different program directly inside its target, regardless
 of what is ambient where the role is written: <a class="reference internal" href="domains.html#std:cmdoption:greet.--config"><code class="xref std cmdoption docutils literal">--config</code></a>
 still finds <code>greet.--config</code> even though no <code>.. program::</code> is currently
-in effect — the reference text's own leading word is peeled off and tried as
+in effect — the reference text’s own leading word is peeled off and tried as
 an explicit program name once the ambient-scoped and bare lookups both miss.
-This is the same idiom real CPython docs use to cross-reference one tool's
-options from another tool's page — e.g. <code>dis.rst</code> referencing
-<code>ast.rst</code>'s <code>--feature-version</code> as
+This is the same idiom real CPython docs use to cross-reference one tool’s
+options from another tool’s page — e.g. <code>dis.rst</code> referencing
+<code>ast.rst</code>’s <code>--feature-version</code> as
 <code>:option:`--feature-version &lt;ast --feature-version&gt;`</code>.</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:-X"><code class="sig-name">-X &lt;option&gt;</code></dt>
@@ -1159,14 +1176,14 @@ places.</p>
 </dl>
 <p>A reference that differs from a definition only in case does not resolve.
 Its warning suggests the spelling it may have meant. Here
-<code>:c:macro:`max`</code> is reported with "did you mean 'MAX'?", and the comment
+<code>:c:macro:`max`</code> is reported with “did you mean ‘MAX’?”, and the comment
 before it keeps this <code>strict_links</code> site building:</p>
 <p><a href="#" class="broken-link"><code class="xref c macro docutils literal">max</code></a></p>
 <a id="module-options-example"></a>
 <h2 id="module-options-and-the-python-module-index">Module Options and the Python Module Index</h2>
 <p>This site sets <code>domain_indices = ["py-modindex"]</code> on its <code>rinx_site</code>, so
-it writes a <code>py-modindex.html</code> and every page's sidebar links it. A
-module's <code>:synopsis:</code>, <code>:platform:</code> and <code>:deprecated:</code> are shown
+it writes a <code>py-modindex.html</code> and every page’s sidebar links it. A
+module’s <code>:synopsis:</code>, <code>:platform:</code> and <code>:deprecated:</code> are shown
 there, and in the tooltip of a link to the module — hover over
 <a class="reference internal" href="domains.html#py:module:greetings.formal" title="greetings.formal: Formal greetings, for occasions that call for a bow rather than a wave. (Unix)"><code class="xref py module docutils literal">greetings.formal</code></a> or <a class="reference internal" href="domains.html#py:module:greetings.formal" title="greetings.formal: Formal greetings, for occasions that call for a bow rather than a wave. (Unix)"><code class="xref any py module docutils literal">greetings.formal</code></a> — and nowhere else. The
 index lists every module on this page:</p>
@@ -1181,13 +1198,13 @@ unlinked <code>texttools</code> row above it, as Sphinx does.</p>
 source; it is one sentence in the index and the tooltip.</p>
 </li>
 <li><p>A synopsis is plain text, never markup: the <code>:pep:`8`</code> in
-<code>texttools.wrap</code>'s is shown as written.</p>
+<code>texttools.wrap</code>’s is shown as written.</p>
 </li>
-<li><p>A package's submodules fold behind the toggle in its row. They start
+<li><p>A package’s submodules fold behind the toggle in its row. They start
 folded here, because top-level modules outnumber submodules on this site —
 the rule Sphinx starts its index by.</p>
 </li>
-<li><p><code>multiprocessing.shared_memory</code> is listed under "s": the site's
+<li><p><code>multiprocessing.shared_memory</code> is listed under “s”: the site’s
 <code>rinx.toml</code> sets <code>modindex_common_prefix = ["multiprocessing."]</code>.</p>
 </li>
 </ul>
@@ -1210,7 +1227,7 @@ the rule Sphinx starts its index by.</p>
 <p>A second description of a module that is documented elsewhere takes
 <code>:no-index:</code>: it sets the current module for what follows, but is neither
 a target nor listed in any index, so <a class="reference internal" href="domains.html#py:module:greetings" title="greetings: Greeting utilities. (deprecated) (Unix, Windows)"><code class="xref py module docutils literal">greetings</code></a> still links the
-section above. CPython's <code>email.compat32-message.rst</code> documents
+section above. CPython’s <code>email.compat32-message.rst</code> documents
 <code>email.message</code> a second time this way.</p>
 <dl class="py module">
   <dt><code class="sig-name">greetings</code></dt>

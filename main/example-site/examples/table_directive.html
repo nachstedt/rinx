@@ -213,6 +213,11 @@
             
           </li>
         
+          <li class="toctree-l2">
+            <a href="table_directive.html#markup-in-the-title">Markup in the Title</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -304,6 +309,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -315,6 +325,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -361,7 +376,7 @@
       
       <h1 id="the-table-directive">The <code>table</code> Directive</h1>
 <p><code>.. table::</code> wraps an existing grid or simple table (given as the
-directive's own content) with a title/caption and the presentation options
+directive’s own content) with a title/caption and the presentation options
 neither ASCII-art syntax has notation of its own for.</p>
 <h2 id="wrapping-a-grid-table">Wrapping a Grid Table</h2>
 <table>
@@ -414,9 +429,9 @@ neither ASCII-art syntax has notation of its own for.</p>
 </tbody>
 </table>
 <h2 id="table-with-a-title">Table with a Title</h2>
-<p>The directive's argument, if given, becomes the table's caption:</p>
+<p>The directive’s argument, if given, becomes the table’s caption:</p>
 <table>
-<caption><span class="caption-number">Table 5 </span>Truth Table for "not"</caption>
+<caption><span class="caption-number">Table 8 </span>Truth Table for “not”</caption>
 <thead>
 <tr>
 <th><p>A</p>
@@ -442,7 +457,7 @@ neither ASCII-art syntax has notation of its own for.</p>
 </table>
 <h2 id="widths"><code>:widths:</code></h2>
 <p>Sets relative column widths — <code>auto</code> and <code>grid</code> both let the renderer
-decide, while an explicit list of integers (matching the wrapped table's own
+decide, while an explicit list of integers (matching the wrapped table’s own
 column count) is normalized into percentages:</p>
 <table>
 <colgroup>
@@ -519,7 +534,7 @@ other internal target in rinx today, the link resolves to this
 </table>
 <p>See <a href="table_directive.html#wrapped-fruit-table">wrapped-fruit-table</a> for the wrapped table above.</p>
 <h2 id="domain-objects-nested-inside-a-cell">Domain Objects Nested Inside a Cell</h2>
-<p>A wrapped table's cells are ordinary grid/simple table cells, so they parse
+<p>A wrapped table’s cells are ordinary grid/simple table cells, so they parse
 as full block-level RST exactly like an unwrapped one — a cell can nest a
 domain-object definition:</p>
 <table>
@@ -538,13 +553,32 @@ domain-object definition:</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>The circle's radius, in pixels.</p>
+<td><p>The circle’s radius, in pixels.</p>
 </td>
 </tr>
 </tbody>
 </table>
 <p><a class="reference internal" href="table_directive.html#py:attribute:Circle.radius"><code class="xref py attribute docutils literal">Circle.radius</code></a> resolves correctly because the definition above was
 fully parsed rather than swallowed as opaque directive body text.</p>
+<h2 id="markup-in-the-title">Markup in the Title</h2>
+<p>A title is inline markup:</p>
+<table>
+<caption><span class="caption-number">Table 9 </span>Sizes in <code>px</code>, <em>rounded</em></caption>
+<tbody>
+<tr>
+<td><p>Small</p>
+</td>
+<td><p>8</p>
+</td>
+</tr>
+<tr>
+<td><p>Large</p>
+</td>
+<td><p>32</p>
+</td>
+</tr>
+</tbody>
+</table>
 
       
       <nav class="page-relations">

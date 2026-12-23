@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>platform —  Access to underlying platform&#x27;s identifying data — Python</title>
+  <title>platform —  Access to underlying platform’s identifying data — Python</title>
   <link rel="stylesheet" href="../../default.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -159,10 +159,10 @@
           </li>
         
           <li class="toctree-l3 current has-children">
-            <a href="platform.html">platform —  Access to underlying platform&#x27;s identifying data</a>
+            <a href="platform.html">platform —  Access to underlying platform’s identifying data</a>
             
             <details open>
-              <summary><span class="toctree-toggle" role="img" aria-label="Toggle platform —  Access to underlying platform&#x27;s identifying data"></span></summary>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle platform —  Access to underlying platform’s identifying data"></span></summary>
               <ul>
                 
           <li class="toctree-l4">
@@ -411,7 +411,7 @@
         <a class="next" href="errno.html">errno — Standard errno system symbols &rarr;</a>
       </nav>
       
-      <h1 id="platform-access-to-underlying-platform-s-identifying-data"><code class="xref py module docutils literal">platform</code> —  Access to underlying platform's identifying data</h1>
+      <h1 id="platform-access-to-underlying-platform-s-identifying-data"><code class="xref py module docutils literal">platform</code> —  Access to underlying platform’s identifying data</h1>
 <dl class="py module">
   <dt id="py:module:platform"><code class="sig-name">platform</code></dt>
   <dd></dd>
@@ -443,7 +443,7 @@ returned as strings.</p>
 If bits is given as <code>''</code>, the <code>sizeof(pointer)</code> (or
 <code>sizeof(long)</code> on Python version &lt; 1.5.2) is used as indicator for the
 supported pointer size.</p>
-<p>The function relies on the system's :file:`file` command to do the actual work.
+<p>The function relies on the system’s :file:`file` command to do the actual work.
 This is available on most if not all Unix  platforms and some non-Unix platforms
 and then only if the executable points to the Python interpreter.  Reasonable
 defaults are used when the above needs are not met.</p>
@@ -451,7 +451,7 @@ defaults are used when the above needs are not met.</p>
   <p class="admonition-title">Note</p>
 <p>On macOS (and perhaps other platforms), executable files may be
 universal files containing multiple architectures.</p>
-<p>To get at the "64-bitness" of the current interpreter, it is more
+<p>To get at the “64-bitness” of the current interpreter, it is more
 reliable to query the <a class="reference internal" href="sys.html#py:data:sys.maxsize"><code class="xref py data docutils literal">sys.maxsize</code></a> attribute:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">is_64bits</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">maxsize</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">32</span></span></pre></div>
@@ -467,7 +467,7 @@ value cannot be determined.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:platform.node"><code class="sig-name">node()</code></dt>
-  <dd><p>Returns the computer's network name (may not be fully qualified!). An empty
+  <dd><p>Returns the computer’s network name (may not be fully qualified!). An empty
 string is returned if the value cannot be determined.</p>
 </dd>
 </dl>
@@ -518,7 +518,7 @@ date as strings.</p>
 <dl class="py function">
   <dt id="py:function:platform.python_implementation"><code class="sig-name">python_implementation()</code></dt>
   <dd><p>Returns a string identifying the Python implementation. Possible return values
-are: 'CPython', 'IronPython', 'Jython', 'PyPy'.</p>
+are: ‘CPython’, ‘IronPython’, ‘Jython’, ‘PyPy’.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -542,7 +542,7 @@ include the patchlevel (it defaults to <code>'0'</code>).</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:platform.release"><code class="sig-name">release()</code></dt>
-  <dd><p>Returns the system's release, e.g. <code>'2.2.0'</code> or <code>'NT'</code>. An empty string is
+  <dd><p>Returns the system’s release, e.g. <code>'2.2.0'</code> or <code>'NT'</code>. An empty string is
 returned if the value cannot be determined.</p>
 </dd>
 </dl>
@@ -564,7 +564,7 @@ where it would otherwise cause confusion.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:platform.version"><code class="sig-name">version()</code></dt>
-  <dd><p>Returns the system's release version, e.g. <code>'#3 on degas'</code>. An empty string is
+  <dd><p>Returns the system’s release version, e.g. <code>'#3 on degas'</code>. An empty string is
 returned if the value cannot be determined.</p>
 <p>On iOS and Android, this is the user-facing OS version. To obtain the
 Darwin or Linux kernel version, use <a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname</code></a>.</p>
@@ -593,7 +593,7 @@ containing six attributes: <a href="#" class="broken-link"><code class="xref py 
 <dl class="py function">
   <dt id="py:function:platform.invalidate_caches"><code class="sig-name">invalidate_caches()</code></dt>
   <dd><p>Clear out the internal cache of information, such as the <a class="reference internal" href="platform.html#py:function:platform.uname"><code class="xref py function docutils literal">uname</code></a>.
-This is typically useful when the platform's <a class="reference internal" href="platform.html#py:function:platform.node"><code class="xref py function docutils literal">node</code></a> is changed
+This is typically useful when the platform’s <a class="reference internal" href="platform.html#py:function:platform.node"><code class="xref py function docutils literal">node</code></a> is changed
 by an external process and one needs to retrieve the updated value.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -747,7 +747,7 @@ typically the marketing name or model number.</p>
 <li><p><code>device</code> - <a href="https://developer.android.com/reference/android/os/Build#DEVICE">Device name</a> –
 typically the model number or a codename.</p>
 </li>
-<li><p><code>is_emulator</code> - <code>True</code> if the device is an emulator; <code>False</code> if it's
+<li><p><code>is_emulator</code> - <code>True</code> if the device is an emulator; <code>False</code> if it’s
 a physical device.</p>
 </li>
 </ul>

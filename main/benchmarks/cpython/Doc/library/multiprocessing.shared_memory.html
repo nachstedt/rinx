@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -387,9 +387,9 @@ the life-cycle management of shared memory especially across distinct
 processes, a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">BaseManager</code></a> subclass,
 <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.SharedMemoryManager"><code class="xref py class docutils literal">SharedMemoryManager</code></a>, is also provided in the
 <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing.managers" title="multiprocessing.managers: Share data between process with shared objects."><code class="xref py module docutils literal">multiprocessing.managers</code></a> module.</p>
-<p>In this module, shared memory refers to "POSIX style" shared memory blocks
+<p>In this module, shared memory refers to “POSIX style” shared memory blocks
 (though is not necessarily implemented explicitly as such) and does not refer
-to "distributed shared memory".  This style of shared memory permits distinct
+to “distributed shared memory”.  This style of shared memory permits distinct
 processes to potentially read and write to a common (or shared) region of
 volatile memory.  Processes are conventionally limited to only have access to
 their own process memory space but shared memory permits the sharing
@@ -428,7 +428,7 @@ or an existing shared memory block is attached (<code>False</code>).</p>
 <dt>:param int size:</dt>
 <dd><p>The requested number of bytes when creating a new shared memory block.
 Because some platforms choose to allocate chunks of memory
-based upon that platform's memory page size, the exact size of the shared
+based upon that platform’s memory page size, the exact size of the shared
 memory block may be larger or equal to the size requested.
 When attaching to an existing shared memory block,
 the <em>size</em> parameter is ignored.</p>
@@ -451,10 +451,11 @@ process in place that does the bookkeeping.
 <em>track</em> is ignored on Windows, which has its own tracking and
 automatically deletes shared memory when all handles to it have been closed.</p>
 </dd>
-<dt>.. versionchanged:: 3.13</dt>
-<dd><p>Added the <em>track</em> parameter.</p>
-</dd>
 </dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
+<p>Added the <em>track</em> parameter.</p>
+</div>
 <dl class="py method">
   <dt id="py:method:multiprocessing.shared_memory.SharedMemory.close"><code class="sig-name">close()</code></dt>
   <dd><p>Close the file descriptor/handle to the shared memory from this
@@ -576,7 +577,7 @@ array([  1,   1,   2,   3,   5, 888])
 used for the management of shared memory blocks across processes.</p>
 <p>A call to <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.start"><code class="xref py method docutils literal">start</code></a> on a
 <code class="xref py class docutils literal">SharedMemoryManager</code> instance causes a new process to be started.
-This new process's sole purpose is to manage the life cycle
+This new process’s sole purpose is to manage the life cycle
 of all shared memory blocks created through it.  To trigger the release
 of all shared memory blocks managed by that process, call
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.shutdown"><code class="xref py method docutils literal">shutdown</code></a> on the instance.
@@ -637,7 +638,7 @@ after they are no longer needed:</p>
 ...     total_result = sum(sl)  # Consolidate the partial results now in sl</pre></div>
 <p>When using a <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.SharedMemoryManager"><code class="xref py class docutils literal">SharedMemoryManager</code></a>
 in a :keyword:`with` statement, the shared memory blocks created using that
-manager are all released when the :keyword:`!with` statement's code block
+manager are all released when the :keyword:`!with` statement’s code block
 finishes execution.</p>
 <dl class="py class">
   <dt id="py:class:multiprocessing.shared_memory.ShareableList"><em class="property">class</em> <code class="sig-name">ShareableList(sequence=None, *, name=None)</code></dt>
@@ -668,7 +669,7 @@ Set to <code>None</code> to instead attach to an already existing
 <code class="xref py class docutils literal">ShareableList</code> by its unique shared memory name.</p>
 <p><em>name</em> is the unique name for the requested shared memory, as described
 in the definition for <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.SharedMemory"><code class="xref py class docutils literal">SharedMemory</code></a>.  When attaching to an
-existing <code class="xref py class docutils literal">ShareableList</code>, specify its shared memory block's unique
+existing <code class="xref py class docutils literal">ShareableList</code>, specify its shared memory block’s unique
 name while leaving <em>sequence</em> set to <code>None</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -312,13 +312,13 @@ implement and what they do.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-support hl-type hl-stdint hl-c">uint16_t</span> tp_versions_used<span class="hl-punctuation hl-terminator hl-c">;</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span> <span class="hl-entity hl-name hl-type hl-typedef hl-c">PyTypeObject</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 </div>
-<p>Now that's a <em>lot</em> of methods.  Don't worry too much though – if you have
+<p>Now that’s a <em>lot</em> of methods.  Don’t worry too much though – if you have
 a type you want to define, the chances are very good that you will only
 implement a handful of these.</p>
-<p>As you probably expect by now, we're going to go over this and give more
-information about the various handlers.  We won't go in the order they are
+<p>As you probably expect by now, we’re going to go over this and give more
+information about the various handlers.  We won’t go in the order they are
 defined in the structure, because there is a lot of historical baggage that
-impacts the ordering of the fields.  It's often easiest to find an example
+impacts the ordering of the fields.  It’s often easiest to find an example
 that includes the fields you need and then change the values to suit your new
 type.</p>
 <div class="highlight hl-code"><pre>
@@ -411,7 +411,7 @@ done.  This can be done using the <a class="reference internal" href="../c-api/e
   <p class="admonition-title">Note</p>
 <p>There are limitations to what you can safely do in a deallocator function.
 First, if your type supports garbage collection (using <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a>
-and/or <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a>), some of the object's members can have been
+and/or <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a>), some of the object’s members can have been
 cleared or finalized by the time <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> is called.  Second, in
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>, your object is in an unstable state: its reference
 count is equal to zero.  Any call to a non-trivial object or API (as in the
@@ -445,7 +445,7 @@ example:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">                                self<span class="hl-punctuation hl-accessor hl-c">-&gt;</span>obj_UnderlyingDatatypePtr<span class="hl-punctuation hl-accessor hl-c">-&gt;</span>size</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>If no <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_repr"><code class="xref c member docutils literal">tp_repr</code></a> handler is specified, the interpreter will supply a
-representation that uses the type's <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_name"><code class="xref c member docutils literal">tp_name</code></a> and a uniquely identifying
+representation that uses the type’s <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_name"><code class="xref c member docutils literal">tp_name</code></a> and a uniquely identifying
 value for the object.</p>
 <p>The <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_str"><code class="xref c member docutils literal">tp_str</code></a> handler is to <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> what the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_repr"><code class="xref c member docutils literal">tp_repr</code></a> handler
 described above is to <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>; that is, it is called when Python code calls
@@ -470,9 +470,9 @@ to set attributes (if setting attributes is allowed).  Removing an attribute is
 a special case, for which the new value passed to the handler is <code>NULL</code>.</p>
 <p>Python supports two pairs of attribute handlers; a type that supports attributes
 only needs to implement the functions for one pair.  The difference is that one
-pair takes the name of the attribute as a :c:expr:`char*`, while the other
+pair takes the name of the attribute as a :c:expr:`char\*`, while the other
 accepts a :c:expr:`PyObject*`.  Each type can use whichever pair makes more
-sense for the implementation's convenience.</p>
+sense for the implementation’s convenience.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">getattrfunc  tp_getattr<span class="hl-punctuation hl-terminator hl-c">;</span>        <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> char * version <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span>
 <span class="hl-source hl-c">setattrfunc  tp_setattr<span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -550,12 +550,12 @@ class object, and get the doc string using its <a class="reference internal" hre
 <p>As with the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_methods"><code class="xref c member docutils literal">tp_methods</code></a> table, a sentinel entry with a <a class="reference internal" href="../c-api/structures.html#c:member:PyMethodDef.ml_name"><code class="xref c member docutils literal">ml_name</code></a> value
 of <code>NULL</code> is required.</p>
 <h3 id="type-specific-attribute-management"><span class="section-number">3.3.2. </span>Type-specific Attribute Management</h3>
-<p>For simplicity, only the :c:expr:`char*` version will be demonstrated here; the
-type of the name parameter is the only difference between the :c:expr:`char*`
+<p>For simplicity, only the :c:expr:`char\*` version will be demonstrated here; the
+type of the name parameter is the only difference between the :c:expr:`char\*`
 and :c:expr:`PyObject*` flavors of the interface. This example effectively does
 the same thing as the generic example above, but does not use the generic
 support added in Python 2.2.  It explains how the handler functions are
-called, so that if you do need to extend their functionality, you'll understand
+called, so that if you do need to extend their functionality, you’ll understand
 what needs to be done.</p>
 <p>The <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a> handler is called when the object requires an attribute
 look-up.  It is called in the same situations where the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a>
@@ -599,7 +599,7 @@ where the operator is one of <code>Py_EQ</code>, <code>Py_NE</code>, <code>Py_LE
 <code>Py_LT</code> or <code>Py_GT</code>.  It should compare the two objects with respect to the
 specified operator and return <code>Py_True</code> or <code>Py_False</code> if the comparison is
 successful, <code>Py_NotImplemented</code> to indicate that comparison is not
-implemented and the other object's comparison method should be tried, or <code>NULL</code>
+implemented and the other object’s comparison method should be tried, or <code>NULL</code>
 if an exception was set.</p>
 <p>Here is a sample implementation, for a datatype that is considered equal if the
 size of an internal pointer is equal:</p>
@@ -630,7 +630,7 @@ size of an internal pointer is equal:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_NewRef</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">result</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"> </span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <h2 id="abstract-protocol-support"><span class="section-number">3.5. </span>Abstract Protocol Support</h2>
-<p>Python supports a variety of <em>abstract</em> 'protocols;' the specific interfaces
+<p>Python supports a variety of <em>abstract</em> ‘protocols;’ the specific interfaces
 provided to use these interfaces are documented in <a href="../c-api/abstract.html#abstract">Abstract Objects Layer</a>.</p>
 <p>A number of these abstract interfaces were defined early in the development of
 the Python implementation.  In particular, the number, mapping, and sequence
@@ -674,7 +674,7 @@ which is why you should be careful to avoid returning it when hash computation
 is successful, as seen above.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">ternaryfunc tp_call<span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>This function is called when an instance of your data type is "called", for
+<p>This function is called when an instance of your data type is “called”, for
 example, if <code>obj1</code> is an instance of your data type and the Python script
 contains <code>obj1('hello')</code>, the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_call"><code class="xref c member docutils literal">tp_call</code></a> handler is invoked.</p>
 <p>This function takes three arguments:</p>
@@ -737,7 +737,7 @@ implement the <a class="reference internal" href="../c-api/typeobj.html#c:member
 </li>
 </ul>
 <p>Any <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> object should implement both <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_iter"><code class="xref c member docutils literal">tp_iter</code></a>
-and <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_iternext"><code class="xref c member docutils literal">tp_iternext</code></a>.  An iterator's
+and <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_iternext"><code class="xref c member docutils literal">tp_iternext</code></a>.  An iterator’s
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_iter"><code class="xref c member docutils literal">tp_iter</code></a> handler should return a new reference
 to the iterator.  Its <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_iternext"><code class="xref c member docutils literal">tp_iternext</code></a> handler should
 return a new reference to the next object in the iteration, if there is one.
@@ -749,7 +749,7 @@ occurs, <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTyp
 and return <code>NULL</code>.</p>
 <a id="weakref-support"></a>
 <h2 id="weak-reference-support"><span class="section-number">3.6. </span>Weak Reference Support</h2>
-<p>One of the goals of Python's weak reference implementation is to allow any type
+<p>One of the goals of Python’s weak reference implementation is to allow any type
 to participate in the weak reference mechanism without incurring the overhead on
 performance-critical objects (such as numbers).</p>
 <div class="admonition seealso">
@@ -780,7 +780,7 @@ references (by calling <a class="reference internal" href="../c-api/weakref.html
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <h2 id="more-suggestions"><span class="section-number">3.7. </span>More Suggestions</h2>
 <p>In order to learn how to implement any specific method for your new data type,
-get the <a class="reference internal" href="../glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a> source code.  Go to the :file:`Objects` directory,
+get the <a class="reference internal" href="../glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a> source code.  Go to the :file:`Objects` directory,
 then search the C source files for <code>tp_</code> plus the function you want
 (for example, <code>tp_richcompare</code>).  You will find examples of the function
 you want to implement.</p>

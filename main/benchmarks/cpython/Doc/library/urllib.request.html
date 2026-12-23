@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -625,7 +625,7 @@ the URL <code>///etc/hosts</code>.</p>
 <p>If <em>require_scheme</em> is false (the default), the given value should omit a
 <code>file:</code> scheme prefix. If <em>require_scheme</em> is set to true, the given
 value should include the prefix; a <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a> is raised
-if it doesn't.</p>
+if it doesn’t.</p>
 <p>The URL authority is discarded if it is empty, <code>localhost</code>, or the local
 hostname. Otherwise, if <em>resolve_host</em> is set to true, the authority is
 resolved using <a class="reference internal" href="socket.html#py:function:socket.gethostbyname"><code class="xref py function docutils literal">socket.gethostbyname</code></a> and discarded if it matches a
@@ -647,7 +647,7 @@ characters not following a drive letter no longer cause an
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>The URL authority is discarded if it matches the local hostname.
-Otherwise, if the authority isn't empty or <code>localhost</code>, then on
+Otherwise, if the authority isn’t empty or <code>localhost</code>, then on
 Windows a UNC path is returned (as before), and on other platforms a
 <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a> is raised.</p>
 </div>
@@ -675,7 +675,7 @@ lowercase is preferred.</p>
 <p>If the environment variable <code>REQUEST_METHOD</code> is set, which usually
 indicates your script is running in a CGI environment, the environment
 variable <code>HTTP_PROXY</code> (uppercase <code>_PROXY</code>) will be ignored. This is
-because that variable can be injected by a client using the "Proxy:" HTTP
+because that variable can be injected by a client using the “Proxy:” HTTP
 header. If you need to use an HTTP proxy in a CGI environment, either use
 <code>ProxyHandler</code> explicitly, or make sure the variable name is in
 lowercase (or at least the <code>_proxy</code> suffix).</p>
@@ -703,12 +703,12 @@ of 2-tuples and returns an ASCII string in this format. It should
 be encoded to bytes before being used as the <em>data</em> parameter.</p>
 <p><em>headers</em> should be a dictionary, and will be treated as if
 <a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.add_header"><code class="xref py method docutils literal">add_header</code></a> was called with each key and value as arguments.
-This is often used to "spoof" the <code>User-Agent</code> header value, which is
+This is often used to “spoof” the <code>User-Agent</code> header value, which is
 used by a browser to identify itself – some HTTP servers only
 allow requests coming from common browsers as opposed to scripts.
 For example, Mozilla Firefox may identify itself as <code>"Mozilla/5.0
 (X11; U; Linux i686) Gecko/20071127 Firefox/2.0.0.11"</code>, while
-<a class="reference internal" href="urllib.html#py:module:urllib" title="urllib"><code class="xref py module docutils literal">urllib</code></a>'s default user agent string is
+<a class="reference internal" href="urllib.html#py:module:urllib" title="urllib"><code class="xref py module docutils literal">urllib</code></a>’s default user agent string is
 <code>"Python-urllib/2.6"</code> (on Python 2.6).
 All header keys are sent in camel case.</p>
 <p>An appropriate <code>Content-Type</code> header should be included if the <em>data</em>
@@ -795,12 +795,12 @@ are turned into <a class="reference internal" href="urllib.error.html#py:excepti
 dictionary mapping protocol names to URLs of proxies. The default is to read
 the list of proxies from the environment variables
 <code>&lt;protocol&gt;_proxy</code>.  If no proxy environment variables are set, then
-in a Windows environment proxy settings are obtained from the registry's
+in a Windows environment proxy settings are obtained from the registry’s
 Internet Settings section, and in a macOS environment proxy information
 is retrieved from the System Configuration Framework.</p>
 <p>To disable autodetected proxy pass an empty dictionary.</p>
 <p>The :envvar:`no_proxy` environment variable can be used to specify hosts
-which shouldn't be reached via proxy; if set, it should be a comma-separated
+which shouldn’t be reached via proxy; if set, it should be a comma-separated
 list of hostname suffixes, optionally with <code>:port</code> appended, for example
 <code>cern.ch,ncsa.uiuc.edu,some.host:8080</code>.</p>
 <div class="admonition note">
@@ -961,7 +961,7 @@ have the same meaning as in <a class="reference internal" href="http.client.html
 </dd>
 </dl>
 <h2 id="request-objects">Request Objects</h2>
-<p>The following methods describe <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a>'s public interface,
+<p>The following methods describe <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a>’s public interface,
 and so all may be overridden in subclasses.  It also defines several
 public attributes that can be used by clients to inspect the parsed
 request.</p>
@@ -1003,7 +1003,7 @@ will be the full URL that is passed to the proxy.</p>
   <dd><p>The entity body for the request, or <code>None</code> if not specified.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>Changing value of <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.data"><code class="xref py attribute docutils literal">Request.data</code></a> now deletes "Content-Length"
+<p>Changing value of <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.data"><code class="xref py attribute docutils literal">Request.data</code></a> now deletes “Content-Length”
 header if it was previously set or calculated.</p>
 </div>
 </dd>
@@ -1037,7 +1037,7 @@ be set via the constructor argument.</p>
   <dt id="py:method:urllib.request.Request.get_method"><code class="sig-name">Request.get_method()</code></dt>
   <dd><p>Return a string indicating the HTTP request method.  If
 <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.method"><code class="xref py attribute docutils literal">Request.method</code></a> is not <code>None</code>, return its value, otherwise return
-<code>'GET'</code> if <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.data"><code class="xref py attribute docutils literal">Request.data</code></a> is <code>None</code>, or <code>'POST'</code> if it's not.
+<code>'GET'</code> if <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.data"><code class="xref py attribute docutils literal">Request.data</code></a> is <code>None</code>, or <code>'POST'</code> if it’s not.
 This is only meaningful for HTTP requests.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -1089,7 +1089,7 @@ unredirected headers).</p>
 <dl class="py method">
   <dt id="py:method:urllib.request.Request.set_proxy"><code class="sig-name">Request.set_proxy(host, type)</code></dt>
   <dd><p>Prepare the request by connecting to a proxy server. The <em>host</em> and <em>type</em> will
-replace those of the instance, and the instance's selector will be the original
+replace those of the instance, and the instance’s selector will be the original
 URL given in the constructor.</p>
 </dd>
 </dl>
@@ -1184,7 +1184,7 @@ is repeated for methods named like <code class="xref py method docutils literal"
 return <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the algorithm is repeated for methods named
 <a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.unknown_open"><code class="xref py method docutils literal">unknown_open</code></a>.</p>
 <p>Note that the implementation of these methods may involve calls of the parent
-<a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> instance's <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open</code></a> and
+<a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> instance’s <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open</code></a> and
 <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.error"><code class="xref py method docutils literal">error</code></a> methods.</p>
 </li>
 <li><p>Every handler with a method named like <code class="xref py method docutils literal">&lt;protocol&gt;_response</code> has that
@@ -1233,7 +1233,7 @@ thing happens (for example, <a class="reference internal" href="exceptions.html#
 <p>This method will be called before any protocol-specific open method.</p>
 </dd>
 </dl>
-<a id="protocol_open"></a>
+<a id="protocol-open"></a>
 <dl class="py method">
   <dt><code class="sig-name">BaseHandler.&lt;protocol&gt;_open(req)</code></dt>
   <dd><p>This method is <em>not</em> defined in <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but subclasses should
@@ -1275,7 +1275,7 @@ the error, and should not normally be called in other circumstances.</p>
 <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a>.</p>
 </dd>
 </dl>
-<a id="http_error_nnn"></a>
+<a id="http-error-nnn"></a>
 <dl class="py method">
   <dt id="py:method:urllib.request.BaseHandler.http_error_&lt;nnn&gt;"><code class="sig-name">BaseHandler.http_error_&lt;nnn&gt;(req, fp, code, msg, hdrs)</code></dt>
   <dd><p><em>nnn</em> should be a three-digit HTTP error code.  This method is also not defined
@@ -1286,7 +1286,7 @@ subclass, when an HTTP error with code <em>nnn</em> occurs.</p>
 <a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.http_error_default"><code class="xref py method docutils literal">http_error_default</code></a>.</p>
 </dd>
 </dl>
-<a id="protocol_request"></a>
+<a id="protocol-request"></a>
 <dl class="py method">
   <dt><code class="sig-name">BaseHandler.&lt;protocol&gt;_request(req)</code></dt>
   <dd><p>This method is <em>not</em> defined in <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but subclasses should
@@ -1296,7 +1296,7 @@ define it if they want to pre-process requests of the given protocol.</p>
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> object.</p>
 </dd>
 </dl>
-<a id="protocol_response"></a>
+<a id="protocol-response"></a>
 <dl class="py method">
   <dt><code class="sig-name">BaseHandler.&lt;protocol&gt;_response(req, response)</code></dt>
   <dd><p>This method is <em>not</em> defined in <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but subclasses should
@@ -1312,7 +1312,7 @@ return value should implement the same interface as the return value of
 <h2 id="httpredirecthandler-objects">HTTPRedirectHandler Objects</h2>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Some HTTP redirections require action from this module's client code.  If this
+<p>Some HTTP redirections require action from this module’s client code.  If this
 is the case, <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> is raised.  See <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2616.html"><strong>RFC 2616</strong></a> for
 details of the precise meanings of the various redirection codes.</p>
 <p>An <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> exception raised as a security consideration if the
@@ -1327,7 +1327,7 @@ redirection is received from the server.  If a redirection should take place,
 return a new <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> to allow <code class="xref py method docutils literal">http_error_30*</code> to perform the
 redirect to <em>newurl</em>.  Otherwise, raise <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> if
 no other handler should try to handle this URL, or return <code>None</code> if you
-can't but another handler might.</p>
+can’t but another handler might.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The default implementation of this method does not strictly follow <span class="target" id="index-9"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2616.html"><strong>RFC 2616</strong></a>,
@@ -1341,29 +1341,29 @@ do allow automatic redirection of these responses, changing the POST to a
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="sig-name">HTTPRedirectHandler.http_error_301(req, fp, code, msg, hdrs)</code></dt>
   <dd><p>Redirect to the <code>Location:</code> or <code>URI:</code> URL.  This method is called by the
-parent <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> when getting an HTTP 'moved permanently' response.</p>
+parent <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> when getting an HTTP ‘moved permanently’ response.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_302"><code class="sig-name">HTTPRedirectHandler.http_error_302(req, fp, code, msg, hdrs)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the 'found' response.</p>
+  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the ‘found’ response.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_303"><code class="sig-name">HTTPRedirectHandler.http_error_303(req, fp, code, msg, hdrs)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the 'see other' response.</p>
+  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the ‘see other’ response.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_307"><code class="sig-name">HTTPRedirectHandler.http_error_307(req, fp, code, msg, hdrs)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the 'temporary redirect'
+  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the ‘temporary redirect’
 response. It does not allow changing the request method from <code>POST</code>
 to <code>GET</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_308"><code class="sig-name">HTTPRedirectHandler.http_error_308(req, fp, code, msg, hdrs)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the 'permanent redirect'
+  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the ‘permanent redirect’
 response. It does not allow changing the request method from <code>POST</code>
 to <code>GET</code>.</p>
 <div class="versionadded">
@@ -1528,7 +1528,7 @@ hostname is given, a <a class="reference internal" href="urllib.error.html#py:ex
   <dd><p>Read a data URL. This kind of URL contains the content encoded in the URL
 itself. The data URL syntax is specified in <span class="target" id="index-10"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2397.html"><strong>RFC 2397</strong></a>. This implementation
 ignores white spaces in base64 encoded data URLs so the URL may be wrapped
-in whatever source file it comes from. But even though some browsers don't
+in whatever source file it comes from. But even though some browsers don’t
 mind about a missing padding at the end of a base64 encoded data URL, this
 implementation will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> in that case.</p>
 </dd>
@@ -1670,7 +1670,7 @@ when the Python installation supports SSL.</p>
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a>.  By default, <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a> uses the environment
 variables named <code>&lt;scheme&gt;_proxy</code>, where <code>&lt;scheme&gt;</code> is the URL scheme
 involved.  For example, the :envvar:`!http_proxy` environment variable is read to
-obtain the HTTP proxy's URL.</p>
+obtain the HTTP proxy’s URL.</p>
 <p>This example replaces the default <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a> with one that uses
 programmatically supplied proxy URLs, and adds proxy authorization support with
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyBasicAuthHandler"><code class="xref py class docutils literal">ProxyBasicAuthHandler</code></a>.</p>
@@ -1779,7 +1779,7 @@ type is <code>GET</code>).  The <em>data</em> argument must be a bytes object in
 the amount of data available  was less than the expected amount (which is the
 size reported by a  <em>Content-Length</em> header). This can occur, for example, when
 the  download is interrupted.</p>
-<p>The <em>Content-Length</em> is treated as a lower bound: if there's more data  to read,
+<p>The <em>Content-Length</em> is treated as a lower bound: if there’s more data  to read,
 urlretrieve reads more data, but if less data is available,  it raises the
 exception.</p>
 <p>You can still retrieve the downloaded data in this case, it is stored in the
@@ -1811,7 +1811,7 @@ finds the time to hack proper processing of Expiration time headers.</p>
 <li><p>There should be a function to query whether a particular URL is in the cache.</p>
 </li>
 <li><p>For backward compatibility, if a URL appears to point to a local file but the
-file can't be opened, the URL is re-interpreted using the FTP protocol.  This
+file can’t be opened, the URL is re-interpreted using the FTP protocol.  This
 can sometimes cause confusing error messages.</p>
 </li>
 <li><p>The <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> and <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve</code></a> functions can cause arbitrarily

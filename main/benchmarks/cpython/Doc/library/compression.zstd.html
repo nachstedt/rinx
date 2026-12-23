@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -409,8 +409,8 @@
 <p>This module provides classes and functions for compressing and decompressing
 data using the Zstandard (or <em>zstd</em>) compression algorithm. The
 <a href="https://facebook.github.io/zstd/doc/api_manual_latest.html">zstd manual</a>
-describes Zstandard as "a fast lossless compression algorithm, targeting
-real-time compression scenarios at zlib-level and better compression ratios."
+describes Zstandard as “a fast lossless compression algorithm, targeting
+real-time compression scenarios at zlib-level and better compression ratios.”
 Also included is a file interface that supports reading and writing the
 contents of <code>.zst</code> files created by the <strong class="program">zstd</strong> utility, as well as
 raw zstd compressed streams.</p>
@@ -616,7 +616,7 @@ frame.</p>
 <dl class="py method">
   <dt id="py:method:compression.zstd.ZstdCompressor.flush"><code class="sig-name">flush(mode=ZstdCompressor.FLUSH_FRAME)</code></dt>
   <dd><p>Finish the compression process, returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object
-containing any data stored in the compressor's internal buffers.</p>
+containing any data stored in the compressor’s internal buffers.</p>
 <p>The <em>mode</em> argument is a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdCompressor"><code class="xref py class docutils literal">ZstdCompressor</code></a> attribute, either
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_BLOCK"><code class="xref py attribute docutils literal">FLUSH_BLOCK</code></a>, or <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>.</p>
 </dd>
@@ -756,8 +756,8 @@ compression, but reduce the compression ratio.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:compression.zstd.finalize_dict"><code class="sig-name">finalize_dict(zstd_dict, /, samples, dict_size, level)</code></dt>
-  <dd><p>An advanced function for converting a "raw content" Zstandard dictionary into
-a regular Zstandard dictionary. "Raw content" dictionaries are a sequence of
+  <dd><p>An advanced function for converting a “raw content” Zstandard dictionary into
+a regular Zstandard dictionary. “Raw content” dictionaries are a sequence of
 bytes that do not need to follow the structure of a normal Zstandard
 dictionary.</p>
 <p>The <em>zstd_dict</em> argument is a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a> instance with
@@ -781,7 +781,7 @@ need to train a new dictionary from sample data.</p>
 <p>The <em>dict_content</em> argument (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), is the already
 trained dictionary information.</p>
 <p>The <em>is_raw</em> argument, a boolean, is an advanced parameter controlling the
-meaning of <em>dict_content</em>. <code>True</code> means <em>dict_content</em> is a "raw content"
+meaning of <em>dict_content</em>. <code>True</code> means <em>dict_content</em> is a “raw content”
 dictionary, without any format restrictions. <code>False</code> means <em>dict_content</em>
 is an ordinary Zstandard dictionary, created from Zstandard functions,
 for example, <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict</code></a> or the external <strong class="program">zstd</strong> CLI.</p>
@@ -813,7 +813,7 @@ loading the dictionary.</p>
 <tbody>
 <tr>
 <td><p>Advanced parameters of the compressor which may be overridden by
-the dictionary's parameters</p>
+the dictionary’s parameters</p>
 </td>
 <td><p><code>window_log</code>, <code>hash_log</code>, <code>chain_log</code>, <code>search_log</code>,
 <code>min_match</code>, <code>target_length</code>, <code>strategy</code>,
@@ -827,7 +827,7 @@ and some non-public parameters.</p>
 <tr>
 <td><p><code class="xref py class docutils literal">ZstdDict</code> internally caches the dictionary</p>
 </td>
-<td><p>Yes. It's faster when loading a digested dictionary again with the
+<td><p>Yes. It’s faster when loading a digested dictionary again with the
 same compression level.</p>
 </td>
 <td><p>No. If you wish to load an undigested dictionary multiple times,
@@ -843,7 +843,7 @@ is generated if necessary and passed by default when decompressing.</p>
 <blockquote>
 <dl class="py attribute">
   <dt id="py:attribute:compression.zstd.ZstdDict.dict_content"><code class="sig-name">dict_content</code></dt>
-  <dd><p>The content of the Zstandard dictionary, a <code>bytes</code> object. It's the
+  <dd><p>The content of the Zstandard dictionary, a <code>bytes</code> object. It’s the
 same as the <em>dict_content</em> argument in the <code>__init__</code> method. It can
 be used with other programs, such as the <code>zstd</code> CLI program.</p>
 </dd>
@@ -853,7 +853,7 @@ be used with other programs, such as the <code>zstd</code> CLI program.</p>
   <dd><p>Identifier of the Zstandard dictionary, a non-negative int value.</p>
 <p>Non-zero means the dictionary is ordinary, created by Zstandard
 functions and following the Zstandard format.</p>
-<p><code>0</code> means a "raw content" dictionary, free of any format restriction,
+<p><code>0</code> means a “raw content” dictionary, free of any format restriction,
 used for advanced users.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -883,7 +883,7 @@ function.</p>
 keys that can be used when compressing data.</p>
 <p>The <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.CompressionParameter.bounds"><code class="xref py method docutils literal">bounds</code></a> method can be used on any attribute to get the valid
 values for that parameter.</p>
-<p>Parameters are optional; any omitted parameter will have it's value selected
+<p>Parameters are optional; any omitted parameter will have it’s value selected
 automatically.</p>
 <p>Example getting the lower and upper bound of <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.CompressionParameter.compression_level"><code class="xref py attribute docutils literal">compression_level</code></a>:</p>
 <div class="highlight hl-code"><pre>
@@ -908,7 +908,7 @@ retrieve the bounds of. For example, to get the valid values for
   <dd><p>A high-level means of setting other compression parameters that affect
 the speed and ratio of compressing data.</p>
 <p>Regular compression levels are greater than <code>0</code>. Values greater than
-<code>20</code> are considered "ultra" compression and require more memory than
+<code>20</code> are considered “ultra” compression and require more memory than
 other levels. Negative values can be used to trade off faster compression
 for worse compression ratios.</p>
 <p>Setting the level to zero uses <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.COMPRESSION_LEVEL_DEFAULT"><code class="xref py attribute docutils literal">COMPRESSION_LEVEL_DEFAULT</code></a>.</p>
@@ -937,7 +937,7 @@ speed of strategies &gt; <a class="reference internal" href="compression.zstd.ht
   <dd><p>Size of the multi-probe search table, as a power of two. The resulting
 memory usage is <code>1 &lt;&lt; (chain_log+2)</code> bytes. Larger tables result in
 better and slower compression. This parameter has no effect for the
-<a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.fast"><code class="xref py attribute docutils literal">fast</code></a> strategy. It's still useful when using
+<a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.fast"><code class="xref py attribute docutils literal">fast</code></a> strategy. It’s still useful when using
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.dfast"><code class="xref py attribute docutils literal">dfast</code></a> strategy, in which case it defines a secondary
 probe table.</p>
 <p>A value of zero causes the value to be selected automatically.</p>
@@ -967,7 +967,7 @@ the effective minimum is <code>4</code>; for all strategies
   <dd><p>The impact of this field depends on the selected <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.Strategy"><code class="xref py class docutils literal">Strategy</code></a>.</p>
 <p>For strategies <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.btopt"><code class="xref py attribute docutils literal">btopt</code></a>, <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.btultra"><code class="xref py attribute docutils literal">btultra</code></a> and
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.btultra2"><code class="xref py attribute docutils literal">btultra2</code></a>, the value is the length of a match
-considered "good enough" to stop searching. Larger values make
+considered “good enough” to stop searching. Larger values make
 compression ratios better, but compresses slower.</p>
 <p>For strategy <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.Strategy.fast"><code class="xref py attribute docutils literal">fast</code></a>, it is the distance between match
 sampling. Larger values make compression faster, but with a worse
@@ -1059,7 +1059,7 @@ disable it.</p>
 <dl class="py attribute">
   <dt id="py:attribute:compression.zstd.CompressionParameter.checksum_flag"><code class="sig-name">checksum_flag</code></dt>
   <dd><p>A four-byte checksum using XXHash64 of the uncompressed content is
-written at the end of each frame. Zstandard's decompression code verifies
+written at the end of each frame. Zstandard’s decompression code verifies
 the checksum. If there is a mismatch a <a class="reference internal" href="compression.zstd.html#py:exception:compression.zstd.ZstdError"><code class="xref py class docutils literal">ZstdError</code></a> exception is
 raised.</p>
 <p><code>True</code> or <code>1</code> enable checksum generation while <code>False</code> or <code>0</code>
@@ -1068,7 +1068,7 @@ disable it.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:compression.zstd.CompressionParameter.dict_id_flag"><code class="sig-name">dict_id_flag</code></dt>
-  <dd><p>When compressing with a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a>, the dictionary's ID is written
+  <dd><p>When compressing with a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a>, the dictionary’s ID is written
 into the frame header.</p>
 <p><code>True</code> or <code>1</code> enable storing the dictionary ID while <code>False</code> or
 <code>0</code> disable it.</p>
@@ -1078,7 +1078,7 @@ into the frame header.</p>
   <dt id="py:attribute:compression.zstd.CompressionParameter.nb_workers"><code class="sig-name">nb_workers</code></dt>
   <dd><p>Select how many threads will be spawned to compress in parallel. When
 <code class="xref py attribute docutils literal">nb_workers</code> &gt; 0, enables multi-threaded compression, a value of
-<code>1</code> means "one-thread multi-threaded mode". More workers improve speed,
+<code>1</code> means “one-thread multi-threaded mode”. More workers improve speed,
 but also increase memory usage and slightly reduce compression ratio.</p>
 <p>A value of zero disables multi-threading.</p>
 </dd>
@@ -1108,8 +1108,8 @@ values vary from 0 to 9.</p>
 </li>
 </ul>
 </blockquote>
-<p>Each increment halves/doubles the overlap size. "8" means an overlap of
-<code>window_size/2</code>, "7" means an overlap of <code>window_size/4</code>, etc.</p>
+<p>Each increment halves/doubles the overlap size. “8” means an overlap of
+<code>window_size/2</code>, “7” means an overlap of <code>window_size/4</code>, etc.</p>
 </dd>
 </dl>
 </dd>
@@ -1118,7 +1118,7 @@ values vary from 0 to 9.</p>
   <dt id="py:class:compression.zstd.DecompressionParameter"><em class="property">class</em> <code class="sig-name">DecompressionParameter()</code></dt>
   <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> containing the advanced decompression parameter
 keys that can be used when decompressing data. Parameters are optional; any
-omitted parameter will have it's value selected automatically.</p>
+omitted parameter will have it’s value selected automatically.</p>
 <p>The <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.DecompressionParameter.bounds"><code class="xref py method docutils literal">bounds</code></a> method can be used on any attribute to get the valid
 values for that parameter.</p>
 <p>Example setting the <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.DecompressionParameter.window_log_max"><code class="xref py attribute docutils literal">window_log_max</code></a> to the maximum size:</p>

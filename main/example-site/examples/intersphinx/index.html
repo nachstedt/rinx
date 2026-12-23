@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -263,6 +268,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -304,7 +314,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="index.html#a-local-label-that-shadows-python-s">A local label that shadows Python&#x27;s</a>
+            <a href="index.html#a-local-label-that-shadows-python-s">A local label that shadows Python’s</a>
             
           </li>
         
@@ -341,9 +351,9 @@
       
       <a id="intersphinx-example"></a>
 <h1 id="linking-into-other-sites">Linking into other sites</h1>
-<p>This site declares one other site's inventory, Python's, in its
+<p>This site declares one other site’s inventory, Python’s, in its
 <code>inventories</code> (see <code>examples/intersphinx/BUILD.bazel</code>). A reference no
-document here defines is then looked up in it — Sphinx's intersphinx, with
+document here defines is then looked up in it — Sphinx’s intersphinx, with
 the <code>objects.inv</code> a pinned build input rather than something fetched while
 building. Every link below leaves this site.</p>
 <h2 id="ordinary-roles-fall-back-to-the-inventory">Ordinary roles fall back to the inventory</h2>
@@ -351,7 +361,7 @@ building. Every link below leaves this site.</p>
 then every declared inventory, in the order the site lists them.</p>
 <ul>
 <li><p>Python objects: <a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#dict" title="(in Python v3.13)"><code class="xref py class docutils literal">dict</code></a>, <a class="reference external" href="https://docs.python.org/3.13/builtins/functions.html#len" title="(in Python v3.13)"><code class="xref py function docutils literal">len</code></a>, <a class="reference external" href="https://docs.python.org/3.13/builtins/exceptions.html#ValueError" title="(in Python v3.13)"><code class="xref py exception docutils literal">ValueError</code></a>,
-<a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#dict.get" title="(in Python v3.13)"><code class="xref py method docutils literal">dict.get</code></a>, <a class="reference external" href="https://docs.python.org/3.13/library/os.path.html#module-os.path" title="(in Python v3.13)"><code class="xref py module docutils literal">os.path</code></a> and <a class="reference external" href="https://docs.python.org/3.13/reference/datamodel.html#object.__dict__" title="(in Python v3.13)"><code class="xref py attribute docutils literal">object.__dict__</code></a>. The role's type
+<a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#dict.get" title="(in Python v3.13)"><code class="xref py method docutils literal">dict.get</code></a>, <a class="reference external" href="https://docs.python.org/3.13/library/os.path.html#module-os.path" title="(in Python v3.13)"><code class="xref py module docutils literal">os.path</code></a> and <a class="reference external" href="https://docs.python.org/3.13/reference/datamodel.html#object.__dict__" title="(in Python v3.13)"><code class="xref py attribute docutils literal">object.__dict__</code></a>. The role’s type
 still matters — <a class="reference external" href="https://docs.python.org/3.13/builtins/exceptions.html#ValueError" title="(in Python v3.13)"><code class="xref py exception docutils literal">ValueError</code></a> finds an exception, as it would locally.</p>
 </li>
 <li><p>A C function: <a class="reference external" href="https://docs.python.org/3.13/c-api/object.html#c.PyObject_GetAttr" title="(in Python v3.13)"><code class="xref c function docutils literal">PyObject_GetAttr</code></a>.</p>
@@ -371,11 +381,11 @@ works: <a class="reference external" href="https://docs.python.org/3.13/builtins
 <h2 id="the-external-roles">The <code>:external:</code> roles</h2>
 <p><code>:external:</code> skips this site entirely, and <code>:external+name:</code> searches one
 inventory alone. This site defines a label of its own named <code>typesmapping</code>,
-just below; the two roles here reach it and Python's respectively:</p>
+just below; the two roles here reach it and Python’s respectively:</p>
 <ul>
-<li><p><a href="index.html#typesmapping">A local label that shadows Python's</a> — this site's label wins, as any local target does.</p>
+<li><p><a href="index.html#typesmapping">A local label that shadows Python’s</a> — this site’s label wins, as any local target does.</p>
 </li>
-<li><p><a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#typesmapping" title="(in Python v3.13)">Mapping Types — dict</a> — Python's, since this site is not searched.</p>
+<li><p><a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#typesmapping" title="(in Python v3.13)">Mapping Types — dict</a> — Python’s, since this site is not searched.</p>
 </li>
 </ul>
 <p>The other roles take the prefix too: <a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#list" title="(in Python v3.13)"><code class="xref py class docutils literal">list</code></a>,
@@ -386,7 +396,7 @@ entry they list under the name — <a class="reference external" href="https://d
 <a class="reference external" href="https://docs.python.org/3.13/tutorial/appetite.html#tut-intro" title="(in Python v3.13)"><span class="xref any">Whetting Your Appetite</span></a> a label, which shows the title Python gives it. It takes the
 prefixes too: <a class="reference external" href="https://docs.python.org/3.13/builtins/functions.html#len" title="(in Python v3.13)"><code class="xref any docutils literal">len</code></a>.</p>
 <a id="typesmapping"></a>
-<h2 id="a-local-label-that-shadows-python-s">A local label that shadows Python's</h2>
+<h2 id="a-local-label-that-shadows-python-s">A local label that shadows Python’s</h2>
 <p>This section exists so the two references above have something local to
 disagree about.</p>
 <h2 id="an-inventory-that-was-never-declared">An inventory that was never declared</h2>

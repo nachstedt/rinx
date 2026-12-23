@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -214,7 +214,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="symtable.html">symtable — Access to the compiler&#x27;s symbol tables</a>
+            <a href="symtable.html">symtable — Access to the compiler’s symbol tables</a>
             
           </li>
         
@@ -471,7 +471,7 @@ interpreter.</p>
               LOAD_FAST_BORROW         0 (alist)
               CALL                     1
               RETURN_VALUE</pre></div>
-<p>(The "2" is a line number).</p>
+<p>(The “2” is a line number).</p>
 <a id="dis-cli"></a>
 <h2 id="command-line-interface">Command-line interface</h2>
 <p>The <a class="reference internal" href="dis.html#py:module:dis" title="dis: Disassembler for Python bytecode."><code class="xref py module docutils literal">dis</code></a> module can be invoked as a script from the command line:</p>
@@ -539,8 +539,8 @@ reported for the first source line in the disassembled code.  Otherwise, the
 source line information (if any) is taken directly from the disassembled code
 object.</p>
 <p>If <em>current_offset</em> is not <code>None</code>, it refers to an instruction offset in the
-disassembled code. Setting this means <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will display a "current
-instruction" marker against the specified opcode.</p>
+disassembled code. Setting this means <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will display a “current
+instruction” marker against the specified opcode.</p>
 <p>If <em>show_caches</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will display inline cache
 entries used by the interpreter to specialize the bytecode.</p>
 <p>If <em>adaptive</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will display specialized bytecode
@@ -609,7 +609,7 @@ RETURN_VALUE</pre></div>
 <h2 id="analysis-functions">Analysis functions</h2>
 <p>The <a class="reference internal" href="dis.html#py:module:dis" title="dis: Disassembler for Python bytecode."><code class="xref py module docutils literal">dis</code></a> module also defines the following analysis functions that convert
 the input directly to the desired output. They can be useful if only a single
-operation is being performed, so the intermediate analysis object isn't useful:</p>
+operation is being performed, so the intermediate analysis object isn’t useful:</p>
 <dl class="py function">
   <dt id="py:function:dis.code_info"><code class="sig-name">code_info(x)</code></dt>
   <dd><p>Return a formatted multi-line string with detailed code object information
@@ -849,7 +849,7 @@ details of bytecode instructions as <a class="reference internal" href="dis.html
 <dl class="py data">
   <dt id="py:data:dis.Instruction.opcode"><code class="sig-name">opcode</code></dt>
   <dd><p>numeric code for operation, corresponding to the opcode values listed
-below and the bytecode values in the <a href="dis.html#opcode_collections">Opcode collections</a>.</p>
+below and the bytecode values in the <a href="dis.html#opcode-collections">Opcode collections</a>.</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -2550,7 +2550,6 @@ but are replaced by real opcodes or removed before bytecode is generated.</p>
    .. versionchanged:: 3.13
       This opcode is now a pseudo-instruction.</pre>
 </div>
-<a id="opcode_collections"></a>
 <h2 id="opcode-collections">Opcode collections</h2>
 <p>These collections are provided for automatic introspection of bytecode
 instructions:</p>
@@ -2591,7 +2590,7 @@ and <code>&gt;= MIN_INSTRUMENTED_OPCODE</code>.</p>
 <dl class="py data">
   <dt id="py:data:dis.hasfree"><code class="sig-name">hasfree</code></dt>
   <dd><p>Sequence of bytecodes that access a <a class="reference internal" href="../glossary.html#term-closure-variable"><span class="xref std std-term">free (closure) variable</span></a>.
-'free' in this context refers to names in the current scope that are
+‘free’ in this context refers to names in the current scope that are
 referenced by inner scopes or names in outer scopes that are referenced
 from this scope.  It does <em>not</em> include references to global or builtin scopes.</p>
 </dd>

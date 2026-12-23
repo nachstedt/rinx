@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -159,7 +159,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="platform.html">platform —  Access to underlying platform&#x27;s identifying data</a>
+            <a href="platform.html">platform —  Access to underlying platform’s identifying data</a>
             
           </li>
         
@@ -489,7 +489,7 @@ UNICODE is defined or not:</p>
 <p><em>windll</em> does not try to select one of them by magic, you must access the
 version you need by specifying <code>GetModuleHandleA</code> or <code>GetModuleHandleW</code>
 explicitly, and then call it with bytes or string objects respectively.</p>
-<p>Sometimes, dlls export functions with names which aren't valid Python
+<p>Sometimes, dlls export functions with names which aren’t valid Python
 identifiers, like <code>"??2@YAPAXI@Z"</code>. In this case you have to use
 <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a> to retrieve the function:</p>
 <div class="highlight hl-code"><pre>
@@ -562,7 +562,7 @@ calls).</p>
 Python objects that can directly be used as parameters in these function calls.
 <code>None</code> is passed as a C <code>NULL</code> pointer, bytes objects and strings are passed
 as pointer to the memory block that contains their data (:c:expr:`char *` or
-:c:expr:`wchar_t *`).  Python integers are passed as the platform's default C
+:c:expr:`wchar_t *`).  Python integers are passed as the platform’s default C
 :c:expr:`int` type, their value is masked to fit into the C type.</p>
 <p>Before we move on calling functions with other parameter types, we have to learn
 more about <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> data types.</p>
@@ -1002,7 +1002,7 @@ object with an <code class="xref py attribute docutils literal">_as_parameter_</
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bottles</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">of</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">beer</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">19</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>If you don't want to store the instance's data in the <code class="xref py attribute docutils literal">_as_parameter_</code>
+<p>If you don’t want to store the instance’s data in the <code class="xref py attribute docutils literal">_as_parameter_</code>
 instance variable, you could define a <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a> which makes the
 attribute available on request.</p>
 <a id="ctypes-specifying-required-argument-types"></a>
@@ -1128,7 +1128,7 @@ to be passed by value. This is also known as <em>passing parameters by reference
 <p><a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> exports the <a class="reference internal" href="ctypes.html#py:function:ctypes.byref"><code class="xref py function docutils literal">byref</code></a> function which is used to pass parameters
 by reference.  The same effect can be achieved with the <a class="reference internal" href="ctypes.html#py:function:ctypes.pointer"><code class="xref py function docutils literal">pointer</code></a> function,
 although <a class="reference internal" href="ctypes.html#py:function:ctypes.pointer"><code class="xref py function docutils literal">pointer</code></a> does a lot more work since it constructs a real pointer
-object, so it is faster to use <a class="reference internal" href="ctypes.html#py:function:ctypes.byref"><code class="xref py function docutils literal">byref</code></a> if you don't need the pointer
+object, so it is faster to use <a class="reference internal" href="ctypes.html#py:function:ctypes.byref"><code class="xref py function docutils literal">byref</code></a> if you don’t need the pointer
 object in Python itself:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">c_int</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1201,7 +1201,7 @@ See <a class="reference internal" href="ctypes.html#py:class:ctypes.CField"><cod
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p><a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> does not support passing unions or structures with bit-fields
-to functions by value.  While this may work on 32-bit x86, it's not
+to functions by value.  While this may work on 32-bit x86, it’s not
 guaranteed by the library to work in the general case.  Unions and
 structures with bit-fields should always be passed to functions by pointer.</p>
 </div>
@@ -1235,7 +1235,7 @@ item in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ctypes</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">CField</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">second_16<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c_int</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ofs</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bit_size</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">16</span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bit_offset</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">16</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>It is important to note that bit field allocation and layout in memory are not
 defined as a C standard; their implementation is compiler-specific.
-By default, Python will attempt to match the behavior of a "native" compiler
+By default, Python will attempt to match the behavior of a “native” compiler
 for the current platform.
 See the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._layout_"><code class="xref py attribute docutils literal">_layout_</code></a> attribute for details on the default
 behavior and how to change it.</p>
@@ -1302,7 +1302,7 @@ new, equivalent object each time you retrieve an attribute:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pi</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">contents</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pi</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">contents</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">False</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>Assigning another <a class="reference internal" href="ctypes.html#py:class:ctypes.c_int"><code class="xref py class docutils literal">c_int</code></a> instance to the pointer's contents attribute
+<p>Assigning another <a class="reference internal" href="ctypes.html#py:class:ctypes.c_int"><code class="xref py class docutils literal">c_int</code></a> instance to the pointer’s contents attribute
 would cause the pointer to point to the memory location where this is stored:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">c_int</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">99</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1324,7 +1324,7 @@ would cause the pointer to point to the memory location where this is stored:</p
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">c_long</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">22</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>It is also possible to use indexes different from 0, but you must know what
-you're doing, just as in C: You can access or change arbitrary memory locations.
+you’re doing, just as in C: You can access or change arbitrary memory locations.
 Generally you only use this feature if you receive a pointer from a C function,
 and you <em>know</em> that the pointer actually points to an array instead of a single
 item.</p>
@@ -1366,7 +1366,7 @@ invalid non-<code>NULL</code> pointers would crash Python):</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <a id="ctypes-thread-safety"></a>
 <h3 id="thread-safety-without-the-gil">Thread safety without the GIL</h3>
-<p>From Python 3.13 onward, the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> can be disabled on <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free threaded</span></a> builds.
+<p>From Python 3.13 onward, the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> can be disabled on <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free threaded</span></a> builds.
 In ctypes, reads and writes to a single object concurrently is safe, but not across multiple objects:</p>
 <blockquote>
 <div class="highlight-pycon notranslate">
@@ -1376,7 +1376,7 @@ In ctypes, reads and writes to a single object concurrently is safe, but not acr
 &gt;&gt;&gt; pointer_b = pointer(number)</pre></div>
 </div>
 </blockquote>
-<p>In the above, it's only safe for one object to read and write to the address at once if the GIL is disabled.
+<p>In the above, it’s only safe for one object to read and write to the address at once if the GIL is disabled.
 So, <code>pointer_a</code> can be shared and written to across multiple threads, but only if <code>pointer_b</code>
 is not also attempting to do the same. If this is an issue, consider using a <a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a>
 to synchronize access to memory:</p>
@@ -1488,7 +1488,7 @@ In <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctyp
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cell</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">_fields_</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">name<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c_char_p</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-constant hl-language hl-python">...</span>                  <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">next<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">POINTER</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cell</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>Let's try it. We create two instances of <code>cell</code>, and let them point to each
+<p>Let’s try it. We create two instances of <code>cell</code>, and let them point to each
 other, and finally follow the pointer chain a few times:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c1</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">cell</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1518,7 +1518,7 @@ calling convention.</p>
 <p>Both of these factory functions are called with the result type as first
 argument, and the callback functions expected argument types as the remaining
 arguments.</p>
-<p>I will present an example here which uses the standard C library's
+<p>I will present an example here which uses the standard C library’s
 <code class="xref c function docutils literal">qsort</code> function, that is used to sort items with the help of a callback
 function.  <code class="xref c function docutils literal">qsort</code> will be used to sort an array of integers:</p>
 <div class="highlight hl-code"><pre>
@@ -1595,10 +1595,10 @@ write:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Make sure you keep references to <a class="reference internal" href="ctypes.html#py:function:ctypes.CFUNCTYPE"><code class="xref py function docutils literal">CFUNCTYPE</code></a> objects as long as they
-are used from C code. <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> doesn't, and if you don't, they may be
+are used from C code. <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> doesn’t, and if you don’t, they may be
 garbage collected, crashing your program when a callback is made.</p>
 <p>Also, note that if the callback function is called in a thread created
-outside of Python's control (e.g. by the foreign code that calls the
+outside of Python’s control (e.g. by the foreign code that calls the
 callback), ctypes creates a new dummy Python thread on every invocation. This
 behavior is correct for most purposes, but it means that values stored with
 <a class="reference internal" href="threading.html#py:class:threading.local"><code class="xref py class docutils literal">threading.local</code></a> will <em>not</em> survive across different callbacks, even when
@@ -1648,7 +1648,7 @@ to the table:</p>
 <p>Since <code>table</code> is a <code>pointer</code> to the array of <code>struct_frozen</code> records, we
 can iterate over it, but we just have to make sure that our loop terminates,
 because pointers have no size. Sooner or later it would probably crash with an
-access violation or whatever, so it's better to break out of the loop when we
+access violation or whatever, so it’s better to break out of the loop when we
 hit the <code>NULL</code> entry:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">item</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">table</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
@@ -1696,12 +1696,12 @@ happened? Here are the steps of the <code>rc.a, rc.b = rc.b, rc.a</code> line ab
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>Note that <code>temp0</code> and <code>temp1</code> are objects still using the internal buffer of
 the <code>rc</code> object above. So executing <code>rc.a = temp0</code> copies the buffer
-contents of <code>temp0</code> into <code>rc</code> 's buffer.  This, in turn, changes the
-contents of <code>temp1</code>. So, the last assignment <code>rc.b = temp1</code>, doesn't have
+contents of <code>temp0</code> into <code>rc</code> ‘s buffer.  This, in turn, changes the
+contents of <code>temp1</code>. So, the last assignment <code>rc.b = temp1</code>, doesn’t have
 the expected effect.</p>
 <p>Keep in mind that retrieving sub-objects from Structure, Unions, and Arrays
-doesn't <em>copy</em> the sub-object, instead it retrieves a wrapper object accessing
-the root-object's underlying buffer.</p>
+doesn’t <em>copy</em> the sub-object, instead it retrieves a wrapper object accessing
+the root-object’s underlying buffer.</p>
 <p>Another example that may behave differently from what one would expect is this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">c_char_p</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1797,7 +1797,7 @@ when searching for libraries, if a library cannot be found by any other means.</
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">find_library</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">bz2<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">libbz2.so.1.0<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>On macOS and Android, <a class="reference internal" href="ctypes.html#py:function:ctypes.util.find_library"><code class="xref py function docutils literal">find_library</code></a> uses the system's
+<p>On macOS and Android, <a class="reference internal" href="ctypes.html#py:function:ctypes.util.find_library"><code class="xref py function docutils literal">find_library</code></a> uses the system’s
 standard naming schemes and paths to locate the library, and returns a full
 pathname if successful:</p>
 <div class="highlight hl-code"><pre>
@@ -1844,8 +1844,8 @@ libraries use the standard C calling convention, and are assumed to return
 :c:expr:`int`.</p>
 <p>On Windows creating a <a class="reference internal" href="ctypes.html#py:class:ctypes.CDLL"><code class="xref py class docutils literal">CDLL</code></a> instance may fail even if the DLL name
 exists. When a dependent DLL of the loaded DLL is not found, a
-<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> error is raised with the message <em>"[WinError 126] The
-specified module could not be found".</em> This error message does not contain
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> error is raised with the message <em>“[WinError 126] The
+specified module could not be found”.</em> This error message does not contain
 the name of the missing DLL because the Windows API does not return this
 information making this error hard to diagnose. To resolve this error and
 determine which DLL is not found, you need to find the list of dependent
@@ -1918,7 +1918,7 @@ exception is raised.</p>
 <p>All these classes can be instantiated by calling them with at least one
 argument, the pathname of the shared library.  If you have an existing handle to
 an already loaded shared library, it can be passed as the <code>handle</code> named
-parameter, otherwise the underlying platform's <code class="xref c function docutils literal">dlopen</code> or
+parameter, otherwise the underlying platform’s <code class="xref c function docutils literal">dlopen</code> or
 <code class="xref c function docutils literal">LoadLibrary</code> function is used to load the library into
 the process, and to get a handle to it.</p>
 <p>The <em>mode</em> parameter can be used to specify how the library is loaded.  For
@@ -1927,7 +1927,7 @@ ignored.  On posix systems, RTLD_NOW is always added, and is not
 configurable.</p>
 <p>The <em>use_errno</em> parameter, when set to true, enables a ctypes mechanism that
 allows accessing the system <a href="#" class="broken-link"><code class="xref py data docutils literal">errno</code></a> error number in a safe way.
-<a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> maintains a thread-local copy of the system's <a href="#" class="broken-link"><code class="xref py data docutils literal">errno</code></a>
+<a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> maintains a thread-local copy of the system’s <a href="#" class="broken-link"><code class="xref py data docutils literal">errno</code></a>
 variable; if you call foreign functions created with <code>use_errno=True</code> then the
 <a href="#" class="broken-link"><code class="xref py data docutils literal">errno</code></a> value before the function call is swapped with the ctypes private
 copy, the same happens immediately after the function call.</p>
@@ -2749,7 +2749,7 @@ raised.</p>
   <dt id="py:method:ctypes._CData.from_param"><code class="sig-name">from_param(obj)</code></dt>
   <dd><p>This method adapts <em>obj</em> to a ctypes type.  It is called with the actual
 object used in a foreign function call when the type is present in the
-foreign function's <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> tuple;
+foreign function’s <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> tuple;
 it must return an object that can be used as a function call parameter.</p>
 <p>All ctypes data types have a default implementation of this classmethod
 that normally returns <em>obj</em> if that is an instance of the type.  Some
@@ -3186,7 +3186,7 @@ the structure when being packed or unpacked to/from memory.</p>
 The effect is equivalent to <code>__attribute__((aligned(N)))</code> on GCC
 or <code>#pragma align(N)</code> on MSVC, except <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> may allow
 values that the compiler would reject.</p>
-<p><code class="xref py attribute docutils literal">_align_</code> can only <em>increase</em> a structure's alignment
+<p><code class="xref py attribute docutils literal">_align_</code> can only <em>increase</em> a structure’s alignment
 requirements. Setting it to 0 or 1 has no effect.</p>
 <p>Using values that are not powers of two is discouraged and may lead to
 surprising behavior.</p>
@@ -3332,7 +3332,7 @@ available directly.</p>
   <dt id="py:attribute:ctypes.CField.byte_size"><code class="sig-name">byte_size</code></dt>
   <dd><p>Size of the field, in bytes.</p>
 <p>For bitfields, this is the size of the underlying <em>storage unit</em>.
-Typically, it has the same size as the bitfield's type.</p>
+Typically, it has the same size as the bitfield’s type.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -3355,7 +3355,7 @@ Prefer using the explicit attributes instead.</p>
   <dd><p>The location of a bitfield within its <em>storage unit</em>, that is, within
 <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.byte_size"><code class="xref py attribute docutils literal">byte_size</code></a> bytes of memory starting at
 <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.byte_offset"><code class="xref py attribute docutils literal">byte_offset</code></a>.</p>
-<p>To get the field's value, read the storage unit as an integer,
+<p>To get the field’s value, read the storage unit as an integer,
 <a href="../reference/expressions.html#shifting">shift left</a> by <code class="xref py attribute docutils literal">bit_offset</code> and
 take the <code class="xref py attribute docutils literal">bit_size</code> least significant bits.</p>
 <p>For non-bitfields, <code class="xref py attribute docutils literal">bit_offset</code> is zero
@@ -3417,7 +3417,7 @@ written using standard subscript and slice accesses.  Pointer objects
 have no size, so <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.  Negative
 subscripts will read from the memory <em>before</em> the pointer (as in C), and
 out-of-range subscripts will probably crash with an access violation (if
-you're lucky).</p>
+you’re lucky).</p>
 <dl class="py attribute">
   <dt id="py:attribute:ctypes._Pointer._type_"><code class="sig-name">_type_</code></dt>
   <dd><p>Specifies the type pointed to.</p>

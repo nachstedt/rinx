@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -306,13 +306,13 @@
 <p>Perhaps one of the most important structures of the Python object system is the
 structure that defines a new type: the <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> structure.  Type
 objects can be handled using any of the <code>PyObject_*</code> or
-<code>PyType_*</code> functions, but do not offer much that's interesting to most
+<code>PyType_*</code> functions, but do not offer much that’s interesting to most
 Python applications. These objects are fundamental to how objects behave, so
 they are very important to the interpreter itself and to any extension module
 that implements new types.</p>
 <p>Type objects are fairly large compared to most of the standard types. The reason
 for the size is that each type object stores a large number of values, mostly C
-function pointers, each of which implements a small part of the type's
+function pointers, each of which implements a small part of the type’s
 functionality.  The fields of the type object are examined in detail in this
 section.  The fields will be described in the order in which they occur in the
 structure.</p>
@@ -321,7 +321,7 @@ section provides at-a-glance insight into the meaning and use of
 <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a>.</p>
 <h2 id="quick-reference">Quick Reference</h2>
 <a id="tp-slots-table"></a>
-<h3 id="tp-slots">"tp slots"</h3>
+<h3 id="tp-slots">“tp slots”</h3>
 <table>
 <colgroup>
 <col style="width: 31.03%" />
@@ -1850,7 +1850,7 @@ __delitem__</p>
 </tr>
 </tbody>
 </table>
-<p>See <a href="typeobj.html#slot-typedefs">Slot Type typedefs</a> below for more detail.</p>
+<p>See <a href="typeobj.html#slot-typedefs-1">Slot Type typedefs</a> below for more detail.</p>
 <h2 id="pytypeobject-definition">PyTypeObject Definition</h2>
 <p>The structure definition for <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> can be found in
 :file:`Include/cpython/object.h`.  For convenience of reference, this repeats the
@@ -1962,9 +1962,9 @@ metatype) initializes <a class="reference internal" href="typeobj.html#c:member:
 type objects) <em>must</em> have the <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field.</p>
 <p><a class="reference internal" href="structures.html#c:member:PyObject.ob_refcnt"><code class="xref c member docutils literal">PyObject.ob_refcnt</code></a></p>
 <blockquote>
-<p>The type object's reference count is initialized to <code>1</code> by the
+<p>The type object’s reference count is initialized to <code>1</code> by the
 <code>PyObject_HEAD_INIT</code> macro.  Note that for <a href="typeobj.html#static-types">statically allocated type
-objects</a>, the type's instances (objects whose <a class="reference internal" href="structures.html#c:member:PyObject.ob_type"><code class="xref c member docutils literal">ob_type</code></a>
+objects</a>, the type’s instances (objects whose <a class="reference internal" href="structures.html#c:member:PyObject.ob_type"><code class="xref c member docutils literal">ob_type</code></a>
 points back to the type) do <em>not</em> count as references.  But for
 <a href="typeobj.html#heap-types">dynamically allocated type objects</a>, the instances <em>do</em>
 count as references.</p>
@@ -1973,13 +1973,13 @@ count as references.</p>
 </blockquote>
 <p><a class="reference internal" href="structures.html#c:member:PyObject.ob_type"><code class="xref c member docutils literal">PyObject.ob_type</code></a></p>
 <blockquote>
-<p>This is the type's type, in other words its metatype.  It is initialized by the
+<p>This is the type’s type, in other words its metatype.  It is initialized by the
 argument to the <code>PyObject_HEAD_INIT</code> macro, and its value should normally be
 <code>&amp;PyType_Type</code>.  However, for dynamically loadable extension modules that must
 be usable on Windows (at least), the compiler complains that this is not a valid
 initializer.  Therefore, the convention is to pass <code>NULL</code> to the
 <code>PyObject_HEAD_INIT</code> macro and to initialize this field explicitly at the
-start of the module's initialization function, before doing anything else.  This
+start of the module’s initialization function, before doing anything else.  This
 is typically done like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">Foo_Type<span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">ob_type</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>PyType_Type<span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
@@ -2002,7 +2002,7 @@ initialized to zero. For <a href="typeobj.html#heap-types">dynamically allocated
 <h2 id="pytypeobject-slots">PyTypeObject Slots</h2>
 <p>Each slot has a section describing inheritance.  If <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a>
 may set a value when the field is set to <code>NULL</code> then there will also be
-a "Default" section.  (Note that many fields set on <a class="reference internal" href="structures.html#c:member:PyBaseObject_Type"><code class="xref c member docutils literal">PyBaseObject_Type</code></a>
+a “Default” section.  (Note that many fields set on <a class="reference internal" href="structures.html#c:member:PyBaseObject_Type"><code class="xref c member docutils literal">PyBaseObject_Type</code></a>
 and <a class="reference internal" href="type.html#c:member:PyType_Type"><code class="xref c member docutils literal">PyType_Type</code></a> effectively act as defaults.)</p>
 <dl class="c member">
   <dt id="c:member:PyTypeObject.tp_name"><code class="sig-name">const char* PyTypeObject.tp_name</code></dt>
@@ -2047,9 +2047,9 @@ instances have the same size, given in <code class="xref c member docutils liter
 <p>For a type with variable-length instances, the instances must have an
 <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field, and the instance size is
 <code class="xref c member docutils literal">tp_basicsize</code> plus N times <code class="xref c member docutils literal">tp_itemsize</code>,
-where N is the "length" of the object.</p>
+where N is the “length” of the object.</p>
 <p>Functions like <a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c function docutils literal">PyObject_NewVar</code></a> will take the value of N as an
-argument, and store in the instance's <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field.
+argument, and store in the instance’s <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field.
 Note that the <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field may later be used for
 other purposes. For example, :py:type:`int` instances use the bits of
 <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> in an implementation-defined
@@ -2061,19 +2061,19 @@ way; the underlying storage and its size should be accessed using
 the <a class="reference internal" href="structures.html#c:function:Py_SIZE"><code class="xref c function docutils literal">Py_SIZE()</code></a> and <a class="reference internal" href="structures.html#c:function:Py_SET_SIZE"><code class="xref c function docutils literal">Py_SET_SIZE()</code></a> macros.</p>
 </div>
 <p>Also, the presence of an <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field in the
-instance layout doesn't mean that the instance structure is variable-length.
+instance layout doesn’t mean that the instance structure is variable-length.
 For example, the :py:type:`list` type has fixed-length instances, yet those
 instances have a <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field.
-(As with :py:type:`int`, avoid reading lists' <code class="xref c member docutils literal">ob_size</code> directly.
+(As with :py:type:`int`, avoid reading lists’ <code class="xref c member docutils literal">ob_size</code> directly.
 Call <a class="reference internal" href="list.html#c:function:PyList_Size"><code class="xref c function docutils literal">PyList_Size</code></a> instead.)</p>
-<p>The <code class="xref c member docutils literal">tp_basicsize</code> includes size needed for data of the type's
+<p>The <code class="xref c member docutils literal">tp_basicsize</code> includes size needed for data of the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_base"><code class="xref c member docutils literal">tp_base</code></a>, plus any extra data needed
 by each instance.</p>
 <p>The  correct way to set <code class="xref c member docutils literal">tp_basicsize</code> is to use the
 <code>sizeof</code> operator on the struct used to declare the instance layout.
 This struct must include the struct used to declare the base type.
 In other words, <code class="xref c member docutils literal">tp_basicsize</code> must be greater than or equal
-to the base's <code class="xref c member docutils literal">tp_basicsize</code>.</p>
+to the base’s <code class="xref c member docutils literal">tp_basicsize</code>.</p>
 <p>Since every type is a subtype of :py:type:`object`, this struct must
 include <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> or <a class="reference internal" href="structures.html#c:type:PyVarObject"><code class="xref c type docutils literal">PyVarObject</code></a> (depending on
 whether <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> should be included). These are
@@ -2094,7 +2094,7 @@ extensions like <code>__attribute__((packed))</code>, it is up to you.</p>
 <li><p>If the variable items require a particular alignment,
 <code class="xref c member docutils literal">tp_basicsize</code> and <code class="xref c member docutils literal">tp_itemsize</code> must each be a
 multiple of that alignment.
-For example, if a type's variable part stores a <code>double</code>, it is
+For example, if a type’s variable part stores a <code>double</code>, it is
 your responsibility that both fields are a multiple of
 <code>_Alignof(double)</code>.</p>
 </li>
@@ -2120,11 +2120,11 @@ depends on the implementation of the base type).</p>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">void</span> <span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">tp_dealloc</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>The destructor function should remove all references which the instance owns
 (e.g., call <a class="reference internal" href="refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR</code></a>), free all memory buffers owned by the
-instance, and call the type's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> function to
+instance, and call the type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> function to
 free the object itself.</p>
 <p>If you may call functions that may set the error indicator, you must use
 <a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a> and <a class="reference internal" href="exceptions.html#c:function:PyErr_SetRaisedException"><code class="xref c function docutils literal">PyErr_SetRaisedException</code></a>
-to ensure you don't clobber a preexisting error indicator (the deallocation
+to ensure you don’t clobber a preexisting error indicator (the deallocation
 could have occurred while processing a different error):</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
@@ -2281,7 +2281,7 @@ by clearing the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFL
 <p><strong>Inheritance:</strong></p>
 <p>This field is always inherited.
 However, the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_VECTORCALL"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_VECTORCALL</code></a> flag is not
-always inherited. If it's not set, then the subclass won't use
+always inherited. If it’s not set, then the subclass won’t use
 <a href="call.html#vectorcall">vectorcall</a>, except when
 <a class="reference internal" href="call.html#c:function:PyVectorcall_Call"><code class="xref c function docutils literal">PyVectorcall_Call</code></a> is explicitly called.</p>
 </dd>
@@ -2300,7 +2300,7 @@ instead of a Python string object to give the attribute name.</p>
 <p>Group: <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a>, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a></p>
 <p>This field is inherited by subtypes together with <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a>: a subtype
 inherits both <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a> from its base type when
-the subtype's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a> are both <code>NULL</code>.</p>
+the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a> are both <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
@@ -2317,7 +2317,7 @@ instead of a Python string object to give the attribute name.</p>
 <p>Group: <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a>, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a></p>
 <p>This field is inherited by subtypes together with <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a>: a subtype
 inherits both <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a> from its base type when
-the subtype's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a> are both <code>NULL</code>.</p>
+the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a> are both <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
@@ -2356,7 +2356,7 @@ object can be deduced.</p>
 <p>This field is inherited by subtypes.</p>
 <p><strong>Default:</strong></p>
 <p>When this field is not set, a string of the form <code>&lt;%s object at %p&gt;</code> is
-returned, where <code>%s</code> is replaced by the type name, and <code>%p</code> by the object's
+returned, where <code>%s</code> is replaced by the type name, and <code>%p</code> by the object’s
 memory address.</p>
 </dd>
 </dl>
@@ -2419,7 +2419,7 @@ the Python level will result in the <code>tp_hash</code> slot being set to
 <p>Group: <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a>, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a></p>
 <p>This field is inherited by subtypes together with
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a>: a subtype inherits both of
-<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a>, when the subtype's
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a>, when the subtype’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a> are both <code>NULL</code>.</p>
 <p><strong>Default:</strong></p>
 <p><a class="reference internal" href="structures.html#c:member:PyBaseObject_Type"><code class="xref c member docutils literal">PyBaseObject_Type</code></a> uses <a class="reference internal" href="hash.html#c:function:PyObject_GenericHash"><code class="xref c function docutils literal">PyObject_GenericHash</code></a>.</p>
@@ -2453,7 +2453,7 @@ the actual work, and <a class="reference internal" href="object.html#c:function:
 <p>The signature is the same as for <a class="reference internal" href="object.html#c:function:PyObject_Str"><code class="xref c function docutils literal">PyObject_Str</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">tp_str</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>The function must return a string or a Unicode object.  It should be a "friendly" string
+<p>The function must return a string or a Unicode object.  It should be a “friendly” string
 representation of the object, as this is the representation that will be used,
 among other things, by the <a class="reference internal" href="../library/functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a> function.</p>
 <p><strong>Inheritance:</strong></p>
@@ -2479,7 +2479,7 @@ which implements the normal way of looking for object attributes.</p>
 <p>Group: <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a>, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a></p>
 <p>This field is inherited by subtypes together with <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a>: a subtype
 inherits both <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a> from its base type when
-the subtype's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a> are both <code>NULL</code>.</p>
+the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattr"><code class="xref c member docutils literal">tp_getattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_getattro"><code class="xref c member docutils literal">tp_getattro</code></a> are both <code>NULL</code>.</p>
 <p><strong>Default:</strong></p>
 <p><a class="reference internal" href="structures.html#c:member:PyBaseObject_Type"><code class="xref c member docutils literal">PyBaseObject_Type</code></a> uses <a class="reference internal" href="object.html#c:function:PyObject_GenericGetAttr"><code class="xref c function docutils literal">PyObject_GenericGetAttr</code></a>.</p>
 </dd>
@@ -2502,7 +2502,7 @@ way of setting object attributes.</p>
 <p>Group: <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a>, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a></p>
 <p>This field is inherited by subtypes together with <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a>: a subtype
 inherits both <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a> from its base type when
-the subtype's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a> are both <code>NULL</code>.</p>
+the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a> are both <code>NULL</code>.</p>
 <p><strong>Default:</strong></p>
 <p><a class="reference internal" href="structures.html#c:member:PyBaseObject_Type"><code class="xref c member docutils literal">PyBaseObject_Type</code></a> uses <a class="reference internal" href="object.html#c:function:PyObject_GenericSetAttr"><code class="xref c function docutils literal">PyObject_GenericSetAttr</code></a>.</p>
 </dd>
@@ -2530,7 +2530,7 @@ must be considered to have a zero or <code>NULL</code> value instead.</p>
 <p>Inheritance of this field is complicated.  Most flag bits are inherited
 individually, i.e. if the base type has a flag bit set, the subtype inherits
 this flag bit.  The flag bits that pertain to extension structures are strictly
-inherited if the extension structure is inherited, i.e. the base type's value of
+inherited if the extension structure is inherited, i.e. the base type’s value of
 the flag bit is copied into the subtype together with a pointer to the extension
 structure.  The <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag bit is inherited together with
 the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> fields, i.e. if the
@@ -2550,10 +2550,10 @@ checks whether <code>tp-&gt;tp_flags &amp; f</code> is non-zero.</p>
   <dd><p>This bit is set when the type object itself is allocated on the heap, for
 example, types created dynamically using <a class="reference internal" href="type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec</code></a>.  In this
 case, the <a class="reference internal" href="structures.html#c:member:PyObject.ob_type"><code class="xref c member docutils literal">ob_type</code></a> field of its instances is considered a reference to
-the type, and the type object is INCREF'ed when a new instance is created, and
-DECREF'ed when an instance is destroyed (this does not apply to instances of
-subtypes; only the type referenced by the instance's ob_type gets INCREF'ed or
-DECREF'ed). Heap types should also <a href="gcsupport.html#supporting-cycle-detection">support garbage collection</a>
+the type, and the type object is INCREF’ed when a new instance is created, and
+DECREF’ed when an instance is destroyed (this does not apply to instances of
+subtypes; only the type referenced by the instance’s ob_type gets INCREF’ed or
+DECREF’ed). Heap types should also <a href="gcsupport.html#supporting-cycle-detection">support garbage collection</a>
 as they can form a reference cycle with their own module object.</p>
 <p><strong>Inheritance:</strong></p>
 <p>???</p>
@@ -2562,7 +2562,7 @@ as they can form a reference cycle with their own module object.</p>
 <dl class="c macro">
   <dt id="c:macro:Py_TPFLAGS_BASETYPE"><code class="sig-name">Py_TPFLAGS_BASETYPE</code></dt>
   <dd><p>This bit is set when the type can be used as the base type of another type.  If
-this bit is clear, the type cannot be subtyped (similar to a "final" class in
+this bit is clear, the type cannot be subtyped (similar to a “final” class in
 Java).</p>
 <p><strong>Inheritance:</strong></p>
 <p>???</p>
@@ -2624,7 +2624,7 @@ must be equivalent to <code>meth(*args, **kwds)</code>.</p>
 </li>
 </ul>
 <p>This flag enables an optimization for typical method calls like
-<code>obj.meth()</code>: it avoids creating a temporary "bound method" object for
+<code>obj.meth()</code>: it avoids creating a temporary “bound method” object for
 <code>obj.meth</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -2667,7 +2667,7 @@ referenceable.</p>
   <dd><p>Only usable with variable-size types, i.e. ones with non-zero
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_itemsize"><code class="xref c member docutils literal">tp_itemsize</code></a>.</p>
 <p>Indicates that the variable-sized portion of an instance of this type is
-at the end of the instance's memory area, at an offset of
+at the end of the instance’s memory area, at an offset of
 <code>Py_TYPE(obj)-&gt;tp_basicsize</code> (which may be different in each
 subclass).</p>
 <p>When setting this flag, be sure that all superclasses either
@@ -2728,7 +2728,7 @@ type structure.</p>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.8:</span></p>
-<p>This flag isn't necessary anymore, as the interpreter assumes the
+<p>This flag isn’t necessary anymore, as the interpreter assumes the
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> slot is always present in the
 type structure.</p>
 </div>
@@ -2747,7 +2747,7 @@ inherited.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p>This flag is now removed from a class when the class's
+<p>This flag is now removed from a class when the class’s
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> method is reassigned.</p>
 <p>This flag can now be inherited by mutable classes.</p>
 </div>
@@ -2768,7 +2768,7 @@ inherited.</p>
 <dl class="c macro">
   <dt id="c:macro:Py_TPFLAGS_DISALLOW_INSTANTIATION"><code class="sig-name">Py_TPFLAGS_DISALLOW_INSTANTIATION</code></dt>
   <dd><p>Disallow creating instances of the type: set
-<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> to NULL and don't create the <code>__new__</code>
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> to NULL and don’t create the <code>__new__</code>
 key in the type dictionary.</p>
 <p>The flag must be set before creating the type, not after. For example, it
 must be set before <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a> is called on the type.</p>
@@ -2875,11 +2875,11 @@ type and instances of the type.</p>
 only used if the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag bit is set.  The signature is:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">int</span> <span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">tp_traverse</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span> visitproc <span class="hl-variable hl-parameter hl-c">visit</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-storage hl-type hl-c">void</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">arg</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>More information about Python's garbage collection scheme can be found
+<p>More information about Python’s garbage collection scheme can be found
 in section <a href="gcsupport.html#supporting-cycle-detection">Supporting Cyclic Garbage Collection</a>.</p>
 <p>The <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> pointer is used by the garbage collector to detect
 reference cycles. A typical implementation of a <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> function
-simply calls <a class="reference internal" href="gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT</code></a> on each of the instance's members that are Python
+simply calls <a class="reference internal" href="gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT</code></a> on each of the instance’s members that are Python
 objects that the instance owns. For example, this is function <code class="xref c function docutils literal">local_traverse</code> from the
 <code class="xref py module docutils literal">_thread</code> extension module:</p>
 <div class="highlight hl-code"><pre>
@@ -2896,7 +2896,7 @@ objects that the instance owns. For example, this is function <code class="xref 
 in reference cycles.  Although there is also a <code>self-&gt;key</code> member, it can only
 be <code>NULL</code> or a Python string and therefore cannot be part of a reference cycle.</p>
 <p>On the other hand, even if you know a member can never be part of a cycle, as a
-debugging aid you may want to visit it anyway just so the <a class="reference internal" href="../library/gc.html#py:module:gc" title="gc: Interface to the cycle-detecting garbage collector."><code class="xref py module docutils literal">gc</code></a> module's
+debugging aid you may want to visit it anyway just so the <a class="reference internal" href="../library/gc.html#py:module:gc" title="gc: Interface to the cycle-detecting garbage collector."><code class="xref py module docutils literal">gc</code></a> module’s
 <a class="reference internal" href="../library/gc.html#py:function:gc.get_referents"><code class="xref py function docutils literal">get_referents</code></a> function will include it.</p>
 <p>Heap types (<a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HEAPTYPE"><code class="xref c macro docutils literal">Py_TPFLAGS_HEAPTYPE</code></a>) must visit their type with:</p>
 <div class="highlight hl-code"><pre>
@@ -2926,7 +2926,7 @@ but the instance has no strong reference to the elements inside it, as they
 are allowed to be removed even if the instance is still alive).</p>
 </div>
 <p>Note that <a class="reference internal" href="gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT</code></a> requires the <em>visit</em> and <em>arg</em> parameters to
-<code class="xref c function docutils literal">local_traverse</code> to have these specific names; don't name them just
+<code class="xref c function docutils literal">local_traverse</code> to have these specific names; don’t name them just
 anything.</p>
 <p>Instances of <a href="typeobj.html#heap-types">heap-allocated types</a> hold a reference to
 their type. Their traversal function must therefore either visit
@@ -2968,9 +2968,9 @@ the subtype.</p>
 cleared object is a partially destroyed object; the object is not obligated
 to satisfy design invariants held during normal use.</p>
 <p><code class="xref c member docutils literal">tp_clear</code> does not need to delete references to objects that
-can't participate in reference cycles, such as Python strings or Python
+can’t participate in reference cycles, such as Python strings or Python
 integers.  However, it may be convenient to clear all references, and write
-the type's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> function to invoke
+the type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> function to invoke
 <code class="xref c member docutils literal">tp_clear</code> to avoid code duplication.  (Beware that
 <code class="xref c member docutils literal">tp_clear</code> might have already been called. Prefer calling
 idempotent functions like <a class="reference internal" href="refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR</code></a>.)</p>
@@ -2980,7 +2980,7 @@ idempotent functions like <a class="reference internal" href="refcounting.html#c
   <p class="admonition-title">Note</p>
 <p>If <code class="xref c member docutils literal">tp_clear</code> fails to break a reference cycle then the
 objects in the <a class="reference internal" href="../glossary.html#term-cyclic-isolate"><span class="xref std std-term">cyclic isolate</span></a> may remain indefinitely
-uncollectable ("leak").  See <a class="reference internal" href="../library/gc.html#py:data:gc.garbage"><code class="xref py data docutils literal">gc.garbage</code></a>.</p>
+uncollectable (“leak”).  See <a class="reference internal" href="../library/gc.html#py:data:gc.garbage"><code class="xref py data docutils literal">gc.garbage</code></a>.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -3004,17 +3004,17 @@ destructor (<a class="reference internal" href="typeobj.html#c:member:PyTypeObje
 that might participate in a reference cycle.  The purpose of the
 destructor, on the other hand, is a superset: it must release <em>all</em>
 resources it owns, including references to objects that cannot participate
-in a reference cycle (e.g., integers) as well as the object's own memory
+in a reference cycle (e.g., integers) as well as the object’s own memory
 (by calling <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a>).</p>
 </li>
 <li><p>When <code class="xref c member docutils literal">tp_clear</code> is called, other objects might still hold
 references to the object being cleared.  Because of this,
-<code class="xref c member docutils literal">tp_clear</code> must not deallocate the object's own memory
+<code class="xref c member docutils literal">tp_clear</code> must not deallocate the object’s own memory
 (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a>).  The destructor, on the other hand,
 is only called when no (strong) references exist, and as such, must
 safely destroy the object itself by deallocating it.</p>
 </li>
-<li><p><code class="xref c member docutils literal">tp_clear</code> might never be automatically called.  An object's
+<li><p><code class="xref c member docutils literal">tp_clear</code> might never be automatically called.  An object’s
 destructor, on the other hand, will be automatically called some time
 after the object becomes unreachable (i.e., either there are no references
 to the object or the object is a member of a <a class="reference internal" href="../glossary.html#term-cyclic-isolate"><span class="xref std std-term">cyclic isolate</span></a>).</p>
@@ -3052,13 +3052,13 @@ clear objects regularly before their destruction.</p>
 system must combine to break all reference cycles.  This is subtle, and if
 in any doubt supply a <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> function.  For
 example, the tuple type does not implement a
-<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> function, because it's possible to prove
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> function, because it’s possible to prove
 that no reference cycle can be composed entirely of tuples.  Therefore the
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> functions of other types are responsible
-for breaking any cycle containing a tuple.  This isn't immediately obvious,
-and there's rarely a good reason to avoid implementing
+for breaking any cycle containing a tuple.  This isn’t immediately obvious,
+and there’s rarely a good reason to avoid implementing
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a>.</p>
-<p>Implementations of <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> should drop the instance's references to
+<p>Implementations of <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> should drop the instance’s references to
 those of its members that may be Python objects, and set its pointers to those
 members to <code>NULL</code>, as in the following example:</p>
 <div class="highlight hl-code"><pre>
@@ -3079,8 +3079,8 @@ after the pointer to the contained object is set to <code>NULL</code>.  This is 
 releasing the reference may cause the contained object to become trash,
 triggering a chain of reclamation activity that may include invoking arbitrary
 Python code (due to finalizers, or weakref callbacks, associated with the
-contained object). If it's possible for such code to reference <em>self</em> again,
-it's important that the pointer to the contained object be <code>NULL</code> at that time,
+contained object). If it’s possible for such code to reference <em>self</em> again,
+it’s important that the pointer to the contained object be <code>NULL</code> at that time,
 so that <em>self</em> knows the contained object can no longer be used.  The
 <a class="reference internal" href="refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR</code></a> macro performs the operations in a safe order.</p>
 <p>If the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_MANAGED_DICT"><code class="xref c macro docutils literal">Py_TPFLAGS_MANAGED_DICT</code></a> bit is set in the
@@ -3088,7 +3088,7 @@ so that <em>self</em> knows the contained object can no longer be used.  The
 <a class="reference internal" href="object.html#c:function:PyObject_ClearManagedDict"><code class="xref c function docutils literal">PyObject_ClearManagedDict</code></a> like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyObject_ClearManagedDict</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span>PyObject<span class="hl-keyword hl-operator hl-c">*</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span>self</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>More information about Python's garbage collection scheme can be found in
+<p>More information about Python’s garbage collection scheme can be found in
 section <a href="gcsupport.html#supporting-cycle-detection">Supporting Cyclic Garbage Collection</a>.</p>
 <p><strong>Inheritance:</strong></p>
 <p>Group: <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a>, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a>, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a></p>
@@ -3204,7 +3204,7 @@ operation, as for <a class="reference internal" href="object.html#c:function:PyO
 <p>Group: <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a>, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a></p>
 <p>This field is inherited by subtypes together with <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a>:
 a subtype inherits <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a> when
-the subtype's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a> are both
+the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_hash"><code class="xref c member docutils literal">tp_hash</code></a> are both
 <code>NULL</code>.</p>
 <p><strong>Default:</strong></p>
 <p><a class="reference internal" href="structures.html#c:member:PyBaseObject_Type"><code class="xref c member docutils literal">PyBaseObject_Type</code></a> provides a <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_richcompare"><code class="xref c member docutils literal">tp_richcompare</code></a>
@@ -3286,7 +3286,7 @@ instance).</p>
 </div>
 <p>An optional pointer to a static <code>NULL</code>-terminated array of <a class="reference internal" href="structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">PyMethodDef</code></a>
 structures, declaring regular methods of this type.</p>
-<p>For each entry in the array, an entry is added to the type's dictionary (see
+<p>For each entry in the array, an entry is added to the type’s dictionary (see
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dict"><code class="xref c member docutils literal">tp_dict</code></a> below) containing a method descriptor.</p>
 <p><strong>Inheritance:</strong></p>
 <p>This field is not inherited by subtypes (methods are inherited through a
@@ -3302,7 +3302,7 @@ different mechanism).</p>
 <p>An optional pointer to a static <code>NULL</code>-terminated array of <a class="reference internal" href="structures.html#c:type:PyMemberDef"><code class="xref c type docutils literal">PyMemberDef</code></a>
 structures, declaring regular data members (fields or slots) of instances of
 this type.</p>
-<p>For each entry in the array, an entry is added to the type's dictionary (see
+<p>For each entry in the array, an entry is added to the type’s dictionary (see
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dict"><code class="xref c member docutils literal">tp_dict</code></a> below) containing a member descriptor.</p>
 <p><strong>Inheritance:</strong></p>
 <p>This field is not inherited by subtypes (members are inherited through a
@@ -3317,7 +3317,7 @@ different mechanism).</p>
 </div>
 <p>An optional pointer to a static <code>NULL</code>-terminated array of <a class="reference internal" href="structures.html#c:type:PyGetSetDef"><code class="xref c type docutils literal">PyGetSetDef</code></a>
 structures, declaring computed attributes of instances of this type.</p>
-<p>For each entry in the array, an entry is added to the type's dictionary (see
+<p>For each entry in the array, an entry is added to the type’s dictionary (see
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dict"><code class="xref c member docutils literal">tp_dict</code></a> below) containing a getset descriptor.</p>
 <p><strong>Inheritance:</strong></p>
 <p>This field is not inherited by subtypes (computed attributes are inherited
@@ -3336,16 +3336,16 @@ dynamically creating a type object by calling the metatype.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Slot initialization is subject to the rules of initializing globals.
-C99 requires the initializers to be "address constants".  Function
+C99 requires the initializers to be “address constants”.  Function
 designators like <a class="reference internal" href="type.html#c:function:PyType_GenericNew"><code class="xref c function docutils literal">PyType_GenericNew</code></a>, with implicit conversion
 to a pointer, are valid C99 address constants.</p>
-<p>However, the unary '&amp;' operator applied to a non-static variable
+<p>However, the unary ‘&amp;’ operator applied to a non-static variable
 like <a class="reference internal" href="structures.html#c:member:PyBaseObject_Type"><code class="xref c member docutils literal">PyBaseObject_Type</code></a> is not required to produce an address
 constant.  Compilers may support this (gcc does), MSVC does not.
 Both compilers are strictly standard conforming in this particular
 behavior.</p>
 <p>Consequently, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_base"><code class="xref c member docutils literal">tp_base</code></a> should be set in
-the extension module's init function.</p>
+the extension module’s init function.</p>
 </div>
 <p><strong>Inheritance:</strong></p>
 <p>This field is not inherited by subtypes (obviously).</p>
@@ -3356,11 +3356,11 @@ programmers is known as the type <a class="reference internal" href="../library/
 </dl>
 <dl class="c member">
   <dt id="c:member:PyTypeObject.tp_dict"><code class="sig-name">PyObject* PyTypeObject.tp_dict</code></dt>
-  <dd><p>The type's dictionary is stored here by <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a>.</p>
+  <dd><p>The type’s dictionary is stored here by <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a>.</p>
 <p>This field should normally be initialized to <code>NULL</code> before PyType_Ready is
 called; it may also be initialized to a dictionary containing initial attributes
 for the type.  Once <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a> has initialized the type, extra
-attributes for the type may be added to this dictionary only if they don't
+attributes for the type may be added to this dictionary only if they don’t
 correspond to overloaded operations (like <a class="reference internal" href="../reference/datamodel.html#py:method:object.__add__"><code class="xref py method docutils literal">__add__</code></a>).  Once
 initialization for the type has finished, this field should be
 treated as read-only.</p>
@@ -3392,7 +3392,7 @@ dictionary to it.</p>
 <p class="directive-error-message">unknown directive type 'corresponding-type-slot'</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_descr_get</pre>
 </div>
-<p>An optional pointer to a "descriptor get" function.</p>
+<p>An optional pointer to a “descriptor get” function.</p>
 <p>The function signature is:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span> <span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">tp_descr_get</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">obj</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">type</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
@@ -3407,7 +3407,7 @@ dictionary to it.</p>
 <pre class="directive-error-source">.. corresponding-type-slot:: Py_tp_descr_set</pre>
 </div>
 <p>An optional pointer to a function for setting and deleting
-a descriptor's value.</p>
+a descriptor’s value.</p>
 <p>The function signature is:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">int</span> <span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">tp_descr_set</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">obj</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">value</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
@@ -3466,11 +3466,11 @@ that it is unsafe to use this field.</p>
 arguments represent positional and keyword arguments of the call to
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a>.</p>
 <p>The <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a> function, if not <code>NULL</code>, is called when an instance is
-created normally by calling its type, after the type's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> function
+created normally by calling its type, after the type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> function
 has returned an instance of the type.  If the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> function returns an
 instance of some other type that is not a subtype of the original type, no
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a> function is called; if <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> returns an instance of a
-subtype of the original type, the subtype's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a> is called.</p>
+subtype of the original type, the subtype’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a> is called.</p>
 <p>Returns <code>0</code> on success, <code>-1</code> and sets an exception on error.</p>
 <p><strong>Inheritance:</strong></p>
 <p>This field is inherited by subtypes.</p>
@@ -3510,7 +3510,7 @@ subtype of the original type, the subtype's <a class="reference internal" href="
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">tp_new</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyTypeObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">subtype</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">args</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">kwds</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>The <em>subtype</em> argument is the type of the object being created; the <em>args</em> and
 <em>kwds</em> arguments represent positional and keyword arguments of the call to the
-type.  Note that <em>subtype</em> doesn't have to equal the type whose <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a>
+type.  Note that <em>subtype</em> doesn’t have to equal the type whose <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a>
 function is called; it may be a subtype of that type (but not an unrelated
 type).</p>
 <p>The <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> function should call <code>subtype-&gt;tp_alloc(subtype, nitems)</code>
@@ -3567,7 +3567,7 @@ to <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del
 </div>
 <p>An optional pointer to a function called by the garbage collector.</p>
 <p>The garbage collector needs to know whether a particular object is collectible
-or not.  Normally, it is sufficient to look at the object's type's
+or not.  Normally, it is sufficient to look at the object’s type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_flags"><code class="xref c member docutils literal">tp_flags</code></a> field, and check the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag bit.  But
 some types have a mixture of statically and dynamically allocated instances, and
 the statically allocated instances are not collectible.  Such types should
@@ -3687,7 +3687,7 @@ that must be performed before the object is destroyed, while the object and
 any other objects it directly or indirectly references are still in a
 consistent state.  The finalizer is allowed to execute
 arbitrary Python code.</p>
-<p>Before Python automatically finalizes an object, some of the object's direct
+<p>Before Python automatically finalizes an object, some of the object’s direct
 or indirect referents might have themselves been automatically finalized.
 However, none of the referents will have been automatically cleared
 (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a>) yet.</p>
@@ -3713,7 +3713,7 @@ always finalized before destruction.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> function can be called from any
-thread, although the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> will be held.</p>
+thread, although the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> will be held.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -3741,8 +3741,8 @@ also resurrect the object by adding a new reference to the object that
 does not make it reachable, i.e., the object is (still) a member of a
 cyclic isolate.</p>
 </li>
-<li><p>If the finalizer resurrected the object, the object's pending destruction
-is canceled and the object's <em>finalized</em> mark might be removed if
+<li><p>If the finalizer resurrected the object, the object’s pending destruction
+is canceled and the object’s <em>finalized</em> mark might be removed if
 present.  Currently, Python never removes the <em>finalized</em> mark; this
 might change in a future version.</p>
 </li>
@@ -3835,7 +3835,7 @@ used.  This is no longer required.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p><span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0442/"><strong>PEP 442</strong></a>: "Safe object finalization"</p>
+<li><p><span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0442/"><strong>PEP 442</strong></a>: “Safe object finalization”</p>
 </li>
 <li><p><a href="lifecycle.html#life-cycle">Object Life Cycle</a> for details about how this slot relates to other
 slots.</p>
@@ -3889,7 +3889,7 @@ overridden (using <a href="#" class="broken-link"><code class="xref py function 
 <p>This field is never inherited.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
-<p>(the field exists since 3.8 but it's only used since 3.9)</p>
+<p>(the field exists since 3.8 but it’s only used since 3.9)</p>
 </div>
 </dd>
 </dl>
@@ -3911,7 +3911,7 @@ and initialized using <a class="reference internal" href="type.html#c:function:P
 inheritance.</p>
 </li>
 <li><p>Static type objects (but not necessarily their instances) are immutable.
-It is not possible to add or modify the type object's attributes from Python.</p>
+It is not possible to add or modify the type object’s attributes from Python.</p>
 </li>
 <li><p>Static type objects are shared across
 <a href="init.html#sub-interpreter-support">sub-interpreters</a>, so they should not
@@ -3923,7 +3923,7 @@ compiled for a specific Python minor version.</p>
 <h2 id="heap-types">Heap Types</h2>
 <p>An alternative to <a href="typeobj.html#static-types">static types</a> is <em>heap-allocated types</em>,
 or <em>heap types</em> for short, which correspond closely to classes created by
-Python's <code>class</code> statement. Heap types have the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HEAPTYPE"><code class="xref c macro docutils literal">Py_TPFLAGS_HEAPTYPE</code></a>
+Python’s <code>class</code> statement. Heap types have the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HEAPTYPE"><code class="xref c macro docutils literal">Py_TPFLAGS_HEAPTYPE</code></a>
 flag set.</p>
 <p>This is done by filling a <a class="reference internal" href="type.html#c:type:PyType_Spec"><code class="xref c type docutils literal">PyType_Spec</code></a> structure and calling
 <a class="reference internal" href="type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec</code></a>, <a class="reference internal" href="type.html#c:function:PyType_FromSpecWithBases"><code class="xref c function docutils literal">PyType_FromSpecWithBases</code></a>,
@@ -4636,7 +4636,7 @@ This slot may be set to <code>NULL</code>.</p>
 </div>
 </dd>
 </dl>
-<a id="slot-typedefs"></a>
+<a id="slot-typedefs-1"></a>
 <h2 id="slot-type-typedefs">Slot Type typedefs</h2>
 <dl class="c type">
   <dt id="c:type:allocfunc"><code class="sig-name">PyObject *(*allocfunc)(PyTypeObject *cls, Py_ssize_t nitems)</code></dt>
@@ -4644,7 +4644,7 @@ This slot may be set to <code>NULL</code>.</p>
 initialization.  It should return a pointer to a block of memory of adequate
 length for the instance, suitably aligned, and initialized to zeros, but with
 <a class="reference internal" href="structures.html#c:member:PyObject.ob_refcnt"><code class="xref c member docutils literal">ob_refcnt</code></a> set to <code>1</code> and <a class="reference internal" href="structures.html#c:member:PyObject.ob_type"><code class="xref c member docutils literal">ob_type</code></a> set to the type argument.  If
-the type's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_itemsize"><code class="xref c member docutils literal">tp_itemsize</code></a> is non-zero, the object's <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field
+the type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_itemsize"><code class="xref c member docutils literal">tp_itemsize</code></a> is non-zero, the object’s <a class="reference internal" href="structures.html#c:member:PyVarObject.ob_size"><code class="xref c member docutils literal">ob_size</code></a> field
 should be initialized to <em>nitems</em> and the length of the allocated memory block
 should be <code>tp_basicsize + nitems*tp_itemsize</code>, rounded up to a multiple of
 <code>sizeof(void*)</code>; otherwise, <em>nitems</em> is not used and the length of the block

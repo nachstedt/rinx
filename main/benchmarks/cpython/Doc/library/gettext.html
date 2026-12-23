@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -456,7 +456,7 @@ but the translation is restricted to the given message <em>context</em>.</p>
 </dl>
 <p>Note that GNU <strong class="program">gettext</strong> also defines a <code class="xref py function docutils literal">dcgettext</code> method, but
 this was deemed not useful and so it is currently unimplemented.</p>
-<p>Here's an example of typical usage for this API:</p>
+<p>Here’s an example of typical usage for this API:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">gettext</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">gettext</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">bindtextdomain</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">myapplication<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/path/to/my/language/directory<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -500,7 +500,7 @@ the environment variables.</p>
 and <em>languages</em>, which are first passed to <a class="reference internal" href="gettext.html#py:function:gettext.find"><code class="xref py function docutils literal">find</code></a> to get a list of the
 associated :file:`.mo` file paths.  Instances with identical :file:`.mo` file
 names are cached.  The actual class instantiated is <em>class_</em> if
-provided, otherwise <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a>.  The class's constructor must
+provided, otherwise <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a>.  The class’s constructor must
 take a single <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> argument.</p>
 <p>If multiple files are found, later files are used as fallbacks for earlier ones.
 To allow setting the fallback, <a class="reference internal" href="copy.html#py:function:copy.copy"><code class="xref py function docutils literal">copy.copy</code></a> is used to clone each
@@ -521,16 +521,16 @@ the cache.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:gettext.install"><code class="sig-name">install(domain, localedir=None, *, names=None)</code></dt>
-  <dd><p>This installs the function <code class="xref py function docutils literal">_</code> in Python's builtins namespace, based on
+  <dd><p>This installs the function <code class="xref py function docutils literal">_</code> in Python’s builtins namespace, based on
 <em>domain</em> and <em>localedir</em> which are passed to the function <a class="reference internal" href="gettext.html#py:function:gettext.translation"><code class="xref py function docutils literal">translation</code></a>.</p>
 <p>For the <em>names</em> parameter, please see the description of the translation
-object's <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.install"><code class="xref py method docutils literal">install</code></a> method.</p>
+object’s <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.install"><code class="xref py method docutils literal">install</code></a> method.</p>
 <p>As seen below, you usually mark the strings in your application that are
 candidates for translation, by wrapping them in a call to the <code class="xref py function docutils literal">_</code>
 function, like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-variable hl-language hl-python">_</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">This string will be translated.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>For convenience, you want the <code class="xref py function docutils literal">_</code> function to be installed in Python's
+<p>For convenience, you want the <code class="xref py function docutils literal">_</code> function to be installed in Python’s
 builtins namespace, so it is easily accessible in all modules of your
 application.</p>
 <div class="versionchanged">
@@ -548,7 +548,7 @@ are the methods of <code class="xref py class docutils literal">NullTranslations
 <dl class="py class">
   <dt id="py:class:gettext.NullTranslations"><em class="property">class</em> <code class="sig-name">NullTranslations(fp=None)</code></dt>
   <dd><p>Takes an optional <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>fp</em>, which is ignored by the base class.
-Initializes "protected" instance variables <em>_info</em> and <em>_charset</em> which are set
+Initializes “protected” instance variables <em>_info</em> and <em>_charset</em> which are set
 by derived classes, as well as <em>_fallback</em>, which is set through
 <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.add_fallback"><code class="xref py method docutils literal">add_fallback</code></a>.  It then calls <code>self._parse(fp)</code> if <em>fp</em> is not
 <code>None</code>.</p>
@@ -626,7 +626,7 @@ this code to make <code class="xref py function docutils literal">_</code> avail
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">gettext</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">gettext</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">translation</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">mymodule<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">_</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">gettext</span></span></span></pre></div>
-<p>This puts <code class="xref py function docutils literal">_</code> only in the module's global namespace and so only
+<p>This puts <code class="xref py function docutils literal">_</code> only in the module’s global namespace and so only
 affects calls within this module.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -646,15 +646,15 @@ catalog. It is convention with GNU <strong class="program">gettext</strong> to i
 the translation for the empty string. This metadata is in <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc822.html"><strong>RFC 822</strong></a>-style
 <code>key: value</code> pairs, and should contain the <code>Project-Id-Version</code> key.  If the
 key <code>Content-Type</code> is found, then the <code>charset</code> property is used to
-initialize the "protected" <code class="xref py attribute docutils literal">_charset</code> instance variable, defaulting to
+initialize the “protected” <code class="xref py attribute docutils literal">_charset</code> instance variable, defaulting to
 <code>None</code> if not found.  If the charset encoding is specified, then all message
 ids and message strings read from the catalog are converted to Unicode using
 this encoding, else ASCII is assumed.</p>
 <p>Since message ids are read as Unicode strings too, all <code>*gettext()</code> methods
 will assume message ids as Unicode strings, not byte strings.</p>
 <p>The entire set of key/value pairs are placed into a dictionary and set as the
-"protected" <code class="xref py attribute docutils literal">_info</code> instance variable.</p>
-<p>If the :file:`.mo` file's magic number is invalid, the major version number is
+“protected” <code class="xref py attribute docutils literal">_info</code> instance variable.</p>
+<p>If the :file:`.mo` file’s magic number is invalid, the major version number is
 unexpected, or if other problems occur while reading the file, instantiating a
 <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> class can raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <dl class="py class">
@@ -665,7 +665,7 @@ unexpected, or if other problems occur while reading the file, instantiating a
   <dd><p>Look up the <em>message</em> id in the catalog and return the corresponding message
 string, as a Unicode string.  If there is no entry in the catalog for the
 <em>message</em> id, and a fallback has been set, the look up is forwarded to the
-fallback's <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.gettext"><code class="xref py method docutils literal">gettext</code></a> method.  Otherwise, the
+fallback’s <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.gettext"><code class="xref py method docutils literal">gettext</code></a> method.  Otherwise, the
 <em>message</em> id is returned.</p>
 </dd>
 </dl>
@@ -675,7 +675,7 @@ fallback's <a class="reference internal" href="gettext.html#py:method:gettext.Nu
 for purposes of lookup in the catalog, while <em>n</em> is used to determine which
 plural form to use.  The returned message string is a Unicode string.</p>
 <p>If the message id is not found in the catalog, and a fallback is specified,
-the request is forwarded to the fallback's <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.ngettext"><code class="xref py method docutils literal">ngettext</code></a>
+the request is forwarded to the fallback’s <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.ngettext"><code class="xref py method docutils literal">ngettext</code></a>
 method.  Otherwise, when <em>n</em> is 1 <em>singular</em> is returned, and <em>plural</em> is
 returned in all other cases.</p>
 <p>Here is an example:</p>
@@ -693,7 +693,7 @@ returned in all other cases.</p>
   <dd><p>Look up the <em>context</em> and <em>message</em> id in the catalog and return the
 corresponding message string, as a Unicode string.  If there is no
 entry in the catalog for the <em>message</em> id and <em>context</em>, and a fallback
-has been set, the look up is forwarded to the fallback's
+has been set, the look up is forwarded to the fallback’s
 <a class="reference internal" href="gettext.html#py:method:gettext.GNUTranslations.pgettext"><code class="xref py method docutils literal">pgettext</code></a> method.  Otherwise, the <em>message</em> id is returned.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -706,7 +706,7 @@ has been set, the look up is forwarded to the fallback's
 message id for purposes of lookup in the catalog, while <em>n</em> is used to
 determine which plural form to use.</p>
 <p>If the message id for <em>context</em> is not found in the catalog, and a
-fallback is specified, the request is forwarded to the fallback's
+fallback is specified, the request is forwarded to the fallback’s
 <a class="reference internal" href="gettext.html#py:method:gettext.GNUTranslations.npgettext"><code class="xref py method docutils literal">npgettext</code></a> method.  Otherwise, when <em>n</em> is 1 <em>singular</em> is
 returned, and <em>plural</em> is returned in all other cases.</p>
 <div class="versionadded">
@@ -731,7 +731,7 @@ version has a slightly different API.  Its documented usage was:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-variable hl-language hl-python">_</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hello world<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>For compatibility with this older module, the function <code class="xref py function docutils literal">Catalog</code> is an
 alias for the <a class="reference internal" href="gettext.html#py:function:gettext.translation"><code class="xref py function docutils literal">translation</code></a> function described above.</p>
-<p>One difference between this module and Henstridge's: his catalog objects
+<p>One difference between this module and Henstridge’s: his catalog objects
 supported access through a mapping API, but this appears to be unused and so is
 not currently supported.</p>
 <a id="i18n-howto"></a>
@@ -767,7 +767,7 @@ code but its extended version <strong class="program">xgettext</strong> scans co
 in a number of languages, including Python, to find strings marked as
 translatable.  <a href="https://babel.pocoo.org/">Babel</a> is a Python
 internationalization library that includes a :file:`pybabel` script to
-extract and compile message catalogs.  François Pinard's program
+extract and compile message catalogs.  François Pinard’s program
 called <strong class="program">xpot</strong> does a similar job and is available as part of
 his <a href="https://github.com/pinard/po-utils">po-utils package</a>.</p>
 <p>(Python also includes pure-Python versions of these programs, called
@@ -789,7 +789,7 @@ strings.</p>
 <p>Copies of these :file:`.po` files are then handed over to the
 individual human translators who write translations for every
 supported natural language.  They send back the completed
-language-specific versions as a :file:`&lt;language-name&gt;.po` file that's
+language-specific versions as a :file:`&lt;language-name&gt;.po` file that’s
 compiled into a machine-readable :file:`.mo` binary catalog file using
 the <strong class="program">msgfmt</strong> program.  The :file:`.mo` files are used by the
 <a class="reference internal" href="gettext.html#py:module:gettext" title="gettext: Multilingual internationalization services."><code class="xref py module docutils literal">gettext</code></a> module for the actual translation processing at
@@ -801,9 +801,9 @@ sections will discuss each case.</p>
 <p>If you are localizing your module, you must take care not to make global
 changes, e.g. to the built-in namespace. You should not use the GNU <strong class="program">gettext</strong>
 API but instead the class-based API.</p>
-<p>Let's say your module is called "spam" and the module's various natural language
+<p>Let’s say your module is called “spam” and the module’s various natural language
 translation :file:`.mo` files reside in :file:`/usr/share/locale` in GNU
-<strong class="program">gettext</strong> format.  Here's what you would put at the top of your
+<strong class="program">gettext</strong> format.  Here’s what you would put at the top of your
 module:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">gettext</span></span></span></span>
@@ -861,7 +861,7 @@ translation until later.  A classic example is:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">a</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">animals</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Here, you want to mark the strings in the <code>animals</code> list as being
-translatable, but you don't actually want to translate them until they are
+translatable, but you don’t actually want to translate them until they are
 printed.</p>
 <p>Here is one way you can handle this situation:</p>
 <div class="highlight hl-code"><pre>
@@ -884,7 +884,7 @@ unchanged.  And this dummy definition will temporarily override any definition
 of <code class="xref py function docutils literal">_</code> in the built-in namespace (until the :keyword:`del` command). Take
 care, though if you have a previous definition of <code class="xref py function docutils literal">_</code> in the local
 namespace.</p>
-<p>Note that the second use of <code class="xref py function docutils literal">_</code> will not identify "a" as being
+<p>Note that the second use of <code class="xref py function docutils literal">_</code> will not identify “a” as being
 translatable to the <strong class="program">gettext</strong> program, because the parameter
 is not a string literal.</p>
 <p>Another way to handle this is with the following example:</p>
@@ -902,7 +902,7 @@ is not a string literal.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">a</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">animals</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-variable hl-language hl-python">_</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>In this case, you are marking translatable strings with the function
-<code class="xref py function docutils literal">N_</code>, which won't conflict with any definition of <code class="xref py function docutils literal">_</code>.
+<code class="xref py function docutils literal">N_</code>, which won’t conflict with any definition of <code class="xref py function docutils literal">_</code>.
 However, you will need to teach your message extraction program to
 look for translatable strings marked with <code class="xref py function docutils literal">N_</code>. <strong class="program">xgettext</strong>,
 <strong class="program">pygettext</strong>, <code>pybabel extract</code>, and <strong class="program">xpot</strong> all

@@ -173,6 +173,16 @@
             
           </li>
         
+          <li class="toctree-l2">
+            <a href="tables.html#border-characters-in-text">Border Characters in Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html#wide-and-combining-characters">Wide and Combining Characters</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -284,6 +294,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -295,6 +310,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -340,9 +360,9 @@
       </nav>
       
       <h1 id="grid-tables">Grid Tables</h1>
-<p>Grid tables use "ASCII art" made of <code>+</code>, <code>-</code>, <code>=</code>, and <code>|</code> to lay out
+<p>Grid tables use “ASCII art” made of <code>+</code>, <code>-</code>, <code>=</code>, and <code>|</code> to lay out
 rows and columns. Every <code>+</code>/<code>|</code> column boundary must line up in the same
-character position across all rows — a table whose boundaries are misaligned
+column across all rows — a table whose boundaries are misaligned
 is rejected as malformed.</p>
 <h2 id="simple-table-with-a-header">Simple Table with a Header</h2>
 <p>The <code>=</code> divider line marks the boundary between the header row and the body:</p>
@@ -460,7 +480,7 @@ by tests.</p>
 </table>
 <h2 id="hierarchical-nested-headers">Hierarchical (Nested) Headers</h2>
 <p>A header row can span multiple lines and introduce a new column split partway
-through — the <code>+</code> on the second header line divides "Example values" into
+through — the <code>+</code> on the second header line divides “Example values” into
 two sub-columns, even though the top border only shows one wide column there:</p>
 <table>
 <thead>
@@ -499,6 +519,65 @@ two sub-columns, even though the top border only shows one wide column there:</p
 <td><p>0x0A</p>
 </td>
 <td><p>0x04</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="border-characters-in-text">Border Characters in Text</h2>
+<p>Only the drawn borders divide a table, so a <code>|</code>, <code>+</code> or <code>-</code> in a cell’s
+text is plain text, even right below or above a column boundary:</p>
+<table>
+<thead>
+<tr>
+<th><p>Operation</p>
+</th>
+<th colspan="2"><p>Syntax</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Bitwise or</p>
+</td>
+<td colspan="2"><p><code>a | b</code></p>
+</td>
+</tr>
+<tr>
+<td><p>Addition</p>
+</td>
+<td><ul>
+<li></li>
+</ul>
+</td>
+<td><p>a + b</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="wide-and-combining-characters">Wide and Combining Characters</h2>
+<p>Borders line up by display column: a wide East Asian character takes two
+columns, and a combining character, such as the accent in “Café” below,
+takes none:</p>
+<table>
+<thead>
+<tr>
+<th><p>Word</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>漢字</p>
+</td>
+<td><p>Kanji</p>
+</td>
+</tr>
+<tr>
+<td><p>Café</p>
+</td>
+<td><p>Coffee house</p>
 </td>
 </tr>
 </tbody>

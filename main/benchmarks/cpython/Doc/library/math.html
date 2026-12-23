@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -417,7 +417,7 @@ including those defined by the C standard.</p>
 <p>These functions cannot be used with complex numbers; use the functions of the
 same name from the <a class="reference internal" href="cmath.html#py:module:cmath" title="cmath: Mathematical functions for complex numbers."><code class="xref py module docutils literal">cmath</code></a> module if you require support for complex
 numbers.  The distinction between functions which support complex numbers and
-those which don't is made since most users do not want to learn quite as much
+those which don’t is made since most users do not want to learn quite as much
 mathematics as required to understand complex numbers.  Receiving an exception
 instead of a complex result allows earlier detection of the unexpected complex
 number used as a parameter, so that the programmer can determine how and why it
@@ -835,7 +835,7 @@ noted otherwise, all return values are floats.</p>
 <tr>
 <td><p><a class="reference internal" href="math.html#py:data:math.nan"><code class="xref py data docutils literal">nan</code></a></p>
 </td>
-<td><p>"Not a number" (NaN)</p>
+<td><p>“Not a number” (NaN)</p>
 </td>
 </tr>
 </tbody>
@@ -967,13 +967,13 @@ as defined by the platform C library function <code>fmod(x, y)</code>. Note that
 Python expression <code>x % y</code> may not return the same result.  The intent of the C
 standard is that <code>fmod(x, y)</code> be exactly (mathematically; to infinite
 precision) equal to <code>x - n*y</code> for some integer <em>n</em> such that the result has
-the same sign as <em>x</em> and magnitude less than <code>abs(y)</code>.  Python's <code>x % y</code>
+the same sign as <em>x</em> and magnitude less than <code>abs(y)</code>.  Python’s <code>x % y</code>
 returns a result with the sign of <em>y</em> instead, and may not be exactly computable
 for float arguments. For example, <code>fmod(-1e-100, 1e100)</code> is <code>-1e-100</code>, but
-the result of Python's <code>-1e-100 % 1e100</code> is <code>1e100-1e-100</code>, which cannot be
+the result of Python’s <code>-1e-100 % 1e100</code> is <code>1e100-1e-100</code>, which cannot be
 represented exactly as a float, and rounds to the surprising <code>1e100</code>.  For
 this reason, function <a class="reference internal" href="math.html#py:function:math.fmod"><code class="xref py function docutils literal">fmod</code></a> is generally preferred when working with
-floats, while Python's <code>x % y</code> is preferred when working with integers.</p>
+floats, while Python’s <code>x % y</code> is preferred when working with integers.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -982,8 +982,8 @@ floats, while Python's <code>x % y</code> is preferred when working with integer
 of <em>x</em> and are floats.</p>
 <p>Note that <a class="reference internal" href="math.html#py:function:math.modf"><code class="xref py function docutils literal">modf</code></a> has a different call/return pattern
 than its C equivalents: it takes a single argument and return a pair of
-values, rather than returning its second return value through an 'output
-parameter' (there is no such thing in Python).</p>
+values, rather than returning its second return value through an ‘output
+parameter’ (there is no such thing in Python).</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1031,12 +1031,12 @@ returns <em>-1.0</em>.</p>
   <dt id="py:function:math.frexp"><code class="sig-name">frexp(x)</code></dt>
   <dd><p>Return the mantissa and exponent of <em>x</em> as the pair <code>(m, e)</code>.  <em>m</em> is a float
 and <em>e</em> is an integer such that <code>x == m * 2**e</code> exactly. If <em>x</em> is zero,
-returns <code>(0.0, 0)</code>, otherwise <code>0.5 &lt;= abs(m) &lt; 1</code>.  This is used to "pick
-apart" the internal representation of a float in a portable way.</p>
+returns <code>(0.0, 0)</code>, otherwise <code>0.5 &lt;= abs(m) &lt; 1</code>.  This is used to “pick
+apart” the internal representation of a float in a portable way.</p>
 <p>Note that <a class="reference internal" href="math.html#py:function:math.frexp"><code class="xref py function docutils literal">frexp</code></a> has a different call/return pattern
 than its C equivalents: it takes a single argument and return a pair of
-values, rather than returning its second return value through an 'output
-parameter' (there is no such thing in Python).</p>
+values, rather than returning its second return value through an ‘output
+parameter’ (there is no such thing in Python).</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1144,7 +1144,7 @@ significant bit of <em>x</em>, such that the first float bigger than <em>x</em>
 is <code>x + ulp(x)</code>.</p>
 </li>
 </ul>
-<p>ULP stands for "Unit in the Last Place".</p>
+<p>ULP stands for “Unit in the Last Place”.</p>
 <p>See also <a class="reference internal" href="math.html#py:function:math.nextafter"><code class="xref py function docutils literal">math.nextafter</code></a> and <a class="reference internal" href="sys.html#py:data:sys.float_info"><code class="xref py data docutils literal">sys.float_info.epsilon</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -1269,7 +1269,7 @@ must have the same dimension.</p>
   <dt id="py:function:math.fsum"><code class="sig-name">fsum(iterable)</code></dt>
   <dd><p>Return an accurate floating-point sum of values in the iterable.  Avoids
 loss of precision by tracking multiple intermediate partial sums.</p>
-<p>The algorithm's accuracy depends on IEEE-754 arithmetic guarantees and the
+<p>The algorithm’s accuracy depends on IEEE-754 arithmetic guarantees and the
 typical case where the rounding mode is half-even.  On some non-Windows
 builds, the underlying C library uses extended precision addition and may
 occasionally double-round an intermediate sum causing it to be off in its
@@ -1293,7 +1293,7 @@ dimensional case was supported.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>Improved the algorithm's accuracy so that the maximum error is
+<p>Improved the algorithm’s accuracy so that the maximum error is
 under 1 ulp (unit in the last place).  More typically, the result
 is almost always correctly rounded to within 1/2 ulp.</p>
 </div>
@@ -1473,8 +1473,8 @@ function at <em>x</em>.</p>
 <dl class="py data">
   <dt id="py:data:math.tau"><code class="sig-name">tau</code></dt>
   <dd><p>The mathematical constant <em>τ</em> = 6.283185…, to available precision.
-Tau is a circle constant equal to 2<em>π</em>, the ratio of a circle's circumference to
-its radius. To learn more about Tau, check out Vi Hart's video <a href="https://vimeo.com/147792667">Pi is (still)
+Tau is a circle constant equal to 2<em>π</em>, the ratio of a circle’s circumference to
+its radius. To learn more about Tau, check out Vi Hart’s video <a href="https://vimeo.com/147792667">Pi is (still)
 Wrong</a>, and start celebrating
 <a href="https://tauday.com/">Tau day</a> by eating twice as much pie!</p>
 <div class="versionadded">
@@ -1493,7 +1493,7 @@ Wrong</a>, and start celebrating
 </dl>
 <dl class="py data">
   <dt id="py:data:math.nan"><code class="sig-name">nan</code></dt>
-  <dd><p>A floating-point "not a number" (NaN) value. Equivalent to the output of
+  <dd><p>A floating-point “not a number” (NaN) value. Equivalent to the output of
 <code>float('nan')</code>. Due to the requirements of the <a href="https://en.wikipedia.org/wiki/IEEE_754">IEEE-754 standard</a>, <code>math.nan</code> and <code>float('nan')</code> are
 not considered to equal to any other numeric value, including themselves. To check
 whether a number is a NaN, use the <a class="reference internal" href="math.html#py:function:math.isnan"><code class="xref py function docutils literal">isnan</code></a> function to test

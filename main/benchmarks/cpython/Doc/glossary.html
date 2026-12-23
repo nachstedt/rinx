@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -112,12 +112,12 @@
       
       <h1 id="glossary">Glossary</h1>
 <dl class="glossary">
-  <dt id="term-``&gt;&gt;&gt;``">``&gt;&gt;&gt;``</dt>
+  <dt id="term-0"><code>&gt;&gt;&gt;</code></dt>
   <dd><p>The default Python prompt of the <a class="reference internal" href="glossary.html#term-interactive"><span class="xref std std-term">interactive</span></a> shell.  Often
 seen for code examples which can be executed interactively in the
 interpreter.</p>
 </dd>
-  <dt id="term-``...``">``...``</dt>
+  <dt id="term-..."><code>...</code></dt>
   <dd><p>Can refer to:</p>
 <ul>
 <li><p>The default Python prompt of the <a class="reference internal" href="glossary.html#term-interactive"><span class="xref std std-term">interactive</span></a> shell when entering the
@@ -137,7 +137,7 @@ quotes), or after specifying a decorator.</p>
 providing a way to define interfaces when other techniques like
 <a class="reference internal" href="library/functions.html#py:function:hasattr"><code class="xref py function docutils literal">hasattr</code></a> would be clumsy or subtly wrong (for example with
 <a href="reference/datamodel.html#special-lookup">magic methods</a>).  ABCs introduce virtual
-subclasses, which are classes that don't inherit from a class but are
+subclasses, which are classes that don’t inherit from a class but are
 still recognized by <a class="reference internal" href="library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> and <a class="reference internal" href="library/functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a>; see the
 <a class="reference internal" href="library/abc.html#py:module:abc" title="abc: Abstract base classes according to :pep:`3119`."><code class="xref py module docutils literal">abc</code></a> module documentation.  Python comes with many built-in ABCs for
 data structures (in the <a class="reference internal" href="library/collections.abc.html#py:module:collections.abc" title="collections.abc: Abstract base classes for containers"><code class="xref py module docutils literal">collections.abc</code></a> module), numbers (in the
@@ -205,7 +205,7 @@ that it contains :keyword:`yield` expressions for producing a series of
 values usable in an :keyword:`async for` loop.</p>
 <p>Usually refers to an asynchronous generator function, but may refer to an
 <em>asynchronous generator iterator</em> in some contexts.  In cases where the
-intended meaning isn't clear, using the full terms avoids ambiguity.</p>
+intended meaning isn’t clear, using the full terms avoids ambiguity.</p>
 <p>An asynchronous generator function may contain :keyword:`await`
 expressions as well as :keyword:`async for`, and :keyword:`async with`
 statements.</p>
@@ -231,7 +231,7 @@ Must return an <a class="reference internal" href="glossary.html#term-asynchrono
   <dd><p>An object that implements the <a class="reference internal" href="reference/datamodel.html#py:method:object.__aiter__"><code class="xref py method docutils literal">__aiter__</code></a> and <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a>
 methods.  <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a> must return an <a class="reference internal" href="glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> object.
 :keyword:`async for` resolves the awaitables returned by an asynchronous
-iterator's <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a> method until it raises a
+iterator’s <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a> method until it raises a
 <a class="reference internal" href="library/exceptions.html#py:exception:StopAsyncIteration"><code class="xref py exception docutils literal">StopAsyncIteration</code></a> exception.  Introduced by <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
   <dt id="term-attached-thread-state">attached thread state</dt>
@@ -246,7 +246,7 @@ explicitly by the user through the C API, or implicitly by the runtime,
 including during blocking C calls and by the bytecode interpreter in between
 calls.</p>
 <p>On most builds of Python, having an attached thread state implies that the
-caller holds the <a class="reference internal" href="glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> for the current interpreter, so only
+caller holds the <a class="reference internal" href="glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> for the current interpreter, so only
 one OS thread can have an attached thread state at a given moment. In
 <a class="reference internal" href="glossary.html#term-free-threading"><span class="xref std std-term">free-threaded</span></a> builds of Python, threads can concurrently
 hold an attached thread state, allowing for true parallelism of the bytecode
@@ -268,8 +268,8 @@ and would instead need to be retrieved with <a class="reference internal" href="
 a <a class="reference internal" href="glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a> or an object with an <a class="reference internal" href="reference/datamodel.html#py:method:object.__await__"><code class="xref py method docutils literal">__await__</code></a> method.
 See also <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
-  <dt id="term-bdfl">BDFL</dt>
-  <dd><p>Benevolent Dictator For Life, a.k.a. <a href="https://gvanrossum.github.io/">Guido van Rossum</a>, Python's creator.</p>
+  <dt id="term-BDFL">BDFL</dt>
+  <dd><p>Benevolent Dictator For Life, a.k.a. <a href="https://gvanrossum.github.io/">Guido van Rossum</a>, Python’s creator.</p>
 </dd>
   <dt id="term-binary-file">binary file</dt>
   <dd><p>A <a class="reference internal" href="glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> able to read and write
@@ -282,7 +282,7 @@ Examples of binary files are files opened in binary mode (<code>'rb'</code>,
 <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects.</p>
 </dd>
   <dt id="term-borrowed-reference">borrowed reference</dt>
-  <dd><p>In Python's C API, a borrowed reference is a reference to an object,
+  <dd><p>In Python’s C API, a borrowed reference is a reference to an object,
 where the code using the object does not own the reference.
 It becomes a dangling
 pointer if the object is destroyed. For example, a garbage collection can
@@ -301,11 +301,11 @@ common <a class="reference internal" href="library/stdtypes.html#py:class:memory
 be used for various operations that work with binary data; these include
 compression, saving to a binary file, and sending over a socket.</p>
 <p>Some operations need the binary data to be mutable.  The documentation
-often refers to these as "read-write bytes-like objects".  Example
+often refers to these as “read-write bytes-like objects”.  Example
 mutable buffer objects include <a class="reference internal" href="library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> and a
 <a class="reference internal" href="library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a> of a <a class="reference internal" href="library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.
 Other operations require the binary data to be stored in
-immutable objects ("read-only bytes-like objects"); examples
+immutable objects (“read-only bytes-like objects”); examples
 of these include <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> and a <a class="reference internal" href="library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a>
 of a <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 </dd>
@@ -314,7 +314,7 @@ of a <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><
 of a Python program in the CPython interpreter.  The bytecode is also
 cached in <code>.pyc</code> files so that executing the same file is
 faster the second time (recompilation from source to bytecode can be
-avoided).  This "intermediate language" is said to run on a
+avoided).  This “intermediate language” is said to run on a
 <a class="reference internal" href="glossary.html#term-virtual-machine"><span class="xref std std-term">virtual machine</span></a> that executes the machine code corresponding to
 each bytecode. Do note that bytecodes are not expected to work between
 different Python virtual machines, nor to be stable between Python
@@ -373,8 +373,8 @@ engineering.  Python has built-in support for complex numbers, which are
 written with this latter notation; the imaginary part is written with a
 <code>j</code> suffix, e.g., <code>3+1j</code>.  To get access to complex equivalents of the
 <a class="reference internal" href="library/math.html#py:module:math" title="math: Mathematical functions (sin() etc.)."><code class="xref py module docutils literal">math</code></a> module, use <a class="reference internal" href="library/cmath.html#py:module:cmath" title="cmath: Mathematical functions for complex numbers."><code class="xref py module docutils literal">cmath</code></a>.  Use of complex numbers is a fairly
-advanced mathematical feature.  If you're not aware of a need for them,
-it's almost certain you can safely ignore them.</p>
+advanced mathematical feature.  If you’re not aware of a need for them,
+it’s almost certain you can safely ignore them.</p>
 </dd>
   <dt id="term-context">context</dt>
   <dd><p>This term has different meanings depending on where and how it is used.
@@ -433,9 +433,9 @@ and may contain :keyword:`await`, :keyword:`async for`, and
 :keyword:`async with` keywords.  These were introduced
 by <span class="target" id="index-19"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
-  <dt id="term-cpython">CPython</dt>
+  <dt id="term-CPython">CPython</dt>
   <dd><p>The canonical implementation of the Python programming language, as
-distributed on <a href="https://www.python.org">python.org</a>.  The term "CPython"
+distributed on <a href="https://www.python.org">python.org</a>.  The term “CPython”
 is used when necessary to distinguish this implementation from others
 such as Jython or IronPython.</p>
 </dd>
@@ -482,7 +482,7 @@ descriptor method gets called.  Understanding descriptors is a key to a
 deep understanding of Python because they are the basis for many features
 including functions, methods, properties, class methods, static methods,
 and reference to super classes.</p>
-<p>For more information about descriptors' methods, see <a href="reference/datamodel.html#descriptors">Implementing Descriptors</a>
+<p>For more information about descriptors’ methods, see <a href="reference/datamodel.html#descriptors">Implementing Descriptors</a>
 or the <a href="howto/descriptor.html#descriptorhowto">Descriptor How To Guide</a>.</p>
 </dd>
   <dt id="term-dictionary">dictionary</dt>
@@ -514,27 +514,27 @@ introspection, it is the canonical place for documentation of the
 object.</p>
 </dd>
   <dt id="term-duck-typing">duck-typing</dt>
-  <dd><p>A programming style which does not look at an object's type to determine
+  <dd><p>A programming style which does not look at an object’s type to determine
 if it has the right interface; instead, the method or attribute is simply
-called or used ("If it looks like a duck and quacks like a duck, it
-must be a duck.")  By emphasizing interfaces rather than specific types,
+called or used (“If it looks like a duck and quacks like a duck, it
+must be a duck.”)  By emphasizing interfaces rather than specific types,
 well-designed code improves its flexibility by allowing polymorphic
 substitution.  Duck-typing avoids tests using <a href="#" class="broken-link"><code class="xref py function docutils literal">type</code></a> or
 <a class="reference internal" href="library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a>.  (Note, however, that duck-typing can be complemented
 with <a class="reference internal" href="glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base classes</span></a>.)  Instead, it
-typically employs <a class="reference internal" href="library/functions.html#py:function:hasattr"><code class="xref py function docutils literal">hasattr</code></a> tests or <a class="reference internal" href="glossary.html#term-eafp"><span class="xref std std-term">EAFP</span></a> programming.</p>
+typically employs <a class="reference internal" href="library/functions.html#py:function:hasattr"><code class="xref py function docutils literal">hasattr</code></a> tests or <a class="reference internal" href="glossary.html#term-EAFP"><span class="xref std std-term">EAFP</span></a> programming.</p>
 </dd>
   <dt id="term-dunder">dunder</dt>
-  <dd><p>An informal short-hand for "double underscore", used when talking about a
+  <dd><p>An informal short-hand for “double underscore”, used when talking about a
 <a class="reference internal" href="glossary.html#term-special-method"><span class="xref std std-term">special method</span></a>. For example, <code>__init__</code> is often pronounced
-"dunder init".</p>
+“dunder init”.</p>
 </dd>
-  <dt id="term-eafp">EAFP</dt>
+  <dt id="term-EAFP">EAFP</dt>
   <dd><p>Easier to ask for forgiveness than permission.  This common Python coding
 style assumes the existence of valid keys or attributes and catches
 exceptions if the assumption proves false.  This clean and fast style is
 characterized by the presence of many :keyword:`try` and :keyword:`except`
-statements.  The technique contrasts with the <a class="reference internal" href="glossary.html#term-lbyl"><span class="xref std std-term">LBYL</span></a> style
+statements.  The technique contrasts with the <a class="reference internal" href="glossary.html#term-LBYL"><span class="xref std std-term">LBYL</span></a> style
 common to many other languages such as C.</p>
 </dd>
   <dt id="term-evaluate-function">evaluate function</dt>
@@ -552,13 +552,13 @@ as expressions, such as :keyword:`while`.  Assignments are also statements,
 not expressions.</p>
 </dd>
   <dt id="term-extension-module">extension module</dt>
-  <dd><p>A module written in C or C++, using Python's C API to interact with the
+  <dd><p>A module written in C or C++, using Python’s C API to interact with the
 core and with user code.</p>
 </dd>
   <dt id="term-f-string">f-string</dt>
   <dt id="term-f-strings">f-strings</dt>
   <dd><p>String literals prefixed with <code>f</code> or <code>F</code> are commonly called
-"f-strings" which is short for
+“f-strings” which is short for
 <a href="reference/lexical_analysis.html#f-strings">formatted string literals</a>.  See also <span class="target" id="index-20"></span><a class="pep reference external" href="https://peps.python.org/pep-0498/"><strong>PEP 498</strong></a>.</p>
 </dd>
   <dt id="term-file-object">file object</dt>
@@ -614,7 +614,7 @@ the <a class="reference internal" href="glossary.html#term-global-interpreter-lo
 execute Python bytecode at a time.  See <span class="target" id="index-22"></span><a class="pep reference external" href="https://peps.python.org/pep-0703/"><strong>PEP 703</strong></a>.</p>
 </dd>
   <dt id="term-free-variable">free variable</dt>
-  <dd><p>Formally, as defined in the <a href="reference/executionmodel.html#bind_names">language execution model</a>, a free
+  <dd><p>Formally, as defined in the <a href="reference/executionmodel.html#bind-names">language execution model</a>, a free
 variable is any variable used in a namespace which is not a local variable in that
 namespace. See <a class="reference internal" href="glossary.html#term-closure-variable"><span class="xref std std-term">closure variable</span></a> for an example.
 Pragmatically, due to the name of the <a class="reference internal" href="reference/datamodel.html#py:attribute:codeobject.co_freevars"><code class="xref py attribute docutils literal">codeobject.co_freevars</code></a> attribute,
@@ -668,7 +668,7 @@ for producing a series of values usable in a for-loop or that can be
 retrieved one at a time with the <a class="reference internal" href="library/functions.html#py:function:next"><code class="xref py function docutils literal">next</code></a> function.</p>
 <p>Usually refers to a generator function, but may refer to a
 <em>generator iterator</em> in some contexts.  In cases where the intended
-meaning isn't clear, using the full terms avoids ambiguity.</p>
+meaning isn’t clear, using the full terms avoids ambiguity.</p>
 </dd>
   <dt id="term-generator-iterator">generator iterator</dt>
   <dd><p>An object created by a <a class="reference internal" href="glossary.html#term-generator"><span class="xref std std-term">generator</span></a> function.</p>
@@ -704,11 +704,11 @@ determined by the dispatch algorithm.</p>
 <p>For more details, see <a href="library/stdtypes.html#types-genericalias">generic alias types</a>,
 <span class="target" id="index-25"></span><a class="pep reference external" href="https://peps.python.org/pep-0483/"><strong>PEP 483</strong></a>, <span class="target" id="index-26"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>, <span class="target" id="index-27"></span><a class="pep reference external" href="https://peps.python.org/pep-0585/"><strong>PEP 585</strong></a>, and the <a class="reference internal" href="library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> module.</p>
 </dd>
-  <dt id="term-gil">GIL</dt>
+  <dt id="term-GIL">GIL</dt>
   <dd><p>See <a class="reference internal" href="glossary.html#term-global-interpreter-lock"><span class="xref std std-term">global interpreter lock</span></a>.</p>
 </dd>
   <dt id="term-global-interpreter-lock">global interpreter lock</dt>
-  <dd><p>The mechanism used by the <a class="reference internal" href="glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a> interpreter to assure that
+  <dd><p>The mechanism used by the <a class="reference internal" href="glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a> interpreter to assure that
 only one thread executes Python <a class="reference internal" href="glossary.html#term-bytecode"><span class="xref std std-term">bytecode</span></a> at a time.
 This simplifies the CPython implementation by making the object model
 (including critical built-in types such as <a class="reference internal" href="library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>) implicitly
@@ -726,7 +726,7 @@ run with <a class="reference internal" href="using/cmdline.html#std:cmdoption:-X
 environment variable. This feature enables improved performance for
 multi-threaded applications and makes it easier to use multi-core CPUs
 efficiently. For more details, see <span class="target" id="index-28"></span><a class="pep reference external" href="https://peps.python.org/pep-0703/"><strong>PEP 703</strong></a>.</p>
-<p>In prior versions of Python's C API, a function might declare that it
+<p>In prior versions of Python’s C API, a function might declare that it
 requires the GIL to be held in order to use it. This refers to having an
 <a class="reference internal" href="glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
 </dd>
@@ -743,7 +743,7 @@ Hashable objects which
 compare equal must have the same hash value.</p>
 <p>Hashability makes an object usable as a dictionary key and a set member,
 because these data structures use the hash value internally.</p>
-<p>Most of Python's immutable built-in objects are hashable; mutable
+<p>Most of Python’s immutable built-in objects are hashable; mutable
 containers (such as lists or dictionaries) are not; immutable
 containers (such as tuples and frozensets) are only hashable if
 their elements are hashable.  Objects which are
@@ -751,7 +751,7 @@ instances of user-defined classes are hashable by default.  They all
 compare unequal (except with themselves), and their hash value is derived
 from their <a class="reference internal" href="library/functions.html#py:function:id"><code class="xref py function docutils literal">id</code></a>.</p>
 </dd>
-  <dt id="term-idle">IDLE</dt>
+  <dt id="term-IDLE">IDLE</dt>
   <dd><p>An Integrated Development and Learning Environment for Python.
 <a href="library/idle.html#idle">IDLE — Python editor and shell</a> is a basic editor and interpreter environment
 which ships with the standard distribution of Python.</p>
@@ -776,7 +776,7 @@ in a dictionary.</p>
   <dd><p>A list of locations (or <a class="reference internal" href="glossary.html#term-path-entry"><span class="xref std std-term">path entries</span></a>) that are
 searched by the <a class="reference internal" href="glossary.html#term-path-based-finder"><span class="xref std std-term">path based finder</span></a> for modules to import. During
 import, this list of locations usually comes from <a class="reference internal" href="library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>, but
-for subpackages it may also come from the parent package's <code>__path__</code>
+for subpackages it may also come from the parent package’s <code>__path__</code>
 attribute.</p>
 </dd>
   <dt id="term-importing">importing</dt>
@@ -791,7 +791,7 @@ Python code in another module.</p>
   <dd><p>Python has an interactive interpreter which means you can enter
 statements and expressions at the interpreter prompt, immediately
 execute them and see their results.  Just launch <code>python</code> with no
-arguments (possibly by selecting it from your computer's main
+arguments (possibly by selecting it from your computer’s main
 menu). It is a very powerful way to test out new ideas or inspect
 modules and packages (remember <code>help(x)</code>). For more on interactive
 mode, see <a href="tutorial/appendix.html#tut-interac">Interactive Mode</a>.</p>
@@ -837,7 +837,7 @@ variable to hold the iterator for the duration of the loop.  See also
 <a class="reference internal" href="glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a>, <a class="reference internal" href="glossary.html#term-sequence"><span class="xref std std-term">sequence</span></a>, and <a class="reference internal" href="glossary.html#term-generator"><span class="xref std std-term">generator</span></a>.</p>
 </dd>
   <dt id="term-iterator">iterator</dt>
-  <dd><p>An object representing a stream of data.  Repeated calls to the iterator's
+  <dd><p>An object representing a stream of data.  Repeated calls to the iterator’s
 <a class="reference internal" href="library/stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> method (or passing it to the built-in function
 <a class="reference internal" href="library/functions.html#py:function:next"><code class="xref py function docutils literal">next</code></a>) return successive items in the stream.  When no more data
 are available a <a class="reference internal" href="library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception is raised instead.  At this
@@ -887,13 +887,13 @@ sorts.  Alternatively, a key function can be built from a
 which is evaluated when the function is called.  The syntax to create
 a lambda function is <code>lambda [parameters]: expression</code></p>
 </dd>
-  <dt id="term-lbyl">LBYL</dt>
+  <dt id="term-LBYL">LBYL</dt>
   <dd><p>Look before you leap.  This coding style explicitly tests for
 pre-conditions before making calls or lookups.  This style contrasts with
-the <a class="reference internal" href="glossary.html#term-eafp"><span class="xref std std-term">EAFP</span></a> approach and is characterized by the presence of many
+the <a class="reference internal" href="glossary.html#term-EAFP"><span class="xref std std-term">EAFP</span></a> approach and is characterized by the presence of many
 :keyword:`if` statements.</p>
 <p>In a multi-threaded environment, the LBYL approach can risk introducing a
-race condition between "the looking" and "the leaping".  For example, the
+race condition between “the looking” and “the leaping”.  For example, the
 code, <code>if key in mapping: return mapping[key]</code> can fail if another
 thread removes <em>key</em> from <em>mapping</em> after the test, but before the lookup.
 This issue can be solved with locks or by using the EAFP approach.</p>
@@ -975,7 +975,7 @@ See <a class="reference internal" href="glossary.html#term-function"><span class
 </dd>
   <dt id="term-method-resolution-order">method resolution order</dt>
   <dd><p>Method Resolution Order is the order in which base classes are searched
-for a member during lookup. See <a href="howto/mro.html#python_2.3_mro">The Python 2.3 Method Resolution Order</a> for details of the
+for a member during lookup. See <a href="howto/mro.html#python-2-3-mro">The Python 2.3 Method Resolution Order</a> for details of the
 algorithm used by the Python interpreter since the 2.3 release.</p>
 </dd>
   <dt id="term-module">module</dt>
@@ -989,7 +989,7 @@ into Python by the process of <a class="reference internal" href="glossary.html#
 module. An instance of <a class="reference internal" href="library/importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">importlib.machinery.ModuleSpec</code></a>.</p>
 <p>See also <a href="reference/import.html#module-specs">Module specs</a>.</p>
 </dd>
-  <dt id="term-mro">MRO</dt>
+  <dt id="term-MRO">MRO</dt>
   <dd><p>See <a class="reference internal" href="glossary.html#term-method-resolution-order"><span class="xref std std-term">method resolution order</span></a>.</p>
 </dd>
   <dt id="term-mutable">mutable</dt>
@@ -997,7 +997,7 @@ module. An instance of <a class="reference internal" href="library/importlib.htm
 also <a class="reference internal" href="glossary.html#term-immutable"><span class="xref std std-term">immutable</span></a>.</p>
 </dd>
   <dt id="term-named-tuple">named tuple</dt>
-  <dd><p>The term "named tuple" applies to any type or class that inherits from
+  <dd><p>The term “named tuple” applies to any type or class that inherits from
 tuple and whose indexable elements are also accessible using named
 attributes.  The type or class may have other features as well.</p>
 <p>Several built-in types are named tuples, including the values returned
@@ -1055,7 +1055,7 @@ scopes.</p>
 </dd>
   <dt id="term-new-style-class">new-style class</dt>
   <dd><p>Old name for the flavor of classes now used for all class objects.  In
-earlier Python versions, only new-style classes could use Python's newer,
+earlier Python versions, only new-style classes could use Python’s newer,
 versatile features like <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__slots__</code></a>, descriptors,
 properties, <a class="reference internal" href="reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a>, class methods, and static
 methods.</p>
@@ -1076,7 +1076,7 @@ and nonlocal variable names are restricted to optimized scopes.</p>
 </dd>
   <dt id="term-optional-module">optional module</dt>
   <dd><p>An <a class="reference internal" href="glossary.html#term-extension-module"><span class="xref std std-term">extension module</span></a> that is part of the <a class="reference internal" href="glossary.html#term-standard-library"><span class="xref std std-term">standard library</span></a>,
-but may be absent in some builds of <a class="reference internal" href="glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a>,
+but may be absent in some builds of <a class="reference internal" href="glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a>,
 usually due to missing third-party libraries or because the module
 is not available for a given platform.</p>
 <p>See <a href="using/configure.html#optional-module-requirements">Requirements for optional modules</a> for a list of optional modules
@@ -1100,7 +1100,7 @@ and <em>bar</em> in the following:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">foo</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">bar</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">None</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span> <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 </li>
 </ul>
-<a id="positional-only_parameter"></a>
+<a id="positional-only-parameter"></a>
 <ul>
 <li><p>:dfn:`positional-only`: specifies an argument that can be supplied only
 by position. Positional-only parameters can be defined by including a
@@ -1110,7 +1110,7 @@ them, for example <em>posonly1</em> and <em>posonly2</em> in the following:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">posonly1</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">posonly2</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-storage hl-modifier hl-positional-args-only hl-python">/</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">positional_or_keyword</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span> <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 </li>
 </ul>
-<a id="keyword-only_parameter"></a>
+<a id="keyword-only-parameter"></a>
 <ul>
 <li><p>:dfn:`keyword-only`: specifies an argument that can be supplied only
 by keyword.  Keyword-only parameters can be defined by including a
@@ -1171,7 +1171,7 @@ the <a class="reference internal" href="library/os.html#py:class:os.PathLike"><c
 <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> result instead, respectively. Introduced
 by <span class="target" id="index-33"></span><a class="pep reference external" href="https://peps.python.org/pep-0519/"><strong>PEP 519</strong></a>.</p>
 </dd>
-  <dt id="term-pep">PEP</dt>
+  <dt id="term-PEP">PEP</dt>
   <dd><p>Python Enhancement Proposal. A PEP is a design document
 providing information to the Python community, or describing a new
 feature for Python or its processes or environment. PEPs should
@@ -1191,9 +1191,9 @@ that contribute to a namespace package, as defined in <span class="target" id="i
   <dt id="term-positional-argument">positional argument</dt>
   <dd><p>See <a class="reference internal" href="glossary.html#term-argument"><span class="xref std std-term">argument</span></a>.</p>
 </dd>
-  <dt id="term-provisional-api">provisional API</dt>
+  <dt id="term-provisional-API">provisional API</dt>
   <dd><p>A provisional API is one which has been deliberately excluded from
-the standard library's backwards compatibility guarantees.  While major
+the standard library’s backwards compatibility guarantees.  While major
 changes to such interfaces are not expected, as long as they are marked
 provisional, backwards incompatible changes (up to and including removal
 of the interface) may occur if deemed necessary by core developers.  Such
@@ -1201,26 +1201,26 @@ changes will not be made gratuitously – they will occur only if serious
 fundamental flaws are uncovered that were missed prior to the inclusion
 of the API.</p>
 <p>Even for provisional APIs, backwards incompatible changes are seen as
-a "solution of last resort" - every attempt will still be made to find
+a “solution of last resort” - every attempt will still be made to find
 a backwards compatible resolution to any identified problems.</p>
 <p>This process allows the standard library to continue to evolve over
 time, without locking in problematic design errors for extended periods
 of time.  See <span class="target" id="index-36"></span><a class="pep reference external" href="https://peps.python.org/pep-0411/"><strong>PEP 411</strong></a> for more details.</p>
 </dd>
   <dt id="term-provisional-package">provisional package</dt>
-  <dd><p>See <a class="reference internal" href="glossary.html#term-provisional-api"><span class="xref std std-term">provisional API</span></a>.</p>
+  <dd><p>See <a class="reference internal" href="glossary.html#term-provisional-API"><span class="xref std std-term">provisional API</span></a>.</p>
 </dd>
-  <dt id="term-python-3000">Python 3000</dt>
+  <dt id="term-Python-3000">Python 3000</dt>
   <dd><p>Nickname for the Python 3.x release line (coined long ago when the
 release of version 3 was something in the distant future.)  This is also
-abbreviated "Py3k".</p>
+abbreviated “Py3k”.</p>
 </dd>
-  <dt id="term-pythonic">Pythonic</dt>
+  <dt id="term-Pythonic">Pythonic</dt>
   <dd><p>An idea or piece of code which closely follows the most common idioms
 of the Python language, rather than implementing code using concepts
 common to other languages.  For example, a common idiom in Python is
 to loop over all elements of an iterable using a :keyword:`for`
-statement.  Many other languages don't have this type of construct, so
+statement.  Many other languages don’t have this type of construct, so
 people unfamiliar with Python sometimes use a numerical counter instead:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">i</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">len</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">food</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
@@ -1231,10 +1231,10 @@ people unfamiliar with Python sometimes use a numerical counter instead:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">piece</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </dd>
   <dt id="term-qualified-name">qualified name</dt>
-  <dd><p>A dotted name showing the "path" from a module's global scope to a
+  <dd><p>A dotted name showing the “path” from a module’s global scope to a
 class, function or method defined in that module, as defined in
 <span class="target" id="index-37"></span><a class="pep reference external" href="https://peps.python.org/pep-3155/"><strong>PEP 3155</strong></a>.  For top-level functions and classes, the qualified name
-is the same as the object's name:</p>
+is the same as the object’s name:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">C</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">D</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1261,10 +1261,10 @@ object drops to zero, it is deallocated.  Some objects are
 <a class="reference internal" href="glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a> and have reference counts that are never modified, and
 therefore the objects are never deallocated.  Reference counting is
 generally not visible to Python code, but it is a key element of the
-<a class="reference internal" href="glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a> implementation.  Programmers can call the
+<a class="reference internal" href="glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a> implementation.  Programmers can call the
 <a class="reference internal" href="library/sys.html#py:function:sys.getrefcount"><code class="xref py function docutils literal">sys.getrefcount</code></a> function to return the
 reference count for a particular object.</p>
-<p>In <a class="reference internal" href="glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a>, reference counts are not considered to be stable
+<p>In <a class="reference internal" href="glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a>, reference counts are not considered to be stable
 or well-defined values; the number of references to an object, and how
 that number is affected by Python code, may be different between
 versions.</p>
@@ -1274,8 +1274,8 @@ versions.</p>
 <code>__init__.py</code> file.</p>
 <p>See also <a class="reference internal" href="glossary.html#term-namespace-package"><span class="xref std std-term">namespace package</span></a>.</p>
 </dd>
-  <dt id="term-repl">REPL</dt>
-  <dd><p>An acronym for the "read–eval–print loop", another name for the
+  <dt id="term-REPL">REPL</dt>
+  <dd><p>An acronym for the “read–eval–print loop”, another name for the
 <a class="reference internal" href="glossary.html#term-interactive"><span class="xref std std-term">interactive</span></a> interpreter shell.</p>
 </dd>
   <dt id="term-__slots__">__slots__</dt>
@@ -1346,7 +1346,7 @@ other criteria.  Documentation can be found at <a href="library/index.html#libra
 standard library module names.</p>
 </dd>
   <dt id="term-statement">statement</dt>
-  <dd><p>A statement is part of a suite (a "block" of code).  A statement is either
+  <dd><p>A statement is part of a suite (a “block” of code).  A statement is either
 an <a class="reference internal" href="glossary.html#term-expression"><span class="xref std std-term">expression</span></a> or one of several constructs with a keyword, such
 as :keyword:`if`, :keyword:`while` or :keyword:`for`.</p>
 </dd>
@@ -1359,7 +1359,7 @@ and the <a class="reference internal" href="library/typing.html#py:module:typing
   <dd><p>An abbreviation of <a class="reference internal" href="glossary.html#term-standard-library"><span class="xref std std-term">standard library</span></a>.</p>
 </dd>
   <dt id="term-strong-reference">strong reference</dt>
-  <dd><p>In Python's C API, a strong reference is a reference to an object
+  <dd><p>In Python’s C API, a strong reference is a reference to an object
 which is owned by the code holding the reference.  The strong
 reference is taken by calling <a class="reference internal" href="c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> when the
 reference is created and released with <a class="reference internal" href="c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a>
@@ -1373,18 +1373,18 @@ avoid leaking one reference.</p>
   <dt id="term-t-string">t-string</dt>
   <dt id="term-t-strings">t-strings</dt>
   <dd><p>String literals prefixed with <code>t</code> or <code>T</code> are commonly called
-"t-strings" which is short for
+“t-strings” which is short for
 <a href="reference/lexical_analysis.html#t-strings">template string literals</a>.</p>
 </dd>
   <dt id="term-text-encoding">text encoding</dt>
   <dd><p>A string in Python is a sequence of Unicode code points (in range
 <code>U+0000</code>–<code>U+10FFFF</code>). To store or transfer a string, it needs to be
 serialized as a sequence of bytes.</p>
-<p>Serializing a string into a sequence of bytes is known as "encoding", and
-recreating the string from the sequence of bytes is known as "decoding".</p>
+<p>Serializing a string into a sequence of bytes is known as “encoding”, and
+recreating the string from the sequence of bytes is known as “decoding”.</p>
 <p>There are a variety of different text serialization
 <a href="library/codecs.html#standard-encodings">codecs</a>, which are collectively referred to as
-"text encodings".</p>
+“text encodings”.</p>
 </dd>
   <dt id="term-text-file">text file</dt>
   <dd><p>A <a class="reference internal" href="glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> able to read and write <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects.
@@ -1397,14 +1397,14 @@ Examples of text files are files opened in text mode (<code>'r'</code> or <code>
 <a class="reference internal" href="glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a>.</p>
 </dd>
   <dt id="term-thread-state">thread state</dt>
-  <dd><p>The information used by the <a class="reference internal" href="glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a> runtime to run in an OS thread.
+  <dd><p>The information used by the <a class="reference internal" href="glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a> runtime to run in an OS thread.
 For example, this includes the current exception, if any, and the
 state of the bytecode interpreter.</p>
 <p>Each thread state is bound to a single OS thread, but threads may have
 many thread states available.  At most, one of them may be
 <a class="reference internal" href="glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a> at once.</p>
 <p>An <a class="reference internal" href="glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> is required to call most
-of Python's C API, unless a function explicitly documents otherwise.
+of Python’s C API, unless a function explicitly documents otherwise.
 The bytecode interpreter only runs under an attached thread state.</p>
 <p>Each thread state belongs to a single interpreter, but each interpreter
 may have many thread states, including multiple for the same OS thread.
@@ -1419,13 +1419,13 @@ information.</p>
 <a href="reference/lexical_analysis.html#lexical">lexical analyzer</a> (also called the <em>tokenizer</em>).
 Names, numbers, strings, operators,
 newlines and similar are represented by tokens.</p>
-<p>The <a class="reference internal" href="library/tokenize.html#py:module:tokenize" title="tokenize: Lexical scanner for Python source code."><code class="xref py module docutils literal">tokenize</code></a> module exposes Python's lexical analyzer.
+<p>The <a class="reference internal" href="library/tokenize.html#py:module:tokenize" title="tokenize: Lexical scanner for Python source code."><code class="xref py module docutils literal">tokenize</code></a> module exposes Python’s lexical analyzer.
 The <a class="reference internal" href="library/token.html#py:module:token" title="token: Constants representing terminal nodes of the parse tree."><code class="xref py module docutils literal">token</code></a> module contains information on the various types
 of tokens.</p>
 </dd>
   <dt id="term-triple-quoted-string">triple-quoted string</dt>
   <dd><p>A string which is bound by three instances of either a quotation mark
-(") or an apostrophe (').  While they don't provide any functionality
+(”) or an apostrophe (‘).  While they don’t provide any functionality
 not available with single-quoted strings, they are useful for a number
 of reasons.  They allow you to include unescaped single and double
 quotes within a string and they can span multiple lines without the
@@ -1434,7 +1434,7 @@ writing docstrings.</p>
 </dd>
   <dt id="term-type">type</dt>
   <dd><p>The type of a Python object determines what kind of object it is; every
-object has a type.  An object's type is accessible as its
+object has a type.  An object’s type is accessible as its
 <a class="reference internal" href="reference/datamodel.html#py:attribute:object.__class__"><code class="xref py attribute docutils literal">__class__</code></a> attribute or can be retrieved with
 <code>type(obj)</code>.</p>
 </dd>
@@ -1497,17 +1497,17 @@ running on the same system.</p>
 <p>See also <a class="reference internal" href="library/venv.html#py:module:venv" title="venv: Creation of virtual environments."><code class="xref py module docutils literal">venv</code></a>.</p>
 </dd>
   <dt id="term-virtual-machine">virtual machine</dt>
-  <dd><p>A computer defined entirely in software.  Python's virtual machine
+  <dd><p>A computer defined entirely in software.  Python’s virtual machine
 executes the <a class="reference internal" href="glossary.html#term-bytecode"><span class="xref std std-term">bytecode</span></a> emitted by the bytecode compiler.</p>
 </dd>
   <dt id="term-walrus-operator">walrus operator</dt>
   <dd><p>A light-hearted way to refer to the <a href="reference/expressions.html#assignment-expressions">assignment expression</a> operator <code>:=</code> because it looks a bit like a
 walrus if you turn your head.</p>
 </dd>
-  <dt id="term-zen-of-python">Zen of Python</dt>
+  <dt id="term-Zen-of-Python">Zen of Python</dt>
   <dd><p>Listing of Python design principles and philosophies that are helpful in
 understanding and using the language.  The listing can be found by typing
-"<code>import this</code>" at the interactive prompt.</p>
+“<code>import this</code>” at the interactive prompt.</p>
 </dd>
 </dl>
 

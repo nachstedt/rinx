@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -203,7 +203,7 @@ C++.</p>
 <p>This chapter mentions a number of filenames that include an encoded Python
 version number.  These filenames are represented with the version number shown
 as <code>XY</code>; in practice, <code>'X'</code> will be the major version number and <code>'Y'</code>
-will be the minor version number of the Python release you're working with.  For
+will be the minor version number of the Python release you’re working with.  For
 example, if you are using Python 2.2.1, <code>XY</code> will actually be <code>22</code>.</p>
 </div>
 <a id="win-cookbook"></a>
@@ -227,17 +227,17 @@ of how your system works.</p>
 <p>In Unix, a shared object (:file:`.so`) file contains code to be used by the
 program, and also the names of functions and data that it expects to find in the
 program.  When the file is joined to the program, all references to those
-functions and data in the file's code are changed to point to the actual
+functions and data in the file’s code are changed to point to the actual
 locations in the program where the functions and data are placed in memory.
 This is basically a link operation.</p>
 <p>In Windows, a dynamic-link library (:file:`.dll`) file has no dangling
 references.  Instead, an access to functions or data goes through a lookup
 table.  So the DLL code does not have to be fixed up at runtime to refer to the
-program's memory; instead, the code already uses the DLL's lookup table, and the
+program’s memory; instead, the code already uses the DLL’s lookup table, and the
 lookup table is modified at runtime to point to the functions and data.</p>
 <p>In Unix, there is only one type of library file (:file:`.a`) which contains code
 from several object files (:file:`.o`).  During the link step to create a shared
-object file (:file:`.so`), the linker may find that it doesn't know where an
+object file (:file:`.so`), the linker may find that it doesn’t know where an
 identifier is defined.  The linker will look for it in the object files in the
 libraries; if it finds it, it will include all the code from that object file.</p>
 <p>In Windows, there are two types of library, a static library and an import
@@ -255,9 +255,9 @@ linker for :file:`B.so` and :file:`C.so`; that would cause it to be included
 twice, so that B and C would each have their own copy.  In Windows, building
 :file:`A.dll` will also build :file:`A.lib`.  You <em>do</em> pass :file:`A.lib` to the
 linker for B and C.  :file:`A.lib` does not contain code; it just contains
-information which will be used at runtime to access A's code.</p>
+information which will be used at runtime to access A’s code.</p>
 <p>In Windows, using an import library is sort of like using <code>import spam</code>; it
-gives you access to spam's names, but does not create a separate copy.  On Unix,
+gives you access to spam’s names, but does not create a separate copy.  On Unix,
 linking with a library is more like <code>from spam import *</code>; it does create a
 separate copy.</p>
 <dl class="c macro">

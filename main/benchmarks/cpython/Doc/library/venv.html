@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -377,14 +377,14 @@
 <hr />
 <a id="venv-def"></a>
 <a id="venv-intro"></a>
-<p>The <code class="xref py module docutils literal">venv</code> module supports creating lightweight "virtual environments",
+<p>The <code class="xref py module docutils literal">venv</code> module supports creating lightweight “virtual environments”,
 each with their own independent set of Python packages installed in
 their <a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> directories.
 A virtual environment is created on top of an existing
-Python installation, known as the virtual environment's "base" Python, and by
+Python installation, known as the virtual environment’s “base” Python, and by
 default is isolated from the packages in the base environment,
 so that only those explicitly installed in the virtual environment are
-available. See <a href="sys_path_init.html#sys-path-init-virtual-environments">Virtual Environments</a> and <a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a>'s
+available. See <a href="sys_path_init.html#sys-path-init-virtual-environments">Virtual Environments</a> and <a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a>’s
 <a href="site.html#site-virtual-environments-configuration">virtual environments documentation</a>
 for more information.</p>
 <p>When used from within a virtual environment, common installation tools such as
@@ -404,7 +404,7 @@ environments, such as <code>~/.virtualenvs</code>.</p>
 <li><p>Not checked into source control systems such as Git.</p>
 </li>
 <li><p>Considered as disposable – it should be simple to delete and recreate it from
-scratch. You don't place any project code in the environment.</p>
+scratch. You don’t place any project code in the environment.</p>
 </li>
 <li><p>Not considered as movable or copyable – you just recreate the same
 environment in the target location.</p>
@@ -436,7 +436,7 @@ It also creates a :file:`bin` (or :file:`Scripts` on Windows) subdirectory
 containing a copy or symlink of the Python executable
 (as appropriate for the platform or arguments used at environment creation time).
 It also creates a :file:`lib/pythonX.Y/site-packages` subdirectory
-(on Windows, this is :file:`Lib\site-packages`).
+(on Windows, this is :file:`Lib\\site-packages`).
 If an existing directory is specified, it will be re-used.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -577,10 +577,10 @@ point to those of the base Python used to create the environment.
 It is sufficient to check
 <code>sys.prefix != sys.base_prefix</code> to determine if the current interpreter is
 running from a virtual environment.</p>
-<p>A virtual environment may be "activated" using a script in its binary directory
+<p>A virtual environment may be “activated” using a script in its binary directory
 (<code>bin</code> on POSIX; <code>Scripts</code> on Windows).
 This will prepend that directory to your :envvar:`PATH`, so that running
-<strong class="program">python</strong> will invoke the environment's Python interpreter
+<strong class="program">python</strong> will invoke the environment’s Python interpreter
 and you can run installed scripts without having to use their full path.
 The invocation of the activation script is platform-specific
 (:samp:`{&lt;venv&gt;}` must be replaced by the path to the directory
@@ -628,13 +628,13 @@ containing the virtual environment):</p>
 </td>
 <td><p>cmd.exe</p>
 </td>
-<td><p>:samp:`C:\&gt; {&lt;venv&gt;}\Scripts\activate.bat`</p>
+<td><p>:samp:`C:\\&gt; {&lt;venv&gt;}\\Scripts\\activate.bat`</p>
 </td>
 </tr>
 <tr>
 <td><p>PowerShell</p>
 </td>
-<td><p>:samp:`PS C:\&gt; {&lt;venv&gt;}\Scripts\Activate.ps1`</p>
+<td><p>:samp:`PS C:\\&gt; {&lt;venv&gt;}\\Scripts\\Activate.ps1`</p>
 </td>
 </tr>
 </tbody>
@@ -648,16 +648,16 @@ containing the virtual environment):</p>
 <p>PowerShell activation scripts installed under POSIX for PowerShell Core
 support.</p>
 </div>
-<p>You don't specifically <em>need</em> to activate a virtual environment,
-as you can just specify the full path to that environment's
+<p>You don’t specifically <em>need</em> to activate a virtual environment,
+as you can just specify the full path to that environment’s
 Python interpreter when invoking Python.
 Furthermore, all scripts installed in the environment
 should be runnable without activating it.</p>
 <p>In order to achieve this, scripts installed into virtual environments have
-a "shebang" line which points to the environment's Python interpreter,
+a “shebang” line which points to the environment’s Python interpreter,
 :samp:`#!/{&lt;path-to-venv&gt;}/bin/python`.
 This means that the script will run with that interpreter regardless of the
-value of :envvar:`PATH`. On Windows, "shebang" line processing is supported if
+value of :envvar:`PATH`. On Windows, “shebang” line processing is supported if
 you have the <a href="../using/windows.html#launcher">Python install manager</a> installed. Thus, double-clicking an installed
 script in a Windows Explorer window should run it with the correct interpreter
 without the environment needing to be activated or on the :envvar:`PATH`.</p>
@@ -670,11 +670,11 @@ whether a virtual environment is being used.</p>
   <p class="admonition-title">Warning</p>
 <p>Because scripts installed in environments should not expect the
 environment to be activated, their shebang lines contain the absolute paths
-to their environment's interpreters. Because of this, environments are
+to their environment’s interpreters. Because of this, environments are
 inherently non-portable, in the general case. You should always have a
 simple means of recreating an environment (for example, if you have a
 requirements file <code>requirements.txt</code>, you can invoke <code>pip install -r
-requirements.txt</code> using the environment's <code>pip</code> to install all of the
+requirements.txt</code> using the environment’s <code>pip</code> to install all of the
 packages needed by the environment). If for any reason you need to move the
 environment to a new location, you should recreate it at the desired
 location and delete the one at the old location. If you move an environment
@@ -771,7 +771,7 @@ hooks available for subclass customization:</p>
 <dl class="py method">
   <dt id="py:method:venv.EnvBuilder.ensure_directories"><code class="sig-name">ensure_directories(env_dir)</code></dt>
   <dd><p>Creates the environment directory and all necessary subdirectories that
-don't already exist, and returns a context object.  This context object
+don’t already exist, and returns a context object.  This context object
 is just a holder for attributes (such as paths) for use by the other
 methods.  If the <a class="reference internal" href="venv.html#py:class:venv.EnvBuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> is created with the arg
 <code>clear=True</code>, contents of the environment directory will be cleared
@@ -814,7 +814,7 @@ the virtual environment.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>The <em>venv</em>
-<a href="sysconfig.html#installation_paths">sysconfig installation scheme</a>
+<a href="sysconfig.html#installation-paths">sysconfig installation scheme</a>
 is used to construct the paths of the created directories.</p>
 </div>
 <div class="versionchanged">
@@ -888,7 +888,7 @@ name surrounded by parentheses and with a following space)</p>
 (either <code>bin</code> or <code>Scripts</code>).</p>
 </li>
 <li><p><code>__VENV_PYTHON__</code> is replaced with the absolute path of the
-environment's executable.</p>
+environment’s executable.</p>
 </li>
 </ul>
 <p>The directories are allowed to exist (for when an existing environment

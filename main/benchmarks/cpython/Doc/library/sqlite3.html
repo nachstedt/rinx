@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -129,7 +129,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="dbm.html">dbm — Interfaces to Unix &quot;databases&quot;</a>
+            <a href="dbm.html">dbm — Interfaces to Unix “databases”</a>
             
           </li>
         
@@ -367,7 +367,7 @@
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="dbm.html">&larr; dbm — Interfaces to Unix &quot;databases&quot;</a>
+        <a class="prev" href="dbm.html">&larr; dbm — Interfaces to Unix “databases”</a>
         <a class="next" href="archiving.html">Data Compression and Archiving &rarr;</a>
       </nav>
       
@@ -383,9 +383,9 @@
 <p><strong>Source code:</strong> :source:`Lib/sqlite3/`</p>
 <a id="sqlite3-intro"></a>
 <p>SQLite is a C library that provides a lightweight disk-based database that
-doesn't require a separate server process and allows accessing the database
+doesn’t require a separate server process and allows accessing the database
 using a nonstandard variant of the SQL query language. Some applications can use
-SQLite for internal data storage.  It's also possible to prototype an
+SQLite for internal data storage.  It’s also possible to prototype an
 application using SQLite and then port the code to a larger database such as
 PostgreSQL or Oracle.</p>
 <p>The <code class="xref py module docutils literal">sqlite3</code> module was written by Gerhard Häring.  It provides an SQL interface
@@ -445,7 +445,7 @@ we will need to use a database cursor.
 Call <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.cursor"><code class="xref py method docutils literal">con.cursor()</code></a> to create the <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cur</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">con</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">cursor</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Now that we've got a database connection and a cursor,
+<p>Now that we’ve got a database connection and a cursor,
 we can create a database table <code>movie</code> with columns for title,
 release year, and review score.
 For simplicity, we can just use column names in the table declaration –
@@ -467,7 +467,7 @@ and call <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Curs
 &gt;&gt;&gt; res.fetchone()
 ('movie',)</pre></div>
 <p>We can see that the table has been created,
-as the query returns a <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> containing the table's name.
+as the query returns a <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> containing the table’s name.
 If we query <code>sqlite_master</code> for a non-existent table <code>spam</code>,
 <code class="xref py method docutils literal">res.fetchone</code> will return <code>None</code>:</p>
 <div class="highlight hl-code"><pre>
@@ -500,7 +500,7 @@ and call <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Curs
 &gt;&gt;&gt; res.fetchall()
 [(8.2,), (7.5,)]</pre></div>
 <p>The result is a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> of two <code class="xref py class docutils literal">tuple</code>s, one per row,
-each containing that row's <code>score</code> value.</p>
+each containing that row’s <code>score</code> value.</p>
 <p>Now, insert three more rows by calling
 <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Cursor.executemany"><code class="xref py method docutils literal">cur.executemany(...)</code></a>:</p>
 <div class="highlight hl-code"><pre>
@@ -542,7 +542,7 @@ creating a new cursor, then querying the database:</p>
 &gt;&gt;&gt; print(f'The highest scoring Monty Python movie is {title!r}, released in {year}')
 The highest scoring Monty Python movie is 'Monty Python and the Holy Grail', released in 1975
 &gt;&gt;&gt; new_con.close()</pre></div>
-<p>You've now created an SQLite database using the <code class="xref py module docutils literal">sqlite3</code> module,
+<p>You’ve now created an SQLite database using the <code class="xref py module docutils literal">sqlite3</code> module,
 inserted data and retrieved values from it in multiple ways.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -1096,10 +1096,11 @@ Set to <code>None</code> to remove an existing SQL function.</p>
 <a href="https://sqlite.org/deterministic.html">deterministic</a>,
 which allows SQLite to perform additional optimizations.</p>
 </dd>
-<dt>.. versionchanged:: 3.8</dt>
-<dd><p>Added the <em>deterministic</em> parameter.</p>
-</dd>
 </dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
+<p>Added the <em>deterministic</em> parameter.</p>
+</div>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; import hashlib
@@ -1316,7 +1317,7 @@ by the underlying SQLite library.</p>
 <p>The first argument to the callback signifies what kind of operation is to be
 authorized. The second and third argument will be arguments or <code>None</code>
 depending on the first argument. The 4th argument is the name of the database
-("main", "temp", etc.) if applicable. The 5th argument is the name of the
+(“main”, “temp”, etc.) if applicable. The 5th argument is the name of the
 inner-most trigger or view that is responsible for the access attempt or
 <code>None</code> if this access attempt is directly from input SQL code.</p>
 <p>Please consult the SQLite documentation about the possible values for the first
@@ -1661,7 +1662,7 @@ for <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection
   <dt id="py:method:sqlite3.Connection.serialize"><code class="sig-name">serialize(*, name="main")</code></dt>
   <dd><p>Serialize a database into a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.  For an
 ordinary on-disk database file, the serialization is just a copy of the
-disk file.  For an in-memory database or a "temp" database, the
+disk file.  For an in-memory database or a “temp” database, the
 serialization is the same sequence of bytes which would be written to
 disk if that database were backed up to disk.</p>
 <dl>
@@ -1727,7 +1728,7 @@ implying that <code class="xref py module docutils literal">sqlite3</code> ensur
 Use <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.commit"><code class="xref py method docutils literal">commit</code></a> and <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.rollback"><code class="xref py method docutils literal">rollback</code></a> to close transactions.</p>
 <p>This is the recommended value of <code class="xref py attribute docutils literal">autocommit</code>.</p>
 </li>
-<li><p><code>True</code>: Use SQLite's <a href="https://www.sqlite.org/lang_transaction.html#implicit_versus_explicit_transactions">autocommit mode</a>.
+<li><p><code>True</code>: Use SQLite’s <a href="https://www.sqlite.org/lang_transaction.html#implicit_versus_explicit_transactions">autocommit mode</a>.
 <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.commit"><code class="xref py method docutils literal">commit</code></a> and <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.rollback"><code class="xref py method docutils literal">rollback</code></a> have no effect in this mode.</p>
 </li>
 <li><p><a class="reference internal" href="sqlite3.html#py:data:sqlite3.LEGACY_TRANSACTION_CONTROL"><code class="xref py data docutils literal">LEGACY_TRANSACTION_CONTROL</code></a>:
@@ -2171,7 +2172,7 @@ end).</p>
 <h3 id="prepareprotocol-objects">PrepareProtocol objects</h3>
 <dl class="py class">
   <dt id="py:class:sqlite3.PrepareProtocol"><em class="property">class</em> <code class="sig-name">PrepareProtocol</code></dt>
-  <dd><p>The PrepareProtocol type's single purpose is to act as a <span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0246/"><strong>PEP 246</strong></a> style
+  <dd><p>The PrepareProtocol type’s single purpose is to act as a <span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0246/"><strong>PEP 246</strong></a> style
 adaption protocol for objects that can <a href="sqlite3.html#sqlite3-conform">adapt themselves</a> to <a href="sqlite3.html#sqlite3-types">native SQLite types</a>.</p>
 </dd>
 </dl>
@@ -2238,7 +2239,7 @@ like numeric values out of range, and strings which are too long.
 </dl>
 <dl class="py exception">
   <dt id="py:exception:sqlite3.OperationalError"><em class="property">exception</em> <code class="sig-name">OperationalError</code></dt>
-  <dd><p>Exception raised for errors that are related to the database's operation,
+  <dd><p>Exception raised for errors that are related to the database’s operation,
 and not necessarily under the control of the programmer.
 For example, the database path is not found,
 or a transaction could not be processed.
@@ -2388,17 +2389,17 @@ and tailor them to your needs.</p>
 <li><p>An adapter for <a class="reference internal" href="datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> objects to strings in
 ISO 8601 format.</p>
 </li>
-<li><p>A converter for <a href="sqlite3.html#sqlite3-converters">declared</a> "date" types to
+<li><p>A converter for <a href="sqlite3.html#sqlite3-converters">declared</a> “date” types to
 <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a> objects.</p>
 </li>
-<li><p>A converter for declared "timestamp" types to
+<li><p>A converter for declared “timestamp” types to
 <a class="reference internal" href="datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> objects.
 Fractional parts will be truncated to 6 digits (microsecond precision).</p>
 </li>
 </ul>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The default "timestamp" converter ignores UTC offsets in the database and
+<p>The default “timestamp” converter ignores UTC offsets in the database and
 always returns a naive <a class="reference internal" href="datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> object. To preserve UTC
 offsets in timestamps, either leave converters disabled, or register an
 offset-aware converter with <a class="reference internal" href="sqlite3.html#py:function:sqlite3.register_converter"><code class="xref py function docutils literal">register_converter</code></a>.</p>
@@ -2409,7 +2410,7 @@ offset-aware converter with <a class="reference internal" href="sqlite3.html#py:
 <a id="sqlite3-cli"></a>
 <h3 id="command-line-interface">Command-line interface</h3>
 <p>The <code class="xref py module docutils literal">sqlite3</code> module can be invoked as a script,
-using the interpreter's <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> switch,
+using the interpreter’s <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> switch,
 in order to provide a simple SQLite shell.
 The argument signature is as follows:</p>
 <div class="highlight hl-code"><pre>
@@ -2433,7 +2434,7 @@ The argument signature is as follows:</p>
 <a id="sqlite3-placeholders"></a>
 <h3 id="how-to-use-placeholders-to-bind-values-in-sql-queries">How to use placeholders to bind values in SQL queries</h3>
 <p>SQL operations usually need to use values from Python variables. However,
-beware of using Python's string operations to assemble queries, as they
+beware of using Python’s string operations to assemble queries, as they
 are vulnerable to <a href="https://en.wikipedia.org/wiki/SQL_injection">SQL injection attacks</a>. For example, an attacker can simply
 close the single quote and inject <code>OR TRUE</code> to select all rows:</p>
 <div class="highlight hl-code"><pre>
@@ -2447,10 +2448,10 @@ close the single quote and inject <code>OR TRUE</code> to select all rows:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">SELECT</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">FROM</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">stocks</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">WHERE</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">symbol</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">OR</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">TRUE</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-invalid hl-illegal hl-unclosed-string hl-python">
 </span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cur</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">execute</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sql</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Instead, use the DB-API's parameter substitution. To insert a variable into a
+<p>Instead, use the DB-API’s parameter substitution. To insert a variable into a
 query string, use a placeholder in the string, and substitute the actual values
 into the query by providing them as a <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> of values to the second
-argument of the cursor's <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Cursor.execute"><code class="xref py method docutils literal">execute</code></a> method.</p>
+argument of the cursor’s <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Cursor.execute"><code class="xref py method docutils literal">execute</code></a> method.</p>
 <p>An SQL statement may use one of two kinds of placeholders:
 question marks (qmark style) or named placeholders (named style).
 For the qmark style, <em>parameters</em> must be a
@@ -2460,7 +2461,7 @@ For the named style, <em>parameters</em> must be
 an instance of a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> (or a subclass),
 which must contain keys for all named parameters;
 any extra items are ignored.
-Here's an example of both styles:</p>
+Here’s an example of both styles:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">con</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sqlite3</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">connect</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">:memory:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cur</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">con</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">execute</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-source hl-sql"><span class="hl-meta hl-create hl-sql"><span class="hl-keyword hl-other hl-create hl-sql">CREATE</span> <span class="hl-keyword hl-other hl-sql">TABLE</span> </span><span class="hl-meta hl-toc-list hl-full-identifier hl-sql"><span class="hl-entity hl-name hl-function hl-sql">lang</span></span>(name, first_appeared)</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -2548,9 +2549,9 @@ This function can then be registered using <a class="reference internal" href="s
 values.
 To be able to convert <em>from</em> SQLite values <em>to</em> custom Python types,
 we use <em>converters</em>.</p>
-<p>Let's go back to the <code class="xref py class docutils literal">Point</code> class. We stored the x and y coordinates
+<p>Let’s go back to the <code class="xref py class docutils literal">Point</code> class. We stored the x and y coordinates
 separated via semicolons as strings in SQLite.</p>
-<p>First, we'll define a converter function that accepts the string as a parameter
+<p>First, we’ll define a converter function that accepts the string as a parameter
 and constructs a <code class="xref py class docutils literal">Point</code> object from it.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -2660,7 +2661,7 @@ Column names take precedence over declared types.</p>
 <p>Using the <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.execute"><code class="xref py method docutils literal">execute</code></a>,
 <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.executemany"><code class="xref py method docutils literal">executemany</code></a>, and <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.executescript"><code class="xref py method docutils literal">executescript</code></a>
 methods of the <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection"><code class="xref py class docutils literal">Connection</code></a> class, your code can
-be written more concisely because you don't have to create the (often
+be written more concisely because you don’t have to create the (often
 superfluous) <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> objects explicitly. Instead, the <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a>
 objects are created implicitly and these shortcut methods return the cursor
 objects. This way, you can execute a <code>SELECT</code> statement and iterate over it
@@ -2855,10 +2856,10 @@ with the <code>TEXT</code> data type.
 This works well for UTF-8 encoded text, but it might fail for other encodings
 and invalid UTF-8.
 You can use a custom <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.text_factory"><code class="xref py attribute docutils literal">text_factory</code></a> to handle such cases.</p>
-<p>Because of SQLite's <a href="https://www.sqlite.org/flextypegood.html">flexible typing</a>, it is not uncommon to encounter table
+<p>Because of SQLite’s <a href="https://www.sqlite.org/flextypegood.html">flexible typing</a>, it is not uncommon to encounter table
 columns with the <code>TEXT</code> data type containing non-UTF-8 encodings,
 or even arbitrary data.
-To demonstrate, let's assume we have a database with ISO-8859-2 (Latin-2)
+To demonstrate, let’s assume we have a database with ISO-8859-2 (Latin-2)
 encoded text, for example a table of Czech-English dictionary entries.
 Assuming we now have a <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection"><code class="xref py class docutils literal">Connection</code></a> instance <code class="xref py data docutils literal">con</code>
 connected to this database,
@@ -2912,10 +2913,10 @@ will implicitly open a new transaction
 <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.close"><code class="xref py method docutils literal">close</code></a>-ed with pending changes.</p>
 </li>
 </ul>
-<p>Set <em>autocommit</em> to <code>True</code> to enable SQLite's <a href="https://www.sqlite.org/lang_transaction.html#implicit_versus_explicit_transactions">autocommit mode</a>.
+<p>Set <em>autocommit</em> to <code>True</code> to enable SQLite’s <a href="https://www.sqlite.org/lang_transaction.html#implicit_versus_explicit_transactions">autocommit mode</a>.
 In this mode, <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.commit"><code class="xref py method docutils literal">Connection.commit</code></a> and <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.rollback"><code class="xref py method docutils literal">Connection.rollback</code></a>
 have no effect.
-Note that SQLite's autocommit mode is distinct from
+Note that SQLite’s autocommit mode is distinct from
 the <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0249/"><strong>PEP 249</strong></a>-compliant <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.autocommit"><code class="xref py attribute docutils literal">Connection.autocommit</code></a> attribute;
 use <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.in_transaction"><code class="xref py attribute docutils literal">Connection.in_transaction</code></a> to query
 the low-level SQLite autocommit mode.</p>
@@ -2971,7 +2972,7 @@ statements.  This is no longer the case.</p>
 
       
       <nav class="page-relations">
-        <a class="prev" href="dbm.html">&larr; dbm — Interfaces to Unix &quot;databases&quot;</a>
+        <a class="prev" href="dbm.html">&larr; dbm — Interfaces to Unix “databases”</a>
         <a class="next" href="archiving.html">Data Compression and Archiving &rarr;</a>
       </nav>
       

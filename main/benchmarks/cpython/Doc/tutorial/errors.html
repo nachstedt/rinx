@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -256,7 +256,7 @@
       
       <a id="tut-errors"></a>
 <h1 id="errors-and-exceptions"><span class="section-number">8. </span>Errors and Exceptions</h1>
-<p>Until now error messages haven't been more than mentioned, but if you have tried
+<p>Until now error messages haven’t been more than mentioned, but if you have tried
 out the examples you have probably seen some.  There are (at least) two
 distinguishable kinds of errors: <em>syntax errors</em> and <em>exceptions</em>.</p>
 <a id="tut-syntaxerrors"></a>
@@ -382,7 +382,7 @@ For example, the following code will print B, C, D in that order:</p>
 <p>Note that if the <em>except clauses</em> were reversed (with <code>except B</code> first), it
 would have printed B, B, B — the first matching <em>except clause</em> is triggered.</p>
 <p>When an exception occurs, it may have associated values, also known as the
-exception's <em>arguments</em>. The presence and types of the arguments depend on the
+exception’s <em>arguments</em>. The presence and types of the arguments depend on the
 exception type.</p>
 <p>The <em>except clause</em> may specify a variable after the exception name.  The
 variable is bound to the exception instance which typically has an <code>args</code>
@@ -411,7 +411,7 @@ accessing <code>.args</code>.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">spam<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">eggs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">spam</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">y</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">eggs</span></span></span></pre></div>
-<p>The exception's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a> output is printed as the last part ('detail')
+<p>The exception’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a> output is printed as the last part (‘detail’)
 of the message for unhandled exceptions.</p>
 <p><a class="reference internal" href="../library/exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> is the common base class of all exceptions. One of its
 subclasses, <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>, is the base class of all the non-fatal exceptions.
@@ -456,7 +456,7 @@ For example:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The use of the :keyword:`!else` clause is better than adding additional code to
 the :keyword:`try` clause because it avoids accidentally catching an exception
-that wasn't raised by the code being protected by the :keyword:`!try` …
+that wasn’t raised by the code being protected by the :keyword:`!try` …
 :keyword:`!except` statement.</p>
 <p>Exception handlers do not handle only exceptions that occur immediately in the
 <em>try clause</em>, but also those that occur inside functions that are called (even
@@ -488,7 +488,7 @@ subclasses).  If an exception class is passed, it will be implicitly
 instantiated by calling its constructor with no arguments:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">ValueError</span></span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> shorthand for &#39;raise ValueError()&#39;</span></span></pre></div>
-<p>If you need to determine whether an exception was raised but don't intend to
+<p>If you need to determine whether an exception was raised but don’t intend to
 handle it, a simpler form of the :keyword:`raise` statement allows you to
 re-raise the exception:</p>
 <div class="highlight hl-code"><pre>
@@ -576,7 +576,7 @@ be derived from the <a class="reference internal" href="../library/exceptions.ht
 <p>Exception classes can be defined which do anything any other class can do, but
 are usually kept simple, often only offering a number of attributes that allow
 information about the error to be extracted by handlers for the exception.</p>
-<p>Most exceptions are defined with names that end in "Error", similar to the
+<p>Most exceptions are defined with names that end in “Error”, similar to the
 naming of the standard exceptions.</p>
 <p>Many standard modules define their own exceptions to report errors that may
 occur in functions they define.</p>
@@ -622,12 +622,12 @@ version 3.14 the compiler emits a <a class="reference internal" href="../library
 :keyword:`continue` or :keyword:`return` statement, the
 :keyword:`!finally` clause will execute just prior to the
 :keyword:`!break`, :keyword:`!continue` or :keyword:`!return`
-statement's execution.</p>
+statement’s execution.</p>
 </li>
 <li><p>If a :keyword:`!finally` clause includes a :keyword:`!return`
 statement, the returned value will be the one from the
-:keyword:`!finally` clause's :keyword:`!return` statement, not the
-value from the :keyword:`!try` clause's :keyword:`!return`
+:keyword:`!finally` clause’s :keyword:`!return` statement, not the
+value from the :keyword:`!try` clause’s :keyword:`!return`
 statement. This can be confusing and is therefore discouraged. From
 version 3.14 the compiler emits a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> for it
 (see <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0765/"><strong>PEP 765</strong></a>).</p>
@@ -802,7 +802,7 @@ the following pattern:</p>
 with information that describes the error that has occurred. There are cases
 where it is useful to add information after the exception was caught. For this
 purpose, exceptions have a method <code>add_note(note)</code> that accepts a string and
-adds it to the exception's notes list. The standard traceback rendering
+adds it to the exception’s notes list. The standard traceback rendering
 includes all notes, in the order they were added, after the exception.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>

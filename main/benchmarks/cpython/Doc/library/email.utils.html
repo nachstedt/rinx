@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -462,7 +462,7 @@ is, <code>dt.tzinfo</code> is <code>None</code>), it is assumed to be in local t
   <dd><p>Returns a string suitable for an <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2822.html"><strong>RFC 2822</strong></a>-compliant
 :mailheader:`Message-ID` header.  Optional <em>idstring</em> if given, is a string
 used to strengthen the uniqueness of the message id.  Optional <em>domain</em> if
-given provides the portion of the msgid after the '@'.  The default is the
+given provides the portion of the msgid after the ‘@’.  The default is the
 local hostname.  It is not normally necessary to override this default, but
 may be useful certain cases, such as a constructing distributed system that
 uses a consistent domain name across multiple hosts.</p>
@@ -524,7 +524,7 @@ characters.  Can be an instance of <a class="reference internal" href="stdtypes.
 <em>fieldvalues</em> is a sequence of header field values as might be returned by
 <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_all"><code class="xref py method docutils literal">Message.get_all</code></a>.</p>
 <p>If <em>strict</em> is true, use a strict parser which rejects malformed inputs.</p>
-<p>Here's a simple example that gets all the recipients of a message:</p>
+<p>Here’s a simple example that gets all the recipients of a message:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">email</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">utils</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">getaddresses</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -542,7 +542,7 @@ characters.  Can be an instance of <a class="reference internal" href="stdtypes.
 <dl class="py function">
   <dt id="py:function:email.utils.parsedate"><code class="sig-name">parsedate(date)</code></dt>
   <dd><p>Attempts to parse a date according to the rules in <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2822.html"><strong>RFC 2822</strong></a>. however, some
-mailers don't follow that format as specified, so <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate</code></a> tries to
+mailers don’t follow that format as specified, so <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate</code></a> tries to
 guess correctly in such cases.  <em>date</em> is a string containing an <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2822.html"><strong>RFC 2822</strong></a>
 date, such as  <code>"Mon, 20 Nov 1995 19:12:08 -0500"</code>.  If it succeeds in parsing
 the date, <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate</code></a> returns a 9-tuple that can be passed directly to
@@ -554,7 +554,7 @@ the date, <a class="reference internal" href="email.utils.html#py:function:email
   <dt id="py:function:email.utils.parsedate_tz"><code class="sig-name">parsedate_tz(date)</code></dt>
   <dd><p>Performs the same function as <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate</code></a>, but returns either <code>None</code> or
 a 10-tuple; the first 9 elements make up a tuple that can be passed directly to
-<a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">time.mktime</code></a>, and the tenth is the offset of the date's timezone from UTC
+<a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">time.mktime</code></a>, and the tenth is the offset of the date’s timezone from UTC
 (which is the official term for Greenwich Mean Time) [#]_.  If the input string
 has no timezone, the last element of the tuple returned is <code>0</code>, which represents
 UTC. Note that indexes 6, 7, and 8 of the result tuple are not usable.</p>
@@ -605,8 +605,8 @@ needed for some protocols (such as HTTP). This only applies when <em>localtime</
 <dl class="py function">
   <dt id="py:function:email.utils.format_datetime"><code class="sig-name">format_datetime(dt, usegmt=False)</code></dt>
   <dd><p>Like <code>formatdate</code>, but the input is a <a class="reference internal" href="datetime.html#py:module:datetime" title="datetime: Basic date and time types."><code class="xref py module docutils literal">datetime</code></a> instance.  If it is
-a naive datetime, it is assumed to be "UTC with no information about the
-source timezone", and the conventional <code>-0000</code> is used for the timezone.
+a naive datetime, it is assumed to be “UTC with no information about the
+source timezone”, and the conventional <code>-0000</code> is used for the timezone.
 If it is an aware <code>datetime</code>, then the numeric timezone offset is used.
 If it is an aware timezone with offset zero, then <em>usegmt</em> may be set to
 <code>True</code>, in which case the string <code>GMT</code> is used instead of the numeric
@@ -636,7 +636,7 @@ is not, the string is encoded using the empty string for <em>language</em>.</p>
 <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_param"><code class="xref py method docutils literal">Message.get_param</code></a> may return a
 3-tuple containing the character set,
 language, and value.  <a class="reference internal" href="email.utils.html#py:function:email.utils.collapse_rfc2231_value"><code class="xref py function docutils literal">collapse_rfc2231_value</code></a> turns this into a unicode
-string.  Optional <em>errors</em> is passed to the <em>errors</em> argument of <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>'s
+string.  Optional <em>errors</em> is passed to the <em>errors</em> argument of <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>’s
 <a href="#" class="broken-link"><code class="xref py function docutils literal">encode</code></a> method; it defaults to <code>'replace'</code>.  Optional
 <em>fallback_charset</em> specifies the character set to use if the one in the
 <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2231.html"><strong>RFC 2231</strong></a> header is not known by Python; it defaults to <code>'us-ascii'</code>.</p>

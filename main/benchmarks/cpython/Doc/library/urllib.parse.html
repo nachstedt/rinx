@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -466,8 +466,8 @@
 <hr />
 <p>This module defines a standard interface to break Uniform Resource Locator (URL)
 strings up in components (addressing scheme, network location, path etc.), to
-combine the components back into a URL string, and to convert a "relative URL"
-to an absolute URL given a "base URL."</p>
+combine the components back into a URL string, and to convert a “relative URL”
+to an absolute URL given a “base URL.”</p>
 <p>The module has been designed to match the internet RFC on Relative Uniform
 Resource Locators. It supports the following URL schemes: <code>file</code>, <code>ftp</code>,
 <code>gopher</code>, <code>hdl</code>, <code>http</code>, <code>https</code>, <code>imap</code>, <code>itms-services</code>, <code>mailto</code>, <code>mms</code>,
@@ -487,7 +487,7 @@ Resource Locators. It supports the following URL schemes: <code>file</code>, <co
 <p>The <a class="reference internal" href="urllib.parse.html#py:module:urllib.parse" title="urllib.parse: Parse URLs into or assemble them from components."><code class="xref py module docutils literal">urllib.parse</code></a> module defines functions that fall into two broad
 categories: URL parsing and URL quoting. These are covered in detail in
 the following sections.</p>
-<p>This module's functions use the deprecated term <code>netloc</code> (or <code>net_loc</code>),
+<p>This module’s functions use the deprecated term <code>netloc</code> (or <code>net_loc</code>),
 which was introduced in <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1808.html"><strong>RFC 1808</strong></a>. However, this term has been obsoleted by
 <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3986.html"><strong>RFC 3986</strong></a>, which introduced the term <code>authority</code> as its replacement.
 The use of <code>netloc</code> is continued for backward compatibility.</p>
@@ -526,7 +526,7 @@ ParseResult(scheme='http', netloc='docs.python.org:80',
 &gt;&gt;&gt; o._replace(fragment="").geturl()
 'http://docs.python.org:80/3/library/urllib.parse.html?highlight=params'</pre></div>
 <p>Following the syntax specifications in <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1808.html"><strong>RFC 1808</strong></a>, urlparse recognizes
-a netloc only if it is properly introduced by '//'.  Otherwise the
+a netloc only if it is properly introduced by ‘//’.  Otherwise the
 input is presumed to be a relative URL and thus to start with
 a path component.</p>
 <div class="highlight hl-code"><pre>
@@ -972,7 +972,7 @@ with an empty query; the RFC states that these are equivalent).</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:urllib.parse.urljoin"><code class="sig-name">urljoin(base, url, allow_fragments=True)</code></dt>
-  <dd><p>Construct a full ("absolute") URL by combining a "base URL" (<em>base</em>) with
+  <dd><p>Construct a full (“absolute”) URL by combining a “base URL” (<em>base</em>) with
 another URL (<em>url</em>).  Informally, this uses components of the base URL, in
 particular the addressing scheme, the network location and (part of) the
 path, to provide missing components in the relative URL.  For example:</p>
@@ -987,7 +987,7 @@ path, to provide missing components in the relative URL.  For example:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If <em>url</em> is an absolute URL (that is, it starts with <code>//</code> or <code>scheme://</code>),
-the <em>url</em>'s hostname and/or scheme will be present in the result.  For example:</p>
+the <em>url</em>’s hostname and/or scheme will be present in the result.  For example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; urljoin('http://www.cwi.nl/%7Eguido/Python.html',
 ...         '//www.python.org/%7Eguido')
@@ -1219,7 +1219,7 @@ instance.</p>
 for use as URL components by quoting special characters and appropriately
 encoding non-ASCII text. They also support reversing these operations to
 recreate the original data from the contents of a URL component if that
-task isn't already covered by the URL parsing functions above.</p>
+task isn’t already covered by the URL parsing functions above.</p>
 <dl class="py function">
   <dt id="py:function:urllib.parse.quote"><code class="sig-name">quote(string, safe='/', encoding=None, errors=None)</code></dt>
   <dd><p>Replace special characters in <em>string</em> using the :samp:`%{xx}` escape. Letters,
@@ -1230,7 +1230,7 @@ quoted — its default value is <code>'/'</code>.</p>
 <p><em>string</em> may be either a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>Moved from <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2396.html"><strong>RFC 2396</strong></a> to <span class="target" id="index-9"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3986.html"><strong>RFC 3986</strong></a> for quoting URL strings. "~" is now
+<p>Moved from <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2396.html"><strong>RFC 2396</strong></a> to <span class="target" id="index-9"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3986.html"><strong>RFC 3986</strong></a> for quoting URL strings. “~” is now
 included in the set of unreserved characters.</p>
 </div>
 <p>The optional <em>encoding</em> and <em>errors</em> parameters specify how to deal with
@@ -1308,11 +1308,11 @@ it should be encoded to bytes, otherwise it would result in a
 <p>The resulting string is a series of <code>key=value</code> pairs separated by <code>'&amp;'</code>
 characters, where both <em>key</em> and <em>value</em> are quoted using the <em>quote_via</em>
 function.  By default, <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.quote_plus"><code class="xref py function docutils literal">quote_plus</code></a> is used to quote the values, which
-means spaces are quoted as a <code>'+'</code> character and '/' characters are
+means spaces are quoted as a <code>'+'</code> character and ‘/’ characters are
 encoded as <code>%2F</code>, which follows the standard for GET requests
 (<code>application/x-www-form-urlencoded</code>).  An alternate function that can be
 passed as <em>quote_via</em> is <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.quote"><code class="xref py function docutils literal">quote</code></a>, which will encode spaces as <code>%20</code>
-and not encode '/' characters.  For maximum control of what is quoted, use
+and not encode ‘/’ characters.  For maximum control of what is quoted, use
 <code>quote</code> and specify a value for <em>safe</em>.</p>
 <p>When a sequence of two-element tuples is used as the <em>query</em>
 argument, the first element of each tuple is a key and the second is a
@@ -1357,7 +1357,7 @@ should conform to this. Certain deviations could be observed, which are
 mostly for backward compatibility purposes and for certain de-facto
 parsing requirements as commonly observed in major browsers.</p>
 </dd>
-<dt><span class="target" id="index-11"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2732.html"><strong>RFC 2732</strong></a> - Format for Literal IPv6 Addresses in URL's.</dt>
+<dt><span class="target" id="index-11"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2732.html"><strong>RFC 2732</strong></a> - Format for Literal IPv6 Addresses in URL’s.</dt>
 <dd><p>This specifies the parsing requirements of IPv6 URLs.</p>
 </dd>
 <dt><span class="target" id="index-12"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2396.html"><strong>RFC 2396</strong></a> - Uniform Resource Identifiers (URI): Generic Syntax</dt>
@@ -1369,7 +1369,7 @@ Names (URNs) and Uniform Resource Locators (URLs).</p>
 </dd>
 <dt><span class="target" id="index-14"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1808.html"><strong>RFC 1808</strong></a> - Relative Uniform Resource Locators</dt>
 <dd><p>This Request For Comments includes the rules for joining an absolute and a
-relative URL, including a fair number of "Abnormal Examples" which govern the
+relative URL, including a fair number of “Abnormal Examples” which govern the
 treatment of border cases.</p>
 </dd>
 <dt><span class="target" id="index-15"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc1738.html"><strong>RFC 1738</strong></a> - Uniform Resource Locators (URL)</dt>

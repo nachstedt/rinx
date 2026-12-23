@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -487,7 +487,7 @@ it will be <code>None</code>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:email.charset.Charset.body_encoding"><code class="sig-name">body_encoding</code></dt>
   <dd><p>Same as <em>header_encoding</em>, but describes the encoding for the mail
-message's body, which indeed may be different than the header encoding.
+message’s body, which indeed may be different than the header encoding.
 <code>charset.SHORTEST</code> is not allowed for <em>body_encoding</em>.</p>
 </dd>
 </dl>
@@ -596,8 +596,8 @@ Conversions will proceed from input charset, to Unicode, to the output charset
 when the method <a href="#" class="broken-link"><code class="xref py method docutils literal">Charset.convert</code></a> is called.  The default is to output in
 the same character set as the input.</p>
 <p>Both <em>input_charset</em> and <em>output_charset</em> must have Unicode codec entries in the
-module's character set-to-codec mapping; use <a class="reference internal" href="email.charset.html#py:function:email.charset.add_codec"><code class="xref py function docutils literal">add_codec</code></a> to add codecs the
-module does not know about.  See the <a class="reference internal" href="codecs.html#py:module:codecs" title="codecs: Encode and decode data and streams."><code class="xref py module docutils literal">codecs</code></a> module's documentation for
+module’s character set-to-codec mapping; use <a class="reference internal" href="email.charset.html#py:function:email.charset.add_codec"><code class="xref py function docutils literal">add_codec</code></a> to add codecs the
+module does not know about.  See the <a class="reference internal" href="codecs.html#py:module:codecs" title="codecs: Encode and decode data and streams."><code class="xref py module docutils literal">codecs</code></a> module’s documentation for
 more information.</p>
 <p>The global character set registry is kept in the module global dictionary
 <code>CHARSETS</code>.</p>
@@ -606,7 +606,7 @@ more information.</p>
 <dl class="py function">
   <dt id="py:function:email.charset.add_alias"><code class="sig-name">add_alias(alias, canonical)</code></dt>
   <dd><p>Add a character set alias.  <em>alias</em> is the alias name, e.g. <code>latin-1</code>.
-<em>canonical</em> is the character set's canonical name, e.g. <code>iso-8859-1</code>.</p>
+<em>canonical</em> is the character set’s canonical name, e.g. <code>iso-8859-1</code>.</p>
 <p>The global charset alias registry is kept in the module global dictionary
 <code>ALIASES</code>.</p>
 </dd>
@@ -615,7 +615,7 @@ more information.</p>
   <dt id="py:function:email.charset.add_codec"><code class="sig-name">add_codec(charset, codecname)</code></dt>
   <dd><p>Add a codec that map characters in the given character set to and from Unicode.</p>
 <p><em>charset</em> is the canonical name of a character set. <em>codecname</em> is the name of a
-Python codec, as appropriate for the second argument to the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>'s
+Python codec, as appropriate for the second argument to the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>’s
 <a class="reference internal" href="stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">encode</code></a> method.</p>
 </dd>
 </dl>

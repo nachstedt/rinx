@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -432,30 +432,30 @@ checked using the <code>__name__ == '__main__'</code> expression; and</p>
 </ol>
 <p>Both of these mechanisms are related to Python modules; how users interact with
 them and how they interact with each other.  They are explained in detail
-below.  If you're new to Python modules, see the tutorial section
+below.  If you’re new to Python modules, see the tutorial section
 <a href="../tutorial/modules.html#tut-modules">Modules</a> for an introduction.</p>
-<a id="name_equals_main"></a>
+<a id="name-equals-main"></a>
 <h2 id="name-main"><code>__name__ == '__main__'</code></h2>
 <p>When a Python module or package is imported, <code>__name__</code> is set to the
-module's name.  Usually, this is the name of the Python file itself without the
+module’s name.  Usually, this is the name of the Python file itself without the
 <code>.py</code> extension:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">configparser</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">configparser</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">configparser<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>If the file is part of a package, <code>__name__</code> will also include the parent
-package's path:</p>
+package’s path:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">concurrent</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">futures</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">process</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">process</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">concurrent.futures.process<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>However, if the module is executed in the top-level code environment,
 its <code>__name__</code> is set to the string <code>'__main__'</code>.</p>
-<h3 id="what-is-the-top-level-code-environment">What is the "top-level code environment"?</h3>
+<h3 id="what-is-the-top-level-code-environment">What is the “top-level code environment”?</h3>
 <p><code>__main__</code> is the name of the environment where top-level code is run.
-"Top-level code" is the first user-specified Python module that starts running.
-It's "top-level" because it imports all other modules that the program needs.
-Sometimes "top-level code" is called an <em>entry point</em> to the application.</p>
+“Top-level code” is the first user-specified Python module that starts running.
+It’s “top-level” because it imports all other modules that the program needs.
+Sometimes “top-level code” is called an <em>entry point</em> to the application.</p>
 <p>The top-level code environment can be:</p>
 <ul>
 <li><p>the scope of an interactive prompt:</p>
@@ -501,7 +501,7 @@ Explicit is better than implicit.
 </div>
 </li>
 </ul>
-<p>In each of these situations, the top-level module's <code>__name__</code> is set to
+<p>In each of these situations, the top-level module’s <code>__name__</code> is set to
 <code>'__main__'</code>.</p>
 <p>As a result, a module can discover whether or not it is running in the
 top-level environment by checking its own <code>__name__</code>, which allows a common
@@ -523,11 +523,11 @@ command-line arguments or fetching data from standard input.  If a module
 like this was imported from a different module, for example to unit test
 it, the script code would unintentionally execute as well.</p>
 <p>This is where using the <code>if __name__ == '__main__'</code> code block comes in
-handy. Code within this block won't run unless the module is executed in the
+handy. Code within this block won’t run unless the module is executed in the
 top-level environment.</p>
 <p>Putting as few statements as possible in the block below <code>if __name__ ==
 '__main__'</code> can improve code clarity and correctness. Most often, a function
-named <code>main</code> encapsulates the program's primary behavior:</p>
+named <code>main</code> encapsulates the program’s primary behavior:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> echo.py
 </span></span>
@@ -551,7 +551,7 @@ named <code>main</code> encapsulates the program's primary behavior:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exit</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> next section explains the use of sys.exit</span></span></pre></div>
-<p>Note that if the module didn't encapsulate code inside the <code>main</code> function
+<p>Note that if the module didn’t encapsulate code inside the <code>main</code> function
 but instead put it directly within the <code>if __name__ == '__main__'</code> block,
 the <code>phrase</code> variable would be global to the entire module.  This is
 error-prone as other functions within the module could be unintentionally using
@@ -592,7 +592,7 @@ install Python packages with modern tools.</p>
 <p>If you are not familiar with Python packages, see section <a href="../tutorial/modules.html#tut-packages">Packages</a>
 of the tutorial.  Most commonly, the <code>__main__.py</code> file is used to provide
 a command-line interface for a package. Consider the following hypothetical
-package, "bandclass":</p>
+package, “bandclass”:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
 bandclass
@@ -624,24 +624,24 @@ import.  This import style can be used when referencing modules within a
 package.  For more details, see <a href="../tutorial/modules.html#intra-package-references">Intra-package References</a> in the
 <a href="../tutorial/modules.html#tut-modules">Modules</a> section of the tutorial.</p>
 <h3 id="idiomatic-usage-1">Idiomatic Usage</h3>
-<p>The content of <code>__main__.py</code> typically isn't fenced with an
+<p>The content of <code>__main__.py</code> typically isn’t fenced with an
 <code>if __name__ == '__main__'</code> block.  Instead, those files are kept
 short and import functions to execute from other modules.  Those other modules can then be
 easily unit-tested and are properly reusable.</p>
 <p>If used, an <code>if __name__ == '__main__'</code> block will still work as expected
 for a <code>__main__.py</code> file within a package, because its <code>__name__</code>
-attribute will include the package's path if imported:</p>
+attribute will include the package’s path if imported:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">__main__</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">__main__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">asyncio.__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p>This won't work for <code>__main__.py</code> files in the root directory of a
+<p>This won’t work for <code>__main__.py</code> files in the root directory of a
 <code>.zip</code> file though.  Hence, for consistency, a minimal <code>__main__.py</code>
 without a <code>__name__</code> check is preferred.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <p>See <a class="reference internal" href="venv.html#py:module:venv" title="venv: Creation of virtual environments."><code class="xref py module docutils literal">venv</code></a> for an example of a package with a minimal <code>__main__.py</code>
-in the standard library. It doesn't contain a <code>if __name__ == '__main__'</code>
+in the standard library. It doesn’t contain a <code>if __name__ == '__main__'</code>
 block. You can invoke it with <code>python -m venv [directory]</code>.</p>
 <p>See <a class="reference internal" href="runpy.html#py:module:runpy" title="runpy: Locate and run Python modules without importing them first."><code class="xref py module docutils literal">runpy</code></a> for more details on the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> flag to the
 interpreter executable.</p>
@@ -651,8 +651,8 @@ the archive.</p>
 </div>
 <h2 id="import-main"><code>import __main__</code></h2>
 <p>Regardless of which module a Python program was started with, other modules
-running within that same program can import the top-level environment's scope
-(<a class="reference internal" href="../glossary.html#term-namespace"><span class="xref std std-term">namespace</span></a>) by importing the <code>__main__</code> module.  This doesn't import
+running within that same program can import the top-level environment’s scope
+(<a class="reference internal" href="../glossary.html#term-namespace"><span class="xref std std-term">namespace</span></a>) by importing the <code>__main__</code> module.  This doesn’t import
 a <code>__main__.py</code> file but rather whichever module that received the special
 name <code>'__main__'</code>.</p>
 <p>Here is an example module that consumes the <code>__main__</code> namespace:</p>
@@ -704,18 +704,18 @@ status code 0, indicating success:</p>
 $ python start.py
 Dinsdale</pre></div>
 </div>
-<p>Note that importing <code>__main__</code> doesn't cause any issues with unintentionally
+<p>Note that importing <code>__main__</code> doesn’t cause any issues with unintentionally
 running top-level code meant for script use which is put in the
 <code>if __name__ == "__main__"</code> block of the <code>start</code> module. Why does this work?</p>
 <p>Python inserts an empty <code>__main__</code> module in <a class="reference internal" href="sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a> at
 interpreter startup, and populates it by running top-level code. In our example
 this is the <code>start</code> module which runs line by line and imports <code>namely</code>.
-In turn, <code>namely</code> imports <code>__main__</code> (which is really <code>start</code>). That's an
+In turn, <code>namely</code> imports <code>__main__</code> (which is really <code>start</code>). That’s an
 import cycle! Fortunately, since the partially populated <code>__main__</code>
 module is present in <a class="reference internal" href="sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>, Python passes that to <code>namely</code>.
 See <a href="../reference/import.html#import-dunder-main">Special considerations for __main__</a> in the
-import system's reference for details on how this works.</p>
-<p>The Python REPL is another example of a "top-level environment", so anything
+import system’s reference for details on how this works.</p>
+<p>The Python REPL is another example of a “top-level environment”, so anything
 defined in the REPL becomes part of the <code>__main__</code> scope:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">namely</span></span></span></span>

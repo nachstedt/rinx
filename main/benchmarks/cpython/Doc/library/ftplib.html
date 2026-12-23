@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -458,7 +458,7 @@ as mirroring other FTP servers.  It is also used by the module
    This module does not work or is not available on WebAssembly. See
    :ref:`wasm-availability` for more information.</pre>
 </div>
-<p>Here's a sample session using the <a class="reference internal" href="ftplib.html#py:module:ftplib" title="ftplib: FTP protocol client (requires sockets)."><code class="xref py module docutils literal">ftplib</code></a> module:</p>
+<p>Here’s a sample session using the <a class="reference internal" href="ftplib.html#py:module:ftplib" title="ftplib: FTP protocol client (requires sockets)."><code class="xref py module docutils literal">ftplib</code></a> module:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">ftplib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-variable hl-other hl-constant hl-python">FTP</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">FTP</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ftp.us.debian.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> connect to host, default port
@@ -558,7 +558,7 @@ The methods are named for the command which is used followed by
 <p><a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> instances have the following methods:</p>
 <dl class="py method">
   <dt id="py:method:ftplib.FTP.set_debuglevel"><code class="sig-name">FTP.set_debuglevel(level)</code></dt>
-  <dd><p>Set the instance's debugging level as an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.
+  <dd><p>Set the instance’s debugging level as an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.
 This controls the amount of debugging output printed.
 The debug levels are:</p>
 <ul>
@@ -643,7 +643,7 @@ Most FTP commands are only allowed after the client has logged in.</p>
 <dl class="py method">
   <dt id="py:method:ftplib.FTP.abort"><code class="sig-name">FTP.abort()</code></dt>
   <dd><p>Abort a file transfer that is in progress.  Using this does not always work, but
-it's worth a try.</p>
+it’s worth a try.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -710,7 +710,7 @@ prints the line to <a class="reference internal" href="sys.html#py:data:sys.stdo
 </dl>
 <dl class="py method">
   <dt id="py:method:ftplib.FTP.set_pasv"><code class="sig-name">FTP.set_pasv(val)</code></dt>
-  <dd><p>Enable "passive" mode if <em>val</em> is true, otherwise disable passive mode.
+  <dd><p>Enable “passive” mode if <em>val</em> is true, otherwise disable passive mode.
 Passive mode is on by default.</p>
 </dd>
 </dl>
@@ -745,10 +745,11 @@ with its single argument being the data as <a class="reference internal" href="s
 <dd><p>A <code>REST</code> command to be sent to the server.
 See the documentation for the <em>rest</em> parameter of the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a> method.</p>
 </dd>
-<dt>.. versionchanged:: 3.2</dt>
-<dd><p>The <em>rest</em> parameter was added.</p>
-</dd>
 </dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
+<p>The <em>rest</em> parameter was added.</p>
+</div>
 </dd>
 </dl>
 <dl class="py method">
@@ -769,10 +770,10 @@ command, connect to it, and start the transfer command.  Either way, return the
 socket for the connection.</p>
 <p>If optional <em>rest</em> is given, a <code>REST</code> command is sent to the server, passing
 <em>rest</em> as an argument.  <em>rest</em> is usually a byte offset into the requested file,
-telling the server to restart sending the file's bytes at the requested offset,
+telling the server to restart sending the file’s bytes at the requested offset,
 skipping over the initial bytes.  Note however that the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a>
 method converts <em>rest</em> to a string with the <em>encoding</em> parameter specified
-at initialization, but no check is performed on the string's contents.  If the
+at initialization, but no check is performed on the string’s contents.  If the
 server does not recognize the <code>REST</code> command, an <a class="reference internal" href="ftplib.html#py:exception:ftplib.error_reply"><code class="xref py exception docutils literal">error_reply</code></a> exception
 will be raised.  If this happens, simply call <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a> without a
 <em>rest</em> argument.</p>
@@ -870,7 +871,7 @@ common server implementations.</p>
 <dl class="py method">
   <dt id="py:method:ftplib.FTP.quit"><code class="sig-name">FTP.quit()</code></dt>
   <dd><p>Send a <code>QUIT</code> command to the server and close the connection. This is the
-"polite" way to close a connection, but it may raise an exception if the server
+“polite” way to close a connection, but it may raise an exception if the server
 responds with an error to the <code>QUIT</code> command.  This implies a call to the
 <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.close"><code class="xref py method docutils literal">close</code></a> method which renders the <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> instance useless for
 subsequent calls (see below).</p>
@@ -965,7 +966,7 @@ Latin-1 to UTF-8 to follow <span class="target" id="index-6"></span><a class="rf
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>The deprecated <em>keyfile</em> and <em>certfile</em> parameters have been removed.</p>
 </div>
-<p>Here's a sample session using the <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP_TLS"><code class="xref py class docutils literal">FTP_TLS</code></a> class:</p>
+<p>Here’s a sample session using the <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP_TLS"><code class="xref py class docutils literal">FTP_TLS</code></a> class:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftps</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">FTP_TLS</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ftp.pureftpd.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftps</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">login</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

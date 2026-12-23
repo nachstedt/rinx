@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -509,23 +509,23 @@ defined as:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-constant hl-language hl-python">NotImplemented</span></span></pre></div>
 <p>There are 5 different cases for a mixed-type operation on subclasses
-of <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a>. I'll refer to all of the above code that doesn't
+of <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a>. I’ll refer to all of the above code that doesn’t
 refer to <code>MyIntegral</code> and <code>OtherTypeIKnowAbout</code> as
-"boilerplate". <code>a</code> will be an instance of <code>A</code>, which is a subtype
+“boilerplate”. <code>a</code> will be an instance of <code>A</code>, which is a subtype
 of <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a> (<code>a : A &lt;: Complex</code>), and <code>b : B &lt;:
-Complex</code>. I'll consider <code>a + b</code>:</p>
+Complex</code>. I’ll consider <code>a + b</code>:</p>
 <ol class="arabic period">
 <li><p>If <code>A</code> defines an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__add__"><code class="xref py method docutils literal">__add__</code></a> which accepts <code>b</code>, all is
 well.</p>
 </li>
 <li><p>If <code>A</code> falls back to the boilerplate code, and it were to
-return a value from <a class="reference internal" href="../reference/datamodel.html#py:method:object.__add__"><code class="xref py method docutils literal">__add__</code></a>, we'd miss the possibility
+return a value from <a class="reference internal" href="../reference/datamodel.html#py:method:object.__add__"><code class="xref py method docutils literal">__add__</code></a>, we’d miss the possibility
 that <code>B</code> defines a more intelligent <a class="reference internal" href="../reference/datamodel.html#py:method:object.__radd__"><code class="xref py method docutils literal">__radd__</code></a>, so the
 boilerplate should return <a class="reference internal" href="constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a> from
 <code class="xref py method docutils literal">__add__</code>. (Or <code>A</code> may not implement <code class="xref py method docutils literal">__add__</code> at
 all.)</p>
 </li>
-<li><p>Then <code>B</code>'s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__radd__"><code class="xref py method docutils literal">__radd__</code></a> gets a chance. If it accepts
+<li><p>Then <code>B</code>’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__radd__"><code class="xref py method docutils literal">__radd__</code></a> gets a chance. If it accepts
 <code>a</code>, all is well.</p>
 </li>
 <li><p>If it falls back to the boilerplate, there are no more possible

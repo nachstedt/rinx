@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -281,7 +281,7 @@
       <a id="longobjects"></a>
 <h1 id="integer-objects">Integer Objects</h1>
 <span id="index-0"></span>
-<p>All integers are implemented as "long" integer objects of arbitrary size.</p>
+<p>All integers are implemented as “long” integer objects of arbitrary size.</p>
 <p>On error, most <code>PyLong_As*</code> APIs return <code>(return type)-1</code> which cannot be
 distinguished from a number.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 <dl class="c type">
@@ -416,7 +416,7 @@ retrieved from the resulting value using <a class="reference internal" href="lon
 <dl class="c function">
   <dt id="c:function:PyLong_FromNativeBytes"><code class="sig-name">PyObject* PyLong_FromNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
   <dd><p>Create a Python integer from the value contained in the first <em>n_bytes</em> of
-<em>buffer</em>, interpreted as a two's-complement signed number.</p>
+<em>buffer</em>, interpreted as a two’s-complement signed number.</p>
 <p><em>flags</em> are as for <a class="reference internal" href="long.html#c:function:PyLong_AsNativeBytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes</code></a>. Passing <code>-1</code> will select
 the native endian that CPython was compiled with and assume that the
 most-significant bit is a sign bit. Passing
@@ -443,7 +443,7 @@ most-significant bit is not a sign bit. Flags other than endian are ignored.</p>
   <dt id="c:macro:PyLong_FromPid"><code class="sig-name">PyLong_FromPid(pid)</code></dt>
   <dd><p>Macro for creating a Python integer from a process identifier.</p>
 <p>This can be defined as an alias to <a class="reference internal" href="long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong</code></a> or
-<a class="reference internal" href="long.html#c:function:PyLong_FromLongLong"><code class="xref c function docutils literal">PyLong_FromLongLong</code></a>, depending on the size of the system's
+<a class="reference internal" href="long.html#c:function:PyLong_FromLongLong"><code class="xref c function docutils literal">PyLong_FromLongLong</code></a>, depending on the size of the system’s
 PID type.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -716,7 +716,7 @@ of a C-style downcast.</p>
 is larger than <em>n_bytes</em>, most significant bits were discarded.</p>
 </div>
 <p><code>0</code> will never be returned.</p>
-<p>Values are always copied as two's-complement.</p>
+<p>Values are always copied as two’s-complement.</p>
 <p>Usage example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-support hl-type hl-stdint hl-c">int32_t</span> value<span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -903,7 +903,7 @@ This matches typical C cast behavior.</p>
   <dd><p>Macro for converting a Python integer into a process identifier.</p>
 <p>This can be defined as an alias to <a class="reference internal" href="long.html#c:function:PyLong_AsLong"><code class="xref c function docutils literal">PyLong_AsLong</code></a>,
 <a class="reference internal" href="long.html#c:function:PyLong_FromLongLong"><code class="xref c function docutils literal">PyLong_FromLongLong</code></a>, or <a class="reference internal" href="long.html#c:function:PyLong_AsInt"><code class="xref c function docutils literal">PyLong_AsInt</code></a>, depending on the
-size of the system's PID type.</p>
+size of the system’s PID type.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
@@ -925,7 +925,7 @@ if <em>obj</em> is a <a class="reference internal" href="long.html#c:type:PyLong
   <dt id="c:function:PyLong_IsPositive"><code class="sig-name">int PyLong_IsPositive(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is positive (<code>obj &gt; 0</code>).</p>
 <p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
-return <code>1</code> when it's positive and <code>0</code> otherwise.  Else set an
+return <code>1</code> when it’s positive and <code>0</code> otherwise.  Else set an
 exception and return <code>-1</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -936,7 +936,7 @@ exception and return <code>-1</code>.</p>
   <dt id="c:function:PyLong_IsNegative"><code class="sig-name">int PyLong_IsNegative(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is negative (<code>obj &lt; 0</code>).</p>
 <p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
-return <code>1</code> when it's negative and <code>0</code> otherwise.  Else set an
+return <code>1</code> when it’s negative and <code>0</code> otherwise.  Else set an
 exception and return <code>-1</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -947,7 +947,7 @@ exception and return <code>-1</code>.</p>
   <dt id="c:function:PyLong_IsZero"><code class="sig-name">int PyLong_IsZero(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is zero.</p>
 <p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
-return <code>1</code> when it's zero and <code>0</code> otherwise.  Else set an
+return <code>1</code> when it’s zero and <code>0</code> otherwise.  Else set an
 exception and return <code>-1</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -957,7 +957,7 @@ exception and return <code>-1</code>.</p>
 <dl class="c function">
   <dt id="c:function:PyLong_GetInfo"><code class="sig-name">PyObject* PyLong_GetInfo(void)</code></dt>
   <dd><p>On success, return a read only <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a>, that holds
-information about Python's internal representation of integers.
+information about Python’s internal representation of integers.
 See <a class="reference internal" href="../library/sys.html#py:data:sys.int_info"><code class="xref py data docutils literal">sys.int_info</code></a> for description of individual fields.</p>
 <p>On failure, return <code>NULL</code> with an exception set.</p>
 <div class="versionadded">
@@ -997,10 +997,10 @@ return its value.</p>
 </div>
 <dl class="c struct">
   <dt id="c:struct:PyLongLayout"><code class="sig-name">PyLongLayout</code></dt>
-  <dd><p>Layout of an array of "digits" ("limbs" in the GMP terminology), used to
+  <dd><p>Layout of an array of “digits” (“limbs” in the GMP terminology), used to
 represent absolute value for arbitrary precision integers.</p>
 <p>Use <a class="reference internal" href="long.html#c:function:PyLong_GetNativeLayout"><code class="xref c function docutils literal">PyLong_GetNativeLayout</code></a> to get the native layout of Python
-<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> objects, used internally for integers with "big enough"
+<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> objects, used internally for integers with “big enough”
 absolute value.</p>
 <p>See also <a class="reference internal" href="../library/sys.html#py:data:sys.int_info"><code class="xref py data docutils literal">sys.int_info</code></a> which exposes similar information in Python.</p>
 <dl class="c member">

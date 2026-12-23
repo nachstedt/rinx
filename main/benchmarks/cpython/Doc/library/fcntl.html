@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -410,7 +410,7 @@ with open file description locks.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
 <p>On Linux &gt;= 2.6.11, the <code class="xref py module docutils literal">fcntl</code> module exposes the <code>F_GETPIPE_SZ</code> and
-<code>F_SETPIPE_SZ</code> constants, which allow to check and modify a pipe's size
+<code>F_SETPIPE_SZ</code> constants, which allow to check and modify a pipe’s size
 respectively.</p>
 </div>
 <div class="versionchanged">
@@ -424,7 +424,7 @@ the latter setting <code>FD_CLOEXEC</code> flag in addition.</p>
 <p>On Linux &gt;= 4.5, the <a class="reference internal" href="fcntl.html#py:module:fcntl" title="fcntl: The fcntl() and ioctl() system calls. (Unix)"><code class="xref py module docutils literal">fcntl</code></a> module exposes the <code>FICLONE</code> and
 <code>FICLONERANGE</code> constants, which allow to share some data of one file with
 another file by reflinking on some filesystems (e.g., btrfs, OCFS2, and
-XFS). This behavior is commonly referred to as "copy-on-write".</p>
+XFS). This behavior is commonly referred to as “copy-on-write”.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -513,8 +513,8 @@ the <em>mutate_flag</em> is false, behavior is as for the <a class="reference in
 function.</p>
 <p>If <em>arg</em> supports the read-write buffer interface (like <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>)
 and <em>mutate_flag</em> is true (the default), then the buffer is (in effect) passed
-to the underlying <code class="xref c function docutils literal">ioctl</code> system call, the latter's return code is
-passed back to the calling Python, and the buffer's new contents reflect the
+to the underlying <code class="xref c function docutils literal">ioctl</code> system call, the latter’s return code is
+passed back to the calling Python, and the buffer’s new contents reflect the
 action of the <a href="#" class="broken-link"><code class="xref c function docutils literal">ioctl</code></a>.  This is a slight simplification, because if the
 supplied buffer is less than 1024 bytes long it is first copied into a static
 buffer 1024 bytes long which is then passed to <a class="reference internal" href="fcntl.html#py:function:fcntl.ioctl"><code class="xref py function docutils literal">ioctl</code></a> and copied back
@@ -523,7 +523,7 @@ into the supplied buffer.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If the type or size of <em>arg</em> does not match the type or size
-of the operation's argument (for example, if an integer is
+of the operation’s argument (for example, if an integer is
 passed when a pointer is expected, or the information returned in
 the buffer by the operating system is larger than 1024 bytes,
 or the size of the mutable bytes-like object is too small),

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -243,8 +243,8 @@
       
       <a id="supporting-cycle-detection"></a>
 <h1 id="supporting-cyclic-garbage-collection">Supporting Cyclic Garbage Collection</h1>
-<p>Python's support for detecting and collecting garbage which involves circular
-references requires support from object types which are "containers" for other
+<p>Python’s support for detecting and collecting garbage which involves circular
+references requires support from object types which are “containers” for other
 objects which may also be containers.  Types which do not store references to
 other objects, or which only store references to atomic types (such as numbers
 or strings), do not need to provide any explicit support for garbage
@@ -275,7 +275,7 @@ rules:</p>
 <li><p>Before fields which refer to other containers are invalidated,
 <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_UnTrack"><code class="xref c function docutils literal">PyObject_GC_UnTrack</code></a> must be called.</p>
 </li>
-<li><p>The object's memory must be deallocated using <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a>.</p>
+<li><p>The object’s memory must be deallocated using <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a>.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>If a type adds the Py_TPFLAGS_HAVE_GC, then it <em>must</em> implement at least
@@ -295,13 +295,13 @@ does <em>not</em> include the <a class="reference internal" href="typeobj.html#c
   <dt id="c:macro:PyObject_GC_New"><code class="sig-name">PyObject_GC_New(TYPE, typeobj)</code></dt>
   <dd><p>Analogous to <a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c macro docutils literal">PyObject_New</code></a> but for container objects with the
 <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag set.</p>
-<p>Do not call this directly to allocate memory for an object; call the type's
+<p>Do not call this directly to allocate memory for an object; call the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot instead.</p>
-<p>When populating a type's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
+<p>When populating a type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
 <a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a> is preferred over a custom function that
 simply calls this macro.</p>
 <p>Memory allocated by this macro must be freed with
-<a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> (usually called via the object's
+<a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> (usually called via the object’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -322,13 +322,13 @@ simply calls this macro.</p>
   <dt id="c:macro:PyObject_GC_NewVar"><code class="sig-name">PyObject_GC_NewVar(TYPE, typeobj, size)</code></dt>
   <dd><p>Analogous to <a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a> but for container objects with the
 <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag set.</p>
-<p>Do not call this directly to allocate memory for an object; call the type's
+<p>Do not call this directly to allocate memory for an object; call the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot instead.</p>
-<p>When populating a type's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
+<p>When populating a type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
 <a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a> is preferred over a custom function that
 simply calls this macro.</p>
 <p>Memory allocated by this macro must be freed with
-<a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> (usually called via the object's
+<a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> (usually called via the object’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -355,7 +355,7 @@ except for the <a class="reference internal" href="structures.html#c:type:PyObje
 <p>The extra data will be deallocated with the object, but otherwise it is
 not managed by Python.</p>
 <p>Memory allocated by this function must be freed with
-<a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> (usually called via the object's
+<a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> (usually called via the object’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
@@ -420,7 +420,7 @@ already finalized by the garbage collector and 0 otherwise.</p>
   <dt id="c:function:PyObject_GC_Del"><code class="sig-name">void PyObject_GC_Del(void *op)</code></dt>
   <dd><p>Releases memory allocated to an object using <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c macro docutils literal">PyObject_GC_New</code></a> or
 <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_NewVar"><code class="xref c macro docutils literal">PyObject_GC_NewVar</code></a>.</p>
-<p>Do not call this directly to free an object's memory; call the type's
+<p>Do not call this directly to free an object’s memory; call the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot instead.</p>
 <p>Do not use this for memory allocated by <a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c macro docutils literal">PyObject_New</code></a>,
 <a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a>, or related allocation functions; use
@@ -463,7 +463,7 @@ have been removed from the public C API.</p>
 The function should be called with an object to traverse as <em>object</em> and
 the third parameter to the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> handler as <em>arg</em>.  The
 Python core uses several visitor functions to implement cyclic garbage
-detection; it's not expected that users will need to write their own
+detection; it’s not expected that users will need to write their own
 visitor functions.</p>
 </dd>
 </dl>
@@ -504,7 +504,7 @@ if the object is immutable.</p>
   <dd><p>Drop references that may have created reference cycles.  Immutable objects
 do not have to define this method since they can never directly create
 reference cycles.  Note that the object must still be valid after calling
-this method (don't just call <a class="reference internal" href="refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> on a reference).  The
+this method (don’t just call <a class="reference internal" href="refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> on a reference).  The
 collector will call this method if it detects that this object is involved
 in a reference cycle.</p>
 </dd>

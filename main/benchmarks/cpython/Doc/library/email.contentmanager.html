@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -504,16 +504,16 @@ found:</p>
 <ul>
 <li><p>the type itself (<code>typ</code>)</p>
 </li>
-<li><p>the type's fully qualified name (<code>typ.__module__ + '.' +
+<li><p>the type’s fully qualified name (<code>typ.__module__ + '.' +
 typ.__qualname__</code>).</p>
 </li>
-<li><p>the type's <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__qualname__"><code class="xref py attribute docutils literal">qualname</code></a> (<code>typ.__qualname__</code>)</p>
+<li><p>the type’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__qualname__"><code class="xref py attribute docutils literal">qualname</code></a> (<code>typ.__qualname__</code>)</p>
 </li>
-<li><p>the type's <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__name__"><code class="xref py attribute docutils literal">name</code></a> (<code>typ.__name__</code>).</p>
+<li><p>the type’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__name__"><code class="xref py attribute docutils literal">name</code></a> (<code>typ.__name__</code>).</p>
 </li>
 </ul>
 <p>If none of the above match, repeat all of the checks above for each of
-the types in the <a class="reference internal" href="../glossary.html#term-mro"><span class="xref std std-term">MRO</span></a> (<a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__mro__"><code class="xref py attribute docutils literal">typ.__mro__</code></a>).
+the types in the <a class="reference internal" href="../glossary.html#term-MRO"><span class="xref std std-term">MRO</span></a> (<a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__mro__"><code class="xref py attribute docutils literal">typ.__mro__</code></a>).
 Finally, if no other key
 yields a handler, check for a handler for the key <code>None</code>.  If there is
 no handler for <code>None</code>, raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> for the fully
@@ -602,7 +602,7 @@ encoded in the specified encoding (for example, specifying a <em>cte</em> of
 determine the most compact encoding.  Prior to encoding,
 <a class="reference internal" href="stdtypes.html#py:method:str.splitlines"><code class="xref py method docutils literal">str.splitlines</code></a> is used to normalize all line boundaries,
 ensuring that each line of the payload is terminated by the
-current policy's <a href="#" class="broken-link"><code class="xref py data docutils literal">linesep</code></a> property
+current policy’s <a href="#" class="broken-link"><code class="xref py data docutils literal">linesep</code></a> property
 (even if the original string did not end with one).</p>
 </li>
 <li><p>For <code>bytes</code> objects, <em>cte</em> is taken to be base64 if not set,

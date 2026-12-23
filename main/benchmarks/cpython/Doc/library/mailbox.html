@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -394,7 +394,7 @@
 <p>This module defines two classes, <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> and <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a>, for
 accessing and manipulating on-disk mailboxes and the messages they contain.
 <code class="xref py class docutils literal">Mailbox</code> offers a dictionary-like mapping from keys to messages.
-<code class="xref py class docutils literal">Message</code> extends the <a class="reference internal" href="email.message.html#py:module:email.message" title="email.message: The base class representing email messages."><code class="xref py module docutils literal">email.message</code></a> module's
+<code class="xref py class docutils literal">Message</code> extends the <a class="reference internal" href="email.message.html#py:module:email.message" title="email.message: The base class representing email messages."><code class="xref py module docutils literal">email.message</code></a> module’s
 <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">Message</code></a> class with format-specific state and behavior.
 Supported mailbox formats are Maildir, mbox, MH, Babyl, and MMDF.</p>
 <div class="admonition seealso">
@@ -424,7 +424,7 @@ methods <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailb
 noteworthy ways. Each time a message is requested, a new representation
 (typically a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> instance) is generated based upon the current
 state of the mailbox. Similarly, when a message is added to a
-<code class="xref py class docutils literal">Mailbox</code> instance, the provided message representation's contents are
+<code class="xref py class docutils literal">Mailbox</code> instance, the provided message representation’s contents are
 copied. In neither case is a reference to the message representation kept by
 the <code class="xref py class docutils literal">Mailbox</code> instance.</p>
 <p>The default <code class="xref py class docutils literal">Mailbox</code> <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> iterates over message
@@ -442,7 +442,7 @@ removed.</p>
 changed by some other process.  The safest mailbox format to use for such
 tasks is <a class="reference internal" href="mailbox.html#py:class:mailbox.Maildir"><code class="xref py class docutils literal">Maildir</code></a>; try to avoid using single-file formats such as
 <a class="reference internal" href="mailbox.html#py:class:mailbox.mbox"><code class="xref py class docutils literal">mbox</code></a> for
-concurrent writing.  If you're modifying a mailbox, you <em>must</em> lock it by
+concurrent writing.  If you’re modifying a mailbox, you <em>must</em> lock it by
 calling the <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.lock"><code class="xref py method docutils literal">lock</code></a> and <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.unlock"><code class="xref py method docutils literal">unlock</code></a> methods <em>before</em> reading any
 messages in the file or making any changes by adding or deleting a
 message.  Failing to lock the mailbox runs the risk of losing messages or
@@ -457,7 +457,7 @@ it.</p>
 <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> instance, a string, a byte string, or a
 file-like object (which should be open in binary mode). If <em>message</em> is
 an instance of the
-appropriate format-specific <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> subclass (e.g., if it's an
+appropriate format-specific <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> subclass (e.g., if it’s an
 <a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a> instance and this is an <a class="reference internal" href="mailbox.html#py:class:mailbox.mbox"><code class="xref py class docutils literal">mbox</code></a> instance), its
 format-specific information is used. Otherwise, reasonable defaults for
 format-specific information are used.</p>
@@ -488,7 +488,7 @@ instance, an <a class="reference internal" href="email.compat32-message.html#py:
 string, or a file-like object (which should be open in binary mode). If
 <em>message</em> is an
 instance of the appropriate format-specific <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> subclass
-(e.g., if it's an <a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a> instance and this is an
+(e.g., if it’s an <a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a> instance and this is an
 <a class="reference internal" href="mailbox.html#py:class:mailbox.mbox"><code class="xref py class docutils literal">mbox</code></a> instance), its format-specific information is
 used. Otherwise, the format-specific information of the message that
 currently corresponds to <em>key</em> is left unchanged.</p>
@@ -703,13 +703,13 @@ unnecessary.</p>
 :file:`tmp` subdirectory and then moved to the :file:`new` subdirectory to
 finalize delivery. A mail user agent may subsequently move the message to the
 :file:`cur` subdirectory and store information about the state of the message
-in a special "info" section appended to its file name.</p>
+in a special “info” section appended to its file name.</p>
 <p>Folders of the style introduced by the Courier mail transfer agent are also
 supported. Any subdirectory of the main mailbox is considered a folder if
 <code>'.'</code> is the first character in its name. Folder names are represented by
 <code class="xref py class docutils literal">Maildir</code> without the leading <code>'.'</code>. Each folder is itself a Maildir
 mailbox but should not contain other folders. Instead, a logical nesting is
-indicated using <code>'.'</code> to delimit levels, e.g., "Archived.2005.07".</p>
+indicated using <code>'.'</code> to delimit levels, e.g., “Archived.2005.07”.</p>
 <dl class="py attribute">
   <dt id="py:attribute:mailbox.Maildir.colon"><code class="sig-name">Maildir.colon</code></dt>
   <dd><p>The Maildir specification requires the use of a colon (<code>':'</code>) in certain
@@ -772,9 +772,9 @@ Use this method when iterating over the keys to determine which
 messages are interesting to get.</p>
 <p>If you do have a <a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> object, use
 its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_flags"><code class="xref py method docutils literal">get_flags</code></a> method instead, because
-changes made by the message's <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_flags"><code class="xref py method docutils literal">set_flags</code></a>,
+changes made by the message’s <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_flags"><code class="xref py method docutils literal">set_flags</code></a>,
 <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.add_flag"><code class="xref py method docutils literal">add_flag</code></a> and <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.remove_flag"><code class="xref py method docutils literal">remove_flag</code></a>
-methods are not reflected here until the mailbox's
+methods are not reflected here until the mailbox’s
 <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a> method is called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -794,7 +794,7 @@ Calling <code>some_mailbox.set_flags(key, flags)</code> is similar to</p>
 <p>If you do have a <a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> object, use
 its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_flags"><code class="xref py method docutils literal">set_flags</code></a> method instead, because
 changes made with this mailbox method will not be visible to the
-message object's method, <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_flags"><code class="xref py method docutils literal">get_flags</code></a>.</p>
+message object’s method, <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_flags"><code class="xref py method docutils literal">get_flags</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -805,7 +805,7 @@ message object's method, <a class="reference internal" href="mailbox.html#py:met
   <dd><p>On the message corresponding to <em>key</em>, set the flags specified
 by <em>flag</em> without changing other flags. To add more than one
 flag at a time, <em>flag</em> may be a string of more than one character.</p>
-<p>Considerations for using this method versus the message object's
+<p>Considerations for using this method versus the message object’s
 <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.add_flag"><code class="xref py method docutils literal">add_flag</code></a> method are similar to
 those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.set_flags"><code class="xref py method docutils literal">set_flags</code></a>; see the discussion there.</p>
 <div class="versionadded">
@@ -818,7 +818,7 @@ those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Mai
   <dd><p>On the message corresponding to <em>key</em>, unset the flags specified
 by <em>flag</em> without changing other flags. To remove more than one
 flag at a time, <em>flag</em> may be a string of more than one character.</p>
-<p>Considerations for using this method versus the message object's
+<p>Considerations for using this method versus the message object’s
 <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.remove_flag"><code class="xref py method docutils literal">remove_flag</code></a> method are similar to
 those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.set_flags"><code class="xref py method docutils literal">set_flags</code></a>; see the discussion there.</p>
 <div class="versionadded">
@@ -836,8 +836,8 @@ Use this method when iterating over the keys to determine which
 messages are interesting to get.</p>
 <p>If you do have a <a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> object, use
 its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_info"><code class="xref py method docutils literal">get_info</code></a> method instead, because
-changes made by the message's <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_info"><code class="xref py method docutils literal">set_info</code></a> method
-are not reflected here until the mailbox's <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a> method
+changes made by the message’s <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_info"><code class="xref py method docutils literal">set_info</code></a> method
+are not reflected here until the mailbox’s <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a> method
 is called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -856,7 +856,7 @@ Calling <code>some_mailbox.set_info(key, flags)</code> is similar to</p>
 <p>If you do have a <a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> object, use
 its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_info"><code class="xref py method docutils literal">set_info</code></a> method instead, because
 changes made with this mailbox method will not be visible to the
-message object's method, <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_info"><code class="xref py method docutils literal">get_info</code></a>.</p>
+message object’s method, <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_info"><code class="xref py method docutils literal">get_info</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -913,7 +913,7 @@ supporting folders.</p>
 </dd>
 <dt><a href="https://cr.yp.to/proto/maildir.html">Using maildir format</a></dt>
 <dd><p>Notes on Maildir by its inventor. Includes an updated name-creation scheme and
-details on "info" semantics.</p>
+details on “info” semantics.</p>
 </dd>
 </dl>
 </div>
@@ -929,20 +929,20 @@ representation. If <em>create</em> is <code>True</code>, the mailbox is created 
 exist.</p>
 <p>The mbox format is the classic format for storing mail on Unix systems. All
 messages in an mbox mailbox are stored in a single file with the beginning of
-each message indicated by a line whose first five characters are "From ".</p>
+each message indicated by a line whose first five characters are “From “.</p>
 <p>Several variations of the mbox format exist to address perceived shortcomings in
 the original. In the interest of compatibility, <code class="xref py class docutils literal">mbox</code> implements the
 original format, which is sometimes referred to as :dfn:`mboxo`. This means that
 the :mailheader:`Content-Length` header, if present, is ignored and that any
-occurrences of "From " at the beginning of a line in a message body are
-transformed to "&gt;From " when storing the message, although occurrences of "&gt;From
-" are not transformed to "From " when reading the message.</p>
+occurrences of “From “ at the beginning of a line in a message body are
+transformed to “&gt;From “ when storing the message, although occurrences of “&gt;From
+“ are not transformed to “From “ when reading the message.</p>
 <p>Some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> methods implemented by <code class="xref py class docutils literal">mbox</code> deserve special
 remarks:</p>
 <dl class="py method">
   <dt id="py:method:mailbox.mbox.get_bytes"><code class="sig-name">get_bytes(key, from_=False)</code></dt>
   <dd><p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
-The first line of an mbox file entry is the Unix "From " line.
+The first line of an mbox file entry is the Unix “From “ line.
 If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
@@ -952,14 +952,14 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
 <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.close"><code class="xref py method docutils literal">close</code></a> on the <code class="xref py class docutils literal">mbox</code> instance may yield
 unpredictable results or raise an exception.</p>
 <p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
-The first line of an mbox file entry is the Unix "From " line.
+The first line of an mbox file entry is the Unix “From “ line.
 If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.mbox.get_string"><code class="sig-name">get_string(key, from_=False)</code></dt>
   <dd><p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
-The first line of an mbox file entry is the Unix "From " line.
+The first line of an mbox file entry is the Unix “From “ line.
 If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
@@ -981,7 +981,7 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
 <dt><a href="https://www.jwz.org/doc/content-length.html">Configuring Netscape Mail on Unix: Why The Content-Length Format is Bad</a></dt>
 <dd><p>An argument for using the original mbox format rather than a variation.</p>
 </dd>
-<dt><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000383.shtml">"mbox" is a family of several mutually incompatible mailbox formats</a></dt>
+<dt><a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000383.shtml">“mbox” is a family of several mutually incompatible mailbox formats</a></dt>
 <dd><p>A history of mbox variations.</p>
 </dd>
 </dl>
@@ -1004,14 +1004,14 @@ support :dfn:`sequences`, which are named lists used to logically group
 messages without moving them to sub-folders. Sequences are defined in a file
 called :file:`.mh_sequences` in each folder.</p>
 <p>The <code class="xref py class docutils literal">MH</code> class manipulates MH mailboxes, but it does not attempt to
-emulate all of <strong class="program">mh</strong>'s behaviors. In particular, it does not modify
+emulate all of <strong class="program">mh</strong>’s behaviors. In particular, it does not modify
 and is not affected by the :file:`context` or :file:`.mh_profile` files that
 are used by <strong class="program">mh</strong> to store its state and configuration.</p>
 <p><code class="xref py class docutils literal">MH</code> instances have all of the methods of <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> in addition
 to the following:</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Supported folders that don't contain a :file:`.mh_sequences` file.</p>
+<p>Supported folders that don’t contain a :file:`.mh_sequences` file.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:mailbox.MH.list_folders"><code class="sig-name">list_folders()</code></dt>
@@ -1199,15 +1199,15 @@ Distribution Facility, a mail transfer agent. Each message is in the same
 form as an mbox message but is bracketed before and after by lines containing
 four Control-A (<code>'\001'</code>) characters. As with the mbox format, the
 beginning of each message is indicated by a line whose first five characters
-are "From ", but additional occurrences of "From " are not transformed to
-"&gt;From " when storing messages because the extra message separator lines
+are “From “, but additional occurrences of “From “ are not transformed to
+“&gt;From “ when storing messages because the extra message separator lines
 prevent mistaking such occurrences for the starts of subsequent messages.</p>
 <p>Some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a> methods implemented by <code class="xref py class docutils literal">MMDF</code> deserve special
 remarks:</p>
 <dl class="py method">
   <dt id="py:method:mailbox.MMDF.get_bytes"><code class="sig-name">get_bytes(key, from_=False)</code></dt>
   <dd><p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
-The first line of an mbox file entry is the Unix "From " line.
+The first line of an mbox file entry is the Unix “From “ line.
 If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
@@ -1217,7 +1217,7 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
 <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.close"><code class="xref py method docutils literal">close</code></a> on the <code class="xref py class docutils literal">MMDF</code> instance may yield
 unpredictable results or raise an exception.</p>
 <p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
-The first line of an mbox file entry is the Unix "From " line.
+The first line of an mbox file entry is the Unix “From “ line.
 If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dd>
 </dl>
@@ -1246,7 +1246,7 @@ Facility.</p>
 <h2 id="message-objects"><code class="xref py class docutils literal">Message</code> objects</h2>
 <dl class="py class">
   <dt id="py:class:mailbox.Message"><em class="property">class</em> <code class="sig-name">Message(message=None)</code></dt>
-  <dd><p>A subclass of the <a class="reference internal" href="email.message.html#py:module:email.message" title="email.message: The base class representing email messages."><code class="xref py module docutils literal">email.message</code></a> module's
+  <dd><p>A subclass of the <a class="reference internal" href="email.message.html#py:module:email.message" title="email.message: The base class representing email messages."><code class="xref py module docutils literal">email.message</code></a> module’s
 <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">Message</code></a>. Subclasses of <code class="xref py class docutils literal">mailbox.Message</code> add
 mailbox-format-specific state and behavior.</p>
 <p>If <em>message</em> is omitted, the new instance is created in a default, empty state.
@@ -1282,12 +1282,12 @@ meaning as with the <a class="reference internal" href="mailbox.html#py:class:ma
 <p>Typically, a mail user agent application moves all of the messages in the
 :file:`new` subdirectory to the :file:`cur` subdirectory after the first time
 the user opens and closes the mailbox, recording that the messages are old
-whether or not they've actually been read. Each message in :file:`cur` has an
-"info" section added to its file name to store information about its state.
-(Some mail readers may also add an "info" section to messages in
-:file:`new`.)  The "info" section may take one of two forms: it may contain
-"2," followed by a list of standardized flags (e.g., "2,FR") or it may
-contain "1," followed by so-called experimental information. Standard flags
+whether or not they’ve actually been read. Each message in :file:`cur` has an
+“info” section added to its file name to store information about its state.
+(Some mail readers may also add an “info” section to messages in
+:file:`new`.)  The “info” section may take one of two forms: it may contain
+“2,” followed by a list of standardized flags (e.g., “2,FR”) or it may
+contain “1,” followed by so-called experimental information. Standard flags
 for Maildir messages are as follows:</p>
 <table>
 <thead>
@@ -1354,8 +1354,8 @@ for Maildir messages are as follows:</p>
 <p><code class="xref py class docutils literal">MaildirMessage</code> instances offer the following methods:</p>
 <dl class="py method">
   <dt id="py:method:mailbox.MaildirMessage.get_subdir"><code class="sig-name">get_subdir()</code></dt>
-  <dd><p>Return either "new" (if the message should be stored in the :file:`new`
-subdirectory) or "cur" (if the message should be stored in the :file:`cur`
+  <dd><p>Return either “new” (if the message should be stored in the :file:`new`
+subdirectory) or “cur” (if the message should be stored in the :file:`cur`
 subdirectory).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1369,7 +1369,7 @@ read. A message <code>msg</code> has been read if <code>"S" in msg.get_flags()</
 <dl class="py method">
   <dt id="py:method:mailbox.MaildirMessage.set_subdir"><code class="sig-name">set_subdir(subdir)</code></dt>
   <dd><p>Set the subdirectory the message should be stored in. Parameter <em>subdir</em>
-must be either "new" or "cur".</p>
+must be either “new” or “cur”.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1378,7 +1378,7 @@ must be either "new" or "cur".</p>
 message complies with the standard Maildir format, the result is the
 concatenation in alphabetical order of zero or one occurrence of each of
 <code>'D'</code>, <code>'F'</code>, <code>'P'</code>, <code>'R'</code>, <code>'S'</code>, and <code>'T'</code>. The empty string
-is returned if no flags are set or if "info" contains experimental
+is returned if no flags are set or if “info” contains experimental
 semantics.</p>
 </dd>
 </dl>
@@ -1391,7 +1391,7 @@ semantics.</p>
   <dt id="py:method:mailbox.MaildirMessage.add_flag"><code class="sig-name">add_flag(flag)</code></dt>
   <dd><p>Set the flag(s) specified by <em>flag</em> without changing other flags. To add
 more than one flag at a time, <em>flag</em> may be a string of more than one
-character. The current "info" is overwritten whether or not it contains
+character. The current “info” is overwritten whether or not it contains
 experimental information rather than flags.</p>
 </dd>
 </dl>
@@ -1399,8 +1399,8 @@ experimental information rather than flags.</p>
   <dt id="py:method:mailbox.MaildirMessage.remove_flag"><code class="sig-name">remove_flag(flag)</code></dt>
   <dd><p>Unset the flag(s) specified by <em>flag</em> without changing other flags. To
 remove more than one flag at a time, <em>flag</em> maybe a string of more than
-one character.  If "info" contains experimental information rather than
-flags, the current "info" is not modified.</p>
+one character.  If “info” contains experimental information rather than
+flags, the current “info” is not modified.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1417,14 +1417,14 @@ representing seconds since the epoch.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.MaildirMessage.get_info"><code class="sig-name">get_info()</code></dt>
-  <dd><p>Return a string containing the "info" for a message. This is useful for
-accessing and modifying "info" that is experimental (i.e., not a list of
+  <dd><p>Return a string containing the “info” for a message. This is useful for
+accessing and modifying “info” that is experimental (i.e., not a list of
 flags).</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.MaildirMessage.set_info"><code class="sig-name">set_info(info)</code></dt>
-  <dd><p>Set "info" to <em>info</em>, which should be a string.</p>
+  <dd><p>Set “info” to <em>info</em>, which should be a string.</p>
 </dd>
 </dl>
 </dd>
@@ -1445,7 +1445,7 @@ state</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"cur" subdirectory</p>
+<td><p>“cur” subdirectory</p>
 </td>
 <td><p>O flag</p>
 </td>
@@ -1489,27 +1489,27 @@ state</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"cur" subdirectory</p>
+<td><p>“cur” subdirectory</p>
 </td>
-<td><p>"unseen" sequence</p>
+<td><p>“unseen” sequence</p>
 </td>
 </tr>
 <tr>
-<td><p>"cur" subdirectory and S flag</p>
+<td><p>“cur” subdirectory and S flag</p>
 </td>
-<td><p>no "unseen" sequence</p>
+<td><p>no “unseen” sequence</p>
 </td>
 </tr>
 <tr>
 <td><p>F flag</p>
 </td>
-<td><p>"flagged" sequence</p>
+<td><p>“flagged” sequence</p>
 </td>
 </tr>
 <tr>
 <td><p>R flag</p>
 </td>
-<td><p>"replied" sequence</p>
+<td><p>“replied” sequence</p>
 </td>
 </tr>
 </tbody>
@@ -1527,33 +1527,33 @@ state</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"cur" subdirectory</p>
+<td><p>“cur” subdirectory</p>
 </td>
-<td><p>"unseen" label</p>
+<td><p>“unseen” label</p>
 </td>
 </tr>
 <tr>
-<td><p>"cur" subdirectory and S flag</p>
+<td><p>“cur” subdirectory and S flag</p>
 </td>
-<td><p>no "unseen" label</p>
+<td><p>no “unseen” label</p>
 </td>
 </tr>
 <tr>
 <td><p>P flag</p>
 </td>
-<td><p>"forwarded" or "resent" label</p>
+<td><p>“forwarded” or “resent” label</p>
 </td>
 </tr>
 <tr>
 <td><p>R flag</p>
 </td>
-<td><p>"answered" label</p>
+<td><p>“answered” label</p>
 </td>
 </tr>
 <tr>
 <td><p>T flag</p>
 </td>
-<td><p>"deleted" label</p>
+<td><p>“deleted” label</p>
 </td>
 </tr>
 </tbody>
@@ -1565,8 +1565,8 @@ state</p>
   <dd><p>A message with mbox-specific behaviors. Parameter <em>message</em> has the same meaning
 as with the <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> constructor.</p>
 <p>Messages in an mbox mailbox are stored together in a single file. The
-sender's envelope address and the time of delivery are typically stored in a
-line beginning with "From " that is used to indicate the start of a message,
+sender’s envelope address and the time of delivery are typically stored in a
+line beginning with “From “ that is used to indicate the start of a message,
 though there is considerable variation in the exact format of this data among
 mbox implementations. Flags that indicate the state of the message, such as
 whether it has been read or marked as important, are typically stored in
@@ -1626,21 +1626,21 @@ whether it has been read or marked as important, are typically stored in
 </tr>
 </tbody>
 </table>
-<p>The "R" and "O" flags are stored in the :mailheader:`Status` header, and the
-"D", "F", and "A" flags are stored in the :mailheader:`X-Status` header. The
+<p>The “R” and “O” flags are stored in the :mailheader:`Status` header, and the
+“D”, “F”, and “A” flags are stored in the :mailheader:`X-Status` header. The
 flags and headers typically appear in the order mentioned.</p>
 <p><code class="xref py class docutils literal">mboxMessage</code> instances offer the following methods:</p>
 <dl class="py method">
   <dt id="py:method:mailbox.mboxMessage.get_from"><code class="sig-name">get_from()</code></dt>
-  <dd><p>Return a string representing the "From " line that marks the start of the
-message in an mbox mailbox. The leading "From " and the trailing newline
+  <dd><p>Return a string representing the “From “ line that marks the start of the
+message in an mbox mailbox. The leading “From “ and the trailing newline
 are excluded.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.mboxMessage.set_from"><code class="sig-name">set_from(from_, time_=None)</code></dt>
-  <dd><p>Set the "From " line to <em>from_</em>, which should be specified without a
-leading "From " or trailing newline. For convenience, <em>time_</em> may be
+  <dd><p>Set the “From “ line to <em>from_</em>, which should be specified without a
+leading “From “ or trailing newline. For convenience, <em>time_</em> may be
 specified and will be formatted appropriately and appended to <em>from_</em>. If
 <em>time_</em> is specified, it should be a <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">time.struct_time</code></a> instance, a
 tuple suitable for passing to <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>, or <code>True</code> (to use
@@ -1679,8 +1679,8 @@ one character.</p>
 </dd>
 </dl>
 <p>When an <code class="xref py class docutils literal">mboxMessage</code> instance is created based upon a
-<a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> instance, a "From " line is generated based upon the
-<a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> instance's delivery date, and the following conversions
+<a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> instance, a “From “ line is generated based upon the
+<a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> instance’s delivery date, and the following conversions
 take place:</p>
 <table>
 <thead>
@@ -1701,7 +1701,7 @@ take place:</p>
 <tr>
 <td><p>O flag</p>
 </td>
-<td><p>"cur" subdirectory</p>
+<td><p>“cur” subdirectory</p>
 </td>
 </tr>
 <tr>
@@ -1739,25 +1739,25 @@ take place:</p>
 <tr>
 <td><p>R flag and O flag</p>
 </td>
-<td><p>no "unseen" sequence</p>
+<td><p>no “unseen” sequence</p>
 </td>
 </tr>
 <tr>
 <td><p>O flag</p>
 </td>
-<td><p>"unseen" sequence</p>
+<td><p>“unseen” sequence</p>
 </td>
 </tr>
 <tr>
 <td><p>F flag</p>
 </td>
-<td><p>"flagged" sequence</p>
+<td><p>“flagged” sequence</p>
 </td>
 </tr>
 <tr>
 <td><p>A flag</p>
 </td>
-<td><p>"replied" sequence</p>
+<td><p>“replied” sequence</p>
 </td>
 </tr>
 </tbody>
@@ -1777,32 +1777,32 @@ take place:</p>
 <tr>
 <td><p>R flag and O flag</p>
 </td>
-<td><p>no "unseen" label</p>
+<td><p>no “unseen” label</p>
 </td>
 </tr>
 <tr>
 <td><p>O flag</p>
 </td>
-<td><p>"unseen" label</p>
+<td><p>“unseen” label</p>
 </td>
 </tr>
 <tr>
 <td><p>D flag</p>
 </td>
-<td><p>"deleted" label</p>
+<td><p>“deleted” label</p>
 </td>
 </tr>
 <tr>
 <td><p>A flag</p>
 </td>
-<td><p>"answered" label</p>
+<td><p>“answered” label</p>
 </td>
 </tr>
 </tbody>
 </table>
 <p>When a <code class="xref py class docutils literal">mboxMessage</code> instance is created based upon an
 <a class="reference internal" href="mailbox.html#py:class:mailbox.MMDFMessage"><code class="xref py class docutils literal">MMDFMessage</code></a>
-instance, the "From " line is copied and all flags directly correspond:</p>
+instance, the “From “ line is copied and all flags directly correspond:</p>
 <table>
 <thead>
 <tr>
@@ -1922,19 +1922,19 @@ formats, as follows:</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"unseen" sequence</p>
+<td><p>“unseen” sequence</p>
 </td>
 <td><p>no S flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"replied" sequence</p>
+<td><p>“replied” sequence</p>
 </td>
 <td><p>R flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"flagged" sequence</p>
+<td><p>“flagged” sequence</p>
 </td>
 <td><p>F flag</p>
 </td>
@@ -1957,19 +1957,19 @@ state</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"unseen" sequence</p>
+<td><p>“unseen” sequence</p>
 </td>
 <td><p>no R flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"replied" sequence</p>
+<td><p>“replied” sequence</p>
 </td>
 <td><p>A flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"flagged" sequence</p>
+<td><p>“flagged” sequence</p>
 </td>
 <td><p>F flag</p>
 </td>
@@ -1989,15 +1989,15 @@ state</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"unseen" sequence</p>
+<td><p>“unseen” sequence</p>
 </td>
-<td><p>"unseen" label</p>
+<td><p>“unseen” label</p>
 </td>
 </tr>
 <tr>
-<td><p>"replied" sequence</p>
+<td><p>“replied” sequence</p>
 </td>
-<td><p>"answered" label</p>
+<td><p>“answered” label</p>
 </td>
 </tr>
 </tbody>
@@ -2090,13 +2090,13 @@ complete. Visible headers may be accessed explicitly if desired.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.BabylMessage.get_visible"><code class="sig-name">get_visible()</code></dt>
-  <dd><p>Return a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> instance whose headers are the message's
+  <dd><p>Return a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> instance whose headers are the message’s
 visible headers and whose body is empty.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.BabylMessage.set_visible"><code class="sig-name">set_visible(visible)</code></dt>
-  <dd><p>Set the message's visible headers to be the same as the headers in
+  <dd><p>Set the message’s visible headers to be the same as the headers in
 <em>message</em>.  Parameter <em>visible</em> should be a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> instance, an
 <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> instance, a string, or a file-like object
 (which should be open in text mode).</p>
@@ -2104,7 +2104,7 @@ visible headers and whose body is empty.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.BabylMessage.update_visible"><code class="sig-name">update_visible()</code></dt>
-  <dd><p>When a <code class="xref py class docutils literal">BabylMessage</code> instance's original headers are modified, the
+  <dd><p>When a <code class="xref py class docutils literal">BabylMessage</code> instance’s original headers are modified, the
 visible headers are not automatically modified to correspond. This method
 updates the visible headers as follows: each visible header with a
 corresponding original header is set to the value of the original header,
@@ -2130,25 +2130,25 @@ the visible headers.</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"unseen" label</p>
+<td><p>“unseen” label</p>
 </td>
 <td><p>no S flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"deleted" label</p>
+<td><p>“deleted” label</p>
 </td>
 <td><p>T flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"answered" label</p>
+<td><p>“answered” label</p>
 </td>
 <td><p>R flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"forwarded" label</p>
+<td><p>“forwarded” label</p>
 </td>
 <td><p>P flag</p>
 </td>
@@ -2171,19 +2171,19 @@ state</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"unseen" label</p>
+<td><p>“unseen” label</p>
 </td>
 <td><p>no R flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"deleted" label</p>
+<td><p>“deleted” label</p>
 </td>
 <td><p>D flag</p>
 </td>
 </tr>
 <tr>
-<td><p>"answered" label</p>
+<td><p>“answered” label</p>
 </td>
 <td><p>A flag</p>
 </td>
@@ -2203,15 +2203,15 @@ state</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"unseen" label</p>
+<td><p>“unseen” label</p>
 </td>
-<td><p>"unseen" sequence</p>
+<td><p>“unseen” sequence</p>
 </td>
 </tr>
 <tr>
-<td><p>"answered" label</p>
+<td><p>“answered” label</p>
 </td>
-<td><p>"replied" sequence</p>
+<td><p>“replied” sequence</p>
 </td>
 </tr>
 </tbody>
@@ -2223,8 +2223,8 @@ state</p>
   <dd><p>A message with MMDF-specific behaviors. Parameter <em>message</em> has the same meaning
 as with the <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> constructor.</p>
 <p>As with message in an mbox mailbox, MMDF messages are stored with the
-sender's address and the delivery date in an initial line beginning with
-"From ".  Likewise, flags that indicate the state of the message are
+sender’s address and the delivery date in an initial line beginning with
+“From “.  Likewise, flags that indicate the state of the message are
 typically stored in :mailheader:`Status` and :mailheader:`X-Status` headers.</p>
 <p>Conventional flags for MMDF messages are identical to those of mbox message
 and are as follows:</p>
@@ -2282,22 +2282,22 @@ and are as follows:</p>
 </tr>
 </tbody>
 </table>
-<p>The "R" and "O" flags are stored in the :mailheader:`Status` header, and the
-"D", "F", and "A" flags are stored in the :mailheader:`X-Status` header. The
+<p>The “R” and “O” flags are stored in the :mailheader:`Status` header, and the
+“D”, “F”, and “A” flags are stored in the :mailheader:`X-Status` header. The
 flags and headers typically appear in the order mentioned.</p>
 <p><code class="xref py class docutils literal">MMDFMessage</code> instances offer the following methods, which are
 identical to those offered by <a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a>:</p>
 <dl class="py method">
   <dt id="py:method:mailbox.MMDFMessage.get_from"><code class="sig-name">get_from()</code></dt>
-  <dd><p>Return a string representing the "From " line that marks the start of the
-message in an mbox mailbox. The leading "From " and the trailing newline
+  <dd><p>Return a string representing the “From “ line that marks the start of the
+message in an mbox mailbox. The leading “From “ and the trailing newline
 are excluded.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.MMDFMessage.set_from"><code class="sig-name">set_from(from_, time_=None)</code></dt>
-  <dd><p>Set the "From " line to <em>from_</em>, which should be specified without a
-leading "From " or trailing newline. For convenience, <em>time_</em> may be
+  <dd><p>Set the “From “ line to <em>from_</em>, which should be specified without a
+leading “From “ or trailing newline. For convenience, <em>time_</em> may be
 specified and will be formatted appropriately and appended to <em>from_</em>. If
 <em>time_</em> is specified, it should be a <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">time.struct_time</code></a> instance, a
 tuple suitable for passing to <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>, or <code>True</code> (to use
@@ -2336,8 +2336,8 @@ one character.</p>
 </dd>
 </dl>
 <p>When an <code class="xref py class docutils literal">MMDFMessage</code> instance is created based upon a
-<a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> instance, a "From " line is generated based upon the
-<a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> instance's delivery date, and the following conversions
+<a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> instance, a “From “ line is generated based upon the
+<a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> instance’s delivery date, and the following conversions
 take place:</p>
 <table>
 <thead>
@@ -2358,7 +2358,7 @@ take place:</p>
 <tr>
 <td><p>O flag</p>
 </td>
-<td><p>"cur" subdirectory</p>
+<td><p>“cur” subdirectory</p>
 </td>
 </tr>
 <tr>
@@ -2396,25 +2396,25 @@ take place:</p>
 <tr>
 <td><p>R flag and O flag</p>
 </td>
-<td><p>no "unseen" sequence</p>
+<td><p>no “unseen” sequence</p>
 </td>
 </tr>
 <tr>
 <td><p>O flag</p>
 </td>
-<td><p>"unseen" sequence</p>
+<td><p>“unseen” sequence</p>
 </td>
 </tr>
 <tr>
 <td><p>F flag</p>
 </td>
-<td><p>"flagged" sequence</p>
+<td><p>“flagged” sequence</p>
 </td>
 </tr>
 <tr>
 <td><p>A flag</p>
 </td>
-<td><p>"replied" sequence</p>
+<td><p>“replied” sequence</p>
 </td>
 </tr>
 </tbody>
@@ -2434,31 +2434,31 @@ take place:</p>
 <tr>
 <td><p>R flag and O flag</p>
 </td>
-<td><p>no "unseen" label</p>
+<td><p>no “unseen” label</p>
 </td>
 </tr>
 <tr>
 <td><p>O flag</p>
 </td>
-<td><p>"unseen" label</p>
+<td><p>“unseen” label</p>
 </td>
 </tr>
 <tr>
 <td><p>D flag</p>
 </td>
-<td><p>"deleted" label</p>
+<td><p>“deleted” label</p>
 </td>
 </tr>
 <tr>
 <td><p>A flag</p>
 </td>
-<td><p>"answered" label</p>
+<td><p>“answered” label</p>
 </td>
 </tr>
 </tbody>
 </table>
 <p>When an <code class="xref py class docutils literal">MMDFMessage</code> instance is created based upon an
-<a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a> instance, the "From " line is copied and all flags directly
+<a class="reference internal" href="mailbox.html#py:class:mailbox.mboxMessage"><code class="xref py class docutils literal">mboxMessage</code></a> instance, the “From “ line is copied and all flags directly
 correspond:</p>
 <table>
 <thead>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -621,7 +621,7 @@ previous simple module-based configuration example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">warning</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">warn message<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">error</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">error message<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">critical</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">critical message<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Notice that the 'application' code does not care about multiple handlers.  All
+<p>Notice that the ‘application’ code does not care about multiple handlers.  All
 that changed was the addition and configuration of a new handler named <em>fh</em>.</p>
 <p>The ability to create new handlers with higher- or lower-severity filters can be
 very helpful when writing and testing an application.  Instead of using many
@@ -632,11 +632,11 @@ need them again.  At that time, the only change that needs to happen is to
 modify the severity level of the logger and/or handler to debug.</p>
 <a id="multiple-destinations"></a>
 <h2 id="logging-to-multiple-destinations">Logging to multiple destinations</h2>
-<p>Let's say you want to log to console and file with different message formats and
+<p>Let’s say you want to log to console and file with different message formats and
 in differing circumstances. Say you want to log messages with levels of DEBUG
 and higher to file, and those messages at level INFO and higher to the console.
-Let's also assume that the file should contain timestamps, but the console
-messages should not. Here's how you can achieve this:</p>
+Let’s also assume that the file should contain timestamps, but the console
+messages should not. Here’s how you can achieve this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span></span></span>
 <span class="hl-source hl-python"></span>
@@ -706,7 +706,7 @@ and that you have the permissions to create and update files in it.</p>
 <h2 id="custom-handling-of-levels">Custom handling of levels</h2>
 <p>Sometimes, you might want to do something slightly different from the standard
 handling of levels in handlers, where all levels above a threshold get
-processed by a handler. To do this, you need to use filters. Let's look at a
+processed by a handler. To do this, you need to use filters. Let’s look at a
 scenario where you want to arrange things as follows:</p>
 <ul>
 <li><p>Send messages of severity <code>INFO</code> and <code>WARNING</code> to <code>sys.stdout</code></p>
@@ -962,11 +962,11 @@ configuration:</p>
 <a id="blocking-handlers"></a>
 <h2 id="dealing-with-handlers-that-block">Dealing with handlers that block</h2>
 <p>Sometimes you have to get your logging handlers to do their work without
-blocking the thread you're logging from. This is common in web applications,
+blocking the thread you’re logging from. This is common in web applications,
 though of course it also occurs in other scenarios.</p>
 <p>A common culprit which demonstrates sluggish behaviour is the
 <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a>: sending emails can take a long time, for a
-number of reasons outside the developer's control (for example, a poorly
+number of reasons outside the developer’s control (for example, a poorly
 performing mail or network infrastructure). But almost any network-based
 handler can block: Even a <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> operation may do a
 DNS query under the hood which is too slow (and this query can be deep in the
@@ -983,7 +983,7 @@ attach only <code>QueueHandlers</code> to your loggers) for the benefit of other
 developers who will use your code.</p>
 <p>The second part of the solution is <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a>, which has been
 designed as the counterpart to <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a>.  A
-<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> is very simple: it's passed a queue and some handlers,
+<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> is very simple: it’s passed a queue and some handlers,
 and it fires up an internal thread which listens to its queue for LogRecords
 sent from <code>QueueHandlers</code> (or any other source of <code>LogRecords</code>, for that
 matter). The <code>LogRecords</code> are removed from the queue and passed to the
@@ -1021,7 +1021,7 @@ MainThread: Look out!</pre></div>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Although the earlier discussion wasn't specifically talking about
+<p>Although the earlier discussion wasn’t specifically talking about
 async code, but rather about slow logging handlers, it should be noted that
 when logging from async code, network and even file handlers could lead to
 problems (blocking the event loop) because some logging is done from
@@ -1036,9 +1036,9 @@ received from the queue to every handler it was initialized with. (This was
 because it was assumed that level filtering was all done on the other side,
 where the queue is filled.) From 3.5 onwards, this behaviour can be changed
 by passing a keyword argument <code>respect_handler_level=True</code> to the
-listener's constructor. When this is done, the listener compares the level
-of each message with the handler's level, and only passes a message to a
-handler if it's appropriate to do so.</p>
+listener’s constructor. When this is done, the listener compares the level
+of each message with the handler’s level, and only passes a message to a
+handler if it’s appropriate to do so.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
@@ -1059,7 +1059,7 @@ handler if it's appropriate to do so.</p>
 </div>
 <a id="network-logging"></a>
 <h2 id="sending-and-receiving-logging-events-across-a-network">Sending and receiving logging events across a network</h2>
-<p>Let's say you want to send logging events across a network, and handle them at
+<p>Let’s say you want to send logging events across a network, and handle them at
 the receiving end. A simple way of doing this is attaching a
 <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> instance to the root logger at the sending end:</p>
 <div class="highlight hl-code"><pre>
@@ -1290,7 +1290,7 @@ which will lead to records being written to the log.</p>
 </li>
 <li><p>Inspect the log files in the :file:`run` subdirectory. You should see the
 most recent log lines in files matching the pattern :file:`app.log*`. They
-won't be in any particular order, since they have been handled concurrently
+won’t be in any particular order, since they have been handled concurrently
 by different worker processes in a non-deterministic way.</p>
 </li>
 <li><p>You can shut down the listener and the web application by running
@@ -1317,8 +1317,8 @@ so that the <code>host</code> value is the path to the domain socket, and set th
 <p>Sometimes you want logging output to contain contextual information in
 addition to the parameters passed to the logging call. For example, in a
 networked application, it may be desirable to log client-specific information
-in the log (e.g. remote client's username, or IP address). Although you could
-use the <em>extra</em> parameter to achieve this, it's not always convenient to pass
+in the log (e.g. remote client’s username, or IP address). Although you could
+use the <em>extra</em> parameter to achieve this, it’s not always convenient to pass
 the information in this way. While it might be tempting to create
 <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> instances on a per-connection basis, this is not a good idea
 because these instances are not garbage collected. While this is not a problem
@@ -1339,7 +1339,7 @@ two types of instances interchangeably.</p>
 information. When you call one of the logging methods on an instance of
 <a class="reference internal" href="../library/logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a>, it delegates the call to the underlying instance of
 <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> passed to its constructor, and arranges to pass the contextual
-information in the delegated call. Here's a snippet from the code of
+information in the delegated call. Here’s a snippet from the code of
 <a class="reference internal" href="../library/logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">debug</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">msg</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-storage hl-modifier hl-positional-args-only hl-python">/</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-sequence hl-python">*</span><span class="hl-variable hl-parameter hl-python">args</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-mapping hl-python">**</span><span class="hl-variable hl-parameter hl-python">kwargs</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1350,15 +1350,15 @@ information in the delegated call. Here's a snippet from the code of
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">msg</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">kwargs</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">process</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">msg</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">kwargs</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">debug</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">msg</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-sequence hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-mapping hl-python">**</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">kwargs</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The <a class="reference internal" href="../library/logging.html#py:method:logging.LoggerAdapter.process"><code class="xref py method docutils literal">process</code></a> method of <a class="reference internal" href="../library/logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a> is where the
-contextual information is added to the logging output. It's passed the message
+contextual information is added to the logging output. It’s passed the message
 and keyword arguments of the logging call, and it passes back (potentially)
 modified versions of these to use in the call to the underlying logger. The
 default implementation of this method leaves the message alone, but inserts
-an 'extra' key in the keyword argument whose value is the dict-like object
-passed to the constructor. Of course, if you had passed an 'extra' keyword
+an ‘extra’ key in the keyword argument whose value is the dict-like object
+passed to the constructor. Of course, if you had passed an ‘extra’ keyword
 argument in the call to the adapter, it will be silently overwritten.</p>
-<p>The advantage of using 'extra' is that the values in the dict-like object are
-merged into the <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance's __dict__, allowing you to use
+<p>The advantage of using ‘extra’ is that the values in the dict-like object are
+merged into the <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance’s __dict__, allowing you to use
 customized strings with your <a class="reference internal" href="../library/logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> instances which know about
 the keys of the dict-like object. If you need a different method, e.g. if you
 want to prepend or append the contextual information to the message string,
@@ -1379,7 +1379,7 @@ you just need to subclass <a class="reference internal" href="../library/logging
 <p>Then any events that you log to the adapter will have the value of
 <code>some_conn_id</code> prepended to the log messages.</p>
 <h4 id="using-objects-other-than-dicts-to-pass-contextual-information">Using objects other than dicts to pass contextual information</h4>
-<p>You don't need to pass an actual dict to a <a class="reference internal" href="../library/logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a> - you could
+<p>You don’t need to pass an actual dict to a <a class="reference internal" href="../library/logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a> - you could
 pass an instance of a class which implements <code>__getitem__</code> and <code>__iter__</code> so
 that it looks like a dict to logging. This would be useful if you want to
 generate values dynamically (whereas the values in a dict would be constant).</p>
@@ -1393,9 +1393,9 @@ using a suitable format string, or if needed a custom <a class="reference intern
 the interesting parts of it) can be stored in a threadlocal
 (<a class="reference internal" href="../library/threading.html#py:class:threading.local"><code class="xref py class docutils literal">threading.local</code></a>) variable, and then accessed from a <code>Filter</code> to
 add, say, information from the request - say, the remote IP address and remote
-user's username - to the <code>LogRecord</code>, using the attribute names 'ip' and
-'user' as in the <code>LoggerAdapter</code> example above. In that case, the same format
-string can be used to get similar output to that shown above. Here's an example
+user’s username - to the <code>LogRecord</code>, using the attribute names ‘ip’ and
+‘user’ as in the <code>LoggerAdapter</code> example above. In that case, the same format
+string can be used to get similar output to that shown above. Here’s an example
 script:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span></span></span>
@@ -1460,9 +1460,9 @@ information such as, for example, request attributes handled by web applications
 independent of the other but running in the same Python process and using a library
 common to them. How can each of these applications have their own log, where all
 logging messages from the library (and other request processing code) are directed to
-the appropriate application's log file, while including in the log additional
+the appropriate application’s log file, while including in the log additional
 contextual information such as client IP, HTTP request method and client username?</p>
-<p>Let's assume that the library can be simulated by the following code:</p>
+<p>Let’s assume that the library can be simulated by the following code:</p>
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> webapplib.py
@@ -2079,7 +2079,7 @@ additional, optional keyword parameter named <code>style</code>. This defaults t
 to the other two formatting styles. Backwards compatibility is maintained by
 default (as you would expect), but by explicitly specifying a style parameter,
 you get the ability to specify format strings which work with
-<a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> or <a class="reference internal" href="../library/string.html#py:class:string.Template"><code class="xref py class docutils literal">string.Template</code></a>. Here's an example console
+<a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> or <a class="reference internal" href="../library/string.html#py:class:string.Template"><code class="xref py class docutils literal">string.Template</code></a>. Here’s an example console
 session to show the possibilities:</p>
 <div class="highlight-pycon notranslate">
 <div class="highlight hl-code"><pre>
@@ -2148,15 +2148,15 @@ following two classes:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">string</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Template</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Template</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">fmt</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">substitute</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">kwargs</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Either of these can be used in place of a format string, to allow {}- or
-$-formatting to be used to build the actual "message" part which appears in the
-formatted log output in place of "%(message)s" or "{message}" or "$message".
-It's a little unwieldy to use the class names whenever you want to log
-something, but it's quite palatable if you use an alias such as __ (double
+$-formatting to be used to build the actual “message” part which appears in the
+formatted log output in place of “%(message)s” or “{message}” or “$message”.
+It’s a little unwieldy to use the class names whenever you want to log
+something, but it’s quite palatable if you use an alias such as __ (double
 underscore — not to be confused with _, the single underscore used as a
 synonym/alias for <a class="reference internal" href="../library/gettext.html#py:function:gettext.gettext"><code class="xref py function docutils literal">gettext.gettext</code></a> or its brethren).</p>
-<p>The above classes are not included in Python, though they're easy enough to
+<p>The above classes are not included in Python, though they’re easy enough to
 copy and paste into your own code. They can be used as follows (assuming that
-they're declared in a module called <code>wherever</code>):</p>
+they’re declared in a module called <code>wherever</code>):</p>
 <div class="highlight-pycon notranslate">
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from wherever import BraceMessage as __
@@ -2183,7 +2183,7 @@ approach: the actual formatting happens not when you make the logging call, but
 when (and if) the logged message is actually about to be output to a log by a
 handler. So the only slightly unusual thing which might trip you up is that the
 parentheses go around the format string and the arguments, not just the format
-string. That's because the __ notation is just syntax sugar for a constructor
+string. That’s because the __ notation is just syntax sugar for a constructor
 call to one of the :samp:`{XXX}Message` classes.</p>
 <p>If you prefer, you can use a <a class="reference internal" href="../library/logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a> to achieve a similar effect
 to the above, as in the following example:</p>
@@ -2218,7 +2218,7 @@ Python 3.8 or later.</p>
 <a id="custom-logrecord"></a>
 <h2 id="customizing-logrecord">Customizing <code>LogRecord</code></h2>
 <p>Every logging event is represented by a <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance.
-When an event is logged and not filtered out by a logger's level, a
+When an event is logged and not filtered out by a logger’s level, a
 <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> is created, populated with information about the event and
 then passed to the handlers for that logger (and its ancestors, up to and
 including the logger where further propagation up the hierarchy is disabled).
@@ -2236,7 +2236,7 @@ via a <a class="reference internal" href="../library/logging.handlers.html#py:cl
 </li>
 </ul>
 <p>This has usually meant that if you need to do anything special with a
-<a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>, you've had to do one of the following.</p>
+<a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>, you’ve had to do one of the following.</p>
 <ul>
 <li><p>Create your own <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> subclass, which overrides
 <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.makeRecord"><code class="xref py method docutils literal">Logger.makeRecord</code></a>, and set it using <a class="reference internal" href="../library/logging.html#py:function:logging.setLoggerClass"><code class="xref py function docutils literal">setLoggerClass</code></a>
@@ -2258,7 +2258,7 @@ remember to do this every time they introduced a new logger (which they would
 do simply by adding new packages or modules and doing</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getLogger</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>at module level). It's probably one too many things to think about. Developers
+<p>at module level). It’s probably one too many things to think about. Developers
 could also add the filter to a <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> attached to their
 top-level logger, but this would not be invoked if an application developer
 attached a handler to a lower-level library logger — so output from that
@@ -2282,7 +2282,7 @@ attributes to the record once created, using a pattern similar to this:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setLogRecordFactory</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">record_factory</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>This pattern allows different libraries to chain factories together, and as
-long as they don't overwrite each other's attributes or unintentionally
+long as they don’t overwrite each other’s attributes or unintentionally
 overwrite the attributes provided as standard, there should be no surprises.
 However, it should be borne in mind that each link in the chain adds run-time
 overhead to all logging operations, and the technique should only be used when
@@ -2291,8 +2291,8 @@ the use of a <a class="reference internal" href="../library/logging.html#py:clas
 <h2 id="subclassing-queuehandler-and-queuelistener-a-zeromq-example">Subclassing QueueHandler and QueueListener- a ZeroMQ example</h2>
 <h3 id="subclass-queuehandler">Subclass <code>QueueHandler</code></h3>
 <p>You can use a <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> subclass to send messages to other kinds
-of queues, for example a ZeroMQ 'publish' socket. In the example below,the
-socket is created separately and passed to the handler (as its 'queue'):</p>
+of queues, for example a ZeroMQ ‘publish’ socket. In the example below,the
+socket is created separately and passed to the handler (as its ‘queue’):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">zmq</span></span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> using pyzmq, the Python binding for ZeroMQ
 </span></span>
@@ -2328,7 +2328,7 @@ data needed by the handler to create the socket:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">queue</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="subclass-queuelistener">Subclass <code>QueueListener</code></h3>
 <p>You can also subclass <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> to get messages from other kinds
-of queues, for example a ZeroMQ 'subscribe' socket. Here's an example:</p>
+of queues, for example a ZeroMQ ‘subscribe’ socket. Here’s an example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">ZeroMQSocketListener</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">QueueListener</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__init__</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">uri</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-storage hl-modifier hl-positional-args-only hl-python">/</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-sequence hl-python">*</span><span class="hl-variable hl-parameter hl-python">handlers</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-mapping hl-python">**</span><span class="hl-variable hl-parameter hl-python">kwargs</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -2527,9 +2527,9 @@ DEBUG    myapp.lib1    657 Message no.     8
 (and so on)</pre></div>
 </div>
 <p>As you can see, the logging from the two sender processes is interleaved in the
-listener's output.</p>
+listener’s output.</p>
 <h2 id="an-example-dictionary-based-configuration">An example dictionary-based configuration</h2>
-<p>Below is an example of a logging configuration dictionary - it's taken from
+<p>Below is an example of a logging configuration dictionary - it’s taken from
 the <a href="https://docs.djangoproject.com/en/stable/topics/logging/#configuring-logging">documentation on the Django project</a>.
 This dictionary is passed to <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> to put the configuration into effect:</p>
 <div class="highlight hl-code"><pre>
@@ -2641,7 +2641,7 @@ configuration, and arranges to dispatch events received via the queue to the
 handlers specified in the configuration. Note that these configurations are
 purely illustrative, but you should be able to adapt this example to your own
 scenario.</p>
-<p>Here's the script - the docstrings and the comments hopefully explain how it
+<p>Here’s the script - the docstrings and the comments hopefully explain how it
 works:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span></span></span>
@@ -2912,12 +2912,12 @@ way, it will remain unchanged after UTF-8 encoding).</p>
 </li>
 <li><p>Replace the Unicode section with whatever placeholders you like; if the data
 which appears there after substitution contains characters outside the ASCII
-range, that's fine – it will be encoded using UTF-8.</p>
+range, that’s fine – it will be encoded using UTF-8.</p>
 </li>
 </ol>
 <p>The formatted message <em>will</em> be encoded using UTF-8 encoding by
 <code>SysLogHandler</code>. If you follow the above rules, you should be able to produce
-<span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5424.html"><strong>RFC 5424</strong></a>-compliant messages. If you don't, logging may not complain, but your
+<span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5424.html"><strong>RFC 5424</strong></a>-compliant messages. If you don’t, logging may not complain, but your
 messages will not be RFC 5424-compliant, and your syslog daemon may complain.</p>
 <h2 id="implementing-structured-logging">Implementing structured logging</h2>
 <p>Although most logging messages are intended for reading by humans, and thus not
@@ -2997,7 +2997,7 @@ Python used.</p>
 and if you use <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> you may be able to do this without
 subclassing. As an example, consider that you may want to set the ownership of a
 log file. On POSIX, this is easily done using <a class="reference internal" href="../library/shutil.html#py:function:shutil.chown"><code class="xref py function docutils literal">shutil.chown</code></a>, but the file
-handlers in the stdlib don't offer built-in support. You can customize handler
+handlers in the stdlib don’t offer built-in support. You can customize handler
 creation using a plain function such as:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">owned_file_handler</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">filename</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">mode</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">encoding</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">None</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">owner</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">None</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -3103,7 +3103,7 @@ $ cat chowntest.log
 $ ls -l chowntest.log
 -rw-r--r-- 1 pulse pulse 55 2013-11-05 09:34 chowntest.log</pre></div>
 </div>
-<p>Note that this example uses Python 3.3 because that's where <a class="reference internal" href="../library/shutil.html#py:function:shutil.chown"><code class="xref py function docutils literal">shutil.chown</code></a>
+<p>Note that this example uses Python 3.3 because that’s where <a class="reference internal" href="../library/shutil.html#py:function:shutil.chown"><code class="xref py function docutils literal">shutil.chown</code></a>
 makes an appearance. This approach should work with any Python version that
 supports <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> - namely, Python 2.7, 3.2 or later. With pre-3.3
 versions, you would need to implement the actual ownership change using e.g.
@@ -3190,7 +3190,7 @@ following two classes:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">string</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Template</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Template</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">fmt</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">substitute</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">kwargs</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Either of these can be used in place of a format string, to allow {}- or
-$-formatting to be used to build the actual "message" part which appears in the
+$-formatting to be used to build the actual “message” part which appears in the
 formatted log output in place of “%(message)s” or “{message}” or “$message”.
 If you find it a little unwieldy to use the class names whenever you want to log
 something, you can make it more palatable if you use an alias such as <code>M</code> or
@@ -3227,7 +3227,7 @@ call to one of the :samp:`{XXX}Message` classes shown above.</p>
 <p>You <em>can</em> configure filters using <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>, though it
 might not be obvious at first glance how to do it (hence this recipe). Since
 <a class="reference internal" href="../library/logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> is the only filter class included in the standard
-library, and it is unlikely to cater to many requirements (it's only there as a
+library, and it is unlikely to cater to many requirements (it’s only there as a
 base class), you will typically need to define your own <a class="reference internal" href="../library/logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a>
 subclass with an overridden <a class="reference internal" href="../library/logging.html#py:method:logging.Filter.filter"><code class="xref py method docutils literal">filter</code></a> method. To do this,
 specify the <code>()</code> key in the configuration dictionary for the filter,
@@ -3286,8 +3286,8 @@ changed: hello</pre></div>
 <p>which shows that the filter is working as configured.</p>
 <p>A couple of extra points to note:</p>
 <ul>
-<li><p>If you can't refer to the callable directly in the configuration (e.g. if it
-lives in a different module, and you can't import it directly where the
+<li><p>If you can’t refer to the callable directly in the configuration (e.g. if it
+lives in a different module, and you can’t import it directly where the
 configuration dictionary is), you can use the form <code>ext://...</code> as described
 in <a href="../library/logging.config.html#logging-config-dict-externalobj">Access to external objects</a>. For example, you could have used
 the text <code>'ext://__main__.MyFilter'</code> instead of <code>MyFilter</code> in the above
@@ -3296,13 +3296,13 @@ example.</p>
 <li><p>As well as for filters, this technique can also be used to configure custom
 handlers and formatters. See <a href="../library/logging.config.html#logging-config-dict-userdef">User-defined objects</a> for more
 information on how logging supports using user-defined objects in its
-configuration, and see the other cookbook recipe <a href="logging-cookbook.html#custom-handlers">custom-handlers</a> above.</p>
+configuration, and see the other cookbook recipe <a href="logging-cookbook.html#custom-handlers">Customizing handlers with dictConfig</a> above.</p>
 </li>
 </ul>
 <a id="custom-format-exception"></a>
 <h2 id="customized-exception-formatting">Customized exception formatting</h2>
 <p>There might be times when you want to do customized exception formatting - for
-argument's sake, let's say you want exactly one line per logged event, even
+argument’s sake, let’s say you want exactly one line per logged event, even
 when exception information is present. You can do this with a custom formatter
 class, as shown in the following example:</p>
 <div class="highlight hl-code"><pre>
@@ -3355,12 +3355,12 @@ helpful for more specialized needs.</p>
 <h2 id="speaking-logging-messages">Speaking logging messages</h2>
 <p>There might be situations when it is desirable to have logging messages rendered
 in an audible rather than a visible format. This is easy to do if you have
-text-to-speech (TTS) functionality available in your system, even if it doesn't have
+text-to-speech (TTS) functionality available in your system, even if it doesn’t have
 a Python binding. Most TTS systems have a command line program you can run, and
-this can be invoked from a handler using <a class="reference internal" href="../library/subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a>. It's assumed here
-that TTS command line programs won't expect to interact with users or take a
+this can be invoked from a handler using <a class="reference internal" href="../library/subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a>. It’s assumed here
+that TTS command line programs won’t expect to interact with users or take a
 long time to complete, and that the frequency of logged messages will be not so
-high as to swamp the user with messages, and that it's acceptable to have the
+high as to swamp the user with messages, and that it’s acceptable to have the
 messages spoken one at a time rather than concurrently, The example implementation
 below waits for one message to be spoken before the next is processed, and this
 might cause other handlers to be kept waiting. Here is a short example showing
@@ -3397,7 +3397,7 @@ the approach, which assumes that the <code>espeak</code> TTS package is availabl
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">configure_logging</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exit</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>When run, this script should say "Hello" and then "Goodbye" in a female voice.</p>
+<p>When run, this script should say “Hello” and then “Goodbye” in a female voice.</p>
 <p>The above approach can, of course, be adapted to other TTS systems and even
 other systems altogether which can process messages via external programs run
 from a command line.</p>
@@ -3406,7 +3406,7 @@ from a command line.</p>
 <p>There might be situations where you want to log messages in a temporary area
 and only output them if a certain condition occurs. For example, you may want to
 start logging debug events in a function, and if the function completes without
-errors, you don't want to clutter the log with the collected debug information,
+errors, you don’t want to clutter the log with the collected debug information,
 but if there is an error, you want all the debug information to be output as well
 as the error.</p>
 <p>Here is an example which shows how you could do this using a decorator for your
@@ -3419,18 +3419,18 @@ level is greater than or equal to a specified threshold is seen. You can use thi
 recipe with a more specialised subclass of <code>MemoryHandler</code> if you want custom
 flushing behavior.</p>
 <p>The example script has a simple function, <code>foo</code>, which just cycles through
-all the logging levels, writing to <code>sys.stderr</code> to say what level it's about
+all the logging levels, writing to <code>sys.stderr</code> to say what level it’s about
 to log at, and then actually logging a message at that level. You can pass a
 parameter to <code>foo</code> which, if true, will log at ERROR and CRITICAL levels -
 otherwise, it only logs at DEBUG, INFO and WARNING levels.</p>
 <p>The script just arranges to decorate <code>foo</code> with a decorator which will do the
-conditional logging that's required. The decorator takes a logger as a parameter
+conditional logging that’s required. The decorator takes a logger as a parameter
 and attaches a memory handler for the duration of the call to the decorated
 function. The decorator can be additionally parameterised using a target handler,
 a level at which flushing should occur, and a capacity for the buffer (number of
 records buffered). These default to a <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> which
 writes to <code>sys.stderr</code>, <code>logging.ERROR</code> and <code>100</code> respectively.</p>
-<p>Here's the script:</p>
+<p>Here’s the script:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">logging</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">handlers</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">MemoryHandler</span></span></span>
@@ -3700,11 +3700,11 @@ scope of the context manager:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">handler</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">close</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">handler</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> implicit return of None =&gt; don&#39;t swallow exceptions</span></span></pre></div>
-<p>If you specify a level value, the logger's level is set to that value in the
+<p>If you specify a level value, the logger’s level is set to that value in the
 scope of the with block covered by the context manager. If you specify a
 handler, it is added to the logger on entry to the block and removed on exit
 from the block. You can also ask the manager to close the handler for you on
-block exit - you could do this if you don't need the handler any more.</p>
+block exit - you could do this if you don’t need the handler any more.</p>
 <p>To illustrate how it works, we can add the following block of code to the
 above:</p>
 <div class="highlight hl-code"><pre>
@@ -3722,15 +3722,15 @@ above:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">debug</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">5. This should appear twice - once on stderr and once on stdout.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">info</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">6. This should appear just once on stderr.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">debug</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">7. This should not appear.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>We initially set the logger's level to <code>INFO</code>, so message #1 appears and
-message #2 doesn't. We then change the level to <code>DEBUG</code> temporarily in the
+<p>We initially set the logger’s level to <code>INFO</code>, so message #1 appears and
+message #2 doesn’t. We then change the level to <code>DEBUG</code> temporarily in the
 following <code>with</code> block, and so message #3 appears. After the block exits, the
-logger's level is restored to <code>INFO</code> and so message #4 doesn't appear. In the
+logger’s level is restored to <code>INFO</code> and so message #4 doesn’t appear. In the
 next <code>with</code> block, we set the level to <code>DEBUG</code> again but also add a handler
 writing to <code>sys.stdout</code>. Thus, message #5 appears twice on the console (once
-via <code>stderr</code> and once via <code>stdout</code>). After the <code>with</code> statement's
+via <code>stderr</code> and once via <code>stdout</code>). After the <code>with</code> statement’s
 completion, the status is as it was before so message #6 appears (like message
-#1) whereas message #7 doesn't (just like message #2).</p>
+#1) whereas message #7 doesn’t (just like message #2).</p>
 <p>If we run the resulting script, the result is as follows:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
@@ -3757,13 +3757,13 @@ $ python logctx.py &gt;/dev/null
 5. This should appear twice - once on stderr and once on stdout.
 6. This should appear just once on stderr.</pre></div>
 </div>
-<p>In this case, the message #5 printed to <code>stdout</code> doesn't appear, as expected.</p>
+<p>In this case, the message #5 printed to <code>stdout</code> doesn’t appear, as expected.</p>
 <p>Of course, the approach described here can be generalised, for example to attach
 logging filters temporarily. Note that the above code works in Python 2 as well
 as Python 3.</p>
 <a id="starter-template"></a>
 <h2 id="a-cli-application-starter-template">A CLI application starter template</h2>
-<p>Here's an example which shows how you can:</p>
+<p>Here’s an example which shows how you can:</p>
 <ul>
 <li><p>Use a logging level based on command-line arguments</p>
 </li>
@@ -3778,7 +3778,7 @@ restart some services. This could be organised for the purposes of illustration
 as a file <code>app.py</code> that is the main script for the application, with individual
 commands implemented in <code>start.py</code>, <code>stop.py</code> and <code>restart.py</code>. Suppose
 further that we want to control the verbosity of the application via a
-command-line argument, defaulting to <code>logging.INFO</code>. Here's one way that
+command-line argument, defaulting to <code>logging.INFO</code>. Here’s one way that
 <code>app.py</code> could be written:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
@@ -3919,7 +3919,7 @@ $ python app.py --log-level WARNING start foo
 $ python app.py --log-level WARNING stop foo bar
 $ python app.py --log-level WARNING restart foo bar baz</pre></div>
 </div>
-<p>In this case, the commands don't print anything to the console, since nothing
+<p>In this case, the commands don’t print anything to the console, since nothing
 at <code>WARNING</code> level or above is logged by them.</p>
 <a id="qt-gui"></a>
 <h2 id="a-qt-gui-for-logging">A Qt GUI for logging</h2>
@@ -3933,7 +3933,7 @@ thread that does GUI updates. A worker thread is also created to show how you
 can log to the GUI from both the UI itself (via a button for manual logging)
 as well as a worker thread doing work in the background (here, just logging
 messages at random levels with random short delays in between).</p>
-<p>The worker thread is implemented using Qt's <code>QThread</code> class rather than the
+<p>The worker thread is implemented using Qt’s <code>QThread</code> class rather than the
 <a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module, as there are circumstances where one has to use
 <code>QThread</code>, which offers better integration with other <code>Qt</code> components.</p>
 <p>The code should work with recent releases of any of <code>PySide6</code>, <code>PyQt6</code>,
@@ -4313,10 +4313,10 @@ subclassed handler which looks something like this:</p>
 <span class="hl-source hl-python">                <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parts</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">append</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">part</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sdata</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parts</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">version</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asctime</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">hostname</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">appname</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">procid</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">msgid</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sdata</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">msg</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p>You'll need to be familiar with RFC 5424 to fully understand the above code, and it
+<p>You’ll need to be familiar with RFC 5424 to fully understand the above code, and it
 may be that you have slightly different needs (e.g. for how you pass structural data
 to the log). Nevertheless, the above should be adaptable to your speciric needs. With
-the above handler, you'd pass structured data using something like this:</p>
+the above handler, you’d pass structured data using something like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sd</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping-or-set hl-python"><span class="hl-punctuation hl-section hl-mapping-or-set hl-begin hl-python">{</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping-or-set hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo@12345<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">bar<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">baz<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">baz<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">bozz<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">fizz<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-storage hl-type hl-string hl-python">r</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-source hl-regexp hl-python">buzz</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
@@ -4327,9 +4327,9 @@ the above handler, you'd pass structured data using something like this:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">debug</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Message <span class="hl-constant hl-other hl-placeholder hl-python">%d</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">extra</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">extra</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h2 id="how-to-treat-a-logger-like-an-output-stream">How to treat a logger like an output stream</h2>
 <p>Sometimes, you need to interface to a third-party API which expects a file-like
-object to write to, but you want to direct the API's output to a logger. You
+object to write to, but you want to direct the API’s output to a logger. You
 can do this using a class which wraps a logger with a file-like API.
-Here's a short script illustrating such a class:</p>
+Here’s a short script illustrating such a class:</p>
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span></span></span>
@@ -4389,7 +4389,7 @@ DEBUG:demo:A DEBUG message</pre></div>
 <p>You should do this <em>after</em> configuring logging for your needs. In the above
 example, the <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> call does this (using the
 <code>sys.stderr</code> value <em>before</em> it is overwritten by a <code>LoggerWriter</code>
-instance). Then, you'd get this kind of result:</p>
+instance). Then, you’d get this kind of result:</p>
 <div class="highlight-pycon notranslate">
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; print('Foo')
@@ -4426,11 +4426,11 @@ WARNING:demo:ZeroDivisionError
 WARNING:demo::
 WARNING:demo:division by zero</pre></div>
 </div>
-<p>As you can see, this output isn't ideal. That's because the underlying code
+<p>As you can see, this output isn’t ideal. That’s because the underlying code
 which writes to <code>sys.stderr</code> makes multiple writes, each of which results in a
 separate logged line (for example, the last three lines above). To get around
 this problem, you need to buffer things and only output log lines when newlines
-are seen. Let's use a slightly better implementation of <code>LoggerWriter</code>:</p>
+are seen. Let’s use a slightly better implementation of <code>LoggerWriter</code>:</p>
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">BufferingLoggerWriter</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">LoggerWriter</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
@@ -4550,7 +4550,7 @@ The script, when run, should produce output like this:</p>
 2025-07-09 06:47:33,783 DEBUG     Another single line
 2025-07-09 06:47:33,783 DEBUG     Multiple lines:\nfool me ...\ncan't get fooled again</pre></div>
 </div>
-<p>Escaping behaviour can't be the stdlib default , as it would break backwards
+<p>Escaping behaviour can’t be the stdlib default , as it would break backwards
 compatibility.</p>
 <h2 id="patterns-to-avoid">Patterns to avoid</h2>
 <p>Although the preceding sections have described ways of doing things you might
@@ -4559,8 +4559,8 @@ need to do or deal with, it is worth mentioning some usage patterns which are
 sections are in no particular order.</p>
 <h3 id="opening-the-same-log-file-multiple-times">Opening the same log file multiple times</h3>
 <p>On Windows, you will generally not be able to open the same file multiple times
-as this will lead to a "file is in use by another process" error. However, on
-POSIX platforms you'll not get any errors if you open the same file multiple
+as this will lead to a “file is in use by another process” error. However, on
+POSIX platforms you’ll not get any errors if you open the same file multiple
 times. This could be done accidentally, for example by:</p>
 <ul>
 <li><p>Adding a file handler more than once which references the same file (e.g. by
@@ -4594,21 +4594,21 @@ in place.</p>
 <p>Use the techniques outlined in <a href="logging-cookbook.html#multiple-processes">Logging to a single file from multiple processes</a> to circumvent such
 issues.</p>
 <h3 id="using-loggers-as-attributes-in-a-class-or-passing-them-as-parameters">Using loggers as attributes in a class or passing them as parameters</h3>
-<p>While there might be unusual cases where you'll need to do this, in general
+<p>While there might be unusual cases where you’ll need to do this, in general
 there is no point because loggers are singletons. Code can always access a
 given logger instance by name using <code>logging.getLogger(name)</code>, so passing
 instances around and holding them as instance attributes is pointless. Note
 that in other languages such as Java and C#, loggers are often static class
-attributes. However, this pattern doesn't make sense in Python, where the
+attributes. However, this pattern doesn’t make sense in Python, where the
 module (and not the class) is the unit of software decomposition.</p>
 <h3 id="adding-handlers-other-than-nullhandler-to-a-logger-in-a-library">Adding handlers other than <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> to a logger in a library</h3>
 <p>Configuring logging by adding handlers, formatters and filters is the
 responsibility of the application developer, not the library developer. If you
-are maintaining a library, ensure that you don't add handlers to any of your
+are maintaining a library, ensure that you don’t add handlers to any of your
 loggers other than a <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> instance.</p>
 <h3 id="creating-a-lot-of-loggers">Creating a lot of loggers</h3>
 <p>Loggers are singletons that are never freed during a script execution, and so
-creating lots of loggers will use up memory which can't then be freed. Rather
+creating lots of loggers will use up memory which can’t then be freed. Rather
 than create a logger per e.g. file processed or network connection made, use
 the <a href="logging-cookbook.html#context-info">existing mechanisms</a> for passing contextual
 information into your logs and restrict the loggers created to those describing

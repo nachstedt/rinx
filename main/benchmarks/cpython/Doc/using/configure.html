@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -223,8 +223,8 @@ are now required.</p>
 <p>C11 compiler, IEEE 754 and NaN support are now required.
 On Windows, Visual Studio 2017 or later is required.</p>
 </div>
-<p>See also <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0007/"><strong>PEP 7</strong></a> "Style Guide for C Code" and <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0011/"><strong>PEP 11</strong></a> "CPython platform
-support".</p>
+<p>See also <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0007/"><strong>PEP 7</strong></a> “Style Guide for C Code” and <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0011/"><strong>PEP 11</strong></a> “CPython platform
+support”.</p>
 <a id="optional-module-requirements"></a>
 <h3 id="requirements-for-optional-modules"><span class="section-number">3.1.1. </span>Requirements for optional modules</h3>
 <p>Some <a class="reference internal" href="../glossary.html#term-optional-module"><span class="xref std std-term">optional modules</span></a> of the standard library
@@ -236,7 +236,7 @@ of the <code>make</code> output,
 sometimes using an internal name, for example, <code>_ctypes</code> for <a class="reference internal" href="../library/ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a>
 module.</p>
 <p>If you distribute a CPython interpreter without optional modules,
-it's best practice to advise users, who generally expect that
+it’s best practice to advise users, who generally expect that
 standard library modules are available.</p>
 <p>Dependencies to build optional modules are:</p>
 <table class="list-table align-left">
@@ -470,7 +470,7 @@ or <code>.wasm</code>.</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:--with-tzpath"><code class="sig-name">--with-tzpath=&lt;list of absolute paths separated by pathsep&gt;</code></dt>
   <dd><p>Select the default time zone search path for <a class="reference internal" href="../library/zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">zoneinfo.TZPATH</code></a>.
-See the <a href="../library/zoneinfo.html#zoneinfo_data_compile_time_config">Compile-time configuration</a> of the <a class="reference internal" href="../library/zoneinfo.html#py:module:zoneinfo" title="zoneinfo: IANA time zone support"><code class="xref py module docutils literal">zoneinfo</code></a> module.</p>
+See the <a href="../library/zoneinfo.html#zoneinfo-data-compile-time-config">Compile-time configuration</a> of the <a class="reference internal" href="../library/zoneinfo.html#py:module:zoneinfo" title="zoneinfo: IANA time zone support"><code class="xref py module docutils literal">zoneinfo</code></a> module.</p>
 <p>Default: <code>/usr/share/zoneinfo:/usr/lib/zoneinfo:/usr/share/lib/zoneinfo:/etc/zoneinfo</code>.</p>
 <p>See <a class="reference internal" href="../library/os.html#py:data:os.pathsep"><code class="xref py data docutils literal">os.pathsep</code></a> path separator.</p>
 <div class="versionadded">
@@ -505,7 +505,7 @@ than a coroutine-local context (default), see the <a class="reference internal" 
 <dl class="std cmdoption">
   <dt id="std:cmdoption:--without-c-locale-coercion"><code class="sig-name">--without-c-locale-coercion</code></dt>
   <dd><p>Disable C locale coercion to a UTF-8 based locale (enabled by default).</p>
-<p>Don't define the <code>PY_COERCE_C_LOCALE</code> macro.</p>
+<p>Don’t define the <code>PY_COERCE_C_LOCALE</code> macro.</p>
 <p>See :envvar:`PYTHONCOERCECLOCALE` and the <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0538/"><strong>PEP 538</strong></a>.</p>
 </dd>
 </dl>
@@ -525,7 +525,7 @@ than a coroutine-local context (default), see the <a class="reference internal" 
 (none by default).</p>
 <p>Some Linux distribution packaging policies recommend against bundling
 dependencies. For example, Fedora installs wheel packages in the
-<code>/usr/share/python-wheels/</code> directory and don't install the
+<code>/usr/share/python-wheels/</code> directory and don’t install the
 <code class="xref py module docutils literal">ensurepip._bundled</code> package.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -605,7 +605,7 @@ directory does not exist, results will be printed on stderr.</p>
 <li><p>Frame object created;</p>
 </li>
 <li><p>Eval calls: vector, generator, legacy, function VECTORCALL, build class,
-slot, function "ex", API, method.</p>
+slot, function “ex”, API, method.</p>
 </li>
 </ul>
 </li>
@@ -666,7 +666,7 @@ lock</span></a> (GIL): free threading build.</p>
   <dt id="std:cmdoption:--enable-experimental-jit"><code class="sig-name">--enable-experimental-jit=[no|yes|yes-off|interpreter]</code></dt>
   <dd><p>Indicate how to integrate the <a href="../whatsnew/3.14.html#whatsnew314-jit-compiler">experimental just-in-time compiler</a>.</p>
 <ul>
-<li><p><code>no</code>: Don't build the JIT.</p>
+<li><p><code>no</code>: Don’t build the JIT.</p>
 </li>
 <li><p><code>yes</code>: Enable the JIT. To disable it at runtime, set the environment
 variable :envvar:`PYTHON_JIT=0 &lt;PYTHON_JIT&gt;`.</p>
@@ -674,7 +674,7 @@ variable :envvar:`PYTHON_JIT=0 &lt;PYTHON_JIT&gt;`.</p>
 <li><p><code>yes-off</code>: Build the JIT, but disable it by default. To enable it at
 runtime, set the environment variable :envvar:`PYTHON_JIT=1 &lt;PYTHON_JIT&gt;`.</p>
 </li>
-<li><p><code>interpreter</code>: Enable the "JIT interpreter" (only useful for those
+<li><p><code>interpreter</code>: Enable the “JIT interpreter” (only useful for those
 debugging the JIT itself). To disable it at runtime, set the environment
 variable :envvar:`PYTHON_JIT=0 &lt;PYTHON_JIT&gt;`.</p>
 </li>
@@ -932,7 +932,7 @@ a Python in its home directory.</p>
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:--disable-test-modules"><code class="sig-name">--disable-test-modules</code></dt>
-  <dd><p>Don't build nor install test modules, like the <a class="reference internal" href="../library/test.html#py:module:test" title="test: Regression tests package containing the testing suite for Python."><code class="xref py module docutils literal">test</code></a> package or the
+  <dd><p>Don’t build nor install test modules, like the <a class="reference internal" href="../library/test.html#py:module:test" title="test: Regression tests package containing the testing suite for Python."><code class="xref py module docutils literal">test</code></a> package or the
 <code class="xref py module docutils literal">_testcapi</code> extension module (built and installed by default).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -948,7 +948,7 @@ command.</p>
 </li>
 <li><p><code>install</code>: run <code>python -m ensurepip --altinstall</code> command;</p>
 </li>
-<li><p><code>no</code>: don't run ensurepip;</p>
+<li><p><code>no</code>: don’t run ensurepip;</p>
 </li>
 </ul>
 <div class="versionadded">
@@ -1094,7 +1094,7 @@ calling convention. For example, Clang 19 and newer supports this feature.</p>
   <dt id="std:cmdoption:--without-doc-strings"><code class="sig-name">--without-doc-strings</code></dt>
   <dd><p>Disable static documentation strings to reduce the memory footprint (enabled
 by default). Documentation strings defined in Python are not affected.</p>
-<p>Don't define the <code>WITH_DOC_STRINGS</code> macro.</p>
+<p>Don’t define the <code>WITH_DOC_STRINGS</code> macro.</p>
 <p>See the <code>PyDoc_STRVAR()</code> macro.</p>
 </dd>
 </dl>
@@ -1156,7 +1156,7 @@ to detect buffer overflow and other memory errors.</p>
 <li><p>Define <code>Py_DEBUG</code> and <code>Py_REF_DEBUG</code> macros.</p>
 </li>
 <li><p>Add runtime checks: code surrounded by <code>#ifdef Py_DEBUG</code> and <code>#endif</code>.
-Enable <code>assert(...)</code> and <code>_PyObject_ASSERT(...)</code> assertions: don't set
+Enable <code>assert(...)</code> and <code>_PyObject_ASSERT(...)</code> assertions: don’t set
 the <code>NDEBUG</code> macro (see also the <a class="reference internal" href="configure.html#std:cmdoption:--with-assertions"><code class="xref std cmdoption docutils literal">--with-assertions</code></a> configure
 option). Main runtime checks:</p>
 <ul>
@@ -1168,7 +1168,7 @@ to detect usage of uninitialized objects.</p>
 <li><p>Ensure that functions which can clear or replace the current exception are
 not called with an exception raised.</p>
 </li>
-<li><p>Check that deallocator functions don't change the current exception.</p>
+<li><p>Check that deallocator functions don’t change the current exception.</p>
 </li>
 <li><p>The garbage collector (<a class="reference internal" href="../library/gc.html#py:function:gc.collect"><code class="xref py function docutils literal">gc.collect</code></a> function) runs some basic checks
 on objects consistency.</p>
@@ -1354,8 +1354,8 @@ In Python 3.15 only, it can still be selected explicitly using
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:--without-readline"><code class="sig-name">--without-readline</code></dt>
-  <dd><p>Don't build the <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module (built by default).</p>
-<p>Don't define the <code>HAVE_LIBREADLINE</code> macro.</p>
+  <dd><p>Don’t build the <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module (built by default).</p>
+<p>Don’t define the <code>HAVE_LIBREADLINE</code> macro.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
@@ -1383,7 +1383,7 @@ In Python 3.15 only, it can still be selected explicitly using
   <dt id="std:cmdoption:--with-openssl-rpath"><code class="sig-name">--with-openssl-rpath=[no|auto|DIR]</code></dt>
   <dd><p>Set runtime library directory (rpath) for OpenSSL libraries:</p>
 <ul>
-<li><p><code>no</code> (default): don't set rpath;</p>
+<li><p><code>no</code> (default): don’t set rpath;</p>
 </li>
 <li><p><code>auto</code>: auto-detect rpath from <a class="reference internal" href="configure.html#std:cmdoption:--with-openssl"><code class="xref std cmdoption docutils literal">--with-openssl</code></a> and
 <code>pkg-config</code>;</p>
@@ -1443,9 +1443,9 @@ In Python 3.15 only, it can still be selected explicitly using
   <dt id="std:cmdoption:--with-ssl-default-suites"><code class="sig-name">--with-ssl-default-suites=[python|openssl|STRING]</code></dt>
   <dd><p>Override the OpenSSL default cipher suites string:</p>
 <ul>
-<li><p><code>python</code> (default): use Python's preferred selection;</p>
+<li><p><code>python</code> (default): use Python’s preferred selection;</p>
 </li>
-<li><p><code>openssl</code>: leave OpenSSL's defaults untouched;</p>
+<li><p><code>openssl</code>: leave OpenSSL’s defaults untouched;</p>
 </li>
 <li><p><em>STRING</em>: use a custom string</p>
 </li>
@@ -1664,7 +1664,7 @@ final <code>python</code> program.</p>
 <h4 id="make"><span class="section-number">3.4.3.1. </span>make</h4>
 <p>For the most part, when rebuilding after editing some code or
 refreshing your checkout from upstream, all you need to do is execute
-<code>make</code>, which (per Make's semantics) builds the default target, the
+<code>make</code>, which (per Make’s semantics) builds the default target, the
 first one defined in the Makefile.  By tradition (including in the
 CPython project) this is usually the <code>all</code> target. The
 <code>configure</code> script expands an <code>autoconf</code> variable,
@@ -1683,14 +1683,14 @@ all</code> will build. The three choices are:</p>
 any targets (object files and executables) deemed out-of-date,
 including running <code>configure</code> again if necessary. Source/target
 dependencies are many and maintained manually however, so Make
-sometimes doesn't have all the information necessary to correctly
+sometimes doesn’t have all the information necessary to correctly
 detect all targets which need to be rebuilt.  Depending on which
-targets aren't rebuilt, you might experience a number of problems. If
-you have build or test problems which you can't otherwise explain,
+targets aren’t rebuilt, you might experience a number of problems. If
+you have build or test problems which you can’t otherwise explain,
 <code>make clean &amp;&amp; make</code> should work around most dependency problems, at
 the expense of longer build times.</p>
 <h4 id="make-platform"><span class="section-number">3.4.3.2. </span>make platform</h4>
-<p>Build the <code>python</code> program, but don't build the standard library
+<p>Build the <code>python</code> program, but don’t build the standard library
 extension modules. This generates a file named <code>platform</code> which
 contains a single line describing the details of the build platform,
 e.g., <code>macosx-14.3-arm64-3.12</code> or <code>linux-x86_64-3.13</code>.</p>

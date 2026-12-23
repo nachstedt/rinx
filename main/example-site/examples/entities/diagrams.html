@@ -276,7 +276,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="diagrams.html#reading-one-entity-s-fields">Reading one entity&#x27;s fields</a>
+            <a href="diagrams.html#reading-one-entity-s-fields">Reading one entity’s fields</a>
             
           </li>
         
@@ -291,7 +291,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="diagrams.html#importing-another-entity-s-diagram">Importing another entity&#x27;s diagram</a>
+            <a href="diagrams.html#importing-another-entity-s-diagram">Importing another entity’s diagram</a>
             
           </li>
         
@@ -341,6 +341,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -352,6 +357,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -397,16 +407,16 @@
       </nav>
       
       <h1 id="diagrams-over-the-entity-graph">Diagrams over the entity graph</h1>
-<p>A diagram directive's body is PlantUML source. In the plain
+<p>A diagram directive’s body is PlantUML source. In the plain
 <code>.. plantuml::</code>/<code>.. uml::</code> spelling it reaches the compiler exactly as
 written; in the three spellings below it is first expanded as a Jinja template
-against the project's entity graph, so a picture can be <em>derived</em> from what the
+against the project’s entity graph, so a picture can be <em>derived</em> from what the
 documents declare rather than restated beside them.</p>
 <p>Because the graph spans documents, expansion happens after the whole project
 has been indexed — which is why diagram compilation belongs to the site rather
 than to any one library.</p>
 <h2 id="drawing-what-a-filter-selects">Drawing what a filter selects</h2>
-<p><code>filter()</code> takes the same expression language an <code>.. entity-table::</code>'s
+<p><code>filter()</code> takes the same expression language an <code>.. entity-table::</code>’s
 <code>:filter:</code> is written in, and <code>flow()</code> turns an id into a clickable node.
 Clicking one lands on exactly the anchor a <code>:ref:</code> to that entity would.</p>
 <div class="plantuml-diagram align-center">
@@ -415,10 +425,10 @@ Clicking one lands on exactly the anchor a <code>:ref:</code> to that entity wou
 </div>
 <p><code>.. needuml::</code> is accepted as a second spelling of the same directive, so a
 migrating sphinx-needs project keeps its documents.</p>
-<h2 id="reading-one-entity-s-fields">Reading one entity's fields</h2>
+<h2 id="reading-one-entity-s-fields">Reading one entity’s fields</h2>
 <p><code>needs</code> holds every entity by id and <code>need(id)</code> fetches one. Attributes,
-relations and derived back-links share the one namespace the directive's
-options do, so <code>.. req::</code>'s <code>:owner:</code> is read as <code>need.owner</code>.</p>
+relations and derived back-links share the one namespace the directive’s
+options do, so <code>.. req::</code>’s <code>:owner:</code> is read as <code>need.owner</code>.</p>
 <div class="plantuml-diagram">
   <img src="../../_images/cb4b71879a194facb919b2f07b3898190af7e54862e8efaddc92a7a76e85e4fd.svg" alt="PlantUML Diagram" />
   <p class="caption">One requirement and what it links to</p>
@@ -441,7 +451,7 @@ REQ_001 --&gt; IMPL_001
 actually compiled, which is what an author needs when a diagram comes out
 wrong.</p>
 <h2 id="extra-values">Extra values</h2>
-<p><code>:extra:</code> binds names into the template's context, as comma-separated
+<p><code>:extra:</code> binds names into the template’s context, as comma-separated
 <code>name: value</code> pairs.</p>
 <div class="plantuml-diagram">
   <img src="../../_images/bfa9d9361074c7d936e32eca2ef54d31633cc055c6df9ca4fe5fffd81f35e5b1.svg" alt="PlantUML Diagram" />
@@ -459,11 +469,11 @@ than restating it.</p>
   <img src="../../_images/bff86a8963f78451e07f46878d54b6f53b3d40409770e0ba7ee050324b5508bb.svg" alt="PlantUML Diagram" />
 </div>
 </div><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Status</th><td>open</td></tr><tr><th>Owner</th><td>platform</td></tr></tbody></table><div class="entity-section entity-section-verification-criteria"><p class="entity-section-label">Verification criteria</p><p>A diagram written inside a <em>section</em> still knows the entity it sits in,
-even though a section's body deliberately forgets the entity's <em>type</em>:</p>
+even though a section’s body deliberately forgets the entity’s <em>type</em>:</p>
 <div class="plantuml-diagram">
   <img src="../../_images/d215da7f143710e1b760c003aa13400a5abea611fb62ce708baf32cae2adaabb.svg" alt="PlantUML Diagram" />
 </div>
-</div><div class="entity-links"><p class="entity-link-label">Links to</p><ul class="entity-link-list"><li><a class="reference internal" href="requirements.html#entity-SPEC_001">SPEC_001</a></li></ul></div></details></div><h2 id="importing-another-entity-s-diagram">Importing another entity's diagram</h2>
+</div><div class="entity-links"><p class="entity-link-label">Links to</p><ul class="entity-link-list"><li><a class="reference internal" href="requirements.html#entity-SPEC_001">SPEC_001</a></li></ul></div></details></div><h2 id="importing-another-entity-s-diagram">Importing another entity’s diagram</h2>
 <p><code>uml(id, key)</code> expands the diagram another entity wrote, with <code>need</code>
 rebound to that entity. <code>imports(id, relation)</code> does the same for everything
 an entity points at along a relation, skipping targets that drew nothing.</p>
@@ -475,8 +485,8 @@ the build dies.</p>
   <p class="caption">The bootloader's own picture, pulled in from where it was written</p>
 </div>
 <h2 id="named-plantuml-preambles">Named PlantUML preambles</h2>
-<p><code>:config:</code> names a preamble declared under <code>[uml_configs]</code> in the site's
-<code>rinx.toml</code> — the preamble's <em>text</em>, never a path to a file holding
+<p><code>:config:</code> names a preamble declared under <code>[uml_configs]</code> in the site’s
+<code>rinx.toml</code> — the preamble’s <em>text</em>, never a path to a file holding
 it, so it survives a sandboxed build relocating files. The preamble is inserted
 directly after <code>@startuml</code>, which is the only place PlantUML reads a
 <code>skinparam</code> from. Naming one that is not declared is
@@ -495,7 +505,7 @@ reports one rather than mistaking it for PlantUML source.</p>
   <p class="caption">Every entity in the project, and every relation between them</p>
 </div>
 <h3 id="selecting-a-subgraph-and-labelling-its-edges">Selecting a subgraph, and labelling its edges</h3>
-<p><code>:filter:</code> is the same expression language an <code>.. entity-table::</code>'s is, and
+<p><code>:filter:</code> is the same expression language an <code>.. entity-table::</code>’s is, and
 <code>:relations:</code> — sphinx-needs spells it <code>:link_types:</code> — says which relations
 become edges. An edge whose target the filter left out is not drawn, so a
 filtered picture stays a picture of what was asked for.</p>
@@ -508,7 +518,7 @@ filtered picture stays a picture of what was asked for.</p>
 <h3 id="the-generated-source-and-a-preamble">The generated source, and a preamble</h3>
 <p><code>:debug:</code> shows the PlantUML that was compiled — worth more here than on a
 written diagram, since this text exists nowhere else — and <code>:config:</code> names a
-preamble from the site's <code>[uml_configs]</code>, exactly as it does above.</p>
+preamble from the site’s <code>[uml_configs]</code>, exactly as it does above.</p>
 <div class="plantuml-diagram">
   <img src="../../_images/074dddcf63e33b743f703030d3879dc3e91aea923bb68174f71c499d67b0180f.svg" alt="PlantUML Diagram" />
   <p class="caption">The test cases, in monochrome</p>
@@ -525,12 +535,12 @@ fail with a syntax error naming a generated file nobody wrote.</p>
 the graph instead of filtering it. From each <code>:start:</code> entity, a relation
 named in <code>:relations:</code> leads to a <em>message</em>, and the same relations lead on
 from the message to its <em>receivers</em>; every hop is an arrow labelled with the
-message's title, and every receiver not yet seen is walked in turn.</p>
+message’s title, and every receiver not yet seen is walked in turn.</p>
 <p>The components and messages below are ordinary entities, declared inside a
 dropdown the way the sphinx-needs demo corpus declares its own.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
-<span class="sd-summary-text">The coffee machine's components and messages</span>
+<span class="sd-summary-text">The coffee machine’s components and messages</span>
 <span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/></svg></span>
 </summary>
 <div class="sd-summary-content sd-card-body">
@@ -543,7 +553,7 @@ dropdown the way the sphinx-needs demo corpus declares its own.</p>
 <p>The argument is the caption, as in sphinx-needs, and <code>:name:</code> registers the
 picture as a cross-reference target: <a href="diagrams.html#startup-sequence">startup-sequence</a>.</p>
 <p><code>:relations:</code> is mandatory — sphinx-needs defaults it to <code>links</code>, but
-neither that nor "every relation" says which edges are messages. Several
+neither that nor “every relation” says which edges are messages. Several
 starts share one walk, so a component the first start already reached is not
 drawn twice:</p>
 <div class="plantuml-diagram align-center">

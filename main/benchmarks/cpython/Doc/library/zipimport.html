@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -387,8 +387,8 @@
 </div>
 <p><strong>Source code:</strong> :source:`Lib/zipimport.py`</p>
 <hr />
-<p>This module adds the ability to import Python modules (:file:`*.py`,
-:file:`*.pyc`) and packages from ZIP-format archives. It is usually not
+<p>This module adds the ability to import Python modules (:file:`\*.py`,
+:file:`\*.pyc`) and packages from ZIP-format archives. It is usually not
 needed to use the <a class="reference internal" href="zipimport.html#py:module:zipimport" title="zipimport: Support for importing Python modules from ZIP archives."><code class="xref py module docutils literal">zipimport</code></a> module explicitly; it is automatically used
 by the built-in :keyword:`import` mechanism for <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> items that are paths
 to ZIP archives.</p>
@@ -403,7 +403,7 @@ import from the :file:`lib/` subdirectory within the archive.</p>
 (:file:`.pyd`, :file:`.so`) is disallowed. Note that if an archive only contains
 :file:`.py` files, Python will not attempt to modify the archive by adding the
 corresponding :file:`.pyc` file, meaning that if a ZIP archive
-doesn't contain :file:`.pyc` files, importing may be rather slow.</p>
+doesn’t contain :file:`.pyc` files, importing may be rather slow.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
 <p>ZIP64 is supported</p>
@@ -433,7 +433,7 @@ implement.</p>
 <p>This module defines an exception:</p>
 <dl class="py exception">
   <dt id="py:exception:zipimport.ZipImportError"><em class="property">exception</em> <code class="sig-name">ZipImportError</code></dt>
-  <dd><p>Exception raised by zipimporter objects. It's a subclass of <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>,
+  <dd><p>Exception raised by zipimporter objects. It’s a subclass of <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>,
 so it can be caught as <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>, too.</p>
 </dd>
 </dl>
@@ -445,7 +445,7 @@ so it can be caught as <a class="reference internal" href="exceptions.html#py:ex
 file, or to a specific path within a ZIP file.  For example, an <em>archivepath</em>
 of :file:`foo/bar.zip/lib` will look for modules in the :file:`lib` directory
 inside the ZIP file :file:`foo/bar.zip` (provided that it exists).</p>
-<p><a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> is raised if <em>archivepath</em> doesn't point to a valid ZIP
+<p><a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> is raised if <em>archivepath</em> doesn’t point to a valid ZIP
 archive.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
@@ -480,13 +480,13 @@ now removed.  Use <a class="reference internal" href="zipimport.html#py:method:z
 <dl class="py method">
   <dt id="py:method:zipimport.zipimporter.get_code"><code class="sig-name">get_code(fullname)</code></dt>
   <dd><p>Return the code object for the specified module. Raise
-<a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn't be imported.</p>
+<a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn’t be imported.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:zipimport.zipimporter.get_data"><code class="sig-name">get_data(pathname)</code></dt>
   <dd><p>Return the data associated with <em>pathname</em>. Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the
-file wasn't found.</p>
+file wasn’t found.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p><a class="reference internal" href="exceptions.html#py:exception:IOError"><code class="xref py exception docutils literal">IOError</code></a> used to be raised, it is now an alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
@@ -496,7 +496,7 @@ file wasn't found.</p>
 <dl class="py method">
   <dt id="py:method:zipimport.zipimporter.get_filename"><code class="sig-name">get_filename(fullname)</code></dt>
   <dd><p>Return the value <code>__file__</code> would be set to if the specified module
-was imported. Raise <a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn't be
+was imported. Raise <a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn’t be
 imported.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
@@ -506,7 +506,7 @@ imported.</p>
 <dl class="py method">
   <dt id="py:method:zipimport.zipimporter.get_source"><code class="sig-name">get_source(fullname)</code></dt>
   <dd><p>Return the source code for the specified module. Raise
-<a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn't be found, return
+<a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn’t be found, return
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if the archive does contain the module, but has no source
 for it.</p>
 </dd>
@@ -514,7 +514,7 @@ for it.</p>
 <dl class="py method">
   <dt id="py:method:zipimport.zipimporter.is_package"><code class="sig-name">is_package(fullname)</code></dt>
   <dd><p>Return <code>True</code> if the module specified by <em>fullname</em> is a package. Raise
-<a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn't be found.</p>
+<a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn’t be found.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -541,7 +541,7 @@ the ZIP archive.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:zipimport.zipimporter.archive"><code class="sig-name">archive</code></dt>
-  <dd><p>The file name of the importer's associated ZIP file, without a possible
+  <dd><p>The file name of the importer’s associated ZIP file, without a possible
 subpath.</p>
 </dd>
 </dl>

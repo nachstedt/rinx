@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -432,7 +432,7 @@ managing aspects of Python packages:</p>
 distributions.</p>
 </li>
 <li><p><a class="reference internal" href="importlib.resources.html#py:module:importlib.resources" title="importlib.resources: Package resource reading, opening, and access"><code class="xref py module docutils literal">importlib.resources</code></a> provides routines for accessing non-code
-"resources" from Python packages.</p>
+“resources” from Python packages.</p>
 </li>
 </ul>
 <div class="admonition seealso">
@@ -532,7 +532,7 @@ noticed by the import system.</p>
 <a class="reference internal" href="sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a>. If a finder implements <code>invalidate_caches()</code> then it
 will be called to perform the invalidation.  This function should be called
 if any modules are created/installed while your program is running to
-guarantee all finders will notice the new module's existence.</p>
+guarantee all finders will notice the new module’s existence.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -553,8 +553,8 @@ is the module object (which can be different if re-importing causes a
 different object to be placed in <a class="reference internal" href="sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>).</p>
 <p>When <a class="reference internal" href="importlib.html#py:function:importlib.reload"><code class="xref py function docutils literal">reload</code></a> is executed:</p>
 <ul>
-<li><p>Python module's code is recompiled and the module-level code re-executed,
-defining a new set of objects which are bound to names in the module's
+<li><p>Python module’s code is recompiled and the module-level code re-executed,
+defining a new set of objects which are bound to names in the module’s
 dictionary by reusing the <a class="reference internal" href="../glossary.html#term-loader"><span class="xref std std-term">loader</span></a> which originally loaded the
 module.  The <code>init</code> function of extension modules is not called a second
 time.</p>
@@ -571,13 +571,13 @@ where they occur if that is desired.</p>
 </li>
 </ul>
 <p>There are a number of other caveats:</p>
-<p>When a module is reloaded, its dictionary (containing the module's global
+<p>When a module is reloaded, its dictionary (containing the module’s global
 variables) is retained.  Redefinitions of names will override the old
 definitions, so this is generally not a problem.  If the new version of a
 module does not define a name that was defined by the old version, the old
-definition remains.  This feature can be used to the module's advantage if it
+definition remains.  This feature can be used to the module’s advantage if it
 maintains a global table or cache of objects — with a :keyword:`try`
-statement it can test for the table's presence and skip its initialization if
+statement it can test for the table’s presence and skip its initialization if
 desired:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
@@ -609,7 +609,7 @@ a <a class="reference internal" href="importlib.html#py:class:importlib.machiner
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>This function is not thread-safe. Calling it from multiple threads can result
-in unexpected behavior. It's recommended to use the <a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a>
+in unexpected behavior. It’s recommended to use the <a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a>
 or other synchronization primitives for thread-safe module reloading.</p>
 </div>
 </dd>
@@ -825,8 +825,8 @@ Loaders that have a file-like storage back-end
 that allows storing arbitrary data
 can implement this abstract method to give direct access
 to the data stored. <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is to be raised if the <em>path</em> cannot
-be found. The <em>path</em> is expected to be constructed using a module's
-<a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> attribute or an item from a package's
+be found. The <em>path</em> is expected to be constructed using a module’s
+<a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> attribute or an item from a package’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">__path__</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -891,7 +891,7 @@ false value otherwise. <a class="reference internal" href="exceptions.html#py:ex
   <dd><p>Create a code object from Python source.</p>
 <p>The <em>data</em> argument can be whatever the <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a> function
 supports (i.e. string or bytes). The <em>path</em> argument should be
-the "path" to where the source code originated from, which can be an
+the “path” to where the source code originated from, which can be an
 abstract concept (e.g. location in a zip file).</p>
 <p>With the subsequent code object one can execute it in a module by
 running <code>exec(code, module.__dict__)</code>.</p>
@@ -969,7 +969,7 @@ to handle. The <em>path</em> argument is the path to the file for the module.</p
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.FileLoader.load_module"><code class="sig-name">load_module(fullname)</code></dt>
-  <dd><p>Calls super's <code>load_module()</code>.</p>
+  <dd><p>Calls super’s <code>load_module()</code>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
 <pre class="directive-error-source">.. deprecated-removed:: 3.4 3.15
@@ -1011,7 +1011,7 @@ raise <a class="reference internal" href="exceptions.html#py:exception:NotImplem
 only work with source code. Implementing the methods allows the loader to
 work with source <em>and</em> bytecode files; it does not allow for <em>sourceless</em>
 loading where only bytecode is provided.  Bytecode files are an
-optimization to speed up loading by removing the parsing step of Python's
+optimization to speed up loading by removing the parsing step of Python’s
 compiler, and so no bytecode-specific API is exposed.</p>
 <dl class="py method">
   <dt id="py:method:importlib.abc.SourceLoader.path_stats"><code class="sig-name">path_stats(path)</code></dt>
@@ -1041,7 +1041,7 @@ extensions. If the path cannot be handled, <a class="reference internal" href="e
 specified path.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.3:</span></p>
-<p>This method is deprecated in favour of <a class="reference internal" href="importlib.html#py:method:importlib.abc.SourceLoader.path_stats"><code class="xref py method docutils literal">path_stats</code></a>.  You don't
+<p>This method is deprecated in favour of <a class="reference internal" href="importlib.html#py:method:importlib.abc.SourceLoader.path_stats"><code class="xref py method docutils literal">path_stats</code></a>.  You don’t
 have to implement it, but it is still available for compatibility
 purposes. Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the path cannot be handled.</p>
 </div>
@@ -1121,14 +1121,14 @@ expected to be a <a class="reference internal" href="../glossary.html#term-path-
 conceptually just a file name. This means that no subdirectory
 paths should be included in the <em>resource</em> argument. This is
 because the location of the package the reader is for, acts as the
-"directory". Hence the metaphor for directories and file
+“directory”. Hence the metaphor for directories and file
 names is packages and resources, respectively. This is also why
 instances of this class are expected to directly correlate to
 a specific package (instead of potentially representing multiple
 packages or a module).</p>
 <p>Loaders that wish to support resource reading are expected to
 provide a method called <code>get_resource_reader(fullname)</code> which
-returns an object implementing this ABC's interface. If the module
+returns an object implementing this ABC’s interface. If the module
 specified by fullname is not a package, this method should return
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>. An object compatible with this ABC should only be
 returned when the specified module is a package.</p>
@@ -1234,7 +1234,7 @@ traversing directories and opening files.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.Traversable.open"><em class="property">abstractmethod</em> <code class="sig-name">open(mode='r', *args, **kwargs)</code></dt>
-  <dd><p><em>mode</em> may be 'r' or 'rb' to open as text or binary. Return a handle
+  <dd><p><em>mode</em> may be ‘r’ or ‘rb’ to open as text or binary. Return a handle
 suitable for reading (same as <a href="#" class="broken-link"><code class="xref py attribute docutils literal">pathlib.Path.open</code></a>).</p>
 <p>When opening as text, accepts encoding parameters such as those
 accepted by <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a>.</p>
@@ -1257,7 +1257,7 @@ accepted by <a class="reference internal" href="io.html#py:class:io.TextIOWrappe
   <dd><p>An abstract base class for resource readers capable of serving
 the <a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.files</code></a> interface. Subclasses
 <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a> and provides
-concrete implementations of the <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a>'s
+concrete implementations of the <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a>’s
 abstract methods. Therefore, any loader supplying
 <a class="reference internal" href="importlib.html#py:class:importlib.abc.TraversableResources"><code class="xref py class docutils literal">importlib.abc.TraversableResources</code></a> also supplies ResourceReader.</p>
 <p>Loaders that wish to support resource reading are expected to
@@ -1459,10 +1459,10 @@ searching.</p>
 <p>The <em>loader_details</em> argument is a variable number of 2-item tuples each
 containing a loader and a sequence of file suffixes the loader recognizes.
 The loaders are expected to be callables which accept two arguments of
-the module's name and the path to the file found.</p>
+the module’s name and the path to the file found.</p>
 <p>The finder will cache the directory contents as necessary, making stat calls
 for each module search to verify the cache is not outdated. Because cache
-staleness relies upon the granularity of the operating system's state
+staleness relies upon the granularity of the operating system’s state
 information of the file system, there is a potential race condition of
 searching for a module, creating a new file, and then searching for the
 module the new file represents. If the operations happen fast enough to fit
@@ -1605,9 +1605,9 @@ specifying the name of the module to load is optional.</p>
   <dd><p>A concrete implementation of <a class="reference internal" href="importlib.html#py:class:importlib.abc.ExecutionLoader"><code class="xref py class docutils literal">importlib.abc.ExecutionLoader</code></a> for
 extension modules.</p>
 <p>The <em>fullname</em> argument specifies the name of the module the loader is to
-support. The <em>path</em> argument is the path to the extension module's file.</p>
+support. The <em>path</em> argument is the path to the extension module’s file.</p>
 <p>Note that, by default, importing an extension module will fail
-in subinterpreters if it doesn't implement multi-phase init
+in subinterpreters if it doesn’t implement multi-phase init
 (see <span class="target" id="index-18"></span><a class="pep reference external" href="https://peps.python.org/pep-0489/"><strong>PEP 489</strong></a>), even if it would otherwise import successfully.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -1645,7 +1645,7 @@ with <span class="target" id="index-19"></span><a class="pep reference external"
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.machinery.ExtensionFileLoader.is_package"><code class="sig-name">is_package(fullname)</code></dt>
-  <dd><p>Returns <code>True</code> if the file path points to a package's <code>__init__</code>
+  <dd><p>Returns <code>True</code> if the file path points to a package’s <code>__init__</code>
 module based on <a class="reference internal" href="importlib.html#py:data:importlib.machinery.EXTENSION_SUFFIXES"><code class="xref py data docutils literal">EXTENSION_SUFFIXES</code></a>.</p>
 </dd>
 </dl>
@@ -1690,21 +1690,21 @@ packages:</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:importlib.machinery.ModuleSpec"><em class="property">class</em> <code class="sig-name">ModuleSpec(name, loader, *, origin=None, loader_state=None, is_package=None)</code></dt>
-  <dd><p>A specification for a module's import-system-related state.  This is
-typically exposed as the module's <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__spec__"><code class="xref py attribute docutils literal">__spec__</code></a> attribute.  Many
+  <dd><p>A specification for a module’s import-system-related state.  This is
+typically exposed as the module’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__spec__"><code class="xref py attribute docutils literal">__spec__</code></a> attribute.  Many
 of these attributes are also available directly on a module: for example,
 <code>module.__spec__.origin == module.__file__</code>.  Note, however, that
 while the <em>values</em> are usually equivalent, they can differ since there is
 no synchronization between the two objects.  For example, it is possible to
-update the module's <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> at runtime and this will not be
-automatically reflected in the module's
+update the module’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> at runtime and this will not be
+automatically reflected in the module’s
 <a class="reference internal" href="importlib.html#py:attribute:importlib.machinery.ModuleSpec.origin"><code class="xref py attribute docutils literal">__spec__.origin</code></a>, and vice versa.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 <dl class="py attribute">
   <dt id="py:attribute:importlib.machinery.ModuleSpec.name"><code class="sig-name">name</code></dt>
-  <dd><p>The module's fully qualified name (see <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">module.__name__</code></a>).
+  <dd><p>The module’s fully qualified name (see <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">module.__name__</code></a>).
 The <a class="reference internal" href="../glossary.html#term-finder"><span class="xref std std-term">finder</span></a> should always set this attribute to a non-empty string.</p>
 </dd>
 </dl>
@@ -1727,7 +1727,7 @@ for the <a class="reference internal" href="../glossary.html#term-loader"><span 
 <dl class="py attribute">
   <dt id="py:attribute:importlib.machinery.ModuleSpec.submodule_search_locations"><code class="sig-name">submodule_search_locations</code></dt>
   <dd><p>A (possibly empty) <a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">sequence</span></a> of strings enumerating the locations
-in which a package's submodules will be found
+in which a package’s submodules will be found
 (see <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">module.__path__</code></a>). Most of the time there will only be a
 single directory in this list.</p>
 <p>The <a class="reference internal" href="../glossary.html#term-finder"><span class="xref std std-term">finder</span></a> should set this attribute to a sequence, even an empty
@@ -1746,7 +1746,7 @@ set to <code>None</code>.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:importlib.machinery.ModuleSpec.cached"><code class="sig-name">cached</code></dt>
-  <dd><p>The filename of a compiled version of the module's code
+  <dd><p>The filename of a compiled version of the module’s code
 (see <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__cached__"><code class="xref py attribute docutils literal">module.__cached__</code></a>).
 The <a class="reference internal" href="../glossary.html#term-finder"><span class="xref std std-term">finder</span></a> should always set this attribute but it may be <code>None</code>
 for modules that do not need compiled code stored.</p>
@@ -1762,9 +1762,9 @@ If the module is a package then this is the same as <a class="reference internal
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:importlib.machinery.ModuleSpec.has_location"><code class="sig-name">has_location</code></dt>
-  <dd><p><code>True</code> if the spec's <a class="reference internal" href="importlib.html#py:attribute:importlib.machinery.ModuleSpec.origin"><code class="xref py attribute docutils literal">origin</code></a> refers to a loadable location,
+  <dd><p><code>True</code> if the spec’s <a class="reference internal" href="importlib.html#py:attribute:importlib.machinery.ModuleSpec.origin"><code class="xref py attribute docutils literal">origin</code></a> refers to a loadable location,
 <code>False</code> otherwise.  This value impacts how <code class="xref py attribute docutils literal">origin</code> is interpreted
-and how the module's <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> is populated.</p>
+and how the module’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> is populated.</p>
 </dd>
 </dl>
 </dd>
@@ -1862,13 +1862,13 @@ The <code>cpython-32</code> string comes from the current magic tag (see
 bytecode file. An empty string represents no optimization, so
 <code>/foo/bar/baz.py</code> with an <em>optimization</em> of <code>''</code> will result in a
 bytecode path of <code>/foo/bar/__pycache__/baz.cpython-32.pyc</code>. <code>None</code> causes
-the interpreter's optimization level to be used. Any other value's string
+the interpreter’s optimization level to be used. Any other value’s string
 representation is used, so <code>/foo/bar/baz.py</code> with an <em>optimization</em> of
 <code>2</code> will lead to the bytecode path of
 <code>/foo/bar/__pycache__/baz.cpython-32.opt-2.pyc</code>. The string representation
 of <em>optimization</em> can only be alphanumeric, else <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
 <p>The <em>debug_override</em> parameter is deprecated and can be used to override
-the system's value for <code>__debug__</code>. A <code>True</code> value is the equivalent of
+the system’s value for <code>__debug__</code>. A <code>True</code> value is the equivalent of
 setting <em>optimization</em> to the empty string. A <code>False</code> value is the same as
 setting <em>optimization</em> to <code>1</code>. If both <em>debug_override</em> an <em>optimization</em>
 are not <code>None</code> then <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
@@ -2005,7 +2005,7 @@ module will be file-based.</p>
 <dl class="py function">
   <dt id="py:function:importlib.util.source_hash"><code class="sig-name">source_hash(source_bytes)</code></dt>
   <dd><p>Return the hash of <em>source_bytes</em> as bytes. A hash-based <code>.pyc</code> file embeds
-the <a class="reference internal" href="importlib.html#py:function:importlib.util.source_hash"><code class="xref py function docutils literal">source_hash</code></a> of the corresponding source file's contents in its
+the <a class="reference internal" href="importlib.html#py:function:importlib.util.source_hash"><code class="xref py function docutils literal">source_hash</code></a> of the corresponding source file’s contents in its
 header.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -2017,11 +2017,11 @@ header.</p>
   <dd><p>A context manager that can temporarily skip the compatibility check
 for extension modules.  By default the check is enabled and will fail
 when a single-phase init module is imported in a subinterpreter.
-It will also fail for a multi-phase init module that doesn't
+It will also fail for a multi-phase init module that doesn’t
 explicitly support a per-interpreter GIL, when imported
 in an interpreter with its own GIL.</p>
 <p>Note that this function is meant to accommodate an unusual case;
-one which is likely to eventually go away.  There's is a pretty good
+one which is likely to eventually go away.  There’s is a pretty good
 chance this is not what you were looking for.</p>
 <p>You can get the same effect as this function by implementing the
 basic interface of multi-phase init (<span class="target" id="index-26"></span><a class="pep reference external" href="https://peps.python.org/pep-0489/"><strong>PEP 489</strong></a>) and lying about
@@ -2043,7 +2043,7 @@ extension module development.</p>
 module has an attribute accessed.</p>
 <p>This class <strong>only</strong> works with loaders that define
 <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module</code></a> as control over what module type
-is used for the module is required. For those same reasons, the loader's
+is used for the module is required. For those same reasons, the loader’s
 <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module</code></a> method must return <code>None</code> or a
 type for which its <code>__class__</code> attribute can be mutated along with not
 using <a class="reference internal" href="../glossary.html#term-__slots__"><span class="xref std std-term">slots</span></a>. Finally, modules which substitute the object

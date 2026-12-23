@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -483,7 +483,7 @@ displayed by the terminal.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.cbreak"><code class="sig-name">cbreak()</code></dt>
-  <dd><p>Enter cbreak mode.  In cbreak mode (sometimes called "rare" mode) normal tty
+  <dd><p>Enter cbreak mode.  In cbreak mode (sometimes called “rare” mode) normal tty
 line buffering is turned off and characters are available to be read one by one.
 However, unlike raw mode, special characters (interrupt, quit, suspend, and flow
 control) retain their effects on the tty driver and calling program.  Calling
@@ -512,22 +512,22 @@ to this function.</p>
   <dd><p>Set the cursor state.  <em>visibility</em> can be set to <code>0</code>, <code>1</code>, or <code>2</code>, for invisible,
 normal, or very visible.  If the terminal supports the visibility requested, return the
 previous cursor state; otherwise raise an exception.  On many
-terminals, the "visible" mode is an underline cursor and the "very visible" mode
+terminals, the “visible” mode is an underline cursor and the “very visible” mode
 is a block cursor.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.def_prog_mode"><code class="sig-name">def_prog_mode()</code></dt>
-  <dd><p>Save the current terminal mode as the "program" mode, the mode when the running
-program is using curses.  (Its counterpart is the "shell" mode, for when the
+  <dd><p>Save the current terminal mode as the “program” mode, the mode when the running
+program is using curses.  (Its counterpart is the “shell” mode, for when the
 program is not in curses.)  Subsequent calls to <a class="reference internal" href="curses.html#py:function:curses.reset_prog_mode"><code class="xref py function docutils literal">reset_prog_mode</code></a> will
 restore this mode.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.def_shell_mode"><code class="sig-name">def_shell_mode()</code></dt>
-  <dd><p>Save the current terminal mode as the "shell" mode, the mode when the running
-program is not using curses.  (Its counterpart is the "program" mode, when the
+  <dd><p>Save the current terminal mode as the “shell” mode, the mode when the running
+program is not using curses.  (Its counterpart is the “program” mode, when the
 program is using curses capabilities.) Subsequent calls to
 <a class="reference internal" href="curses.html#py:function:curses.reset_shell_mode"><code class="xref py function docutils literal">reset_shell_mode</code></a> will restore this mode.</p>
 </dd>
@@ -564,7 +564,7 @@ it is entered.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.erasechar"><code class="sig-name">erasechar()</code></dt>
-  <dd><p>Return the user's current erase character as a one-byte bytes object.  Under Unix operating systems this
+  <dd><p>Return the user’s current erase character as a one-byte bytes object.  Under Unix operating systems this
 is a property of the controlling tty of the curses program, and is not set by
 the curses library itself.</p>
 </dd>
@@ -582,7 +582,7 @@ character-at-a-time  line editing without touching the rest of the screen.</p>
 <dl class="py function">
   <dt id="py:function:curses.flash"><code class="sig-name">flash()</code></dt>
   <dd><p>Flash the screen.  That is, change it to reverse-video and then change it back
-in a short interval.  Some people prefer such as 'visible bell' to the audible
+in a short interval.  Some people prefer such as ‘visible bell’ to the audible
 attention signal produced by <a class="reference internal" href="curses.html#py:function:curses.beep"><code class="xref py function docutils literal">beep</code></a>.</p>
 </dd>
 </dl>
@@ -597,7 +597,7 @@ by the user and has not yet been processed by the program.</p>
   <dd><p>After <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a> returns <a class="reference internal" href="curses.html#py:data:curses.KEY_MOUSE"><code class="xref py data docutils literal">KEY_MOUSE</code></a> to signal a mouse event, this
 method should be called to retrieve the queued mouse event, represented as a
 5-tuple <code>(id, x, y, z, bstate)</code>. <em>id</em> is an ID value used to distinguish
-multiple devices, and <em>x</em>, <em>y</em>, <em>z</em> are the event's coordinates.  (<em>z</em> is
+multiple devices, and <em>x</em>, <em>y</em>, <em>z</em> are the event’s coordinates.  (<em>z</em> is
 currently unused.)  <em>bstate</em> is an integer value whose bits will be set to
 indicate the type of event, and will be the bitwise OR of one or more of the
 following constants, where <em>n</em> is the button number from 1 to 5:
@@ -722,7 +722,7 @@ been deinitialized).</p>
 <dl class="py function">
   <dt id="py:function:curses.keyname"><code class="sig-name">keyname(k)</code></dt>
   <dd><p>Return the name of the key numbered <em>k</em> as a bytes object.  The name of a key generating printable
-ASCII character is the key's character.  The name of a control-key combination
+ASCII character is the key’s character.  The name of a control-key combination
 is a two-byte bytes object consisting of a caret (<code>b'^'</code>) followed by the corresponding
 printable ASCII character.  The name of an alt-key combination (128–255) is a
 bytes object consisting of the prefix <code>b'M-'</code> followed by the name of the corresponding
@@ -731,7 +731,7 @@ ASCII character.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.killchar"><code class="sig-name">killchar()</code></dt>
-  <dd><p>Return the user's current line kill character as a one-byte bytes object. Under Unix operating systems
+  <dd><p>Return the user’s current line kill character as a one-byte bytes object. Under Unix operating systems
 this is a property of the controlling tty of the curses program, and is not set
 by the curses library itself.</p>
 </dd>
@@ -761,7 +761,7 @@ interval value.  The default value is 200 milliseconds, or one fifth of a second
   <dd><p>Set the mouse events to be reported, and return a tuple <code>(availmask,
 oldmask)</code>.   <em>availmask</em> indicates which of the specified mouse events can be
 reported; on complete failure it returns <code>0</code>.  <em>oldmask</em> is the previous value of
-the given window's mouse event mask.  If this function is never called, no mouse
+the given window’s mouse event mask.  If this function is never called, no mouse
 events are ever reported.</p>
 </dd>
 </dl>
@@ -805,7 +805,7 @@ initially on.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.nocbreak"><code class="sig-name">nocbreak()</code></dt>
-  <dd><p>Leave cbreak mode.  Return to normal "cooked" mode with line buffering.</p>
+  <dd><p>Leave cbreak mode.  Return to normal “cooked” mode with line buffering.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -833,7 +833,7 @@ continue as though the interrupt had not occurred, after the handler exits.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.noraw"><code class="sig-name">noraw()</code></dt>
-  <dd><p>Leave raw mode. Return to normal "cooked" mode with line buffering.</p>
+  <dd><p>Leave raw mode. Return to normal “cooked” mode with line buffering.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -871,13 +871,13 @@ presented to curses input functions one by one.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.reset_prog_mode"><code class="sig-name">reset_prog_mode()</code></dt>
-  <dd><p>Restore the  terminal  to "program" mode, as previously saved  by
+  <dd><p>Restore the  terminal  to “program” mode, as previously saved  by
 <a class="reference internal" href="curses.html#py:function:curses.def_prog_mode"><code class="xref py function docutils literal">def_prog_mode</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.reset_shell_mode"><code class="sig-name">reset_shell_mode()</code></dt>
-  <dd><p>Restore the  terminal  to "shell" mode, as previously saved  by
+  <dd><p>Restore the  terminal  to “shell” mode, as previously saved  by
 <a class="reference internal" href="curses.html#py:function:curses.def_shell_mode"><code class="xref py function docutils literal">def_shell_mode</code></a>.</p>
 </dd>
 </dl>
@@ -1005,7 +1005,7 @@ description.</p>
   <dt id="py:function:curses.tigetstr"><code class="sig-name">tigetstr(capname)</code></dt>
   <dd><p>Return the value of the string capability corresponding to the terminfo
 capability name <em>capname</em> as a bytes object.  Return <code>None</code> if <em>capname</em>
-is not a terminfo "string capability", or is canceled or absent from the
+is not a terminfo “string capability”, or is canceled or absent from the
 terminal description.</p>
 </dd>
 </dl>
@@ -1021,7 +1021,7 @@ result depending on terminal type.</p>
   <dt id="py:function:curses.typeahead"><code class="sig-name">typeahead(fd)</code></dt>
   <dd><p>Specify that the file descriptor <em>fd</em> be used for typeahead checking.  If <em>fd</em>
 is <code>-1</code>, then no typeahead checking is done.</p>
-<p>The curses library does "line-breakout optimization" by looking for typeahead
+<p>The curses library does “line-breakout optimization” by looking for typeahead
 periodically while updating the screen.  If input is found, and it is coming
 from a tty, the current update is postponed until refresh or doupdate is called
 again, allowing faster response to commands typed in advance. This function
@@ -1092,7 +1092,7 @@ window (in which case default behavior would be to use the window size if
 rest of your curses-using application.  If the application raises an exception,
 this function will restore the terminal to a sane state before re-raising the
 exception and generating a traceback.  The callable object <em>func</em> is then passed
-the main window 'stdscr' as its first argument, followed by any other arguments
+the main window ‘stdscr’ as its first argument, followed by any other arguments
 passed to <code class="xref py function docutils literal">wrapper</code>.  Before calling <em>func</em>, <code class="xref py function docutils literal">wrapper</code> turns on
 cbreak mode, turns off echo, enables the terminal keypad, and initializes colors
 if the terminal has color support.  On exit (whether normally or by exception)
@@ -1154,19 +1154,19 @@ separately for each line.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.attroff"><code class="sig-name">window.attroff(attr)</code></dt>
-  <dd><p>Remove attribute <em>attr</em> from the "background" set applied to all writes to the
+  <dd><p>Remove attribute <em>attr</em> from the “background” set applied to all writes to the
 current window.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.attron"><code class="sig-name">window.attron(attr)</code></dt>
-  <dd><p>Add attribute <em>attr</em> to the "background" set applied to all writes to the
+  <dd><p>Add attribute <em>attr</em> to the “background” set applied to all writes to the
 current window.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.attrset"><code class="sig-name">window.attrset(attr)</code></dt>
-  <dd><p>Set the "background" set of attributes to <em>attr</em>.  This set is initially
+  <dd><p>Set the “background” set of attributes to <em>attr</em>.  This set is initially
 <code>0</code> (no attributes).</p>
 </dd>
 </dl>
@@ -1187,9 +1187,9 @@ background character.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.bkgdset"><code class="sig-name">window.bkgdset(ch[, attr])</code></dt>
-  <dd><p>Set the window's background.  A window's background consists of a character and
+  <dd><p>Set the window’s background.  A window’s background consists of a character and
 any combination of attributes.  The attribute part of the background is combined
-(OR'ed) with all non-blank characters that are written into the window.  Both
+(OR’ed) with all non-blank characters that are written into the window.  Both
 the character and attribute parts of the background are combined with the blank
 characters.  The background becomes a property of the character and moves with
 the character through any scrolling and insert/delete line/character operations.</p>
@@ -1347,7 +1347,7 @@ reflect the current cursor position of the window.</p>
 <dl class="py method">
   <dt id="py:method:curses.window.derwin"><code class="sig-name">window.derwin(begin_y, begin_x)</code></dt>
   <dt><code class="sig-name">window.derwin(nlines, ncols, begin_y, begin_x)</code></dt>
-  <dd><p>An abbreviation for "derive window", <a class="reference internal" href="curses.html#py:method:curses.window.derwin"><code class="xref py method docutils literal">derwin</code></a> is the same as calling
+  <dd><p>An abbreviation for “derive window”, <a class="reference internal" href="curses.html#py:method:curses.window.derwin"><code class="xref py method docutils literal">derwin</code></a> is the same as calling
 <a class="reference internal" href="curses.html#py:method:curses.window.subwin"><code class="xref py method docutils literal">subwin</code></a>, except that <em>begin_y</em> and <em>begin_x</em> are relative to the origin
 of the window, rather than relative to the entire screen.  Return a window
 object for the derived window.</p>
@@ -1394,7 +1394,7 @@ By default, current locale encoding is used (see <a class="reference internal" h
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.getbkgd"><code class="sig-name">window.getbkgd()</code></dt>
-  <dd><p>Return the given window's current background character/attribute pair.</p>
+  <dd><p>Return the given window’s current background character/attribute pair.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1450,7 +1450,7 @@ The maximum value for <em>n</em> is 2047.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.getyx"><code class="sig-name">window.getyx()</code></dt>
-  <dd><p>Return a tuple <code>(y, x)</code> of current cursor position  relative to the window's
+  <dd><p>Return a tuple <code>(y, x)</code> of current cursor position  relative to the window’s
 upper-left corner.</p>
 </dd>
 </dl>
@@ -1566,10 +1566,10 @@ left as is in the input stream.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.leaveok"><code class="sig-name">window.leaveok(flag)</code></dt>
-  <dd><p>If <em>flag</em> is <code>True</code>, cursor is left where it is on update, instead of being at "cursor
-position."  This reduces cursor movement where possible. If possible the cursor
+  <dd><p>If <em>flag</em> is <code>True</code>, cursor is left where it is on update, instead of being at “cursor
+position.”  This reduces cursor movement where possible. If possible the cursor
 will be made invisible.</p>
-<p>If <em>flag</em> is <code>False</code>, cursor will always be at "cursor position" after an update.</p>
+<p>If <em>flag</em> is <code>False</code>, cursor will always be at “cursor position” after an update.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1670,7 +1670,7 @@ within their respective structures.  Negative values of <em>pminrow</em>, <em>pm
   <dt id="py:method:curses.window.resize"><code class="sig-name">window.resize(nlines, ncols)</code></dt>
   <dd><p>Reallocate storage for a curses window to adjust its dimensions to the
 specified values.  If either dimension is larger than the current values, the
-window's data is filled with blanks that have the current background
+window’s data is filled with blanks that have the current background
 rendition (as set by <a class="reference internal" href="curses.html#py:method:curses.window.bkgdset"><code class="xref py method docutils literal">bkgdset</code></a>) merged into them.</p>
 </dd>
 </dl>
@@ -2059,7 +2059,7 @@ The exact keycaps available are system dependent.</p>
 <tr>
 <th><p>Key constant</p>
 </th>
-<th colspan="2"><p>Key</p>
+<th><p>Key</p>
 </th>
 </tr>
 </thead>
@@ -2070,7 +2070,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Minimum key value</p>
+<td><p>Minimum key value</p>
 </td>
 </tr>
 <tr>
@@ -2079,7 +2079,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Break key (unreliable)</p>
+<td><p>Break key (unreliable)</p>
 </td>
 </tr>
 <tr>
@@ -2088,7 +2088,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Down-arrow</p>
+<td><p>Down-arrow</p>
 </td>
 </tr>
 <tr>
@@ -2097,7 +2097,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Up-arrow</p>
+<td><p>Up-arrow</p>
 </td>
 </tr>
 <tr>
@@ -2106,7 +2106,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Left-arrow</p>
+<td><p>Left-arrow</p>
 </td>
 </tr>
 <tr>
@@ -2115,7 +2115,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Right-arrow</p>
+<td><p>Right-arrow</p>
 </td>
 </tr>
 <tr>
@@ -2124,7 +2124,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Home key (upward+left arrow)</p>
+<td><p>Home key (upward+left arrow)</p>
 </td>
 </tr>
 <tr>
@@ -2133,7 +2133,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Backspace (unreliable)</p>
+<td><p>Backspace (unreliable)</p>
 </td>
 </tr>
 <tr>
@@ -2142,7 +2142,7 @@ The exact keycaps available are system dependent.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Function keys.  Up to 64 function keys are
+<td><p>Function keys.  Up to 64 function keys are
 supported.</p>
 </td>
 </tr>
@@ -2152,7 +2152,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Value of function key <em>n</em></p>
+<td><p>Value of function key <em>n</em></p>
 </td>
 </tr>
 <tr>
@@ -2161,7 +2161,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Delete line</p>
+<td><p>Delete line</p>
 </td>
 </tr>
 <tr>
@@ -2170,7 +2170,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Insert line</p>
+<td><p>Insert line</p>
 </td>
 </tr>
 <tr>
@@ -2179,7 +2179,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Delete character</p>
+<td><p>Delete character</p>
 </td>
 </tr>
 <tr>
@@ -2188,7 +2188,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Insert char or enter insert mode</p>
+<td><p>Insert char or enter insert mode</p>
 </td>
 </tr>
 <tr>
@@ -2197,7 +2197,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Exit insert char mode</p>
+<td><p>Exit insert char mode</p>
 </td>
 </tr>
 <tr>
@@ -2206,7 +2206,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Clear screen</p>
+<td><p>Clear screen</p>
 </td>
 </tr>
 <tr>
@@ -2215,7 +2215,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Clear to end of screen</p>
+<td><p>Clear to end of screen</p>
 </td>
 </tr>
 <tr>
@@ -2224,7 +2224,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Clear to end of line</p>
+<td><p>Clear to end of line</p>
 </td>
 </tr>
 <tr>
@@ -2233,7 +2233,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Scroll 1 line forward</p>
+<td><p>Scroll 1 line forward</p>
 </td>
 </tr>
 <tr>
@@ -2242,7 +2242,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Scroll 1 line backward (reverse)</p>
+<td><p>Scroll 1 line backward (reverse)</p>
 </td>
 </tr>
 <tr>
@@ -2251,7 +2251,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Next page</p>
+<td><p>Next page</p>
 </td>
 </tr>
 <tr>
@@ -2260,7 +2260,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Previous page</p>
+<td><p>Previous page</p>
 </td>
 </tr>
 <tr>
@@ -2269,7 +2269,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Set tab</p>
+<td><p>Set tab</p>
 </td>
 </tr>
 <tr>
@@ -2278,7 +2278,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Clear tab</p>
+<td><p>Clear tab</p>
 </td>
 </tr>
 <tr>
@@ -2287,7 +2287,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Clear all tabs</p>
+<td><p>Clear all tabs</p>
 </td>
 </tr>
 <tr>
@@ -2296,7 +2296,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Enter or send (unreliable)</p>
+<td><p>Enter or send (unreliable)</p>
 </td>
 </tr>
 <tr>
@@ -2305,7 +2305,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Soft (partial) reset (unreliable)</p>
+<td><p>Soft (partial) reset (unreliable)</p>
 </td>
 </tr>
 <tr>
@@ -2314,7 +2314,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Reset or hard reset (unreliable)</p>
+<td><p>Reset or hard reset (unreliable)</p>
 </td>
 </tr>
 <tr>
@@ -2323,7 +2323,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Print</p>
+<td><p>Print</p>
 </td>
 </tr>
 <tr>
@@ -2332,7 +2332,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Home down or bottom (lower left)</p>
+<td><p>Home down or bottom (lower left)</p>
 </td>
 </tr>
 <tr>
@@ -2341,7 +2341,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Upper left of keypad</p>
+<td><p>Upper left of keypad</p>
 </td>
 </tr>
 <tr>
@@ -2350,7 +2350,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Upper right of keypad</p>
+<td><p>Upper right of keypad</p>
 </td>
 </tr>
 <tr>
@@ -2359,7 +2359,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Center of keypad</p>
+<td><p>Center of keypad</p>
 </td>
 </tr>
 <tr>
@@ -2368,7 +2368,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Lower left of keypad</p>
+<td><p>Lower left of keypad</p>
 </td>
 </tr>
 <tr>
@@ -2377,7 +2377,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Lower right of keypad</p>
+<td><p>Lower right of keypad</p>
 </td>
 </tr>
 <tr>
@@ -2386,7 +2386,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Back tab</p>
+<td><p>Back tab</p>
 </td>
 </tr>
 <tr>
@@ -2395,7 +2395,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Beg (beginning)</p>
+<td><p>Beg (beginning)</p>
 </td>
 </tr>
 <tr>
@@ -2404,7 +2404,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Cancel</p>
+<td><p>Cancel</p>
 </td>
 </tr>
 <tr>
@@ -2413,7 +2413,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Close</p>
+<td><p>Close</p>
 </td>
 </tr>
 <tr>
@@ -2422,7 +2422,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Cmd (command)</p>
+<td><p>Cmd (command)</p>
 </td>
 </tr>
 <tr>
@@ -2431,7 +2431,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Copy</p>
+<td><p>Copy</p>
 </td>
 </tr>
 <tr>
@@ -2440,7 +2440,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Create</p>
+<td><p>Create</p>
 </td>
 </tr>
 <tr>
@@ -2449,7 +2449,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>End</p>
+<td><p>End</p>
 </td>
 </tr>
 <tr>
@@ -2458,7 +2458,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Exit</p>
+<td><p>Exit</p>
 </td>
 </tr>
 <tr>
@@ -2467,7 +2467,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Find</p>
+<td><p>Find</p>
 </td>
 </tr>
 <tr>
@@ -2476,7 +2476,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Help</p>
+<td><p>Help</p>
 </td>
 </tr>
 <tr>
@@ -2485,7 +2485,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Mark</p>
+<td><p>Mark</p>
 </td>
 </tr>
 <tr>
@@ -2494,7 +2494,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Message</p>
+<td><p>Message</p>
 </td>
 </tr>
 <tr>
@@ -2503,7 +2503,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Move</p>
+<td><p>Move</p>
 </td>
 </tr>
 <tr>
@@ -2512,7 +2512,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Next</p>
+<td><p>Next</p>
 </td>
 </tr>
 <tr>
@@ -2521,7 +2521,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Open</p>
+<td><p>Open</p>
 </td>
 </tr>
 <tr>
@@ -2530,7 +2530,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Options</p>
+<td><p>Options</p>
 </td>
 </tr>
 <tr>
@@ -2539,7 +2539,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Prev (previous)</p>
+<td><p>Prev (previous)</p>
 </td>
 </tr>
 <tr>
@@ -2548,7 +2548,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Redo</p>
+<td><p>Redo</p>
 </td>
 </tr>
 <tr>
@@ -2557,7 +2557,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Ref (reference)</p>
+<td><p>Ref (reference)</p>
 </td>
 </tr>
 <tr>
@@ -2566,7 +2566,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Refresh</p>
+<td><p>Refresh</p>
 </td>
 </tr>
 <tr>
@@ -2575,7 +2575,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Replace</p>
+<td><p>Replace</p>
 </td>
 </tr>
 <tr>
@@ -2584,7 +2584,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Restart</p>
+<td><p>Restart</p>
 </td>
 </tr>
 <tr>
@@ -2593,7 +2593,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Resume</p>
+<td><p>Resume</p>
 </td>
 </tr>
 <tr>
@@ -2602,7 +2602,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Save</p>
+<td><p>Save</p>
 </td>
 </tr>
 <tr>
@@ -2611,7 +2611,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Beg (beginning)</p>
+<td><p>Shifted Beg (beginning)</p>
 </td>
 </tr>
 <tr>
@@ -2620,7 +2620,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Cancel</p>
+<td><p>Shifted Cancel</p>
 </td>
 </tr>
 <tr>
@@ -2629,7 +2629,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Command</p>
+<td><p>Shifted Command</p>
 </td>
 </tr>
 <tr>
@@ -2638,7 +2638,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Copy</p>
+<td><p>Shifted Copy</p>
 </td>
 </tr>
 <tr>
@@ -2647,7 +2647,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Create</p>
+<td><p>Shifted Create</p>
 </td>
 </tr>
 <tr>
@@ -2656,7 +2656,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Delete char</p>
+<td><p>Shifted Delete char</p>
 </td>
 </tr>
 <tr>
@@ -2665,7 +2665,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Delete line</p>
+<td><p>Shifted Delete line</p>
 </td>
 </tr>
 <tr>
@@ -2674,7 +2674,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Select</p>
+<td><p>Select</p>
 </td>
 </tr>
 <tr>
@@ -2683,7 +2683,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted End</p>
+<td><p>Shifted End</p>
 </td>
 </tr>
 <tr>
@@ -2692,7 +2692,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Clear line</p>
+<td><p>Shifted Clear line</p>
 </td>
 </tr>
 <tr>
@@ -2701,7 +2701,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Exit</p>
+<td><p>Shifted Exit</p>
 </td>
 </tr>
 <tr>
@@ -2710,7 +2710,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Find</p>
+<td><p>Shifted Find</p>
 </td>
 </tr>
 <tr>
@@ -2719,7 +2719,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Help</p>
+<td><p>Shifted Help</p>
 </td>
 </tr>
 <tr>
@@ -2728,7 +2728,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Home</p>
+<td><p>Shifted Home</p>
 </td>
 </tr>
 <tr>
@@ -2737,7 +2737,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Input</p>
+<td><p>Shifted Input</p>
 </td>
 </tr>
 <tr>
@@ -2746,7 +2746,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Left arrow</p>
+<td><p>Shifted Left arrow</p>
 </td>
 </tr>
 <tr>
@@ -2755,7 +2755,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Message</p>
+<td><p>Shifted Message</p>
 </td>
 </tr>
 <tr>
@@ -2764,7 +2764,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Move</p>
+<td><p>Shifted Move</p>
 </td>
 </tr>
 <tr>
@@ -2773,7 +2773,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Next</p>
+<td><p>Shifted Next</p>
 </td>
 </tr>
 <tr>
@@ -2782,7 +2782,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Options</p>
+<td><p>Shifted Options</p>
 </td>
 </tr>
 <tr>
@@ -2791,7 +2791,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Prev</p>
+<td><p>Shifted Prev</p>
 </td>
 </tr>
 <tr>
@@ -2800,7 +2800,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Print</p>
+<td><p>Shifted Print</p>
 </td>
 </tr>
 <tr>
@@ -2809,7 +2809,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Redo</p>
+<td><p>Shifted Redo</p>
 </td>
 </tr>
 <tr>
@@ -2818,7 +2818,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Replace</p>
+<td><p>Shifted Replace</p>
 </td>
 </tr>
 <tr>
@@ -2827,7 +2827,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Right arrow</p>
+<td><p>Shifted Right arrow</p>
 </td>
 </tr>
 <tr>
@@ -2836,7 +2836,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Resume</p>
+<td><p>Shifted Resume</p>
 </td>
 </tr>
 <tr>
@@ -2845,7 +2845,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Save</p>
+<td><p>Shifted Save</p>
 </td>
 </tr>
 <tr>
@@ -2854,7 +2854,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Suspend</p>
+<td><p>Shifted Suspend</p>
 </td>
 </tr>
 <tr>
@@ -2863,7 +2863,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Shifted Undo</p>
+<td><p>Shifted Undo</p>
 </td>
 </tr>
 <tr>
@@ -2872,7 +2872,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Suspend</p>
+<td><p>Suspend</p>
 </td>
 </tr>
 <tr>
@@ -2881,7 +2881,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Undo</p>
+<td><p>Undo</p>
 </td>
 </tr>
 <tr>
@@ -2890,7 +2890,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Mouse event has occurred</p>
+<td><p>Mouse event has occurred</p>
 </td>
 </tr>
 <tr>
@@ -2899,7 +2899,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Terminal resize event</p>
+<td><p>Terminal resize event</p>
 </td>
 </tr>
 <tr>
@@ -2908,7 +2908,7 @@ supported.</p>
   <dd></dd>
 </dl>
 </td>
-<td colspan="2"><p>Maximum key value</p>
+<td><p>Maximum key value</p>
 </td>
 </tr>
 </tbody>
@@ -3591,7 +3591,7 @@ with ASCII  dashes, vertical bars, and plus signs.</p>
 <a href="curses.html#curses-window-objects">window</a> object in which the textbox is to
 be contained. The edit cursor of the textbox is initially located at the
 upper left hand corner of the containing window, with coordinates <code>(0, 0)</code>.
-The instance's <a class="reference internal" href="curses.html#py:attribute:curses.textpad.Textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> flag is initially on.</p>
+The instance’s <a class="reference internal" href="curses.html#py:attribute:curses.textpad.Textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> flag is initially on.</p>
 <p><a class="reference internal" href="curses.html#py:class:curses.textpad.Textbox"><code class="xref py class docutils literal">Textbox</code></a> objects have the following methods:</p>
 <dl class="py method">
   <dt id="py:method:curses.textpad.Textbox.edit"><code class="sig-name">edit([validator])</code></dt>

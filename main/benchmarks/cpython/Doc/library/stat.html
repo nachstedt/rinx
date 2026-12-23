@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -439,18 +439,18 @@ types:</p>
 </div>
 </dd>
 </dl>
-<p>Two additional functions are defined for more general manipulation of the file's
+<p>Two additional functions are defined for more general manipulation of the file’s
 mode:</p>
 <dl class="py function">
   <dt id="py:function:stat.S_IMODE"><code class="sig-name">S_IMODE(mode)</code></dt>
-  <dd><p>Return the portion of the file's mode that can be set by
-<a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>—that is, the file's permission bits, plus the sticky
+  <dd><p>Return the portion of the file’s mode that can be set by
+<a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>—that is, the file’s permission bits, plus the sticky
 bit, set-group-id, and set-user-id bits (on systems that support them).</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:stat.S_IFMT"><code class="sig-name">S_IFMT(mode)</code></dt>
-  <dd><p>Return the portion of the file's mode that describes the file type (used by the
+  <dd><p>Return the portion of the file’s mode that describes the file type (used by the
 <code class="xref py function docutils literal">S_IS*</code> functions above).</p>
 </dd>
 </dl>
@@ -458,7 +458,7 @@ bit, set-group-id, and set-user-id bits (on systems that support them).</p>
 of a file; the functions here are useful when you are doing multiple tests of
 the same file and wish to avoid the overhead of the <a href="#" class="broken-link"><code class="xref c function docutils literal">stat</code></a> system call
 for each test.  These are also useful when checking for information about a file
-that isn't handled by <a class="reference internal" href="os.path.html#py:module:os.path" title="os.path: Operations on pathnames."><code class="xref py module docutils literal">os.path</code></a>, like the tests for block and character
+that isn’t handled by <a class="reference internal" href="os.path.html#py:module:os.path" title="os.path: Operations on pathnames."><code class="xref py module docutils literal">os.path</code></a>, like the tests for block and character
 devices.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
@@ -490,11 +490,11 @@ devices.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">walktree</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">argv</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">visitfile</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>An additional utility function is provided to convert a file's mode in a human
+<p>An additional utility function is provided to convert a file’s mode in a human
 readable string:</p>
 <dl class="py function">
   <dt id="py:function:stat.filemode"><code class="sig-name">filemode(mode)</code></dt>
-  <dd><p>Convert a file's mode to a string of the form '-rwxrwxrwx'.</p>
+  <dd><p>Convert a file’s mode to a string of the form ‘-rwxrwxrwx’.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -554,14 +554,14 @@ by <a class="reference internal" href="os.html#py:function:os.stat"><code class=
 </dl>
 <dl class="py data">
   <dt id="py:data:stat.ST_CTIME"><code class="sig-name">ST_CTIME</code></dt>
-  <dd><p>The "ctime" as reported by the operating system.  On some systems (like Unix) is
+  <dd><p>The “ctime” as reported by the operating system.  On some systems (like Unix) is
 the time of the last metadata change, and, on others (like Windows), is the
 creation time (see platform documentation for details).</p>
 </dd>
 </dl>
-<p>The interpretation of "file size" changes according to the file type.  For plain
+<p>The interpretation of “file size” changes according to the file type.  For plain
 files this is the size of the file in bytes.  For FIFOs and sockets under most
-flavors of Unix (including Linux in particular), the "size" is the number of
+flavors of Unix (including Linux in particular), the “size” is the number of
 bytes waiting to be read at the time of the call to <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>,
 <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat</code></a>, or <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a>; this can sometimes be useful, especially
 for polling one of these special files after a non-blocking open.  The meaning

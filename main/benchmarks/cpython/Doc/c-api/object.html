@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -447,7 +447,7 @@ This function always succeeds.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Exceptions that occur when this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a> methods aren't propagated,
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a> methods aren’t propagated,
 but instead given to <a class="reference internal" href="../library/sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook</code></a>.
 For proper error handling, use <a class="reference internal" href="object.html#c:function:PyObject_HasAttrWithError"><code class="xref c function docutils literal">PyObject_HasAttrWithError</code></a>,
 <a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttr"><code class="xref c function docutils literal">PyObject_GetOptionalAttr</code></a> or <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a> instead.</p>
@@ -490,7 +490,7 @@ rather than a :c:expr:`PyObject*`.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_GetOptionalAttr"><code class="sig-name">int PyObject_GetOptionalAttr(PyObject *obj, PyObject *attr_name, PyObject **result);</code></dt>
-  <dd><p>Variant of <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a> which doesn't raise
+  <dd><p>Variant of <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a> which doesn’t raise
 <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> if the attribute is not found.</p>
 <p>If the attribute is found, return <code>1</code> and set <em>*result</em> to a new
 <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the attribute.
@@ -516,11 +516,11 @@ rather than a :c:expr:`PyObject*`.</p>
 <dl class="c function">
   <dt id="c:function:PyObject_GenericGetAttr"><code class="sig-name">PyObject* PyObject_GenericGetAttr(PyObject *o, PyObject *name)</code></dt>
   <dd><p>Generic attribute getter function that is meant to be put into a type
-object's <code>tp_getattro</code> slot.  It looks for a descriptor in the dictionary
-of classes in the object's MRO as well as an attribute in the object's
+object’s <code>tp_getattro</code> slot.  It looks for a descriptor in the dictionary
+of classes in the object’s MRO as well as an attribute in the object’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> (if present).  As outlined in <a href="../reference/datamodel.html#descriptors">Implementing Descriptors</a>,
 data descriptors take preference over instance attributes, while non-data
-descriptors don't.  Otherwise, an <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> is raised.</p>
+descriptors don’t.  Otherwise, an <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -544,7 +544,7 @@ deprecated in favour of using <a class="reference internal" href="object.html#c:
 <p>The number of different attribute names passed to this function
 should be kept small, usually by using a statically allocated string
 as <em>attr_name</em>.
-For attribute names that aren't known at compile time, prefer calling
+For attribute names that aren’t known at compile time, prefer calling
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString</code></a> and <a class="reference internal" href="object.html#c:function:PyObject_SetAttr"><code class="xref c function docutils literal">PyObject_SetAttr</code></a> directly.
 For more details, see <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternFromString"><code class="xref c function docutils literal">PyUnicode_InternFromString</code></a>, which may be
 used internally to create a key object.</p>
@@ -553,11 +553,11 @@ used internally to create a key object.</p>
 <dl class="c function">
   <dt id="c:function:PyObject_GenericSetAttr"><code class="sig-name">int PyObject_GenericSetAttr(PyObject *o, PyObject *name, PyObject *value)</code></dt>
   <dd><p>Generic attribute setter and deleter function that is meant
-to be put into a type object's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a>
+to be put into a type object’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_setattro"><code class="xref c member docutils literal">tp_setattro</code></a>
 slot.  It looks for a data descriptor in the
-dictionary of classes in the object's MRO, and if found it takes preference
+dictionary of classes in the object’s MRO, and if found it takes preference
 over setting or deleting the attribute in the instance dictionary. Otherwise, the
-attribute is set or deleted in the object's <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> (if present).
+attribute is set or deleted in the object’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> (if present).
 On success, <code>0</code> is returned, otherwise an <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>
 is raised and <code>-1</code> is returned.</p>
 </dd>
@@ -576,7 +576,7 @@ rather than a :c:expr:`PyObject*`.</p>
 <p>The number of different attribute names passed to this function
 should be kept small, usually by using a statically allocated string
 as <em>attr_name</em>.
-For attribute names that aren't known at compile time, prefer calling
+For attribute names that aren’t known at compile time, prefer calling
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString</code></a> and <a class="reference internal" href="object.html#c:function:PyObject_DelAttr"><code class="xref c function docutils literal">PyObject_DelAttr</code></a> directly.
 For more details, see <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternFromString"><code class="xref c function docutils literal">PyUnicode_InternFromString</code></a>, which may be
 used internally to create a key object for lookup.</p>
@@ -767,7 +767,7 @@ This is equivalent to the Python expression <code>not o</code>.  On failure, ret
 of object <em>o</em>. On failure, raises <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> and returns <code>NULL</code>.  This
 is equivalent to the Python expression <code>type(o)</code>.
 This function creates a new <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the return value.
-There's really no reason to use this
+There’s really no reason to use this
 function instead of the <a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c function docutils literal">Py_TYPE()</code></a> function, which returns a
 pointer of type :c:expr:`PyTypeObject*`, except when a new
 <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> is needed.</p>
@@ -932,12 +932,12 @@ not when the interpreter no longer has any references to it.</p>
 and <code>0</code> if deferred reference counting is not supported or if the hint was
 ignored by the interpreter, such as when deferred reference counting is already
 enabled on <em>obj</em>. This function is thread-safe, and cannot fail.</p>
-<p>This function does nothing on builds with the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> enabled, which do
+<p>This function does nothing on builds with the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> enabled, which do
 not support deferred reference counting. This also does nothing if <em>obj</em> is not
 an object tracked by the garbage collector (see <a class="reference internal" href="../library/gc.html#py:function:gc.is_tracked"><code class="xref py function docutils literal">gc.is_tracked</code></a> and
 <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_IsTracked"><code class="xref c function docutils literal">PyObject_GC_IsTracked</code></a>).</p>
 <p>This function is intended to be used soon after <em>obj</em> is created,
-by the code that creates it, such as in the object's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a>
+by the code that creates it, such as in the object’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a>
 slot.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -991,7 +991,7 @@ be immortal in another.</p>
 <dl class="c function">
   <dt id="c:function:PyUnstable_TryIncRef"><code class="sig-name">int PyUnstable_TryIncRef(PyObject *obj)</code></dt>
   <dd><p>Increments the reference count of <em>obj</em> if it is not zero.  Returns <code>1</code>
-if the object's reference count was successfully incremented. Otherwise,
+if the object’s reference count was successfully incremented. Otherwise,
 this function returns <code>0</code>.</p>
 <p><a class="reference internal" href="object.html#c:function:PyUnstable_EnableTryIncRef"><code class="xref c function docutils literal">PyUnstable_EnableTryIncRef</code></a> must have been called
 earlier on <em>obj</em> or this function may spuriously return <code>0</code> in the
@@ -1006,10 +1006,10 @@ it behaves atomically in the <a class="reference internal" href="../glossary.htm
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>This is intended as a building block for managing weak references
 without the overhead of a Python <a href="weakref.html#weakrefobjects">weak reference object</a>.</p>
-<p>Typically, correct use of this function requires support from <em>obj</em>'s
+<p>Typically, correct use of this function requires support from <em>obj</em>’s
 deallocator (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>).
 For example, the following sketch could be adapted to implement a
-"weakmap" that works like a <a class="reference internal" href="../library/weakref.html#py:class:weakref.WeakValueDictionary"><code class="xref py class docutils literal">WeakValueDictionary</code></a>
+“weakmap” that works like a <a class="reference internal" href="../library/weakref.html#py:class:weakref.WeakValueDictionary"><code class="xref py class docutils literal">WeakValueDictionary</code></a>
 for a specific type:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
@@ -1078,12 +1078,12 @@ caller must hold a <a class="reference internal" href="../glossary.html#term-str
   <dd><p>Determine if <em>op</em> only has one reference.</p>
 <p>On GIL-enabled builds, this function is equivalent to
 :c:expr:`Py_REFCNT(op) == 1`.</p>
-<p>On a <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free threaded</span></a> build, this checks if <em>op</em>'s
+<p>On a <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free threaded</span></a> build, this checks if <em>op</em>’s
 <a class="reference internal" href="../glossary.html#term-reference-count"><span class="xref std std-term">reference count</span></a> is equal to one and additionally checks if <em>op</em>
 is only used by this thread. :c:expr:`Py_REFCNT(op) == 1` is <strong>not</strong>
 thread-safe on free threaded builds; prefer this function.</p>
 <p>The caller must hold an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>, despite the fact
-that this function doesn't call into the Python interpreter. This function
+that this function doesn’t call into the Python interpreter. This function
 cannot fail.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>

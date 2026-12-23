@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -382,7 +382,7 @@
 defines character properties for all Unicode characters. The data contained in
 this database is compiled from the <a href="https://www.unicode.org/Public/16.0.0/ucd">UCD version 16.0.0</a>.</p>
 <p>The module uses the same names and symbols as defined by Unicode
-Standard Annex #44, <a href="https://www.unicode.org/reports/tr44/">"Unicode Character Database"</a>.  It defines the
+Standard Annex #44, <a href="https://www.unicode.org/reports/tr44/">“Unicode Character Database”</a>.  It defines the
 following functions:</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -497,7 +497,7 @@ string. For a list of widths and or more information, see the
 <dl class="py function">
   <dt id="py:function:unicodedata.mirrored"><code class="sig-name">mirrored(chr)</code></dt>
   <dd><p>Returns the mirrored property assigned to the character <em>chr</em> as
-integer. Returns <code>1</code> if the character has been identified as a "mirrored"
+integer. Returns <code>1</code> if the character has been identified as a “mirrored”
 character in bidirectional text, <code>0</code> otherwise. For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unicodedata</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">mirrored</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -517,7 +517,7 @@ defined. For example:</p>
 <dl class="py function">
   <dt id="py:function:unicodedata.normalize"><code class="sig-name">normalize(form, unistr)</code></dt>
   <dd><p>Return the normal form <em>form</em> for the Unicode string <em>unistr</em>. Valid values for
-<em>form</em> are 'NFC', 'NFKC', 'NFD', and 'NFKD'.</p>
+<em>form</em> are ‘NFC’, ‘NFKC’, ‘NFD’, and ‘NFKD’.</p>
 <p>The Unicode standard defines various normalization forms of a Unicode string,
 based on the definition of canonical equivalence and compatibility equivalence.
 In Unicode, several characters can be expressed in various way. For example, the
@@ -539,13 +539,13 @@ replace all compatibility characters with their equivalents. The normal form KC
 composition.</p>
 <p>Even if two unicode strings are normalized and look the same to
 a human reader, if one has combining characters and the other
-doesn't, they may not compare equal.</p>
+doesn’t, they may not compare equal.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:unicodedata.is_normalized"><code class="sig-name">is_normalized(form, unistr)</code></dt>
   <dd><p>Return whether the Unicode string <em>unistr</em> is in the normal form <em>form</em>. Valid
-values for <em>form</em> are 'NFC', 'NFKC', 'NFD', and 'NFKD'.</p>
+values for <em>form</em> are ‘NFC’, ‘NFKC’, ‘NFD’, and ‘NFKD’.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>

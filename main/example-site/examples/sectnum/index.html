@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -319,6 +324,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../grid/index.html">Grid Directives</a>
             
           </li>
@@ -361,8 +371,8 @@
       
       <a id="sectnum-index"></a>
 <h1 id="sectnum-directives">Sectnum Directives</h1>
-<p><code>.. sectnum::</code> (docutils' other spelling: <code>.. section-numbering::</code>) numbers
-every section in the document it's written in, wherever it's written — unlike
+<p><code>.. sectnum::</code> (docutils’ other spelling: <code>.. section-numbering::</code>) numbers
+every section in the document it’s written in, wherever it’s written — unlike
 <code>.. contents::</code>, its effect is document-wide rather than scoped to where the
 directive sits, so unlike <a href="../contents/index.html#contents-index">Contents Directives</a> each option combination below
 gets its own page instead of a single page with several <code>:local:</code> examples.</p>
@@ -401,19 +411,19 @@ gets its own page instead of a single page with several <code>:local:</code> exa
   </li>
 </ul>
 <h2 id="default-numbering">Default numbering</h2>
-<p>"Default" numbers every section and subsection with no options at all.</p>
+<p>“Default” numbers every section and subsection with no options at all.</p>
 <h2 id="depth-limit">Depth limit</h2>
-<p>"Depth" stops one level short with <code>:depth: 1</code>.</p>
+<p>“Depth” stops one level short with <code>:depth: 1</code>.</p>
 <h2 id="start-value">Start value</h2>
-<p>"Start" begins its first chapter at <code>:start: 5</code> instead of <code>1</code>.</p>
+<p>“Start” begins its first chapter at <code>:start: 5</code> instead of <code>1</code>.</p>
 <h2 id="prefix-and-suffix">Prefix and suffix</h2>
-<p>"Prefix and Suffix" wraps every number in literal text with <code>:prefix:</code> and
+<p>“Prefix and Suffix” wraps every number in literal text with <code>:prefix:</code> and
 <code>:suffix:</code>.</p>
 <h2 id="precedence-with-numbered">Precedence with <code>:numbered:</code></h2>
 <p>A document reached by a <code>:numbered:</code> toctree that also writes its own
-<code>.. sectnum::</code> ignores the directive entirely — the toctree's numbering
+<code>.. sectnum::</code> ignores the directive entirely — the toctree’s numbering
 wins, exactly like a nested <code>:numbered:</code> toctree is ignored inside an
-already-numbered subtree. See <a href="../toctree/index.html#toctree-index">Toctree Directives</a>'s own "Numbering" section
+already-numbered subtree. See <a href="../toctree/index.html#toctree-index">Toctree Directives</a>’s own “Numbering” section
 for that page.</p>
 
       

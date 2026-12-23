@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -478,7 +478,7 @@ interpreter stack.</p>
 <a id="inspect-types"></a>
 <h2 id="types-and-members">Types and members</h2>
 <p>The <a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers</code></a> function retrieves the members of an object such as a
-class or module. The functions whose names begin with "is" are mainly
+class or module. The functions whose names begin with “is” are mainly
 provided as convenient choices for the second argument to <a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers</code></a>.
 They also help you determine when you can expect to find the following special
 attributes (see <a href="../reference/datamodel.html#import-mod-attrs">Import-related attributes on module objects</a> for module attributes):</p>
@@ -716,7 +716,7 @@ level)</p>
 <td><p>f_back</p>
 </td>
 <td><p>next outer frame object
-(this frame's caller)</p>
+(this frame’s caller)</p>
 </td>
 </tr>
 <tr>
@@ -890,7 +890,7 @@ indices</p>
 </td>
 <td><p>tuple of names of free
 variables (referenced via
-a function's closure)</p>
+a function’s closure)</p>
 </td>
 </tr>
 <tr>
@@ -1199,7 +1199,7 @@ for which the predicate returns a true value are included.</p>
   <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers</code></a> will only return class attributes defined in the
 metaclass when the argument is a class and those attributes have been
-listed in the metaclass' custom <a class="reference internal" href="../reference/datamodel.html#py:method:object.__dir__"><code class="xref py method docutils literal">__dir__</code></a>.</p>
+listed in the metaclass’ custom <a class="reference internal" href="../reference/datamodel.html#py:method:object.__dir__"><code class="xref py method docutils literal">__dir__</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -1213,7 +1213,7 @@ that satisfy a given predicate.</p>
   <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="inspect.html#py:function:inspect.getmembers_static"><code class="xref py function docutils literal">getmembers_static</code></a> may not be able to retrieve all members
 that getmembers can fetch (like dynamically created attributes)
-and may find members that getmembers can't (like descriptors
+and may find members that getmembers can’t (like descriptors
 that raise AttributeError). It can also return descriptor objects
 instead of instance members in some cases.</p>
 </div>
@@ -1511,8 +1511,8 @@ Return <code>None</code> if the documentation string is invalid or missing.</p>
 <dl class="py function">
   <dt id="py:function:inspect.getcomments"><code class="sig-name">getcomments(object)</code></dt>
   <dd><p>Return in a single string any lines of comments immediately preceding the
-object's source code (for a class, function, or method), or at the top of the
-Python source file (if the object is a module).  If the object's source code
+object’s source code (for a class, function, or method), or at the top of the
+Python source file (if the object is a module).  If the object’s source code
 is unavailable, return <code>None</code>.  This could happen if the object has been
 defined in C or the interactive shell.</p>
 </dd>
@@ -1674,7 +1674,7 @@ duplicate names, and that the parameters are in the right order, i.e.
 positional-only first, then positional-or-keyword, and that parameters with
 defaults follow parameters without defaults.</p>
 <p>The optional <em>return_annotation</em> argument can be an arbitrary Python object.
-It represents the "return" annotation of the callable.</p>
+It represents the “return” annotation of the callable.</p>
 <p><code class="xref py class docutils literal">Signature</code> objects are <em>immutable</em>.  Use <a class="reference internal" href="inspect.html#py:method:inspect.Signature.replace"><code class="xref py method docutils literal">Signature.replace</code></a> or
 <a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace</code></a> to make a modified copy.</p>
 <div class="versionchanged">
@@ -1688,7 +1688,7 @@ It represents the "return" annotation of the callable.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:inspect.Signature.parameters"><code class="sig-name">Signature.parameters</code></dt>
-  <dd><p>An ordered mapping of parameters' names to the corresponding
+  <dd><p>An ordered mapping of parameters’ names to the corresponding
 <a class="reference internal" href="inspect.html#py:class:inspect.Parameter"><code class="xref py class docutils literal">Parameter</code></a> objects.  Parameters appear in strict definition
 order, including keyword-only parameters.</p>
 <div class="versionchanged">
@@ -1701,7 +1701,7 @@ this order had always been preserved in Python 3.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:inspect.Signature.return_annotation"><code class="sig-name">Signature.return_annotation</code></dt>
-  <dd><p>The "return" annotation for the callable.  If the callable has no "return"
+  <dd><p>The “return” annotation for the callable.  If the callable has no “return”
 annotation, this attribute is set to <a class="reference internal" href="inspect.html#py:attribute:inspect.Signature.empty"><code class="xref py attribute docutils literal">Signature.empty</code></a>.</p>
 </dd>
 </dl>
@@ -1869,7 +1869,7 @@ in Python.)</p>
 <tr>
 <td><p><em>VAR_POSITIONAL</em></p>
 </td>
-<td><p>A tuple of positional arguments that aren't
+<td><p>A tuple of positional arguments that aren’t
 bound to any other parameter. This
 corresponds to a <code>*args</code> parameter in a
 Python function definition.</p>
@@ -1887,7 +1887,7 @@ Python function definition.</p>
 <tr>
 <td><p><em>VAR_KEYWORD</em></p>
 </td>
-<td><p>A dict of keyword arguments that aren't bound
+<td><p>A dict of keyword arguments that aren’t bound
 to any other parameter. This corresponds to a
 <code>**kwargs</code> parameter in a Python function
 definition.</p>
@@ -1960,10 +1960,10 @@ This is no longer permitted.</p>
 <dl class="py class">
   <dt id="py:class:inspect.BoundArguments"><em class="property">class</em> <code class="sig-name">BoundArguments</code></dt>
   <dd><p>Result of a <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind</code></a> or <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind_partial"><code class="xref py method docutils literal">Signature.bind_partial</code></a> call.
-Holds the mapping of arguments to the function's parameters.</p>
+Holds the mapping of arguments to the function’s parameters.</p>
 <dl class="py attribute">
   <dt id="py:attribute:inspect.BoundArguments.arguments"><code class="sig-name">BoundArguments.arguments</code></dt>
-  <dd><p>A mutable mapping of parameters' names to arguments' values.
+  <dd><p>A mutable mapping of parameters’ names to arguments’ values.
 Contains only explicitly bound arguments.  Changes in <a class="reference internal" href="inspect.html#py:attribute:inspect.BoundArguments.arguments"><code class="xref py attribute docutils literal">arguments</code></a>
 will reflect in <a class="reference internal" href="inspect.html#py:attribute:inspect.BoundArguments.args"><code class="xref py attribute docutils literal">args</code></a> and <a class="reference internal" href="inspect.html#py:attribute:inspect.BoundArguments.kwargs"><code class="xref py attribute docutils literal">kwargs</code></a>.</p>
 <p>Should be used in conjunction with <a class="reference internal" href="inspect.html#py:attribute:inspect.Signature.parameters"><code class="xref py attribute docutils literal">Signature.parameters</code></a> for any
@@ -2052,7 +2052,7 @@ times.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:inspect.getfullargspec"><code class="sig-name">getfullargspec(func)</code></dt>
-  <dd><p>Get the names and default values of a Python function's parameters.  A
+  <dd><p>Get the names and default values of a Python function’s parameters.  A
 <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> is returned:</p>
 <p><code>FullArgSpec(args, varargs, varkw, defaults, kwonlyargs, kwonlydefaults,
 annotations)</code></p>
@@ -2124,9 +2124,9 @@ formatting functions that are called to turn names and values into strings.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:inspect.getmro"><code class="sig-name">getmro(cls)</code></dt>
-  <dd><p>Return a tuple of class cls's base classes, including cls, in method resolution
+  <dd><p>Return a tuple of class cls’s base classes, including cls, in method resolution
 order.  No class appears more than once in this tuple. Note that the method
-resolution order depends on cls's type.  Unless a very peculiar user-defined
+resolution order depends on cls’s type.  Unless a very peculiar user-defined
 metatype is in use, cls will be the first element of the tuple.</p>
 </dd>
 </dl>
@@ -2168,7 +2168,7 @@ TypeError: f() missing 1 required positional argument: 'a'</pre></div>
 method <em>func</em> to their current values. A
 <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> <code>ClosureVars(nonlocals, globals, builtins, unbound)</code>
 is returned. <em>nonlocals</em> maps referenced names to lexical closure
-variables, <em>globals</em> to the function's module globals and <em>builtins</em> to
+variables, <em>globals</em> to the function’s module globals and <em>builtins</em> to
 the builtins visible from the function body. <em>unbound</em> is the set of names
 referenced in the function that could not be resolved at all given the
 current module globals and builtins.</p>
@@ -2246,7 +2246,7 @@ executed by the frame this record corresponds to.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:inspect.FrameInfo.code_context"><code class="sig-name">code_context</code></dt>
-  <dd><p>A list of lines of context from the source code that's being executed by the frame
+  <dd><p>A list of lines of context from the source code that’s being executed by the frame
 this record corresponds to.</p>
 </dd>
 </dl>
@@ -2294,7 +2294,7 @@ executed by the frame this traceback corresponds to.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:inspect.Traceback.code_context"><code class="sig-name">code_context</code></dt>
-  <dd><p>A list of lines of context from the source code that's being executed by the frame
+  <dd><p>A list of lines of context from the source code that’s being executed by the frame
 this traceback corresponds to.</p>
 </dd>
 </dl>
@@ -2324,7 +2324,7 @@ to.</p>
 records these functions return, can cause your program to create reference
 cycles.  Once a reference cycle has been created, the lifespan of all objects
 which can be accessed from the objects which form the cycle can become much
-longer even if Python's optional cycle detector is enabled.  If such cycles must
+longer even if Python’s optional cycle detector is enabled.  If such cycles must
 be created, it is important to ensure they are explicitly broken to avoid the
 delayed destruction of objects and increased memory consumption which occurs.</p>
 <p>Though the cycle detector will catch these, destruction of the frames (and local
@@ -2361,7 +2361,7 @@ is returned.</p>
   <dd><p>Get a list of <a class="reference internal" href="inspect.html#py:class:inspect.FrameInfo"><code class="xref py class docutils literal">FrameInfo</code></a> objects for a frame and all outer frames.
 These frames represent the calls that lead to the creation of <em>frame</em>. The
 first entry in the returned list represents <em>frame</em>; the last entry
-represents the outermost call on <em>frame</em>'s stack.</p>
+represents the outermost call on <em>frame</em>’s stack.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>A list of <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuples</span></a>
@@ -2376,7 +2376,7 @@ is returned.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:inspect.getinnerframes"><code class="sig-name">getinnerframes(traceback, context=1)</code></dt>
-  <dd><p>Get a list of <a class="reference internal" href="inspect.html#py:class:inspect.FrameInfo"><code class="xref py class docutils literal">FrameInfo</code></a> objects for a traceback's frame and all
+  <dd><p>Get a list of <a class="reference internal" href="inspect.html#py:class:inspect.FrameInfo"><code class="xref py class docutils literal">FrameInfo</code></a> objects for a traceback’s frame and all
 inner frames.  These frames represent calls made as a consequence of <em>frame</em>.
 The first entry in the list represents <em>traceback</em>; the last entry represents
 where the exception was raised.</p>
@@ -2394,7 +2394,7 @@ is returned.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:inspect.currentframe"><code class="sig-name">currentframe()</code></dt>
-  <dd><p>Return the frame object for the caller's stack frame.</p>
+  <dd><p>Return the frame object for the caller’s stack frame.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
 <pre class="directive-error-source">.. impl-detail::
@@ -2408,7 +2408,7 @@ is returned.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:inspect.stack"><code class="sig-name">stack(context=1)</code></dt>
-  <dd><p>Return a list of <a class="reference internal" href="inspect.html#py:class:inspect.FrameInfo"><code class="xref py class docutils literal">FrameInfo</code></a> objects for the caller's stack.  The
+  <dd><p>Return a list of <a class="reference internal" href="inspect.html#py:class:inspect.FrameInfo"><code class="xref py class docutils literal">FrameInfo</code></a> objects for the caller’s stack.  The
 first entry in the returned list represents the caller; the last entry
 represents the outermost call on the stack.</p>
 <div class="versionchanged">
@@ -2457,7 +2457,7 @@ descriptor protocol, <a class="reference internal" href="../reference/datamodel.
 or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a>.</p>
 <p>Note: this function may not be able to retrieve all attributes
 that getattr can fetch (like dynamically created attributes)
-and may find attributes that getattr can't (like descriptors
+and may find attributes that getattr can’t (like descriptors
 that raise AttributeError). It can also return descriptors objects
 instead of instance members.</p>
 <p>If the instance <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> is shadowed by another member (for
@@ -2625,7 +2625,7 @@ which is a bitmap of the following flags:</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:inspect.CO_NEWLOCALS"><code class="sig-name">CO_NEWLOCALS</code></dt>
-  <dd><p>If set, a new dict will be created for the frame's <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_locals"><code class="xref py attribute docutils literal">f_locals</code></a>
+  <dd><p>If set, a new dict will be created for the frame’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_locals"><code class="xref py attribute docutils literal">f_locals</code></a>
 when the code object is executed.</p>
 </dd>
 </dl>
@@ -2705,7 +2705,7 @@ scope.</p>
 <p>The flags are specific to CPython, and may not be defined in other
 Python implementations.  Furthermore, the flags are an implementation
 detail, and can be removed or deprecated in future Python releases.
-It's recommended to use public APIs from the <a class="reference internal" href="inspect.html#py:module:inspect" title="inspect: Extract information and source code from live objects."><code class="xref py module docutils literal">inspect</code></a> module
+It’s recommended to use public APIs from the <a class="reference internal" href="inspect.html#py:module:inspect" title="inspect: Extract information and source code from live objects."><code class="xref py module docutils literal">inspect</code></a> module
 for any introspection needs.</p>
 </div>
 <h2 id="buffer-flags">Buffer flags</h2>

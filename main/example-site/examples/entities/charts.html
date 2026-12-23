@@ -331,6 +331,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -342,6 +347,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -398,7 +408,7 @@ while the page is rendered rather than compiled by a build action — so this
 library sets no <code>diagrams = True</code>, starts no JVM, and pays nothing for the
 charts below beyond drawing them.</p>
 <h2 id="counting-by-type">Counting by type</h2>
-<p>The argument is the chart's title, and <code>:labels:</code> names the wedges in the
+<p>The argument is the chart’s title, and <code>:labels:</code> names the wedges in the
 order their filters were written.</p>
 <div class="entity-pie">
   <p class="entity-pie-title">Entities by type</p>
@@ -514,7 +524,7 @@ everything else — 6 (67%)
 </div>
 </div>
 <h2 id="numbers-written-outright">Numbers written outright</h2>
-<p>A body line that is a plain number is used as the wedge's size directly,
+<p>A body line that is a plain number is used as the wedge’s size directly,
 for a chart whose data does not come from the graph at all.</p>
 <div class="entity-pie">
   <p class="entity-pie-title">Effort by phase (person-days)</p>
@@ -567,16 +577,16 @@ Verification — 25 (26%)
 </div>
 </div>
 <h2 id="bar-charts">Bar charts</h2>
-<p>An <code>.. entity-bar::</code> (sphinx-needs' <code>.. needbar::</code>) asks the same question
+<p>An <code>.. entity-bar::</code> (sphinx-needs’ <code>.. needbar::</code>) asks the same question
 in two dimensions. Each body line is one <em>series</em> — a legend entry, drawn in one
 colour — and each comma-separated cell of it is one <em>category</em> along the axis.
-A cell is a filter whose count is the bar's height, or a number written
+A cell is a filter whose count is the bar’s height, or a number written
 outright.</p>
 <p><code>:xlabels: FROM_DATA</code> takes the category names from the first line and
 <code>:ylabels: FROM_DATA</code> the series names from the first cell of every line —
-the shape sphinx-needs' own examples use. <code>:stacked:</code> piles a category's
-series on top of each other, <code>:show_sum:</code> writes each bar's value inside it
-and <code>:show_top_sum:</code> the stack's total above it.</p>
+the shape sphinx-needs’ own examples use. <code>:stacked:</code> piles a category’s
+series on top of each other, <code>:show_sum:</code> writes each bar’s value inside it
+and <code>:show_top_sum:</code> the stack’s total above it.</p>
 <div class="entity-bar" id="status-bar-chart">
   <p class="entity-bar-title">Work done and left to do</p>
   <div class="entity-bar-figure"><svg width="640" height="400" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
@@ -667,7 +677,7 @@ value labels and the written values by any whole number of degrees.</p>
 <code>:transpose:</code> swaps series and categories after the labels are read.
 <code>:separator:</code> changes what a body line is split on — useful when a filter
 itself holds a comma; the label options are always comma-separated — and <code>:colors:</code> and <code>:text_color:</code> take the same spellings
-a pie chart's do.</p>
+a pie chart’s do.</p>
 <div class="entity-bar">
   <p class="entity-bar-title">Effort by phase (person-days)</p>
   <div class="entity-bar-figure"><svg width="640" height="400" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">

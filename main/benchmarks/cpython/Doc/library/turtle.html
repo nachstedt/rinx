@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -471,9 +471,9 @@ direction it is facing, drawing a line as it moves.  Give it the command
    .. image:: turtle-star.*
       :align: center</pre>
 </div>
-<p>In Python, turtle graphics provides a representation of a physical "turtle"
+<p>In Python, turtle graphics provides a representation of a physical “turtle”
 (a little robot with a pen) that draws on a sheet of paper on the floor.</p>
-<p>It's an effective and well-proven way for learners to encounter
+<p>It’s an effective and well-proven way for learners to encounter
 programming concepts and interaction with software, as it provides instant,
 visible feedback. It also provides convenient access to graphical output
 in general.</p>
@@ -483,13 +483,13 @@ graphical output it can be a way to do that without the overhead of
 introducing more complex or external libraries into their work.</p>
 <a id="turtle-tutorial"></a>
 <h2 id="tutorial">Tutorial</h2>
-<p>New users should start here. In this tutorial we'll explore some of the
+<p>New users should start here. In this tutorial we’ll explore some of the
 basics of turtle drawing.</p>
 <h3 id="starting-a-turtle-environment">Starting a turtle environment</h3>
 <p>In a Python shell, import all the objects of the <code>turtle</code> module:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">turtle</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-constant hl-language hl-import-all hl-python">*</span></span></span></pre></div>
-<p>If you run into a <code>No module named '_tkinter'</code> error, you'll have to
+<p>If you run into a <code>No module named '_tkinter'</code> error, you’ll have to
 install the <a class="reference internal" href="tkinter.html#py:module:tkinter" title="tkinter: Interface to Tcl/Tk for graphical user interfaces"><code class="xref py module docutils literal">Tk interface package</code></a> on your system.</p>
 <h3 id="basic-drawing">Basic drawing</h3>
 <p>Send the turtle forward 100 steps:</p>
@@ -500,7 +500,7 @@ drawn by the turtle, heading East. Change the direction of the turtle,
 so that it turns 120 degrees left (anti-clockwise):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">left</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">120</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Let's continue by drawing a triangle:</p>
+<p>Let’s continue by drawing a triangle:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">forward</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">100</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">left</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">120</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -514,13 +514,13 @@ directions as you steer it.</p>
 width of the line - for example, <code>width(3)</code> - and then drawing again.</p>
 <p>You can also move the turtle around without drawing, by lifting up the pen:
 <code>up()</code> before moving. To start drawing again, use <code>down()</code>.</p>
-<h4 id="the-turtle-s-position">The turtle's position</h4>
+<h4 id="the-turtle-s-position">The turtle’s position</h4>
 <p>Send your turtle back to its starting-point (useful if it has disappeared
 off-screen):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">home</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The home position is at the center of the turtle's screen. If you ever need to
-know them, get the turtle's x-y coordinates with:</p>
+<p>The home position is at the center of the turtle’s screen. If you ever need to
+know them, get the turtle’s x-y coordinates with:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pos</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Home is at <code>(0, 0)</code>.</p>
@@ -529,7 +529,7 @@ anew:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">clearscreen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="making-algorithmic-patterns">Making algorithmic patterns</h3>
-<p>Using loops, it's possible to build up geometric patterns:</p>
+<p>Using loops, it’s possible to build up geometric patterns:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">steps</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">100</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">c</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">blue<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">red<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">green<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
@@ -537,7 +537,7 @@ anew:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">forward</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">steps</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">right</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">30</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>- which of course, are limited only by the imagination!</p>
-<p>Let's draw the star shape at the top of this page. We want red lines,
+<p>Let’s draw the star shape at the top of this page. We want red lines,
 filled in with yellow:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">color</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">red<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -546,7 +546,7 @@ filled in with yellow:</p>
 filling can be turned on and off:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">begin_fill</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Next we'll create a loop:</p>
+<p>Next we’ll create a loop:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">forward</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">200</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -564,21 +564,21 @@ home position.</p>
 <h2 id="how-to">How to…</h2>
 <p>This section covers some typical turtle use-cases and approaches.</p>
 <h3 id="get-started-as-quickly-as-possible">Get started as quickly as possible</h3>
-<p>One of the joys of turtle graphics is the immediate, visual feedback that's
-available from simple commands - it's an excellent way to introduce children
+<p>One of the joys of turtle graphics is the immediate, visual feedback that’s
+available from simple commands - it’s an excellent way to introduce children
 to programming ideas, with a minimum of overhead (not just children, of
 course).</p>
 <p>The turtle module makes this possible by exposing all its basic functionality
 as functions, available with <code>from turtle import *</code>. The <a href="turtle.html#turtle-tutorial">turtle
 graphics tutorial</a> covers this approach.</p>
-<p>It's worth noting that many of the turtle commands also have even more terse
+<p>It’s worth noting that many of the turtle commands also have even more terse
 equivalents, such as <code>fd()</code> for <a class="reference internal" href="turtle.html#py:function:turtle.forward"><code class="xref py function docutils literal">forward</code></a>. These are especially
 useful when working with learners for whom typing is not a skill.</p>
 <a id="note"></a>
 <blockquote>
-<p>You'll need to have the <a class="reference internal" href="tkinter.html#py:module:tkinter" title="tkinter: Interface to Tcl/Tk for graphical user interfaces"><code class="xref py module docutils literal">Tk interface package</code></a> installed on
+<p>You’ll need to have the <a class="reference internal" href="tkinter.html#py:module:tkinter" title="tkinter: Interface to Tcl/Tk for graphical user interfaces"><code class="xref py module docutils literal">Tk interface package</code></a> installed on
 your system for turtle graphics to work. Be warned that this is not
-always straightforward, so check this in advance if you're planning to
+always straightforward, so check this in advance if you’re planning to
 use turtle graphics with a learner.</p>
 </blockquote>
 <h3 id="automatically-begin-and-end-filling">Automatically begin and end filling</h3>
@@ -603,16 +603,16 @@ end fill. Here is an example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">forward</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">200</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="use-the-turtle-module-namespace">Use the <code>turtle</code> module namespace</h3>
 <p>Using <code>from turtle import *</code> is convenient - but be warned that it imports a
-rather large collection of objects, and if you're doing anything but turtle
+rather large collection of objects, and if you’re doing anything but turtle
 graphics you run the risk of a name conflict (this becomes even more an issue
-if you're using turtle graphics in a script where other modules might be
+if you’re using turtle graphics in a script where other modules might be
 imported).</p>
 <p>The solution is to use <code>import turtle</code> - <code>fd()</code> becomes
 <code>turtle.fd()</code>, <code>width()</code> becomes <code>turtle.width()</code> and so on. (If typing
-"turtle" over and over again becomes tedious, use for example <code>import turtle
+“turtle” over and over again becomes tedious, use for example <code>import turtle
 as t</code> instead.)</p>
 <h3 id="use-turtle-graphics-in-a-script">Use turtle graphics in a script</h3>
-<p>It's recommended to use the <code>turtle</code> module namespace as described
+<p>It’s recommended to use the <code>turtle</code> module namespace as described
 immediately above, for example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">turtle</span></span> <span class="hl-keyword hl-control hl-import hl-as hl-python">as</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span></span></span>
@@ -624,7 +624,7 @@ immediately above, for example:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">right</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">angle</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fd</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">steps</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Another step is also required though - as soon as the script ends, Python
-will also close the turtle's window. Add:</p>
+will also close the turtle’s window. Add:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">mainloop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>to the end of the script. The script will now wait to be dismissed and
@@ -636,7 +636,7 @@ graphics window.</p>
 <p><a href="turtle.html#turtle-explanation">Explanation of the object-oriented interface</a></p>
 </div>
 <p>Other than for very basic introductory purposes, or for trying things out
-as quickly as possible, it's more usual and much more powerful to use the
+as quickly as possible, it’s more usual and much more powerful to use the
 object-oriented approach to turtle graphics. For example, this allows
 multiple turtles on screen at once.</p>
 <p>In this approach, the various turtle commands are methods of objects (mostly of
@@ -656,9 +656,9 @@ but it would be more typical in a Python script.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">mainloop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Note the last line. <code>t.screen</code> is an instance of the <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a>
-that a Turtle instance exists on; it's created automatically along with
+that a Turtle instance exists on; it’s created automatically along with
 the turtle.</p>
-<p>The turtle's screen can be customised, for example:</p>
+<p>The turtle’s screen can be customised, for example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">title</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Object-oriented turtle demo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">bgcolor</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">orange<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -694,7 +694,7 @@ omitted here.</p>
 <div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.speed"><code class="xref py function docutils literal">speed</code></a></div>
 </div>
 </dd>
-<dt>Tell Turtle's state</dt>
+<dt>Tell Turtle’s state</dt>
 <dd><div class="line-block">
 <div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.position"><code class="xref py function docutils literal">position</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.pos"><code class="xref py function docutils literal">pos</code></a></div>
 <div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.towards"><code class="xref py function docutils literal">towards</code></a></div>
@@ -876,7 +876,7 @@ turtle is headed.</p>
   <dt id="py:function:turtle.backward"><code class="sig-name">backward(distance)</code></dt>
   <dd><p>:param distance: a number</p>
 <p>Move the turtle backward by <em>distance</em>, opposite to the direction the
-turtle is headed.  Do not change the turtle's heading.</p>
+turtle is headed.  Do not change the turtle’s heading.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.position()
 (0.00,0.00)
@@ -924,7 +924,7 @@ orientation depends on the turtle mode, see <a class="reference internal" href="
 <p>If <em>y</em> is <code>None</code>, <em>x</em> must be a pair of coordinates or a <a class="reference internal" href="turtle.html#py:class:turtle.Vec2D"><code class="xref py class docutils literal">Vec2D</code></a>
 (e.g. as returned by <a class="reference internal" href="turtle.html#py:function:turtle.pos"><code class="xref py function docutils literal">pos</code></a>).</p>
 <p>Move turtle to an absolute position.  If the pen is down, draw line.  Do
-not change the turtle's orientation.</p>
+not change the turtle’s orientation.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; tp = turtle.pos()
 &gt;&gt;&gt; tp
@@ -946,7 +946,7 @@ not change the turtle's orientation.</p>
 :param y: a number or <code>None</code>
 :param fill_gap: a boolean</p>
 <p>Move turtle to an absolute position. Unlike goto(x, y), a line will not
-be drawn. The turtle's orientation does not change. If currently
+be drawn. The turtle’s orientation does not change. If currently
 filling, the polygon(s) teleported from will be filled after leaving,
 and filling will begin again after teleporting. This can be disabled
 with fill_gap=True, which makes the imaginary line traveled during
@@ -972,7 +972,7 @@ teleporting act as a fill barrier like in goto(x, y).</p>
 <dl class="py function">
   <dt id="py:function:turtle.setx"><code class="sig-name">setx(x)</code></dt>
   <dd><p>:param x: a number (integer or float)</p>
-<p>Set the turtle's first coordinate to <em>x</em>, leave second coordinate
+<p>Set the turtle’s first coordinate to <em>x</em>, leave second coordinate
 unchanged.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.position()
@@ -985,7 +985,7 @@ unchanged.</p>
 <dl class="py function">
   <dt id="py:function:turtle.sety"><code class="sig-name">sety(y)</code></dt>
   <dd><p>:param y: a number (integer or float)</p>
-<p>Set the turtle's second coordinate to <em>y</em>, leave first coordinate unchanged.</p>
+<p>Set the turtle’s second coordinate to <em>y</em>, leave first coordinate unchanged.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.position()
 (0.00,40.00)
@@ -1146,7 +1146,7 @@ it by calling <code>clearstamp(stamp_id)</code>.</p>
 <dl class="py function">
   <dt id="py:function:turtle.clearstamps"><code class="sig-name">clearstamps(n=None)</code></dt>
   <dd><p>:param n: an integer (or <code>None</code>)</p>
-<p>Delete all or first/last <em>n</em> of turtle's stamps.  If <em>n</em> is <code>None</code>, delete
+<p>Delete all or first/last <em>n</em> of turtle’s stamps.  If <em>n</em> is <code>None</code>, delete
 all stamps, if <em>n</em> &gt; 0 delete first <em>n</em> stamps, else if <em>n</em> &lt; 0 delete
 last <em>n</em> stamps.</p>
 <div class="highlight hl-code"><pre>
@@ -1173,20 +1173,20 @@ undo actions is determined by the size of the undobuffer.</p>
 <dl class="py function">
   <dt id="py:function:turtle.speed"><code class="sig-name">speed(speed=None)</code></dt>
   <dd><p>:param speed: an integer in the range 0..10 or a speedstring (see below)</p>
-<p>Set the turtle's speed to an integer value in the range 0..10.  If no
+<p>Set the turtle’s speed to an integer value in the range 0..10.  If no
 argument is given, return current speed.</p>
 <p>If input is a number greater than 10 or smaller than 0.5, speed is set
 to 0.  Speedstrings are mapped to speedvalues as follows:</p>
 <ul>
-<li><p>"fastest":  0</p>
+<li><p>“fastest”:  0</p>
 </li>
-<li><p>"fast":  10</p>
+<li><p>“fast”:  10</p>
 </li>
-<li><p>"normal":  6</p>
+<li><p>“normal”:  6</p>
 </li>
-<li><p>"slow":  3</p>
+<li><p>“slow”:  3</p>
 </li>
-<li><p>"slowest":  1</p>
+<li><p>“slowest”:  1</p>
 </li>
 </ul>
 <p>Speeds from 1 to 10 enforce increasingly faster animation of line drawing
@@ -1205,11 +1205,11 @@ turtle turn instantly.</p>
 9</pre></div>
 </dd>
 </dl>
-<h3 id="tell-turtle-s-state">Tell Turtle's state</h3>
+<h3 id="tell-turtle-s-state">Tell Turtle’s state</h3>
 <dl class="py function">
   <dt id="py:function:turtle.position"><code class="sig-name">position()</code></dt>
   <dt id="py:function:turtle.pos"><code class="sig-name">pos()</code></dt>
-  <dd><p>Return the turtle's current location (x,y) (as a <a class="reference internal" href="turtle.html#py:class:turtle.Vec2D"><code class="xref py class docutils literal">Vec2D</code></a> vector).</p>
+  <dd><p>Return the turtle’s current location (x,y) (as a <a class="reference internal" href="turtle.html#py:class:turtle.Vec2D"><code class="xref py class docutils literal">Vec2D</code></a> vector).</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.pos()
 (440.00,-0.00)</pre></div>
@@ -1220,8 +1220,8 @@ turtle turn instantly.</p>
   <dd><p>:param x: a number or a pair/vector of numbers or a turtle instance
 :param y: a number if <em>x</em> is a number, else <code>None</code></p>
 <p>Return the angle between the line from turtle position to position specified
-by (x,y), the vector or the other turtle.  This depends on the turtle's start
-orientation which depends on the mode - "standard"/"world" or "logo".</p>
+by (x,y), the vector or the other turtle.  This depends on the turtle’s start
+orientation which depends on the mode - “standard”/”world” or “logo”.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.goto(10, 10)
 &gt;&gt;&gt; turtle.towards(0,0)
@@ -1230,7 +1230,7 @@ orientation which depends on the mode - "standard"/"world" or "logo".</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.xcor"><code class="sig-name">xcor()</code></dt>
-  <dd><p>Return the turtle's x coordinate.</p>
+  <dd><p>Return the turtle’s x coordinate.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.home()
 &gt;&gt;&gt; turtle.left(50)
@@ -1243,7 +1243,7 @@ orientation which depends on the mode - "standard"/"world" or "logo".</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.ycor"><code class="sig-name">ycor()</code></dt>
-  <dd><p>Return the turtle's y coordinate.</p>
+  <dd><p>Return the turtle’s y coordinate.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.home()
 &gt;&gt;&gt; turtle.left(60)
@@ -1256,7 +1256,7 @@ orientation which depends on the mode - "standard"/"world" or "logo".</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.heading"><code class="sig-name">heading()</code></dt>
-  <dd><p>Return the turtle's current heading (value depends on the turtle mode, see
+  <dd><p>Return the turtle’s current heading (value depends on the turtle mode, see
 <a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode</code></a>).</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.home()
@@ -1287,7 +1287,7 @@ other turtle, in turtle step units.</p>
 <dl class="py function">
   <dt id="py:function:turtle.degrees"><code class="sig-name">degrees(fullcircle=360.0)</code></dt>
   <dd><p>:param fullcircle: a number</p>
-<p>Set angle measurement units, i.e. set number of "degrees" for a full circle.
+<p>Set angle measurement units, i.e. set number of “degrees” for a full circle.
 Default value is 360 degrees.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.home()
@@ -1340,7 +1340,7 @@ Default value is 360 degrees.</p>
   <dt id="py:function:turtle.width"><code class="sig-name">width(width=None)</code></dt>
   <dd><p>:param width: a positive number</p>
 <p>Set the line thickness to <em>width</em> or return it.  If resizemode is set to
-"auto" and turtleshape is a polygon, that polygon is drawn with the same line
+“auto” and turtleshape is a polygon, that polygon is drawn with the same line
 thickness.  If no argument is given, the current pensize is returned.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.pensize()
@@ -1352,28 +1352,28 @@ thickness.  If no argument is given, the current pensize is returned.</p>
   <dt id="py:function:turtle.pen"><code class="sig-name">pen(pen=None, **pendict)</code></dt>
   <dd><p>:param pen: a dictionary with some or all of the below listed keys
 :param pendict: one or more keyword-arguments with the below listed keys as keywords</p>
-<p>Return or set the pen's attributes in a "pen-dictionary" with the following
+<p>Return or set the pen’s attributes in a “pen-dictionary” with the following
 key/value pairs:</p>
 <ul>
-<li><p>"shown": True/False</p>
+<li><p>“shown”: True/False</p>
 </li>
-<li><p>"pendown": True/False</p>
+<li><p>“pendown”: True/False</p>
 </li>
-<li><p>"pencolor": color-string or color-tuple</p>
+<li><p>“pencolor”: color-string or color-tuple</p>
 </li>
-<li><p>"fillcolor": color-string or color-tuple</p>
+<li><p>“fillcolor”: color-string or color-tuple</p>
 </li>
-<li><p>"pensize": positive number</p>
+<li><p>“pensize”: positive number</p>
 </li>
-<li><p>"speed": number in range 0..10</p>
+<li><p>“speed”: number in range 0..10</p>
 </li>
-<li><p>"resizemode": "auto" or "user" or "noresize"</p>
+<li><p>“resizemode”: “auto” or “user” or “noresize”</p>
 </li>
-<li><p>"stretchfactor": (positive number, positive number)</p>
+<li><p>“stretchfactor”: (positive number, positive number)</p>
 </li>
-<li><p>"outline": positive number</p>
+<li><p>“outline”: positive number</p>
 </li>
-<li><p>"tilt": number</p>
+<li><p>“tilt”: number</p>
 </li>
 </ul>
 <p>This dictionary can be used as argument for a subsequent call to <a class="reference internal" href="turtle.html#py:function:turtle.pen"><code class="xref py function docutils literal">pen</code></a>
@@ -1399,7 +1399,7 @@ attributes in one statement.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.isdown"><code class="sig-name">isdown()</code></dt>
-  <dd><p>Return <code>True</code> if pen is down, <code>False</code> if it's up.</p>
+  <dd><p>Return <code>True</code> if pen is down, <code>False</code> if it’s up.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.penup()
 &gt;&gt;&gt; turtle.isdown()
@@ -1588,7 +1588,7 @@ above may be either all yellow or have some white regions.</p>
 <h4 id="more-drawing-control">More drawing control</h4>
 <dl class="py function">
   <dt id="py:function:turtle.reset"><code class="sig-name">reset()</code></dt>
-  <dd><p>Delete the turtle's drawings from the screen, re-center the turtle and set
+  <dd><p>Delete the turtle’s drawings from the screen, re-center the turtle and set
 variables to the default values.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.goto(0,-22)
@@ -1606,7 +1606,7 @@ variables to the default values.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.clear"><code class="sig-name">clear()</code></dt>
-  <dd><p>Delete the turtle's drawings from the screen.  Do not move turtle.  State and
+  <dd><p>Delete the turtle’s drawings from the screen.  Do not move turtle.  State and
 position of the turtle as well as drawings of other turtles are not affected.</p>
 </dd>
 </dl>
@@ -1614,10 +1614,10 @@ position of the turtle as well as drawings of other turtles are not affected.</p
   <dt id="py:function:turtle.write"><code class="sig-name">write(arg, move=False, align="left", font=("Arial", 8, "normal"))</code></dt>
   <dd><p>:param arg: object to be written to the TurtleScreen
 :param move: True/False
-:param align: one of the strings "left", "center" or right"
+:param align: one of the strings “left”, “center” or right”
 :param font: a triple (fontname, fontsize, fonttype)</p>
 <p>Write text - the string representation of <em>arg</em> - at the current turtle
-position according to <em>align</em> ("left", "center" or "right") and with the given
+position according to <em>align</em> (“left”, “center” or “right”) and with the given
 font.  If <em>move</em> is true, the pen is moved to the bottom-right corner of the
 text.  By default, <em>move</em> is <code>False</code>.</p>
 <div class="highlight hl-code"><pre>
@@ -1630,7 +1630,7 @@ text.  By default, <em>move</em> is <code>False</code>.</p>
 <dl class="py function">
   <dt id="py:function:turtle.hideturtle"><code class="sig-name">hideturtle()</code></dt>
   <dt id="py:function:turtle.ht"><code class="sig-name">ht()</code></dt>
-  <dd><p>Make the turtle invisible.  It's a good idea to do this while you're in the
+  <dd><p>Make the turtle invisible.  It’s a good idea to do this while you’re in the
 middle of doing some complex drawing, because hiding the turtle speeds up the
 drawing observably.</p>
 <div class="highlight hl-code"><pre>
@@ -1647,7 +1647,7 @@ drawing observably.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.isvisible"><code class="sig-name">isvisible()</code></dt>
-  <dd><p>Return <code>True</code> if the Turtle is shown, <code>False</code> if it's hidden.</p>
+  <dd><p>Return <code>True</code> if the Turtle is shown, <code>False</code> if it’s hidden.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.hideturtle()
 &gt;&gt;&gt; turtle.isvisible()
@@ -1662,9 +1662,9 @@ True</pre></div>
   <dt id="py:function:turtle.shape"><code class="sig-name">shape(name=None)</code></dt>
   <dd><p>:param name: a string which is a valid shapename</p>
 <p>Set turtle shape to shape with given <em>name</em> or, if name is not given, return
-name of current shape.  Shape with <em>name</em> must exist in the TurtleScreen's
-shape dictionary.  Initially there are the following polygon shapes: "arrow",
-"turtle", "circle", "square", "triangle", "classic".  To learn about how to
+name of current shape.  Shape with <em>name</em> must exist in the TurtleScreen’s
+shape dictionary.  Initially there are the following polygon shapes: “arrow”,
+“turtle”, “circle”, “square”, “triangle”, “classic”.  To learn about how to
 deal with shapes see Screen method <a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape</code></a>.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.shape()
@@ -1676,18 +1676,18 @@ deal with shapes see Screen method <a class="reference internal" href="turtle.ht
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.resizemode"><code class="sig-name">resizemode(rmode=None)</code></dt>
-  <dd><p>:param rmode: one of the strings "auto", "user", "noresize"</p>
-<p>Set resizemode to one of the values: "auto", "user", "noresize".  If <em>rmode</em>
+  <dd><p>:param rmode: one of the strings “auto”, “user”, “noresize”</p>
+<p>Set resizemode to one of the values: “auto”, “user”, “noresize”.  If <em>rmode</em>
 is not given, return current resizemode.  Different resizemodes have the
 following effects:</p>
 <ul>
-<li><p>"auto": adapts the appearance of the turtle corresponding to the value of pensize.</p>
+<li><p>“auto”: adapts the appearance of the turtle corresponding to the value of pensize.</p>
 </li>
-<li><p>"user": adapts the appearance of the turtle according to the values of
+<li><p>“user”: adapts the appearance of the turtle according to the values of
 stretchfactor and outlinewidth (outline), which are set by
 <a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize</code></a>.</p>
 </li>
-<li><p>"noresize": no adaption of the turtle's appearance takes place.</p>
+<li><p>“noresize”: no adaption of the turtle’s appearance takes place.</p>
 </li>
 </ul>
 <p><code>resizemode("user")</code> is called by <a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize</code></a> when used with arguments.</p>
@@ -1705,12 +1705,12 @@ stretchfactor and outlinewidth (outline), which are set by
   <dd><p>:param stretch_wid: positive number
 :param stretch_len: positive number
 :param outline: positive number</p>
-<p>Return or set the pen's attributes x/y-stretchfactors and/or outline.  Set
-resizemode to "user".  If and only if resizemode is set to "user", the turtle
+<p>Return or set the pen’s attributes x/y-stretchfactors and/or outline.  Set
+resizemode to “user”.  If and only if resizemode is set to “user”, the turtle
 will be displayed stretched according to its stretchfactors: <em>stretch_wid</em> is
 stretchfactor perpendicular to its orientation, <em>stretch_len</em> is
 stretchfactor in direction of its orientation, <em>outline</em> determines the width
-of the shape's outline.</p>
+of the shape’s outline.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.shapesize()
 (1.0, 1.0, 1)
@@ -1728,7 +1728,7 @@ of the shape's outline.</p>
   <dd><p>:param shear: number (optional)</p>
 <p>Set or return the current shearfactor. Shear the turtleshape according to
 the given shearfactor shear, which is the tangent of the shear angle.
-Do <em>not</em> change the turtle's heading (direction of movement).
+Do <em>not</em> change the turtle’s heading (direction of movement).
 If shear is not given: return the current shearfactor, i. e. the
 tangent of the shear angle, by which lines parallel to the
 heading of the turtle are sheared.</p>
@@ -1744,7 +1744,7 @@ heading of the turtle are sheared.</p>
   <dt id="py:function:turtle.tilt"><code class="sig-name">tilt(angle)</code></dt>
   <dd><p>:param angle: a number</p>
 <p>Rotate the turtleshape by <em>angle</em> from its current tilt-angle, but do <em>not</em>
-change the turtle's heading (direction of movement).</p>
+change the turtle’s heading (direction of movement).</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.reset()
 &gt;&gt;&gt; turtle.shape("circle")
@@ -1760,7 +1760,7 @@ change the turtle's heading (direction of movement).</p>
   <dd><p>:param angle: a number (optional)</p>
 <p>Set or return the current tilt-angle. If angle is given, rotate the
 turtleshape to point in the direction specified by angle,
-regardless of its current tilt-angle. Do <em>not</em> change the turtle's
+regardless of its current tilt-angle. Do <em>not</em> change the turtle’s
 heading (direction of movement).
 If angle is not given: return the current tilt-angle, i. e. the angle
 between the orientation of the turtleshape and the heading of the
@@ -1931,7 +1931,7 @@ turtle properties.</p>
   <dt id="py:function:turtle.getturtle"><code class="sig-name">getturtle()</code></dt>
   <dt id="py:function:turtle.getpen"><code class="sig-name">getpen()</code></dt>
   <dd><p>Return the Turtle object itself.  Only reasonable use: as a function to
-return the "anonymous turtle":</p>
+return the “anonymous turtle”:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; pet = getturtle()
 &gt;&gt;&gt; pet.fd(50)
@@ -1975,7 +1975,7 @@ that can be undone by the <a class="reference internal" href="turtle.html#py:fun
 color, you must use the helper class <a class="reference internal" href="turtle.html#py:class:turtle.Shape"><code class="xref py class docutils literal">Shape</code></a> explicitly as described
 below:</p>
 <ol class="arabic period">
-<li><p>Create an empty Shape object of type "compound".</p>
+<li><p>Create an empty Shape object of type “compound”.</p>
 </li>
 <li><p>Add as many components to this object as desired, using the
 <a class="reference internal" href="turtle.html#py:method:turtle.Shape.addcomponent"><code class="xref py method docutils literal">addcomponent</code></a> method.</p>
@@ -1987,7 +1987,7 @@ below:</p>
 &gt;&gt;&gt; poly2 = ((0,0),(10,-5),(-10,-5))
 &gt;&gt;&gt; s.addcomponent(poly2, "blue", "red")</pre></div>
 </li>
-<li><p>Now add the Shape to the Screen's shapelist and use it:</p>
+<li><p>Now add the Shape to the Screen’s shapelist and use it:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; register_shape("myshape", s)
 &gt;&gt;&gt; shape("myshape")</pre></div>
@@ -2029,8 +2029,7 @@ colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.h
 <dd><p>Set the background color to the RGB color represented by <em>r</em>, <em>g</em>, and <em>b</em>.  Each of
 <em>r</em>, <em>g</em>, and <em>b</em> must be in the range 0..colormode.</p>
 </dd>
-<dt>.. doctest::</dt>
-<dd><p>:skipif: _tkinter is None</p>
+</dl>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; screen.bgcolor("orange")
 &gt;&gt;&gt; screen.bgcolor()
@@ -2038,8 +2037,6 @@ colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.h
 &gt;&gt;&gt; screen.bgcolor("#800080")
 &gt;&gt;&gt; screen.bgcolor()
 (128.0, 0.0, 128.0)</pre></div>
-</dd>
-</dl>
 </dd>
 </dl>
 <dl class="py function">
@@ -2120,8 +2117,8 @@ canvas before.</p>
 :param lly: a number, y-coordinate of lower left corner of canvas
 :param urx: a number, x-coordinate of upper right corner of canvas
 :param ury: a number, y-coordinate of upper right corner of canvas</p>
-<p>Set up user-defined coordinate system and switch to mode "world" if
-necessary.  This performs a <code>screen.reset()</code>.  If mode "world" is already
+<p>Set up user-defined coordinate system and switch to mode “world” if
+necessary.  This performs a <code>screen.reset()</code>.  If mode “world” is already
 active, all drawings are redrawn according to the new coordinates.</p>
 <p><strong>ATTENTION</strong>: in user-defined coordinate systems angles may appear
 distorted.</p>
@@ -2202,7 +2199,7 @@ are provided in order to be able to pass <a class="reference internal" href="tur
   <dt id="py:function:turtle.onkey"><code class="sig-name">onkey(fun, key)</code></dt>
   <dt id="py:function:turtle.onkeyrelease"><code class="sig-name">onkeyrelease(fun, key)</code></dt>
   <dd><p>:param fun: a function with no arguments or <code>None</code>
-:param key: a string: key (e.g. "a") or key-symbol (e.g. "space")</p>
+:param key: a string: key (e.g. “a”) or key-symbol (e.g. “space”)</p>
 <p>Bind <em>fun</em> to key-release event of key.  If <em>fun</em> is <code>None</code>, event bindings
 are removed. Remark: in order to be able to register key-events, TurtleScreen
 must have the focus. (See method <a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen</code></a>.)</p>
@@ -2218,7 +2215,7 @@ must have the focus. (See method <a class="reference internal" href="turtle.html
 <dl class="py function">
   <dt id="py:function:turtle.onkeypress"><code class="sig-name">onkeypress(fun, key=None)</code></dt>
   <dd><p>:param fun: a function with no arguments or <code>None</code>
-:param key: a string: key (e.g. "a") or key-symbol (e.g. "space")</p>
+:param key: a string: key (e.g. “a”) or key-symbol (e.g. “space”)</p>
 <p>Bind <em>fun</em> to key-press event of key if key is given,
 or to any key-press-event if no key is given.
 Remark: in order to be able to register key-events, TurtleScreen
@@ -2277,7 +2274,7 @@ derived from the Turtle method <code>onclick</code>.</p>
 <dl class="py function">
   <dt id="py:function:turtle.mainloop"><code class="sig-name">mainloop()</code></dt>
   <dt id="py:function:turtle.done"><code class="sig-name">done()</code></dt>
-  <dd><p>Starts event loop - calling Tkinter's mainloop function.
+  <dd><p>Starts event loop - calling Tkinter’s mainloop function.
 Must be the last statement in a turtle graphics program.
 Must <em>not</em> be used if a script is run from within IDLE in -n mode
 (No subprocess) - for interactive use of turtle graphics.</p>
@@ -2320,13 +2317,13 @@ Return the number input. If the dialog is canceled,  return <code>None</code>.</
 <h3 id="settings-and-special-methods">Settings and special methods</h3>
 <dl class="py function">
   <dt id="py:function:turtle.mode"><code class="sig-name">mode(mode=None)</code></dt>
-  <dd><p>:param mode: one of the strings "standard", "logo" or "world"</p>
-<p>Set turtle mode ("standard", "logo" or "world") and perform reset.  If mode
+  <dd><p>:param mode: one of the strings “standard”, “logo” or “world”</p>
+<p>Set turtle mode (“standard”, “logo” or “world”) and perform reset.  If mode
 is not given, current mode is returned.</p>
-<p>Mode "standard" is compatible with old <a class="reference internal" href="turtle.html#py:module:turtle" title="turtle: An educational framework for simple graphics applications"><code class="xref py module docutils literal">turtle</code></a>.  Mode "logo" is
-compatible with most Logo turtle graphics.  Mode "world" uses user-defined
-"world coordinates". <strong>Attention</strong>: in this mode angles appear distorted if
-<code>x/y</code> unit-ratio doesn't equal 1.</p>
+<p>Mode “standard” is compatible with old <a class="reference internal" href="turtle.html#py:module:turtle" title="turtle: An educational framework for simple graphics applications"><code class="xref py module docutils literal">turtle</code></a>.  Mode “logo” is
+compatible with most Logo turtle graphics.  Mode “world” uses user-defined
+“world coordinates”. <strong>Attention</strong>: in this mode angles appear distorted if
+<code>x/y</code> unit-ratio doesn’t equal 1.</p>
 <table>
 <thead>
 <tr>
@@ -2340,7 +2337,7 @@ compatible with most Logo turtle graphics.  Mode "world" uses user-defined
 </thead>
 <tbody>
 <tr>
-<td><p>"standard"</p>
+<td><p>“standard”</p>
 </td>
 <td><p>to the right (east)</p>
 </td>
@@ -2348,7 +2345,7 @@ compatible with most Logo turtle graphics.  Mode "world" uses user-defined
 </td>
 </tr>
 <tr>
-<td><p>"logo"</p>
+<td><p>“logo”</p>
 </td>
 <td><p>upward    (north)</p>
 </td>
@@ -2434,7 +2431,7 @@ coordinates: Install the corresponding polygon shape.</p>
 object: Install the corresponding compound shape.</p>
 </li>
 </ol>
-<p>Add a turtle shape to TurtleScreen's shapelist.  Only thusly registered
+<p>Add a turtle shape to TurtleScreen’s shapelist.  Only thusly registered
 shapes can be used by issuing the command <code>shape(shapename)</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
@@ -2477,10 +2474,10 @@ Both a shape name and an image file name can be specified.</p>
 <dl class="py function">
   <dt id="py:function:turtle.exitonclick"><code class="sig-name">exitonclick()</code></dt>
   <dd><p>Bind <code>bye()</code> method to mouse clicks on the Screen.</p>
-<p>If the value "using_IDLE" in the configuration dictionary is <code>False</code>
+<p>If the value “using_IDLE” in the configuration dictionary is <code>False</code>
 (default value), also enter mainloop.  Remark: If IDLE with the <code>-n</code> switch
 (no subprocess) is used, this value should be set to <code>True</code> in
-:file:`turtle.cfg`.  In this case IDLE's own mainloop is active also for the
+:file:`turtle.cfg`.  In this case IDLE’s own mainloop is active also for the
 client script.</p>
 </dd>
 </dl>
@@ -2520,15 +2517,12 @@ center window horizontally</p>
 <dd><p>edge of the screen, if negative from the bottom edge, if <code>None</code>,
 center window vertically</p>
 </dd>
-<dt>.. doctest::</dt>
-<dd><p>:skipif: _tkinter is None</p>
+</dl>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; screen.setup (width=200, height=200, startx=0, starty=0)
 &gt;&gt;&gt;              # sets window to 200x200 pixels, in upper left of screen
 &gt;&gt;&gt; screen.setup(width=.75, height=0.5, startx=None, starty=None)
 &gt;&gt;&gt;              # sets window to 75% of screen by 50% of screen and centers</pre></div>
-</dd>
-</dl>
 </dd>
 </dl>
 <dl class="py function">
@@ -2552,8 +2546,8 @@ center window vertically</p>
 <dd><p><a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a></p>
 </dd>
 </dl>
-<p>Create a turtle.  The turtle has all methods described above as "methods of
-Turtle/RawTurtle".</p>
+<p>Create a turtle.  The turtle has all methods described above as “methods of
+Turtle/RawTurtle”.</p>
 </dd>
 </dl>
 <dl class="py class">
@@ -2587,7 +2581,7 @@ playground for the turtles.</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:turtle.Shape"><em class="property">class</em> <code class="sig-name">Shape(type_, data)</code></dt>
-  <dd><p>:param type_: one of the strings "polygon", "image", "compound"</p>
+  <dd><p>:param type_: one of the strings “polygon”, “image”, “compound”</p>
 <p>Data structure modeling shapes.  The pair <code>(type_, data)</code> must follow this
 specification:</p>
 <table>
@@ -2601,19 +2595,19 @@ specification:</p>
 </thead>
 <tbody>
 <tr>
-<td><p>"polygon"</p>
+<td><p>“polygon”</p>
 </td>
 <td><p>a polygon-tuple, i.e. a tuple of pairs of coordinates</p>
 </td>
 </tr>
 <tr>
-<td><p>"image"</p>
+<td><p>“image”</p>
 </td>
 <td><p>an image  (in this form only used internally!)</p>
 </td>
 </tr>
 <tr>
-<td><p>"compound"</p>
+<td><p>“compound”</p>
 </td>
 <td><p><code>None</code> (a compound shape has to be constructed using the
 <a class="reference internal" href="turtle.html#py:method:turtle.Shape.addcomponent"><code class="xref py method docutils literal">addcomponent</code></a> method)</p>
@@ -2625,7 +2619,7 @@ specification:</p>
   <dt id="py:method:turtle.Shape.addcomponent"><code class="sig-name">addcomponent(poly, fill, outline=None)</code></dt>
   <dd><p>:param poly: a polygon, i.e. a tuple of pairs of numbers
 :param fill: a color the <em>poly</em> will be filled with
-:param outline: a color for the poly's outline (if given)</p>
+:param outline: a color for the poly’s outline (if given)</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; poly = ((0,0),(10,-5),(0,10),(-10,-5))
@@ -2666,14 +2660,14 @@ the turtle object-oriented interface that can be used to create them and relate
 them to each other.</p>
 <p>A <a class="reference internal" href="turtle.html#py:class:turtle.Turtle"><code class="xref py class docutils literal">Turtle</code></a> instance will automatically create a <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a>
 instance if one is not already present.</p>
-<p><code>Turtle</code> is a subclass of <a class="reference internal" href="turtle.html#py:class:turtle.RawTurtle"><code class="xref py class docutils literal">RawTurtle</code></a>, which <em>doesn't</em> automatically
+<p><code>Turtle</code> is a subclass of <a class="reference internal" href="turtle.html#py:class:turtle.RawTurtle"><code class="xref py class docutils literal">RawTurtle</code></a>, which <em>doesn’t</em> automatically
 create a drawing surface - a <em>canvas</em> will need to be provided or created for
 it. The <em>canvas</em> can be a <code class="xref py class docutils literal">tkinter.Canvas</code>, <a class="reference internal" href="turtle.html#py:class:turtle.ScrolledCanvas"><code class="xref py class docutils literal">ScrolledCanvas</code></a>
 or <a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a>.</p>
 <p><a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a> is the basic drawing surface for a
 turtle. <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> is a subclass of <code>TurtleScreen</code>, and
 includes <a href="turtle.html#screenspecific">some additional methods</a> for managing its
-appearance (including size and title) and behaviour. <code>TurtleScreen</code>'s
+appearance (including size and title) and behaviour. <code>TurtleScreen</code>’s
 constructor needs a <code class="xref py class docutils literal">tkinter.Canvas</code> or a
 <a class="reference internal" href="turtle.html#py:class:turtle.ScrolledCanvas"><code class="xref py class docutils literal">ScrolledCanvas</code></a> as an argument.</p>
 <p>The functional interface for turtle graphics uses the various methods of
@@ -2859,7 +2853,7 @@ method-docstrings to function-docstrings will delete these names from the
 docstrings.</p>
 </li>
 <li><p><em>using_IDLE</em>: Set this to <code>True</code> if you regularly work with IDLE and its <code>-n</code>
-switch ("no subprocess").  This will prevent <a class="reference internal" href="turtle.html#py:function:turtle.exitonclick"><code class="xref py function docutils literal">exitonclick</code></a> to enter the
+switch (“no subprocess”).  This will prevent <a class="reference internal" href="turtle.html#py:function:turtle.exitonclick"><code class="xref py function docutils literal">exitonclick</code></a> to enter the
 mainloop.</p>
 </li>
 </ul>
@@ -2925,7 +2919,7 @@ turtle graphics pattern</p>
 <td><p><code>chaos</code></p>
 </td>
 <td><p>graphs Verhulst dynamics,
-shows that computer's
+shows that computer’s
 computations can generate
 results sometimes against the
 common sense expectations</p>
@@ -2939,7 +2933,7 @@ common sense expectations</p>
 <td><p>analog clock showing time
 of your computer</p>
 </td>
-<td><p>turtles as clock's
+<td><p>turtles as clock’s
 hands, <a class="reference internal" href="turtle.html#py:function:turtle.ontimer"><code class="xref py function docutils literal">ontimer</code></a></p>
 </td>
 </tr>

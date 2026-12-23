@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -379,7 +379,7 @@ function for the purposes of this module.</p>
 <dl class="py function">
   <dt id="py:function:functools.cache"><code class="sig-name">@cache(user_function)</code></dt>
   <dd><p>Simple lightweight unbounded function cache.  Sometimes called
-<a href="https://en.wikipedia.org/wiki/Memoization">"memoize"</a>.</p>
+<a href="https://en.wikipedia.org/wiki/Memoization">“memoize”</a>.</p>
 <p>Returns the same as <code>lru_cache(maxsize=None)</code>, creating a thin
 wrapper around a dictionary lookup for the function arguments.  Because it
 never needs to evict old values, this is smaller and faster than
@@ -430,7 +430,7 @@ computed properties of instances that are otherwise effectively immutable.</p>
 <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a>.  A regular property blocks attribute writes unless a
 setter is defined. In contrast, a <em>cached_property</em> allows writes.</p>
 <p>The <em>cached_property</em> decorator only runs on lookups and only when an
-attribute of the same name doesn't exist.  When it does run, the
+attribute of the same name doesn’t exist.  When it does run, the
 <em>cached_property</em> writes to the attribute with the same name. Subsequent
 attribute reads and writes take precedence over the <em>cached_property</em>
 method and it works like a normal attribute.</p>
@@ -451,7 +451,7 @@ be a mutable mapping. This means it will not work with some types, such as
 metaclasses (since the <code>__dict__</code> attributes on type instances are
 read-only proxies for the class namespace), and those that specify
 <code>__slots__</code> without including <code>__dict__</code> as one of the defined slots
-(as such classes don't provide a <code>__dict__</code> attribute at all).</p>
+(as such classes don’t provide a <code>__dict__</code> attribute at all).</p>
 <p>If a mutable mapping is not available or if space-efficient key sharing is
 desired, an effect similar to <a class="reference internal" href="functools.html#py:function:functools.cached_property"><code class="xref py function docutils literal">cached_property</code></a> can also be achieved by
 stacking <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a> on top of <a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">lru_cache</code></a>. See
@@ -522,7 +522,7 @@ cached separately.  If <em>typed</em> is false, the implementation will usually
 regard them as equivalent calls and only cache a single result. (Some
 types such as <em>str</em> and <em>int</em> may be cached separately even when <em>typed</em>
 is false.)</p>
-<p>Note, type specificity applies only to the function's immediate arguments
+<p>Note, type specificity applies only to the function’s immediate arguments
 rather than their contents.  The scalar arguments, <code>Decimal(42)</code> and
 <code>Fraction(42)</code> are be treated as distinct calls with distinct results.
 In contrast, the tuple arguments <code>('answer', Decimal(42))</code> and
@@ -555,10 +555,10 @@ cache.  See <a href="../faq/programming.html#faq-cache-method-calls">How do I ca
 <p>An <a href="https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_Recently_Used_(LRU)">LRU (least recently used) cache</a>
 works best when the most recent calls are the best predictors of upcoming
 calls (for example, the most popular articles on a news server tend to
-change each day).  The cache's size limit assures that the cache does not
+change each day).  The cache’s size limit assures that the cache does not
 grow without bound on long-running processes such as web servers.</p>
 <p>In general, the LRU cache should only be used when you want to reuse
-previously computed values.  Accordingly, it doesn't make sense to cache
+previously computed values.  Accordingly, it doesn’t make sense to cache
 functions with side-effects, functions that need to create
 distinct mutable objects on each call (such as generators and async functions),
 or impure functions such as time() or random().</p>
@@ -691,8 +691,8 @@ Roughly equivalent to:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">newfunc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">args</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">newfunc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">keywords</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">keywords</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">newfunc</span></span></span></pre></div>
-<p>The <code class="xref py function docutils literal">partial</code> function is used for partial function application which "freezes"
-some portion of a function's arguments and/or keywords resulting in a new object
+<p>The <code class="xref py function docutils literal">partial</code> function is used for partial function application which “freezes”
+some portion of a function’s arguments and/or keywords resulting in a new object
 with a simplified signature.  For example, <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial</code></a> can be used to create
 a callable that behaves like the <a href="#" class="broken-link"><code class="xref py function docutils literal">int</code></a> function where the <em>base</em> argument
 defaults to <code>2</code>:</p>
@@ -859,7 +859,7 @@ first argument automatically:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">i</span><span class="hl-punctuation hl-separator hl-target-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">elem</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">enumerate</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>         <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">elem</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span></pre></div>
-<p>For code which doesn't use type annotations, the appropriate type
+<p>For code which doesn’t use type annotations, the appropriate type
 argument can be passed explicitly to the decorator itself:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-operator hl-matrix hl-python">@</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">register</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">complex</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1034,11 +1034,11 @@ assigned directly to the matching attributes on the wrapper function and which
 attributes of the wrapper function are updated with the corresponding attributes
 from the original function. The default values for these arguments are the
 module level constants <code>WRAPPER_ASSIGNMENTS</code> (which assigns to the wrapper
-function's <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__module__"><code class="xref py attribute docutils literal">__module__</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">__name__</code></a>,
+function’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__module__"><code class="xref py attribute docutils literal">__module__</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">__name__</code></a>,
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__qualname__"><code class="xref py attribute docutils literal">__qualname__</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__annotations__"><code class="xref py attribute docutils literal">__annotations__</code></a>,
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__type_params__"><code class="xref py attribute docutils literal">__type_params__</code></a>, and <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__doc__"><code class="xref py attribute docutils literal">__doc__</code></a>, the
 documentation string) and <code>WRAPPER_UPDATES</code> (which updates the wrapper
-function's <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>, i.e. the instance dictionary).</p>
+function’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>, i.e. the instance dictionary).</p>
 <p>To allow access to the original function for introspection and other purposes
 (e.g. bypassing a caching decorator such as <a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">lru_cache</code></a>), this function
 automatically adds a <code>__wrapped__</code> attribute to the wrapper that refers to

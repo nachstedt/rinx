@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -386,14 +386,14 @@ expected to be a <a class="reference internal" href="../glossary.html#term-path-
 conceptually just a file name. This means that no subdirectory
 paths should be included in the <em>resource</em> argument. This is
 because the location of the package the reader is for, acts as the
-"directory". Hence the metaphor for directories and file
+“directory”. Hence the metaphor for directories and file
 names is packages and resources, respectively. This is also why
 instances of this class are expected to directly correlate to
 a specific package (instead of potentially representing multiple
 packages or a module).</p>
 <p>Loaders that wish to support resource reading are expected to
 provide a method called <code>get_resource_reader(fullname)</code> which
-returns an object implementing this ABC's interface. If the module
+returns an object implementing this ABC’s interface. If the module
 specified by fullname is not a package, this method should return
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>. An object compatible with this ABC should only be
 returned when the specified module is a package.</p>
@@ -499,7 +499,7 @@ Equivalent to <code>joinpath(child)</code>.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.resources.abc.Traversable.open"><em class="property">abstractmethod</em> <code class="sig-name">open(mode='r', *args, **kwargs)</code></dt>
-  <dd><p><em>mode</em> may be 'r' or 'rb' to open as text or binary. Return a handle
+  <dd><p><em>mode</em> may be ‘r’ or ‘rb’ to open as text or binary. Return a handle
 suitable for reading (same as <a href="#" class="broken-link"><code class="xref py attribute docutils literal">pathlib.Path.open</code></a>).</p>
 <p>When opening as text, accepts encoding parameters such as those
 accepted by <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a>.</p>
@@ -522,7 +522,7 @@ accepted by <a class="reference internal" href="io.html#py:class:io.TextIOWrappe
   <dd><p>An abstract base class for resource readers capable of serving
 the <a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.files</code></a> interface. Subclasses
 <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">ResourceReader</code></a> and provides
-concrete implementations of the <code class="xref py class docutils literal">ResourceReader</code>'s
+concrete implementations of the <code class="xref py class docutils literal">ResourceReader</code>’s
 abstract methods. Therefore, any loader supplying
 <code class="xref py class docutils literal">TraversableResources</code> also supplies <code class="xref py class docutils literal">ResourceReader</code>.</p>
 <p>Loaders that wish to support resource reading are expected to

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -311,8 +311,7 @@
         <a class="next" href="picklebuffer.html">Pickle buffer objects &rarr;</a>
       </nav>
       
-      <a id="memoryview-objects"></a>
-<span id="index-0"></span>
+      <span id="index-0"></span>
 <h1 id="memoryview-objects">MemoryView objects</h1>
 <p>A <a class="reference internal" href="../library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a> object exposes the C level <a href="buffer.html#bufferobjects">buffer interface</a> as a Python object which can then be passed around like
 any other object.</p>
@@ -359,7 +358,7 @@ function.</p>
 <dl class="c function">
   <dt id="c:function:PyMemoryView_GetContiguous"><code class="sig-name">PyObject *PyMemoryView_GetContiguous(PyObject *obj, int buffertype, char order)</code></dt>
   <dd><p>Create a memoryview object to a <a class="reference internal" href="../glossary.html#term-contiguous"><span class="xref std std-term">contiguous</span></a> chunk of memory (in either
-'C' or 'F'ortran <em>order</em>) from an object that defines the buffer
+‘C’ or ‘F’ortran <em>order</em>) from an object that defines the buffer
 interface. If memory is contiguous, the memoryview object points to the
 original memory. Otherwise, a copy is made and the memoryview points to a
 new bytes object.</p>
@@ -375,8 +374,8 @@ function always succeeds.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMemoryView_GET_BUFFER"><code class="sig-name">Py_buffer *PyMemoryView_GET_BUFFER(PyObject *mview)</code></dt>
-  <dd><p>Return a pointer to the memoryview's private copy of the exporter's buffer.
-<em>mview</em> <strong>must</strong> be a memoryview instance; this macro doesn't check its type,
+  <dd><p>Return a pointer to the memoryview’s private copy of the exporter’s buffer.
+<em>mview</em> <strong>must</strong> be a memoryview instance; this macro doesn’t check its type,
 you must do it yourself or you will risk crashes.</p>
 </dd>
 </dl>

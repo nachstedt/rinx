@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -263,6 +268,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -352,8 +362,13 @@
   </li>
   <li><a href="hyperlinks.html#phrased-and-simple-links">Phrased and Simple Links</a></li>
   <li><a href="hyperlinks.html#targets-belong-to-their-page">Targets Belong to Their Page</a></li>
+  <li><a href="hyperlinks.html#wrapped-targets">Wrapped Targets</a></li>
   <li><a href="hyperlinks.html#case-insensitivity-and-normalization">Case Insensitivity and Normalization</a></li>
-  <li><a href="hyperlinks.html#internal-references">Internal References</a></li>
+  <li><a href="hyperlinks.html#internal-references">Internal References</a>
+<ul>
+  <li><a href="hyperlinks.html#inline-targets">Inline Targets</a></li>
+</ul>
+  </li>
   <li><a href="hyperlinks.html#anonymous-hyperlinks">Anonymous Hyperlinks</a></li>
 </ul>
   </li>
@@ -438,6 +453,7 @@
   <li><a href="glossary.html">Glossary</a>
 <ul>
   <li><a href="glossary.html#sorted-glossary">Sorted Glossary</a></li>
+  <li><a href="glossary.html#the-std-spelling">The std Spelling</a></li>
 </ul>
   </li>
   <li><a href="definition_lists.html">Definition Lists</a>
@@ -528,8 +544,12 @@
   <li><a href="typography.html#em-dash">Em Dash</a></li>
   <li><a href="typography.html#en-dash">En Dash</a></li>
   <li><a href="typography.html#ellipsis">Ellipsis</a></li>
+  <li><a href="typography.html#quotes">Quotes</a></li>
+  <li><a href="typography.html#across-names">Across Names</a></li>
+  <li><a href="typography.html#what-s-in-a-name-or-a-title">What’s in a Name – or a Title</a></li>
   <li><a href="typography.html#inside-emphasis">Inside Emphasis</a></li>
   <li><a href="typography.html#not-inside-literals">Not Inside Literals</a></li>
+  <li><a href="typography.html#as-written">As Written</a></li>
 </ul>
   </li>
   <li><a href="escapes.html">Backslash Escapes</a>
@@ -548,6 +568,8 @@
   <li><a href="tables.html#cells-spanning-columns">Cells Spanning Columns</a></li>
   <li><a href="tables.html#cells-spanning-rows">Cells Spanning Rows</a></li>
   <li><a href="tables.html#hierarchical-nested-headers">Hierarchical (Nested) Headers</a></li>
+  <li><a href="tables.html#border-characters-in-text">Border Characters in Text</a></li>
+  <li><a href="tables.html#wide-and-combining-characters">Wide and Combining Characters</a></li>
 </ul>
   </li>
   <li><a href="simple_tables.html">Simple Tables</a>
@@ -557,6 +579,7 @@
   <li><a href="simple_tables.html#cells-as-miniature-documents">Cells as Miniature Documents</a></li>
   <li><a href="simple_tables.html#cells-spanning-columns">Cells Spanning Columns</a></li>
   <li><a href="simple_tables.html#the-rightmost-column-is-unbounded">The Rightmost Column Is Unbounded</a></li>
+  <li><a href="simple_tables.html#wide-characters">Wide Characters</a></li>
 </ul>
   </li>
   <li><a href="list_table.html">List Tables</a>
@@ -571,6 +594,7 @@
   <li><a href="list_table.html#class">:class:</a></li>
   <li><a href="list_table.html#name-and-cross-referencing">:name: and Cross-Referencing</a></li>
   <li><a href="list_table.html#domain-objects-nested-inside-a-cell">Domain Objects Nested Inside a Cell</a></li>
+  <li><a href="list_table.html#markup-in-the-title">Markup in the Title</a></li>
 </ul>
   </li>
   <li><a href="csv_table.html">CSV Tables</a>
@@ -593,6 +617,7 @@
   <li><a href="csv_table.html#file">:file:</a></li>
   <li><a href="csv_table.html#ragged-rows">Ragged Rows</a></li>
   <li><a href="csv_table.html#rst-inside-a-cell">RST Inside a Cell</a></li>
+  <li><a href="csv_table.html#markup-in-the-title">Markup in the Title</a></li>
 </ul>
   </li>
   <li><a href="table_directive.html">The table Directive</a>
@@ -606,6 +631,7 @@
   <li><a href="table_directive.html#class">:class:</a></li>
   <li><a href="table_directive.html#name-and-cross-referencing">:name: and Cross-Referencing</a></li>
   <li><a href="table_directive.html#domain-objects-nested-inside-a-cell">Domain Objects Nested Inside a Cell</a></li>
+  <li><a href="table_directive.html#markup-in-the-title">Markup in the Title</a></li>
 </ul>
   </li>
   <li><a href="math.html">Math</a>
@@ -637,7 +663,7 @@
   <li><a href="registry_roles.html#a-section-of-a-document">A section of a document</a></li>
   <li><a href="registry_roles.html#a-target-that-is-not-one">A target that is not one</a></li>
   <li><a href="registry_roles.html#the-registry-indexes">The registry indexes</a></li>
-  <li><a href="registry_roles.html#docutils-pep-reference-and-rfc-reference">docutils' :pep-reference: and :rfc-reference:</a></li>
+  <li><a href="registry_roles.html#docutils-pep-reference-and-rfc-reference">docutils’ :pep-reference: and :rfc-reference:</a></li>
 </ul>
   </li>
   <li><a href="images.html">Images</a>
@@ -690,6 +716,7 @@
 <ul>
   <li><a href="includes.html#including-restructuredtext">Including reStructuredText</a></li>
   <li><a href="includes.html#selecting-part-of-a-fragment">Selecting part of a fragment</a></li>
+  <li><a href="includes.html#including-a-generated-file">Including a generated file</a></li>
   <li><a href="includes.html#including-a-file-verbatim">Including a file verbatim</a></li>
   <li><a href="includes.html#including-source-files">Including source files</a>
 <ul>
@@ -815,10 +842,10 @@
   <li><a href="entities/diagrams.html">Diagrams over the entity graph</a>
 <ul>
   <li><a href="entities/diagrams.html#drawing-what-a-filter-selects">Drawing what a filter selects</a></li>
-  <li><a href="entities/diagrams.html#reading-one-entity-s-fields">Reading one entity's fields</a></li>
+  <li><a href="entities/diagrams.html#reading-one-entity-s-fields">Reading one entity’s fields</a></li>
   <li><a href="entities/diagrams.html#extra-values">Extra values</a></li>
   <li><a href="entities/diagrams.html#an-architecture-diagram-inside-an-entity">An architecture diagram inside an entity</a></li>
-  <li><a href="entities/diagrams.html#importing-another-entity-s-diagram">Importing another entity's diagram</a></li>
+  <li><a href="entities/diagrams.html#importing-another-entity-s-diagram">Importing another entity’s diagram</a></li>
   <li><a href="entities/diagrams.html#named-plantuml-preambles">Named PlantUML preambles</a></li>
   <li><a href="entities/diagrams.html#flowcharts-of-the-graph-itself">Flowcharts of the graph itself</a>
 <ul>
@@ -967,7 +994,7 @@
   <li><a href="default_role/index.html#titles">Titles</a></li>
   <li><a href="default_role/index.html#a-role-after-the-text">A Role After the Text</a></li>
   <li><a href="default_role/index.html#choosing-the-default-role">Choosing the Default Role</a></li>
-  <li><a href="default_role/index.html#a-library-s-default-role">A Library's Default Role</a>
+  <li><a href="default_role/index.html#a-library-s-default-role">A Library’s Default Role</a>
 <ul>
   <li><a href="default_role/configured.html">A Configured Default</a></li>
 </ul>
@@ -975,6 +1002,7 @@
 </ul>
   </li>
   <li><a href="ignored_roles/index.html">Ignored Roles</a></li>
+  <li><a href="smartquotes_off/index.html">Punctuation as Typed</a></li>
   <li><a href="rst_prolog/index.html">Prolog and Epilog</a></li>
   <li><a href="sectnum/index.html">Sectnum Directives</a>
 <ul>
@@ -1031,6 +1059,15 @@
   <li><a href="dropdown/markers.html">Dropdown Markers and Animation</a></li>
   <li><a href="dropdown/spacing.html">Dropdown Spacing and Classes</a></li>
   <li><a href="dropdown/reference.html">Referring to a Dropdown</a></li>
+</ul>
+  </li>
+  <li><a href="generated/index.html">Generated documents</a>
+<ul>
+  <li><a href="generated/catalog.html">Fruit catalog</a>
+<ul>
+  <li><a href="generated/tasting.html">Tasting notes</a></li>
+</ul>
+  </li>
 </ul>
   </li>
   <li><a href="grid/index.html">Grid Directives</a>
@@ -1118,7 +1155,7 @@
   <li><a href="intersphinx/index.html#ordinary-roles-fall-back-to-the-inventory">Ordinary roles fall back to the inventory</a></li>
   <li><a href="intersphinx/index.html#naming-the-inventory-in-the-target">Naming the inventory in the target</a></li>
   <li><a href="intersphinx/index.html#the-external-roles">The :external: roles</a></li>
-  <li><a href="intersphinx/index.html#a-local-label-that-shadows-python-s">A local label that shadows Python's</a></li>
+  <li><a href="intersphinx/index.html#a-local-label-that-shadows-python-s">A local label that shadows Python’s</a></li>
   <li><a href="intersphinx/index.html#an-inventory-that-was-never-declared">An inventory that was never declared</a></li>
 </ul>
   </li>

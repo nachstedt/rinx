@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -568,7 +568,7 @@ and there is no running event loop.</p>
 <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_exception"><code class="xref py method docutils literal">set_exception</code></a> method, this method raises the exception.</p>
 <p>If the Future has been <em>cancelled</em>, this method raises
 a <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">CancelledError</code></a> exception.</p>
-<p>If the Future's result isn't yet available, this method raises
+<p>If the Future’s result isn’t yet available, this method raises
 an <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.InvalidStateError"><code class="xref py exception docutils literal">InvalidStateError</code></a> exception.</p>
 </dd>
 </dl>
@@ -639,7 +639,7 @@ unless a callback was added more than once.</p>
   <dt id="py:method:asyncio.Future.cancel"><code class="sig-name">cancel(msg=None)</code></dt>
   <dd><p>Cancel the Future and schedule callbacks.</p>
 <p>If the Future is already <em>done</em> or <em>cancelled</em>, return <code>False</code>.
-Otherwise, change the Future's state to <em>cancelled</em>,
+Otherwise, change the Future’s state to <em>cancelled</em>,
 schedule the callbacks, and return <code>True</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -654,7 +654,7 @@ schedule the callbacks, and return <code>True</code>.</p>
 returned only if the Future is <em>done</em>.</p>
 <p>If the Future has been <em>cancelled</em>, this method raises a
 <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">CancelledError</code></a> exception.</p>
-<p>If the Future isn't <em>done</em> yet, this method raises an
+<p>If the Future isn’t <em>done</em> yet, this method raises an
 <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.InvalidStateError"><code class="xref py exception docutils literal">InvalidStateError</code></a> exception.</p>
 </dd>
 </dl>
@@ -668,7 +668,7 @@ returned only if the Future is <em>done</em>.</p>
 </dl>
 </dd>
 </dl>
-<a id="asyncio_example_future"></a>
+<a id="asyncio-example-future"></a>
 <p>This example creates a Future object, creates and schedules an
 asynchronous Task to set result for the Future, and waits until
 the Future has a result:</p>

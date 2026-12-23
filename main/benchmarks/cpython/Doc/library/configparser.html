@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -439,7 +439,7 @@
 <span id="index-0"></span>
 <hr />
 <p>This module provides the <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> class which implements a basic
-configuration language which provides a structure similar to what's found in
+configuration language which provides a structure similar to what’s found in
 Microsoft Windows INI files.  You can use this to write Python programs which
 can be customized by end users easily.</p>
 <div class="admonition note">
@@ -465,7 +465,7 @@ sometimes used for configuration, but does not support comments.</p>
 </dl>
 </div>
 <h2 id="quick-start">Quick Start</h2>
-<p>Let's take a very basic configuration file that looks like this:</p>
+<p>Let’s take a very basic configuration file that looks like this:</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">DEFAULT</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
@@ -494,7 +494,7 @@ sometimes used for configuration, but does not support comments.</p>
 </div>
 <p>The structure of INI files is described <a href="#supported-ini-file-structure">in the following section</a>.  Essentially, the file
 consists of sections, each of which contains keys with values.
-<a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> classes can read and write such files.  Let's start by
+<a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> classes can read and write such files.  Let’s start by
 creating the above configuration file programmatically.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; import configparser
@@ -515,7 +515,7 @@ creating the above configuration file programmatically.</p>
 <p>As you can see, we can treat a config parser much like a dictionary.
 There are differences, <a href="#mapping-protocol-access">outlined later</a>, but
 the behavior is very close to what you would expect from a dictionary.</p>
-<p>Now that we have created and saved a configuration file, let's read it
+<p>Now that we have created and saved a configuration file, let’s read it
 back and explore the data it holds.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; config = configparser.ConfigParser()
@@ -604,7 +604,7 @@ provide equivalent <a class="reference internal" href="configparser.html#py:meth
 <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getfloat"><code class="xref py method docutils literal">getfloat</code></a> methods.  You can register your own
 converters and customize the provided ones. [1]_</p>
 <h2 id="fallback-values">Fallback Values</h2>
-<p>As with a dictionary, you can use a section's <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> method to
+<p>As with a dictionary, you can use a section’s <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> method to
 provide fallback values:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; topsecret.get('Port')
@@ -649,9 +649,9 @@ default [1]_).  By default, section names are case sensitive but keys are not
 Values can be omitted if the parser is configured to allow it [1]_,
 in which case the key/value delimiter may also be left
 out.  Values can also span multiple lines, as long as they are indented deeper
-than the first line of the value.  Depending on the parser's mode, blank lines
+than the first line of the value.  Depending on the parser’s mode, blank lines
 may be treated as parts of multiline values or ignored.</p>
-<p>By default, a valid section name can be any string that does not contain '\n'.
+<p>By default, a valid section name can be any string that does not contain ‘\n’.
 To change this, see <a class="reference internal" href="configparser.html#py:attribute:configparser.ConfigParser.SECTCRE"><code class="xref py attribute docutils literal">ConfigParser.SECTCRE</code></a>.</p>
 <p>The first section name may be omitted if the parser is configured to allow an
 unnamed top level section with <code>allow_unnamed_section=True</code>. In this case,
@@ -874,9 +874,9 @@ would look like this with extended interpolation:</p>
 custom objects as if they were dictionaries.  In case of <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a>,
 the mapping interface implementation is using the
 <code>parser['section']['option']</code> notation.</p>
-<p><code>parser['section']</code> in particular returns a proxy for the section's data in
+<p><code>parser['section']</code> in particular returns a proxy for the section’s data in
 the parser.  This means that the values are not copied but they are taken from
-the original parser on demand.  What's even more important is that when values
+the original parser on demand.  What’s even more important is that when values
 are changed on a section proxy, they are actually mutated in the original
 parser.</p>
 <p><a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> objects behave as close to actual dictionaries as possible.
@@ -885,7 +885,7 @@ The mapping interface is complete and adheres to the
 However, there are a few differences that should be taken into account:</p>
 <ul>
 <li><p>By default, all keys in sections are accessible in a case-insensitive manner
-[1]_.  E.g. <code>for option in parser["section"]</code> yields only <code>optionxform</code>'ed
+[1]_.  E.g. <code>for option in parser["section"]</code> yields only <code>optionxform</code>’ed
 option key names.  This means lowercased keys by default.  At the same time,
 for a section that holds the key <code>'a'</code>, both expressions return <code>True</code>:</p>
 <div class="highlight hl-code"><pre>
@@ -928,7 +928,7 @@ as expected.</p>
 <p>There are nearly as many INI format variants as there are applications using it.
 <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> goes a long way to provide support for the largest sensible
 set of INI styles available.  The default functionality is mainly dictated by
-historical background and it's very likely that you will want to customize some
+historical background and it’s very likely that you will want to customize some
 of the features.</p>
 <p>The most common way to change the way a specific config parser works is to use
 the <code class="xref py method docutils literal">__init__</code> options:</p>
@@ -936,7 +936,7 @@ the <code class="xref py method docutils literal">__init__</code> options:</p>
 <li><p><em>defaults</em>, default value: <code>None</code></p>
 <p>This option accepts a dictionary of key-value pairs which will be initially
 put in the <code>DEFAULT</code> section.  This makes for an elegant way to support
-concise configuration files that don't specify values which are the same as
+concise configuration files that don’t specify values which are the same as
 the documented default.</p>
 <p>Hint: if you want to specify default values for a specific section, use
 <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_dict"><code class="xref py method docutils literal">read_dict</code></a> before you read the actual file.</p>
@@ -1023,7 +1023,7 @@ prefixes for whole line comments.</p>
 <p>In previous versions of <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> behaviour matched
 <code>comment_prefixes=('#',';')</code> and <code>inline_comment_prefixes=(';',)</code>.</p>
 </div>
-<p>Please note that config parsers don't support escaping of comment prefixes so
+<p>Please note that config parsers don’t support escaping of comment prefixes so
 using <em>inline_comment_prefixes</em> may prevent users from specifying option
 values with characters used as comment prefixes.  When in doubt, avoid
 setting <em>inline_comment_prefixes</em>.  In any circumstances, the only way of
@@ -1105,7 +1105,7 @@ track of the file structure.  Take for instance:</p>
 </span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"> <span class="hl-keyword hl-name hl-ini">this</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">is still a part of the multiline value of &#39;key&#39;</span></span></span></span></pre></div>
 </div>
-<p>This can be especially problematic for the user to see if she's using a
+<p>This can be especially problematic for the user to see if she’s using a
 proportional font to edit the file.  That is why when your application does
 not need values with empty lines, you should consider disallowing them.  This
 will make empty lines split keys every time.  In the example above, it would
@@ -1178,7 +1178,7 @@ False</pre></div>
   <dd><p>This method transforms option names on every read, get, or set
 operation.  The default converts the name to lowercase.  This also
 means that when a configuration file gets written, all keys will be
-lowercase.  Override this method if that's unsuitable.
+lowercase.  Override this method if that’s unsuitable.
 For example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; config = """
@@ -1214,7 +1214,7 @@ canonical form, it should be returned unchanged.</p>
   <dd><p>A compiled regular expression used to parse section headers.  The default
 matches <code>[section]</code> to the name <code>"section"</code>.  Whitespace is considered
 part of the section name, thus <code>[  larch  ]</code> will be read as a section of
-name <code>"  larch  "</code>.  Override this attribute if that's unsuitable.  For
+name <code>"  larch  "</code>.  Override this attribute if that’s unsuitable.  For
 example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; import re
@@ -1237,7 +1237,7 @@ example:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>While ConfigParser objects also use an <code>OPTCRE</code> attribute for recognizing
-option lines, it's not recommended to override it because that would
+option lines, it’s not recommended to override it because that would
 interfere with constructor options <em>allow_no_value</em> and <em>delimiters</em>.</p>
 </div>
 </dd>
@@ -1368,7 +1368,7 @@ divide keys from values.  When <em>comment_prefixes</em> is given, it will be us
 as the set of substrings that prefix comments in otherwise empty lines.
 Comments can be indented.  When <em>inline_comment_prefixes</em> is given, it will
 be used as the set of substrings that prefix comments in non-empty lines.</p>
-<p>When <em>strict</em> is <code>True</code> (the default), the parser won't allow for
+<p>When <em>strict</em> is <code>True</code> (the default), the parser won’t allow for
 any section or option duplicates while reading from a single source (file,
 string or dictionary), raising <a class="reference internal" href="configparser.html#py:exception:configparser.DuplicateSectionError"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> or
 <a class="reference internal" href="configparser.html#py:exception:configparser.DuplicateOptionError"><code class="xref py exception docutils literal">DuplicateOptionError</code></a>.  When <em>empty_lines_in_values</em> is <code>False</code>
@@ -1380,7 +1380,7 @@ serialized without the trailing delimiter.</p>
 <p>When <em>default_section</em> is given, it specifies the name for the special
 section holding default values for other sections and interpolation purposes
 (normally named <code>"DEFAULT"</code>).  This value can be retrieved and changed at
-runtime using the <code>default_section</code> instance attribute. This won't
+runtime using the <code>default_section</code> instance attribute. This won’t
 re-evaluate an already parsed config file, but will be used when writing
 parsed settings to a new config file.</p>
 <p>Interpolation behaviour may be customized by providing a custom handler
@@ -1400,7 +1400,7 @@ converter gets its own corresponding <code class="xref py method docutils litera
 object and section proxies.</p>
 <p>When <em>allow_unnamed_section</em> is <code>True</code> (default: <code>False</code>),
 the first section name can be omitted. See the
-<a href="#unnamed-sections">"Unnamed Sections" section</a>.</p>
+<a href="#unnamed-sections">“Unnamed Sections” section</a>.</p>
 <p>It is possible to read several configurations into a single
 <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>, where the most recently added configuration has the
 highest priority. Any conflicting keys are taken from the more recent
@@ -1508,7 +1508,7 @@ filenames which were successfully parsed.</p>
 a single filename.  If a file named in <em>filenames</em> cannot be opened, that
 file will be ignored.  This is designed so that you can specify an
 iterable of potential configuration file locations (for example, the
-current directory, the user's home directory, and some system-wide
+current directory, the user’s home directory, and some system-wide
 directory), and all existing configuration files in the iterable will be
 read.</p>
 <p>If none of the named files exist, the <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>
@@ -1686,7 +1686,7 @@ in by client code to the form that should be used in the internal
 structures.  The default implementation returns a lower-case version of
 <em>option</em>; subclasses may override this or client code can set an attribute
 of this name on instances to affect this behavior.</p>
-<p>You don't need to subclass the parser to use this method, you can also
+<p>You don’t need to subclass the parser to use this method, you can also
 set it on an instance, to a function that takes a string argument and
 returns a string.  Setting it to <code>str</code>, for example, would make option
 names case sensitive:</p>
@@ -1740,7 +1740,7 @@ insertion order.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Consider using <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> instead which checks types of
-the values to be stored internally.  If you don't want interpolation, you
+the values to be stored internally.  If you don’t want interpolation, you
 can use <code>ConfigParser(interpolation=None)</code>.</p>
 </div>
 <dl class="py method">

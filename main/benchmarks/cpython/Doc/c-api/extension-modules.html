@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -304,7 +304,7 @@ name of the module.</p>
 :samp:`PyInit_{&lt;name&gt;}`, with <code>&lt;name&gt;</code> replaced by the name of the module.
 When using <a href="extension-modules.html#multi-phase-initialization">Multi-phase initialization</a>, non-ASCII module names
 are allowed. In this case, the initialization function name is
-:samp:`PyInitU_{&lt;name&gt;}`, with <code>&lt;name&gt;</code> encoded using Python's
+:samp:`PyInitU_{&lt;name&gt;}`, with <code>&lt;name&gt;</code> encoded using Python’s
 <em>punycode</em> encoding with hyphens replaced by underscores. In Python:</p>
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>
@@ -350,7 +350,7 @@ function corresponding to the filename is found.
 See the <a href="https://peps.python.org/pep-0489/#multiple-modules-in-one-library">Multiple modules in one library</a>
 section in <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0489/"><strong>PEP 489</strong></a> for details.</p>
 <p>The initialization function is typically the only non-<code>static</code>
-item defined in the module's C source.</p>
+item defined in the module’s C source.</p>
 <h2 id="multi-phase-initialization">Multi-phase initialization</h2>
 <p>Normally, the <a href="extension-modules.html#extension-export-hook">initialization function</a>
 (<code>PyInit_modulename</code>) returns a <a class="reference internal" href="module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a> instance with
@@ -391,7 +391,7 @@ in the following ways:</p>
 <ul>
 <li><p>Single-phase modules are, or rather <em>contain</em>, “singletons”.</p>
 <p>When the module is first initialized, Python saves the contents of
-the module's <code>__dict__</code> (that is, typically, the module's functions and
+the module’s <code>__dict__</code> (that is, typically, the module’s functions and
 types).</p>
 <p>For subsequent imports, Python does not call the initialization function
 again.

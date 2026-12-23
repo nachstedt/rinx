@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -246,7 +246,7 @@
       
       <a id="api-intro"></a>
 <h1 id="introduction">Introduction</h1>
-<p>The Application Programmer's Interface to Python gives C and C++ programmers
+<p>The Application Programmer’s Interface to Python gives C and C++ programmers
 access to the Python interpreter at a variety of levels.  The API is equally
 usable from C++, but for brevity it is generally referred to as the Python/C
 API.  There are two fundamentally different reasons for using the Python/C API.
@@ -256,23 +256,23 @@ common use.  The second reason is to use Python as a component in a larger
 application; this technique is generally referred to as :dfn:`embedding` Python
 in an application.</p>
 <p>Writing an extension module is a relatively well-understood process, where a
-"cookbook" approach works well.  There are several tools that automate the
+“cookbook” approach works well.  There are several tools that automate the
 process to some extent.  While people have embedded Python in other
 applications since its early existence, the process of embedding Python is
 less straightforward than writing an extension.</p>
-<p>Many API functions are useful independent of whether you're embedding  or
+<p>Many API functions are useful independent of whether you’re embedding  or
 extending Python; moreover, most applications that embed Python  will need to
-provide a custom extension as well, so it's probably a  good idea to become
+provide a custom extension as well, so it’s probably a  good idea to become
 familiar with writing an extension before  attempting to embed Python in a real
 application.</p>
 <h2 id="language-version-compatibility">Language version compatibility</h2>
-<p>Python's C API is compatible with C11 and C++11 versions of C and C++.</p>
+<p>Python’s C API is compatible with C11 and C++11 versions of C and C++.</p>
 <p>This is a lower limit: the C API does not require features from later
 C/C++ versions.
-You do <em>not</em> need to enable your compiler's "c11 mode".</p>
+You do <em>not</em> need to enable your compiler’s “c11 mode”.</p>
 <h2 id="coding-standards">Coding standards</h2>
-<p>If you're writing C code for inclusion in CPython, you <strong>must</strong> follow the
-guidelines and standards defined in :PEP:`7`.  These guidelines apply
+<p>If you’re writing C code for inclusion in CPython, you <strong>must</strong> follow the
+guidelines and standards defined in <span class="target" id="index-17"></span><a class="pep reference external" href="https://peps.python.org/pep-0007/"><strong>PEP 7</strong></a>.  These guidelines apply
 regardless of the version of Python you are contributing to.  Following these
 conventions is not necessary for your own third party extension modules,
 unless you eventually expect to contribute them to Python.</p>
@@ -308,12 +308,12 @@ of these prefixes.</p>
 <p>The header files are typically installed with Python.  On Unix, these  are
 located in the directories :file:`{prefix}/include/pythonversion/` and
 :file:`{exec_prefix}/include/pythonversion/`, where <a class="reference internal" href="../using/configure.html#std:cmdoption:--prefix"><code class="xref std cmdoption docutils literal">prefix</code></a> and
-<a class="reference internal" href="../using/configure.html#std:cmdoption:--exec-prefix"><code class="xref std cmdoption docutils literal">exec_prefix</code></a> are defined by the corresponding parameters to Python's
+<a class="reference internal" href="../using/configure.html#std:cmdoption:--exec-prefix"><code class="xref std cmdoption docutils literal">exec_prefix</code></a> are defined by the corresponding parameters to Python’s
 <strong class="program">configure</strong> script and <em>version</em> is
 <code>'%d.%d' % sys.version_info[:2]</code>.  On Windows, the headers are installed
 in :file:`{prefix}/include`, where <code>prefix</code> is the installation
 directory specified to the installer.</p>
-<p>To include the headers, place both directories (if different) on your compiler's
+<p>To include the headers, place both directories (if different) on your compiler’s
 search path for includes.  Do <em>not</em> place the parent directories on the search
 path and then use <code>#include &lt;pythonX.Y/Python.h&gt;</code>; this will break on
 multi-platform builds since the platform independent headers under
@@ -467,7 +467,7 @@ never returns but that is not declared <a href="#" class="broken-link"><code cla
 <p>If a code path is very unlikely code but can be reached under exceptional
 case, this macro must not be used.  For example, under low memory condition
 or if a system call returns a value out of the expected range.  In this
-case, it's better to report the error to the caller.  If the error cannot
+case, it’s better to report the error to the caller.  If the error cannot
 be reported to caller, <a class="reference internal" href="sys.html#c:function:Py_FatalError"><code class="xref c function docutils literal">Py_FatalError</code></a> can be used.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -513,7 +513,7 @@ The build will fail if the condition is false or cannot be evaluated at compile 
   <dd><p>Creates a variable with name <em>name</em> that can be used in docstrings.
 If Python is built without docstrings, the value will be empty.</p>
 <p>Use <a class="reference internal" href="intro.html#c:macro:PyDoc_STRVAR"><code class="xref c macro docutils literal">PyDoc_STRVAR</code></a> for docstrings to support building
-Python without docstrings, as specified in <span class="target" id="index-17"></span><a class="pep reference external" href="https://peps.python.org/pep-0007/"><strong>PEP 7</strong></a>.</p>
+Python without docstrings, as specified in <span class="target" id="index-18"></span><a class="pep reference external" href="https://peps.python.org/pep-0007/"><strong>PEP 7</strong></a>.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyDoc_STRVAR</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">pop_doc<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>Remove and return the rightmost element.<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -532,7 +532,7 @@ Python without docstrings, as specified in <span class="target" id="index-17"></
   <dd><p>Creates a docstring for the given input string or an empty string
 if docstrings are disabled.</p>
 <p>Use <a class="reference internal" href="intro.html#c:macro:PyDoc_STR"><code class="xref c macro docutils literal">PyDoc_STR</code></a> in specifying docstrings to support
-building Python without docstrings, as specified in <span class="target" id="index-18"></span><a class="pep reference external" href="https://peps.python.org/pep-0007/"><strong>PEP 7</strong></a>.</p>
+building Python without docstrings, as specified in <span class="target" id="index-19"></span><a class="pep reference external" href="https://peps.python.org/pep-0007/"><strong>PEP 7</strong></a>.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyMethodDef pysqlite_row_methods<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
@@ -577,14 +577,14 @@ heap: you never declare an automatic or static variable of type
 declared.  The sole exception are the type objects; since these must never be
 deallocated, they are typically static <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> objects.</p>
 <p>All Python objects (even Python integers) have a :dfn:`type` and a
-:dfn:`reference count`.  An object's type determines what kind of object it is
+:dfn:`reference count`.  An object’s type determines what kind of object it is
 (e.g., an integer, a list, or a user-defined function; there are many more as
 explained in <a href="../reference/datamodel.html#types">The standard type hierarchy</a>).  For each of the well-known types there is a macro
 to check whether an object is of that type; for instance, <code>PyList_Check(a)</code> is
 true if (and only if) the object pointed to by <em>a</em> is a Python list.</p>
 <a id="api-refcounts"></a>
 <h3 id="reference-counts">Reference Counts</h3>
-<p>The reference count is important because today's computers have a  finite
+<p>The reference count is important because today’s computers have a  finite
 (and often severely limited) memory size; it counts how many different
 places there are that have a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to an object.
 Such a place could be another object, or a global (or static) C variable,
@@ -593,9 +593,9 @@ When the last <a class="reference internal" href="../glossary.html#term-strong-r
 (i.e. its reference count becomes zero), the object is deallocated.
 If it contains references to other objects, those references are released.
 Those other objects may be deallocated in turn, if there are no more
-references to them, and so on.  (There's an obvious problem  with
+references to them, and so on.  (There’s an obvious problem  with
 objects that reference each other here; for now, the solution
-is "don't do that.")</p>
+is “don’t do that.”)</p>
 <span id="index-1"></span>
 <p>Reference counts are always manipulated explicitly.  The normal way is
 to use the macro <a class="reference internal" href="refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> to take a new reference to an
@@ -603,21 +603,21 @@ object (i.e. increment its reference count by one),
 and <a class="reference internal" href="refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> to release that reference (i.e. decrement the
 reference count by one).  The <a class="reference internal" href="refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> macro
 is considerably more complex than the incref one, since it must check whether
-the reference count becomes zero and then cause the object's deallocator to be
-called.  The deallocator is a function pointer contained in the object's type
+the reference count becomes zero and then cause the object’s deallocator to be
+called.  The deallocator is a function pointer contained in the object’s type
 structure.  The type-specific deallocator takes care of releasing references
 for other objects contained in the object if this is a compound
 object type, such as a list, as well as performing any additional finalization
-that's needed.  There's no chance that the reference count can overflow; at
+that’s needed.  There’s no chance that the reference count can overflow; at
 least as many bits are used to hold the reference count as there are distinct
 memory locations in virtual memory (assuming <code>sizeof(Py_ssize_t) &gt;= sizeof(void*)</code>).
 Thus, the reference count increment is a simple operation.</p>
 <p>It is not necessary to hold a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> (i.e. increment
 the reference count) for every local variable that contains a pointer
-to an object.  In theory, the  object's
+to an object.  In theory, the  object’s
 reference count goes up by one when the variable is made to  point to it and it
 goes down by one when the variable goes out of  scope.  However, these two
-cancel each other out, so at the end the  reference count hasn't changed.  The
+cancel each other out, so at the end the  reference count hasn’t changed.  The
 only real reason to use the  reference count is to prevent the object from being
 deallocated as  long as our variable is pointing to it.  If we know that there
 is at  least one other reference to the object that lives at least as long as
@@ -644,12 +644,12 @@ they are done with the result; this soon becomes second nature.</p>
 <h4 id="reference-count-details">Reference Count Details</h4>
 <p>The reference count behavior of functions in the Python/C API is best  explained
 in terms of <em>ownership of references</em>.  Ownership pertains to references, never
-to objects (objects are not owned: they are always shared).  "Owning a
-reference" means being responsible for calling Py_DECREF on it when the
+to objects (objects are not owned: they are always shared).  “Owning a
+reference” means being responsible for calling Py_DECREF on it when the
 reference is no longer needed.  Ownership can also be transferred, meaning that
 the code that receives ownership of the reference then becomes responsible for
 eventually releasing it by calling <a class="reference internal" href="refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> or <a class="reference internal" href="refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a>
-when it's no longer needed—or passing on this responsibility (usually to its
+when it’s no longer needed—or passing on this responsibility (usually to its
 caller). When a function passes ownership of a reference on to its caller, the
 caller is said to receive a <em>new</em> reference.  When no ownership is transferred,
 the caller is said to <em>borrow</em> the reference. Nothing needs to be done for a
@@ -685,7 +685,7 @@ since tuples are an immutable data type.  You should only use
 <p>Equivalent code for populating a list can be written using <a class="reference internal" href="list.html#c:function:PyList_New"><code class="xref c function docutils literal">PyList_New</code></a>
 and <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a>.</p>
 <p>However, in practice, you will rarely use these ways of creating and populating
-a tuple or list.  There's a generic function, <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, that can
+a tuple or list.  There’s a generic function, <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, that can
 create most common objects from C values, directed by a :dfn:`format string`.
 For example, the above two blocks of code could be replaced by the following
 (which also takes care of the error checking):</p>
@@ -697,8 +697,8 @@ For example, the above two blocks of code could be replaced by the following
 <p>It is much more common to use <a class="reference internal" href="object.html#c:function:PyObject_SetItem"><code class="xref c function docutils literal">PyObject_SetItem</code></a> and friends with items
 whose references you are only borrowing, like arguments that were passed in to
 the function you are writing.  In that case, their behaviour regarding references
-is much saner, since you don't have to take a new reference just so you
-can give that reference away ("have it be stolen").  For example, this function
+is much saner, since you don’t have to take a new reference just so you
+can give that reference away (“have it be stolen”).  For example, this function
 sets all items of a list (actually, any mutable sequence) to a given item:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">int</span></span>
@@ -732,9 +732,9 @@ references, like <a class="reference internal" href="object.html#c:function:PyOb
 always return a new reference (the caller becomes the owner of the reference).</p>
 <p>It is important to realize that whether you own a reference returned  by a
 function depends on which function you call only — <em>the plumage</em> (the type of
-the object passed as an argument to the function) <em>doesn't enter into it!</em>
+the object passed as an argument to the function) <em>doesn’t enter into it!</em>
 Thus, if you  extract an item from a list using <a class="reference internal" href="list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a>, you
-don't own the reference — but if you obtain the same item from the same list
+don’t own the reference — but if you obtain the same item from the same list
 using <a class="reference internal" href="sequence.html#c:function:PySequence_GetItem"><code class="xref c function docutils literal">PySequence_GetItem</code></a> (which happens to take exactly the same
 arguments), you do own a reference to the returned object.</p>
 <span id="index-4"></span>
@@ -805,8 +805,8 @@ use them.</p>
 <dl class="c type">
   <dt id="c:type:Py_ssize_t"><code class="sig-name">Py_ssize_t</code></dt>
   <dd><p>A signed integral type such that <code>sizeof(Py_ssize_t) == sizeof(size_t)</code>.
-C99 doesn't define such a thing directly (size_t is an unsigned integral type).
-See <span class="target" id="index-19"></span><a class="pep reference external" href="https://peps.python.org/pep-0353/"><strong>PEP 353</strong></a> for details. <code>PY_SSIZE_T_MAX</code> is the largest positive value
+C99 doesn’t define such a thing directly (size_t is an unsigned integral type).
+See <span class="target" id="index-20"></span><a class="pep reference external" href="https://peps.python.org/pep-0353/"><strong>PEP 353</strong></a> for details. <code>PY_SSIZE_T_MAX</code> is the largest positive value
 of type <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>.</p>
 </dd>
 </dl>
@@ -814,16 +814,16 @@ of type <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code 
 <h2 id="exceptions">Exceptions</h2>
 <p>The Python programmer only needs to deal with exceptions if specific  error
 handling is required; unhandled exceptions are automatically  propagated to the
-caller, then to the caller's caller, and so on, until they reach the top-level
+caller, then to the caller’s caller, and so on, until they reach the top-level
 interpreter, where they are reported to the  user accompanied by a stack
 traceback.</p>
 <span id="index-7"></span>
 <p>For C programmers, however, error checking always has to be explicit.  All
 functions in the Python/C API can raise exceptions, unless an explicit claim is
-made otherwise in a function's documentation.  In general, when a function
+made otherwise in a function’s documentation.  In general, when a function
 encounters an error, it sets an exception, discards any object references that
 it owns, and returns an error indicator.  If not documented otherwise, this
-indicator is either <code>NULL</code> or <code>-1</code>, depending on the function's return type.
+indicator is either <code>NULL</code> or <code>-1</code>, depending on the function’s return type.
 A few functions return a Boolean true/false result, with false indicating an
 error.  Very few functions return no explicit error indicator or have an
 ambiguous return value, and require explicit testing for errors with
@@ -845,14 +845,14 @@ traceback.  These have the same meanings as the Python result of
 the last exception being handled by a Python  :keyword:`try` …
 :keyword:`except` statement, while the C level exception state only exists while
 an exception is being passed on between C functions until it reaches the Python
-bytecode interpreter's  main loop, which takes care of transferring it to
+bytecode interpreter’s  main loop, which takes care of transferring it to
 <code>sys.exc_info()</code> and friends.</p>
 <span id="index-9"></span>
 <p>Note that starting with Python 1.5, the preferred, thread-safe way to access the
 exception state from Python code is to call the function <a class="reference internal" href="../library/sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a>,
 which returns the per-thread exception state for Python code.  Also, the
 semantics of both ways to access the exception state have changed so that a
-function which catches an exception will save and restore its thread's exception
+function which catches an exception will save and restore its thread’s exception
 state so as to preserve the exception state of its caller.  This prevents common
 bugs in exception handling code caused by an innocent-looking function
 overwriting the exception being handled; it also reduces the often unwanted
@@ -866,7 +866,7 @@ another exception — that would overwrite the exception that was just raised,
 and lose important information about the exact cause of the error.</p>
 <span id="index-10"></span>
 <p>A simple example of detecting exceptions and passing them on is shown in the
-<code class="xref c function docutils literal">sum_sequence</code> example above.  It so happens that this example doesn't
+<code class="xref c function docutils literal">sum_sequence</code> example above.  It so happens that this example doesn’t
 need to clean up any owned references when it detects an error.  The following
 example function shows some error cleanup.  First, to remind you why you like
 Python, we show the equivalent Python code:</p>
@@ -944,7 +944,7 @@ interpreter can only be used after the interpreter has been initialized.</p>
 the table of loaded modules, and creates the fundamental modules
 <a class="reference internal" href="../library/builtins.html#py:module:builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py module docutils literal">builtins</code></a>, <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a>, and <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a>.  It also
 initializes the module search path (<code>sys.path</code>).</p>
-<p><a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> does not set the "script argument list"  (<code>sys.argv</code>).
+<p><a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> does not set the “script argument list”  (<code>sys.argv</code>).
 If this variable is needed by Python code that will be executed later, setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a> and <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">PyConfig.parse_argv</code></a> must be set: see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -959,7 +959,7 @@ path (the environment variable :envvar:`PATH`).</p>
 <p>For instance, if the Python executable is found in
 :file:`/usr/local/bin/python`, it will assume that the libraries are in
 :file:`/usr/local/lib/python{X.Y}`.  (In fact, this particular path is also
-the "fallback" location, used when no executable file named :file:`python` is
+the “fallback” location, used when no executable file named :file:`python` is
 found along :envvar:`PATH`.)  The user can override this behavior by setting the
 environment variable :envvar:`PYTHONHOME`, or insert additional directories in
 front of the standard path by setting :envvar:`PYTHONPATH`.</p>
@@ -973,7 +973,7 @@ control has to provide its own implementation of <a class="reference internal" h
 <a class="reference internal" href="init.html#c:function:Py_GetPrefix"><code class="xref c function docutils literal">Py_GetPrefix</code></a>, <a class="reference internal" href="init.html#c:function:Py_GetExecPrefix"><code class="xref c function docutils literal">Py_GetExecPrefix</code></a>, and
 <a class="reference internal" href="init.html#c:function:Py_GetProgramFullPath"><code class="xref c function docutils literal">Py_GetProgramFullPath</code></a> (all defined in :file:`Modules/getpath.c`).</p>
 <span id="index-16"></span>
-<p>Sometimes, it is desirable to "uninitialize" Python.  For instance,  the
+<p>Sometimes, it is desirable to “uninitialize” Python.  For instance,  the
 application may want to start over (make another call to
 <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>) or the application is simply done with its  use of
 Python and wants to free memory allocated by Python.  This can be accomplished

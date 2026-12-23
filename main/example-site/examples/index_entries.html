@@ -299,6 +299,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -310,6 +315,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -358,8 +368,9 @@
 <p>This page demonstrates the <code>.. index::</code> directive and the <code>:index:</code> role,
 which add entries to the site-wide general index (<code>genindex.html</code>, linked
 from the sidebar).
-Domain objects (see the Domains page) are automatically added to the same
-index — nothing extra is needed for those.</p>
+Domain objects (see the Domains page) and glossary terms (see the Glossary
+page) are automatically added to the same index — nothing extra is needed for
+those.</p>
 <h2 id="single-entries">Single Entries</h2>
 <span id="index-0"></span>
 <p>A <em>single</em> entry adds one top-level term to the index.</p>
@@ -368,25 +379,25 @@ index — nothing extra is needed for those.</p>
 <p>A subentry nests under its parent term in the rendered index.</p>
 <h2 id="pair-entries">Pair Entries</h2>
 <span id="index-2"></span>
-<p>A <em>pair</em> entry is shorthand for two reciprocal single entries: "loop;
-statement" and "statement; loop".</p>
+<p>A <em>pair</em> entry is shorthand for two reciprocal single entries: “loop;
+statement” and “statement; loop”.</p>
 <h2 id="triple-entries">Triple Entries</h2>
 <span id="index-3"></span>
 <p>A <em>triple</em> entry expands into three entries, each pairing one value against
 the other two.</p>
 <h2 id="comma-shorthand-entries">Comma-Shorthand Entries</h2>
 <span id="index-4"></span>
-<p>Multiple single entries can be declared on the directive's argument line,
+<p>Multiple single entries can be declared on the directive’s argument line,
 comma-separated, without repeating <code>single:</code> for each.</p>
 <h2 id="main-entries">Main Entries</h2>
 <span id="index-5"></span>
 <p>Prefixing a whole entry with <code>!</code>, before the entry type, marks it as the
-"main" definition, which is emphasized in the rendered index.</p>
+“main” definition, which is emphasized in the rendered index.</p>
 <h2 id="see-and-see-also-entries">See and See-Also Entries</h2>
 <span id="index-6"></span>
 <p>A <em>see</em> entry sends the reader from one term to another instead of linking to
-this page: the index lists "see loop" under <em>goto</em>. A <em>seealso</em> entry does the
-same alongside the term's own links, as "see also loop" under <em>iteration</em>.</p>
+this page: the index lists “see loop” under <em>goto</em>. A <em>seealso</em> entry does the
+same alongside the term’s own links, as “see also loop” under <em>iteration</em>.</p>
 <h2 id="the-index-role">The <code>:index:</code> Role</h2>
 <p>The role indexes the place it is written and shows its text there, unlinked.
 A bare target is one single entry, so <span class="target" id="index-7"></span>interpreter is listed as

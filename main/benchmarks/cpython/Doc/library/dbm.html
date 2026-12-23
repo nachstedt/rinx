@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>dbm — Interfaces to Unix &quot;databases&quot; — Python</title>
+  <title>dbm — Interfaces to Unix “databases” — Python</title>
   <link rel="stylesheet" href="../../default.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -129,10 +129,10 @@
           </li>
         
           <li class="toctree-l3 current has-children">
-            <a href="dbm.html">dbm — Interfaces to Unix &quot;databases&quot;</a>
+            <a href="dbm.html">dbm — Interfaces to Unix “databases”</a>
             
             <details open>
-              <summary><span class="toctree-toggle" role="img" aria-label="Toggle dbm — Interfaces to Unix &quot;databases&quot;"></span></summary>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle dbm — Interfaces to Unix “databases”"></span></summary>
               <ul>
                 
           <li class="toctree-l4">
@@ -371,7 +371,7 @@
         <a class="next" href="sqlite3.html">sqlite3 — DB-API 2.0 interface for SQLite databases &rarr;</a>
       </nav>
       
-      <h1 id="dbm-interfaces-to-unix-databases"><code class="xref py module docutils literal">dbm</code> — Interfaces to Unix "databases"</h1>
+      <h1 id="dbm-interfaces-to-unix-databases"><code class="xref py module docutils literal">dbm</code> — Interfaces to Unix “databases”</h1>
 <dl class="py module">
   <dt id="py:module:dbm"><code class="sig-name">dbm</code></dt>
   <dd></dd>
@@ -405,9 +405,9 @@ available — <a class="reference internal" href="dbm.html#py:module:dbm.sqlite3
 or <a class="reference internal" href="dbm.html#py:module:dbm.dumb" title="dbm.dumb: Portable implementation of the simple DBM interface."><code class="xref py module docutils literal">dbm.dumb</code></a> — should be used to open a given file.</p>
 <p>Return one of the following values:</p>
 <ul>
-<li><p><code>None</code> if the file can't be opened because it's unreadable or doesn't exist</p>
+<li><p><code>None</code> if the file can’t be opened because it’s unreadable or doesn’t exist</p>
 </li>
-<li><p>the empty string (<code>''</code>) if the file's format can't be guessed</p>
+<li><p>the empty string (<code>''</code>) if the file’s format can’t be guessed</p>
 </li>
 <li><p>a string containing the required module name, such as <code>'dbm.ndbm'</code> or <code>'dbm.gnu'</code></p>
 </li>
@@ -437,7 +437,7 @@ the first submodule listed above that can be imported is used.</p>
 </li>
 <li><p><code>'w'</code>: Open existing database for reading and writing.</p>
 </li>
-<li><p><code>'c'</code>: Open database for reading and writing, creating it if it doesn't exist.</p>
+<li><p><code>'c'</code>: Open database for reading and writing, creating it if it doesn’t exist.</p>
 </li>
 <li><p><code>'n'</code>: Always create a new, empty database, open for reading and writing.</p>
 </li>
@@ -446,10 +446,11 @@ the first submodule listed above that can be imported is used.</p>
 <dt>:param int mode:</dt>
 <dd><p>The Unix file access mode of the file (default: octal <code>0o666</code>), used only when the database has to be created.</p>
 </dd>
-<dt>.. versionchanged:: 3.11</dt>
-<dd><p><em>file</em> accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
-</dd>
 </dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
+<p><em>file</em> accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
+</div>
 </dd>
 </dl>
 <p>The object returned by <a class="reference internal" href="dbm.html#py:function:dbm.open"><code class="xref py function docutils literal">open</code></a> supports the basic
@@ -562,7 +563,7 @@ or any other SQLite browser, including the SQLite CLI.</p>
 </li>
 <li><p><code>'w'</code>: Open existing database for reading and writing.</p>
 </li>
-<li><p><code>'c'</code>: Open database for reading and writing, creating it if it doesn't exist.</p>
+<li><p><code>'c'</code>: Open database for reading and writing, creating it if it doesn’t exist.</p>
 </li>
 <li><p><code>'n'</code>: Always create a new, empty database, open for reading and writing.</p>
 </li>
@@ -577,7 +578,7 @@ used only when the database has to be created.</p>
 <p>The returned database object behaves similar to a mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mapping</span></a>,
 but the <code class="xref py method docutils literal">keys</code> method returns a list, and
 the <code class="xref py method docutils literal">setdefault</code> method requires two arguments.
-It also supports a "closing" context manager via the :keyword:`with` keyword.</p>
+It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <p>The following method is also provided:</p>
 <dl class="py method">
   <dt id="py:method:dbm.sqlite3.sqlite3.close"><code class="sig-name">sqlite3.close()</code></dt>
@@ -635,7 +636,7 @@ raised for general mapping errors like specifying an incorrect key.</p>
 </li>
 <li><p><code>'w'</code>: Open existing database for reading and writing.</p>
 </li>
-<li><p><code>'c'</code>: Open database for reading and writing, creating it if it doesn't exist.</p>
+<li><p><code>'c'</code>: Open database for reading and writing, creating it if it doesn’t exist.</p>
 </li>
 <li><p><code>'n'</code>: Always create a new, empty database, open for reading and writing.</p>
 </li>
@@ -661,16 +662,17 @@ See the <a class="reference internal" href="dbm.html#py:data:dbm.gnu.open_flags"
 <dt>:raises error:</dt>
 <dd><p>If an invalid <em>flag</em> argument is passed.</p>
 </dd>
-<dt>.. versionchanged:: 3.11</dt>
-<dd><p><em>filename</em> accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
-</dd>
 </dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
+<p><em>filename</em> accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
+</div>
 <p><code class="xref py class docutils literal">gdbm</code> objects behave similar to mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mappings</span></a>,
 but methods <code class="xref py method docutils literal">items</code>, <code class="xref py method docutils literal">values</code>, <code class="xref py method docutils literal">pop</code>, <code class="xref py method docutils literal">popitem</code>,
 and <code class="xref py method docutils literal">update</code> are not supported,
 the <code class="xref py method docutils literal">keys</code> method returns a list, and
 the <code class="xref py method docutils literal">setdefault</code> method requires two arguments.
-It also supports a "closing" context manager via the :keyword:`with` keyword.</p>
+It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>Added the <code class="xref py method docutils literal">get</code> and <code class="xref py method docutils literal">setdefault</code> methods.</p>
@@ -687,9 +689,9 @@ It also supports a "closing" context manager via the :keyword:`with` keyword.</p
 </dl>
 <dl class="py method">
   <dt id="py:method:dbm.gnu.gdbm.firstkey"><code class="sig-name">gdbm.firstkey()</code></dt>
-  <dd><p>It's possible to loop over every key in the database using this method  and the
-<a class="reference internal" href="dbm.html#py:method:dbm.gnu.gdbm.nextkey"><code class="xref py method docutils literal">nextkey</code></a> method.  The traversal is ordered by GDBM's internal
-hash values, and won't be sorted by the key values.  This method returns
+  <dd><p>It’s possible to loop over every key in the database using this method  and the
+<a class="reference internal" href="dbm.html#py:method:dbm.gnu.gdbm.nextkey"><code class="xref py method docutils literal">nextkey</code></a> method.  The traversal is ordered by GDBM’s internal
+hash values, and won’t be sorted by the key values.  This method returns
 the starting key.</p>
 </dd>
 </dl>
@@ -731,7 +733,7 @@ unwritten data to be written to the disk.</p>
 <hr />
 <p>The <a class="reference internal" href="dbm.html#py:module:dbm.ndbm" title="dbm.ndbm: The New Database Manager (Unix)"><code class="xref py module docutils literal">dbm.ndbm</code></a> module provides an interface to the
 :abbr:`NDBM (New Database Manager)` library.
-This module can be used with the "classic" NDBM interface or the
+This module can be used with the “classic” NDBM interface or the
 :abbr:`GDBM (GNU dbm)` compatibility interface.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -780,7 +782,7 @@ for general mapping errors like specifying an incorrect key.</p>
 </li>
 <li><p><code>'w'</code>: Open existing database for reading and writing.</p>
 </li>
-<li><p><code>'c'</code>: Open database for reading and writing, creating it if it doesn't exist.</p>
+<li><p><code>'c'</code>: Open database for reading and writing, creating it if it doesn’t exist.</p>
 </li>
 <li><p><code>'n'</code>: Always create a new, empty database, open for reading and writing.</p>
 </li>
@@ -789,16 +791,17 @@ for general mapping errors like specifying an incorrect key.</p>
 <dt>:param int mode:</dt>
 <dd><p>The Unix file access mode of the file (default: octal <code>0o666</code>), used only when the database has to be created.</p>
 </dd>
-<dt>.. versionchanged:: 3.11</dt>
-<dd><p>Accepts <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a> for filename.</p>
-</dd>
 </dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
+<p>Accepts <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a> for filename.</p>
+</div>
 <p><code class="xref py class docutils literal">ndbm</code> objects behave similar to mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mappings</span></a>,
 but methods <code class="xref py method docutils literal">items</code>, <code class="xref py method docutils literal">values</code>, <code class="xref py method docutils literal">pop</code>, <code class="xref py method docutils literal">popitem</code>,
 and <code class="xref py method docutils literal">update</code> are not supported,
 the <code class="xref py method docutils literal">keys</code> method returns a list, and
 the <code class="xref py method docutils literal">setdefault</code> method requires two arguments.
-It also supports a "closing" context manager via the :keyword:`with` keyword.</p>
+It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>Added the <code class="xref py method docutils literal">get</code> and <code class="xref py method docutils literal">setdefault</code> methods.</p>
@@ -864,7 +867,7 @@ A new database creates the following files:</p>
 </li>
 <li><p><code>'w'</code>: Open existing database for reading and writing.</p>
 </li>
-<li><p><code>'c'</code> (default): Open database for reading and writing, creating it if it doesn't exist.</p>
+<li><p><code>'c'</code> (default): Open database for reading and writing, creating it if it doesn’t exist.</p>
 </li>
 <li><p><code>'n'</code>: Always create a new, empty database, open for reading and writing.</p>
 </li>
@@ -873,26 +876,30 @@ A new database creates the following files:</p>
 <dt>:param int mode:</dt>
 <dd><p>The Unix file access mode of the file (default: octal <code>0o666</code>), used only when the database has to be created.</p>
 </dd>
-<dt>.. warning::</dt>
-<dd><p>It is possible to crash the Python interpreter when loading a database
-with a sufficiently large/complex entry due to stack depth limitations in
-Python's AST compiler.</p>
-</dd>
-<dt>.. versionchanged:: 3.5</dt>
-<dd><p><a class="reference internal" href="dbm.html#py:function:dbm.dumb.open"><code class="xref py function docutils literal">open</code></a> always creates a new database when <em>flag</em> is <code>'n'</code>.</p>
-</dd>
-<dt>.. versionchanged:: 3.8</dt>
-<dd><p>A database opened read-only if <em>flag</em> is <code>'r'</code>.
-A database is not created if it does not exist if <em>flag</em> is <code>'r'</code> or <code>'w'</code>.</p>
-</dd>
-<dt>.. versionchanged:: 3.11</dt>
-<dd><p><em>filename</em> accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
-</dd>
 </dl>
+<div class="admonition warning">
+  <p class="admonition-title">Warning</p>
+<p>It is possible to crash the Python interpreter when loading a database
+with a sufficiently large/complex entry due to stack depth limitations in
+Python’s AST compiler.</p>
+</div>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
+<p><a class="reference internal" href="dbm.html#py:function:dbm.dumb.open"><code class="xref py function docutils literal">open</code></a> always creates a new database when <em>flag</em> is <code>'n'</code>.</p>
+</div>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
+<p>A database opened read-only if <em>flag</em> is <code>'r'</code>.
+A database is not created if it does not exist if <em>flag</em> is <code>'r'</code> or <code>'w'</code>.</p>
+</div>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
+<p><em>filename</em> accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
+</div>
 <p>The returned database object behaves similar to a mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mapping</span></a>,
 but the <code class="xref py method docutils literal">keys</code> and <code class="xref py method docutils literal">items</code> methods return lists, and
 the <code class="xref py method docutils literal">setdefault</code> method requires two arguments.
-It also supports a "closing" context manager via the :keyword:`with` keyword.</p>
+It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <p>The following methods are also provided:</p>
 <dl class="py method">
   <dt id="py:method:dbm.dumb.dumbdbm.close"><code class="sig-name">dumbdbm.close()</code></dt>

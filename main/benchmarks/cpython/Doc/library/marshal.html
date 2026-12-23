@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -129,7 +129,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="dbm.html">dbm — Interfaces to Unix &quot;databases&quot;</a>
+            <a href="dbm.html">dbm — Interfaces to Unix “databases”</a>
             
           </li>
         
@@ -341,7 +341,7 @@
       
       <nav class="page-relations">
         <a class="prev" href="shelve.html">&larr; shelve — Python object persistence</a>
-        <a class="next" href="dbm.html">dbm — Interfaces to Unix &quot;databases&quot; &rarr;</a>
+        <a class="next" href="dbm.html">dbm — Interfaces to Unix “databases” &rarr;</a>
       </nav>
       
       <h1 id="marshal-internal-python-object-serialization"><code class="xref py module docutils literal">marshal</code> — Internal Python object serialization</h1>
@@ -357,16 +357,16 @@ transport the file to a Mac, and read it back there).  Details of the format are
 undocumented on purpose; it may change between Python versions (although it
 rarely does). [#]_</p>
 <span id="index-0"></span>
-<p>This is not a general "persistence" module.  For general persistence and
+<p>This is not a general “persistence” module.  For general persistence and
 transfer of Python objects through RPC calls, see the modules <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> and
 <a class="reference internal" href="shelve.html#py:module:shelve" title="shelve: Python object persistence."><code class="xref py module docutils literal">shelve</code></a>.  The <a class="reference internal" href="marshal.html#py:module:marshal" title="marshal: Convert Python objects to streams of bytes and back (with different constraints)."><code class="xref py module docutils literal">marshal</code></a> module exists mainly to support reading and
-writing the "pseudo-compiled" code for Python modules of :file:`.pyc` files.
+writing the “pseudo-compiled” code for Python modules of :file:`.pyc` files.
 Therefore, the Python maintainers reserve the right to modify the marshal format
 in backward incompatible ways should the need arise.
 The format of code objects is not compatible between Python versions,
 even if the version of the format is the same.
 De-serializing a code object in the incorrect Python version has undefined behavior.
-If you're serializing and
+If you’re serializing and
 de-serializing Python objects, use the <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module instead – the
 performance is comparable, version independence is guaranteed, and pickle
 supports a substantially wider range of objects than marshal.</p>
@@ -440,7 +440,7 @@ to the file.  The object will not be properly read back by <a class="reference i
 <dl class="py function">
   <dt id="py:function:marshal.load"><code class="sig-name">load(file, /, *, allow_code=True)</code></dt>
   <dd><p>Read one value from the open file and return it.  If no valid value is read
-(e.g. because the data has a different Python version's incompatible marshal
+(e.g. because the data has a different Python version’s incompatible marshal
 format), raise <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.
 <a href="../reference/datamodel.html#code-objects">Code objects</a> are only supported if <em>allow_code</em> is true.
 The file must be a readable <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">binary file</span></a>.</p>
@@ -574,7 +574,7 @@ Generally, a new version becomes the default when it is introduced.</p>
       
       <nav class="page-relations">
         <a class="prev" href="shelve.html">&larr; shelve — Python object persistence</a>
-        <a class="next" href="dbm.html">dbm — Interfaces to Unix &quot;databases&quot; &rarr;</a>
+        <a class="next" href="dbm.html">dbm — Interfaces to Unix “databases” &rarr;</a>
       </nav>
       
     </main>

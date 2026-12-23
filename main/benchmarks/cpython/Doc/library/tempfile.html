@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -523,7 +523,7 @@ cannot automatically delete any NamedTemporaryFiles it created.</p>
   <dt id="py:class:tempfile.SpooledTemporaryFile"><em class="property">class</em> <code class="sig-name">SpooledTemporaryFile(max_size=0, mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
   <dd><p>This class operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a> does, except that
 data is spooled in memory until the file size exceeds <em>max_size</em>, or
-until the file's <a href="#" class="broken-link"><code class="xref py function docutils literal">fileno</code></a> method is called, at which point the
+until the file’s <a href="#" class="broken-link"><code class="xref py function docutils literal">fileno</code></a> method is called, at which point the
 contents are written to disk and operation proceeds as with
 <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a>.</p>
 <dl class="py method">
@@ -575,7 +575,7 @@ the :keyword:`with` statement, if there is one.</p>
 <code class="xref py method docutils literal">cleanup</code> method. If <em>ignore_cleanup_errors</em> is true, any unhandled
 exceptions during explicit or implicit cleanup (such as a
 <a class="reference internal" href="exceptions.html#py:exception:PermissionError"><code class="xref py exception docutils literal">PermissionError</code></a> removing open files on Windows) will be ignored,
-and the remaining removable items deleted on a "best-effort" basis.
+and the remaining removable items deleted on a “best-effort” basis.
 Otherwise, errors will be raised in whatever context cleanup occurs
 (the <code class="xref py method docutils literal">cleanup</code> call, exiting the context manager, when the object
 is garbage-collected or during interpreter shutdown).</p>
@@ -606,7 +606,7 @@ other logic.</p>
 <dl class="py function">
   <dt id="py:function:tempfile.mkstemp"><code class="sig-name">mkstemp(suffix=None, prefix=None, dir=None, text=False)</code></dt>
   <dd><p>Creates a temporary file in the most secure manner possible.  There are
-no race conditions in the file's creation, assuming that the platform
+no race conditions in the file’s creation, assuming that the platform
 properly implements the <a class="reference internal" href="os.html#py:data:os.O_EXCL"><code class="xref py data docutils literal">os.O_EXCL</code></a> flag for <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a>.  The
 file is readable and writable only by the creating user ID.  If the
 platform uses permission bits to indicate whether a file is executable,
@@ -658,7 +658,7 @@ an appropriate default value to be used.</p>
 <dl class="py function">
   <dt id="py:function:tempfile.mkdtemp"><code class="sig-name">mkdtemp(suffix=None, prefix=None, dir=None)</code></dt>
   <dd><p>Creates a temporary directory in the most secure manner possible. There
-are no race conditions in the directory's creation.  The directory is
+are no race conditions in the directory’s creation.  The directory is
 readable, writable, and searchable only by the creating user ID.</p>
 <p>The user of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a> is responsible for deleting the temporary
 directory and its contents when done with it.</p>
@@ -702,8 +702,8 @@ the calling user can create files in.  The list is:</p>
 </li>
 <li><p>A platform-specific location:</p>
 <ul>
-<li><p>On Windows, the directories :file:`C:\TEMP`, :file:`C:\TMP`,
-:file:`\TEMP`, and :file:`\TMP`, in that order.</p>
+<li><p>On Windows, the directories :file:`C:\\TEMP`, :file:`C:\\TMP`,
+:file:`\\TEMP`, and :file:`\\TMP`, in that order.</p>
 </li>
 <li><p>On all other platforms, the directories :file:`/tmp`, :file:`/var/tmp`, and
 :file:`/usr/tmp`, in that order.</p>

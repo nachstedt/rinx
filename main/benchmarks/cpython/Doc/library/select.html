@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -429,7 +429,7 @@ descriptors allowed at the time of instantiation. If your program
 reduces this value, <code class="xref c function docutils literal">devpoll</code> will fail. If your program
 increases this value, <code class="xref c function docutils literal">devpoll</code> may return an
 incomplete list of active file descriptors.</p>
-<p>The new file descriptor is <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
+<p>The new file descriptor is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -456,7 +456,7 @@ epolling objects.</p>
 <p><code>epoll</code> objects support the context management protocol: when used in a
 :keyword:`with` statement, the new file descriptor is automatically closed
 at the end of the block.</p>
-<p>The new file descriptor is <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
+<p>The new file descriptor is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>Added the <em>flags</em> parameter.</p>
@@ -485,7 +485,7 @@ by polling objects.</p>
   <dt id="py:function:select.kqueue"><code class="sig-name">kqueue()</code></dt>
   <dd><p>(Only supported on BSD.)  Returns a kernel queue object; see section
 <a href="select.html#kqueue-objects">Kqueue Objects</a> below for the methods supported by kqueue objects.</p>
-<p>The new file descriptor is <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
+<p>The new file descriptor is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>The new file descriptor is now non-inheritable.</p>
@@ -501,7 +501,7 @@ by polling objects.</p>
 <dl class="py function">
   <dt id="py:function:select.select"><code class="sig-name">select(rlist, wlist, xlist, timeout=None)</code></dt>
   <dd><p>This is a straightforward interface to the Unix <code class="xref c function docutils literal">select</code> system call.
-The first three arguments are iterables of 'waitable objects': either
+The first three arguments are iterables of ‘waitable objects’: either
 integers representing file descriptors or objects with a parameterless method
 named <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> returning such an integer:</p>
 <ul>
@@ -509,7 +509,7 @@ named <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><c
 </li>
 <li><p><em>wlist</em>: wait until ready for writing</p>
 </li>
-<li><p><em>xlist</em>: wait for an "exceptional condition" (see the manual page for what
+<li><p><em>xlist</em>: wait for an “exceptional condition” (see the manual page for what
 your system considers such a condition)</p>
 </li>
 </ul>
@@ -535,7 +535,7 @@ really returns a file descriptor, not just a random integer).</p>
 <span id="index-1"></span>
 <p>File objects on Windows are not acceptable, but sockets are.  On Windows,
 the underlying <code class="xref c function docutils literal">select</code> function is provided by the WinSock
-library, and does not handle file descriptors that don't originate from
+library, and does not handle file descriptors that don’t originate from
 WinSock.</p>
 </div>
 <div class="versionchanged">
@@ -551,7 +551,7 @@ a signal, except if the signal handler raises an exception (see
   <dt id="py:data:select.PIPE_BUF"><code class="sig-name">PIPE_BUF</code></dt>
   <dd><p>The minimum number of bytes which can be written without blocking to a pipe
 when the pipe has been reported as ready for writing by <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select</code></a>,
-<code class="xref py function docutils literal">poll</code> or another interface in this module.  This doesn't apply
+<code class="xref py function docutils literal">poll</code> or another interface in this module.  This doesn’t apply
 to other kind of file-like objects such as sockets.</p>
 <p>This value is guaranteed by POSIX to be at least 512.</p>
 <div class="directive-error">
@@ -607,7 +607,7 @@ object. The default value is a combination of the constants <a href="#" class="b
 <a href="#" class="broken-link"><code class="xref py data docutils literal">POLLPRI</code></a>, and <a href="#" class="broken-link"><code class="xref py data docutils literal">POLLOUT</code></a>.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
-<p>Registering a file descriptor that's already registered is not an
+<p>Registering a file descriptor that’s already registered is not an
 error, but the result is undefined. The appropriate action is to
 unregister or modify it first. This is an important difference
 compared with <code class="xref c function docutils literal">poll</code>.</p>
@@ -766,12 +766,12 @@ down writing half of connection.</p>
 </table>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
-<p><a href="#" class="broken-link"><code class="xref py data docutils literal">EPOLLEXCLUSIVE</code></a> was added.  It's only supported by Linux Kernel 4.5
+<p><a href="#" class="broken-link"><code class="xref py data docutils literal">EPOLLEXCLUSIVE</code></a> was added.  It’s only supported by Linux Kernel 4.5
 or later.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
-<p><a href="#" class="broken-link"><code class="xref py data docutils literal">EPOLLWAKEUP</code></a> was added. It's only supported by Linux Kernel 3.5
+<p><a href="#" class="broken-link"><code class="xref py data docutils literal">EPOLLWAKEUP</code></a> was added. It’s only supported by Linux Kernel 3.5
 or later.</p>
 </div>
 </blockquote>
@@ -901,7 +901,7 @@ shut down writing half of connection</p>
 </tr>
 </tbody>
 </table>
-<p>Registering a file descriptor that's already registered is not an error, and has
+<p>Registering a file descriptor that’s already registered is not an error, and has
 the same effect as registering the descriptor exactly once.</p>
 </dd>
 </dl>
@@ -990,7 +990,7 @@ a signal, except if the signal handler raises an exception (see
 <dl class="py attribute">
   <dt id="py:attribute:select.kevent.ident"><code class="sig-name">kevent.ident</code></dt>
   <dd><p>Value used to identify the event. The interpretation depends on the filter
-but it's usually the file descriptor. In the constructor ident can either
+but it’s usually the file descriptor. In the constructor ident can either
 be an int or an object with a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method. kevent
 stores the integer internally.</p>
 </dd>

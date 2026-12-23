@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -440,7 +440,7 @@
 <hr />
 <p>This module provides a standard interface to extract, format and print
 stack traces of Python programs. It is more flexible than the
-interpreter's default traceback display, and therefore makes it
+interpreter’s default traceback display, and therefore makes it
 possible to configure certain aspects of the output. Finally,
 it contains a utility for capturing enough information about an
 exception to print it later, without the need to save a reference
@@ -463,7 +463,7 @@ which are assigned to the <a class="reference internal" href="exceptions.html#py
 </dd>
 </dl>
 </div>
-<p>The module's API can be divided into two parts:</p>
+<p>The module’s API can be divided into two parts:</p>
 <ul>
 <li><p>Module-level functions offering basic functionality, which are useful for interactive
 inspection of exceptions and tracebacks.</p>
@@ -485,7 +485,7 @@ and traceback objects.</p>
   <dt id="py:function:traceback.print_tb"><code class="sig-name">print_tb(tb, limit=None, file=None)</code></dt>
   <dd><p>Print up to <em>limit</em> stack trace entries from
 <a href="../reference/datamodel.html#traceback-objects">traceback object</a> <em>tb</em> (starting
-from the caller's frame) if <em>limit</em> is positive.  Otherwise, print the last
+from the caller’s frame) if <em>limit</em> is positive.  Otherwise, print the last
 <code>abs(limit)</code> entries.  If <em>limit</em> is omitted or <code>None</code>, all entries are
 printed.  If <em>file</em> is omitted or <code>None</code>, the output goes to
 <a class="reference internal" href="sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>; otherwise it should be an open
@@ -575,11 +575,11 @@ to start.  The optional <em>file</em> argument has the same meaning as for
 </dl>
 <dl class="py function">
   <dt id="py:function:traceback.extract_tb"><code class="sig-name">extract_tb(tb, limit=None)</code></dt>
-  <dd><p>Return a <a class="reference internal" href="traceback.html#py:class:traceback.StackSummary"><code class="xref py class docutils literal">StackSummary</code></a> object representing a list of "pre-processed"
+  <dd><p>Return a <a class="reference internal" href="traceback.html#py:class:traceback.StackSummary"><code class="xref py class docutils literal">StackSummary</code></a> object representing a list of “pre-processed”
 stack trace entries extracted from the
 <a href="../reference/datamodel.html#traceback-objects">traceback object</a> <em>tb</em>.  It is useful
 for alternate formatting of stack traces.  The optional <em>limit</em> argument has
-the same meaning as for <a class="reference internal" href="traceback.html#py:function:traceback.print_tb"><code class="xref py function docutils literal">print_tb</code></a>.  A "pre-processed" stack trace
+the same meaning as for <a class="reference internal" href="traceback.html#py:function:traceback.print_tb"><code class="xref py function docutils literal">print_tb</code></a>.  A “pre-processed” stack trace
 entry is a <a class="reference internal" href="traceback.html#py:class:traceback.FrameSummary"><code class="xref py class docutils literal">FrameSummary</code></a> object containing attributes
 <a class="reference internal" href="traceback.html#py:attribute:traceback.FrameSummary.filename"><code class="xref py attribute docutils literal">filename</code></a>, <a class="reference internal" href="traceback.html#py:attribute:traceback.FrameSummary.lineno"><code class="xref py attribute docutils literal">lineno</code></a>,
 <a class="reference internal" href="traceback.html#py:attribute:traceback.FrameSummary.name"><code class="xref py attribute docutils literal">name</code></a>, and <a class="reference internal" href="traceback.html#py:attribute:traceback.FrameSummary.line"><code class="xref py attribute docutils literal">line</code></a> representing the
@@ -615,11 +615,11 @@ text line is not <code>None</code>.</p>
   <dt id="py:function:traceback.format_exception_only"><code class="sig-name">format_exception_only(exc, /[, value], *, show_group=False)</code></dt>
   <dd><p>Format the exception part of a traceback using an exception value such as
 given by <a class="reference internal" href="sys.html#py:data:sys.last_value"><code class="xref py data docutils literal">sys.last_value</code></a>.  The return value is a list of strings, each
-ending in a newline.  The list contains the exception's message, which is
+ending in a newline.  The list contains the exception’s message, which is
 normally a single string; however, for <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> exceptions, it
 contains several lines that (when printed) display detailed information
 about where the syntax error occurred. Following the message, the list
-contains the exception's <a class="reference internal" href="exceptions.html#py:attribute:BaseException.__notes__"><code class="xref py attribute docutils literal">notes</code></a>.</p>
+contains the exception’s <a class="reference internal" href="exceptions.html#py:attribute:BaseException.__notes__"><code class="xref py attribute docutils literal">notes</code></a>.</p>
 <p>Since Python 3.10, instead of passing <em>value</em>, an exception object
 can be passed as the first argument.  If <em>value</em> is provided, the first
 argument is ignored in order to provide backwards compatibility.</p>
@@ -655,7 +655,7 @@ exactly the same text is printed as does <a class="reference internal" href="tra
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>This function's behavior and signature were modified to match
+<p>This function’s behavior and signature were modified to match
 <a class="reference internal" href="traceback.html#py:function:traceback.print_exception"><code class="xref py function docutils literal">print_exception</code></a>.</p>
 </div>
 </dd>
@@ -730,7 +730,7 @@ the module-level functions described above.</p>
 <em>lookup_lines</em> and <em>capture_locals</em> are as for the <a class="reference internal" href="traceback.html#py:class:traceback.StackSummary"><code class="xref py class docutils literal">StackSummary</code></a>
 class.</p>
 <p>If <em>compact</em> is true, only data that is required by
-<code class="xref py class docutils literal">TracebackException</code>'s <a class="reference internal" href="traceback.html#py:method:traceback.TracebackException.format"><code class="xref py method docutils literal">format</code></a> method
+<code class="xref py class docutils literal">TracebackException</code>’s <a class="reference internal" href="traceback.html#py:method:traceback.TracebackException.format"><code class="xref py method docutils literal">format</code></a> method
 is saved in the class attributes. In particular, the
 <a class="reference internal" href="traceback.html#py:attribute:traceback.TracebackException.__context__"><code class="xref py attribute docutils literal">__context__</code></a> field is calculated only if <a class="reference internal" href="traceback.html#py:attribute:traceback.TracebackException.__cause__"><code class="xref py attribute docutils literal">__cause__</code></a> is
 <code>None</code> and <a class="reference internal" href="traceback.html#py:attribute:traceback.TracebackException.__suppress_context__"><code class="xref py attribute docutils literal">__suppress_context__</code></a> is false.</p>
@@ -738,7 +738,7 @@ is saved in the class attributes. In particular, the
 <p><em>max_group_width</em> and <em>max_group_depth</em> control the formatting of exception
 groups (see <a class="reference internal" href="exceptions.html#py:exception:BaseExceptionGroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a>). The depth refers to the nesting
 level of the group, and the width refers to the size of a single exception
-group's exceptions array. The formatted output is truncated when either
+group’s exceptions array. The formatted output is truncated when either
 limit is exceeded.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -881,7 +881,7 @@ is a wrapper around this method which just prints the lines to a file.</p>
   <dt id="py:method:traceback.TracebackException.format_exception_only"><code class="sig-name">format_exception_only(*, show_group=False)</code></dt>
   <dd><p>Format the exception part of the traceback.</p>
 <p>The return value is a generator of strings, each ending in a newline.</p>
-<p>When <em>show_group</em> is <code>False</code>, the generator emits the exception's
+<p>When <em>show_group</em> is <code>False</code>, the generator emits the exception’s
 message followed by its notes (if it has any). The exception message
 is normally a single string; however, for <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> exceptions,
 it consists of several lines that (when printed) display detailed
@@ -891,7 +891,7 @@ information about where the syntax error occurred.</p>
 well, recursively, with indentation relative to their nesting depth.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p>The exception's <a class="reference internal" href="exceptions.html#py:attribute:BaseException.__notes__"><code class="xref py attribute docutils literal">notes</code></a> are now
+<p>The exception’s <a class="reference internal" href="exceptions.html#py:attribute:BaseException.__notes__"><code class="xref py attribute docutils literal">notes</code></a> are now
 included in the output.</p>
 </div>
 <div class="versionchanged">
@@ -976,7 +976,7 @@ in a <a href="../reference/datamodel.html#traceback-objects">traceback</a>.</p>
   <dt id="py:class:traceback.FrameSummary"><em class="property">class</em> <code class="sig-name">FrameSummary(filename, lineno, name, *, lookup_line=True, locals=None, line=None, end_lineno=None, colno=None, end_colno=None)</code></dt>
   <dd><p>Represents a single <a href="../reference/datamodel.html#frame-objects">frame</a> in the
 <a href="../reference/datamodel.html#traceback-objects">traceback</a> or stack that is being formatted
-or printed. It may optionally have a stringified version of the frame's
+or printed. It may optionally have a stringified version of the frame’s
 locals included in it. If <em>lookup_line</em> is <code>False</code>, the source code is not
 looked up until the <code class="xref py class docutils literal">FrameSummary</code> has the <a class="reference internal" href="traceback.html#py:attribute:traceback.FrameSummary.line"><code class="xref py attribute docutils literal">line</code></a>
 attribute accessed (which also happens when casting it to a <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a>).

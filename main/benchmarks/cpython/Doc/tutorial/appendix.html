@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -213,7 +213,7 @@
 <h1 id="appendix"><span class="section-number">16. </span>Appendix</h1>
 <a id="tut-interac"></a>
 <h2 id="interactive-mode"><span class="section-number">16.1. </span>Interactive Mode</h2>
-<p>There are two variants of the interactive <a class="reference internal" href="../glossary.html#term-repl"><span class="xref std std-term">REPL</span></a>.  The classic
+<p>There are two variants of the interactive <a class="reference internal" href="../glossary.html#term-REPL"><span class="xref std std-term">REPL</span></a>.  The classic
 basic interpreter is supported on all platforms with minimal line
 control capabilities.</p>
 <p>On Windows, or Unix-like systems with <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> support,
@@ -223,7 +223,7 @@ paste mode.  To disable color, see <a href="../using/cmdline.html#using-on-contr
 details.  Function keys provide some additional functionality.
 :kbd:`F1` enters the interactive help browser <a class="reference internal" href="../library/pydoc.html#py:module:pydoc" title="pydoc: Documentation generator and online help system."><code class="xref py module docutils literal">pydoc</code></a>.
 :kbd:`F2` allows for browsing command-line history with neither output nor the
-<a href="#" class="broken-link"><span class="xref std std-term">&gt;&gt;&gt;</span></a> and <a href="#" class="broken-link"><span class="xref std std-term">...</span></a> prompts. :kbd:`F3` enters "paste mode", which
+<a class="reference internal" href="../glossary.html#term-0"><span class="xref std std-term">&gt;&gt;&gt;</span></a> and <a class="reference internal" href="../glossary.html#term-..."><span class="xref std std-term">…</span></a> prompts. :kbd:`F3` enters “paste mode”, which
 makes pasting larger blocks of code easier. Press :kbd:`F3` to return to
 the regular prompt.</p>
 <p>When using the new interactive shell, exit the shell by typing :kbd:`exit`
@@ -249,11 +249,11 @@ Typing an interrupt while a command is executing raises the
 statement.</p>
 <a id="tut-scripts"></a>
 <h3 id="executable-python-scripts"><span class="section-number">16.1.2. </span>Executable Python Scripts</h3>
-<p>On BSD'ish Unix systems, Python scripts can be made directly executable, like
+<p>On BSD’ish Unix systems, Python scripts can be made directly executable, like
 shell scripts, by putting the line</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>!/usr/bin/env python3</span></span></pre></div>
-<p>(assuming that the interpreter is on the user's :envvar:`PATH`) at the beginning
+<p>(assuming that the interpreter is on the user’s :envvar:`PATH`) at the beginning
 of the script and giving the file an executable mode.  The <code>#!</code> must be the
 first two characters of the file.  On some platforms, this first line must end
 with a Unix-style line ending (<code>'\n'</code>), not a Windows (<code>'\r\n'</code>) line
@@ -265,7 +265,7 @@ comment in Python.</p>
 <div class="highlight hl-code"><pre>
 $ chmod +x myscript.py</pre></div>
 </div>
-<p>On Windows systems, there is no notion of an "executable mode".  The Python
+<p>On Windows systems, there is no notion of an “executable mode”.  The Python
 installer automatically associates <code>.py</code> files with <code>python.exe</code> so that
 a double-click on a Python file will run it as a script.  The extension can
 also be <code>.pyw</code>, in that case, the console window that normally appears is

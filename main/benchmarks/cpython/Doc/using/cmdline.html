@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -220,7 +220,7 @@ Python module path and executed as a script.</p>
 <p>In non-interactive mode, the entire input is parsed before it is executed.</p>
 <p>An interface option terminates the list of options consumed by the interpreter,
 all consecutive arguments will end up in <a class="reference internal" href="../library/sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> – note that the first
-element, subscript zero (<code>sys.argv[0]</code>), is a string reflecting the program's
+element, subscript zero (<code>sys.argv[0]</code>), is a string reflecting the program’s
 source.</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:-c"><code class="sig-name">-c &lt;command&gt;</code></dt>
@@ -267,7 +267,7 @@ full path to the module file (while the module file is being located, the
 first element will be set to <code>"-m"</code>). As with the <a class="reference internal" href="cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> option,
 the current directory will be added to the start of <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 <p><a class="reference internal" href="cmdline.html#std:cmdoption:-I"><code class="xref std cmdoption docutils literal">-I</code></a> option can  be used to run the script in isolated mode where
-<a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> contains neither the current directory nor the user's
+<a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> contains neither the current directory nor the user’s
 site-packages directory. All <code>PYTHON*</code> environment variables are
 ignored, too.</p>
 <p>Many standard library modules contain code that is invoked on their execution
@@ -429,7 +429,7 @@ Issue an error when the option is given twice (<a href="#" class="broken-link"><
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:-B"><code class="sig-name">-B</code></dt>
-  <dd><p>If given, Python won't try to write <code>.pyc</code> files on the
+  <dd><p>If given, Python won’t try to write <code>.pyc</code> files on the
 import of source modules.  See also :envvar:`PYTHONDONTWRITEBYTECODE`.</p>
 </dd>
 </dl>
@@ -451,7 +451,7 @@ option.</p>
   <dd><p>Turn on parser debugging output (for expert only).
 See also the :envvar:`PYTHONDEBUG` environment variable.</p>
 <p>This option requires a <a href="configure.html#debug-build">debug build of Python</a>, otherwise
-it's ignored.</p>
+it’s ignored.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
@@ -483,8 +483,8 @@ raises an exception.  See also :envvar:`PYTHONINSPECT`.</p>
   <dt id="std:cmdoption:-I"><code class="sig-name">-I</code></dt>
   <dd><p>Run Python in isolated mode. This also implies <a class="reference internal" href="cmdline.html#std:cmdoption:-E"><code class="xref std cmdoption docutils literal">-E</code></a>, <a class="reference internal" href="cmdline.html#std:cmdoption:-P"><code class="xref std cmdoption docutils literal">-P</code></a>
 and <a class="reference internal" href="cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-s</code></a> options.</p>
-<p>In isolated mode <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> contains neither the script's directory nor
-the user's site-packages directory. All <code>PYTHON*</code> environment
+<p>In isolated mode <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> contains neither the script’s directory nor
+the user’s site-packages directory. All <code>PYTHON*</code> environment
 variables are ignored, too. Further restrictions may be imposed to prevent
 the user from injecting malicious code.</p>
 <div class="versionadded">
@@ -517,15 +517,15 @@ for compiled (<a class="reference internal" href="../glossary.html#term-bytecode
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:-P"><code class="sig-name">-P</code></dt>
-  <dd><p>Don't prepend a potentially unsafe path to <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>:</p>
+  <dd><p>Don’t prepend a potentially unsafe path to <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>:</p>
 <ul>
-<li><p><code>python -m module</code> command line: Don't prepend the current working
+<li><p><code>python -m module</code> command line: Don’t prepend the current working
 directory.</p>
 </li>
-<li><p><code>python script.py</code> command line: Don't prepend the script's directory.
-If it's a symbolic link, resolve symbolic links.</p>
+<li><p><code>python script.py</code> command line: Don’t prepend the script’s directory.
+If it’s a symbolic link, resolve symbolic links.</p>
 </li>
-<li><p><code>python -c code</code> and <code>python</code> (REPL) command lines: Don't prepend an
+<li><p><code>python -c code</code> and <code>python</code> (REPL) command lines: Don’t prepend an
 empty string, which means the current working directory.</p>
 </li>
 </ul>
@@ -538,7 +538,7 @@ and <a class="reference internal" href="cmdline.html#std:cmdoption:-I"><code cla
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:-q"><code class="sig-name">-q</code></dt>
-  <dd><p>Don't display the copyright and version messages even in interactive mode.</p>
+  <dd><p>Don’t display the copyright and version messages even in interactive mode.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
@@ -551,7 +551,7 @@ and <a class="reference internal" href="cmdline.html#std:cmdoption:-I"><code cla
 than <code>random</code>, since hash randomization is enabled by default.</p>
 <p>On previous versions of Python, this option turns on hash randomization,
 so that the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> values of str and bytes objects
-are "salted" with an unpredictable random value.  Although they remain
+are “salted” with an unpredictable random value.  Although they remain
 constant within an individual Python process, they are not predictable
 between repeated invocations of Python.</p>
 <p>Hash randomization is intended to provide protection against a
@@ -571,7 +571,7 @@ seed secret.</p>
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:-s"><code class="sig-name">-s</code></dt>
-  <dd><p>Don't add the <a class="reference internal" href="../library/site.html#py:data:site.USER_SITE"><code class="xref py data docutils literal">user site-packages directory</code></a> to
+  <dd><p>Don’t add the <a class="reference internal" href="../library/site.html#py:data:site.USER_SITE"><code class="xref py data docutils literal">user site-packages directory</code></a> to
 <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 <p>See also :envvar:`PYTHONNOUSERSITE`.</p>
 <div class="admonition seealso">
@@ -616,7 +616,7 @@ and :file:`.pth` files being processed.</p>
 <a id="using-on-warnings"></a>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:-W"><code class="sig-name">-W arg</code></dt>
-  <dd><p>Warning control. Python's warning machinery by default prints warning
+  <dd><p>Warning control. Python’s warning machinery by default prints warning
 messages to <a class="reference internal" href="../library/sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>.</p>
 <p>The simplest settings apply a particular action unconditionally to all
 warnings emitted by a process (even those that are otherwise ignored by
@@ -702,7 +702,7 @@ for more information.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 </li>
-<li><p><code>-X int_max_str_digits</code> configures the <a href="../library/stdtypes.html#int_max_str_digits">integer string conversion
+<li><p><code>-X int_max_str_digits</code> configures the <a href="../library/stdtypes.html#int-max-str-digits">integer string conversion
 length limitation</a>.  See also
 :envvar:`PYTHONINTMAXSTRDIGITS`.</p>
 <div class="versionadded">
@@ -768,7 +768,7 @@ location indicators when the interpreter displays tracebacks. See also
 <li><p><code>-X frozen_modules</code> determines whether or not frozen modules are
 ignored by the import machinery.  A value of <code>on</code> means they get
 imported and <code>off</code> means they are ignored.  The default is <code>on</code>
-if this is an installed Python (the normal case).  If it's under
+if this is an installed Python (the normal case).  If it’s under
 development (running from the source tree) then the default is <code>off</code>.
 Note that the <code class="xref py module docutils literal">importlib_bootstrap</code> and
 <code class="xref py module docutils literal">importlib_bootstrap_external</code> frozen modules are always used, even
@@ -781,7 +781,7 @@ if this flag is set to <code>off</code>. See also :envvar:`PYTHON_FROZEN_MODULES
 When this option is provided, the <code>perf</code> profiler will be able to
 report Python calls. This option is only available on some platforms and
 will do nothing if is not supported on the current system. The default value
-is "off". See also :envvar:`PYTHONPERFSUPPORT` and <a href="../howto/perf_profiling.html#perf_profiling">Python support for the Linux perf profiler</a>.</p>
+is “off”. See also :envvar:`PYTHONPERFSUPPORT` and <a href="../howto/perf_profiling.html#perf-profiling">Python support for the Linux perf profiler</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
 </div>
@@ -790,8 +790,8 @@ is "off". See also :envvar:`PYTHONPERFSUPPORT` and <a href="../howto/perf_profil
 support. When this option is provided, the <code>perf</code> profiler will be able
 to report Python calls using DWARF information. This option is only available on
 some platforms and will do nothing if is not supported on the current
-system. The default value is "off". See also :envvar:`PYTHON_PERF_JIT_SUPPORT`
-and <a href="../howto/perf_profiling.html#perf_profiling">Python support for the Linux perf profiler</a>.</p>
+system. The default value is “off”. See also :envvar:`PYTHON_PERF_JIT_SUPPORT`
+and <a href="../howto/perf_profiling.html#perf-profiling">Python support for the Linux perf profiler</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -819,7 +819,7 @@ If <em>n</em> is <code>default</code>, nothing is overridden.</p>
 </li>
 <li><p>:samp:`-X presite={package.module}` specifies a module that should be
 imported before the <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module is executed and before the
-<a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module exists.  Therefore, the imported module isn't
+<a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module exists.  Therefore, the imported module isn’t
 <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a>. This can be used to execute code early during Python
 initialization. Python needs to be <a href="configure.html#debug-build">built in debug mode</a>
 for this option to exist.  See also :envvar:`PYTHON_PRESITE`.</p>
@@ -905,7 +905,7 @@ precedence over <code>NO_COLOR</code>, which in turn takes precedence over
 <code>FORCE_COLOR</code>.</p>
 <a id="using-on-envvars"></a>
 <h2 id="environment-variables"><span class="section-number">1.2. </span>Environment variables</h2>
-<p>These environment variables influence Python's behavior, they are processed
+<p>These environment variables influence Python’s behavior, they are processed
 before the command-line switches other than -E or -I.  It is customary that
 command-line switches override environmental variables where there is a
 conflict.</p>

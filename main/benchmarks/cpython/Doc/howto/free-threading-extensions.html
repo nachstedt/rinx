@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -302,7 +302,7 @@ called <a class="reference internal" href="../glossary.html#term-free-threading"
 extensions to support free threading.</p>
 <h2 id="identifying-the-free-threaded-build-in-c">Identifying the Free-Threaded Build in C</h2>
 <p>The CPython C API exposes the <code>Py_GIL_DISABLED</code> macro: in the free-threaded
-build it's defined to <code>1</code>, and in the regular build it's not defined.
+build it’s defined to <code>1</code>, and in the regular build it’s not defined.
 You can use it to enable code that only runs under the free-threaded build:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#ifdef</span> Py_GIL_DISABLED
@@ -384,7 +384,7 @@ concurrently.</p>
 <li><p><strong>Borrowed References</strong>: C API functions that return
 <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed references</span></a> may not be thread-safe if
 the containing object is modified concurrently.  See the section on
-<a href="free-threading-extensions.html#borrowed-references">borrowed references</a> for more information.</p>
+<a href="free-threading-extensions.html#borrowed-references-1">borrowed references</a> for more information.</p>
 </li>
 </ul>
 <h3 id="container-thread-safety">Container Thread Safety</h3>
@@ -392,7 +392,6 @@ the containing object is modified concurrently.  See the section on
 <a href="#" class="broken-link"><code class="xref c struct docutils literal">PyDictObject</code></a>, and <a href="#" class="broken-link"><code class="xref c struct docutils literal">PySetObject</code></a> perform internal locking
 in the free-threaded build.  For example, the <a class="reference internal" href="../c-api/list.html#c:function:PyList_Append"><code class="xref c function docutils literal">PyList_Append</code></a> will
 lock the list before appending an item.</p>
-<a id="pydict_next"></a>
 <h4 id="pydict-next"><code>PyDict_Next</code></h4>
 <p>A notable exception is <a class="reference internal" href="../c-api/dict.html#c:function:PyDict_Next"><code class="xref c function docutils literal">PyDict_Next</code></a>, which does not lock the
 dictionary.  You should use <a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_CRITICAL_SECTION"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION</code></a> to protect
@@ -407,10 +406,10 @@ modified:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_END_CRITICAL_SECTION</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <h2 id="borrowed-references">Borrowed References</h2>
-<a id="borrowed-references"></a>
+<a id="borrowed-references-1"></a>
 <p>Some C API functions return <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed references</span></a>.
 These APIs are not thread-safe if the containing object is modified
-concurrently.  For example, it's not safe to use <a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a>
+concurrently.  For example, it’s not safe to use <a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a>
 if the list may be modified concurrently.</p>
 <p>The following table lists some borrowed reference APIs and their replacements
 that return <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong references</span></a>.</p>
@@ -463,7 +462,7 @@ that return <a class="reference internal" href="../glossary.html#term-strong-ref
 <tr>
 <td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_Next"><code class="xref c function docutils literal">PyDict_Next</code></a></p>
 </td>
-<td><p>none (see <a href="free-threading-extensions.html#pydict_next">PyDict_Next</a>)</p>
+<td><p>none (see <a href="free-threading-extensions.html#pydict-next">PyDict_Next</a>)</p>
 </td>
 </tr>
 <tr>
@@ -504,8 +503,8 @@ references in that context is safe.</p>
 to provide implementations of these functions for older Python versions.</p>
 <a id="free-threaded-memory-allocation"></a>
 <h2 id="memory-allocation-apis">Memory Allocation APIs</h2>
-<p>Python's memory management C API provides functions in three different
-<a href="../c-api/memory.html#allocator-domains">allocation domains</a>: "raw", "mem", and "object".
+<p>Python’s memory management C API provides functions in three different
+<a href="../c-api/memory.html#allocator-domains-1">allocation domains</a>: “raw”, “mem”, and “object”.
 For thread-safety, the free-threaded build requires that only Python objects
 are allocated using the object domain, and that all Python objects are
 allocated using that domain.  This differs from the prior Python versions,
@@ -529,7 +528,7 @@ GIL, such as:</p>
 </li>
 </ul>
 <p>These functions should still be used in the free-threaded build to manage
-thread state even when the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> is disabled.  For example, if you
+thread state even when the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> is disabled.  For example, if you
 create a thread outside of Python, you must call <a class="reference internal" href="../c-api/init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a>
 before calling into the Python API to ensure that the thread has a valid
 Python thread state.</p>
@@ -553,9 +552,9 @@ to thread local storage. C11 and C++11 provide the <code>thread_local</code> or
 </li>
 </ul>
 <h2 id="critical-sections">Critical Sections</h2>
-<a id="critical-sections"></a>
-<p>In the free-threaded build, CPython provides a mechanism called "critical
-sections" to protect data that would otherwise be protected by the GIL.
+<a id="critical-sections-1"></a>
+<p>In the free-threaded build, CPython provides a mechanism called “critical
+sections” to protect data that would otherwise be protected by the GIL.
 While extension authors may not interact with the internal critical section
 implementation directly, understanding their behavior is crucial when using
 certain C API functions or managing shared state in the free-threaded build.</p>
@@ -609,8 +608,8 @@ blocking call. The key differences are:</p>
 <ul>
 <li><p>Critical sections operate on a per-object basis rather than globally</p>
 </li>
-<li><p>Critical sections follow a stack discipline within each thread (the "begin" and
-"end" macros enforce this since they must be paired and within the same scope)</p>
+<li><p>Critical sections follow a stack discipline within each thread (the “begin” and
+“end” macros enforce this since they must be paired and within the same scope)</p>
 </li>
 <li><p>Critical sections automatically release and reacquire locks around potential
 blocking operations</p>
@@ -619,7 +618,7 @@ blocking operations</p>
 <h3 id="deadlock-avoidance">Deadlock Avoidance</h3>
 <p>Critical sections help avoid deadlocks in two ways:</p>
 <ol class="arabic period">
-<li><p>If a thread tries to acquire a lock that's already held by another thread,
+<li><p>If a thread tries to acquire a lock that’s already held by another thread,
 it first suspends all of its active critical sections, temporarily releasing
 their locks</p>
 </li>
@@ -645,7 +644,7 @@ state of the data after operations that might block.</p>
 </li>
 <li><p>Because locks can be temporarily released (suspended), entering a critical
 section does not guarantee exclusive access to the protected resource
-throughout the section's duration. If code within a critical section calls
+throughout the section’s duration. If code within a critical section calls
 another function that blocks (e.g., acquires another lock, performs blocking
 I/O), all locks held by the thread via critical sections will be released.
 This is similar to how the GIL can be released during blocking calls.</p>
@@ -655,15 +654,15 @@ critical section are guaranteed to be held at any given time. Locks for
 outer, nested critical sections might have been suspended.</p>
 </li>
 <li><p>You can lock at most two objects simultaneously with these APIs. If you need
-to lock more objects, you'll need to restructure your code.</p>
+to lock more objects, you’ll need to restructure your code.</p>
 </li>
 <li><p>While critical sections will not deadlock if you attempt to lock the same
 object twice, they are less efficient than purpose-built reentrant locks for
 this use case.</p>
 </li>
 <li><p>When using <a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_CRITICAL_SECTION2"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION2</code></a>, the order of the objects
-doesn't affect correctness (the implementation handles deadlock avoidance),
-but it's good practice to always lock objects in a consistent order.</p>
+doesn’t affect correctness (the implementation handles deadlock avoidance),
+but it’s good practice to always lock objects in a consistent order.</p>
 </li>
 <li><p>Remember that the critical section macros are primarily for protecting access
 to <em>Python objects</em> that might be involved in internal CPython operations

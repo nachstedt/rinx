@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -231,7 +231,7 @@
       
       <a id="init-config"></a>
 <h1 id="python-initialization-configuration">Python Initialization Configuration</h1>
-<a id="pyinitconfig_api"></a>
+<a id="pyinitconfig-api"></a>
 <h2 id="pyinitconfig-c-api">PyInitConfig C API</h2>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -242,7 +242,7 @@ program.</p>
 <p>See also <a href="init.html#initialization">Initialization, Finalization, and Threads</a>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0741/"><strong>PEP 741</strong></a> "Python Configuration C API".</p>
+<p><span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0741/"><strong>PEP 741</strong></a> “Python Configuration C API”.</p>
 </div>
 <h3 id="example">Example</h3>
 <p>Example of customized Python always running with the <a href="../library/devmode.html#devmode">Python Development
@@ -322,7 +322,7 @@ Mode</a> enabled; return <code>-1</code> on error:</p>
 <p>If <em>config</em> has an exit code, format the exit code as an error
 message.</p>
 <p>The error message remains valid until another <code>PyInitConfig</code>
-function is called with <em>config</em>. The caller doesn't have to free the
+function is called with <em>config</em>. The caller doesn’t have to free the
 error message.</p>
 </dd>
 </dl>
@@ -374,7 +374,7 @@ encoded string.</p>
 </ul>
 <p><em>*value</em> can be set to <code>NULL</code> if the option is an optional string and the
 option is unset.</p>
-<p>On success, the string must be released with <code>free(value)</code> if it's not
+<p>On success, the string must be released with <code>free(value)</code> if it’s not
 <code>NULL</code>.</p>
 </dd>
 </dl>
@@ -403,7 +403,7 @@ null-terminated UTF-8 encoded strings.</p>
 UTF-8 encoded string. See <a href="init_config.html#pyinitconfig-opts">Configuration Options</a>.</p>
 <p>Some configuration options have side effects on other options. This logic is
 only implemented when <code>Py_InitializeFromInitConfig()</code> is called, not by the
-"Set" functions below. For example, setting <code>dev_mode</code> to <code>1</code> does not set
+“Set” functions below. For example, setting <code>dev_mode</code> to <code>1</code> does not set
 <code>faulthandler</code> to <code>1</code>.</p>
 <dl class="c function">
   <dt id="c:function:PyInitConfig_SetInt"><code class="sig-name">int PyInitConfig_SetInt(PyInitConfig *config, const char *name, int64_t value)</code></dt>
@@ -1192,7 +1192,7 @@ exit.</p>
 </li>
 </ul>
 <h2 id="runtime-python-configuration-api">Runtime Python configuration API</h2>
-<p>At runtime, it's possible to get and set configuration options using
+<p>At runtime, it’s possible to get and set configuration options using
 <a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get</code></a> and  <a class="reference internal" href="init_config.html#c:function:PyConfig_Set"><code class="xref c function docutils literal">PyConfig_Set</code></a> functions.</p>
 <p>The configuration option <em>name</em> parameter must be a non-NULL null-terminated
 UTF-8 encoded string. See <a href="init_config.html#pyinitconfig-opts">Configuration Options</a>.</p>
@@ -1281,7 +1281,7 @@ be called before Python initialization nor after Python finalization.</p>
 </div>
 </dd>
 </dl>
-<a id="pyconfig_api"></a>
+<a id="pyconfig-api"></a>
 <h2 id="pyconfig-c-api">PyConfig C API</h2>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -1307,7 +1307,7 @@ program.</p>
 <p>See also <a href="init.html#initialization">Initialization, Finalization, and Threads</a>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0587/"><strong>PEP 587</strong></a> "Python Initialization Configuration".</p>
+<p><span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0587/"><strong>PEP 587</strong></a> “Python Initialization Configuration”.</p>
 </div>
 <h3 id="example-1">Example</h3>
 <p>Example of customized Python always running in isolated mode:</p>
@@ -1495,7 +1495,7 @@ whereas functions to create a status set <code>func</code> to <code>NULL</code>.
   <dt id="c:member:PyPreConfig.allocator"><code class="sig-name">int allocator</code></dt>
   <dd><p>Name of the Python memory allocators:</p>
 <ul>
-<li><p><code>PYMEM_ALLOCATOR_NOT_SET</code> (<code>0</code>): don't change memory allocators
+<li><p><code>PYMEM_ALLOCATOR_NOT_SET</code> (<code>0</code>): don’t change memory allocators
 (use defaults).</p>
 </li>
 <li><p><code>PYMEM_ALLOCATOR_DEFAULT</code> (<code>1</code>): <a href="memory.html#default-memory-allocators">default memory allocators</a>.</p>
@@ -1523,7 +1523,7 @@ malloc replacement with <a href="memory.html#pymem-debug-hooks">debug hooks</a>.
 <p><code>PYMEM_ALLOCATOR_PYMALLOC</code> and <code>PYMEM_ALLOCATOR_PYMALLOC_DEBUG</code> are
 not supported if Python is <a class="reference internal" href="../using/configure.html#std:cmdoption:--without-pymalloc"><code class="xref std cmdoption docutils literal">configured using --without-pymalloc</code></a>.</p>
 <p><code>PYMEM_ALLOCATOR_MIMALLOC</code> and <code>PYMEM_ALLOCATOR_MIMALLOC_DEBUG</code> are
-not supported if Python is <a class="reference internal" href="../using/configure.html#std:cmdoption:--without-mimalloc"><code class="xref std cmdoption docutils literal">configured using --without-mimalloc</code></a> or if the underlying atomic support isn't
+not supported if Python is <a class="reference internal" href="../using/configure.html#std:cmdoption:--without-mimalloc"><code class="xref std cmdoption docutils literal">configured using --without-mimalloc</code></a> or if the underlying atomic support isn’t
 available.</p>
 <p>See <a href="memory.html#memory">Memory Management</a>.</p>
 <p>Default: <code>PYMEM_ALLOCATOR_NOT_SET</code>.</p>
@@ -1794,9 +1794,9 @@ exit) using <code>PyStatus_Exception()</code> and <code>Py_ExitStatusException()
   <dd><span id="index-0"></span>
 <p>Set <a class="reference internal" href="../library/sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> command line arguments based on
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a>.  These parameters are similar to those passed
-to the program's <a href="#" class="broken-link"><code class="xref c function docutils literal">main</code></a> function with the difference that the
+to the program’s <a href="#" class="broken-link"><code class="xref c function docutils literal">main</code></a> function with the difference that the
 first entry should refer to the script file to be executed rather than
-the executable hosting the Python interpreter.  If there isn't a script
+the executable hosting the Python interpreter.  If there isn’t a script
 that will be run, the first entry in <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> can be an
 empty string.</p>
 <p>Set <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">parse_argv</code></a> to <code>1</code> to parse
@@ -1817,8 +1817,8 @@ ensure that <a class="reference internal" href="../library/sys.html#py:data:sys.
 <li><p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv[0]</code></a> is equal to <code>L"-m"</code>
 (<code>python -m module</code>), prepend the current working directory.</p>
 </li>
-<li><p>If running a script (<code>python script.py</code>), prepend the script's
-directory.  If it's a symbolic link, resolve symbolic links.</p>
+<li><p>If running a script (<code>python script.py</code>), prepend the script’s
+directory.  If it’s a symbolic link, resolve symbolic links.</p>
 </li>
 <li><p>Otherwise (<code>python -c code</code> and <code>python</code>), prepend an empty string,
 which means the current working directory.</p>
@@ -1909,16 +1909,16 @@ value of the <a class="reference internal" href="../using/cmdline.html#std:cmdop
 <p>Valid values:</p>
 <ul>
 <li><p><code>L"always"</code>: Hash the source file for invalidation regardless of
-value of the 'check_source' flag.</p>
+value of the ‘check_source’ flag.</p>
 </li>
 <li><p><code>L"never"</code>: Assume that hash-based pycs always are valid.</p>
 </li>
-<li><p><code>L"default"</code>: The 'check_source' flag in hash-based pycs
+<li><p><code>L"default"</code>: The ‘check_source’ flag in hash-based pycs
 determines invalidation.</p>
 </li>
 </ul>
 <p>Default: <code>L"default"</code>.</p>
-<p>See also <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0552/"><strong>PEP 552</strong></a> "Deterministic pycs".</p>
+<p>See also <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0552/"><strong>PEP 552</strong></a> “Deterministic pycs”.</p>
 </dd>
 </dl>
 <dl class="c member">
@@ -2063,7 +2063,7 @@ mode.</p>
 </dl>
 <dl class="c member">
   <dt id="c:member:PyConfig.home"><code class="sig-name">wchar_t* home</code></dt>
-  <dd><p>Set the default Python "home" directory, that is, the location of the
+  <dd><p>Set the default Python “home” directory, that is, the location of the
 standard Python libraries (see :envvar:`PYTHONHOME`).</p>
 <p>Set by the :envvar:`PYTHONHOME` environment variable.</p>
 <p>Default: <code>NULL</code>.</p>
@@ -2113,7 +2113,7 @@ be a terminal.</p>
 </dl>
 <dl class="c member">
   <dt id="c:member:PyConfig.int_max_str_digits"><code class="sig-name">int int_max_str_digits</code></dt>
-  <dd><p>Configures the <a href="../library/stdtypes.html#int_max_str_digits">integer string conversion length limitation</a>.  An initial value of <code>-1</code> means the value will
+  <dd><p>Configures the <a href="../library/stdtypes.html#int-max-str-digits">integer string conversion length limitation</a>.  An initial value of <code>-1</code> means the value will
 be taken from the command line or environment or otherwise default to
 4300 (<a href="#" class="broken-link"><code class="xref py data docutils literal">sys.int_info.default_max_str_digits</code></a>).  A value of <code>0</code>
 disables the limitation.  Values greater than zero but less than 640
@@ -2146,17 +2146,17 @@ flag or the :envvar:`PYTHON_CPU_COUNT` environment variable.</p>
   <dd><p>If greater than <code>0</code>, enable isolated mode:</p>
 <ul>
 <li><p>Set <a class="reference internal" href="init_config.html#c:member:PyConfig.safe_path"><code class="xref c member docutils literal">safe_path</code></a> to <code>1</code>:
-don't prepend a potentially unsafe path to <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> at Python
-startup, such as the current directory, the script's directory or an
+don’t prepend a potentially unsafe path to <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> at Python
+startup, such as the current directory, the script’s directory or an
 empty string.</p>
 </li>
 <li><p>Set <a class="reference internal" href="init_config.html#c:member:PyConfig.use_environment"><code class="xref c member docutils literal">use_environment</code></a> to <code>0</code>: ignore <code>PYTHON</code>
 environment variables.</p>
 </li>
-<li><p>Set <a class="reference internal" href="init_config.html#c:member:PyConfig.user_site_directory"><code class="xref c member docutils literal">user_site_directory</code></a> to <code>0</code>: don't add the user
+<li><p>Set <a class="reference internal" href="init_config.html#c:member:PyConfig.user_site_directory"><code class="xref c member docutils literal">user_site_directory</code></a> to <code>0</code>: don’t add the user
 site directory to <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 </li>
-<li><p>Python REPL doesn't import <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> nor enable default readline
+<li><p>Python REPL doesn’t import <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> nor enable default readline
 configuration on interactive prompts.</p>
 </li>
 </ul>
@@ -2353,7 +2353,7 @@ The command-line option takes precedence.</p>
 </dl>
 <dl class="c member">
   <dt id="c:member:PyConfig.quiet"><code class="sig-name">int quiet</code></dt>
-  <dd><p>Quiet mode. If greater than <code>0</code>, don't display the copyright and version at
+  <dd><p>Quiet mode. If greater than <code>0</code>, don’t display the copyright and version at
 Python startup in interactive mode.</p>
 <p>Incremented by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-q"><code class="xref std cmdoption docutils literal">-q</code></a> command line option.</p>
 <p>Default: <code>0</code>.</p>
@@ -2451,7 +2451,7 @@ non-empty.</p>
 <li><p>On Windows: use <code>"surrogateescape"</code>.</p>
 </li>
 <li><p><code>"surrogateescape"</code> if <a class="reference internal" href="init_config.html#c:member:PyPreConfig.utf8_mode"><code class="xref c member docutils literal">PyPreConfig.utf8_mode</code></a> is non-zero,
-or if the LC_CTYPE locale is "C" or "POSIX".</p>
+or if the LC_CTYPE locale is “C” or “POSIX”.</p>
 </li>
 <li><p><code>"strict"</code> otherwise.</p>
 </li>
@@ -2481,7 +2481,7 @@ the :envvar:`PYTHON_PERF_JIT_SUPPORT` environment variable.</p>
 <p>Default: <code>-1</code>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>See <a href="../howto/perf_profiling.html#perf_profiling">Python support for the Linux perf profiler</a> for more information.</p>
+<p>See <a href="../howto/perf_profiling.html#perf-profiling">Python support for the Linux perf profiler</a> for more information.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -2510,7 +2510,7 @@ the :envvar:`PYTHON_PERF_JIT_SUPPORT` environment variable.</p>
   <dd><p>If non-zero, <code>stdout</code> and <code>stderr</code> will be redirected to the system
 log.</p>
 <p>Only available on macOS 10.12 and later, and on iOS.</p>
-<p>Default: <code>0</code> (don't use the system log) on macOS; <code>1</code> on iOS (use the
+<p>Default: <code>0</code> (don’t use the system log) on macOS; <code>1</code> on iOS (use the
 system log).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -2556,7 +2556,7 @@ warning options. Multiple options can be specified, separated by commas
 </dl>
 <dl class="c member">
   <dt id="c:member:PyConfig.write_bytecode"><code class="sig-name">int write_bytecode</code></dt>
-  <dd><p>If equal to <code>0</code>, Python won't try to write <code>.pyc</code> files on the import of
+  <dd><p>If equal to <code>0</code>, Python won’t try to write <code>.pyc</code> files on the import of
 source modules.</p>
 <p>Set to <code>0</code> by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-B"><code class="xref std cmdoption docutils literal">-B</code></a> command line option and the
 :envvar:`PYTHONDONTWRITEBYTECODE` environment variable.</p>
@@ -2738,7 +2738,7 @@ and <a href="../library/os.html#utf8-mode">Python UTF-8 Mode</a>
 <li><p><code>__PYVENV_LAUNCHER__</code> environment variable</p>
 </li>
 <li><p>(Windows only) Application paths in the registry under
-"SoftwarePythonPythonCoreX.YPythonPath" of HKEY_CURRENT_USER and
+“SoftwarePythonPythonCoreX.YPythonPath” of HKEY_CURRENT_USER and
 HKEY_LOCAL_MACHINE (where X.Y is the Python version).</p>
 </li>
 </ul>
@@ -2763,7 +2763,7 @@ HKEY_LOCAL_MACHINE (where X.Y is the Python version).</p>
 </ul>
 </li>
 </ul>
-<p>If at least one "output field" is not set, Python calculates the path
+<p>If at least one “output field” is not set, Python calculates the path
 configuration to fill unset fields. If
 <a class="reference internal" href="init_config.html#c:member:PyConfig.module_search_paths_set"><code class="xref c member docutils literal">module_search_paths_set</code></a> is equal to <code>0</code>,
 <a class="reference internal" href="init_config.html#c:member:PyConfig.module_search_paths"><code class="xref c member docutils literal">module_search_paths</code></a> is overridden and
@@ -2800,8 +2800,8 @@ filename to <a class="reference internal" href="../library/sys.html#py:data:sys.
 </ul>
 <p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.site_import"><code class="xref c member docutils literal">site_import</code></a> is non-zero, <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> can be
 modified by the <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module. If
-<a class="reference internal" href="init_config.html#c:member:PyConfig.user_site_directory"><code class="xref c member docutils literal">user_site_directory</code></a> is non-zero and the user's
-site-package directory exists, the <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module appends the user's
+<a class="reference internal" href="init_config.html#c:member:PyConfig.user_site_directory"><code class="xref c member docutils literal">user_site_directory</code></a> is non-zero and the user’s
+site-package directory exists, the <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module appends the user’s
 site-package directory to <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 <p>The following configuration files are used by the path configuration:</p>
 <ul>

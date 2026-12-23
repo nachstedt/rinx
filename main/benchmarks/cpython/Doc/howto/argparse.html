@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -649,7 +649,7 @@ recommended command-line parsing module in the Python standard library.</p>
 to command-line parameter processing: the lower level <a class="reference internal" href="../library/optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a>
 module (which may require more code to configure for a given application,
 but also allows an application to request behaviors that <code>argparse</code>
-doesn't support), and the very low level <a class="reference internal" href="../library/getopt.html#py:module:getopt" title="getopt: Portable parser for command line options; support both short and long option names."><code class="xref py module docutils literal">getopt</code></a> (which specifically
+doesn’t support), and the very low level <a class="reference internal" href="../library/getopt.html#py:module:getopt" title="getopt: Portable parser for command line options; support both short and long option names."><code class="xref py module docutils literal">getopt</code></a> (which specifically
 serves as an equivalent to the <code class="xref c function docutils literal">getopt</code> family of functions
 available to C programmers).
 While neither of those modules is covered directly in this guide, many of
@@ -657,7 +657,7 @@ the core concepts in <code>argparse</code> first originated in <code>optparse</c
 some aspects of this tutorial will also be relevant to <code>optparse</code> users.</p>
 </div>
 <h2 id="concepts">Concepts</h2>
-<p>Let's show the sort of functionality that we are going to explore in this
+<p>Let’s show the sort of functionality that we are going to explore in this
 introductory tutorial by making use of the :command:`ls` command:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
@@ -685,7 +685,7 @@ to displaying the contents of the current directory.</p>
 </li>
 <li><p>If we want beyond what it provides by default, we tell it a bit more. In
 this case, we want it to display a different directory, <code>pypy</code>.
-What we did is specify what is known as a positional argument. It's named so
+What we did is specify what is known as a positional argument. It’s named so
 because the program should know what to do with the value, solely based on
 where it appears on the command line. This concept is more relevant
 to a command like :command:`cp`, whose most basic usage is <code>cp SRC DEST</code>.
@@ -696,7 +696,7 @@ position is <em>where you want it copied to</em>.</p>
 we display more info for each file instead of just showing the file names.
 The <code>-l</code> in that case is known as an optional argument.</p>
 </li>
-<li><p>That's a snippet of the help text. It's very useful in that you can
+<li><p>That’s a snippet of the help text. It’s very useful in that you can
 come across a program you have never used before, and can figure out
 how it works simply by reading its help text.</p>
 </li>
@@ -762,18 +762,18 @@ options:
 $ python prog.py foo
 foo</pre></div>
 </div>
-<p>Here is what's happening:</p>
+<p>Here is what’s happening:</p>
 <ul>
-<li><p>We've added the <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.add_argument"><code class="xref py method docutils literal">add_argument</code></a> method, which is what we use to specify
+<li><p>We’ve added the <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.add_argument"><code class="xref py method docutils literal">add_argument</code></a> method, which is what we use to specify
 which command-line options the program is willing to accept. In this case,
-I've named it <code>echo</code> so that it's in line with its function.</p>
+I’ve named it <code>echo</code> so that it’s in line with its function.</p>
 </li>
 <li><p>Calling our program now requires us to specify an option.</p>
 </li>
 <li><p>The <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> method actually returns some data from the
 options specified, in this case, <code>echo</code>.</p>
 </li>
-<li><p>The variable is some form of 'magic' that <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> performs for free
+<li><p>The variable is some form of ‘magic’ that <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> performs for free
 (i.e. no need to specify which variable that value is stored in).
 You will also notice that its name matches the string argument given
 to the method, <code>echo</code>.</p>
@@ -781,8 +781,8 @@ to the method, <code>echo</code>.</p>
 </ul>
 <p>Note however that, although the help display looks nice and all, it currently
 is not as helpful as it can be. For example we see that we got <code>echo</code> as a
-positional argument, but we don't know what it does, other than by guessing or
-by reading the source code. So, let's make it a bit more useful:</p>
+positional argument, but we don’t know what it does, other than by guessing or
+by reading the source code. So, let’s make it a bit more useful:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ArgumentParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -817,8 +817,8 @@ Traceback (most recent call last):
     print(args.square**2)
 TypeError: unsupported operand type(s) for ** or pow(): 'str' and 'int'</pre></div>
 </div>
-<p>That didn't go so well. That's because <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> treats the options we
-give it as strings, unless we tell it otherwise. So, let's tell
+<p>That didn’t go so well. That’s because <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> treats the options we
+give it as strings, unless we tell it otherwise. So, let’s tell
 <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> to treat that input as an integer:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
@@ -871,7 +871,7 @@ prog.py: error: argument --verbosity: expected one argument</pre></div>
 specified and display nothing when not.</p>
 </li>
 <li><p>To show that the option is actually optional, there is no error when running
-the program without it. Note that by default, if an optional argument isn't
+the program without it. Note that by default, if an optional argument isn’t
 used, the relevant variable, in this case <code>args.verbosity</code>, is
 given <code>None</code> as a value, which is the reason it fails the truth
 test of the :keyword:`if` statement.</p>
@@ -884,7 +884,7 @@ any value.</p>
 </ul>
 <p>The above example accepts arbitrary integer values for <code>--verbosity</code>, but for
 our simple program, only two values are actually useful, <code>True</code> or <code>False</code>.
-Let's modify the code accordingly:</p>
+Let’s modify the code accordingly:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ArgumentParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -925,8 +925,8 @@ actually are.</p>
 </ul>
 <h3 id="short-options">Short options</h3>
 <p>If you are familiar with command line usage,
-you will notice that I haven't yet touched on the topic of short
-versions of the options. It's quite simple:</p>
+you will notice that I haven’t yet touched on the topic of short
+versions of the options. It’s quite simple:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ArgumentParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -977,7 +977,7 @@ $ python prog.py --verbose 4
 the square of 4 equals 16</pre></div>
 </div>
 <ul>
-<li><p>We've brought back a positional argument, hence the complaint.</p>
+<li><p>We’ve brought back a positional argument, hence the complaint.</p>
 </li>
 <li><p>Note that the order does not matter.</p>
 </li>
@@ -1015,7 +1015,7 @@ $ python prog.py 4 -v 3
 16</pre></div>
 </div>
 <p>These all look good except the last one, which exposes a bug in our program.
-Let's fix it by restricting the values the <code>--verbosity</code> option can accept:</p>
+Let’s fix it by restricting the values the <code>--verbosity</code> option can accept:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ArgumentParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1050,7 +1050,7 @@ options:
 </div>
 <p>Note that the change also reflects both in the error message as well as the
 help string.</p>
-<p>Now, let's use a different approach of playing with verbosity, which is pretty
+<p>Now, let’s use a different approach of playing with verbosity, which is pretty
 common. It also matches the way the CPython executable handles its own
 verbosity argument (check the output of <code>python --help</code>):</p>
 <div class="highlight hl-code"><pre>
@@ -1068,7 +1068,7 @@ verbosity argument (check the output of <code>python --help</code>):</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">square</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python">^2 == </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">answer</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">answer</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>We have introduced another action, "count",
+<p>We have introduced another action, “count”,
 to count the number of occurrences of specific options.</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
@@ -1096,28 +1096,28 @@ $ python prog.py 4 -vvv
 16</pre></div>
 </div>
 <ul>
-<li><p>Yes, it's now more of a flag (similar to <code>action="store_true"</code>) in the
+<li><p>Yes, it’s now more of a flag (similar to <code>action="store_true"</code>) in the
 previous version of our script. That should explain the complaint.</p>
 </li>
-<li><p>It also behaves similar to "store_true" action.</p>
+<li><p>It also behaves similar to “store_true” action.</p>
 </li>
-<li><p>Now here's a demonstration of what the "count" action gives. You've probably
+<li><p>Now here’s a demonstration of what the “count” action gives. You’ve probably
 seen this sort of usage before.</p>
 </li>
-<li><p>And if you don't specify the <code>-v</code> flag, that flag is considered to have
+<li><p>And if you don’t specify the <code>-v</code> flag, that flag is considered to have
 <code>None</code> value.</p>
 </li>
 <li><p>As should be expected, specifying the long form of the flag, we should get
 the same output.</p>
 </li>
-<li><p>Sadly, our help output isn't very informative on the new ability our script
+<li><p>Sadly, our help output isn’t very informative on the new ability our script
 has acquired, but that can always be fixed by improving the documentation for
 our script (e.g. via the <code>help</code> keyword argument).</p>
 </li>
 <li><p>That last output exposes a bug in our program.</p>
 </li>
 </ul>
-<p>Let's fix:</p>
+<p>Let’s fix:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ArgumentParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1156,7 +1156,7 @@ That is, we want any value &gt;= 2 to be as verbose as possible.</p>
 <li><p>Third output not so good.</p>
 </li>
 </ul>
-<p>Let's fix that bug:</p>
+<p>Let’s fix that bug:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ArgumentParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1172,10 +1172,10 @@ That is, we want any value &gt;= 2 to be as verbose as possible.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">square</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python">^2 == </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">answer</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">answer</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>We've just introduced yet another keyword, <code>default</code>.
-We've set it to <code>0</code> in order to make it comparable to the other int values.
+<p>We’ve just introduced yet another keyword, <code>default</code>.
+We’ve set it to <code>0</code> in order to make it comparable to the other int values.
 Remember that by default,
-if an optional argument isn't specified,
+if an optional argument isn’t specified,
 it gets the <code>None</code> value, and that cannot be compared to an int value
 (hence the <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception).</p>
 <p>And:</p>
@@ -1184,10 +1184,10 @@ it gets the <code>None</code> value, and that cannot be compared to an int value
 $ python prog.py 4
 16</pre></div>
 </div>
-<p>You can go quite far just with what we've learned so far,
+<p>You can go quite far just with what we’ve learned so far,
 and we have only scratched the surface.
 The <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> module is very powerful,
-and we'll explore a bit more of it before we end this tutorial.</p>
+and we’ll explore a bit more of it before we end this tutorial.</p>
 <h2 id="getting-a-little-more-advanced">Getting a little more advanced</h2>
 <p>What if we wanted to expand our tiny program to perform other powers,
 not just squares:</p>
@@ -1224,7 +1224,7 @@ options:
 $ python prog.py 4 2 -v
 4^2 == 16</pre></div>
 </div>
-<p>Notice that so far we've been using verbosity level to <em>change</em> the text
+<p>Notice that so far we’ve been using verbosity level to <em>change</em> the text
 that gets displayed. The following example instead uses verbosity level
 to display <em>more</em> text instead:</p>
 <div class="highlight hl-code"><pre>
@@ -1278,11 +1278,11 @@ everything after that is a positional argument:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Namespace</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">args</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">2<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">3<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">n</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="conflicting-options">Conflicting options</h3>
 <p>So far, we have been working with two methods of an
-<a class="reference internal" href="../library/argparse.html#py:class:argparse.ArgumentParser"><code class="xref py class docutils literal">argparse.ArgumentParser</code></a> instance. Let's introduce a third one,
+<a class="reference internal" href="../library/argparse.html#py:class:argparse.ArgumentParser"><code class="xref py class docutils literal">argparse.ArgumentParser</code></a> instance. Let’s introduce a third one,
 <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.add_mutually_exclusive_group"><code class="xref py method docutils literal">add_mutually_exclusive_group</code></a>. It allows for us to specify options that
-conflict with each other. Let's also change the rest of the program so that
+conflict with each other. Let’s also change the rest of the program so that
 the new functionality makes more sense:
-we'll introduce the <code>--quiet</code> option,
+we’ll introduce the <code>--quiet</code> option,
 which will be the opposite of the <code>--verbose</code> one:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
@@ -1302,8 +1302,8 @@ which will be the opposite of the <code>--verbose</code> one:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">x</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"> to the power </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">y</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"> equals </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">answer</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">x</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python">^</span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">y</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"> == </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">answer</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Our program is now simpler, and we've lost some functionality for the sake of
-demonstration. Anyways, here's the output:</p>
+<p>Our program is now simpler, and we’ve lost some functionality for the sake of
+demonstration. Anyways, here’s the output:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
 $ python prog.py 4 2
@@ -1319,11 +1319,11 @@ $ python prog.py 4 2 -v --quiet
 usage: prog.py [-h] [-v | -q] x y
 prog.py: error: argument -q/--quiet: not allowed with argument -v/--verbose</pre></div>
 </div>
-<p>That should be easy to follow. I've added that last output so you can see the
+<p>That should be easy to follow. I’ve added that last output so you can see the
 sort of flexibility you get, i.e. mixing long form options with short form
 ones.</p>
 <p>Before we conclude, you probably want to tell your users the main purpose of
-your program, just in case they don't know:</p>
+your program, just in case they don’t know:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>
 <span class="hl-source hl-python"></span>
@@ -1406,14 +1406,14 @@ translated messages.</p>
 <p>To translate your own strings in the <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> output, use <a class="reference internal" href="../library/gettext.html#py:module:gettext" title="gettext: Multilingual internationalization services."><code class="xref py module docutils literal">gettext</code></a>.</p>
 <h2 id="custom-type-converters">Custom type converters</h2>
 <p>The <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> module allows you to specify custom type converters for
-your command-line arguments. This allows you to modify user input before it's
+your command-line arguments. This allows you to modify user input before it’s
 stored in the <a class="reference internal" href="../library/argparse.html#py:class:argparse.Namespace"><code class="xref py class docutils literal">argparse.Namespace</code></a>. This can be useful when you need to
 pre-process the input before it is used in your program.</p>
 <p>When using a custom type converter, you can use any callable that takes a
 single string argument (the argument value) and returns the converted value.
 However, if you need to handle more complex scenarios, you can use a custom
 action class with the <strong>action</strong> parameter instead.</p>
-<p>For example, let's say you want to handle arguments with different prefixes and
+<p>For example, let’s say you want to handle arguments with different prefixes and
 process them accordingly:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span></span></span>

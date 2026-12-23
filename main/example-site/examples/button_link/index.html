@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -263,6 +268,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -356,7 +366,7 @@
       
       <a id="button-link-index"></a>
 <h1 id="button-link-directives">Button Link Directives</h1>
-<p><code>.. button-link::</code> is sphinx-design's button-shaped external link: a link
+<p><code>.. button-link::</code> is sphinx-design’s button-shaped external link: a link
 drawn as a button, whose argument is the URL and whose content is the label.
 Like <code>.. dropdown::</code> and <code>.. grid::</code> it is not part of docutils or Sphinx,
 and like them it is simply always available — this build has no
@@ -398,14 +408,14 @@ a whole paragraph does not:</p>
   </li>
 </ul>
 <h2 id="basics">Basics</h2>
-<p>"Basics" shows the label, and what a button with no content at all renders as
+<p>“Basics” shows the label, and what a button with no content at all renders as
 — the URL becomes its own label, so a bare one-line directive is still a
 usable button:</p>
 <p>
 <a class="sd-sphinx-override sd-btn sd-text-wrap" href="https://docutils.sourceforge.io/"><span>https://docutils.sourceforge.io/</span></a>
 </p>
 <h2 id="colours">Colours</h2>
-<p>"Colours" paints the button with each of the eleven <code>:color:</code> values, filled
+<p>“Colours” paints the button with each of the eleven <code>:color:</code> values, filled
 and as <code>:outline:</code>. One of each:</p>
 <p>
 <a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success" href="https://example.com/filled"><span><code>:color: success</code></span></a>
@@ -414,16 +424,16 @@ and as <code>:outline:</code>. One of each:</p>
 <a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-success" href="https://example.com/outlined"><span><code>:color: success</code> with <code>:outline:</code></span></a>
 </p>
 <h2 id="layout">Layout</h2>
-<p>"Layout" shows <code>:align:</code>, <code>:expand:</code>, <code>:shadow:</code>, <code>:tooltip:</code>,
+<p>“Layout” shows <code>:align:</code>, <code>:expand:</code>, <code>:shadow:</code>, <code>:tooltip:</code>,
 <code>:click-parent:</code> and <code>:class:</code>. <code>:align:</code> lands on the paragraph holding
 the button rather than on the button itself:</p>
 <p class="sd-text-center">
 <a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-info" href="https://example.com/centered" title="The tooltip is the title attribute"><span>Centred, with a tooltip</span></a>
 </p>
 <h2 id="diagnostics">Diagnostics</h2>
-<p>"Diagnostics" writes every case this build refuses or narrows: a missing
+<p>“Diagnostics” writes every case this build refuses or narrows: a missing
 argument, an unreadable <code>:color:</code> or <code>:align:</code>, an <code>:outline:</code> with no
-colour to outline, sphinx-needs' <code>:ref-type:</code>, and a reference role inside a
+colour to outline, sphinx-needs’ <code>:ref-type:</code>, and a reference role inside a
 label. Every one of them is reported and none of them costs the button.</p>
 
       

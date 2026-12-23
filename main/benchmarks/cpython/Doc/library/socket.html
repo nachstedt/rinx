@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -404,7 +404,7 @@ system socket APIs.</p>
 </div>
 <span id="index-0"></span>
 <p>The Python interface is a straightforward transliteration of the Unix system
-call and library interface for sockets to Python's object-oriented style: the
+call and library interface for sockets to Python’s object-oriented style: the
 <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a> function returns a :dfn:`socket object` whose methods implement
 the various socket system calls.  Parameter types are somewhat higher-level than
 in the C interface: as with <a href="#" class="broken-link"><code class="xref py method docutils literal">read</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">write</code></a> operations on Python
@@ -431,7 +431,7 @@ created.  Socket addresses are represented as follows:</p>
 <li><p>The address of an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket bound to a file system node
 is represented as a string, using the file system encoding and the
 <code>'surrogateescape'</code> error handler (see <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0383/"><strong>PEP 383</strong></a>).  An address in
-Linux's abstract namespace is returned as a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> with
+Linux’s abstract namespace is returned as a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> with
 an initial null byte; note that sockets in this namespace can
 communicate with normal file system sockets, so programs intended to
 run on Linux may need to deal with both types of address.  A string or
@@ -448,7 +448,7 @@ encoding.</p>
 </div>
 </li>
 </ul>
-<a id="host_port"></a>
+<a id="host-port"></a>
 <ul>
 <li><p>A pair <code>(host, port)</code> is used for the <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> address family,
 where <em>host</em> is a string representing either a hostname in internet domain
@@ -784,7 +784,7 @@ defined in this module.</p>
 occurs on a socket which has had timeouts enabled via a prior call to
 <a class="reference internal" href="socket.html#py:method:socket.socket.settimeout"><code class="xref py method docutils literal">settimeout</code></a> (or implicitly through
 <a class="reference internal" href="socket.html#py:function:socket.setdefaulttimeout"><code class="xref py function docutils literal">setdefaulttimeout</code></a>).  The accompanying value is a string
-whose value is currently always "timed out".</p>
+whose value is currently always “timed out”.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>This class was made a subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
@@ -890,12 +890,9 @@ when available.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<dl>
-<dt><code>IP_RECVTOS</code> was added.</dt>
-<dd><p>Added <code>TCP_KEEPALIVE</code>. On MacOS this constant can be used in the same
+<p><code>IP_RECVTOS</code> was added.
+Added <code>TCP_KEEPALIVE</code>. On MacOS this constant can be used in the same
 way that <code>TCP_KEEPIDLE</code> is used on Linux.</p>
-</dd>
-</dl>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
@@ -1094,7 +1091,7 @@ also defined in the socket module.</p>
   <dt id="py:data:socket.SIO_KEEPALIVE_VALS"><code class="sig-name">SIO_KEEPALIVE_VALS</code></dt>
   <dt id="py:data:socket.SIO_LOOPBACK_FAST_PATH"><code class="sig-name">SIO_LOOPBACK_FAST_PATH</code></dt>
   <dt id="py:data:socket.RCVALL_*"><code class="sig-name">RCVALL_*</code></dt>
-  <dd><p>Constants for Windows' WSAIoctl(). The constants are used as arguments to the
+  <dd><p>Constants for Windows’ WSAIoctl(). The constants are used as arguments to the
 <a class="reference internal" href="socket.html#py:method:socket.socket.ioctl"><code class="xref py method docutils literal">ioctl</code></a> method of socket objects.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -1236,7 +1233,7 @@ Added <code class="xref py data docutils literal">HCI_DATA_DIR</code> on FreeBSD
 </dl>
 <dl class="py data">
   <dt id="py:data:socket.HCI_DEV_NONE"><code class="sig-name">HCI_DEV_NONE</code></dt>
-  <dd><p>The <code>device_id</code> value used to create an HCI socket that isn't specific
+  <dd><p>The <code>device_id</code> value used to create an HCI socket that isn’t specific
 to a single Bluetooth adapter.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1265,7 +1262,7 @@ to a single Bluetooth adapter.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:socket.AF_QIPCRTR"><code class="sig-name">AF_QIPCRTR</code></dt>
-  <dd><p>Constant for Qualcomm's IPC router protocol, used to communicate with
+  <dd><p>Constant for Qualcomm’s IPC router protocol, used to communicate with
 service providing remote processors.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1392,7 +1389,7 @@ of <a class="reference internal" href="socket.html#py:method:socket.socket.getpe
 <a class="reference internal" href="socket.html#py:function:socket.fromfd"><code class="xref py function docutils literal">socket.fromfd</code></a>, <em>fileno</em> will return the same socket and not a
 duplicate. This may help close a detached socket using
 <a class="reference internal" href="socket.html#py:method:socket.socket.close"><code class="xref py method docutils literal">socket.close</code></a>.</p>
-<p>The newly created socket is <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
+<p>The newly created socket is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: socket.__new__ self,family,type,protocol socket.socket</pre>
@@ -1444,7 +1441,7 @@ to the underlying system <code>socket()</code> call.  Therefore,</p>
 type, and protocol number.  Address family, socket type, and protocol number are
 as for the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a> function above. The default family is <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>
 if defined on the platform; otherwise, the default is <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a>.</p>
-<p>The newly created sockets are <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
+<p>The newly created sockets are <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>The returned socket objects now support the whole socket API, rather
@@ -1475,7 +1472,7 @@ supplied, the global default timeout setting returned by
 <a class="reference internal" href="socket.html#py:function:socket.getdefaulttimeout"><code class="xref py function docutils literal">getdefaulttimeout</code></a> is used.</p>
 <p>If supplied, <em>source_address</em> must be a 2-tuple <code>(host, port)</code> for the
 socket to bind to as its source address before connecting.  If host or port
-are '' or 0 respectively the OS default behavior will be used.</p>
+are ‘’ or 0 respectively the OS default behavior will be used.</p>
 <p>When a connection cannot be created, an exception is raised. By default,
 it is the exception from the last address in the list. If <em>all_errors</em>
 is <code>True</code>, it is an <a class="reference internal" href="exceptions.html#py:exception:ExceptionGroup"><code class="xref py exception docutils literal">ExceptionGroup</code></a> containing the errors of all
@@ -1539,7 +1536,7 @@ handle both IPv4 and IPv6 connections.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:socket.fromfd"><code class="sig-name">fromfd(fd, family, type, proto=0)</code></dt>
-  <dd><p>Duplicate the file descriptor <em>fd</em> (an integer as returned by a file object's
+  <dd><p>Duplicate the file descriptor <em>fd</em> (an integer as returned by a file object’s
 <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method) and build a socket object from the result.  Address
 family, socket type and protocol number are as for the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a> function
 above. The file descriptor should refer to a socket, but this is not checked —
@@ -1547,7 +1544,7 @@ subsequent operations on the object may fail if the file descriptor is invalid.
 This function is rarely needed, but can be used to get or set socket options on
 a socket passed to a program as standard input or output (such as a server
 started by the Unix inet daemon).  The socket is assumed to be in blocking mode.</p>
-<p>The newly created socket is <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
+<p>The newly created socket is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>The returned socket is now non-inheritable.</p>
@@ -1639,7 +1636,7 @@ this address is usable.</p>
 </div>
 <p>The following example fetches address information for a hypothetical TCP
 connection to <code>example.org</code> on port 80 (results may differ on your
-system if IPv6 isn't enabled):</p>
+system if IPv6 isn’t enabled):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getaddrinfo</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">example.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">80</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">proto</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">IPPROTO_TCP</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">AF_INET6</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">SOCK_STREAM</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span></span>
@@ -1688,7 +1685,7 @@ interface. <a class="reference internal" href="socket.html#py:function:socket.ge
 <dl class="py function">
   <dt id="py:function:socket.gethostbyname_ex"><code class="sig-name">gethostbyname_ex(hostname)</code></dt>
   <dd><p>Translate a host name to IPv4 address format, extended interface. Return a
-3-tuple <code>(hostname, aliaslist, ipaddrlist)</code> where <em>hostname</em> is the host's
+3-tuple <code>(hostname, aliaslist, ipaddrlist)</code> where <em>hostname</em> is the host’s
 primary host name, <em>aliaslist</em> is a (possibly
 empty) list of alternative host names for the same address, and <em>ipaddrlist</em> is
 a list of IPv4 addresses for the same interface on the same host (often but not
@@ -1713,7 +1710,7 @@ interpreter is currently executing.</p>
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: socket.gethostname "" socket.gethostname</pre>
 </div>
-<p>Note: <a class="reference internal" href="socket.html#py:function:socket.gethostname"><code class="xref py function docutils literal">gethostname</code></a> doesn't always return the fully qualified domain
+<p>Note: <a class="reference internal" href="socket.html#py:function:socket.gethostname"><code class="xref py function docutils literal">gethostname</code></a> doesn’t always return the fully qualified domain
 name; use <a class="reference internal" href="socket.html#py:function:socket.getfqdn"><code class="xref py function docutils literal">getfqdn</code></a> for that.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1763,7 +1760,7 @@ contains meaningful <em>scope_id</em>. Usually this happens for multicast addres
   <dt id="py:function:socket.getprotobyname"><code class="sig-name">getprotobyname(protocolname)</code></dt>
   <dd><p>Translate an internet protocol name (for example, <code>'icmp'</code>) to a constant
 suitable for passing as the (optional) third argument to the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a>
-function.  This is usually only needed for sockets opened in "raw" mode
+function.  This is usually only needed for sockets opened in “raw” mode
 (<a class="reference internal" href="socket.html#py:data:socket.SOCK_RAW"><code class="xref py data docutils literal">SOCK_RAW</code></a>); for the normal socket modes, the correct protocol is chosen
 automatically if the protocol is omitted or zero.</p>
 <div class="directive-error">
@@ -1843,7 +1840,7 @@ integer.</p>
 <dl class="py function">
   <dt id="py:function:socket.inet_aton"><code class="sig-name">inet_aton(ip_string)</code></dt>
   <dd><p>Convert an IPv4 address from dotted-quad string format (for example,
-'123.45.67.89') to 32-bit packed binary format, as a bytes object four characters in
+‘123.45.67.89’) to 32-bit packed binary format, as a bytes object four characters in
 length.  This is useful when conversing with a program that uses the standard C
 library and needs objects of type <a href="#" class="broken-link"><code class="xref c struct docutils literal">in_addr</code></a>, which is the C type
 for the 32-bit packed binary this function returns.</p>
@@ -1860,7 +1857,7 @@ instead for IPv4/v6 dual stack support.</p>
   <dt id="py:function:socket.inet_ntoa"><code class="sig-name">inet_ntoa(packed_ip)</code></dt>
   <dd><p>Convert a 32-bit packed IPv4 address (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> four
 bytes in length) to its standard dotted-quad string representation (for example,
-'123.45.67.89').  This is useful when conversing with a program that uses the
+‘123.45.67.89’).  This is useful when conversing with a program that uses the
 standard C library and needs objects of type <a href="#" class="broken-link"><code class="xref c struct docutils literal">in_addr</code></a>, which
 is the C type for the 32-bit packed binary data this function takes as an
 argument.</p>
@@ -1984,8 +1981,8 @@ meanings.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:socket.sethostname"><code class="sig-name">sethostname(name)</code></dt>
-  <dd><p>Set the machine's hostname to <em>name</em>.  This will raise an
-<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if you don't have enough rights.</p>
+  <dd><p>Set the machine’s hostname to <em>name</em>.  This will raise an
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if you don’t have enough rights.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: socket.sethostname name socket.sethostname</pre>
@@ -2052,7 +2049,7 @@ interface name.
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>"Interface name" is a name as documented in <a class="reference internal" href="socket.html#py:function:socket.if_nameindex"><code class="xref py function docutils literal">if_nameindex</code></a>.</p>
+<p>“Interface name” is a name as documented in <a class="reference internal" href="socket.html#py:function:socket.if_nameindex"><code class="xref py function docutils literal">if_nameindex</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -2074,7 +2071,7 @@ interface index number.
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>"Interface name" is a name as documented in <a class="reference internal" href="socket.html#py:function:socket.if_nameindex"><code class="xref py function docutils literal">if_nameindex</code></a>.</p>
+<p>“Interface name” is a name as documented in <a class="reference internal" href="socket.html#py:function:socket.if_nameindex"><code class="xref py function docutils literal">if_nameindex</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -2131,7 +2128,7 @@ context manager is equivalent to calling <a class="reference internal" href="soc
 connections. The return value is a pair <code>(conn, address)</code> where <em>conn</em> is a
 <em>new</em> socket object usable to send and receive data on the connection, and
 <em>address</em> is the address bound to the socket on the other end of the connection.</p>
-<p>The newly created socket is <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
+<p>The newly created socket is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>The socket is now non-inheritable.</p>
@@ -2188,7 +2185,7 @@ before <a class="reference internal" href="socket.html#py:method:socket.socket.c
 address family — see above.)</p>
 <p>If the connection is interrupted by a signal, the method waits until the
 connection completes, or raise a <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a> on timeout, if the
-signal handler doesn't raise an exception and the socket is blocking or has
+signal handler doesn’t raise an exception and the socket is blocking or has
 a timeout. For non-blocking sockets, the method raises an
 <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception if the connection is interrupted by a
 signal (or the exception raised by the signal handler).</p>
@@ -2200,7 +2197,7 @@ signal (or the exception raised by the signal handler).</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>The method now waits until the connection completes instead of raising an
 <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception if the connection is interrupted by a
-signal, the signal handler doesn't raise an exception and the socket is
+signal, the signal handler doesn’t raise an exception and the socket is
 blocking or has a timeout (see the <span class="target" id="index-7"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 <div class="directive-error">
@@ -2213,7 +2210,7 @@ blocking or has a timeout (see the <span class="target" id="index-7"></span><a c
   <dt id="py:method:socket.socket.connect_ex"><code class="sig-name">socket.connect_ex(address)</code></dt>
   <dd><p>Like <code>connect(address)</code>, but return an error indicator instead of raising an
 exception for errors returned by the C-level <a href="#" class="broken-link"><code class="xref c function docutils literal">connect</code></a> call (other
-problems, such as "host not found," can still raise exceptions).  The error
+problems, such as “host not found,” can still raise exceptions).  The error
 indicator is <code>0</code> if the operation succeeded, otherwise the value of the
 <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> variable.  This is useful to support, for example, asynchronous
 connects.</p>
@@ -2240,7 +2237,7 @@ be reused for other purposes.</p>
 <dl class="py method">
   <dt id="py:method:socket.socket.dup"><code class="sig-name">socket.dup()</code></dt>
   <dd><p>Duplicate the socket.</p>
-<p>The newly created socket is <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
+<p>The newly created socket is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>The socket is now non-inheritable.</p>
@@ -2253,7 +2250,7 @@ be reused for other purposes.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:socket.socket.fileno"><code class="sig-name">socket.fileno()</code></dt>
-  <dd><p>Return the socket's file descriptor (a small integer), or -1 on failure. This
+  <dd><p>Return the socket’s file descriptor (a small integer), or -1 on failure. This
 is useful with <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select.select</code></a>.</p>
 <p>Under Windows the small integer returned by this method cannot be used where a
 file descriptor can be used (such as <a class="reference internal" href="os.html#py:function:os.fdopen"><code class="xref py function docutils literal">os.fdopen</code></a>).  Unix does not have
@@ -2262,8 +2259,8 @@ this limitation.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:socket.socket.get_inheritable"><code class="sig-name">socket.get_inheritable()</code></dt>
-  <dd><p>Get the <a href="os.html#fd_inheritance">inheritable flag</a> of the socket's file
-descriptor or socket's handle: <code>True</code> if the socket can be inherited in
+  <dd><p>Get the <a href="os.html#fd-inheritance">inheritable flag</a> of the socket’s file
+descriptor or socket’s handle: <code>True</code> if the socket can be inherited in
 child processes, <code>False</code> if it cannot.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -2280,7 +2277,7 @@ systems this function is not supported.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:socket.socket.getsockname"><code class="sig-name">socket.getsockname()</code></dt>
-  <dd><p>Return the socket's own address.  This is useful to find out the port number of
+  <dd><p>Return the socket’s own address.  This is useful to find out the port number of
 an IPv4/v6 socket, for instance. (The format of the address returned depends on
 the address family — see above.)</p>
 </dd>
@@ -2362,9 +2359,9 @@ interpreted the same way as by the built-in <a class="reference internal" href="
 the only supported <em>mode</em> values are <code>'r'</code> (default), <code>'w'</code>, <code>'b'</code>, or
 a combination of those.</p>
 <p>The socket must be in blocking mode; it can have a timeout, but the file
-object's internal buffer may end up in an inconsistent state if a timeout
+object’s internal buffer may end up in an inconsistent state if a timeout
 occurs.</p>
-<p>Closing the file object returned by <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">makefile</code></a> won't close the
+<p>Closing the file object returned by <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">makefile</code></a> won’t close the
 original socket unless all other file objects have been closed and
 <a class="reference internal" href="socket.html#py:method:socket.socket.close"><code class="xref py method docutils literal">socket.close</code></a> has been called on the socket object.</p>
 <div class="admonition note">
@@ -2685,8 +2682,8 @@ Non-blocking sockets are not supported.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:socket.socket.set_inheritable"><code class="sig-name">socket.set_inheritable(inheritable)</code></dt>
-  <dd><p>Set the <a href="os.html#fd_inheritance">inheritable flag</a> of the socket's file
-descriptor or socket's handle.</p>
+  <dd><p>Set the <a href="os.html#fd-inheritance">inheritable flag</a> of the socket’s file
+descriptor or socket’s handle.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -2737,7 +2734,7 @@ module (<a href="socket.html#socket-unix-constants">!SO_* etc.</a>).  The value 
 case it is up to the caller to ensure that the bytestring contains the
 proper bits (see the optional built-in module <a class="reference internal" href="struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> for a way to
 encode C structures as bytestrings). When <em>value</em> is set to <code>None</code>,
-<em>optlen</em> argument is required. It's equivalent to call <a href="#" class="broken-link"><code class="xref c function docutils literal">setsockopt</code></a> C
+<em>optlen</em> argument is required. It’s equivalent to call <a href="#" class="broken-link"><code class="xref c function docutils literal">setsockopt</code></a> C
 function with <code>optval=NULL</code> and <code>optlen=optlen</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -3053,7 +3050,7 @@ lead to this error:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">OSError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Errno</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">98</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Address</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">already</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">use</span></span></span></pre></div>
 <p>This is because the previous execution has left the socket in a <code>TIME_WAIT</code>
-state, and can't be immediately reused.</p>
+state, and can’t be immediately reused.</p>
 <p>There is a <a class="reference internal" href="socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> flag to set, in order to prevent this,
 <a href="#" class="broken-link"><code class="xref py data docutils literal">socket.SO_REUSEADDR</code></a>:</p>
 <div class="highlight hl-code"><pre>
@@ -3072,7 +3069,7 @@ state, and can't be immediately reused.</p>
 al,</p>
 </li>
 </ul>
-<p>both in the UNIX Programmer's Manual, Supplementary Documents 1 (sections
+<p>both in the UNIX Programmer’s Manual, Supplementary Documents 1 (sections
 PS1:7 and PS1:8).  The platform-specific reference material for the various
 socket-related system calls are also a valuable source of information on the
 details of socket semantics.  For Unix, refer to the manual pages; for Windows,

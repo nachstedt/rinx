@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -276,7 +276,7 @@ methods.  Additional information and examples are available in
 strings</em> which are used to tell the function about the expected arguments.  The
 format strings use the same syntax for each of these functions.</p>
 <h2 id="parsing-arguments">Parsing arguments</h2>
-<p>A format string consists of zero or more "format units."  A format unit
+<p>A format string consists of zero or more “format units.”  A format unit
 describes one Python object; it is usually a single character or a parenthesized
 sequence of format units.  With a few exceptions, a format unit that is not a
 parenthesized sequence normally corresponds to a single address argument to
@@ -294,7 +294,7 @@ formats (<code>s#</code>, <code>y#</code>, etc.) explained below.
 This is not necessary on Python 3.13 and later.</p>
 </div>
 <p>These formats allow accessing an object as a contiguous chunk of memory.
-You don't have to provide raw storage for the returned unicode or bytes
+You don’t have to provide raw storage for the returned unicode or bytes
 area.</p>
 <p>Unless otherwise stated, buffers are not NUL-terminated.</p>
 <p>There are three ways strings and buffers can be converted to C:</p>
@@ -314,10 +314,10 @@ processing the data (or in any early abort case).</p>
 <p>Other formats take a <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or a read-only <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>,
 such as <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, and provide a <code>const char *</code> pointer to
 its buffer.
-In this case the buffer is "borrowed": it is managed by the corresponding
+In this case the buffer is “borrowed”: it is managed by the corresponding
 Python object, and shares the lifetime of this object.
-You won't have to release any memory yourself.</p>
-<p>To ensure that the underlying buffer may be safely borrowed, the object's
+You won’t have to release any memory yourself.</p>
+<p>To ensure that the underlying buffer may be safely borrowed, the object’s
 <a class="reference internal" href="typeobj.html#c:member:PyBufferProcs.bf_releasebuffer"><code class="xref c member docutils literal">PyBufferProcs.bf_releasebuffer</code></a> field must be <code>NULL</code>.
 This disallows common mutable objects such as <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>,
 but also some read-only objects such as <a class="reference internal" href="../library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a> of
@@ -387,12 +387,12 @@ encountered in the bytes buffer.</p>
 </div>
 </dd>
 <dt><code>y*</code> (<a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) [Py_buffer]</dt>
-<dd><p>This variant on <code>s*</code> doesn't accept Unicode objects, only
+<dd><p>This variant on <code>s*</code> doesn’t accept Unicode objects, only
 bytes-like objects.  <strong>This is the recommended way to accept
 binary data.</strong></p>
 </dd>
 <dt><code>y#</code> (read-only <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) [const char *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
-<dd><p>This variant on <code>s#</code> doesn't accept Unicode objects, only bytes-like
+<dd><p>This variant on <code>s#</code> doesn’t accept Unicode objects, only bytes-like
 objects.</p>
 </dd>
 <dt><code>S</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>) [PyBytesObject *]</dt>
@@ -467,11 +467,12 @@ without the trailing NUL byte.</p>
 them. Instead, the implementation assumes that the byte string object uses the
 encoding passed in as parameter.</p>
 </dd>
-<dt>.. versionchanged:: 3.12</dt>
-<dd><p><code>u</code>, <code>u#</code>, <code>Z</code>, and <code>Z#</code> are removed because they used a legacy
-<code>Py_UNICODE*</code> representation.</p>
-</dd>
 </dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
+<p><code>u</code>, <code>u#</code>, <code>Z</code>, and <code>Z#</code> are removed because they used a legacy
+<code>Py_UNICODE*</code> representation.</p>
+</div>
 <h3 id="numbers">Numbers</h3>
 <p>These formats allow representing Python numbers or single characters as C numbers.
 Formats that require <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>, <a class="reference internal" href="../library/functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> or <a class="reference internal" href="../library/functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> can
@@ -570,7 +571,7 @@ the object pointer is stored.  If the Python object does not have the required
 type, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
 </dd>
 </dl>
-<a id="o_ampersand"></a>
+<a id="o-ampersand"></a>
 <dl>
 <dt><code>O&amp;</code> (object) [<em>converter</em>, <em>address</em>]</dt>
 <dd><p>Convert a Python object to a C variable through a <em>converter</em> function.  This
@@ -653,7 +654,7 @@ string.</p>
 </dd>
 <dt><code>:</code></dt>
 <dd><p>The list of format units ends here; the string after the colon is used as the
-function name in error messages (the "associated value" of the exception that
+function name in error messages (the “associated value” of the exception that
 <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> raises).</p>
 </dd>
 <dt><code>;</code></dt>
@@ -698,7 +699,7 @@ parameters into local variables.
 The <em>keywords</em> argument is a <code>NULL</code>-terminated array of keyword parameter
 names specified as null-terminated ASCII or UTF-8 encoded C strings.
 Empty names denote
-<a href="../glossary.html#positional-only_parameter">positional-only parameters</a>.
+<a href="../glossary.html#positional-only-parameter">positional-only parameters</a>.
 Returns true on success; on failure, it returns false and raises the
 appropriate exception.</p>
 <div class="admonition note">
@@ -709,7 +710,7 @@ This can be overridden with the <a class="reference internal" href="arg.html#c:m
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Added support for <a href="../glossary.html#positional-only_parameter">positional-only parameters</a>.</p>
+<p>Added support for <a href="../glossary.html#positional-only-parameter">positional-only parameters</a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -943,7 +944,7 @@ object of length 1.</p>
 (i.e. its reference count is incremented by one).
 If the object passed in is a <code>NULL</code> pointer, it is assumed
 that this was caused because the call producing the argument found an error and
-set an exception. Therefore, <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> will return <code>NULL</code> but won't
+set an exception. Therefore, <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> will return <code>NULL</code> but won’t
 raise an exception.  If no exception has been raised yet, <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> is
 set.</p>
 </dd>
@@ -951,14 +952,14 @@ set.</p>
 <dd><p>Same as <code>O</code>.</p>
 </dd>
 <dt><code>N</code> (object) [PyObject *]</dt>
-<dd><p>Same as <code>O</code>, except it doesn't create a new <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>.
+<dd><p>Same as <code>O</code>, except it doesn’t create a new <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>.
 Useful when the object is created by a call to an object constructor in the
 argument list.</p>
 </dd>
 <dt><code>O&amp;</code> (object) [<em>converter</em>, <em>anything</em>]</dt>
 <dd><p>Convert <em>anything</em> to a Python object through a <em>converter</em> function.  The
 function is called with <em>anything</em> (which should be compatible with :c:expr:`void*`)
-as its argument and should return a "new" Python object, or <code>NULL</code> if an
+as its argument and should return a “new” Python object, or <code>NULL</code> if an
 error occurred.</p>
 </dd>
 <dt><code>(items)</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a>) [<em>matching-items</em>]</dt>

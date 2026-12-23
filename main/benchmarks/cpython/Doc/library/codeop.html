@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -341,13 +341,13 @@
 <hr />
 <p>The <a class="reference internal" href="codeop.html#py:module:codeop" title="codeop: Compile (possibly incomplete) Python code."><code class="xref py module docutils literal">codeop</code></a> module provides utilities upon which the Python
 read-eval-print loop can be emulated, as is done in the <a class="reference internal" href="code.html#py:module:code" title="code: Facilities to implement read-eval-print loops."><code class="xref py module docutils literal">code</code></a> module.  As
-a result, you probably don't want to use the module directly; if you want to
+a result, you probably don’t want to use the module directly; if you want to
 include such a loop in your program you probably want to use the <a class="reference internal" href="code.html#py:module:code" title="code: Facilities to implement read-eval-print loops."><code class="xref py module docutils literal">code</code></a>
 module instead.</p>
 <p>There are two parts to this job:</p>
 <ol class="arabic period">
 <li><p>Being able to tell if a line of input completes a Python statement: in
-short, telling whether to print '<code>&gt;&gt;&gt;</code>' or '<code>...</code>' next.</p>
+short, telling whether to print ‘<code>&gt;&gt;&gt;</code>’ or ‘<code>...</code>’ next.</p>
 </li>
 <li><p>Remembering which future statements the user has entered, so subsequent
 input can be compiled with these in effect.</p>
@@ -385,7 +385,7 @@ This will be fixed once the API for the parser is better.</p>
   <dd><p>Instances of this class have <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> methods identical in signature to
 the built-in function <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>, but with the difference that if the
 instance compiles program text containing a <a class="reference internal" href="__future__.html#py:module:__future__" title="__future__: Future statement definitions"><code class="xref py module docutils literal">__future__</code></a> statement, the
-instance 'remembers' and compiles all subsequent program texts with the
+instance ‘remembers’ and compiles all subsequent program texts with the
 statement in force.</p>
 </dd>
 </dl>
@@ -393,7 +393,7 @@ statement in force.</p>
   <dt id="py:class:codeop.CommandCompiler"><em class="property">class</em> <code class="sig-name">CommandCompiler()</code></dt>
   <dd><p>Instances of this class have <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> methods identical in signature to
 <a class="reference internal" href="codeop.html#py:function:codeop.compile_command"><code class="xref py function docutils literal">compile_command</code></a>; the difference is that if the instance compiles program
-text containing a <a class="reference internal" href="__future__.html#py:module:__future__" title="__future__: Future statement definitions"><code class="xref py module docutils literal">__future__</code></a> statement, the instance 'remembers' and
+text containing a <a class="reference internal" href="__future__.html#py:module:__future__" title="__future__: Future statement definitions"><code class="xref py module docutils literal">__future__</code></a> statement, the instance ‘remembers’ and
 compiles all subsequent program texts with the statement in force.</p>
 </dd>
 </dl>

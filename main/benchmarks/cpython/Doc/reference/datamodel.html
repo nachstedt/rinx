@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -199,12 +199,12 @@
 <a id="objects"></a>
 <h2 id="objects-values-and-types"><span class="section-number">3.1. </span>Objects, values and types</h2>
 <span id="index-0"></span>
-<p>:dfn:`Objects` are Python's abstraction for data.  All data in a Python program
+<p>:dfn:`Objects` are Python’s abstraction for data.  All data in a Python program
 is represented by objects or by relations between objects. Even code is
 represented by objects.</p>
 <span id="index-1"></span>
-<p>Every object has an identity, a type and a value.  An object's <em>identity</em> never
-changes once it has been created; you may think of it as the object's address in
+<p>Every object has an identity, a type and a value.  An object’s <em>identity</em> never
+changes once it has been created; you may think of it as the object’s address in
 memory.  The :keyword:`is` operator compares the identity of two objects; the
 <a class="reference internal" href="../library/functions.html#py:function:id"><code class="xref py function docutils literal">id</code></a> function returns an integer representing its identity.</p>
 <div class="directive-error">
@@ -213,19 +213,19 @@ memory.  The :keyword:`is` operator compares the identity of two objects; the
 
    For CPython, ``id(x)`` is the memory address where ``x`` is stored.</pre>
 </div>
-<p>An object's type determines the operations that the object supports (e.g., "does
-it have a length?") and also defines the possible values for objects of that
-type.  The <a href="#" class="broken-link"><code class="xref py function docutils literal">type</code></a> function returns an object's type (which is an object
-itself).  Like its identity, an object's :dfn:`type` is also unchangeable.
+<p>An object’s type determines the operations that the object supports (e.g., “does
+it have a length?”) and also defines the possible values for objects of that
+type.  The <a href="#" class="broken-link"><code class="xref py function docutils literal">type</code></a> function returns an object’s type (which is an object
+itself).  Like its identity, an object’s :dfn:`type` is also unchangeable.
 [#]_</p>
 <p>The <em>value</em> of some objects can change.  Objects whose value can
 change are said to be <em>mutable</em>; objects whose value is unchangeable once they
 are created are called <em>immutable</em>. (The value of an immutable container object
-that contains a reference to a mutable object can change when the latter's value
+that contains a reference to a mutable object can change when the latter’s value
 is changed; however the container is still considered immutable, because the
 collection of objects it contains cannot be changed.  So, immutability is not
 strictly the same as having an unchangeable value, it is more subtle.) An
-object's mutability is determined by its type; for instance, numbers, strings
+object’s mutability is determined by its type; for instance, numbers, strings
 and tuples are immutable, while dictionaries and lists are mutable.</p>
 <span id="index-2"></span>
 <p>Objects are never explicitly destroyed; however, when they become unreachable
@@ -246,11 +246,11 @@ are still reachable.</p>
    Do not depend on immediate finalization of objects when they become
    unreachable (so you should always close files explicitly).</pre>
 </div>
-<p>Note that the use of the implementation's tracing or debugging facilities may
+<p>Note that the use of the implementation’s tracing or debugging facilities may
 keep objects alive that would normally be collectable. Also note that catching
 an exception with a :keyword:`try`…:keyword:`except` statement may keep
 objects alive.</p>
-<p>Some objects contain references to "external" resources such as open files or
+<p>Some objects contain references to “external” resources such as open files or
 windows.  It is understood that these resources are freed when the object is
 garbage-collected, but since garbage collection is not guaranteed to happen,
 such objects also provide an explicit way to release the external resource,
@@ -260,7 +260,7 @@ and the :keyword:`with` statement provide convenient ways to do this.</p>
 <span id="index-3"></span>
 <p>Some objects contain references to other objects; these are called <em>containers</em>.
 Examples of containers are tuples, lists and dictionaries.  The references are
-part of a container's value.  In most cases, when we talk about the value of a
+part of a container’s value.  In most cases, when we talk about the value of a
 container, we imply the values, not the identities of the contained objects;
 however, when we talk about the mutability of a container, only the identities
 of the immediately contained objects are implied.  So, if an immutable container
@@ -288,15 +288,15 @@ define additional types.  Future versions of Python may add types to the type
 hierarchy (e.g., rational numbers, efficiently stored arrays of integers, etc.),
 although such additions will often be provided via the standard library instead.</p>
 <span id="index-5"></span>
-<p>Some of the type descriptions below contain a paragraph listing 'special
-attributes.'  These are attributes that provide access to the implementation and
+<p>Some of the type descriptions below contain a paragraph listing ‘special
+attributes.’  These are attributes that provide access to the implementation and
 are not intended for general use.  Their definition may change in the future.</p>
 <h3 id="none"><span class="section-number">3.2.1. </span>None</h3>
 <span id="index-6"></span>
 <p>This type has a single value.  There is a single object with this value. This
 object is accessed through the built-in name <code>None</code>. It is used to signify the
 absence of a value in many situations, e.g., it is returned from functions that
-don't explicitly return anything. Its truth value is false.</p>
+don’t explicitly return anything. Its truth value is false.</p>
 <h3 id="notimplemented"><span class="section-number">3.2.2. </span>NotImplemented</h3>
 <span id="index-7"></span>
 <p>This type has a single value.  There is a single object with this value. This
@@ -367,7 +367,7 @@ interpretation of shift and mask operations involving negative integers.</p>
 <dd><p>These represent numbers in an unlimited range, subject to available (virtual)
 memory only.  For the purpose of shift and mask operations, a binary
 representation is assumed, and negative numbers are represented in a variant of
-2's complement which gives the illusion of an infinite string of sign bits
+2’s complement which gives the illusion of an infinite string of sign bits
 extending to the left.</p>
 </dd>
 <dt>Booleans (<a class="reference internal" href="../library/functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a>)</dt>
@@ -409,7 +409,7 @@ item of sequence a with length <code>n</code>.</p>
 that <em>i</em> <code>&lt;=</code> <em>k</em> <code>&lt;</code> <em>j</em>.  When used as an expression, a slice is a
 sequence of the same type. The comment above about negative indexes also applies
 to negative slice positions.</p>
-<p>Some sequences also support "extended slicing" with a third "step" parameter:
+<p>Some sequences also support “extended slicing” with a third “step” parameter:
 <code>a[i:j:k]</code> selects all items of <em>a</em> with index <em>x</em> where <code>x = i + n*k</code>, <em>n</em>
 <code>&gt;=</code> <code>0</code> and <em>i</em> <code>&lt;=</code> <em>x</em> <code>&lt;</code> <em>j</em>.</p>
 <p>Sequences are distinguished according to their mutability:</p>
@@ -426,7 +426,7 @@ referenced by an immutable object cannot change.)</p>
 <dd><span id="index-19"></span>
 <p>A string is a sequence of values that represent Unicode code points.
 All the code points in the range <code>U+0000 - U+10FFFF</code> can be
-represented in a string.  Python doesn't have a :c:expr:`char` type;
+represented in a string.  Python doesn’t have a :c:expr:`char` type;
 instead, every code point in the string is represented as a string
 object with length <code>1</code>.  The built-in function <a class="reference internal" href="../library/functions.html#py:function:ord"><code class="xref py function docutils literal">ord</code></a>
 converts a code point from its string form to an integer in the
@@ -440,7 +440,7 @@ range <code>0 - 10FFFF</code>; <a class="reference internal" href="../library/fu
 <dd><span id="index-20"></span>
 <p>The items of a tuple are arbitrary Python objects. Tuples of two or
 more items are formed by comma-separated lists of expressions.  A tuple
-of one item (a 'singleton') can be formed by affixing a comma to an
+of one item (a ‘singleton’) can be formed by affixing a comma to an
 expression (an expression by itself does not create a tuple, since
 parentheses must be usable for grouping of expressions).  An empty
 tuple can be formed by an empty pair of parentheses.</p>
@@ -524,7 +524,7 @@ of items in a mapping.</p>
 only types of values not acceptable as keys are values containing lists or
 dictionaries or other mutable types that are compared by value rather than by
 object identity, the reason being that the efficient implementation of
-dictionaries requires a key's hash value to remain constant. Numeric types used
+dictionaries requires a key’s hash value to remain constant. Numeric types used
 for keys obey the normal rules for numeric comparison: if two numbers compare
 equal (e.g., <code>1</code> and <code>1.0</code>) then they can be used interchangeably to index
 the same dictionary entry.</p>
@@ -553,7 +553,7 @@ an implementation detail at that time rather than a language guarantee.</p>
 <span id="index-34"></span>
 <p>A user-defined function object is created by a function definition (see
 section <a href="compound_stmts.html#function">Function definitions</a>).  It should be called with an argument list
-containing the same number of items as the function's formal parameter
+containing the same number of items as the function’s formal parameter
 list.</p>
 <h5 id="special-read-only-attributes"><span class="section-number">3.2.8.1.1. </span>Special read-only attributes</h5>
 <span id="index-35"></span>
@@ -573,7 +573,7 @@ list.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>A reference to the <a class="reference internal" href="../library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dictionary</code></a> that holds the function's
+<td><p>A reference to the <a class="reference internal" href="../library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dictionary</code></a> that holds the function’s
 <a href="executionmodel.html#naming">global variables</a> – the global namespace of the module
 in which the function was defined.</p>
 </td>
@@ -585,7 +585,7 @@ in which the function was defined.</p>
 </dl>
 </td>
 <td><p><code>None</code> or a <a class="reference internal" href="../library/stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> of cells that contain bindings for the names specified
-in the <a class="reference internal" href="datamodel.html#py:attribute:codeobject.co_freevars"><code class="xref py attribute docutils literal">co_freevars</code></a> attribute of the function's
+in the <a class="reference internal" href="datamodel.html#py:attribute:codeobject.co_freevars"><code class="xref py attribute docutils literal">co_freevars</code></a> attribute of the function’s
 <a class="reference internal" href="datamodel.html#py:attribute:function.__code__"><code class="xref py attribute docutils literal">code object</code></a>.</p>
 <p>A cell object has the attribute <code>cell_contents</code>.
 This can be used to get the value of the cell, as well as set the value.</p>
@@ -612,7 +612,7 @@ This can be used to get the value of the cell, as well as set the value.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>The function's documentation string, or <code>None</code> if unavailable.</p>
+<td><p>The function’s documentation string, or <code>None</code> if unavailable.</p>
 </td>
 </tr>
 <tr>
@@ -621,7 +621,7 @@ This can be used to get the value of the cell, as well as set the value.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>The function's name.
+<td><p>The function’s name.
 See also: <a class="reference internal" href="../library/stdtypes.html#py:attribute:definition.__name__"><code class="xref py attribute docutils literal">__name__ attributes</code></a>.</p>
 </td>
 </tr>
@@ -631,7 +631,7 @@ See also: <a class="reference internal" href="../library/stdtypes.html#py:attrib
   <dd></dd>
 </dl>
 </td>
-<td><p>The function's <a class="reference internal" href="../glossary.html#term-qualified-name"><span class="xref std std-term">qualified name</span></a>.
+<td><p>The function’s <a class="reference internal" href="../glossary.html#term-qualified-name"><span class="xref std std-term">qualified name</span></a>.
 See also: <a class="reference internal" href="../library/stdtypes.html#py:attribute:definition.__qualname__"><code class="xref py attribute docutils literal">__qualname__ attributes</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -747,7 +747,7 @@ dot-notation is used to get and set such attributes.</p>
    :ref:`built-in functions &lt;builtin-functions&gt;` may be supported in the
    future.</pre>
 </div>
-<p>Additional information about a function's definition can be retrieved from its
+<p>Additional information about a function’s definition can be retrieved from its
 <a href="datamodel.html#code-objects">code object</a>
 (accessible via the <a class="reference internal" href="datamodel.html#py:attribute:function.__code__"><code class="xref py attribute docutils literal">__code__</code></a> attribute).</p>
 <h4 id="instance-methods"><span class="section-number">3.2.8.2. </span>Instance methods</h4>
@@ -783,7 +783,7 @@ callable object (normally a user-defined function).</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>The method's documentation
+<td><p>The method’s documentation
 (same as <a class="reference internal" href="datamodel.html#py:attribute:function.__doc__"><code class="xref py attribute docutils literal">method.__func__.__doc__</code></a>).
 A <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">string</code></a> if the original function had a docstring, else
 <code>None</code>.</p>
@@ -821,7 +821,7 @@ user-defined <a href="datamodel.html#user-defined-funcs">function object</a> or 
 <p>When an instance method object is created by retrieving a user-defined
 <a href="datamodel.html#user-defined-funcs">function object</a> from a class via one of its
 instances, its <a class="reference internal" href="datamodel.html#py:attribute:method.__self__"><code class="xref py attribute docutils literal">__self__</code></a> attribute is the instance, and the
-method object is said to be <em>bound</em>.  The new method's <a class="reference internal" href="datamodel.html#py:attribute:method.__func__"><code class="xref py attribute docutils literal">__func__</code></a>
+method object is said to be <em>bound</em>.  The new method’s <a class="reference internal" href="datamodel.html#py:attribute:method.__func__"><code class="xref py attribute docutils literal">__func__</code></a>
 attribute is the original function object.</p>
 <p>When an instance method object is created by retrieving a <a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a>
 object from a class or instance, its <a class="reference internal" href="datamodel.html#py:attribute:method.__self__"><code class="xref py attribute docutils literal">__self__</code></a> attribute is the
@@ -834,7 +834,7 @@ underlying the class method.</p>
 <code class="xref py method docutils literal">f</code>, and <code>x</code> is an instance of <code class="xref py class docutils literal">C</code>, calling <code>x.f(1)</code> is
 equivalent to calling <code>C.f(x, 1)</code>.</p>
 <p>When an instance method object is derived from a <a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a> object, the
-"class instance" stored in <a class="reference internal" href="datamodel.html#py:attribute:method.__self__"><code class="xref py attribute docutils literal">__self__</code></a> will actually be the class
+“class instance” stored in <a class="reference internal" href="datamodel.html#py:attribute:method.__self__"><code class="xref py attribute docutils literal">__self__</code></a> will actually be the class
 itself, so that calling either <code>x.f(1)</code> or <code>C.f(1)</code> is equivalent to
 calling <code>f(C,1)</code> where <code>f</code> is the underlying function.</p>
 <p>It is important to note that user-defined functions
@@ -846,7 +846,7 @@ class.</p>
 <p>A function or method which uses the :keyword:`yield` statement (see section
 <a href="simple_stmts.html#yield">The :keyword:`!yield` statement</a>) is called a :dfn:`generator function`.  Such a function, when
 called, always returns an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> object which can be used to
-execute the body of the function:  calling the iterator's
+execute the body of the function:  calling the iterator’s
 <a class="reference internal" href="../library/stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">iterator.__next__</code></a> method will cause the function to execute until
 it provides a value using the :keyword:`!yield` statement.  When the
 function executes a :keyword:`return` statement or falls off the end, a
@@ -866,7 +866,7 @@ which uses the :keyword:`yield` statement is called a
 :dfn:`asynchronous generator function`.  Such a function, when called,
 returns an <a class="reference internal" href="../glossary.html#term-asynchronous-iterator"><span class="xref std std-term">asynchronous iterator</span></a> object which can be used in an
 :keyword:`async for` statement to execute the body of the function.</p>
-<p>Calling the asynchronous iterator's
+<p>Calling the asynchronous iterator’s
 <a class="reference internal" href="datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">aiterator.__anext__</code></a> method
 will return an <a class="reference internal" href="../glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> which when awaited
 will execute until it provides a value using the :keyword:`yield`
@@ -882,10 +882,10 @@ built-in functions are <a class="reference internal" href="../library/functions.
 standard built-in module). The number and type of the arguments are
 determined by the C function. Special read-only attributes:</p>
 <ul>
-<li><p><code class="xref py attribute docutils literal">__doc__</code> is the function's documentation string, or <code>None</code> if
+<li><p><code class="xref py attribute docutils literal">__doc__</code> is the function’s documentation string, or <code>None</code> if
 unavailable. See <a class="reference internal" href="datamodel.html#py:attribute:function.__doc__"><code class="xref py attribute docutils literal">function.__doc__</code></a>.</p>
 </li>
-<li><p><code class="xref py attribute docutils literal">__name__</code> is the function's name. See <a class="reference internal" href="datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">function.__name__</code></a>.</p>
+<li><p><code class="xref py attribute docutils literal">__name__</code> is the function’s name. See <a class="reference internal" href="datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">function.__name__</code></a>.</p>
 </li>
 <li><p><code class="xref py attribute docutils literal">__self__</code> is set to <code>None</code> (but see the next item).</p>
 </li>
@@ -925,22 +925,22 @@ functions such as <a class="reference internal" href="../library/importlib.html#
 attribute of functions defined in the module).  Attribute references are
 translated to lookups in this dictionary, e.g., <code>m.x</code> is equivalent to
 <code>m.__dict__["x"]</code>. A module object does not contain the code object used
-to initialize the module (since it isn't needed once the initialization is
+to initialize the module (since it isn’t needed once the initialization is
 done).</p>
-<p>Attribute assignment updates the module's namespace dictionary, e.g.,
+<p>Attribute assignment updates the module’s namespace dictionary, e.g.,
 <code>m.x = 1</code> is equivalent to <code>m.__dict__["x"] = 1</code>.</p>
 <span id="index-45"></span>
 <a id="import-mod-attrs"></a>
 <h4 id="import-related-attributes-on-module-objects"><span class="section-number">3.2.9.1. </span>Import-related attributes on module objects</h4>
 <p>Module objects have the following attributes that relate to the
 <a href="import.html#importsystem">import system</a>. When a module is created using the machinery associated
-with the import system, these attributes are filled in based on the module's
+with the import system, these attributes are filled in based on the module’s
 <a class="reference internal" href="../glossary.html#term-module-spec"><span class="xref std std-term">spec</span></a>, before the <a class="reference internal" href="../glossary.html#term-loader"><span class="xref std std-term">loader</span></a> executes and loads the
 module.</p>
 <p>To create a module dynamically rather than using the import system,
-it's recommended to use <a class="reference internal" href="../library/importlib.html#py:function:importlib.util.module_from_spec"><code class="xref py function docutils literal">importlib.util.module_from_spec</code></a>,
+it’s recommended to use <a class="reference internal" href="../library/importlib.html#py:function:importlib.util.module_from_spec"><code class="xref py function docutils literal">importlib.util.module_from_spec</code></a>,
 which will set the various import-controlled attributes to appropriate values.
-It's also possible to use the <a class="reference internal" href="../library/types.html#py:class:types.ModuleType"><code class="xref py class docutils literal">types.ModuleType</code></a> constructor to create
+It’s also possible to use the <a class="reference internal" href="../library/types.html#py:class:types.ModuleType"><code class="xref py class docutils literal">types.ModuleType</code></a> constructor to create
 modules directly, but this technique is more error-prone, as most attributes
 must be manually set on the module object after it has been created when using
 this approach.</p>
@@ -973,7 +973,7 @@ It is expected to match the value of
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:module.__spec__"><code class="sig-name">module.__spec__</code></dt>
-  <dd><p>A record of the module's import-system-related state.</p>
+  <dd><p>A record of the module’s import-system-related state.</p>
 <p>Set to the <a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">module spec</code></a> that was
 used when importing the module. See <a href="import.html#module-specs">Module specs</a> for more details.</p>
 <div class="versionadded">
@@ -986,7 +986,7 @@ used when importing the module. See <a href="import.html#module-specs">Module sp
   <dd><p>The <a class="reference internal" href="../glossary.html#term-package"><span class="xref std std-term">package</span></a> a module belongs to.</p>
 <p>If the module is top-level (that is, not a part of any specific package)
 then the attribute should be set to <code>''</code> (the empty string). Otherwise,
-it should be set to the name of the module's package (which can be equal to
+it should be set to the name of the module’s package (which can be equal to
 <a class="reference internal" href="datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">module.__name__</code></a> if the module itself is a package). See <span class="target" id="index-97"></span><a class="pep reference external" href="https://peps.python.org/pep-0366/"><strong>PEP 366</strong></a>
 for further details.</p>
 <p>This attribute is used instead of <a class="reference internal" href="datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">__name__</code></a> to calculate
@@ -1063,7 +1063,7 @@ Previously the attribute was optional.</p>
 <dl class="py attribute">
   <dt id="py:attribute:module.__path__"><code class="sig-name">module.__path__</code></dt>
   <dd><p>A (possibly empty) <a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">sequence</span></a> of strings enumerating the locations
-where the package's submodules will be found. Non-package modules should
+where the package’s submodules will be found. Non-package modules should
 not have a <code class="xref py attribute docutils literal">__path__</code> attribute. See <a href="import.html#package-path-rules">__path__ attributes on modules</a> for
 more details.</p>
 <p>It is <strong>strongly</strong> recommended that you use
@@ -1116,7 +1116,7 @@ instead of <code class="xref py attribute docutils literal">module.__cached__</c
 the following writable attributes:</p>
 <dl class="py attribute">
   <dt id="py:attribute:module.__doc__"><code class="sig-name">module.__doc__</code></dt>
-  <dd><p>The module's documentation string, or <code>None</code> if unavailable.
+  <dd><p>The module’s documentation string, or <code>None</code> if unavailable.
 See also: <a class="reference internal" href="../library/stdtypes.html#py:attribute:definition.__doc__"><code class="xref py attribute docutils literal">__doc__ attributes</code></a>.</p>
 </dd>
 </dl>
@@ -1146,7 +1146,7 @@ no annotations. See also: <a href="#" class="broken-link"><code class="xref py a
 <span id="index-46"></span>
 <dl class="py attribute">
   <dt id="py:attribute:module.__dict__"><code class="sig-name">module.__dict__</code></dt>
-  <dd><p>The module's namespace as a dictionary object. Uniquely among the attributes
+  <dd><p>The module’s namespace as a dictionary object. Uniquely among the attributes
 listed here, <code class="xref py attribute docutils literal">__dict__</code> cannot be accessed as a global variable from
 within a module; it can only be accessed as an attribute on module objects.</p>
 <div class="directive-error">
@@ -1169,10 +1169,10 @@ Class attribute references are translated to lookups in this dictionary, e.g.,
 hooks which allow for other means of locating attributes). When the attribute
 name is not found there, the attribute search continues in the base classes.
 This search of the base classes uses the C3 method resolution order which
-behaves correctly even in the presence of 'diamond' inheritance structures
+behaves correctly even in the presence of ‘diamond’ inheritance structures
 where there are multiple inheritance paths leading back to a common ancestor.
 Additional details on the C3 MRO used by Python can be found at
-<a href="../howto/mro.html#python_2.3_mro">The Python 2.3 Method Resolution Order</a>.</p>
+<a href="../howto/mro.html#python-2-3-mro">The Python 2.3 Method Resolution Order</a>.</p>
 <span id="index-47"></span>
 <p>When a class attribute reference (for class <code class="xref py class docutils literal">C</code>, say) would yield a
 class method object, it is transformed into an instance method object whose
@@ -1183,7 +1183,7 @@ object. See section <a href="datamodel.html#descriptors">Implementing Descriptor
 retrieved from a class may differ from those actually contained in its
 <a class="reference internal" href="datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.</p>
 <span id="index-48"></span>
-<p>Class attribute assignments update the class's dictionary, never the dictionary
+<p>Class attribute assignments update the class’s dictionary, never the dictionary
 of a base class.</p>
 <span id="index-49"></span>
 <p>A class object can be called (see above) to yield a class instance (see below).</p>
@@ -1205,7 +1205,7 @@ of a base class.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>The class's name.
+<td><p>The class’s name.
 See also: <a class="reference internal" href="../library/stdtypes.html#py:attribute:definition.__name__"><code class="xref py attribute docutils literal">__name__ attributes</code></a>.</p>
 </td>
 </tr>
@@ -1215,7 +1215,7 @@ See also: <a class="reference internal" href="../library/stdtypes.html#py:attrib
   <dd></dd>
 </dl>
 </td>
-<td><p>The class's <a class="reference internal" href="../glossary.html#term-qualified-name"><span class="xref std std-term">qualified name</span></a>.
+<td><p>The class’s <a class="reference internal" href="../glossary.html#term-qualified-name"><span class="xref std std-term">qualified name</span></a>.
 See also: <a class="reference internal" href="../library/stdtypes.html#py:attribute:definition.__qualname__"><code class="xref py attribute docutils literal">__qualname__ attributes</code></a>.</p>
 </td>
 </tr>
@@ -1235,7 +1235,7 @@ See also: <a class="reference internal" href="../library/stdtypes.html#py:attrib
 </dl>
 </td>
 <td><p>A <a class="reference internal" href="../library/types.html#py:class:types.MappingProxyType"><code class="xref py class docutils literal">mapping proxy</code></a>
-providing a read-only view of the class's namespace.
+providing a read-only view of the class’s namespace.
 See also: <a class="reference internal" href="datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__ attributes</code></a>.</p>
 </td>
 </tr>
@@ -1245,7 +1245,7 @@ See also: <a class="reference internal" href="datamodel.html#py:attribute:object
   <dd></dd>
 </dl>
 </td>
-<td><p>A <a class="reference internal" href="../library/stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> containing the class's bases.
+<td><p>A <a class="reference internal" href="../library/stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> containing the class’s bases.
 In most cases, for a class defined as <code>class X(A, B, C)</code>,
 <code>X.__bases__</code> will be exactly equal to <code>(A, B, C)</code>.</p>
 </td>
@@ -1272,7 +1272,7 @@ In most cases, for a class defined as <code>class X(A, B, C)</code>,
   <dd></dd>
 </dl>
 </td>
-<td><p>The class's documentation string, or <code>None</code> if undefined.
+<td><p>The class’s documentation string, or <code>None</code> if undefined.
 Not inherited by subclasses.</p>
 </td>
 </tr>
@@ -1357,7 +1357,7 @@ assigned through <code>self.X</code> from any function in its body.</p>
 <td><p>The line number of the first line of the class definition,
 including decorators.
 Setting the <a class="reference internal" href="datamodel.html#py:attribute:type.__module__"><code class="xref py attribute docutils literal">__module__</code></a> attribute removes the
-<code class="xref py attribute docutils literal">__firstlineno__</code> item from the type's dictionary.</p>
+<code class="xref py attribute docutils literal">__firstlineno__</code> item from the type’s dictionary.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -1402,19 +1402,19 @@ definition order. Example:</p>
 <p>A class instance is created by calling a class object (see above).  A class
 instance has a namespace implemented as a dictionary which is the first place
 in which attribute references are searched.  When an attribute is not found
-there, and the instance's class has an attribute by that name, the search
+there, and the instance’s class has an attribute by that name, the search
 continues with the class attributes.  If a class attribute is found that is a
 user-defined function object, it is transformed into an instance method
 object whose <a class="reference internal" href="datamodel.html#py:attribute:method.__self__"><code class="xref py attribute docutils literal">__self__</code></a> attribute is the instance.  Static method and
-class method objects are also transformed; see above under "Classes".  See
+class method objects are also transformed; see above under “Classes”.  See
 section <a href="datamodel.html#descriptors">Implementing Descriptors</a> for another way in which attributes of a class
 retrieved via its instances may differ from the objects actually stored in
-the class's <a class="reference internal" href="datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.  If no class attribute is found, and the
-object's class has a <a class="reference internal" href="datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> method, that is called to satisfy
+the class’s <a class="reference internal" href="datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.  If no class attribute is found, and the
+object’s class has a <a class="reference internal" href="datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> method, that is called to satisfy
 the lookup.</p>
 <span id="index-52"></span>
-<p>Attribute assignments and deletions update the instance's dictionary, never a
-class's dictionary.  If the class has a <a class="reference internal" href="datamodel.html#py:method:object.__setattr__"><code class="xref py method docutils literal">__setattr__</code></a> or
+<p>Attribute assignments and deletions update the instance’s dictionary, never a
+class’s dictionary.  If the class has a <a class="reference internal" href="datamodel.html#py:method:object.__setattr__"><code class="xref py method docutils literal">__setattr__</code></a> or
 <a class="reference internal" href="datamodel.html#py:method:object.__delattr__"><code class="xref py method docutils literal">__delattr__</code></a> method, this is called instead of updating the instance
 dictionary directly.</p>
 <span id="index-53"></span>
@@ -1429,7 +1429,7 @@ methods with certain special names.  See section <a href="datamodel.html#special
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:object.__dict__"><code class="sig-name">object.__dict__</code></dt>
-  <dd><p>A dictionary or other mapping object used to store an object's (writable)
+  <dd><p>A dictionary or other mapping object used to store an object’s (writable)
 attributes. Not all instances have a <code class="xref py attribute docutils literal">__dict__</code> attribute; see the
 section on <a href="datamodel.html#slots">__slots__</a> for more details.</p>
 </dd>
@@ -1442,7 +1442,7 @@ also <a class="reference internal" href="../library/os.html#py:function:os.popen
 <a class="reference internal" href="../library/socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">makefile</code></a> method of socket objects (and perhaps by
 other functions or methods provided by extension modules).</p>
 <p>The objects <code>sys.stdin</code>, <code>sys.stdout</code> and <code>sys.stderr</code> are
-initialized to file objects corresponding to the interpreter's standard
+initialized to file objects corresponding to the interpreter’s standard
 input, output and error streams; they are all open in text mode and
 therefore follow the interface defined by the <a class="reference internal" href="../library/io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">io.TextIOBase</code></a>
 abstract class.</p>
@@ -1455,7 +1455,7 @@ mentioned here for completeness.</p>
 <span id="index-57"></span>
 <p>Code objects represent <em>byte-compiled</em> executable Python code, or <a class="reference internal" href="../glossary.html#term-bytecode"><span class="xref std std-term">bytecode</span></a>.
 The difference between a code object and a function object is that the function
-object contains an explicit reference to the function's globals (the module in
+object contains an explicit reference to the function’s globals (the module in
 which it was defined), while a code object contains no context; also the default
 argument values are stored in the function object, not in the code object
 (because they represent values calculated at run-time).  Unlike function
@@ -1679,7 +1679,7 @@ cases where this may happen:</p>
 </li>
 <li><p>Position tuples corresponding to artificial instructions.</p>
 </li>
-<li><p>Line and column numbers that can't be represented due to
+<li><p>Line and column numbers that can’t be represented due to
 implementation specific limitations.</p>
 </li>
 </ul>
@@ -1827,7 +1827,7 @@ this may return a write-through proxy object.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>The "precise instruction" of the frame object
+<td><p>The “precise instruction” of the frame object
 (this is an index into the <a class="reference internal" href="../glossary.html#term-bytecode"><span class="xref std std-term">bytecode</span></a> string of the
 <a href="datamodel.html#code-objects">code object</a>)</p>
 </td>
@@ -1976,7 +1976,7 @@ level.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>Indicates the "precise instruction".</p>
+<td><p>Indicates the “precise instruction”.</p>
 </td>
 </tr>
 </tbody>
@@ -2030,14 +2030,14 @@ objects are created by the built-in <a class="reference internal" href="../libra
 <p>A class method object, like a static method object, is a wrapper around another
 object that alters the way in which that object is retrieved from classes and
 class instances. The behaviour of class method objects upon such retrieval is
-described above, under <a href="datamodel.html#instance-methods">"instance methods"</a>. Class method objects are created
+described above, under <a href="datamodel.html#instance-methods">“instance methods”</a>. Class method objects are created
 by the built-in <a class="reference internal" href="../library/functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a> constructor.</p>
 <a id="specialnames"></a>
 <h2 id="special-method-names"><span class="section-number">3.3. </span>Special method names</h2>
 <span id="index-69"></span>
 <p>A class can implement certain operations that are invoked by special syntax
 (such as arithmetic operations or subscripting and slicing) by defining methods
-with special names. This is Python's approach to :dfn:`operator overloading`,
+with special names. This is Python’s approach to :dfn:`operator overloading`,
 allowing classes to define their own behavior with respect to language
 operators.  For instance, if a class defines a method named
 <a class="reference internal" href="datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a>,
@@ -2055,7 +2055,7 @@ the emulation only be implemented to the degree that it makes sense for the
 object being modelled.  For example, some sequences may work well with retrieval
 of individual elements, but extracting a slice may not make sense.
 (One example of this is the <a href="../library/xml.dom.html#dom-nodelist-objects">NodeList</a> interface
-in the W3C's Document Object Model.)</p>
+in the W3C’s Document Object Model.)</p>
 <a id="customization"></a>
 <h3 id="basic-customization"><span class="section-number">3.3.1. </span>Basic customization</h3>
 <dl class="py method">
@@ -2068,14 +2068,14 @@ arguments are those passed to the object constructor expression (the call to the
 class).  The return value of <a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> should be the new object instance
 (usually an instance of <em>cls</em>).</p>
 <p>Typical implementations create a new instance of the class by invoking the
-superclass's <a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> method using <code>super().__new__(cls[, ...])</code>
+superclass’s <a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> method using <code>super().__new__(cls[, ...])</code>
 with appropriate arguments and then modifying the newly created instance
 as necessary before returning it.</p>
 <p>If <a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> is invoked during object construction and it returns an
 instance of <em>cls</em>, then the new instance’s <a class="reference internal" href="datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method
 will be invoked like <code>__init__(self[, ...])</code>, where <em>self</em> is the new instance
 and the remaining arguments are the same as were passed to the object constructor.</p>
-<p>If <a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> does not return an instance of <em>cls</em>, then the new instance's
+<p>If <a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> does not return an instance of <em>cls</em>, then the new instance’s
 <a class="reference internal" href="datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method will not be invoked.</p>
 <p><a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> is intended mainly to allow subclasses of immutable types (like
 int, str, or tuple) to customize instance creation.  It is also commonly
@@ -2088,7 +2088,7 @@ overridden in custom metaclasses in order to customize class creation.</p>
 <p>Called after the instance has been created (by <a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a>), but before
 it is returned to the caller.  The arguments are those passed to the
 class constructor expression.  If a base class has an <a class="reference internal" href="datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a>
-method, the derived class's <a class="reference internal" href="datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method, if any, must explicitly
+method, the derived class’s <a class="reference internal" href="datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method, if any, must explicitly
 call it to ensure proper initialization of the base class part of the
 instance; for example: <code>super().__init__([args...])</code>.</p>
 <p>Because <a class="reference internal" href="datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> and <a class="reference internal" href="datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> work together in constructing
@@ -2102,14 +2102,14 @@ cause a <a class="reference internal" href="../library/exceptions.html#py:except
   <dd><span id="index-72"></span>
 <p>Called when the instance is about to be destroyed.  This is also called a
 finalizer or (improperly) a destructor.  If a base class has a
-<a class="reference internal" href="datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method, the derived class's <a class="reference internal" href="datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method,
+<a class="reference internal" href="datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method, the derived class’s <a class="reference internal" href="datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method,
 if any, must explicitly call it to ensure proper deletion of the base
 class part of the instance.</p>
 <p>It is possible (though not recommended!) for the <a class="reference internal" href="datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method
 to postpone destruction of the instance by creating a new reference to
 it.  This is called object <em>resurrection</em>.  It is implementation-dependent
 whether <a class="reference internal" href="datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> is called a second time when a resurrected object
-is about to be destroyed; the current <a class="reference internal" href="../glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a> implementation
+is about to be destroyed; the current <a class="reference internal" href="../glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a> implementation
 only calls it once.</p>
 <p>It is not guaranteed that <a class="reference internal" href="datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> methods are called for objects
 that still exist when the interpreter exits.
@@ -2117,9 +2117,9 @@ that still exist when the interpreter exits.
 a cleanup function to be called when an object is garbage collected.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><code>del x</code> doesn't directly call <code>x.__del__()</code> — the former decrements
+<p><code>del x</code> doesn’t directly call <code>x.__del__()</code> — the former decrements
 the reference count for <code>x</code> by one, and the latter is only called when
-<code>x</code>'s reference count reaches zero.</p>
+<code>x</code>’s reference count reaches zero.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
@@ -2164,14 +2164,14 @@ that imported modules are still available at the time when the
 </dl>
 <dl class="py method">
   <dt id="py:method:object.__repr__"><code class="sig-name">object.__repr__(self)</code></dt>
-  <dd><p>Called by the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> built-in function to compute the "official" string
+  <dd><p>Called by the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> built-in function to compute the “official” string
 representation of an object.  If at all possible, this should look like a
 valid Python expression that could be used to recreate an object with the
 same value (given an appropriate environment).  If this is not possible, a
 string of the form <code>&lt;...some useful description...&gt;</code> should be returned.
 The return value must be a string object. If a class defines <a class="reference internal" href="datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__</code></a>
 but not <a class="reference internal" href="datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a>, then <a class="reference internal" href="datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__</code></a> is also used when an
-"informal" string representation of instances of that class is required.</p>
+“informal” string representation of instances of that class is required.</p>
 <p>This is typically used for debugging, so it is important that the representation
 is information-rich and unambiguous. A default implementation is provided by the
 <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> class itself.</p>
@@ -2181,7 +2181,7 @@ is information-rich and unambiguous. A default implementation is provided by the
 <dl class="py method">
   <dt id="py:method:object.__str__"><code class="sig-name">object.__str__(self)</code></dt>
   <dd><p>Called by <a href="#" class="broken-link"><code class="xref py function docutils literal">str(object)</code></a>, the default <a class="reference internal" href="datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__</code></a> implementation,
-and the built-in function <a class="reference internal" href="../library/functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a>, to compute the "informal" or nicely
+and the built-in function <a class="reference internal" href="../library/functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a>, to compute the “informal” or nicely
 printable string representation of an object.  The return value must be a
 <a href="../library/stdtypes.html#textseq">str</a> object.</p>
 <p>This method differs from <a class="reference internal" href="datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">object.__repr__</code></a> in that there is no
@@ -2203,7 +2203,7 @@ class itself does not provide this method.</p>
 <dl class="py method">
   <dt id="py:method:object.__format__"><code class="sig-name">object.__format__(self, format_spec)</code></dt>
   <dd><p>Called by the <a class="reference internal" href="../library/functions.html#py:function:format"><code class="xref py function docutils literal">format</code></a> built-in function,
-and by extension, evaluation of <a href="lexical_analysis.html#f-strings">formatted string literals</a> and the <a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> method, to produce a "formatted"
+and by extension, evaluation of <a href="lexical_analysis.html#f-strings">formatted string literals</a> and the <a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> method, to produce a “formatted”
 string representation of an object. The <em>format_spec</em> argument is
 a string that contains a description of the formatting options desired.
 The interpretation of the <em>format_spec</em> argument is up to the type
@@ -2235,7 +2235,7 @@ than <code>format(str(x), '')</code>.</p>
   <dt id="py:method:object.__gt__"><code class="sig-name">object.__gt__(self, other)</code></dt>
   <dt id="py:method:object.__ge__"><code class="sig-name">object.__ge__(self, other)</code></dt>
   <dd><span id="index-77"></span>
-<p>These are the so-called "rich comparison" methods. The correspondence between
+<p>These are the so-called “rich comparison” methods. The correspondence between
 operator symbols and method names is as follows: <code>x&lt;y</code> calls <code>x.__lt__(y)</code>,
 <code>x&lt;=y</code> calls <code>x.__le__(y)</code>, <code>x==y</code> calls <code>x.__eq__(y)</code>, <code>x!=y</code> calls
 <code>x.__ne__(y)</code>, <code>x&gt;y</code> calls <code>x.__gt__(y)</code>, and <code>x&gt;=y</code> calls
@@ -2264,13 +2264,13 @@ some important notes on creating <a class="reference internal" href="../glossary
 custom comparison operations and are usable as dictionary keys.</p>
 <p>There are no swapped-argument versions of these methods (to be used when the
 left argument does not support the operation but the right argument does);
-rather, <a class="reference internal" href="datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__</code></a> and <a class="reference internal" href="datamodel.html#py:method:object.__gt__"><code class="xref py method docutils literal">__gt__</code></a> are each other's reflection,
-<a class="reference internal" href="datamodel.html#py:method:object.__le__"><code class="xref py method docutils literal">__le__</code></a> and <a class="reference internal" href="datamodel.html#py:method:object.__ge__"><code class="xref py method docutils literal">__ge__</code></a> are each other's reflection, and
+rather, <a class="reference internal" href="datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__</code></a> and <a class="reference internal" href="datamodel.html#py:method:object.__gt__"><code class="xref py method docutils literal">__gt__</code></a> are each other’s reflection,
+<a class="reference internal" href="datamodel.html#py:method:object.__le__"><code class="xref py method docutils literal">__le__</code></a> and <a class="reference internal" href="datamodel.html#py:method:object.__ge__"><code class="xref py method docutils literal">__ge__</code></a> are each other’s reflection, and
 <a class="reference internal" href="datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__</code></a> and <a class="reference internal" href="datamodel.html#py:method:object.__ne__"><code class="xref py method docutils literal">__ne__</code></a> are their own reflection.
-If the operands are of different types, and the right operand's type is
-a direct or indirect subclass of the left operand's type,
+If the operands are of different types, and the right operand’s type is
+a direct or indirect subclass of the left operand’s type,
 the reflected method of the right operand has priority, otherwise
-the left operand's method has priority.  Virtual subclassing is
+the left operand’s method has priority.  Virtual subclassing is
 not considered.</p>
 <p>When no appropriate method returns any value other than <a class="reference internal" href="../library/constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a>, the
 <code>==</code> and <code>!=</code> operators will fall back to <code>is</code> and <code>is not</code>, respectively.</p>
@@ -2291,10 +2291,10 @@ hashing the tuple. Example:</p>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">hash</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">nick</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">color</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="../library/functions.html#py:function:hash"><code class="xref py function docutils literal">hash</code></a> truncates the value returned from an object's custom
+<p><a class="reference internal" href="../library/functions.html#py:function:hash"><code class="xref py function docutils literal">hash</code></a> truncates the value returned from an object’s custom
 <a class="reference internal" href="datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> method to the size of a <a class="reference internal" href="../c-api/intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>.  This is
 typically 8 bytes on 64-bit builds and 4 bytes on 32-bit builds.  If an
-object's   <a class="reference internal" href="datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> must interoperate on builds of different bit
+object’s   <a class="reference internal" href="datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> must interoperate on builds of different bit
 sizes, be sure to check the width on all supported builds.  An easy way
 to do this is with
 <code>python -c "import sys; print(sys.hash_info.width)"</code>.</p>
@@ -2304,8 +2304,8 @@ to do this is with
 <a class="reference internal" href="datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a>, its instances will not be usable as items in hashable
 collections.  If a class defines mutable objects and implements an
 <a class="reference internal" href="datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__</code></a> method, it should not implement <a class="reference internal" href="datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a>, since the
-implementation of <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> collections requires that a key's hash value is
-immutable (if the object's hash value changes, it will be in the wrong hash
+implementation of <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> collections requires that a key’s hash value is
+immutable (if the object’s hash value changes, it will be in the wrong hash
 bucket).</p>
 <p>User-defined classes have <a class="reference internal" href="datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__</code></a> and <a class="reference internal" href="datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> methods
 by default (inherited from the <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> class); with them, all objects compare
@@ -2328,7 +2328,7 @@ an <code>isinstance(obj, collections.abc.Hashable)</code> call.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>By default, the <a class="reference internal" href="datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> values of str and bytes objects are
-"salted" with an unpredictable random value.  Although they
+“salted” with an unpredictable random value.  Although they
 remain constant within an individual Python process, they are not
 predictable between repeated invocations of Python.</p>
 <p>This is intended to provide protection against a denial-of-service caused
@@ -2489,7 +2489,7 @@ a module object to a subclass of <a class="reference internal" href="../library/
 <p>Defining module <code>__getattr__</code> and setting module <code>__class__</code> only
 affect lookups made using the attribute access syntax – directly accessing
 the module globals (whether by code within the module, or via a reference
-to the module's globals dictionary) is unaffected.</p>
+to the module’s globals dictionary) is unaffected.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -2511,10 +2511,10 @@ to the module's globals dictionary) is unaffected.</p>
 <h4 id="implementing-descriptors"><span class="section-number">3.3.2.2. </span>Implementing Descriptors</h4>
 <p>The following methods only apply when an instance of the class containing the
 method (a so-called <em>descriptor</em> class) appears in an <em>owner</em> class (the
-descriptor must be in either the owner's class dictionary or in the class
-dictionary for one of its parents).  In the examples below, "the attribute"
+descriptor must be in either the owner’s class dictionary or in the class
+dictionary for one of its parents).  In the examples below, “the attribute”
 refers to the attribute whose name is the key of the property in the owner
-class' <a class="reference internal" href="datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.  The <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> class itself does not
+class’ <a class="reference internal" href="datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.  The <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> class itself does not
 implement any of these protocols.</p>
 <dl class="py method">
   <dt id="py:method:object.__get__"><code class="sig-name">object.__get__(self, instance, owner=None)</code></dt>
@@ -2525,10 +2525,10 @@ the attribute was accessed through, or <code>None</code> when the attribute is
 accessed through the <em>owner</em>.</p>
 <p>This method should return the computed attribute value or raise an
 <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> exception.</p>
-<p>:PEP:`252` specifies that <a class="reference internal" href="datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> is callable with one or two
-arguments.  Python's own built-in descriptors support this specification;
+<p><span class="target" id="index-104"></span><a class="pep reference external" href="https://peps.python.org/pep-0252/"><strong>PEP 252</strong></a> specifies that <a class="reference internal" href="datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> is callable with one or two
+arguments.  Python’s own built-in descriptors support this specification;
 however, it is likely that some third-party tools have descriptors
-that require both arguments.  Python's own <a class="reference internal" href="datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a>
+that require both arguments.  Python’s own <a class="reference internal" href="datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a>
 implementation always passes in both arguments whether they are required
 or not.</p>
 </dd>
@@ -2538,7 +2538,7 @@ or not.</p>
   <dd><p>Called to set the attribute on an instance <em>instance</em> of the owner class to a
 new value, <em>value</em>.</p>
 <p>Note, adding <a class="reference internal" href="datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> or <a class="reference internal" href="datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__</code></a> changes the kind of
-descriptor to a "data descriptor".  See <a href="datamodel.html#descriptor-invocation">Invoking Descriptors</a> for
+descriptor to a “data descriptor”.  See <a href="datamodel.html#descriptor-invocation">Invoking Descriptors</a> for
 more details.</p>
 </dd>
 </dl>
@@ -2561,13 +2561,13 @@ CPython sets this attribute for unbound methods that are implemented in C).</p>
 </dl>
 <a id="descriptor-invocation"></a>
 <h4 id="invoking-descriptors"><span class="section-number">3.3.2.3. </span>Invoking Descriptors</h4>
-<p>In general, a descriptor is an object attribute with "binding behavior", one
+<p>In general, a descriptor is an object attribute with “binding behavior”, one
 whose attribute access has been overridden by methods in the descriptor
 protocol:  <a class="reference internal" href="datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a>, <a class="reference internal" href="datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a>, and
 <a class="reference internal" href="datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__</code></a>. If any of
 those methods are defined for an object, it is said to be a descriptor.</p>
 <p>The default behavior for attribute access is to get, set, or delete the
-attribute from an object's dictionary. For instance, <code>a.x</code> has a lookup chain
+attribute from an object’s dictionary. For instance, <code>a.x</code> has a lookup chain
 starting with <code>a.__dict__['x']</code>, then <code>type(a).__dict__['x']</code>, and
 continuing through the base classes of <code>type(a)</code> excluding metaclasses.</p>
 <p>However, if the looked-up value is an object defining one of the descriptor
@@ -2595,52 +2595,13 @@ descriptor method:    <code>x.__get__(a)</code>.</p>
 returns <code>B.__dict__['x'].__get__(a, A)</code>.  If not a descriptor, <code>x</code> is
 returned unchanged.</p>
 </dd>
-<dt>.. testcode::</dt>
-<dd><p>:hide:</p>
-<dl>
-<dt>class Desc:</dt>
-<dd><dl>
-<dt>def __get__(*args):</dt>
-<dd><p>return args</p>
-</dd>
-</dl>
-</dd>
-</dl>
-<p>class B:</p>
-<blockquote>
-<p>x = Desc()</p>
-</blockquote>
-<p>class A(B):</p>
-<blockquote>
-<p>x = 999</p>
-<dl>
-<dt>def m(self):</dt>
-<dd><p>'Demonstrate these two descriptor invocations are equivalent'
-result1 = super(A, self).x
-result2 = B.__dict__['x'].__get__(self, A)
-return result1 == result2</p>
-</dd>
-</dl>
-</blockquote>
-</dd>
-<dt>.. doctest::</dt>
-<dd><p>:hide:</p>
-<div class="highlight hl-code"><pre>
-&gt;&gt;&gt; a = A()
-&gt;&gt;&gt; a.__class__.__mro__.index(B) &gt; a.__class__.__mro__.index(A)
-True
-&gt;&gt;&gt; super(A, a).x == B.__dict__['x'].__get__(a, A)
-True
-&gt;&gt;&gt; a.m()
-True</pre></div>
-</dd>
 </dl>
 <p>For instance bindings, the precedence of descriptor invocation depends on
 which descriptor methods are defined.  A descriptor can define any combination
 of <a class="reference internal" href="datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a>, <a class="reference internal" href="datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> and
 <a class="reference internal" href="datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__</code></a>.  If it does not
 define <code class="xref py method docutils literal">__get__</code>, then accessing the attribute will return the descriptor
-object itself unless there is a value in the object's instance dictionary.  If
+object itself unless there is a value in the object’s instance dictionary.  If
 the descriptor defines <code class="xref py method docutils literal">__set__</code> and/or <code class="xref py method docutils literal">__delete__</code>, it is a data
 descriptor; if it defines neither, it is a non-data descriptor.  Normally, data
 descriptors define both <code class="xref py method docutils literal">__get__</code> and <code class="xref py method docutils literal">__set__</code>, while non-data
@@ -2731,7 +2692,7 @@ but only one parent is allowed to have attributes created by slots
 </li>
 <li><p>If an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> is used for <em>__slots__</em> then a <a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a> is
 created for each
-of the iterator's values. However, the <em>__slots__</em> attribute will be an empty
+of the iterator’s values. However, the <em>__slots__</em> attribute will be an empty
 iterator.</p>
 </li>
 </ul>
@@ -2740,7 +2701,7 @@ iterator.</p>
 <p>Whenever a class inherits from another class, <a class="reference internal" href="datamodel.html#py:method:object.__init_subclass__"><code class="xref py method docutils literal">__init_subclass__</code></a> is
 called on the parent class. This way, it is possible to write classes which
 change the behavior of subclasses. This is closely related to class
-decorators, but where class decorators only affect the specific class they're
+decorators, but where class decorators only affect the specific class they’re
 applied to, <code>__init_subclass__</code> solely applies to future subclasses of the
 class defining the method.</p>
 <dl class="py method">
@@ -2749,7 +2710,7 @@ class defining the method.</p>
 <em>cls</em> is then the new subclass. If defined as a normal instance method,
 this method is implicitly converted to a class method.</p>
 <p>Keyword arguments which are given to a new class are passed to
-the parent class's <code>__init_subclass__</code>. For compatibility with
+the parent class’s <code>__init_subclass__</code>. For compatibility with
 other classes using <code>__init_subclass__</code>, one should take out the
 needed keyword arguments and pass the others over to the base
 class, as in:</p>
@@ -2854,10 +2815,10 @@ empty: in these cases, the original base is ignored.</p>
 <dd><p>Dynamically resolve bases that are not instances of <a class="reference internal" href="../library/functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a>.</p>
 </dd>
 <dt><a class="reference internal" href="../library/types.html#py:function:types.get_original_bases"><code class="xref py function docutils literal">types.get_original_bases</code></a></dt>
-<dd><p>Retrieve a class's "original bases" prior to modifications by
+<dd><p>Retrieve a class’s “original bases” prior to modifications by
 <a class="reference internal" href="datamodel.html#py:method:object.__mro_entries__"><code class="xref py method docutils literal">__mro_entries__</code></a>.</p>
 </dd>
-<dt><span class="target" id="index-104"></span><a class="pep reference external" href="https://peps.python.org/pep-0560/"><strong>PEP 560</strong></a></dt>
+<dt><span class="target" id="index-105"></span><a class="pep reference external" href="https://peps.python.org/pep-0560/"><strong>PEP 560</strong></a></dt>
 <dd><p>Core support for typing module and generic types.</p>
 </dd>
 </dl>
@@ -2896,7 +2857,7 @@ is initialised as an empty ordered mapping.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-105"></span><a class="pep reference external" href="https://peps.python.org/pep-3115/"><strong>PEP 3115</strong></a> - Metaclasses in Python 3000</dt>
+<dt><span class="target" id="index-106"></span><a class="pep reference external" href="https://peps.python.org/pep-3115/"><strong>PEP 3115</strong></a> - Metaclasses in Python 3000</dt>
 <dd><p>Introduced the <code>__prepare__</code> namespace hook</p>
 </dd>
 </dl>
@@ -2961,7 +2922,7 @@ becomes the <a class="reference internal" href="datamodel.html#py:attribute:type
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-106"></span><a class="pep reference external" href="https://peps.python.org/pep-3135/"><strong>PEP 3135</strong></a> - New super</dt>
+<dt><span class="target" id="index-107"></span><a class="pep reference external" href="https://peps.python.org/pep-3135/"><strong>PEP 3135</strong></a> - New super</dt>
 <dd><p>Describes the implicit <code>__class__</code> closure reference</p>
 </dd>
 </dl>
@@ -2975,8 +2936,8 @@ locking/synchronization.</p>
 <p>The following methods are used to override the default behavior of the
 <a class="reference internal" href="../library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> and <a class="reference internal" href="../library/functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a> built-in functions.</p>
 <p>In particular, the metaclass <a class="reference internal" href="../library/abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">abc.ABCMeta</code></a> implements these methods in
-order to allow the addition of Abstract Base Classes (ABCs) as "virtual base
-classes" to any class or type (including built-in types), including other
+order to allow the addition of Abstract Base Classes (ABCs) as “virtual base
+classes” to any class or type (including built-in types), including other
 ABCs.</p>
 <dl class="py method">
   <dt id="py:method:type.__instancecheck__"><code class="sig-name">type.__instancecheck__(self, instance)</code></dt>
@@ -2999,7 +2960,7 @@ case the instance is itself a class.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-107"></span><a class="pep reference external" href="https://peps.python.org/pep-3119/"><strong>PEP 3119</strong></a> - Introducing Abstract Base Classes</dt>
+<dt><span class="target" id="index-108"></span><a class="pep reference external" href="https://peps.python.org/pep-3119/"><strong>PEP 3119</strong></a> - Introducing Abstract Base Classes</dt>
 <dd><p>Includes the specification for customizing <a class="reference internal" href="../library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> and
 <a class="reference internal" href="../library/functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a> behavior through <a class="reference internal" href="datamodel.html#py:method:type.__instancecheck__"><code class="xref py method docutils literal">__instancecheck__</code></a> and
 <a class="reference internal" href="datamodel.html#py:method:type.__subclasscheck__"><code class="xref py method docutils literal">__subclasscheck__</code></a>, with motivation for this functionality
@@ -3010,14 +2971,14 @@ module) to the language.</p>
 </div>
 <h3 id="emulating-generic-types"><span class="section-number">3.3.5. </span>Emulating generic types</h3>
 <p>When using <a class="reference internal" href="../glossary.html#term-annotation"><span class="xref std std-term">type annotations</span></a>, it is often useful to
-<em>parameterize</em> a <a class="reference internal" href="../glossary.html#term-generic-type"><span class="xref std std-term">generic type</span></a> using Python's square-brackets notation.
+<em>parameterize</em> a <a class="reference internal" href="../glossary.html#term-generic-type"><span class="xref std std-term">generic type</span></a> using Python’s square-brackets notation.
 For example, the annotation <code>list[int]</code> might be used to signify a
 <a class="reference internal" href="../library/stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> in which all the elements are of type <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-108"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a> - Type Hints</dt>
-<dd><p>Introducing Python's framework for type annotations</p>
+<dt><span class="target" id="index-109"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a> - Type Hints</dt>
+<dd><p>Introducing Python’s framework for type annotations</p>
 </dd>
 <dt><a href="../library/stdtypes.html#types-genericalias">Generic Alias Types</a></dt>
 <dd><p>Documentation for objects representing parameterized generic classes</p>
@@ -3056,7 +3017,7 @@ purposes other than type hinting is discouraged.</p>
 <h4 id="class-getitem-versus-getitem"><span class="section-number">3.3.5.2. </span><em>__class_getitem__</em> versus <em>__getitem__</em></h4>
 <p>Usually, the <a href="expressions.html#subscriptions">subscription</a> of an object using square
 brackets will call the <a class="reference internal" href="datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a> instance method defined on
-the object's class. However, if the object being subscribed is itself a class,
+the object’s class. However, if the object being subscribed is itself a class,
 the class method <a class="reference internal" href="datamodel.html#py:method:object.__class_getitem__"><code class="xref py method docutils literal">__class_getitem__</code></a> may be called instead.
 <code>__class_getitem__()</code> should return a <a href="../library/stdtypes.html#types-genericalias">GenericAlias</a>
 object if it is properly defined.</p>
@@ -3093,7 +3054,7 @@ called:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">            <span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python">&#39;</span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">class_of_obj</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python">&#39; object is not subscriptable<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span></pre></div>
 <p>In Python, all classes are themselves instances of other classes. The class of
-a class is known as that class's <a class="reference internal" href="../glossary.html#term-metaclass"><span class="xref std std-term">metaclass</span></a>, and most classes have the
+a class is known as that class’s <a class="reference internal" href="../glossary.html#term-metaclass"><span class="xref std std-term">metaclass</span></a>, and most classes have the
 <a class="reference internal" href="../library/functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a> class as their metaclass. <a class="reference internal" href="../library/functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a> does not define
 <a class="reference internal" href="datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a>, meaning that expressions such as <code>list[int]</code>,
 <code>dict[str, float]</code> and <code>tuple[str, bytes]</code> all result in
@@ -3140,19 +3101,19 @@ behaviour. An example of this can be found in the <a class="reference internal" 
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-109"></span><a class="pep reference external" href="https://peps.python.org/pep-0560/"><strong>PEP 560</strong></a> - Core Support for typing module and generic types</dt>
+<dt><span class="target" id="index-110"></span><a class="pep reference external" href="https://peps.python.org/pep-0560/"><strong>PEP 560</strong></a> - Core Support for typing module and generic types</dt>
 <dd><p>Introducing <a class="reference internal" href="datamodel.html#py:method:object.__class_getitem__"><code class="xref py method docutils literal">__class_getitem__</code></a>, and outlining when a
 <a href="expressions.html#subscriptions">subscription</a> results in <code>__class_getitem__()</code>
 being called instead of <a class="reference internal" href="datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a></p>
 </dd>
 </dl>
 </div>
-<a id="callable-types"></a>
+<a id="callable-types-1"></a>
 <h3 id="emulating-callable-objects"><span class="section-number">3.3.6. </span>Emulating callable objects</h3>
 <dl class="py method">
   <dt id="py:method:object.__call__"><code class="sig-name">object.__call__(self[, args...])</code></dt>
   <dd><span id="index-86"></span>
-<p>Called when the instance is "called" as a function; if this method is defined,
+<p>Called when the instance is “called” as a function; if this method is defined,
 <code>x(arg1, arg2, ...)</code> roughly translates to <code>type(x).__call__(x, arg1, ...)</code>.
 The <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> class itself does not provide this method.</p>
 </dd>
@@ -3171,7 +3132,7 @@ N</code> where <em>N</em> is the length of the sequence, or <a class="reference 
 range of items.  It is also recommended that mappings provide the methods
 <code class="xref py method docutils literal">keys</code>, <code class="xref py method docutils literal">values</code>, <code class="xref py method docutils literal">items</code>, <code class="xref py method docutils literal">get</code>, <code class="xref py method docutils literal">clear</code>,
 <code class="xref py method docutils literal">setdefault</code>, <code class="xref py method docutils literal">pop</code>, <code class="xref py method docutils literal">popitem</code>, <code class="xref py method docutils literal">copy</code>, and
-<code class="xref py method docutils literal">update</code> behaving similar to those for Python's standard <a class="reference internal" href="../library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dictionary</code></a>
+<code class="xref py method docutils literal">update</code> behaving similar to those for Python’s standard <a class="reference internal" href="../library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dictionary</code></a>
 objects.  The <a class="reference internal" href="../library/collections.abc.html#py:module:collections.abc" title="collections.abc: Abstract base classes for containers"><code class="xref py module docutils literal">collections.abc</code></a> module provides a
 <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.MutableMapping"><code class="xref py class docutils literal">MutableMapping</code></a>
 <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base class</span></a> to help create those methods from a base set of
@@ -3191,16 +3152,16 @@ operators.</p>
 <p>It is recommended that both mappings and sequences implement the
 <a class="reference internal" href="datamodel.html#py:method:object.__contains__"><code class="xref py method docutils literal">__contains__</code></a> method to allow efficient use of the <code>in</code>
 operator; for
-mappings, <code>in</code> should search the mapping's keys; for sequences, it should
+mappings, <code>in</code> should search the mapping’s keys; for sequences, it should
 search through the values.  It is further recommended that both mappings and
 sequences implement the <a class="reference internal" href="datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__</code></a> method to allow efficient iteration
 through the container; for mappings, <code class="xref py method docutils literal">__iter__</code> should iterate
-through the object's keys; for sequences, it should iterate through the values.</p>
+through the object’s keys; for sequences, it should iterate through the values.</p>
 <dl class="py method">
   <dt id="py:method:object.__len__"><code class="sig-name">object.__len__(self)</code></dt>
   <dd><span id="index-87"></span>
 <p>Called to implement the built-in function <a class="reference internal" href="../library/functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a>.  Should return the length
-of the object, an integer <code>&gt;=</code> 0.  Also, an object that doesn't define a
+of the object, an integer <code>&gt;=</code> 0.  Also, an object that doesn’t define a
 <a class="reference internal" href="datamodel.html#py:method:object.__bool__"><code class="xref py method docutils literal">__bool__</code></a> method and whose <code class="xref py method docutils literal">__len__</code> method returns zero is
 considered to be false in a Boolean context.</p>
 <div class="directive-error">
@@ -3221,7 +3182,7 @@ considered to be false in a Boolean context.</p>
 length for the object (which may be greater or less than the actual length).
 The length must be an integer <code>&gt;=</code> 0. The return value may also be
 <a class="reference internal" href="../library/constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a>, which is treated the same as if the
-<code>__length_hint__</code> method didn't exist at all. This method is purely an
+<code>__length_hint__</code> method didn’t exist at all. This method is purely an
 optimization and is never required for correctness.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -3317,7 +3278,7 @@ also does not require the object be iterable.</p>
   <dd><p>Called to implement membership test operators.  Should return true if <em>item</em>
 is in <em>self</em>, false otherwise.  For mapping objects, this should consider the
 keys of the mapping rather than the values or the key-item pairs.</p>
-<p>For objects that don't define <a class="reference internal" href="datamodel.html#py:method:object.__contains__"><code class="xref py method docutils literal">__contains__</code></a>, the membership test first
+<p>For objects that don’t define <a class="reference internal" href="datamodel.html#py:method:object.__contains__"><code class="xref py method docutils literal">__contains__</code></a>, the membership test first
 tries iteration via <a class="reference internal" href="datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__</code></a>, then the old sequence iteration
 protocol via <a class="reference internal" href="datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a>, see <a href="expressions.html#membership-test-details">this section in the language
 reference</a>.</p>
@@ -3380,7 +3341,7 @@ arguments, it should return <a class="reference internal" href="../library/const
 <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a>, <code>**</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&amp;</code>, <code>^</code>, <code>|</code>) with reflected
 (swapped) operands.  These functions are only called if the operands
 are of different types, when the left operand does not support the corresponding
-operation [#]_, or the right operand's class is derived from the left operand's
+operation [#]_, or the right operand’s class is derived from the left operand’s
 class. [#]_ For instance, to evaluate the expression <code>x - y</code>, where <em>y</em> is
 an instance of a class that has an <a class="reference internal" href="datamodel.html#py:method:object.__rsub__"><code class="xref py method docutils literal">__rsub__</code></a> method, <code>type(y).__rsub__(y, x)</code>
 is called if <code>type(x).__sub__(x, y)</code> returns <a class="reference internal" href="../library/constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a> or <code>type(y)</code>
@@ -3396,11 +3357,11 @@ power operator.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>If the right operand's type is a subclass of the left operand's type and
+<p>If the right operand’s type is a subclass of the left operand’s type and
 that subclass provides a different implementation of the reflected method
-for the operation, this method will be called before the left operand's
+for the operation, this method will be called before the left operand’s
 non-reflected method. This behavior allows subclasses to override their
-ancestors' operations.</p>
+ancestors’ operations.</p>
 </div>
 </dd>
 </dl>
@@ -3430,7 +3391,7 @@ equivalent to <code>x = x.__iadd__(y)</code> . If <a class="reference internal" 
 returns <code class="xref py data docutils literal">NotImplemented</code>, <code>x.__add__(y)</code> and
 <code>y.__radd__(x)</code> are considered, as with the evaluation of <code>x + y</code>. In
 certain situations, augmented assignment can result in unexpected errors (see
-<a href="../faq/programming.html#faq-augmented-assignment-tuple-error">Why does a_tuple[i] += ['item'] raise an exception when the addition works?</a>), but this behavior is in fact
+<a href="../faq/programming.html#faq-augmented-assignment-tuple-error">Why does a_tuple[i] += [‘item’] raise an exception when the addition works?</a>), but this behavior is in fact
 part of the data model.</p>
 </dd>
 </dl>
@@ -3499,7 +3460,7 @@ The <a class="reference internal" href="../library/functions.html#py:class:objec
 <dl class="py method">
   <dt id="py:method:object.__enter__"><code class="sig-name">object.__enter__(self)</code></dt>
   <dd><p>Enter the runtime context related to this object. The :keyword:`with` statement
-will bind this method's return value to the target(s) specified in the
+will bind this method’s return value to the target(s) specified in the
 :keyword:`!as` clause of the statement, if any.</p>
 </dd>
 </dl>
@@ -3512,13 +3473,13 @@ without an exception, all three arguments will be <a class="reference internal" 
 (i.e., prevent it from being propagated), it should return a true value.
 Otherwise, the exception will be processed normally upon exit from this method.</p>
 <p>Note that <a class="reference internal" href="datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> methods should not reraise the passed-in exception;
-this is the caller's responsibility.</p>
+this is the caller’s responsibility.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-110"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a> - The "with" statement</dt>
+<dt><span class="target" id="index-111"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a> - The “with” statement</dt>
 <dd><p>The specification, background, and examples for the Python :keyword:`with`
 statement.</p>
 </dd>
@@ -3550,7 +3511,7 @@ a <a class="reference internal" href="../library/exceptions.html#py:exception:Ty
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-111"></span><a class="pep reference external" href="https://peps.python.org/pep-0634/"><strong>PEP 634</strong></a> - Structural Pattern Matching</dt>
+<dt><span class="target" id="index-112"></span><a class="pep reference external" href="https://peps.python.org/pep-0634/"><strong>PEP 634</strong></a> - Structural Pattern Matching</dt>
 <dd><p>The specification for the Python <code>match</code> statement.</p>
 </dd>
 </dl>
@@ -3589,7 +3550,7 @@ to implement this method.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-112"></span><a class="pep reference external" href="https://peps.python.org/pep-0688/"><strong>PEP 688</strong></a> - Making the buffer protocol accessible in Python</dt>
+<dt><span class="target" id="index-113"></span><a class="pep reference external" href="https://peps.python.org/pep-0688/"><strong>PEP 688</strong></a> - Making the buffer protocol accessible in Python</dt>
 <dd><p>Introduces the Python <code>__buffer__</code> and <code>__release_buffer__</code> methods.</p>
 </dd>
 <dt><a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Buffer"><code class="xref py class docutils literal">collections.abc.Buffer</code></a></dt>
@@ -3620,7 +3581,7 @@ Returns a new dictionary object mapping attribute/parameter names to their annot
 <p>Takes a format parameter specifying the format in which annotations values should be provided.
 It must be a member of the <a class="reference internal" href="../library/annotationlib.html#py:class:annotationlib.Format"><code class="xref py class docutils literal">annotationlib.Format</code></a> enum, or an integer with
 a value corresponding to a member of the enum.</p>
-<p>If an annotate function doesn't support the requested format, it must raise
+<p>If an annotate function doesn’t support the requested format, it must raise
 <a class="reference internal" href="../library/exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a>. Annotate functions must always support
 <a class="reference internal" href="../library/annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a> format; they must not raise
 <a class="reference internal" href="../library/exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError()</code></a> when called with this format.</p>
@@ -3636,7 +3597,7 @@ to <code>None</code> (it can’t be deleted), rather than set to a function that
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-113"></span><a class="pep reference external" href="https://peps.python.org/pep-0649/"><strong>PEP 649</strong></a> — Deferred evaluation of annotation using descriptors</dt>
+<dt><span class="target" id="index-114"></span><a class="pep reference external" href="https://peps.python.org/pep-0649/"><strong>PEP 649</strong></a> — Deferred evaluation of annotation using descriptors</dt>
 <dd><p>Introduces lazy evaluation of annotations and the <code>__annotate__</code> function.</p>
 </dd>
 </dl>
@@ -3644,7 +3605,7 @@ to <code>None</code> (it can’t be deleted), rather than set to a function that
 <a id="special-lookup"></a>
 <h3 id="special-method-lookup"><span class="section-number">3.3.13. </span>Special method lookup</h3>
 <p>For custom classes, implicit invocations of special methods are only guaranteed
-to work correctly if defined on an object's type, not in the object's instance
+to work correctly if defined on an object’s type, not in the object’s instance
 dictionary.  That behaviour is the reason why the following code raises an
 exception:</p>
 <div class="highlight hl-code"><pre>
@@ -3671,7 +3632,7 @@ itself:</p>
 <span class="hl-source hl-python">  <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">File</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">&lt;stdin&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">line</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span>, <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">TypeError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">descriptor</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__hash__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">of</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">int<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">object</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">needs</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">an</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argument</span></span></span></pre></div>
 <p>Incorrectly attempting to invoke an unbound method of a class in this way is
-sometimes referred to as 'metaclass confusion', and is avoided by bypassing
+sometimes referred to as ‘metaclass confusion’, and is avoided by bypassing
 the instance when looking up special methods:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__hash__</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">hash</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -3680,7 +3641,7 @@ the instance when looking up special methods:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">True</span></span></pre></div>
 <p>In addition to bypassing any instance attributes in the interest of
 correctness, implicit special method lookup generally also bypasses the
-<a class="reference internal" href="datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a> method even of the object's metaclass:</p>
+<a class="reference internal" href="datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a> method even of the object’s metaclass:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Meta</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__getattribute__</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -3732,7 +3693,7 @@ The <a class="reference internal" href="../library/functions.html#py:class:objec
 this method.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The language doesn't place any restriction on the type or value of the
+<p>The language doesn’t place any restriction on the type or value of the
 objects yielded by the iterator returned by <code>__await__</code>, as this is
 specific to the implementation of the asynchronous execution framework
 (e.g. <a class="reference internal" href="../library/asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a>) that will be managing the <a class="reference internal" href="../glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> object.</p>
@@ -3744,13 +3705,13 @@ specific to the implementation of the asynchronous execution framework
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><span class="target" id="index-114"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a> for additional information about awaitable objects.</p>
+<p><span class="target" id="index-115"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a> for additional information about awaitable objects.</p>
 </div>
 <h3 id="coroutine-objects"><span class="section-number">3.4.2. </span>Coroutine Objects</h3>
 <p><a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">Coroutine objects</span></a> are <a class="reference internal" href="../glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> objects.
-A coroutine's execution can be controlled by calling <a class="reference internal" href="datamodel.html#py:method:object.__await__"><code class="xref py method docutils literal">__await__</code></a> and
+A coroutine’s execution can be controlled by calling <a class="reference internal" href="datamodel.html#py:method:object.__await__"><code class="xref py method docutils literal">__await__</code></a> and
 iterating over the result.  When the coroutine has finished executing and
-returns, the iterator raises <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a>, and the exception's
+returns, the iterator raises <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a>, and the exception’s
 <a class="reference internal" href="../library/exceptions.html#py:attribute:StopIteration.value"><code class="xref py attribute docutils literal">value</code></a> attribute holds the return value.  If the
 coroutine raises an exception, it is propagated by the iterator.  Coroutines
 should not directly raise unhandled <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> exceptions.</p>

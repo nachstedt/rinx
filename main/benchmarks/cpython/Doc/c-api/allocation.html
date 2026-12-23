@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -251,8 +251,8 @@
   <dd><p>Initialize a newly allocated object <em>op</em> with its type and initial
 reference.  Returns the initialized object.  Other fields of the object are
 not initialized.  Despite its name, this function is unrelated to the
-object's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a>
-slot).  Specifically, this function does <strong>not</strong> call the object's
+object’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a>
+slot).  Specifically, this function does <strong>not</strong> call the object’s
 <code class="xref py method docutils literal">__init__</code> method.</p>
 <p>In general, consider this function to be a low-level routine. Use
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> where possible.
@@ -260,7 +260,7 @@ For implementing <code class="xref c member docutils literal">tp_alloc</code> fo
 <a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a> or <a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c function docutils literal">PyObject_New</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This function only initializes the object's memory corresponding to the
+<p>This function only initializes the object’s memory corresponding to the
 initial <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> structure.  It does not zero the rest.</p>
 </div>
 </dd>
@@ -271,7 +271,7 @@ initial <a class="reference internal" href="structures.html#c:type:PyObject"><co
 length information for a variable-size object.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This function only initializes some of the object's memory.  It does not
+<p>This function only initializes some of the object’s memory.  It does not
 zero the rest.</p>
 </div>
 </dd>
@@ -283,9 +283,9 @@ Python type object <em>typeobj</em> (<code>PyTypeObject*</code>) by calling
 <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a> to allocate memory and initializing it like
 <a class="reference internal" href="allocation.html#c:function:PyObject_Init"><code class="xref c function docutils literal">PyObject_Init</code></a>.  The caller will own the only reference to the
 object (i.e. its reference count will be one).</p>
-<p>Avoid calling this directly to allocate memory for an object; call the type's
+<p>Avoid calling this directly to allocate memory for an object; call the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot instead.</p>
-<p>When populating a type's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
+<p>When populating a type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
 <a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a> is preferred over a custom function that
 simply calls this macro.</p>
 <p>This macro does not call <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a>,
@@ -294,7 +294,7 @@ simply calls this macro.</p>
 <p>This cannot be used for objects with <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> set in
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_flags"><code class="xref c member docutils literal">tp_flags</code></a>; use <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c macro docutils literal">PyObject_GC_New</code></a> instead.</p>
 <p>Memory allocated by this macro must be freed with <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a>
-(usually called via the object's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
+(usually called via the object’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The returned memory is not guaranteed to have been completely zeroed
@@ -339,16 +339,16 @@ fully initialized object, call <em>typeobj</em> instead.  For example:</p>
 determine their size at construction time.  Embedding the array of fields
 into the same allocation decreases the number of allocations, improving the
 memory management efficiency.</p>
-<p>Avoid calling this directly to allocate memory for an object; call the type's
+<p>Avoid calling this directly to allocate memory for an object; call the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot instead.</p>
-<p>When populating a type's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
+<p>When populating a type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
 <a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a> is preferred over a custom function that
 simply calls this macro.</p>
 <p>This cannot be used for objects with <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> set in
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_flags"><code class="xref c member docutils literal">tp_flags</code></a>; use <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_NewVar"><code class="xref c macro docutils literal">PyObject_GC_NewVar</code></a>
 instead.</p>
 <p>Memory allocated by this function must be freed with <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a>
-(usually called via the object's <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
+(usually called via the object’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The returned memory is not guaranteed to have been completely zeroed

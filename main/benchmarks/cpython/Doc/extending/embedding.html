@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -211,7 +211,7 @@ described in the previous chapters to construct and use Python objects.</p>
   <p class="admonition-title">See also</p>
 <dl>
 <dt><a href="../c-api/index.html#c-api-index">Python/C API Reference Manual</a></dt>
-<dd><p>The details of Python's C interface are given in this manual. A great deal of
+<dd><p>The details of Python’s C interface are given in this manual. A great deal of
 necessary information can be found here.</p>
 </dd>
 </dl>
@@ -393,7 +393,7 @@ section).</p>
 </div>
 <p>This code loads a Python script using <code>argv[1]</code>, and calls the function named
 in <code>argv[2]</code>.  Its integer arguments are the other values of the <code>argv</code>
-array.  If you <a href="embedding.html#compiling">compile and link</a> this program (let's call
+array.  If you <a href="embedding.html#compiling">compile and link</a> this program (let’s call
 the finished executable <strong class="program">call</strong>), and use it to execute a Python
 script, such as:</p>
 <div class="highlight-python notranslate">
@@ -432,7 +432,7 @@ conversion routine.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-operator hl-variadic hl-c">...</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_XDECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">pFunc</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>Once the script is loaded, the name we're looking for is retrieved using
+<p>Once the script is loaded, the name we’re looking for is retrieved using
 <a class="reference internal" href="../c-api/object.html#c:function:PyObject_GetAttrString"><code class="xref c function docutils literal">PyObject_GetAttrString</code></a>.  If the name exists, and the object returned is
 callable, you can safely assume that it is a function.  The program then
 proceeds by constructing a tuple of arguments as normal.  The call to the Python
@@ -540,10 +540,10 @@ between the system Python and your own compiled Python), it is recommended
 that you use the absolute path to :file:`python{X.Y}-config`, as in the above
 example.</p>
 </div>
-<p>If this procedure doesn't work for you (it is not guaranteed to work for
+<p>If this procedure doesn’t work for you (it is not guaranteed to work for
 all Unix-like platforms; however, we welcome <a href="../bugs.html#reporting-bugs">bug reports</a>)
-you will have to read your system's documentation about dynamic linking and/or
-examine Python's :file:`Makefile` (use <a class="reference internal" href="../library/sysconfig.html#py:function:sysconfig.get_makefile_filename"><code class="xref py function docutils literal">sysconfig.get_makefile_filename</code></a>
+you will have to read your system’s documentation about dynamic linking and/or
+examine Python’s :file:`Makefile` (use <a class="reference internal" href="../library/sysconfig.html#py:function:sysconfig.get_makefile_filename"><code class="xref py function docutils literal">sysconfig.get_makefile_filename</code></a>
 to find its location) and compilation
 options.  In this case, the <a class="reference internal" href="../library/sysconfig.html#py:module:sysconfig" title="sysconfig: Python's configuration information"><code class="xref py module docutils literal">sysconfig</code></a> module is a useful tool to
 programmatically extract the configuration values that you will want to

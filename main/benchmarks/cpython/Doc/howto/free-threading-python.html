@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -289,7 +289,7 @@ While not all software will benefit from this automatically, programs
 designed with threading in mind will run faster on multi-core hardware.</p>
 <p>Some third-party packages, in particular ones
 with an <a class="reference internal" href="../glossary.html#term-extension-module"><span class="xref std std-term">extension module</span></a>, may not be ready for use in a
-free-threaded build, and will re-enable the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a>.</p>
+free-threaded build, and will re-enable the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a>.</p>
 <p>This document describes the implications of free threading
 for Python code.  See <a href="free-threading-extensions.html#freethreading-extensions-howto">C API Extension Support for Free Threading</a> for information on
 how to write C extensions that support the free-threaded build.</p>
@@ -308,7 +308,7 @@ community-maintained installation guide for installing free-threaded Python.</p>
 should be used to build a free-threaded Python interpreter.</p>
 <h2 id="identifying-free-threaded-python">Identifying free-threaded Python</h2>
 <p>To check if the current interpreter supports free-threading, <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-V"><code class="xref std cmdoption docutils literal">python -VV</code></a>
-and <a class="reference internal" href="../library/sys.html#py:data:sys.version"><code class="xref py data docutils literal">sys.version</code></a> contain "free-threading build".
+and <a class="reference internal" href="../library/sys.html#py:data:sys.version"><code class="xref py data docutils literal">sys.version</code></a> contain “free-threading build”.
 The new <a class="reference internal" href="../library/sys.html#py:function:sys._is_gil_enabled"><code class="xref py function docutils literal">sys._is_gil_enabled</code></a> function can be used to check whether
 the GIL is actually disabled in the running process.</p>
 <p>The <code>sysconfig.get_config_var("Py_GIL_DISABLED")</code> configuration variable can
@@ -341,7 +341,7 @@ as a description of the current implementation, not a guarantee of current or
 future behavior.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>It's recommended to use the <a class="reference internal" href="../library/threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a> or other synchronization
+<p>It’s recommended to use the <a class="reference internal" href="../library/threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a> or other synchronization
 primitives instead of relying on the internal locks of built-in types, when
 possible.</p>
 </div>

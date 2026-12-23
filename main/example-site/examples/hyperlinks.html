@@ -54,6 +54,11 @@
           </li>
         
           <li class="toctree-l2">
+            <a href="hyperlinks.html#wrapped-targets">Wrapped Targets</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
             <a href="hyperlinks.html#case-insensitivity-and-normalization">Case Insensitivity and Normalization</a>
             
           </li>
@@ -294,6 +299,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -305,6 +315,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -374,6 +389,11 @@ and a URI that is all there is shows itself: <a href="https://www.python.org">ht
 a URI: <a href="https://www.rust-lang.org">the language</a> links where <code>Rust Language</code> does.
 A target can point at another target in the same way:</p>
 <p>so <a href="https://www.rust-lang.org">Rust</a> leads to the Rust site as well.</p>
+<p>A target without a destination, directly above another target, leads where that
+one does:</p>
+<p>so <a href="https://doc.rust-lang.org/cargo/">Cargo’s home</a> and <a href="https://doc.rust-lang.org/cargo/">Cargo</a> are the same link. Above an alias of a label or a
+section, it is a name for that place, which <code>:ref:</code> reaches too:</p>
+<p><a href="hyperlinks.html#external-targets">External Targets</a> and <a href="hyperlinks.html#external-targets">the same section</a>.</p>
 <h2 id="phrased-and-simple-links">Phrased and Simple Links</h2>
 <p>Phrased links use backticks and an underscore: <a href="https://www.python.org">Python Website</a>.
 Simple links are just a word followed by an underscore: <a href="https://www.sphinx-doc.org">Sphinx</a>. The word
@@ -381,28 +401,51 @@ may be in any script, and may join its parts with single hyphens, periods,
 underscores, plus signs or colons: <a href="https://de.wikipedia.org/wiki/Gr%C3%B6%C3%9Fe">Größe</a> or <a href="https://en.cppreference.com/w/c">C+1</a>.</p>
 <p>Ordinary identifiers that merely contain underscores, such as
 <code>my_variable_name</code> or <code>foo_bar_baz</code>, are left as plain text and are not
-treated as references, since they don't end in a trailing underscore. Nor is
+treated as references, since they don’t end in a trailing underscore. Nor is
 a word set inside other text, as in x=foo_=y: a reference starts and ends
 only where inline markup may.</p>
 <a id="hyperlinks-own-targets"></a>
 <h2 id="targets-belong-to-their-page">Targets Belong to Their Page</h2>
 <p>An external target is local to the page that writes it, as in docutils:
 the <a class="reference internal" href="seealso.html"><span class="doc">See Also Directive</span></a> page defines its own <code>Sphinx</code> target with a different
-URL, and each page's <code>Sphinx_</code> links use that page's definition. A named
+URL, and each page’s <code>Sphinx_</code> links use that page’s definition. A named
 reference never reaches another page — that is what <code>:ref:</code> is for, as in
 <a href="index.html#home-index">Rinx Example Site</a>.</p>
 <p>Section titles are targets of their own page too: <a href="#embedded-uris">Embedded URIs</a> links to
 the section above.</p>
+<h2 id="wrapped-targets">Wrapped Targets</h2>
+<p>A long name or URI may continue on indented lines, up to a blank one. The
+whitespace a URI is wrapped with is dropped: <a href="https://example.com/name">a target with a rather long name</a>
+and <a href="https://example.com/a/very/long/path">long URI</a>.</p>
 <h2 id="case-insensitivity-and-normalization">Case Insensitivity and Normalization</h2>
 <p>Target names are normalized. This means <a href="https://www.google.com">GOOGLE</a>, <a href="https://www.google.com">google</a>, and <a href="https://www.google.com">Google</a>
 all point to the same target defined above.</p>
 <h2 id="internal-references">Internal References</h2>
 <p>Of course, standard internal references still work: <a href="index.html#home-index">Rinx Example Site</a>.</p>
+<h3 id="inline-targets">Inline Targets</h3>
+<p>A target can also be a phrase of a sentence: <span class="target" id="this-very-phrase">this very phrase</span> is one, written
+as its text in backquotes with an underscore before them. <a href="#this-very-phrase">This very phrase</a>
+links it, as does an embedded alias, <a href="#this-very-phrase">the phrase above</a>,
+and <code>:ref:</code> reaches it from any page when given a title:
+<a href="hyperlinks.html#this-very-phrase">the same phrase</a>.</p>
+<p>Another target may lead to it, as <a href="#this-very-phrase">phrase</a> does:</p>
+<ul>
+<li><p>An inline target works wherever inline markup does, such as <span class="target" id="in-a-list">in a list</span>.</p>
+</li>
+</ul>
+<p><a href="#in-a-list">In a list</a> links that one. A quoted start-string, (_`), stays text.</p>
 <h2 id="anonymous-hyperlinks">Anonymous Hyperlinks</h2>
 <p>Anonymous hyperlinks use a double underscore (<code>__</code>). They are resolved
 based on their order of appearance.</p>
 <p>The first anonymous link points to the first anonymous target: <a href="https://example.com/one">Example 1</a>.
 The second anonymous link points to the second anonymous target: <a href="https://example.com/two">link2</a>.</p>
+<p>The dots and the colon may be left out: this is <a href="https://example.com/three">Example 3</a>.</p>
+<p>Without a destination, an anonymous target leads to what follows it, as a label
+does: <a href="#target-1">the next paragraph</a> and <a href="#target-2">the one after it</a>.</p>
+<a id="target-1"></a>
+<p>This paragraph is where the first of these links leads.</p>
+<a id="target-2"></a>
+<p>And this one is where the second does.</p>
 <p>You can also use embedded URIs anonymously: <a href="https://google.com">Google Search</a>.
 These do not consume targets from the list above.</p>
 

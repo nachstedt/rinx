@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -566,7 +566,7 @@ altogether, or fail to extract individual files.</p>
 algorithms used.</p>
 </dd>
 <dt><a href="https://infozip.sourceforge.net/">Info-ZIP Home Page</a></dt>
-<dd><p>Information about the Info-ZIP project's ZIP archive programs and development
+<dd><p>Information about the Info-ZIP project’s ZIP archive programs and development
 libraries.</p>
 </dd>
 </dl>
@@ -623,7 +623,7 @@ comments.</p>
 ZIP structures for an empty archive will be written to the file.</p>
 <p>ZipFile is also a context manager and therefore supports the
 :keyword:`with` statement.  In the example, <em>myzip</em> is closed after the
-:keyword:`!with` statement's suite is finished—even if an exception occurs:</p>
+:keyword:`!with` statement’s suite is finished—even if an exception occurs:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ZipFile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">spam.zip<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">w<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">myzip</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myzip</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">write</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">eggs.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -676,7 +676,7 @@ compression values.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>Added support for specifying member name encoding for reading
-metadata in the zipfile's directory and file headers.</p>
+metadata in the zipfile’s directory and file headers.</p>
 </div>
 </dd>
 </dl>
@@ -850,7 +850,7 @@ Previously, a <a class="reference internal" href="exceptions.html#py:exception:R
 </dl>
 <dl class="py method">
   <dt id="py:method:zipfile.ZipFile.testzip"><code class="sig-name">ZipFile.testzip()</code></dt>
-  <dd><p>Read all the files in the archive and check their CRC's and file headers.
+  <dd><p>Read all the files in the archive and check their CRC’s and file headers.
 Return the name of the first bad file, or else return <code>None</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -905,8 +905,8 @@ a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"
   <dd><p>Write a file into the archive.  The contents is <em>data</em>, which may be either
 a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> instance; if it is a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>,
 it is encoded as UTF-8 first.  <em>zinfo_or_arcname</em> is either the file
-name it will be given in the archive, or a <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> instance.  If it's
-an instance, at least the filename, date, and time must be given.  If it's a
+name it will be given in the archive, or a <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> instance.  If it’s
+an instance, at least the filename, date, and time must be given.  If it’s a
 name, the date and time is set to the current date and time.
 The archive must be opened with mode <code>'w'</code>, <code>'x'</code> or <code>'a'</code>.</p>
 <p>If given, <em>compress_type</em> overrides the value given for the <em>compression</em>
@@ -973,14 +973,14 @@ truncated.</p>
 <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipFile"><code class="xref py class docutils literal">ZipFile</code></a> instance or <code>file</code> suitable for passing to
 the <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipFile"><code class="xref py class docutils literal">ZipFile</code></a> constructor).</p>
 <p><code>at</code> specifies the location of this Path within the zipfile,
-e.g. 'dir/file.txt', 'dir/', or ''. Defaults to the empty string,
+e.g. ‘dir/file.txt’, ‘dir/’, or ‘’. Defaults to the empty string,
 indicating the root.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <a class="reference internal" href="zipfile.html#py:class:zipfile.Path"><code class="xref py class docutils literal">Path</code></a> class does not sanitize filenames within the ZIP archive. Unlike
 the <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">ZipFile.extract</code></a> and <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extractall"><code class="xref py method docutils literal">ZipFile.extractall</code></a> methods, it is the
-caller's responsibility to validate or sanitize filenames to prevent path traversal
-vulnerabilities (e.g., filenames containing ".." or absolute paths). When handling
+caller’s responsibility to validate or sanitize filenames to prevent path traversal
+vulnerabilities (e.g., filenames containing “..” or absolute paths). When handling
 untrusted archives, consider resolving filenames using <a class="reference internal" href="os.path.html#py:function:os.path.abspath"><code class="xref py function docutils literal">os.path.abspath</code></a>
 and checking against the target directory with <a class="reference internal" href="os.path.html#py:function:os.path.commonpath"><code class="xref py function docutils literal">os.path.commonpath</code></a>.</p>
 </div>
@@ -998,7 +998,7 @@ objects:</p>
   <dt id="py:method:zipfile.Path.open"><code class="sig-name">Path.open(mode='r', *, pwd, **)</code></dt>
   <dd><p>Invoke <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">ZipFile.open</code></a> on the current path.
 Allows opening for read or write, text or binary
-through supported modes: 'r', 'w', 'rb', 'wb'.
+through supported modes: ‘r’, ‘w’, ‘rb’, ‘wb’.
 Positional and keyword arguments are passed through to
 <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a> when opened as text and
 ignored otherwise.
@@ -1134,20 +1134,20 @@ changes.</p>
 <p>Instances have one method in addition to those of <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipFile"><code class="xref py class docutils literal">ZipFile</code></a> objects:</p>
 <dl class="py method">
   <dt id="py:method:zipfile.PyZipFile.writepy"><code class="sig-name">PyZipFile.writepy(pathname, basename='', filterfunc=None)</code></dt>
-  <dd><p>Search for files :file:`*.py` and add the corresponding file to the
+  <dd><p>Search for files :file:`\*.py` and add the corresponding file to the
 archive.</p>
 <p>If the <em>optimize</em> parameter to <a class="reference internal" href="zipfile.html#py:class:zipfile.PyZipFile"><code class="xref py class docutils literal">PyZipFile</code></a> was not given or <code>-1</code>,
-the corresponding file is a :file:`*.pyc` file, compiling if necessary.</p>
+the corresponding file is a :file:`\*.pyc` file, compiling if necessary.</p>
 <p>If the <em>optimize</em> parameter to <a class="reference internal" href="zipfile.html#py:class:zipfile.PyZipFile"><code class="xref py class docutils literal">PyZipFile</code></a> was <code>0</code>, <code>1</code> or
 <code>2</code>, only files with that optimization level (see <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>) are
 added to the archive, compiling if necessary.</p>
 <p>If <em>pathname</em> is a file, the filename must end with :file:`.py`, and
-just the (corresponding :file:`*.pyc`) file is added at the top level
+just the (corresponding :file:`\*.pyc`) file is added at the top level
 (no path information).  If <em>pathname</em> is a file that does not end with
 :file:`.py`, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> will be raised.  If it is a directory,
 and the directory is not a package directory, then all the files
-:file:`*.pyc` are added at the top level.  If the directory is a
-package directory, then all :file:`*.pyc` are added under the package
+:file:`\*.pyc` are added at the top level.  If the directory is a
+package directory, then all :file:`\*.pyc` are added under the package
 name as a file path, and if any subdirectories are package directories,
 all of these are added recursively in sorted order.</p>
 <p><em>basename</em> is intended for internal use only.</p>
@@ -1229,7 +1229,7 @@ the timestamp is also set to the limit.</p>
 <dl class="py method">
   <dt id="py:method:zipfile.ZipInfo.is_dir"><code class="sig-name">ZipInfo.is_dir()</code></dt>
   <dd><p>Return <code>True</code> if this archive member is a directory.</p>
-<p>This uses the entry's name: directories should always end with <code>/</code>.</p>
+<p>This uses the entry’s name: directories should always end with <code>/</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
 </div>
@@ -1243,8 +1243,8 @@ the timestamp is also set to the limit.</p>
 <dl class="py attribute">
   <dt id="py:attribute:zipfile.ZipInfo.date_time"><code class="sig-name">ZipInfo.date_time</code></dt>
   <dd><p>The time and date of the last modification to the archive member.  This is a
-tuple of six values representing the "last [modified] file time" and "last [modified] file date"
-fields from the ZIP file's central directory.</p>
+tuple of six values representing the “last [modified] file time” and “last [modified] file date”
+fields from the ZIP file’s central directory.</p>
 <p>The tuple contains:</p>
 <table>
 <thead>

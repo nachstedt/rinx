@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -464,7 +464,7 @@ or sample.</p>
 <tr>
 <td><p><a class="reference internal" href="statistics.html#py:function:statistics.mean"><code class="xref py function docutils literal">mean</code></a></p>
 </td>
-<td><p>Arithmetic mean ("average") of data.</p>
+<td><p>Arithmetic mean (“average”) of data.</p>
 </td>
 </tr>
 <tr>
@@ -585,7 +585,7 @@ tends to deviate from the typical or average values.</p>
 <tr>
 <td><p><a class="reference internal" href="statistics.html#py:function:statistics.correlation"><code class="xref py function docutils literal">correlation</code></a></p>
 </td>
-<td><p>Pearson and Spearman's correlation coefficients.</p>
+<td><p>Pearson and Spearman’s correlation coefficients.</p>
 </td>
 </tr>
 <tr>
@@ -603,7 +603,7 @@ However, for reading convenience, most of the examples show sorted sequences.</p
   <dt id="py:function:statistics.mean"><code class="sig-name">mean(data)</code></dt>
   <dd><p>Return the sample arithmetic mean of <em>data</em> which can be a sequence or iterable.</p>
 <p>The arithmetic mean is the sum of the data divided by the number of data
-points.  It is commonly called "the average", although it is only one of many
+points.  It is commonly called “the average”, although it is only one of many
 different mathematical averages.  It is a measure of the central location of
 the data.</p>
 <p>If <em>data</em> is empty, <a class="reference internal" href="statistics.html#py:exception:statistics.StatisticsError"><code class="xref py exception docutils literal">StatisticsError</code></a> will be raised.</p>
@@ -705,7 +705,7 @@ is the average speed?</p>
 &gt;&gt;&gt; harmonic_mean([40, 60], weights=[5, 30])
 56.0</pre></div>
 <p><a class="reference internal" href="statistics.html#py:exception:statistics.StatisticsError"><code class="xref py exception docutils literal">StatisticsError</code></a> is raised if <em>data</em> is empty, any element
-is less than zero, or if the weighted sum isn't positive.</p>
+is less than zero, or if the weighted sum isn’t positive.</p>
 <p>The current algorithm has an early-out when it encounters a zero
 in the input.  This means that the subsequent inputs are not tested
 for validity.  (This behavior may change in the future.)</p>
@@ -779,8 +779,8 @@ estimated probability density function:</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:statistics.median"><code class="sig-name">median(data)</code></dt>
-  <dd><p>Return the median (middle value) of numeric data, using the common "mean of
-middle two" method.  If <em>data</em> is empty, <a class="reference internal" href="statistics.html#py:exception:statistics.StatisticsError"><code class="xref py exception docutils literal">StatisticsError</code></a> is raised.
+  <dd><p>Return the median (middle value) of numeric data, using the common “mean of
+middle two” method.  If <em>data</em> is empty, <a class="reference internal" href="statistics.html#py:exception:statistics.StatisticsError"><code class="xref py exception docutils literal">StatisticsError</code></a> is raised.
 <em>data</em> can be a sequence or iterable.</p>
 <p>The median is a robust measure of central location and is less affected by
 the presence of outliers.  When the number of data points is odd, the
@@ -793,9 +793,9 @@ the average of the two middle values:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; median([1, 3, 5, 7])
 4.0</pre></div>
-<p>This is suited for when your data is discrete, and you don't mind that the
+<p>This is suited for when your data is discrete, and you don’t mind that the
 median may not be an actual data point.</p>
-<p>If the data is ordinal (supports order operations) but not numeric (doesn't
+<p>If the data is ordinal (supports order operations) but not numeric (doesn’t
 support addition), consider using <a class="reference internal" href="statistics.html#py:function:statistics.median_low"><code class="xref py function docutils literal">median_low</code></a> or <a class="reference internal" href="statistics.html#py:function:statistics.median_high"><code class="xref py function docutils literal">median_high</code></a>
 instead.</p>
 </dd>
@@ -1023,7 +1023,7 @@ Decimal('31.01875')
 Fraction(67, 108)</pre></div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This is the sample variance s² with Bessel's correction, also known as
+<p>This is the sample variance s² with Bessel’s correction, also known as
 variance with N-1 degrees of freedom.  Provided that the data points are
 representative (e.g. independent and identically distributed), the result
 should be an unbiased estimate of the true population variance.</p>
@@ -1051,13 +1051,13 @@ cut-point will evaluate to <code>104</code>.</p>
 <p>The <em>method</em> for computing quantiles can be varied depending on
 whether the <em>data</em> includes or excludes the lowest and
 highest possible values from the population.</p>
-<p>The default <em>method</em> is "exclusive" and is used for data sampled from
+<p>The default <em>method</em> is “exclusive” and is used for data sampled from
 a population that can have more extreme values than found in the
 samples.  The portion of the population falling below the <em>i-th</em> of
 <em>m</em> sorted data points is computed as <code>i / (m + 1)</code>.  Given nine
 sample values, the method sorts them and assigns the following
 percentiles: 10%, 20%, 30%, 40%, 50%, 60%, 70%, 80%, 90%.</p>
-<p>Setting the <em>method</em> to "inclusive" is used for describing population
+<p>Setting the <em>method</em> to “inclusive” is used for describing population
 data or for samples that are known to include the most extreme values
 from the population.  The minimum value in <em>data</em> is treated as the 0th
 percentile and the maximum value is treated as the 100th percentile.
@@ -1109,20 +1109,20 @@ is a measure of the joint variability of two inputs.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:statistics.correlation"><code class="sig-name">correlation(x, y, /, *, method='linear')</code></dt>
-  <dd><p>Return the <a href="https://en.wikipedia.org/wiki/Pearson_correlation_coefficient">Pearson's correlation coefficient</a>
-for two inputs. Pearson's correlation coefficient <em>r</em> takes values
+  <dd><p>Return the <a href="https://en.wikipedia.org/wiki/Pearson_correlation_coefficient">Pearson’s correlation coefficient</a>
+for two inputs. Pearson’s correlation coefficient <em>r</em> takes values
 between -1 and +1. It measures the strength and direction of a linear
 relationship.</p>
-<p>If <em>method</em> is "ranked", computes <a href="https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient">Spearman's rank correlation coefficient</a>
+<p>If <em>method</em> is “ranked”, computes <a href="https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient">Spearman’s rank correlation coefficient</a>
 for two inputs. The data is replaced by ranks.  Ties are averaged so that
 equal values receive the same rank.  The resulting coefficient measures the
 strength of a monotonic relationship.</p>
-<p>Spearman's correlation coefficient is appropriate for ordinal data or for
-continuous data that doesn't meet the linear proportion requirement for
-Pearson's correlation coefficient.</p>
+<p>Spearman’s correlation coefficient is appropriate for ordinal data or for
+continuous data that doesn’t meet the linear proportion requirement for
+Pearson’s correlation coefficient.</p>
 <p>Both inputs must be of the same length (no less than two), and need
 not to be constant, otherwise <a class="reference internal" href="statistics.html#py:exception:statistics.StatisticsError"><code class="xref py exception docutils literal">StatisticsError</code></a> is raised.</p>
-<p>Example with <a href="https://en.wikipedia.org/wiki/Kepler's_laws_of_planetary_motion">Kepler's laws of planetary motion</a>:</p>
+<p>Example with <a href="https://en.wikipedia.org/wiki/Kepler's_laws_of_planetary_motion">Kepler’s laws of planetary motion</a>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; # Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and  Neptune
 &gt;&gt;&gt; orbital_period = [88, 225, 365, 687, 4331, 10_756, 30_687, 60_190]    # days
@@ -1148,7 +1148,7 @@ not to be constant, otherwise <a class="reference internal" href="statistics.htm
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p>Added support for Spearman's rank correlation coefficient.</p>
+<p>Added support for Spearman’s rank correlation coefficient.</p>
 </div>
 </dd>
 </dl>
@@ -1295,7 +1295,7 @@ given value <em>x</em>.  Mathematically, it is the limit of the ratio <code>P(x 
 X &lt; x+dx) / dx</code> as <em>dx</em> approaches zero.</p>
 <p>The relative likelihood is computed as the probability of a sample
 occurring in a narrow range divided by the width of the range (hence
-the word "density").  Since the likelihood is relative to other points,
+the word “density”).  Since the likelihood is relative to other points,
 its value can be greater than <code>1.0</code>.</p>
 </dd>
 </dl>
@@ -1354,7 +1354,7 @@ are used for translation and scaling.  For example:</p>
 &gt;&gt;&gt; temperature_february * (9/5) + 32                     # Fahrenheit
 NormalDist(mu=41.0, sigma=4.5)</pre></div>
 <p>Dividing a constant by an instance of <a class="reference internal" href="statistics.html#py:class:statistics.NormalDist"><code class="xref py class docutils literal">NormalDist</code></a> is not supported
-because the result wouldn't be normally distributed.</p>
+because the result wouldn’t be normally distributed.</p>
 <p>Since normal distributions arise from additive effects of independent
 variables, it is possible to <a href="https://en.wikipedia.org/wiki/Sum_of_normally_distributed_random_variables">add and subtract two independent normally
 distributed random variables</a>
@@ -1391,7 +1391,7 @@ between 1100 and 1200, after rounding to the nearest whole number:</p>
 &gt;&gt;&gt; list(map(round, sat.quantiles(n=10)))
 [810, 896, 958, 1011, 1060, 1109, 1162, 1224, 1310]</pre></div>
 <h3 id="monte-carlo-inputs-for-simulations">Monte Carlo inputs for simulations</h3>
-<p>To estimate the distribution for a model that isn't easy to solve
+<p>To estimate the distribution for a model that isn’t easy to solve
 analytically, <a class="reference internal" href="statistics.html#py:class:statistics.NormalDist"><code class="xref py class docutils literal">NormalDist</code></a> can generate input samples for a <a href="https://en.wikipedia.org/wiki/Monte_Carlo_method">Monte
 Carlo simulation</a>:</p>
 <div class="highlight hl-code"><pre>
@@ -1412,7 +1412,7 @@ trial is near 50%.</p>
 <p>For example, an open source conference has 750 attendees and two rooms with a
 500 person capacity.  There is a talk about Python and another about Ruby.
 In previous conferences, 65% of the attendees preferred to listen to Python
-talks.  Assuming the population preferences haven't changed, what is the
+talks.  Assuming the population preferences haven’t changed, what is the
 probability that the Python room will stay within its capacity limits?</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; n = 750             # Sample size
@@ -1438,9 +1438,9 @@ probability that the Python room will stay within its capacity limits?</p>
 <h3 id="naive-bayesian-classifier">Naive bayesian classifier</h3>
 <p>Normal distributions commonly arise in machine learning problems.</p>
 <p>Wikipedia has a <a href="https://en.wikipedia.org/wiki/Naive_Bayes_classifier#Person_classification">nice example of a Naive Bayesian Classifier</a>.
-The challenge is to predict a person's gender from measurements of normally
+The challenge is to predict a person’s gender from measurements of normally
 distributed features including height, weight, and foot size.</p>
-<p>We're given a training dataset with measurements for eight people.  The
+<p>We’re given a training dataset with measurements for eight people.  The
 measurements are assumed to be normally distributed, so we summarize the data
 with <a class="reference internal" href="statistics.html#py:class:statistics.NormalDist"><code class="xref py class docutils literal">NormalDist</code></a>:</p>
 <div class="highlight hl-code"><pre>

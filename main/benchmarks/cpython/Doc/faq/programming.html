@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -149,7 +149,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="installed.html">&quot;Why is Python Installed on my Computer?&quot; FAQ</a>
+            <a href="installed.html">“Why is Python Installed on my Computer?” FAQ</a>
             
           </li>
         
@@ -251,7 +251,7 @@ help you catch bugs sooner.</p>
 source code.</p>
 <a id="faq-create-standalone-binary"></a>
 <h3 id="how-can-i-create-a-stand-alone-binary-from-a-python-script">How can I create a stand-alone binary from a Python script?</h3>
-<p>You don't need the ability to compile Python to C code if all you want is a
+<p>You don’t need the ability to compile Python to C code if all you want is a
 stand-alone program that users can download and run without having to install
 the Python distribution first.  There are a number of tools that determine the
 set of modules required by a program and bind these modules together with a
@@ -366,12 +366,12 @@ keyword:</p>
 </blockquote>
 <h3 id="what-are-the-rules-for-local-and-global-variables-in-python">What are the rules for local and global variables in Python?</h3>
 <p>In Python, variables that are only referenced inside a function are implicitly
-global.  If a variable is assigned a value anywhere within the function's body,
-it's assumed to be a local unless explicitly declared as global.</p>
-<p>Though a bit surprising at first, a moment's consideration explains this.  On
+global.  If a variable is assigned a value anywhere within the function’s body,
+it’s assumed to be a local unless explicitly declared as global.</p>
+<p>Though a bit surprising at first, a moment’s consideration explains this.  On
 one hand, requiring :keyword:`global` for assigned variables provides a bar
 against unintended side-effects.  On the other hand, if <code>global</code> was required
-for all global references, you'd be using <code>global</code> all the time.  You'd have
+for all global references, you’d be using <code>global</code> all the time.  You’d have
 to declare as global every reference to a built-in function or to a component of
 an imported module.  This clutter would defeat the usefulness of the <code>global</code>
 declaration for identifying side-effects.</p>
@@ -401,7 +401,7 @@ changing the value of <code>x</code> and see how the results of the lambdas chan
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">squares</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">64</span></span></pre></div>
 <p>In order to avoid this, you need to save the values in variables local to the
-lambdas, so that they don't rely on the value of the global <code>x</code>:</p>
+lambdas, so that they don’t rely on the value of the global <code>x</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">squares</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">x</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
@@ -438,19 +438,19 @@ made to the module object get reflected everywhere.  For example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">config</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Note that using a module is also the basis for implementing the singleton design
 pattern, for the same reason.</p>
-<h3 id="what-are-the-best-practices-for-using-import-in-a-module">What are the "best practices" for using import in a module?</h3>
-<p>In general, don't use <code>from modulename import *</code>.  Doing so clutters the
-importer's namespace, and makes it much harder for linters to detect undefined
+<h3 id="what-are-the-best-practices-for-using-import-in-a-module">What are the “best practices” for using import in a module?</h3>
+<p>In general, don’t use <code>from modulename import *</code>.  Doing so clutters the
+importer’s namespace, and makes it much harder for linters to detect undefined
 names.</p>
 <p>Import modules at the top of a file.  Doing so makes it clear what other modules
 your code requires and avoids questions of whether the module name is in scope.
 Using one import per line makes it easy to add and delete module imports, but
 using multiple imports per line uses less screen space.</p>
-<p>It's good practice if you import modules in the following order:</p>
+<p>It’s good practice if you import modules in the following order:</p>
 <ol class="arabic period">
 <li><p>standard library modules – e.g. <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a>, <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a>, <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a>, <a class="reference internal" href="../library/re.html#py:module:re" title="re: Regular expression operations."><code class="xref py module docutils literal">re</code></a></p>
 </li>
-<li><p>third-party library modules (anything installed in Python's site-packages
+<li><p>third-party library modules (anything installed in Python’s site-packages
 directory) – e.g. <code class="xref py module docutils literal">dateutil</code>, <code class="xref py module docutils literal">requests</code>, <code class="xref py module docutils literal">PIL.Image</code></p>
 </li>
 <li><p>locally developed modules</p>
@@ -459,9 +459,9 @@ directory) – e.g. <code class="xref py module docutils literal">dateutil</code
 <p>It is sometimes necessary to move imports to a function or class to avoid
 problems with circular imports.  Gordon McMillan says:</p>
 <blockquote>
-<p>Circular imports are fine where both modules use the "import &lt;module&gt;" form
+<p>Circular imports are fine where both modules use the “import &lt;module&gt;” form
 of import.  They fail when the 2nd module wants to grab a name out of the
-first ("from module import name") and the import is at the top level.  That's
+first (“from module import name”) and the import is at the top level.  That’s
 because names in the 1st are not yet available, because the first module is
 busy importing the 2nd.</p>
 </blockquote>
@@ -474,7 +474,7 @@ the modules are platform-specific.  In that case, it may not even be possible to
 import all of the modules at the top of the file.  In this case, importing the
 correct modules in the corresponding platform-specific code is a good option.</p>
 <p>Only move imports into a local scope, such as inside a function definition, if
-it's necessary to solve a problem such as avoiding a circular import or are
+it’s necessary to solve a problem such as avoiding a circular import or are
 trying to reduce the initialization time of a module.  This technique is
 especially helpful if many of the imports are unnecessary depending on how the
 program executes.  You may also want to move imports into a function if the
@@ -504,7 +504,7 @@ and class instances can lead to confusion.</p>
 <p>Because of this feature, it is good programming practice to not use mutable
 objects as default values.  Instead, use <code>None</code> as the default value and
 inside the function, check if the parameter is <code>None</code> and create a new
-list/dictionary/whatever if it is.  For example, don't write:</p>
+list/dictionary/whatever if it is.  For example, don’t write:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">foo</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">mydict</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-mapping hl-empty hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
@@ -513,10 +513,10 @@ list/dictionary/whatever if it is.  For example, don't write:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">foo</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">mydict</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">None</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mydict</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mydict</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-empty hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a new dict for local namespace</span></span></pre></div>
-<p>This feature can be useful.  When you have a function that's time-consuming to
+<p>This feature can be useful.  When you have a function that’s time-consuming to
 compute, a common technique is to cache the parameters and the resulting value
 of each call to the function, and return the cached value if the same value is
-requested again.  This is called "memoizing", and can be implemented like this:</p>
+requested again.  This is called “memoizing”, and can be implemented like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Callers can only provide two parameters and optionally pass _cache by keyword
 </span></span>
@@ -531,9 +531,9 @@ requested again.  This is called "memoizing", and can be implemented like this:<
 </span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span></span></pre></div>
 <p>You could use a global variable containing a dictionary instead of the default
-value; it's a matter of taste.</p>
+value; it’s a matter of taste.</p>
 <h3 id="how-can-i-pass-optional-or-keyword-parameters-from-one-function-to-another">How can I pass optional or keyword parameters from one function to another?</h3>
-<p>Collect the arguments using the <code>*</code> and <code>**</code> specifiers in the function's
+<p>Collect the arguments using the <code>*</code> and <code>**</code> specifiers in the function’s
 parameter list; this gives you the positional arguments as a tuple and the
 keyword arguments as a dictionary.  You can then pass these arguments when
 calling another function by using <code>*</code> and <code>**</code>:</p>
@@ -559,7 +559,7 @@ example, given the function definition:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">bar</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">314</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">extra</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">somevar</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>the values <code>42</code>, <code>314</code>, and <code>somevar</code> are arguments.</p>
-<h3 id="why-did-changing-list-y-also-change-list-x">Why did changing list 'y' also change list 'x'?</h3>
+<h3 id="why-did-changing-list-y-also-change-list-x">Why did changing list ‘y’ also change list ‘x’?</h3>
 <p>If you wrote code like:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
@@ -572,7 +572,7 @@ example, given the function definition:</p>
 <p>you might be wondering why appending an element to <code>y</code> changed <code>x</code> too.</p>
 <p>There are two factors that produce this result:</p>
 <ol class="arabic rparen" style="counter-reset: rsl 0">
-<li><p>Variables are simply names that refer to objects.  Doing <code>y = x</code> doesn't
+<li><p>Variables are simply names that refer to objects.  Doing <code>y = x</code> doesn’t
 create a copy of the list – it creates a new variable <code>y</code> that refers to
 the same object <code>x</code> refers to.  This means that there is only one object
 (the list), and both <code>x</code> and <code>y</code> refer to it.</p>
@@ -607,7 +607,7 @@ and <a class="reference internal" href="../library/functions.html#py:function:so
 in the standard library) a method that mutates an object will return <code>None</code>
 to help avoid getting the two types of operations confused.  So if you
 mistakenly write <code>y.sort()</code> thinking it will give you a sorted copy of <code>y</code>,
-you'll instead end up with <code>None</code>, which will likely cause your program to
+you’ll instead end up with <code>None</code>, which will likely cause your program to
 generate an easily diagnosed error.</p>
 <p>However, there is one class of operations where the same operation sometimes
 has different behaviors with different types:  the augmented assignment
@@ -631,7 +631,7 @@ object.</p>
 use the :keyword:`is` operator, or the built-in function <a class="reference internal" href="../library/functions.html#py:function:id"><code class="xref py function docutils literal">id</code></a>.</p>
 <h3 id="how-do-i-write-a-function-with-output-parameters-call-by-reference">How do I write a function with output parameters (call by reference)?</h3>
 <p>Remember that arguments are passed by assignment in Python.  Since assignment
-just creates references to objects, there's no alias between an argument name in
+just creates references to objects, there’s no alias between an argument name in
 the caller and callee, and so no call-by-reference per se.  You can achieve the
 desired effect in a number of ways.</p>
 <ol class="arabic rparen" style="counter-reset: rsl 0">
@@ -650,7 +650,7 @@ desired effect in a number of ways.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">new-value<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">100</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 <p>This is almost always the clearest solution.</p>
 </li>
-<li><p>By using global variables.  This isn't thread-safe, and is not recommended.</p>
+<li><p>By using global variables.  This isn’t thread-safe, and is not recommended.</p>
 </li>
 <li><p>By passing a mutable (changeable in-place) object:</p>
 <div class="highlight hl-code"><pre>
@@ -695,7 +695,7 @@ desired effect in a number of ways.</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">func4</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">vars</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">new-value<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">b<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">100</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span></pre></div>
-<p>There's almost never a good reason to get this complicated.</p>
+<p>There’s almost never a good reason to get this complicated.</p>
 </li>
 </ol>
 <p>Your best choice is to return a tuple containing the multiple results.</p>
@@ -764,7 +764,7 @@ method:</p>
 list of the names containing the instance attributes and methods and attributes
 defined by its class.</p>
 <h3 id="how-can-my-code-discover-the-name-of-an-object">How can my code discover the name of an object?</h3>
-<p>Generally speaking, it can't, because objects don't really have names.
+<p>Generally speaking, it can’t, because objects don’t really have names.
 Essentially, assignment always binds a name to a value; the same is true of
 <code>def</code> and <code>class</code> statements, but in that case the value is a
 callable. Consider the following code:</p>
@@ -781,9 +781,9 @@ callable. Consider the following code:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">__main__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">A</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">object</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">at</span></span> <span class="hl-constant hl-numeric hl-integer hl-hexadecimal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0x</span>16D07CC</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>Arguably the class has a name: even though it is bound to two names and invoked
 through the name <code>B</code> the created instance is still reported as an instance of
-class <code>A</code>.  However, it is impossible to say whether the instance's name is <code>a</code> or
+class <code>A</code>.  However, it is impossible to say whether the instance’s name is <code>a</code> or
 <code>b</code>, since both names are bound to the same value.</p>
-<p>Generally speaking it should not be necessary for your code to "know the names"
+<p>Generally speaking it should not be necessary for your code to “know the names”
 of particular values. Unless you are deliberately writing introspective
 programs, this is usually an indication that a change of approach might be
 beneficial.</p>
@@ -791,13 +791,13 @@ beneficial.</p>
 this question:</p>
 <blockquote>
 <p>The same way as you get the name of that cat you found on your porch: the cat
-(object) itself cannot tell you its name, and it doesn't really care – so
-the only way to find out what it's called is to ask all your neighbours
-(namespaces) if it's their cat (object)…</p>
-<p>….and don't be surprised if you'll find that it's known by many names, or
+(object) itself cannot tell you its name, and it doesn’t really care – so
+the only way to find out what it’s called is to ask all your neighbours
+(namespaces) if it’s their cat (object)…</p>
+<p>….and don’t be surprised if you’ll find that it’s known by many names, or
 no name at all!</p>
 </blockquote>
-<h3 id="what-s-up-with-the-comma-operator-s-precedence">What's up with the comma operator's precedence?</h3>
+<h3 id="what-s-up-with-the-comma-operator-s-precedence">What’s up with the comma operator’s precedence?</h3>
 <p>Comma is not an operator in Python.  Consider this session:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">b<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span>, <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
@@ -811,7 +811,7 @@ above is evaluated as if you had entered:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">b<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 <p>The same is true of the various assignment operators (<code>=</code>, <code>+=</code> etc).  They
 are not truly operators but syntactic delimiters in assignment statements.</p>
-<h3 id="is-there-an-equivalent-of-c-s-ternary-operator">Is there an equivalent of C's "?:" ternary operator?</h3>
+<h3 id="is-there-an-equivalent-of-c-s-ternary-operator">Is there an equivalent of C’s “?:” ternary operator?</h3>
 <p>Yes, there is. The syntax is as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on_true</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span> <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">expression</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span> <span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on_false</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></span>
@@ -859,7 +859,7 @@ the <code>... if ... else ...</code> form.</p>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>        |          |_________________ range on y axis
 </span></span>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>        |____________________________ range on x axis</span></span></pre></div>
-<p>Don't try this at home, kids!</p>
+<p>Don’t try this at home, kids!</p>
 <a id="faq-positional-only-arguments"></a>
 <h3 id="what-does-the-slash-in-the-parameter-list-of-a-function-mean">What does the slash(/) in the parameter list of a function mean?</h3>
 <p>A slash in the argument list of a function denotes that the parameters prior to
@@ -885,14 +885,14 @@ to an error:</p>
 <h2 id="numbers-and-strings">Numbers and strings</h2>
 <h3 id="how-do-i-specify-hexadecimal-and-octal-integers">How do I specify hexadecimal and octal integers?</h3>
 <p>To specify an octal digit, precede the octal value with a zero, and then a lower
-or uppercase "o".  For example, to set the variable "a" to the octal value "10"
+or uppercase “o”.  For example, to set the variable “a” to the octal value “10”
 (8 in decimal), type:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-octal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0o</span>10</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">8</span></span></pre></div>
 <p>Hexadecimal is just as easy.  Simply precede the hexadecimal number with a zero,
-and then a lower or uppercase "x".  Hexadecimal digits can be specified in lower
+and then a lower or uppercase “x”.  Hexadecimal digits can be specified in lower
 or uppercase.  For example, in the Python interpreter:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-hexadecimal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0x</span>a5</span></span>
@@ -902,7 +902,7 @@ or uppercase.  For example, in the Python interpreter:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">b</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">178</span></span></pre></div>
 <h3 id="why-does-22-10-return-3">Why does -22 // 10 return -3?</h3>
-<p>It's primarily driven by the desire that <code>i % j</code> have the same sign as <code>j</code>.
+<p>It’s primarily driven by the desire that <code>i % j</code> have the same sign as <code>j</code>.
 If you want that, and also want:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">j</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">j</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">j</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span></span></pre></div>
@@ -910,7 +910,7 @@ If you want that, and also want:</p>
 hold, and then compilers that truncate <code>i // j</code> need to make <code>i % j</code> have
 the same sign as <code>i</code>.</p>
 <p>There are few real use cases for <code>i % j</code> when <code>j</code> is negative.  When <code>j</code>
-is positive, there are many, and in virtually all of them it's more useful for
+is positive, there are many, and in virtually all of them it’s more useful for
 <code>i % j</code> to be <code>&gt;= 0</code>.  If the clock says 10 now, what did it say 200 hours
 ago?  <code>-190 % 12 == 2</code> is useful; <code>-190 % 12 == -10</code> is a bug waiting to
 bite.</p>
@@ -940,7 +940,7 @@ e.g. <code>float('144') == 144.0</code>.</p>
 144</code> holds true, and <code>int('0x144')</code> raises <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>. <code>int(string,
 base)</code> takes the base to convert from as a second optional argument, so <code>int(
 '0x144', 16) == 324</code>.  If the base is specified as 0, the number is interpreted
-using Python's rules: a leading '0o' indicates octal, and '0x' indicates a hex
+using Python’s rules: a leading ‘0o’ indicates octal, and ‘0x’ indicates a hex
 number.</p>
 <p>Do not use the built-in function <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> if all you need is to convert
 strings to numbers.  <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> will be significantly slower and it presents a
@@ -950,7 +950,7 @@ unwanted side effects.  For example, someone could pass
 directory.</p>
 <p><a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> also has the effect of interpreting numbers as Python expressions,
 so that e.g. <code>eval('09')</code> gives a syntax error because Python does not allow
-leading '0' in a decimal number (except '0').</p>
+leading ‘0’ in a decimal number (except ‘0’).</p>
 <h3 id="how-do-i-convert-a-number-to-a-string">How do I convert a number to a string?</h3>
 <p>To convert, e.g., the number <code>144</code> to the string <code>'144'</code>, use the built-in type
 constructor <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a>.  If you want a hexadecimal or octal representation, use
@@ -959,7 +959,7 @@ the <a href="../reference/lexical_analysis.html#f-strings">f-strings</a> and <a 
 e.g. <code>"{:04d}".format(144)</code> yields
 <code>'0144'</code> and <code>"{:.3f}".format(1.0/3.0)</code> yields <code>'0.333'</code>.</p>
 <h3 id="how-do-i-modify-a-string-in-place">How do I modify a string in place?</h3>
-<p>You can't, because strings are immutable.  In most situations, you should
+<p>You can’t, because strings are immutable.  In most situations, you should
 simply construct a new string from the various parts you want to assemble
 it from.  However, if you need an object with the ability to modify in-place
 unicode data, try using an <a class="reference internal" href="../library/io.html#py:class:io.StringIO"><code class="xref py class docutils literal">io.StringIO</code></a> object or the <a class="reference internal" href="../library/array.html#py:module:array" title="array: Space efficient arrays of uniformly typed numeric values."><code class="xref py module docutils literal">array</code></a>
@@ -1034,7 +1034,7 @@ instances, modules, and so on.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </li>
 </ul>
-<h3 id="is-there-an-equivalent-to-perl-s-chomp-for-removing-trailing-newlines-from-strings">Is there an equivalent to Perl's <code>chomp()</code> for removing trailing newlines from strings?</h3>
+<h3 id="is-there-an-equivalent-to-perl-s-chomp-for-removing-trailing-newlines-from-strings">Is there an equivalent to Perl’s <code>chomp()</code> for removing trailing newlines from strings?</h3>
 <p>You can use <code>S.rstrip("\r\n")</code> to remove all occurrences of any line
 terminator from the end of the string <code>S</code> without removing other trailing
 whitespace.  If the string <code>S</code> represents more than one line, with several
@@ -1053,15 +1053,15 @@ be removed:</p>
 <p>For simple input parsing, the easiest approach is usually to split the line into
 whitespace-delimited words using the <a class="reference internal" href="../library/stdtypes.html#py:method:str.split"><code class="xref py method docutils literal">split</code></a> method of string objects
 and then convert decimal strings to numeric values using <a href="#" class="broken-link"><code class="xref py function docutils literal">int</code></a> or
-<a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a>.  <code class="xref py method docutils literal">split</code> supports an optional "sep" parameter which is useful
+<a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a>.  <code class="xref py method docutils literal">split</code> supports an optional “sep” parameter which is useful
 if the line uses something other than whitespace as a separator.</p>
 <p>For more complicated input parsing, regular expressions are more powerful
-than C's <code>sscanf</code> and better suited for the task.</p>
+than C’s <code>sscanf</code> and better suited for the task.</p>
 <h3 id="what-does-unicodedecodeerror-or-unicodeencodeerror-error-mean">What does <code>UnicodeDecodeError</code> or <code>UnicodeEncodeError</code> error mean?</h3>
 <p>See the <a href="../howto/unicode.html#unicode-howto">Unicode HOWTO</a>.</p>
 <a id="faq-programming-raw-string-backslash"></a>
 <h3 id="can-i-end-a-raw-string-with-an-odd-number-of-backslashes">Can I end a raw string with an odd number of backslashes?</h3>
-<p>A raw string ending with an odd number of backslashes will escape the string's quote:</p>
+<p>A raw string ending with an odd number of backslashes will escape the string’s quote:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-storage hl-type hl-string hl-python">r</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-source hl-regexp hl-python">C:<span class="hl-constant hl-character hl-escape hl-backslash hl-regexp">\t</span>his<span class="hl-constant hl-character hl-character-class hl-regexp">\w</span>ill<span class="hl-constant hl-character hl-escape hl-backslash hl-regexp">\n</span>ot<span class="hl-constant hl-character hl-character-class hl-regexp">\w</span>ork<span class="hl-constant hl-character hl-escape hl-backslash hl-regexp">\&#39;</span></span><span class="hl-invalid hl-illegal hl-unclosed-string hl-python">
 </span></span></span></span>
@@ -1084,7 +1084,7 @@ raw string:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">r</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-source hl-regexp hl-python">C:<span class="hl-constant hl-character hl-escape hl-backslash hl-regexp">\t</span>his<span class="hl-constant hl-character hl-character-class hl-regexp">\w</span>ill<span class="hl-constant hl-character hl-character-class hl-regexp">\w</span>ork</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">C:<span class="hl-constant hl-character hl-escape hl-python">\\</span>this<span class="hl-constant hl-character hl-escape hl-python">\\</span>will<span class="hl-constant hl-character hl-escape hl-python">\\</span>work<span class="hl-constant hl-character hl-escape hl-python">\\</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p>Note that while a backslash will "escape" a quote for the purposes of
+<p>Note that while a backslash will “escape” a quote for the purposes of
 determining where the raw string ends, no escaping occurs when interpreting the
 value of the raw string. That is, the backslash remains present in the value of
 the raw string:</p>
@@ -1094,11 +1094,11 @@ the raw string:</p>
 <p>Also see the specification in the <a href="../reference/lexical_analysis.html#strings">language reference</a>.</p>
 <h2 id="performance">Performance</h2>
 <h3 id="my-program-is-too-slow-how-do-i-speed-it-up">My program is too slow. How do I speed it up?</h3>
-<p>That's a tough one, in general.  First, here are a list of things to
+<p>That’s a tough one, in general.  First, here are a list of things to
 remember before diving further:</p>
 <ul>
 <li><p>Performance characteristics vary across Python implementations.  This FAQ
-focuses on <a class="reference internal" href="../glossary.html#term-cpython"><span class="xref std std-term">CPython</span></a>.</p>
+focuses on <a class="reference internal" href="../glossary.html#term-CPython"><span class="xref std std-term">CPython</span></a>.</p>
 </li>
 <li><p>Behaviour can vary across operating systems, especially when talking about
 I/O or multi-threading.</p>
@@ -1152,7 +1152,7 @@ yourself.</p>
   <p class="admonition-title">See also</p>
 <p>The wiki page devoted to <a href="https://wiki.python.org/moin/PythonSpeed/PerformanceTips">performance tips</a>.</p>
 </div>
-<a id="efficient_string_concatenation"></a>
+<a id="efficient-string-concatenation"></a>
 <h3 id="what-is-the-most-efficient-way-to-concatenate-many-strings-together">What is the most efficient way to concatenate many strings together?</h3>
 <p><a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects are immutable, therefore concatenating
 many strings together is inefficient as each concatenation creates a new
@@ -1179,12 +1179,12 @@ iterable) into a tuple with the same items in the same order.</p>
 <p>For example, <code>tuple([1, 2, 3])</code> yields <code>(1, 2, 3)</code> and <code>tuple('abc')</code>
 yields <code>('a', 'b', 'c')</code>.  If the argument is a tuple, it does not make a copy
 but returns the same object, so it is cheap to call <a href="#" class="broken-link"><code class="xref py function docutils literal">tuple</code></a> when you
-aren't sure that an object is already a tuple.</p>
+aren’t sure that an object is already a tuple.</p>
 <p>The type constructor <code>list(seq)</code> converts any sequence or iterable into a list
 with the same items in the same order.  For example, <code>list((1, 2, 3))</code> yields
 <code>[1, 2, 3]</code> and <code>list('abc')</code> yields <code>['a', 'b', 'c']</code>.  If the argument
 is a list, it makes a copy just like <code>seq[:]</code> would.</p>
-<h3 id="what-s-a-negative-index">What's a negative index?</h3>
+<h3 id="what-s-a-negative-index">What’s a negative index?</h3>
 <p>Python sequences are indexed with positive numbers and negative numbers.  For
 positive numbers 0 is the first index 1 is the second index and so forth.  For
 negative indices -1 is the last index and -2 is the penultimate (next to last)
@@ -1197,14 +1197,14 @@ trailing newline from a string.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">x</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">reversed</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sequence</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> do something with x ...</span></span></pre></div>
-<p>This won't touch your original sequence, but build a new copy with reversed
+<p>This won’t touch your original sequence, but build a new copy with reversed
 order to iterate over.</p>
 <h3 id="how-do-you-remove-duplicates-from-a-list">How do you remove duplicates from a list?</h3>
 <p>See the Python Cookbook for a long discussion of many ways to do this:</p>
 <blockquote>
 <p>https://code.activestate.com/recipes/52560/</p>
 </blockquote>
-<p>If you don't mind reordering the list, sort it and then scan from the end of the
+<p>If you don’t mind reordering the list, sort it and then scan from the end of the
 list, deleting duplicates as you go:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mylist</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
@@ -1247,7 +1247,7 @@ various characteristics as well.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lisp_list</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">like<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span>  <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">this<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span>  <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">example<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span> <span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span> <span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 <p>If mutability is desired, you could use lists instead of tuples.  Here the
 analogue of a Lisp <em>car</em> is <code>lisp_list[0]</code> and the analogue of <em>cdr</em> is
-<code>lisp_list[1]</code>.  Only do this if you're sure you really need to, because it's
+<code>lisp_list[1]</code>.  Only do this if you’re sure you really need to, because it’s
 usually a lot slower than using Python lists.</p>
 <a id="faq-multidimensional-list"></a>
 <h3 id="how-do-i-create-a-multidimensional-list">How do I create a multidimensional list?</h3>
@@ -1263,7 +1263,7 @@ usually a lot slower than using Python lists.</p>
 &gt;&gt;&gt; A[0][0] = 5
 &gt;&gt;&gt; A
 [[5, None], [5, None], [5, None]]</pre></div>
-<p>The reason is that replicating a list with <code>*</code> doesn't create copies, it only
+<p>The reason is that replicating a list with <code>*</code> doesn’t create copies, it only
 creates references to the existing objects.  The <code>*3</code> creates a list
 containing 3 references to the same list of length two.  Changes to one row will
 show in all rows, which is almost certainly not what you want.</p>
@@ -1295,12 +1295,12 @@ a plain :keyword:`for` loop will suffice:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">obj</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mylist</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">function</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <a id="faq-augmented-assignment-tuple-error"></a>
-<h3 id="why-does-a-tuple-i-item-raise-an-exception-when-the-addition-works">Why does a_tuple[i] += ['item'] raise an exception when the addition works?</h3>
+<h3 id="why-does-a-tuple-i-item-raise-an-exception-when-the-addition-works">Why does a_tuple[i] += [‘item’] raise an exception when the addition works?</h3>
 <p>This is because of a combination of the fact that augmented assignment
 operators are <em>assignment</em> operators, and the difference between mutable and
 immutable objects in Python.</p>
 <p>This discussion applies in general when augmented assignment operators are
-applied to elements of a tuple that point to mutable objects, but we'll use
+applied to elements of a tuple that point to mutable objects, but we’ll use
 a <code>list</code> and <code>+=</code> as our exemplar.</p>
 <p>If you wrote:</p>
 <div class="highlight hl-code"><pre>
@@ -1312,7 +1312,7 @@ a <code>list</code> and <code>+=</code> as our exemplar.</p>
 <p>The reason for the exception should be immediately clear: <code>1</code> is added to the
 object <code>a_tuple[0]</code> points to (<code>1</code>), producing the result object, <code>2</code>,
 but when we attempt to assign the result of the computation, <code>2</code>, to element
-<code>0</code> of the tuple, we get an error because we can't change what an element of
+<code>0</code> of the tuple, we get an error because we can’t change what an element of
 a tuple points to.</p>
 <p>Under the covers, what this augmented assignment statement is doing is
 approximately this:</p>
@@ -1342,7 +1342,7 @@ assignment
 is executed, and its return value is what gets used in the assignment statement;
 and (b) for lists, <code class="xref py method docutils literal">__iadd__</code> is equivalent to calling
 <a class="reference internal" href="../library/stdtypes.html#py:method:sequence.extend"><code class="xref py method docutils literal">extend</code></a> on the list and returning the list.
-That's why we say that for lists, <code>+=</code> is a "shorthand" for <a class="reference internal" href="../library/stdtypes.html#py:method:list.extend"><code class="xref py method docutils literal">list.extend</code></a>:</p>
+That’s why we say that for lists, <code>+=</code> is a “shorthand” for <a class="reference internal" href="../library/stdtypes.html#py:method:list.extend"><code class="xref py method docutils literal">list.extend</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a_list</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a_list</span></span> <span class="hl-keyword hl-operator hl-assignment hl-augmented hl-python">+=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
@@ -1368,7 +1368,7 @@ was previously pointing to, but the assignment still happens.</p>
 that final assignment still results in an error, because tuples are immutable.</p>
 <h3 id="i-want-to-do-a-complicated-sort-can-you-do-a-schwartzian-transform-in-python">I want to do a complicated sort: can you do a Schwartzian Transform in Python?</h3>
 <p>The technique, attributed to Randal Schwartz of the Perl community, sorts the
-elements of a list by a metric which maps each element to its "sort value". In
+elements of a list by a metric which maps each element to its “sort value”. In
 Python, use the <code>key</code> argument for the <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a> method:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Isorted</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">L</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-punctuation hl-separator hl-slice hl-python">:</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span>
@@ -1410,18 +1410,18 @@ definition:</p>
 defined as <code>meth(self, a, b, c)</code> should be called as <code>x.meth(a, b, c)</code> for
 some instance <code>x</code> of the class in which the definition occurs; the called
 method will think it is called as <code>meth(x, a, b, c)</code>.</p>
-<p>See also <a href="design.html#why-self">Why must 'self' be used explicitly in method definitions and calls?</a>.</p>
+<p>See also <a href="design.html#why-self">Why must ‘self’ be used explicitly in method definitions and calls?</a>.</p>
 <h3 id="how-do-i-check-if-an-object-is-an-instance-of-a-given-class-or-of-a-subclass-of-it">How do I check if an object is an instance of a given class or of a subclass of it?</h3>
 <p>Use the built-in function <a class="reference internal" href="../library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance(obj, cls)</code></a>.  You can
 check if an object
 is an instance of any of a number of classes by providing a tuple instead of a
 single class, e.g. <code>isinstance(obj, (class1, class2, ...))</code>, and can also
-check whether an object is one of Python's built-in types, e.g.
+check whether an object is one of Python’s built-in types, e.g.
 <code>isinstance(obj, str)</code> or <code>isinstance(obj, (int, float, complex))</code>.</p>
 <p>Note that <a class="reference internal" href="../library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> also checks for virtual inheritance from an
 <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base class</span></a>.  So, the test will return <code>True</code> for a
-registered class even if hasn't directly or indirectly inherited from it.  To
-test for "true inheritance", scan the <a class="reference internal" href="../glossary.html#term-mro"><span class="xref std std-term">MRO</span></a> of the class:</p>
+registered class even if hasn’t directly or indirectly inherited from it.  To
+test for “true inheritance”, scan the <a class="reference internal" href="../glossary.html#term-MRO"><span class="xref std std-term">MRO</span></a> of the class:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">collections</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">abc</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Mapping</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -1451,7 +1451,7 @@ False</pre></div>
 <p>Note that most programs do not use <a class="reference internal" href="../library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> on user-defined classes
 very often.  If you are developing the classes yourself, a more proper
 object-oriented style is to define methods on the classes that encapsulate a
-particular behaviour, instead of checking the object's class and doing a
+particular behaviour, instead of checking the object’s class and doing a
 different thing based on what class it is.  For example, if you have a function
 that does something:</p>
 <div class="highlight hl-code"><pre>
@@ -1479,9 +1479,9 @@ call it:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">search</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="what-is-delegation">What is delegation?</h3>
 <p>Delegation is an object oriented technique (also called a design pattern).
-Let's say you have an object <code>x</code> and want to change the behaviour of just one
+Let’s say you have an object <code>x</code> and want to change the behaviour of just one
 of its methods.  You can create a new class that provides a new implementation
-of the method you're interested in changing and delegates all other methods to
+of the method you’re interested in changing and delegates all other methods to
 the corresponding method of <code>x</code>.</p>
 <p>Python programmers can easily implement delegation.  For example, the following
 class implements a class that behaves like a file but converts all written data
@@ -1565,7 +1565,7 @@ attribute, you have to explicitly use the class name in the assignment:</p>
 C)</code> holds, unless overridden by <code>c</code> itself or by some class on the base-class
 search path from <code>c.__class__</code> back to <code>C</code>.</p>
 <p>Caution: within a method of C, an assignment like <code>self.count = 42</code> creates a
-new and unrelated instance named "count" in <code>self</code>'s own dict.  Rebinding of a
+new and unrelated instance named “count” in <code>self</code>’s own dict.  Rebinding of a
 class-static data name must always specify the class whether inside a method or
 not:</p>
 <div class="highlight hl-code"><pre>
@@ -1588,7 +1588,7 @@ hierarchy) per module, this supplies the desired encapsulation.</p>
 <h3 id="how-can-i-overload-constructors-or-methods-in-python">How can I overload constructors (or methods) in Python?</h3>
 <p>This answer actually applies to all methods, but the question usually comes up
 first in the context of constructors.</p>
-<p>In C++ you'd write</p>
+<p>In C++ you’d write</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">class C <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
@@ -1612,7 +1612,7 @@ default arguments.  For example:</p>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 <p>The same approach works for all method definitions.</p>
 <h3 id="i-try-to-use-spam-and-i-get-an-error-about-someclassname-spam">I try to use __spam and I get an error about _SomeClassName__spam.</h3>
-<p>Variable names with double leading underscores are "mangled" to provide a simple
+<p>Variable names with double leading underscores are “mangled” to provide a simple
 but effective way to define class private variables.  Any identifier of the form
 <code>__spam</code> (at least two leading underscores, at most one trailing underscore)
 is textually replaced with <code>_classname__spam</code>, where <code>classname</code> is the
@@ -1644,21 +1644,21 @@ for details and special cases.</p>
 <h3 id="my-class-defines-del-but-it-is-not-called-when-i-delete-the-object">My class defines __del__ but it is not called when I delete the object.</h3>
 <p>There are several possible reasons for this.</p>
 <p>The :keyword:`del` statement does not necessarily call <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> – it simply
-decrements the object's reference count, and if this reaches zero
+decrements the object’s reference count, and if this reaches zero
 <code class="xref py method docutils literal">__del__</code> is called.</p>
 <p>If your data structures contain circular links (e.g. a tree where each child has
 a parent reference and each parent has a list of children) the reference counts
 will never go back to zero.  Once in a while Python runs an algorithm to detect
 such cycles, but the garbage collector might run some time after the last
 reference to your data structure vanishes, so your <code class="xref py method docutils literal">__del__</code> method may be
-called at an inconvenient and random time. This is inconvenient if you're trying
-to reproduce a problem. Worse, the order in which object's <code class="xref py method docutils literal">__del__</code>
+called at an inconvenient and random time. This is inconvenient if you’re trying
+to reproduce a problem. Worse, the order in which object’s <code class="xref py method docutils literal">__del__</code>
 methods are executed is arbitrary.  You can run <a class="reference internal" href="../library/gc.html#py:function:gc.collect"><code class="xref py function docutils literal">gc.collect</code></a> to force a
 collection, but there <em>are</em> pathological cases where objects will never be
 collected.</p>
-<p>Despite the cycle collector, it's still a good idea to define an explicit
-<code>close()</code> method on objects to be called whenever you're done with them.  The
-<code>close()</code> method can then remove attributes that refer to subobjects.  Don't
+<p>Despite the cycle collector, it’s still a good idea to define an explicit
+<code>close()</code> method on objects to be called whenever you’re done with them.  The
+<code>close()</code> method can then remove attributes that refer to subobjects.  Don’t
 call <code class="xref py method docutils literal">__del__</code> directly – <code class="xref py method docutils literal">__del__</code> should call <code>close()</code> and
 <code>close()</code> should make sure that it can be called more than once for the same
 object.</p>
@@ -1670,11 +1670,11 @@ and sibling references (if they need them!).</p>
 is printed to <a class="reference internal" href="../library/sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>.</p>
 <h3 id="how-do-i-get-a-list-of-all-instances-of-a-given-class">How do I get a list of all instances of a given class?</h3>
 <p>Python does not keep track of all instances of a class (or of a built-in type).
-You can program the class's constructor to keep track of all instances by
+You can program the class’s constructor to keep track of all instances by
 keeping a list of weak references to each instance.</p>
 <h3 id="why-does-the-result-of-id-appear-to-be-not-unique">Why does the result of <code>id()</code> appear to be not unique?</h3>
 <p>The <a class="reference internal" href="../library/functions.html#py:function:id"><code class="xref py function docutils literal">id</code></a> builtin returns an integer that is guaranteed to be unique during
-the lifetime of the object.  Since in CPython, this is the object's memory
+the lifetime of the object.  Since in CPython, this is the object’s memory
 address, it happens frequently that after an object is deleted from memory, the
 next freshly created object is allocated at the same position in memory.  This
 is illustrated by this example:</p>
@@ -1718,7 +1718,7 @@ guaranteed that <code>a is b</code> because <code>None</code> is a singleton.</p
 </ol>
 <p>In most other circumstances, identity tests are inadvisable and equality tests
 are preferred.  In particular, identity tests should not be used to check
-constants such as <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> which aren't guaranteed to be
+constants such as <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> which aren’t guaranteed to be
 singletons:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span></span>
@@ -1863,7 +1863,7 @@ cleared.</p>
 <span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Depends on the station_id, date, and units.</span></span></pre></div>
 <p>The above example assumes that the <em>station_id</em> never changes.  If the
 relevant instance attributes are mutable, the <em>cached_property</em> approach
-can't be made to work because it cannot detect changes to the
+can’t be made to work because it cannot detect changes to the
 attributes.</p>
 <p>To make the <em>lru_cache</em> approach work when the <em>station_id</em> is mutable,
 the class needs to define the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a>
@@ -1902,7 +1902,7 @@ with the directory containing the source file, meaning that the <code>__pycache_
 subdirectory cannot be created. This can happen, for example, if you develop as
 one user but run as another, such as if you are testing with a web server.</p>
 <p>Unless the :envvar:`PYTHONDONTWRITEBYTECODE` environment variable is set,
-creation of a .pyc file is automatic if you're importing a module and Python
+creation of a .pyc file is automatic if you’re importing a module and Python
 has the ability (permissions, free space, etc…) to create a <code>__pycache__</code>
 subdirectory and write the compiled module to that subdirectory.</p>
 <p>Running Python on a top level script is not considered an import and no
@@ -1910,7 +1910,7 @@ subdirectory and write the compiled module to that subdirectory.</p>
 <code>foo.py</code> that imports another module <code>xyz.py</code>, when you run <code>foo</code> (by
 typing <code>python foo.py</code> as a shell command), a <code>.pyc</code> will be created for
 <code>xyz</code> because <code>xyz</code> is imported, but no <code>.pyc</code> file will be created for
-<code>foo</code> since <code>foo.py</code> isn't being imported.</p>
+<code>foo</code> since <code>foo.py</code> isn’t being imported.</p>
 <p>If you need to create a <code>.pyc</code> file for <code>foo</code> – that is, to create a
 <code>.pyc</code> file for a module that is not imported – you can, using the
 <a class="reference internal" href="../library/py_compile.html#py:module:py_compile" title="py_compile: Generate byte-code files from Python source files."><code class="xref py module docutils literal">py_compile</code></a> and <a class="reference internal" href="../library/compileall.html#py:module:compileall" title="compileall: Tools for byte-compiling all Python source files in a directory tree."><code class="xref py module docutils literal">compileall</code></a> modules.</p>
@@ -1970,7 +1970,7 @@ after checking <code>__name__</code>:</p>
 <li><p>The import mechanism tries to read <code>foo_var</code> from <code>foo</code> globals, to set <code>bar.foo_var = foo.foo_var</code></p>
 </li>
 </ul>
-<p>The last step fails, because Python isn't done with interpreting <code>foo</code> yet and
+<p>The last step fails, because Python isn’t done with interpreting <code>foo</code> yet and
 the global symbol dictionary for <code>foo</code> is still empty.</p>
 <p>The same thing happens when you use <code>import foo</code>, and then try to access
 <code>foo.foo_var</code> in global code.</p>
@@ -1981,7 +1981,7 @@ class variables should use constants or built-in functions only.  This means
 everything from an imported module is referenced as <code>&lt;module&gt;.&lt;name&gt;</code>.</p>
 <p>Jim Roskind suggests performing steps in the following order in each module:</p>
 <ul>
-<li><p>exports (globals, functions, and classes that don't need imported base
+<li><p>exports (globals, functions, and classes that don’t need imported base
 classes)</p>
 </li>
 <li><p><code>import</code> statements</p>
@@ -1989,19 +1989,19 @@ classes)</p>
 <li><p>active code (including globals that are initialized from imported values).</p>
 </li>
 </ul>
-<p>Van Rossum doesn't like this approach much because the imports appear in a
+<p>Van Rossum doesn’t like this approach much because the imports appear in a
 strange place, but it does work.</p>
 <p>Matthias Urlichs recommends restructuring your code so that the recursive import
 is not necessary in the first place.</p>
 <p>These solutions are not mutually exclusive.</p>
-<h3 id="import-x-y-z-returns-module-x-how-do-i-get-z">__import__('x.y.z') returns &lt;module 'x'&gt;; how do I get z?</h3>
+<h3 id="import-x-y-z-returns-module-x-how-do-i-get-z">__import__(‘x.y.z’) returns &lt;module ‘x’&gt;; how do I get z?</h3>
 <p>Consider using the convenience function <a class="reference internal" href="../library/importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">import_module</code></a> from
 <a class="reference internal" href="../library/importlib.html#py:module:importlib" title="importlib: The implementation of the import machinery."><code class="xref py module docutils literal">importlib</code></a> instead:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">z</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">import_module</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">x.y.z<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<h3 id="when-i-edit-an-imported-module-and-reimport-it-the-changes-don-t-show-up-why-does-this-happen">When I edit an imported module and reimport it, the changes don't show up.  Why does this happen?</h3>
+<h3 id="when-i-edit-an-imported-module-and-reimport-it-the-changes-don-t-show-up-why-does-this-happen">When I edit an imported module and reimport it, the changes don’t show up.  Why does this happen?</h3>
 <p>For reasons of efficiency as well as consistency, Python only reads the module
-file on the first time a module is imported.  If it didn't, in a program
+file on the first time a module is imported.  If it didn’t, in a program
 consisting of many modules where each one imports the same basic module, the
 basic module would be parsed and re-parsed many times.  To force re-reading of a
 changed module, do this:</p>
@@ -2027,7 +2027,7 @@ paradoxical behaviour:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">isinstance</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">cls</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">C</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>       <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> isinstance is false?!?
 </span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">False</span></span></pre></div>
-<p>The nature of the problem is made clear if you print out the "identity" of the
+<p>The nature of the problem is made clear if you print out the “identity” of the
 class objects:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">hex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">id</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__class__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

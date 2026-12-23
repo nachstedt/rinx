@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -343,10 +343,10 @@ error handler</span></a>.  Returns <code>0</code> at EOF or a negative number up
 <dl class="c member">
   <dt id="c:member:PyOS_InputHook"><code class="sig-name">int (*PyOS_InputHook)(void)</code></dt>
   <dd><p>Can be set to point to a function with the prototype
-<code>int func(void)</code>.  The function will be called when Python's
+<code>int func(void)</code>.  The function will be called when Python’s
 interpreter prompt is about to become idle and wait for user input
 from the terminal.  The return value is ignored.  Overriding this
-hook can be used to integrate the interpreter's prompt with other
+hook can be used to integrate the interpreter’s prompt with other
 event loops, as done in :file:`Modules/_tkinter.c` in the
 Python source code.</p>
 <div class="versionchanged">
@@ -361,8 +361,8 @@ Python source code.</p>
   <dd><p>Can be set to point to a function with the prototype
 <code>char *func(FILE *stdin, FILE *stdout, char *prompt)</code>,
 overriding the default function used to read a single line of input
-at the interpreter's prompt.  The function is expected to output
-the string <em>prompt</em> if it's not <code>NULL</code>, and then read a line of
+at the interpreter’s prompt.  The function is expected to output
+the string <em>prompt</em> if it’s not <code>NULL</code>, and then read a line of
 input from the provided standard input file, returning the
 resulting string.  For example, The <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module sets
 this hook to provide line-editing and tab-completion features.</p>
@@ -476,7 +476,7 @@ set to <code>NULL</code>.</p>
   <dd><p>Evaluate a precompiled code object, given a particular environment for its
 evaluation.  This environment consists of a dictionary of global variables,
 a mapping object of local variables, arrays of arguments, keywords and
-defaults, a dictionary of default values for <a href="../glossary.html#keyword-only_parameter">keyword-only</a> arguments and a closure tuple of cells.</p>
+defaults, a dictionary of default values for <a href="../glossary.html#keyword-only-parameter">keyword-only</a> arguments and a closure tuple of cells.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -543,10 +543,10 @@ initialized to <code>PY_MINOR_VERSION</code>.</p>
 the same names.</p>
 </dd>
 </dl>
-<p>The "<code>PyCF</code>" flags above can be combined with "<code>CO_FUTURE</code>" flags such
+<p>The “<code>PyCF</code>” flags above can be combined with “<code>CO_FUTURE</code>” flags such
 as <a class="reference internal" href="code.html#c:macro:CO_FUTURE_ANNOTATIONS"><code class="xref c macro docutils literal">CO_FUTURE_ANNOTATIONS</code></a> to enable features normally
 selectable using <a href="../reference/simple_stmts.html#future">future statements</a>.
-See <a href="code.html#c_codeobject_flags">Code Object Flags</a> for a complete list.</p>
+See <a href="code.html#c-codeobject-flags">Code Object Flags</a> for a complete list.</p>
 </dd>
 </dl>
 <a id="start-symbols"></a>
@@ -578,7 +578,7 @@ interpreter loop.</p>
   <dt id="c:member:Py_func_type_input"><code class="sig-name">int Py_func_type_input</code></dt>
   <dd><span id="index-3"></span>
 <p>The start symbol from the Python grammar for a function type; for use with
-<a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString</code></a>. This is used to parse "signature type comments"
+<a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString</code></a>. This is used to parse “signature type comments”
 from <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>.</p>
 <p>This requires the <a class="reference internal" href="veryhigh.html#c:macro:PyCF_ONLY_AST"><code class="xref c macro docutils literal">PyCF_ONLY_AST</code></a> flag to be set.</p>
 <div class="admonition seealso">
@@ -621,7 +621,7 @@ returns <a class="reference internal" href="veryhigh.html#c:macro:PY_INVALID_STA
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCompile_OpcodeStackEffectWithJump"><code class="sig-name">int PyCompile_OpcodeStackEffectWithJump(int opcode, int oparg, int jump)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyCompile_OpcodeStackEffect"><code class="xref c function docutils literal">PyCompile_OpcodeStackEffect</code></a>, but don't include the
+  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyCompile_OpcodeStackEffect"><code class="xref c function docutils literal">PyCompile_OpcodeStackEffect</code></a>, but don’t include the
 stack effect of jumping if <em>jump</em> is zero.</p>
 <p>If <em>jump</em> is <code>0</code>, this will not include the stack effect of jumping, but
 if <em>jump</em> is <code>1</code> or <code>-1</code>, this will include it.</p>

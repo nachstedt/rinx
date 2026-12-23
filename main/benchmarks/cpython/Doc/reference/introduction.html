@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@ same language may work differently.  On the other hand, CPython is the one
 Python implementation in widespread use (although alternate implementations
 continue to gain support), and its particular quirks are sometimes worth being
 mentioned, especially where the implementation imposes additional limitations.
-Therefore, you'll find short "implementation notes" sprinkled throughout the
+Therefore, you’ll find short “implementation notes” sprinkled throughout the
 text.</p>
 <p>Every Python implementation comes with a number of built-in and standard
 modules.  These are documented in <a href="../library/index.html#library-index">The Python Standard Library</a>.  A few built-in modules
@@ -244,14 +244,14 @@ advanced features not found in other implementations like stackless support
 and a Just in Time compiler. One of the goals of the project is to encourage
 experimentation with the language itself by making it easier to modify the
 interpreter (since it is written in Python).  Additional information is
-available on <a href="https://pypy.org/">the PyPy project's home page</a>.</p>
+available on <a href="https://pypy.org/">the PyPy project’s home page</a>.</p>
 </dd>
 </dl>
 <p>Each of these implementations varies in some way from the language as documented
-in this manual, or introduces specific information beyond what's covered in the
+in this manual, or introduces specific information beyond what’s covered in the
 standard Python documentation.  Please refer to the implementation-specific
 documentation to determine what else you need to know about the specific
-implementation you're using.</p>
+implementation you’re using.</p>
 <h2 id="notation"><span class="section-number">1.2. </span>Notation</h2>
 <span id="index-0"></span>
 <p>The descriptions of lexical analysis and syntax use a grammar notation that
@@ -273,12 +273,12 @@ by a sequence of zero or more <code>letter</code>s, <code>digit</code>s, and und
 A <code>letter</code> in turn is any of the single characters <code>'a'</code> through
 <code>'z'</code> and <code>A</code> through <code>Z</code>; a <code>digit</code> is a single character from <code>0</code>
 to <code>9</code>.</p>
-<p>Each rule begins with a name (which identifies the rule that's being defined)
+<p>Each rule begins with a name (which identifies the rule that’s being defined)
 followed by a colon, <code>:</code>.
 The definition to the right of the colon uses the following syntax elements:</p>
 <ul>
 <li><p><code>name</code>: A name refers to another rule.
-Where possible, it is a link to the rule's definition.</p>
+Where possible, it is a link to the rule’s definition.</p>
 <ul>
 <li><p><code>TOKEN</code>: An uppercase name refers to a <a class="reference internal" href="../glossary.html#term-token"><span class="xref std std-term">token</span></a>.
 For the purposes of grammar definitions, tokens are the same as rules.</p>
@@ -304,7 +304,7 @@ of <code>text</code>:</p>
 Here, <code>e1</code> must be followed by <code>e2</code>.</p>
 </li>
 <li><p><code>e1 | e2</code>: A vertical bar is used to separate alternatives.
-It denotes PEG's "ordered choice": if <code>e1</code> matches, <code>e2</code> is
+It denotes PEG’s “ordered choice”: if <code>e1</code> matches, <code>e2</code> is
 not considered.
 In traditional PEG grammars, this is written as a slash, <code>/</code>, rather than
 a vertical bar.

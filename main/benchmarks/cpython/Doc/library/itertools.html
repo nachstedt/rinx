@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -364,8 +364,8 @@
 by constructs from APL, Haskell, and SML.  Each has been recast in a form
 suitable for Python.</p>
 <p>The module standardizes a core set of fast, memory efficient tools that are
-useful by themselves or in combination.  Together, they form an "iterator
-algebra" making it possible to construct specialized tools succinctly and
+useful by themselves or in combination.  Together, they form an “iterator
+algebra” making it possible to construct specialized tools succinctly and
 efficiently in pure Python.</p>
 <p>For instance, SML provides a tabulation tool: <code>tabulate(f)</code> which produces a
 sequence <code>f(0), f(1), ...</code>.  The same effect can be achieved in Python
@@ -981,7 +981,7 @@ the same key function.</p>
 <p>The operation of <a class="reference internal" href="itertools.html#py:function:itertools.groupby"><code class="xref py function docutils literal">groupby</code></a> is similar to the <code>uniq</code> filter in Unix.  It
 generates a break or new group every time the value of the key function changes
 (which is why it is usually necessary to have sorted the data using the same key
-function).  That behavior differs from SQL's GROUP BY which aggregates common
+function).  That behavior differs from SQL’s GROUP BY which aggregates common
 elements regardless of their input order.</p>
 <p>The returned group is itself an iterator that shares the underlying iterable
 with <a class="reference internal" href="itertools.html#py:function:itertools.groupby"><code class="xref py function docutils literal">groupby</code></a>.  Because the source is shared, when the <a class="reference internal" href="itertools.html#py:function:itertools.groupby"><code class="xref py function docutils literal">groupby</code></a>
@@ -1155,7 +1155,7 @@ of the input iterables.</p>
 <code>product(A, B)</code> returns the same as <code>((x,y) for x in A for y in B)</code>.</p>
 <p>The nested loops cycle like an odometer with the rightmost element advancing
 on every iteration.  This pattern creates a lexicographic ordering so that if
-the input's iterables are sorted, the product tuples are emitted in sorted
+the input’s iterables are sorted, the product tuples are emitted in sorted
 order.</p>
 <p>To compute the product of an iterable with itself, specify the number of
 repetitions with the optional <em>repeat</em> keyword argument.  For example,
@@ -1210,7 +1210,7 @@ or <em>zip</em>:</p>
   <dt id="py:function:itertools.starmap"><code class="sig-name">starmap(function, iterable)</code></dt>
   <dd><p>Make an iterator that computes the <em>function</em> using arguments obtained
 from the <em>iterable</em>.  Used instead of <a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map</code></a> when argument
-parameters have already been "pre-zipped" into tuples.</p>
+parameters have already been “pre-zipped” into tuples.</p>
 <p>The difference between <a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map</code></a> and <a class="reference internal" href="itertools.html#py:function:itertools.starmap"><code class="xref py function docutils literal">starmap</code></a> parallels the
 distinction between <code>function(a,b)</code> and <code>function(*c)</code>. Roughly
 equivalent to:</p>
@@ -1281,7 +1281,7 @@ instead.</p>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span></span></pre></div>
 <p>When the input <em>iterable</em> is already a tee iterator object, all
 members of the return tuple are constructed as if they had been
-produced by the upstream <a class="reference internal" href="itertools.html#py:function:itertools.tee"><code class="xref py function docutils literal">tee</code></a> call.  This "flattening step"
+produced by the upstream <a class="reference internal" href="itertools.html#py:function:itertools.tee"><code class="xref py function docutils literal">tee</code></a> call.  This “flattening step”
 allows nested <a class="reference internal" href="itertools.html#py:function:itertools.tee"><code class="xref py function docutils literal">tee</code></a> calls to share the same underlying data
 chain and to have a single update step rather than a chain of calls.</p>
 <p>The flattening property makes tee iterators efficiently peekable:</p>
@@ -1368,7 +1368,7 @@ on the Python Package Index:</p>
 Superior memory performance is kept by processing elements one at a time rather
 than bringing the whole iterable into memory all at once. Code volume is kept
 small by linking the tools together in a <a href="https://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf">functional style</a>.  High speed
-is retained by preferring "vectorized" building blocks over the use of for-loops
+is retained by preferring “vectorized” building blocks over the use of for-loops
 and <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generators</span></a> which incur interpreter overhead.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">collections</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Counter</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">deque</span></span></span>

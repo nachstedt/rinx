@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -417,11 +417,11 @@
 <p>The <code class="xref py module docutils literal">concurrent.interpreters</code> module constructs higher-level
 interfaces on top of the lower level <code class="xref py module docutils literal">_interpreters</code> module.</p>
 <p>The module is primarily meant to provide a basic API for managing
-interpreters (AKA "subinterpreters") and running things in them.
+interpreters (AKA “subinterpreters”) and running things in them.
 Running mostly involves switching to an interpreter (in the current
 thread) and calling a function in that execution context.</p>
-<p>For concurrency, interpreters themselves (and this module) don't
-provide much more than isolation, which on its own isn't useful.
+<p>For concurrency, interpreters themselves (and this module) don’t
+provide much more than isolation, which on its own isn’t useful.
 Actual concurrency is available separately through
 <a class="reference internal" href="threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threads</code></a>  See <a href="#interp-concurrency">below</a></p>
 <div class="admonition seealso">
@@ -460,10 +460,10 @@ to keep in mind about using multiple interpreters:</p>
 </ul>
 <a id="interpreters-intro"></a>
 <h2 id="introduction">Introduction</h2>
-<p>An "interpreter" is effectively the execution context of the Python
+<p>An “interpreter” is effectively the execution context of the Python
 runtime.  It contains all of the state the runtime needs to execute
 a program.  This includes things like the import state and builtins.
-(Each thread, even if there's only the main thread, has some extra
+(Each thread, even if there’s only the main thread, has some extra
 runtime state, in addition to the current interpreter, related to
 the current exception and the bytecode eval loop.)</p>
 <p>The concept and functionality of the interpreter have been a part of
@@ -486,12 +486,12 @@ isolated from one another since there are few restrictions on memory
 access within the same process.  The Python runtime makes a best
 effort at isolation but extension modules may easily violate that.
 Therefore, do not use multiple interpreters in security-sensitive
-situations, where they shouldn't have access to each other's data.</p>
+situations, where they shouldn’t have access to each other’s data.</p>
 </div>
 <h3 id="running-in-an-interpreter">Running in an Interpreter</h3>
 <p>Running in a different interpreter involves switching to it in the
 current thread and then calling some function.  The runtime will
-execute the function using the current interpreter's state.  The
+execute the function using the current interpreter’s state.  The
 <code class="xref py module docutils literal">concurrent.interpreters</code> module provides a basic API for
 creating and managing interpreters, as well as the switch-and-call
 operation.</p>
@@ -500,8 +500,8 @@ There is <a href="#interp-call-in-thread">a helper</a> for that though.
 There is another dedicated helper for calling the builtin
 <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> in an interpreter.</p>
 <p>When <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> (or <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>) are called in an interpreter,
-they run using the interpreter's <code class="xref py module docutils literal">__main__</code> module as the
-"globals" namespace.  The same is true for functions that aren't
+they run using the interpreter’s <code class="xref py module docutils literal">__main__</code> module as the
+“globals” namespace.  The same is true for functions that aren’t
 associated with any module.  This is the same as how scripts invoked
 from the command-line run in the <code class="xref py module docutils literal">__main__</code> module.</p>
 <a id="interp-concurrency"></a>
@@ -513,22 +513,22 @@ makes them similar to processes, but they still enjoy in-process
 efficiency, like threads.</p>
 <p>All that said, interpreters do naturally support certain flavors of
 concurrency.
-There's a powerful side effect of that isolation.  It enables a
+There’s a powerful side effect of that isolation.  It enables a
 different approach to concurrency than you can take with async or
-threads.  It's a similar concurrency model to CSP or the actor model,
+threads.  It’s a similar concurrency model to CSP or the actor model,
 a model which is relatively easy to reason about.</p>
 <p>You can take advantage of that concurrency model in a single thread,
 switching back and forth between interpreters, Stackless-style.
 However, this model is more useful when you combine interpreters
 with multiple threads.  This mostly involves starting a new thread,
 where you switch to another interpreter and run what you want there.</p>
-<p>Each actual thread in Python, even if you're only running in the main
+<p>Each actual thread in Python, even if you’re only running in the main
 thread, has its own <em>current</em> execution context.  Multiple threads can
 use the same interpreter or different ones.</p>
 <p>At a high level, you can think of the combination of threads and
 interpreters as threads with opt-in sharing.</p>
 <p>As a significant bonus, interpreters are sufficiently isolated that
-they do not share the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a>, which means combining threads with
+they do not share the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a>, which means combining threads with
 multiple interpreters enables full multi-core parallelism.
 (This has been the case since Python 3.12.)</p>
 <h3 id="communication-between-interpreters">Communication Between Interpreters</h3>
@@ -540,13 +540,13 @@ managed way.</p>
 a <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> implementation, available through
 <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create_queue"><code class="xref py function docutils literal">create_queue</code></a>.</p>
 <a id="interp-object-sharing"></a>
-<h3 id="sharing-objects">"Sharing" Objects</h3>
+<h3 id="sharing-objects">“Sharing” Objects</h3>
 <p>Any data actually shared between interpreters loses the thread-safety
-provided by the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a>.  There are various options for dealing with
+provided by the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a>.  There are various options for dealing with
 this in extension modules.  However, from Python code the lack of
-thread-safety means objects can't actually be shared, with a few
+thread-safety means objects can’t actually be shared, with a few
 exceptions.  Instead, a copy must be created, which means mutable
-objects won't stay in sync.</p>
+objects won’t stay in sync.</p>
 <p>By default, most objects are copied with <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> when they are
 passed to another interpreter.  Nearly all of the immutable builtin
 objects are either directly shared or copied efficiently.  For example:</p>
@@ -591,7 +591,7 @@ interpreter.</p>
 <dl class="py function">
   <dt id="py:function:concurrent.interpreters.get_main"><code class="sig-name">get_main()</code></dt>
   <dd><p>Return an <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> object for the main interpreter.
-This is the interpreter the runtime created to run the <a class="reference internal" href="../glossary.html#term-repl"><span class="xref std std-term">REPL</span></a>
+This is the interpreter the runtime created to run the <a class="reference internal" href="../glossary.html#term-REPL"><span class="xref std std-term">REPL</span></a>
 or the script given at the command-line.  It is usually the only one.</p>
 </dd>
 </dl>
@@ -611,12 +611,12 @@ object for it.</p>
 <dl class="py class">
   <dt id="py:class:concurrent.interpreters.Interpreter"><em class="property">class</em> <code class="sig-name">Interpreter(id)</code></dt>
   <dd><p>A single interpreter in the current process.</p>
-<p>Generally, <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> shouldn't be called directly.
+<p>Generally, <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> shouldn’t be called directly.
 Instead, use <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create"><code class="xref py function docutils literal">create</code></a> or one of the other module functions.</p>
 <dl class="py attribute">
   <dt id="py:attribute:concurrent.interpreters.Interpreter.id"><code class="sig-name">id</code></dt>
   <dd><p>(read-only)</p>
-<p>The underlying interpreter's ID.</p>
+<p>The underlying interpreter’s ID.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -638,9 +638,9 @@ in its <code class="xref py module docutils literal">__main__</code> module and 
 </dl>
 <dl class="py method">
   <dt id="py:method:concurrent.interpreters.Interpreter.prepare_main"><code class="sig-name">prepare_main(ns=None, **kwargs)</code></dt>
-  <dd><p>Bind objects in the interpreter's <code class="xref py module docutils literal">__main__</code> module.</p>
+  <dd><p>Bind objects in the interpreter’s <code class="xref py module docutils literal">__main__</code> module.</p>
 <p>Some objects are actually shared and some are copied efficiently,
-but most are copied via <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>.  See <a href="concurrent.interpreters.html#interp-object-sharing">"Sharing" Objects</a>.</p>
+but most are copied via <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>.  See <a href="concurrent.interpreters.html#interp-object-sharing">“Sharing” Objects</a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -699,11 +699,11 @@ an object cannot be sent to another interpreter.</p>
 implements the <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> interface.  The underlying queue
 can only be created through <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create_queue"><code class="xref py function docutils literal">create_queue</code></a>.</p>
 <p>Some objects are actually shared and some are copied efficiently,
-but most are copied via <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>.  See <a href="concurrent.interpreters.html#interp-object-sharing">"Sharing" Objects</a>.</p>
+but most are copied via <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>.  See <a href="concurrent.interpreters.html#interp-object-sharing">“Sharing” Objects</a>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:concurrent.interpreters.Queue.id"><code class="sig-name">id</code></dt>
   <dd><p>(read-only)</p>
-<p>The queue's ID.</p>
+<p>The queue’s ID.</p>
 </dd>
 </dl>
 </dd>

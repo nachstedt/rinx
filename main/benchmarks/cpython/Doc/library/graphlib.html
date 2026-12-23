@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -517,7 +517,7 @@ not started. Previously this raised <a class="reference internal" href="exceptio
   <dt id="py:method:graphlib.TopologicalSorter.is_active"><code class="sig-name">is_active()</code></dt>
   <dd><p>Returns <code>True</code> if more progress can be made and <code>False</code> otherwise.
 Progress can be made if cycles do not block the resolution and either
-there are still nodes ready that haven't yet been returned by
+there are still nodes ready that haven’t yet been returned by
 <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.get_ready"><code class="xref py method docutils literal">TopologicalSorter.get_ready</code></a> or the number of nodes marked
 <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.done"><code class="xref py method docutils literal">TopologicalSorter.done</code></a> is less than the number that have been
 returned by <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.get_ready"><code class="xref py method docutils literal">TopologicalSorter.get_ready</code></a>.</p>
@@ -584,7 +584,7 @@ which the items were inserted in the graph. For example:</p>
 &gt;&gt;&gt; ts2.add(3, 2, 1)
 &gt;&gt;&gt; print([*ts2.static_order()])
 [0, 2, 1, 3]</pre></div>
-<p>This is due to the fact that "0" and "2" are in the same level in the
+<p>This is due to the fact that “0” and “2” are in the same level in the
 graph (they would have been returned in the same call to
 <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.get_ready"><code class="xref py method docutils literal">get_ready</code></a>) and the order between them is
 determined by the order of insertion.</p>

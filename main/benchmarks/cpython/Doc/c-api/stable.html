@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -221,12 +221,12 @@
       
       <a id="stable"></a>
 <h1 id="c-api-stability">C API Stability</h1>
-<p>Unless documented otherwise, Python's C API is covered by the Backwards
+<p>Unless documented otherwise, Python’s C API is covered by the Backwards
 Compatibility Policy, <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0387/"><strong>PEP 387</strong></a>.
 Most changes to it are source-compatible (typically by only adding new API).
 Changing existing API or removing API is only done after a deprecation period
 or to fix serious issues.</p>
-<p>CPython's Application Binary Interface (ABI) is forward- and
+<p>CPython’s Application Binary Interface (ABI) is forward- and
 backwards-compatible across a minor release (if these are compiled the same
 way; see <a href="stable.html#stable-abi-platform">Platform Considerations</a> below).
 So, code compiled for Python 3.10.0 will work on 3.10.8 and vice versa,
@@ -261,7 +261,7 @@ CPython development and spend extra effort adjusting to changes.</p>
 and Stable ABI work the same way for all uses of the API – for example,
 embedding Python.</p>
 <h3 id="limited-c-api">Limited C API</h3>
-<p>Python 3.2 introduced the <em>Limited API</em>, a subset of Python's C API.
+<p>Python 3.2 introduced the <em>Limited API</em>, a subset of Python’s C API.
 Extensions that only use the Limited API can be
 compiled once and be loaded on multiple versions of Python.
 Contents of the Limited API are <a href="stable.html#limited-api-list">listed below</a>.</p>
@@ -290,7 +290,7 @@ remain ABI-compatible across Python 3.x versions.</p>
 symbols or data corruption due to changes in structure layouts or function
 signatures.
 However, other changes in Python can change the <em>behavior</em> of extensions.
-See Python's Backwards Compatibility Policy (<span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0387/"><strong>PEP 387</strong></a>) for details.</p>
+See Python’s Backwards Compatibility Policy (<span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0387/"><strong>PEP 387</strong></a>) for details.</p>
 </div>
 <p>The Stable ABI contains symbols exposed in the <a href="stable.html#limited-c-api">Limited API</a>, but also other ones – for example, functions necessary to
 support older versions of the Limited API.</p>
@@ -303,8 +303,8 @@ It does not check if such extensions conform to a Stable ABI.
 The user (or their packaging tools) need to ensure that, for example,
 extensions built with the 3.10+ Limited API are not installed for lower
 versions of Python.</p>
-<p>All functions in the Stable ABI are present as functions in Python's shared
-library, not solely as macros. This makes them usable from languages that don't
+<p>All functions in the Stable ABI are present as functions in Python’s shared
+library, not solely as macros. This makes them usable from languages that don’t
 use the C preprocessor.</p>
 <h3 id="limited-api-scope-and-performance">Limited API Scope and Performance</h3>
 <p>The goal for the Limited API is to allow everything that is possible with the
@@ -316,7 +316,7 @@ details of the list object.</p>
 <p>Without <code>Py_LIMITED_API</code> defined, some C API functions are inlined or
 replaced by macros.
 Defining <code>Py_LIMITED_API</code> disables this inlining, allowing stability as
-Python's data structures are improved, but possibly reducing performance.</p>
+Python’s data structures are improved, but possibly reducing performance.</p>
 <p>By leaving out the <code>Py_LIMITED_API</code> definition, it is possible to compile
 a Limited API extension with a version-specific ABI. This can improve
 performance for that Python version, but will limit compatibility.
@@ -334,7 +334,7 @@ argument. In Python 3.9, <code>NULL</code> now selects a default behavior, but i
 Python 3.8, the argument will be used directly, causing a <code>NULL</code> dereference
 and crash. A similar argument works for fields of structs.</p>
 <p>Another issue is that some struct fields are currently not hidden when
-<code>Py_LIMITED_API</code> is defined, even though they're part of the Limited API.</p>
+<code>Py_LIMITED_API</code> is defined, even though they’re part of the Limited API.</p>
 <p>For these reasons, we recommend testing an extension with <em>all</em> minor Python
 versions it supports, and preferably to build with the <em>lowest</em> such version.</p>
 <p>We also recommend reviewing documentation of all used API to check

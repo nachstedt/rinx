@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -263,6 +268,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -405,7 +415,7 @@
 <h1 id="diagnostics">Diagnostics</h1>
 <p>Every case below is reported while building this site, and none of them costs
 the button: an unreadable option is dropped and the button still renders. The
-<code>.. noqa:</code> comment above each one keeps the example site's build quiet while
+<code>.. noqa:</code> comment above each one keeps the example site’s build quiet while
 still showing the construct — remove one and the warning appears.</p>
 <h2 id="a-missing-argument">A missing argument</h2>
 <p>With no URL there is no button, so the directive is drawn as an error block
@@ -423,7 +433,7 @@ button renders unpainted rather than carrying a class no stylesheet defines:</p>
 <a class="sd-sphinx-override sd-btn sd-text-wrap" href="https://example.com/bad-color"><span>A colour nobody defined</span></a>
 </p>
 <h2 id="an-unreadable-alignment">An unreadable alignment</h2>
-<p><code>:align:</code> takes four names. docutils' <em>image</em> <code>:align:</code> also has <code>top</code>,
+<p><code>:align:</code> takes four names. docutils’ <em>image</em> <code>:align:</code> also has <code>top</code>,
 <code>middle</code> and <code>bottom</code>, which this option does not:</p>
 <p>
 <a class="sd-sphinx-override sd-btn sd-text-wrap" href="https://example.com/bad-align"><span>An alignment this option does not have</span></a>
@@ -438,7 +448,7 @@ silently invisible:</p>
 <h2 id="an-option-that-belongs-on-the-other-button">An option that belongs on the other button</h2>
 <p>sphinx-design accepts <code>:ref-type:</code> here only because both of its button
 directives share one option spec: it selects how a <code>.. button-ref::</code>
-resolves its argument, and this directive's argument is a URL. It is refused
+resolves its argument, and this directive’s argument is a URL. It is refused
 by name rather than accepted and ignored:</p>
 <p>
 <a class="sd-sphinx-override sd-btn sd-text-wrap" href="https://example.com/ref-type"><span>An option for the directive this build does not have</span></a>

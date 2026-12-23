@@ -178,6 +178,11 @@
             
           </li>
         
+          <li class="toctree-l2">
+            <a href="simple_tables.html#wide-characters">Wide Characters</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -284,6 +289,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -295,6 +305,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -340,11 +355,11 @@
       </nav>
       
       <h1 id="simple-tables">Simple Tables</h1>
-<p>Simple tables trade the grid table's <code>+---+</code> scaffolding for whitespace:
+<p>Simple tables trade the grid table’s <code>+---+</code> scaffolding for whitespace:
 runs of <code>=</code> on the top and bottom borders mark out the columns, and text
 lines up underneath them. They are less capable than grid tables — a cell
 cannot span rows — but far easier to type and to edit.</p>
-<p>Because a simple table's border always has <em>two or more</em> <code>=</code> runs, it can
+<p>Because a simple table’s border always has <em>two or more</em> <code>=</code> runs, it can
 never be confused with a section underline, which is a single unbroken run.</p>
 <h2 id="table-with-a-header">Table with a Header</h2>
 <p>An interior <code>=</code> rule separates the header rows from the body:</p>
@@ -373,7 +388,7 @@ is picked.</p>
 </tr>
 </tbody>
 </table>
-<p>The "Pear" row shows a cell continued onto a second line: a line whose
+<p>The “Pear” row shows a cell continued onto a second line: a line whose
 first column is blank belongs to the row above it.</p>
 <h2 id="table-without-a-header-row">Table Without a Header Row</h2>
 <p>Leave out the interior rule and every row is a body row:</p>
@@ -503,6 +518,32 @@ left have to stay inside their margins:</p>
 <td><p>2</p>
 </td>
 <td><p>So is this one.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="wide-characters">Wide Characters</h2>
+<p>As in a grid table, a wide East Asian character takes two columns:</p>
+<table>
+<thead>
+<tr>
+<th><p>Word</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>漢字</p>
+</td>
+<td><p>Kanji</p>
+</td>
+</tr>
+<tr>
+<td><p>仮名</p>
+</td>
+<td><p>Kana</p>
 </td>
 </tr>
 </tbody>

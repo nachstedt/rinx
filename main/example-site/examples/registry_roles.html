@@ -224,7 +224,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="registry_roles.html#docutils-pep-reference-and-rfc-reference">docutils&#x27; :pep-reference: and :rfc-reference:</a>
+            <a href="registry_roles.html#docutils-pep-reference-and-rfc-reference">docutils’ :pep-reference: and :rfc-reference:</a>
             
           </li>
         
@@ -304,6 +304,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -315,6 +320,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -366,7 +376,7 @@ each mention in the site-wide general index (<code>genindex.html</code>, linked 
 the sidebar), linking back to the sentence it was written in.</p>
 <h2 id="the-pep-role">The <code>:pep:</code> role</h2>
 <p><code>:pep:</code> links a Python Enhancement Proposal: <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0008/"><strong>PEP 8</strong></a> is the style guide,
-written as <code>:pep:`8`</code>. The number is padded to the PEP's page name, so the
+written as <code>:pep:`8`</code>. The number is padded to the PEP’s page name, so the
 link goes to <code>https://peps.python.org/pep-0008/</code>. Its index entries are
 filed under <em>Python Enhancement Proposals</em>.</p>
 <h2 id="the-rfc-role">The <code>:rfc:</code> role</h2>
@@ -401,11 +411,11 @@ and a sequence number, so the full identifier <code>CVE-2024-3094</code> — whi
 link <code>CVE-CVE-2024-3094</code> — is refused with a hint to drop the prefix.</p>
 <h2 id="the-registry-indexes">The registry indexes</h2>
 <p>PEP links go to <code>https://peps.python.org/</code> and RFC links to
-<code>https://datatracker.ietf.org/doc/html/</code> unless the site's <code>rinx.toml</code>
+<code>https://datatracker.ietf.org/doc/html/</code> unless the site’s <code>rinx.toml</code>
 sets <code>pep_base_url</code> or <code>rfc_base_url</code>, for example to a mirror. CVE and
 CWE links go to fixed addresses, as in Sphinx.</p>
-<h2 id="docutils-pep-reference-and-rfc-reference">docutils' <code>:pep-reference:</code> and <code>:rfc-reference:</code></h2>
-<p>docutils' own roles, which Sphinx leaves in place beside <code>:pep:</code> and
+<h2 id="docutils-pep-reference-and-rfc-reference">docutils’ <code>:pep-reference:</code> and <code>:rfc-reference:</code></h2>
+<p>docutils’ own roles, which Sphinx leaves in place beside <code>:pep:</code> and
 <code>:rfc:</code>, link the document and nothing more: <a class="reference external" href="https://peps.python.org/pep-0008">PEP 8</a>, written as
 <code>:pep-reference:`8`</code>, and <a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc2822.html#section-3">RFC 2822</a>, written as
 <code>:rfc-reference:`2822#section-3`</code>. They make no general index entry and

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -459,8 +459,8 @@ returns <code>None</code>. See also the definition of
 function for :keyword:`with` statement context managers, without needing to
 create a class or separate <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> methods.</p>
 <p>While many objects natively support use in with statements, sometimes a
-resource needs to be managed that isn't a context manager in its own right,
-and doesn't implement a <code>close()</code> method for use with <code>contextlib.closing</code>.</p>
+resource needs to be managed that isn’t a context manager in its own right,
+and doesn’t implement a <code>close()</code> method for use with <code>contextlib.closing</code>.</p>
 <p>An abstract example would be the following to ensure correct resource
 management:</p>
 <div class="highlight hl-code"><pre>
@@ -485,7 +485,7 @@ management:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> even if code in the block raises an exception</span></span></pre></div>
 <p>The function being decorated must return a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>-iterator when
 called. This iterator must yield exactly one value, which will be bound to
-the targets in the :keyword:`with` statement's :keyword:`!as` clause, if any.</p>
+the targets in the :keyword:`with` statement’s :keyword:`!as` clause, if any.</p>
 <p>At the point where the generator yields, the block nested in the :keyword:`with`
 statement is executed.  The generator is then resumed after the block is exited.
 If an unhandled exception occurs in the block, it is reraised inside the
@@ -500,7 +500,7 @@ immediately following the :keyword:`!with` statement.</p>
 <p><a class="reference internal" href="contextlib.html#py:function:contextlib.contextmanager"><code class="xref py function docutils literal">contextmanager</code></a> uses <a class="reference internal" href="contextlib.html#py:class:contextlib.ContextDecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> so the context managers
 it creates can be used as decorators as well as in :keyword:`with` statements.
 When used as a decorator, a new generator instance is implicitly created on
-each function call (this allows the otherwise "one-shot" context managers
+each function call (this allows the otherwise “one-shot” context managers
 created by <a class="reference internal" href="contextlib.html#py:function:contextlib.contextmanager"><code class="xref py function docutils literal">contextmanager</code></a> to meet the requirement that context
 managers support multiple invocations in order to be used as decorators).</p>
 <div class="versionchanged">
@@ -554,7 +554,7 @@ either as decorators or with :keyword:`async with` statements:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ... async code ...</span></span></pre></div>
 <p>When used as a decorator, a new generator instance is implicitly created on
-each function call. This allows the otherwise "one-shot" context managers
+each function call. This allows the otherwise “one-shot” context managers
 created by <a class="reference internal" href="contextlib.html#py:function:contextlib.asynccontextmanager"><code class="xref py function docutils literal">asynccontextmanager</code></a> to meet the requirement that context
 managers support multiple invocations in order to be used as decorators.</p>
 <div class="versionchanged">
@@ -591,7 +591,7 @@ is basically equivalent to:</p>
   <p class="admonition-title">Note</p>
 <p>Most types managing resources support the <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> protocol,
 which closes <em>thing</em> on leaving the :keyword:`with` statement.
-As such, <code class="xref py function docutils literal">closing</code> is most useful for third party types that don't
+As such, <code class="xref py function docutils literal">closing</code> is most useful for third party types that don’t
 support context managers.
 This example is purely for illustration purposes,
 as <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> would normally be used in a context manager.</p>
@@ -621,9 +621,9 @@ exception.  For example:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async </span><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">value</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">values</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-keyword hl-control hl-flow hl-break hl-python">break</span></span></pre></div>
-<p>This pattern ensures that the generator's async exit code is executed in
+<p>This pattern ensures that the generator’s async exit code is executed in
 the same context as its iterations (so that exceptions and context
-variables work as expected, and the exit code isn't run after the
+variables work as expected, and the exit code isn’t run after the
 lifetime of some task it depends on).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -720,7 +720,7 @@ thing to do.</p>
 <p>If the code within the :keyword:`!with` block raises a
 <a class="reference internal" href="exceptions.html#py:exception:BaseExceptionGroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a>, suppressed exceptions are removed from the
 group.  Any exceptions of the group which are not suppressed are re-raised in
-a new group which is created using the original group's <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.derive"><code class="xref py method docutils literal">derive</code></a>
+a new group which is created using the original group’s <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.derive"><code class="xref py method docutils literal">derive</code></a>
 method.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -946,7 +946,7 @@ stack in application specific ways.</p>
   <dt id="py:method:contextlib.ExitStack.enter_context"><code class="sig-name">enter_context(cm)</code></dt>
   <dd><p>Enters a new context manager and adds its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method to
 the callback stack. The return value is the result of the context
-manager's own <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method.</p>
+manager’s own <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method.</p>
 <p>These context managers may suppress exceptions just as they normally
 would if used directly as part of a :keyword:`with` statement.</p>
 <div class="versionchanged">
@@ -958,12 +958,12 @@ is not a context manager.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:contextlib.ExitStack.push"><code class="sig-name">push(exit)</code></dt>
-  <dd><p>Adds a context manager's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method to the callback stack.</p>
+  <dd><p>Adds a context manager’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method to the callback stack.</p>
 <p>As <code>__enter__</code> is <em>not</em> invoked, this method can be used to cover
-part of an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> implementation with a context manager's own
+part of an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> implementation with a context manager’s own
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method.</p>
 <p>If passed an object that is not a context manager, this method assumes
-it is a callback with the same signature as a context manager's
+it is a callback with the same signature as a context manager’s
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method and adds it directly to the callback stack.</p>
 <p>By returning true values, these callbacks can suppress exceptions the
 same way context manager <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> methods can.</p>
@@ -987,7 +987,7 @@ method to be used as a function decorator.</p>
 and returns it. No callbacks are invoked by this operation - instead,
 they will now be invoked when the new stack is closed (either
 explicitly or implicitly at the end of a :keyword:`with` statement).</p>
-<p>For example, a group of files can be opened as an "all or nothing"
+<p>For example, a group of files can be opened as an “all or nothing”
 operation as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ExitStack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">stack</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
@@ -1083,12 +1083,12 @@ some of the context managers being optional:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">stack</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">callback</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">release_special_resource</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">special</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Perform operations that use the acquired resources</span></span></pre></div>
 <p>As shown, <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> also makes it quite easy to use :keyword:`with`
-statements to manage arbitrary resources that don't natively support the
+statements to manage arbitrary resources that don’t natively support the
 context management protocol.</p>
 <h3 id="catching-exceptions-from-enter-methods">Catching exceptions from <code>__enter__</code> methods</h3>
 <p>It is occasionally desirable to catch exceptions from an <code>__enter__</code>
 method implementation, <em>without</em> inadvertently catching exceptions from
-the :keyword:`with` statement body or the context manager's <code>__exit__</code>
+the :keyword:`with` statement body or the context manager’s <code>__exit__</code>
 method. By using <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> the steps in the context management
 protocol can be separated slightly in order to allow this:</p>
 <div class="highlight hl-code"><pre>
@@ -1106,13 +1106,13 @@ should be providing a direct resource management interface for use with
 :keyword:`try`/:keyword:`except`/:keyword:`finally` statements, but not
 all APIs are well designed in that regard. When a context manager is the
 only resource management API provided, then <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> can make it
-easier to handle various situations that can't be handled directly in a
+easier to handle various situations that can’t be handled directly in a
 :keyword:`with` statement.</p>
 <h3 id="cleaning-up-in-an-enter-implementation">Cleaning up in an <code>__enter__</code> implementation</h3>
 <p>As noted in the documentation of <a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.push"><code class="xref py method docutils literal">ExitStack.push</code></a>, this
 method can be useful in cleaning up an already allocated resource if later
 steps in the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> implementation fail.</p>
-<p>Here's an example of doing this for a context manager that accepts resource
+<p>Here’s an example of doing this for a context manager that accepts resource
 acquisition and release functions, along with an optional validation function,
 and maps them to the context management protocol:</p>
 <div class="highlight hl-code"><pre>
@@ -1156,7 +1156,7 @@ and maps them to the context management protocol:</p>
 <h3 id="replacing-any-use-of-try-finally-and-flag-variables">Replacing any use of <code>try-finally</code> and flag variables</h3>
 <p>A pattern you will sometimes see is a <code>try-finally</code> statement with a flag
 variable to indicate whether or not the body of the <code>finally</code> clause should
-be executed. In its simplest form (that can't already be handled just by
+be executed. In its simplest form (that can’t already be handled just by
 using an <code>except</code> clause instead), it looks something like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cleanup_needed</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-language hl-python">True</span></span>
@@ -1200,7 +1200,7 @@ even further by means of a small helper class:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">perform_operation</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cb</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">cancel</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>If the resource cleanup isn't already neatly bundled into a standalone
+<p>If the resource cleanup isn’t already neatly bundled into a standalone
 function, then it is still possible to use the decorator form of
 <a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.callback"><code class="xref py method docutils literal">ExitStack.callback</code></a> to declare the resource cleanup in
 advance:</p>
@@ -1252,13 +1252,13 @@ single definition:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Some time consuming activity goes here<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load_widget</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Note that there is one additional limitation when using context managers
-as function decorators: there's no way to access the return value of
+as function decorators: there’s no way to access the return value of
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a>. If that value is needed, then it is still necessary to use
 an explicit <code>with</code> statement.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a> - The "with" statement</dt>
+<dt><span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a> - The “with” statement</dt>
 <dd><p>The specification, background, and examples for the Python :keyword:`with`
 statement.</p>
 </dd>
@@ -1268,7 +1268,7 @@ statement.</p>
 <h2 id="single-use-reusable-and-reentrant-context-managers">Single use, reusable and reentrant context managers</h2>
 <p>Most context managers are written in a way that means they can only be
 used effectively in a :keyword:`with` statement once. These single use
-context managers must be created afresh each time they're used -
+context managers must be created afresh each time they’re used -
 attempting to use them a second time will trigger an exception or
 otherwise not work correctly.</p>
 <p>This common limitation means that it is generally advisable to create
@@ -1302,12 +1302,12 @@ to yield if an attempt is made to use them a second time:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">RuntimeError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">generator</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">didn</span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">t yield</span></span></span></pre></div>
 <a id="reentrant-cms"></a>
 <h3 id="reentrant-context-managers">Reentrant context managers</h3>
-<p>More sophisticated context managers may be "reentrant". These context
+<p>More sophisticated context managers may be “reentrant”. These context
 managers can not only be used in multiple :keyword:`with` statements,
 but may also be used <em>inside</em> a :keyword:`!with` statement that is already
 using the same context manager.</p>
 <p><a class="reference internal" href="threading.html#py:class:threading.RLock"><code class="xref py class docutils literal">threading.RLock</code></a> is an example of a reentrant context manager, as are
-<a class="reference internal" href="contextlib.html#py:function:contextlib.suppress"><code class="xref py function docutils literal">suppress</code></a>, <a class="reference internal" href="contextlib.html#py:function:contextlib.redirect_stdout"><code class="xref py function docutils literal">redirect_stdout</code></a>, and <a class="reference internal" href="contextlib.html#py:function:contextlib.chdir"><code class="xref py function docutils literal">chdir</code></a>. Here's a very
+<a class="reference internal" href="contextlib.html#py:function:contextlib.suppress"><code class="xref py function docutils literal">suppress</code></a>, <a class="reference internal" href="contextlib.html#py:function:contextlib.redirect_stdout"><code class="xref py function docutils literal">redirect_stdout</code></a>, and <a class="reference internal" href="contextlib.html#py:function:contextlib.chdir"><code class="xref py function docutils literal">chdir</code></a>. Here’s a very
 simple example of reentrant use:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">contextlib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">redirect_stdout</span></span></span>
@@ -1333,9 +1333,9 @@ makes a global modification to the system state by binding <a class="reference i
 to a different stream.</p>
 <a id="reusable-cms"></a>
 <h3 id="reusable-context-managers">Reusable context managers</h3>
-<p>Distinct from both single use and reentrant context managers are "reusable"
-context managers (or, to be completely explicit, "reusable, but not
-reentrant" context managers, since reentrant context managers are also
+<p>Distinct from both single use and reentrant context managers are “reusable”
+context managers (or, to be completely explicit, “reusable, but not
+reentrant” context managers, since reentrant context managers are also
 reusable). These context managers support being used multiple times, but
 will fail (or otherwise not work correctly) if the specific context manager
 instance has already been used in a containing with statement.</p>

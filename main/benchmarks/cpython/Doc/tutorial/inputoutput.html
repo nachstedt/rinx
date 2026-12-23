@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -221,11 +221,11 @@ in a human-readable form, or written to a file for future use. This chapter will
 discuss some of the possibilities.</p>
 <a id="tut-formatting"></a>
 <h2 id="fancier-output-formatting"><span class="section-number">7.1. </span>Fancier Output Formatting</h2>
-<p>So far we've encountered two ways of writing values: <em>expression statements</em> and
+<p>So far we’ve encountered two ways of writing values: <em>expression statements</em> and
 the <a class="reference internal" href="../library/functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a> function.  (A third way is using the <a class="reference internal" href="../library/io.html#py:method:io.TextIOBase.write"><code class="xref py method docutils literal">write</code></a> method
 of file objects; the standard output file can be referenced as <code>sys.stdout</code>.
 See the Library Reference for more information on this.)</p>
-<p>Often you'll want more control over the formatting of your output than simply
+<p>Often you’ll want more control over the formatting of your output than simply
 printing space-separated values. There are several ways to format output.</p>
 <ul>
 <li><p>To use <a href="inputoutput.html#tut-f-strings">formatted string literals</a>, begin a string
@@ -239,9 +239,9 @@ characters that can refer to variables or literal values.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Results of the 2016 Referendum<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 </li>
 <li><p>The <a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> method of strings requires more manual
-effort.  You'll still use <code>{</code> and <code>}</code> to mark where a variable
+effort.  You’ll still use <code>{</code> and <code>}</code> to mark where a variable
 will be substituted and can provide detailed formatting directives,
-but you'll also need to provide the information to be formatted. In the following code
+but you’ll also need to provide the information to be formatted. In the following code
 block there are two examples of how to format variables:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">yes_votes</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42_572_654</span></span>
@@ -259,13 +259,13 @@ string type has some methods that perform useful operations for padding
 strings to a given column width.</p>
 </li>
 </ul>
-<p>When you don't need fancy output but just want a quick display of some
+<p>When you don’t need fancy output but just want a quick display of some
 variables for debugging purposes, you can convert any value to a string with
 the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> or <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> functions.</p>
 <p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> function is meant to return representations of values which are
 fairly human-readable, while <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> is meant to generate representations
 which can be read by the interpreter (or will force a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> if
-there is no equivalent syntax).  For objects which don't have a particular
+there is no equivalent syntax).  For objects which don’t have a particular
 representation for human consumption, <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> will return the same value as
 <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>.  Many values, such as numbers or structures like lists and
 dictionaries, have the same representation using either function.  Strings, in
@@ -371,7 +371,7 @@ are referred to by using the name of the argument.</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">The story of <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>0<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span>, <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>1<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span>, and <span class="hl-constant hl-other hl-placeholder hl-python"><span class="hl-punctuation hl-definition hl-placeholder hl-begin hl-python">{</span>other<span class="hl-punctuation hl-definition hl-placeholder hl-end hl-python">}</span></span>.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">format</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Bill<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Manfred<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-constant hl-language hl-python">...</span>                                                    <span class="hl-variable hl-parameter hl-python">other</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Georg<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">The</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">story</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">of</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Bill</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Manfred</span></span>, <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Georg</span></span>.</span></pre></div>
-<p>If you have a really long format string that you don't want to split up, it
+<p>If you have a really long format string that you don’t want to split up, it
 would be nice if you could reference the variables to be formatted by name
 instead of by position.  This can be done by simply passing the dict and using
 square brackets <code>'[]'</code> to access the keys.</p>
@@ -412,7 +412,7 @@ set of columns giving integers and their squares and cubes:</p>
 <p>For a complete overview of string formatting with <a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a>, see
 <a href="../library/string.html#formatstrings">Format String Syntax</a>.</p>
 <h3 id="manual-string-formatting"><span class="section-number">7.1.3. </span>Manual String Formatting</h3>
-<p>Here's the same table of squares and cubes, formatted manually:</p>
+<p>Here’s the same table of squares and cubes, formatted manually:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">x</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">11</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">repr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rjust</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">repr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rjust</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">end</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"> <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -436,8 +436,8 @@ way <a class="reference internal" href="../library/functions.html#py:function:pr
 field of a given width by padding it with spaces on the left. There are
 similar methods <a class="reference internal" href="../library/stdtypes.html#py:method:str.ljust"><code class="xref py method docutils literal">str.ljust</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:method:str.center"><code class="xref py method docutils literal">str.center</code></a>. These methods do
 not write anything, they just return a new string. If the input string is too
-long, they don't truncate it, but return it unchanged; this will mess up your
-column lay-out but that's usually better than the alternative, which would be
+long, they don’t truncate it, but return it unchanged; this will mess up your
+column lay-out but that’s usually better than the alternative, which would be
 lying about a value. (If you really want truncation you can always add a
 slice operation, as in <code>x.ljust(n)[:n]</code>.)</p>
 <p>There is another method, <a class="reference internal" href="../library/stdtypes.html#py:method:str.zfill"><code class="xref py method docutils literal">str.zfill</code></a>, which pads a numeric string on the
@@ -475,7 +475,7 @@ will be used.  <em>mode</em> can be <code>'r'</code> when the file will only be 
 for only writing (an existing file with the same name will be erased), and
 <code>'a'</code> opens the file for appending; any data written to the file is
 automatically added to the end.  <code>'r+'</code> opens the file for both reading and
-writing. The <em>mode</em> argument is optional; <code>'r'</code> will be assumed if it's
+writing. The <em>mode</em> argument is optional; <code>'r'</code> will be assumed if it’s
 omitted.</p>
 <p>Normally, files are opened in :dfn:`text mode`, that means, you read and write
 strings from and to the file, which are encoded in a specific <em>encoding</em>.
@@ -506,7 +506,7 @@ equivalent :keyword:`try`-:keyword:`finally` blocks:</p>
 </span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">closed</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">True</span></span></pre></div>
-<p>If you're not using the :keyword:`with` keyword, then you should call
+<p>If you’re not using the :keyword:`with` keyword, then you should call
 <code>f.close()</code> to close the file and immediately free up any system
 resources used by it.</p>
 <div class="admonition warning">
@@ -529,11 +529,11 @@ automatically fail.</p>
 <h3 id="methods-of-file-objects"><span class="section-number">7.2.1. </span>Methods of File Objects</h3>
 <p>The rest of the examples in this section will assume that a file object called
 <code>f</code> has already been created.</p>
-<p>To read a file's contents, call <code>f.read(size)</code>, which reads some quantity of
+<p>To read a file’s contents, call <code>f.read(size)</code>, which reads some quantity of
 data and returns it as a string (in text mode) or bytes object (in binary mode).
 <em>size</em> is an optional numeric argument.  When <em>size</em> is omitted or negative, the
-entire contents of the file will be read and returned; it's your problem if the
-file is twice as large as your machine's memory. Otherwise, at most <em>size</em>
+entire contents of the file will be read and returned; it’s your problem if the
+file is twice as large as your machine’s memory. Otherwise, at most <em>size</em>
 characters (in text mode) or <em>size</em> bytes (in binary mode) are read and returned.
 If the end of the file has been reached, <code>f.read()</code> will return an empty
 string (<code>''</code>).</p>
@@ -544,7 +544,7 @@ string (<code>''</code>).</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p><code>f.readline()</code> reads a single line from the file; a newline character (<code>\n</code>)
 is left at the end of the string, and is only omitted on the last line of the
-file if the file doesn't end in a newline.  This makes the return value
+file if the file doesn’t end in a newline.  This makes the return value
 unambiguous; if <code>f.readline()</code> returns an empty string, the end of the file
 has been reached, while a blank line is represented by <code>'\n'</code>, a string
 containing only a single newline.</p>
@@ -578,10 +578,10 @@ or a bytes object (in binary mode) – before writing them:</p>
 </span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">write</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">18</span></span></pre></div>
-<p><code>f.tell()</code> returns an integer giving the file object's current position in the file
+<p><code>f.tell()</code> returns an integer giving the file object’s current position in the file
 represented as number of bytes from the beginning of the file when in binary mode and
 an opaque number when in text mode.</p>
-<p>To change the file object's position, use <code>f.seek(offset, whence)</code>.  The position is computed
+<p>To change the file object’s position, use <code>f.seek(offset, whence)</code>.  The position is computed
 from adding <em>offset</em> to a reference point; the reference point is selected by
 the <em>whence</em> argument.  A <em>whence</em> value of 0 measures from the beginning
 of the file, 1 uses the current file position, and 2 uses the end of the file as

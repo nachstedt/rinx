@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -444,7 +444,7 @@ do this if you want to send your message via <a class="reference internal" href=
 or print the message on the console.  Taking a
 message object structure and producing a serialized representation is the job
 of the generator classes.</p>
-<p>As with the <a class="reference internal" href="email.parser.html#py:module:email.parser" title="email.parser: Parse flat text email messages to produce a message object structure."><code class="xref py module docutils literal">email.parser</code></a> module, you aren't limited to the functionality
+<p>As with the <a class="reference internal" href="email.parser.html#py:module:email.parser" title="email.parser: Parse flat text email messages to produce a message object structure."><code class="xref py module docutils literal">email.parser</code></a> module, you aren’t limited to the functionality
 of the bundled generator; you could write one from scratch yourself.  However
 the bundled generator knows how to generate most email in a standards-compliant
 way, should handle MIME and non-MIME email messages just fine, and is designed
@@ -462,7 +462,7 @@ opposed to binary) serialized representation, but since Unicode cannot
 represent binary data directly, the message is of necessity transformed into
 something that contains only ASCII characters, using the standard email RFC
 Content Transfer Encoding techniques for encoding email messages for transport
-over channels that are not "8 bit clean".</p>
+over channels that are not “8 bit clean”.</p>
 <p>To accommodate reproducible processing of SMIME-signed messages
 <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> disables header folding for message parts of type
 <code>multipart/signed</code> and all subparts.</p>
@@ -539,7 +539,7 @@ the exact same option settings, and <em>fp</em> as the new <em>outfp</em>.</p>
   <dt id="py:method:email.generator.BytesGenerator.write"><code class="sig-name">write(s)</code></dt>
   <dd><p>Encode <em>s</em> using the <code>ASCII</code> codec and the <code>surrogateescape</code> error
 handler, and pass it to the <em>write</em> method of the <em>outfp</em> passed to the
-<a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a>'s constructor.</p>
+<a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a>’s constructor.</p>
 </dd>
 </dl>
 </dd>
@@ -554,7 +554,7 @@ convert any binary data in any message it flattens to an ASCII compatible
 format, by converting them to an ASCII compatible
 :mailheader:`Content-Transfer_Encoding`.  Using the terminology of the email
 RFCs, you can think of this as <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> serializing to an I/O stream
-that is not "8 bit clean".  In other words, most applications will want
+that is not “8 bit clean”.  In other words, most applications will want
 to be using <a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a>, and not <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>.</p>
 <dl class="py class">
   <dt id="py:class:email.generator.Generator"><em class="property">class</em> <code class="sig-name">Generator(outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)</code></dt>
@@ -627,7 +627,7 @@ exact same options, and <em>fp</em> as the new <em>outfp</em>.</p>
 <dl class="py method">
   <dt id="py:method:email.generator.Generator.write"><code class="sig-name">write(s)</code></dt>
   <dd><p>Write <em>s</em> to the <em>write</em> method of the <em>outfp</em> passed to the
-<a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>'s constructor.  This provides just enough file-like
+<a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>’s constructor.  This provides just enough file-like
 API for <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> instances to be used in the <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a>
 function.</p>
 </dd>
@@ -670,7 +670,7 @@ is a dictionary composed of the following keys and values:</p>
 </ul>
 <p>If <em>fmt</em> is <code>None</code>, use the following default <em>fmt</em>:</p>
 <blockquote>
-<p>"[Non-text (%(type)s) part of message omitted, filename %(filename)s]"</p>
+<p>“[Non-text (%(type)s) part of message omitted, filename %(filename)s]”</p>
 </blockquote>
 <p>Optional <em>_mangle_from_</em> and <em>maxheaderlen</em> are as with the
 <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> base class.</p>

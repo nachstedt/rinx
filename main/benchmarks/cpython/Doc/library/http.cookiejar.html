@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -483,7 +483,7 @@ web server, and then returned to the server in later HTTP requests.</p>
 <p>Both the regular Netscape cookie protocol and the protocol defined by
 <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2965.html"><strong>RFC 2965</strong></a> are handled.  RFC 2965 handling is switched off by default.
 <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> cookies are parsed as Netscape cookies and subsequently treated
-either as Netscape or RFC 2965 cookies according to the 'policy' in effect.
+either as Netscape or RFC 2965 cookies according to the ‘policy’ in effect.
 Note that the great majority of cookies on the internet are Netscape cookies.
 <a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a> attempts to follow the de-facto Netscape cookie protocol (which
 differs substantially from that set out in the original Netscape specification),
@@ -555,7 +555,7 @@ Netscape and <span class="target" id="index-2"></span><a class="rfc reference ex
 received in a :mailheader:`Set-Cookie` header with a version cookie-attribute of
 1) are treated according to the RFC 2965 rules.  However, if RFC 2965 handling
 is turned off or <a class="reference internal" href="http.cookiejar.html#py:attribute:http.cookiejar.DefaultCookiePolicy.rfc2109_as_netscape"><code class="xref py attribute docutils literal">rfc2109_as_netscape</code></a> is <code>True</code>, RFC 2109 cookies are
-'downgraded' by the <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a> instance to Netscape cookies, by
+‘downgraded’ by the <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a> instance to Netscape cookies, by
 setting the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">version</code></a> attribute of the <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.Cookie"><code class="xref py class docutils literal">Cookie</code></a> instance to 0.
 <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.DefaultCookiePolicy"><code class="xref py class docutils literal">DefaultCookiePolicy</code></a> also provides some parameters to allow some
 fine-tuning of policy.</p>
@@ -582,7 +582,7 @@ other.</p>
 </dd>
 <dt>https://curl.se/rfc/cookie_spec.html</dt>
 <dd><p>The specification of the original Netscape cookie protocol.  Though this is
-still the dominant protocol, the 'Netscape cookie protocol' implemented by all
+still the dominant protocol, the ‘Netscape cookie protocol’ implemented by all
 the major browsers (and <a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a>) only bears a passing resemblance to
 the one sketched out in <code>cookie_spec.html</code>.</p>
 </dd>
@@ -608,7 +608,7 @@ contained <a class="reference internal" href="http.cookiejar.html#py:class:http.
   <dt id="py:method:http.cookiejar.CookieJar.add_cookie_header"><code class="sig-name">CookieJar.add_cookie_header(request)</code></dt>
   <dd><p>Add correct :mailheader:`Cookie` header to <em>request</em>.</p>
 <p>If policy allows (ie. the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">rfc2965</code></a> and <a href="#" class="broken-link"><code class="xref py attribute docutils literal">hide_cookie2</code></a> attributes of
-the <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a>'s <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookiePolicy"><code class="xref py class docutils literal">CookiePolicy</code></a> instance are true and false
+the <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a>’s <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookiePolicy"><code class="xref py class docutils literal">CookiePolicy</code></a> instance are true and false
 respectively), the :mailheader:`Cookie2` header is also added when appropriate.</p>
 <p>The <em>request</em> object (usually a <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">urllib.request.Request</code></a> instance)
 must support the methods <a href="#" class="broken-link"><code class="xref py method docutils literal">get_full_url</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">has_header</code></a>,
@@ -628,7 +628,7 @@ deprecated method <a href="#" class="broken-link"><code class="xref py method do
 where allowed by policy.</p>
 <p>The <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a> will look for allowable :mailheader:`Set-Cookie` and
 :mailheader:`Set-Cookie2` headers in the <em>response</em> argument, and store cookies
-as appropriate (subject to the <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.set_ok"><code class="xref py method docutils literal">CookiePolicy.set_ok</code></a> method's approval).</p>
+as appropriate (subject to the <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.set_ok"><code class="xref py method docutils literal">CookiePolicy.set_ok</code></a> method’s approval).</p>
 <p>The <em>response</em> object (usually the result of a call to
 <a href="#" class="broken-link"><code class="xref py method docutils literal">urllib.request.urlopen</code></a>, or similar) should support an <a href="#" class="broken-link"><code class="xref py method docutils literal">info</code></a>
 method, which returns an <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> instance.</p>
@@ -659,7 +659,7 @@ the <em>response</em> and <em>request</em> arguments.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:http.cookiejar.CookieJar.set_cookie_if_ok"><code class="sig-name">CookieJar.set_cookie_if_ok(cookie, request)</code></dt>
-  <dd><p>Set a <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.Cookie"><code class="xref py class docutils literal">Cookie</code></a> if policy says it's OK to do so.</p>
+  <dd><p>Set a <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.Cookie"><code class="xref py class docutils literal">Cookie</code></a> if policy says it’s OK to do so.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -686,7 +686,7 @@ given three arguments, then the cookie with the specified <em>domain</em>, <em>p
 (usually because they had either no <code>max-age</code> or <code>expires</code> cookie-attribute,
 or an explicit <code>discard</code> cookie-attribute).  For interactive browsers, the end
 of a session usually corresponds to closing the browser window.</p>
-<p>Note that the <a href="#" class="broken-link"><code class="xref py method docutils literal">save</code></a> method won't save session cookies anyway, unless you
+<p>Note that the <a href="#" class="broken-link"><code class="xref py method docutils literal">save</code></a> method won’t save session cookies anyway, unless you
 ask otherwise by passing a true <em>ignore_discard</em> argument.</p>
 </dd>
 </dl>
@@ -725,7 +725,7 @@ example if the file does not exist.</p>
   <dt id="py:method:http.cookiejar.FileCookieJar.revert"><code class="sig-name">FileCookieJar.revert(filename=None, ignore_discard=False, ignore_expires=False)</code></dt>
   <dd><p>Clear all cookies and reload cookies from a saved file.</p>
 <p><a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.revert"><code class="xref py method docutils literal">revert</code></a> can raise the same exceptions as <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.load"><code class="xref py method docutils literal">load</code></a>. If there is a
-failure, the object's state will not be altered.</p>
+failure, the object’s state will not be altered.</p>
 </dd>
 </dl>
 <p><a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.FileCookieJar"><code class="xref py class docutils literal">FileCookieJar</code></a> instances have the following public attributes:</p>
@@ -771,7 +771,7 @@ Mozilla.</p>
 <dl class="py class">
   <dt id="py:class:http.cookiejar.LWPCookieJar"><em class="property">class</em> <code class="sig-name">LWPCookieJar(filename=None, delayload=None, policy=None)</code></dt>
   <dd><p>A <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.FileCookieJar"><code class="xref py class docutils literal">FileCookieJar</code></a> that can load from and save cookies to disk in format
-compatible with the libwww-perl library's <code>Set-Cookie3</code> file format.  This is
+compatible with the libwww-perl library’s <code>Set-Cookie3</code> file format.  This is
 convenient if you want to store cookies in a human-readable file.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -841,13 +841,13 @@ be assigned to.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:http.cookiejar.CookiePolicy.hide_cookie2"><code class="sig-name">CookiePolicy.hide_cookie2</code></dt>
-  <dd><p>Don't add :mailheader:`Cookie2` header to requests (the presence of this header
+  <dd><p>Don’t add :mailheader:`Cookie2` header to requests (the presence of this header
 indicates to the server that we understand <span class="target" id="index-13"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2965.html"><strong>RFC 2965</strong></a> cookies).</p>
 </dd>
 </dl>
 <p>The most useful way to define a <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookiePolicy"><code class="xref py class docutils literal">CookiePolicy</code></a> class is by subclassing
 from <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.DefaultCookiePolicy"><code class="xref py class docutils literal">DefaultCookiePolicy</code></a> and overriding some or all of the methods
-above.  <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookiePolicy"><code class="xref py class docutils literal">CookiePolicy</code></a> itself may be used as a 'null policy' to allow
+above.  <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookiePolicy"><code class="xref py class docutils literal">CookiePolicy</code></a> itself may be used as a ‘null policy’ to allow
 setting and receiving any and all cookies (this is unlikely to be useful).</p>
 <a id="default-cookie-policy-objects"></a>
 <h2 id="defaultcookiepolicy-objects">DefaultCookiePolicy Objects</h2>
@@ -935,9 +935,9 @@ off.  Therefore, RFC 2109 cookies are downgraded by default.</p>
 <p>General strictness switches:</p>
 <dl class="py attribute">
   <dt id="py:attribute:http.cookiejar.DefaultCookiePolicy.strict_domain"><code class="sig-name">DefaultCookiePolicy.strict_domain</code></dt>
-  <dd><p>Don't allow sites to set two-component domains with country-code top-level
+  <dd><p>Don’t allow sites to set two-component domains with country-code top-level
 domains like <code>.co.uk</code>, <code>.gov.uk</code>, <code>.co.nz</code>.etc.  This is far from perfect
-and isn't guaranteed to work!</p>
+and isn’t guaranteed to work!</p>
 </dd>
 </dl>
 <p><span class="target" id="index-17"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2965.html"><strong>RFC 2965</strong></a> protocol strictness switches:</p>
@@ -968,7 +968,7 @@ cookies.  See below for acceptable values.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:http.cookiejar.DefaultCookiePolicy.strict_ns_set_path"><code class="sig-name">DefaultCookiePolicy.strict_ns_set_path</code></dt>
-  <dd><p>Don't allow setting cookies whose path doesn't path-match request URI.</p>
+  <dd><p>Don’t allow setting cookies whose path doesn’t path-match request URI.</p>
 </dd>
 </dl>
 <p><a class="reference internal" href="http.cookiejar.html#py:attribute:http.cookiejar.DefaultCookiePolicy.strict_ns_domain"><code class="xref py attribute docutils literal">strict_ns_domain</code></a> is a collection of flags.  Its value is constructed by
@@ -976,8 +976,8 @@ or-ing together (for example, <code>DomainStrictNoDots|DomainStrictNonDomain</co
 both flags are set).</p>
 <dl class="py attribute">
   <dt id="py:attribute:http.cookiejar.DefaultCookiePolicy.DomainStrictNoDots"><code class="sig-name">DefaultCookiePolicy.DomainStrictNoDots</code></dt>
-  <dd><p>When setting cookies, the 'host prefix' must not contain a dot (eg.
-<code>www.foo.bar.com</code> can't set a cookie for <code>.bar.com</code>, because <code>www.foo</code>
+  <dd><p>When setting cookies, the ‘host prefix’ must not contain a dot (eg.
+<code>www.foo.bar.com</code> can’t set a cookie for <code>.bar.com</code>, because <code>www.foo</code>
 contains a dot).</p>
 </dd>
 </dl>
@@ -985,7 +985,7 @@ contains a dot).</p>
   <dt id="py:attribute:http.cookiejar.DefaultCookiePolicy.DomainStrictNonDomain"><code class="sig-name">DefaultCookiePolicy.DomainStrictNonDomain</code></dt>
   <dd><p>Cookies that did not explicitly specify a <code>domain</code> cookie-attribute can only
 be returned to a domain equal to the domain that set the cookie (eg.
-<code>spam.example.com</code> won't be returned cookies from <code>example.com</code> that had no
+<code>spam.example.com</code> won’t be returned cookies from <code>example.com</code> that had no
 <code>domain</code> cookie-attribute).</p>
 </dd>
 </dl>
@@ -1013,16 +1013,16 @@ standard cookie-attributes specified in the various cookie standards.  The
 correspondence is not one-to-one, because there are complicated rules for
 assigning default values, because the <code>max-age</code> and <code>expires</code>
 cookie-attributes contain equivalent information, and because <span class="target" id="index-21"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> cookies
-may be 'downgraded' by <a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a> from version 1 to version 0 (Netscape)
+may be ‘downgraded’ by <a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a> from version 1 to version 0 (Netscape)
 cookies.</p>
 <p>Assignment to these attributes should not be necessary other than in rare
 circumstances in a <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookiePolicy"><code class="xref py class docutils literal">CookiePolicy</code></a> method.  The class does not enforce
-internal consistency, so you should know what you're doing if you do that.</p>
+internal consistency, so you should know what you’re doing if you do that.</p>
 <dl class="py attribute">
   <dt id="py:attribute:http.cookiejar.Cookie.version"><code class="sig-name">Cookie.version</code></dt>
   <dd><p>Integer or <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.  Netscape cookies have <a class="reference internal" href="http.cookiejar.html#py:attribute:http.cookiejar.Cookie.version"><code class="xref py attribute docutils literal">version</code></a> 0. <span class="target" id="index-22"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2965.html"><strong>RFC 2965</strong></a> and
 <span class="target" id="index-23"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> cookies have a <code>version</code> cookie-attribute of 1.  However, note that
-<a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a> may 'downgrade' RFC 2109 cookies to Netscape cookies, in which
+<a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a> may ‘downgrade’ RFC 2109 cookies to Netscape cookies, in which
 case <a class="reference internal" href="http.cookiejar.html#py:attribute:http.cookiejar.Cookie.version"><code class="xref py attribute docutils literal">version</code></a> is 0.</p>
 </dd>
 </dl>
@@ -1038,7 +1038,7 @@ case <a class="reference internal" href="http.cookiejar.html#py:attribute:http.c
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:http.cookiejar.Cookie.port"><code class="sig-name">Cookie.port</code></dt>
-  <dd><p>String representing a port or a set of ports (eg. '80', or '80,8080'), or
+  <dd><p>String representing a port or a set of ports (eg. ‘80’, or ‘80,8080’), or
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 </dd>
 </dl>
@@ -1085,7 +1085,7 @@ or <a class="reference internal" href="constants.html#py:data:None"><code class=
   <dd><p><code>True</code> if this cookie was received as an <span class="target" id="index-24"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> cookie (ie. the cookie
 arrived in a :mailheader:`Set-Cookie` header, and the value of the Version
 cookie-attribute in that header was 1).  This attribute is provided because
-<a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a> may 'downgrade' RFC 2109 cookies to Netscape cookies, in
+<a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a> may ‘downgrade’ RFC 2109 cookies to Netscape cookies, in
 which case <a class="reference internal" href="http.cookiejar.html#py:attribute:http.cookiejar.Cookie.version"><code class="xref py attribute docutils literal">version</code></a> is 0.</p>
 </dd>
 </dl>

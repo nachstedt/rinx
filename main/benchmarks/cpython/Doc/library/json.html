@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -404,7 +404,7 @@ is a lightweight data interchange format inspired by
 (although it is not a strict subset of JavaScript [#rfc-errata]_ ).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The term "object" in the context of JSON processing in Python can be
+<p>The term “object” in the context of JSON processing in Python can be
 ambiguous. All values in Python are objects. In JSON, an object refers to
 any data wrapped in curly braces, similar to a Python dictionary.</p>
 </div>
@@ -509,17 +509,17 @@ $ echo '{"json":"obj"}' | python -m json
 $ echo '{1.2:3.4}' | python -m json
 Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</pre></div>
 </div>
-<p>See <a href="json.html#json-commandline">json-commandline</a> for detailed documentation.</p>
+<p>See <a href="json.html#json-commandline">Command-line interface</a> for detailed documentation.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>JSON is a subset of <a href="https://yaml.org/">YAML</a> 1.2.  The JSON produced by
-this module's default settings (in particular, the default <em>separators</em>
+this module’s default settings (in particular, the default <em>separators</em>
 value) is also a subset of YAML 1.0 and 1.1.  This module can thus also be
 used as a YAML serializer.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This module's encoders and decoders preserve input and output order by
+<p>This module’s encoders and decoders preserve input and output order by
 default.  Order is only lost if the underlying containers are unordered.</p>
 </div>
 <h2 id="basic-usage">Basic Usage</h2>
@@ -604,7 +604,7 @@ specify <code>(',', ':')</code> to eliminate whitespace.</p>
 <p>:type separators: tuple | None</p>
 <dl>
 <dt>:param default:</dt>
-<dd><p>A function that is called for objects that can't otherwise be serialized.
+<dd><p>A function that is called for objects that can’t otherwise be serialized.
 It should return a JSON encodable version of the object
 or raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.
 If <code>None</code> (the default), <code class="xref py exception docutils literal">TypeError</code> is raised.</p>
@@ -616,16 +616,19 @@ If <code>None</code> (the default), <code class="xref py exception docutils lite
 <dd><p>If <code>True</code>, dictionaries will be outputted sorted by key.
 Default <code>False</code>.</p>
 </dd>
-<dt>.. versionchanged:: 3.2</dt>
-<dd><p>Allow strings for <em>indent</em> in addition to integers.</p>
-</dd>
-<dt>.. versionchanged:: 3.4</dt>
-<dd><p>Use <code>(',', ': ')</code> as default if <em>indent</em> is not <code>None</code>.</p>
-</dd>
-<dt>.. versionchanged:: 3.6</dt>
-<dd><p>All optional parameters are now <a href="../glossary.html#keyword-only_parameter">keyword-only</a>.</p>
-</dd>
 </dl>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
+<p>Allow strings for <em>indent</em> in addition to integers.</p>
+</div>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
+<p>Use <code>(',', ': ')</code> as default if <em>indent</em> is not <code>None</code>.</p>
+</div>
+<div class="versionchanged">
+  <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
+<p>All optional parameters are now <a href="../glossary.html#keyword-only-parameter">keyword-only</a>.</p>
+</div>
 </dd>
 </dl>
 <dl class="py function">
@@ -732,14 +735,14 @@ UTF-8, UTF-16 or UTF-32 encoded data.</p>
 <ul>
 <li><p>Added the optional <em>object_pairs_hook</em> parameter.</p>
 </li>
-<li><p><em>parse_constant</em> doesn't get called on 'null', 'true', 'false' anymore.</p>
+<li><p><em>parse_constant</em> doesn’t get called on ‘null’, ‘true’, ‘false’ anymore.</p>
 </li>
 </ul>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <ul>
-<li><p>All optional parameters are now <a href="../glossary.html#keyword-only_parameter">keyword-only</a>.</p>
+<li><p>All optional parameters are now <a href="../glossary.html#keyword-only-parameter">keyword-only</a>.</p>
 </li>
 <li><p><em>fp</em> can now be a <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">binary file</span></a>.
 The input encoding should be UTF-8, UTF-16 or UTF-32.</p>
@@ -749,7 +752,7 @@ The input encoding should be UTF-8, UTF-16 or UTF-32.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>The default <em>parse_int</em> of <a href="#" class="broken-link"><code class="xref py function docutils literal">int</code></a> now limits the maximum length of
-the integer string via the interpreter's <a href="stdtypes.html#int_max_str_digits">integer string
+the integer string via the interpreter’s <a href="stdtypes.html#int-max-str-digits">integer string
 conversion length limitation</a> to help avoid denial
 of service attacks.</p>
 </div>
@@ -872,7 +875,7 @@ those with character codes in the 0–31 range, including <code>'\t'</code> (tab
 <a class="reference internal" href="json.html#py:exception:json.JSONDecodeError"><code class="xref py exception docutils literal">JSONDecodeError</code></a> will be raised.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>All parameters are now <a href="../glossary.html#keyword-only_parameter">keyword-only</a>.</p>
+<p>All parameters are now <a href="../glossary.html#keyword-only-parameter">keyword-only</a>.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:json.JSONDecoder.decode"><code class="sig-name">decode(s)</code></dt>
@@ -999,12 +1002,12 @@ you should specify <code>(',', ':')</code> to eliminate whitespace.</p>
 <p>Use <code>(',', ': ')</code> as default if <em>indent</em> is not <code>None</code>.</p>
 </div>
 <p>If specified, <em>default</em> should be a function that gets called for objects that
-can't otherwise be serialized.  It should return a JSON encodable version of
+can’t otherwise be serialized.  It should return a JSON encodable version of
 the object or raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.  If not specified, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>
 is raised.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>All parameters are now <a href="../glossary.html#keyword-only_parameter">keyword-only</a>.</p>
+<p>All parameters are now <a href="../glossary.html#keyword-only-parameter">keyword-only</a>.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:json.JSONEncoder.default"><code class="sig-name">default(o)</code></dt>
@@ -1083,7 +1086,7 @@ available.  For example:</p>
 <h2 id="standard-compliance-and-interoperability">Standard Compliance and Interoperability</h2>
 <p>The JSON format is specified by <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7159.html"><strong>RFC 7159</strong></a> and by
 <a href="https://ecma-international.org/publications-and-standards/standards/ecma-404/">ECMA-404</a>.
-This section details this module's level of compliance with the RFC.
+This section details this module’s level of compliance with the RFC.
 For simplicity, <a class="reference internal" href="json.html#py:class:json.JSONEncoder"><code class="xref py class docutils literal">JSONEncoder</code></a> and <a class="reference internal" href="json.html#py:class:json.JSONDecoder"><code class="xref py class docutils literal">JSONDecoder</code></a> subclasses, and
 parameters other than those explicitly mentioned, are not considered.</p>
 <p>This module does not comply with the RFC in a strict fashion, implementing some
@@ -1096,12 +1099,12 @@ name-value pair is used.</p>
 </li>
 </ul>
 <p>Since the RFC permits RFC-compliant parsers to accept input texts that are not
-RFC-compliant, this module's deserializer is technically RFC-compliant under
+RFC-compliant, this module’s deserializer is technically RFC-compliant under
 default settings.</p>
 <h3 id="character-encodings">Character Encodings</h3>
 <p>The RFC requires that JSON be represented using either UTF-8, UTF-16, or
 UTF-32, with UTF-8 being the recommended default for maximum interoperability.</p>
-<p>As permitted, though not required, by the RFC, this module's serializer sets
+<p>As permitted, though not required, by the RFC, this module’s serializer sets
 <em>ensure_ascii=True</em> by default, thus escaping the output so that the resulting
 strings only contain printable ASCII characters.</p>
 <p>Other than the <em>ensure_ascii</em> parameter, this module is defined strictly in
@@ -1109,12 +1112,12 @@ terms of conversion between Python objects and
 <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">Unicode strings</code></a>, and thus does not otherwise directly address
 the issue of character encodings.</p>
 <p>The RFC prohibits adding a byte order mark (BOM) to the start of a JSON text,
-and this module's serializer does not add a BOM to its output.
+and this module’s serializer does not add a BOM to its output.
 The RFC permits, but does not require, JSON deserializers to ignore an initial
-BOM in their input.  This module's deserializer raises a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>
+BOM in their input.  This module’s deserializer raises a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>
 when an initial BOM is present.</p>
 <p>The RFC does not explicitly forbid JSON strings which contain byte sequences
-that don't correspond to valid Unicode characters (e.g. unpaired UTF-16
+that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16
 surrogates), but it does note that they may cause interoperability problems.
 By default, this module accepts and outputs (when present in the original
 <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) code points for such sequences.</p>
@@ -1174,9 +1177,9 @@ Python datatypes themselves or the Python interpreter itself.</p>
 <p>When serializing to JSON, beware any such limitations in applications that may
 consume your JSON.  In particular, it is common for JSON numbers to be
 deserialized into IEEE 754 double precision numbers and thus subject to that
-representation's range and precision limitations.  This is especially relevant
+representation’s range and precision limitations.  This is especially relevant
 when serializing Python <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> values of extremely large magnitude, or
-when serializing instances of "exotic" numerical types such as
+when serializing instances of “exotic” numerical types such as
 <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">decimal.Decimal</code></a>.</p>
 <a id="json-commandline"></a>
 <h2 id="command-line-interface">Command-line interface</h2>

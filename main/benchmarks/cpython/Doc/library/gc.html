@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -582,7 +582,7 @@ debugging.</p>
 <dl class="py function">
   <dt id="py:function:gc.get_referents"><code class="sig-name">get_referents(*objs)</code></dt>
   <dd><p>Return a list of objects directly referred to by any of the arguments. The
-referents returned are those objects visited by the arguments' C-level
+referents returned are those objects visited by the arguments’ C-level
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> methods (if any), and may not be all objects actually
 directly reachable.  <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> methods are supported only by objects
 that support garbage collection, and are only required to visit objects that may
@@ -597,7 +597,7 @@ from an argument, that integer object may or may not appear in the result list.<
 <dl class="py function">
   <dt id="py:function:gc.is_tracked"><code class="sig-name">is_tracked(obj)</code></dt>
   <dd><p>Returns <code>True</code> if the object is currently tracked by the garbage collector,
-<code>False</code> otherwise.  As a general rule, instances of atomic types aren't
+<code>False</code> otherwise.  As a general rule, instances of atomic types aren’t
 tracked and instances of non-atomic types (containers, user-defined
 objects…) are.  However, some type-specific optimizations can be present
 in order to suppress the garbage collector footprint of simple instances
@@ -646,9 +646,9 @@ garbage collector, <code>False</code> otherwise.</p>
 permanent generation and ignore them in all the future collections.</p>
 <p>If a process will <code>fork()</code> without <code>exec()</code>, avoiding unnecessary
 copy-on-write in child processes will maximize memory sharing and reduce
-overall memory usage. This requires both avoiding creation of freed "holes"
+overall memory usage. This requires both avoiding creation of freed “holes”
 in memory pages in the parent process and ensuring that GC collections in
-child processes won't touch the <code>gc_refs</code> counter of long-lived objects
+child processes won’t touch the <code>gc_refs</code> counter of long-lived objects
 originating in the parent process. To accomplish both, call <code>gc.disable()</code>
 early in the parent process, <code>gc.freeze()</code> right before <code>fork()</code>, and
 <code>gc.enable()</code> early in child processes.</p>
@@ -693,7 +693,7 @@ are printed.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>Following <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0442/"><strong>PEP 442</strong></a>, objects with a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method don't end
+<p>Following <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0442/"><strong>PEP 442</strong></a>, objects with a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> method don’t end
 up in <a class="reference internal" href="gc.html#py:data:gc.garbage"><code class="xref py data docutils literal">gc.garbage</code></a> anymore.</p>
 </div>
 </dd>
@@ -705,16 +705,16 @@ after collection.  The callbacks will be called with two arguments,
 <em>phase</em> and <em>info</em>.</p>
 <p><em>phase</em> can be one of two values:</p>
 <blockquote>
-<p>"start": The garbage collection is about to start.</p>
-<p>"stop": The garbage collection has finished.</p>
+<p>“start”: The garbage collection is about to start.</p>
+<p>“stop”: The garbage collection has finished.</p>
 </blockquote>
 <p><em>info</em> is a dict providing more information for the callback.  The following
 keys are currently defined:</p>
 <blockquote>
-<p>"generation": The oldest generation being collected.</p>
-<p>"collected": When <em>phase</em> is "stop", the number of objects
+<p>“generation”: The oldest generation being collected.</p>
+<p>“collected”: When <em>phase</em> is “stop”, the number of objects
 successfully collected.</p>
-<p>"uncollectable": When <em>phase</em> is "stop", the number of objects
+<p>“uncollectable”: When <em>phase</em> is “stop”, the number of objects
 that could not be collected and were put in <a class="reference internal" href="gc.html#py:data:gc.garbage"><code class="xref py data docutils literal">garbage</code></a>.</p>
 </blockquote>
 <p>Applications can add their own callbacks to this list.  The primary
@@ -751,7 +751,7 @@ to the <code>garbage</code> list.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>Also print the contents of the <a class="reference internal" href="gc.html#py:data:gc.garbage"><code class="xref py data docutils literal">garbage</code></a> list at
-<a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">interpreter shutdown</span></a>, if it isn't empty.</p>
+<a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">interpreter shutdown</span></a>, if it isn’t empty.</p>
 </div>
 </dd>
 </dl>

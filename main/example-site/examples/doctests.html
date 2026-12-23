@@ -304,6 +304,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -315,6 +320,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -393,7 +403,7 @@ several at once.</p>
 <div class="highlight hl-code"><pre>
 hello</pre></div>
 <h2 id="setup-and-cleanup">Setup and cleanup</h2>
-<p><code>.. testsetup::</code> runs before a group's tests and <code>.. testcleanup::</code> after
+<p><code>.. testsetup::</code> runs before a group’s tests and <code>.. testcleanup::</code> after
 it. Neither is ever rendered — that is a property of the directive, not an
 option — so the two blocks below produce no output on this page. <code>*</code> selects
 every group in the document.</p>
@@ -421,7 +431,7 @@ some long value</pre></div>
 <h2 id="blocks-without-a-directive">Blocks without a directive</h2>
 <p>A text block that simply begins with <code>&gt;&gt;&gt;</code> is a <em>doctest block</em> — a docutils
 construct needing no directive at all. It is tested like a <code>.. doctest::</code>
-block and shares the <code>default</code> group's namespace, so a name bound here is
+block and shares the <code>default</code> group’s namespace, so a name bound here is
 visible to the directives above and below:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; shared_by_bare_block = "visible to the default group"</pre></div>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -407,7 +407,7 @@
 </div>
 <p><strong>Source code:</strong> :source:`Lib/xml/`</p>
 <hr />
-<p>Python's interfaces for processing XML are grouped in the <code>xml</code> package.</p>
+<p>Python’s interfaces for processing XML are grouped in the <code>xml</code> package.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If you need to parse untrusted or unauthenticated data, see
@@ -449,15 +449,15 @@ in Python or elsewhere.</p>
 called Expat, for parsing XML.</p>
 <p>By default, Expat itself does not access local files or create network
 connections.</p>
-<p>Expat versions lower than 2.7.2 may be vulnerable to the "billion laughs",
-"quadratic blowup" and "large tokens" vulnerabilities, or to disproportional
+<p>Expat versions lower than 2.7.2 may be vulnerable to the “billion laughs”,
+“quadratic blowup” and “large tokens” vulnerabilities, or to disproportional
 use of dynamic memory.
 Python bundles a copy of Expat, and whether Python uses the bundled or a
 system-wide Expat, depends on how the Python interpreter
 <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-system-expat"><code class="xref std cmdoption docutils literal">has been configured</code></a> in your environment.
 Python may be vulnerable if it uses such older versions of Expat.
 Check <code class="xref py data docutils literal">pyexpat.EXPAT_VERSION</code>.</p>
-<p><a class="reference internal" href="xmlrpc.html#py:module:xmlrpc" title="xmlrpc: Server and client modules implementing XML-RPC."><code class="xref py module docutils literal">xmlrpc</code></a> is <strong>vulnerable</strong> to the "decompression bomb" attack.</p>
+<p><a class="reference internal" href="xmlrpc.html#py:module:xmlrpc" title="xmlrpc: Server and client modules implementing XML-RPC."><code class="xref py module docutils literal">xmlrpc</code></a> is <strong>vulnerable</strong> to the “decompression bomb” attack.</p>
 <dl>
 <dt>billion laughs / exponential entity expansion</dt>
 <dd><p>The <a href="https://en.wikipedia.org/wiki/Billion_laughs">Billion Laughs</a> attack – also known as exponential entity expansion –
@@ -469,7 +469,7 @@ consumes lots of memory and CPU time.</p>
 <dt>quadratic blowup entity expansion</dt>
 <dd><p>A quadratic blowup attack is similar to a <a href="https://en.wikipedia.org/wiki/Billion_laughs">Billion Laughs</a> attack; it abuses
 entity expansion, too. Instead of nested entities it repeats one large entity
-with a couple of thousand chars over and over again. The attack isn't as
+with a couple of thousand chars over and over again. The attack isn’t as
 efficient as the exponential case but it avoids triggering parser countermeasures
 that forbid deeply nested entities.</p>
 </dd>

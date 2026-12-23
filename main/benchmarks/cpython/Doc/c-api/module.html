@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -364,7 +364,7 @@ This function always succeeds.</p>
   <dt id="c:function:PyModule_NewObject"><code class="sig-name">PyObject* PyModule_NewObject(PyObject *name)</code></dt>
   <dd><span id="index-2"></span>
 <p>Return a new module object with <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">module.__name__</code></a> set to <em>name</em>.
-The module's <code class="xref py attribute docutils literal">__name__</code>, <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__doc__"><code class="xref py attribute docutils literal">__doc__</code></a>,
+The module’s <code class="xref py attribute docutils literal">__name__</code>, <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__doc__"><code class="xref py attribute docutils literal">__doc__</code></a>,
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__package__"><code class="xref py attribute docutils literal">__package__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__loader__"><code class="xref py attribute docutils literal">__loader__</code></a> attributes are
 filled in (all but <code class="xref py attribute docutils literal">__name__</code> are set to <code>None</code>). The caller is
 responsible for setting a <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> attribute.</p>
@@ -388,12 +388,12 @@ string instead of a Unicode object.</p>
 <dl class="c function">
   <dt id="c:function:PyModule_GetDict"><code class="sig-name">PyObject* PyModule_GetDict(PyObject *module)</code></dt>
   <dd><span id="index-3"></span>
-<p>Return the dictionary object that implements <em>module</em>'s namespace; this object
+<p>Return the dictionary object that implements <em>module</em>’s namespace; this object
 is the same as the <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute of the module object.
 If <em>module</em> is not a module object (or a subtype of a module object),
 <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> is raised and <code>NULL</code> is returned.</p>
 <p>It is recommended extensions use other <code>PyModule_*</code> and
-<code>PyObject_*</code> functions rather than directly manipulate a module's
+<code>PyObject_*</code> functions rather than directly manipulate a module’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>.</p>
 <p>The returned reference is borrowed from the module; it is valid until
 the module is destroyed.</p>
@@ -402,7 +402,7 @@ the module is destroyed.</p>
 <dl class="c function">
   <dt id="c:function:PyModule_GetNameObject"><code class="sig-name">PyObject* PyModule_GetNameObject(PyObject *module)</code></dt>
   <dd><span id="index-4"></span>
-<p>Return <em>module</em>'s <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">__name__</code></a> value.  If the module does not
+<p>Return <em>module</em>’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">__name__</code></a> value.  If the module does not
 provide one, or if it is not a string, <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> is raised and
 <code>NULL</code> is returned.</p>
 <div class="versionadded">
@@ -421,7 +421,7 @@ attribute.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyModule_GetState"><code class="sig-name">void* PyModule_GetState(PyObject *module)</code></dt>
-  <dd><p>Return the "state" of the module, that is, a pointer to the block of memory
+  <dd><p>Return the “state” of the module, that is, a pointer to the block of memory
 allocated at module creation time, or <code>NULL</code>.  See
 <a class="reference internal" href="module.html#c:member:PyModuleDef.m_size"><code class="xref c member docutils literal">PyModuleDef.m_size</code></a>.</p>
 </dd>
@@ -429,7 +429,7 @@ allocated at module creation time, or <code>NULL</code>.  See
 <dl class="c function">
   <dt id="c:function:PyModule_GetDef"><code class="sig-name">PyModuleDef* PyModule_GetDef(PyObject *module)</code></dt>
   <dd><p>Return a pointer to the <a class="reference internal" href="module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a> struct from which the module was
-created, or <code>NULL</code> if the module wasn't created from a definition.</p>
+created, or <code>NULL</code> if the module wasn’t created from a definition.</p>
 <p>On error, return <code>NULL</code> with an exception set.
 Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to tell this case apart from a missing
 <code class="xref c type docutils literal">PyModuleDef</code>.</p>
@@ -438,7 +438,7 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurre
 <dl class="c function">
   <dt id="c:function:PyModule_GetFilenameObject"><code class="sig-name">PyObject* PyModule_GetFilenameObject(PyObject *module)</code></dt>
   <dd><span id="index-5"></span>
-<p>Return the name of the file from which <em>module</em> was loaded using <em>module</em>'s
+<p>Return the name of the file from which <em>module</em> was loaded using <em>module</em>’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> attribute.  If this is not defined, or if it is not a
 string, raise <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> and return <code>NULL</code>; otherwise return
 a reference to a Unicode object.</p>
@@ -450,8 +450,8 @@ a reference to a Unicode object.</p>
 <dl class="c function">
   <dt id="c:function:PyModule_GetFilename"><code class="sig-name">const char* PyModule_GetFilename(PyObject *module)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="module.html#c:function:PyModule_GetFilenameObject"><code class="xref c function docutils literal">PyModule_GetFilenameObject</code></a> but return the filename
-encoded to 'utf-8'.</p>
-<p>The returned buffer is only valid until the module's <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> attribute
+encoded to ‘utf-8’.</p>
+<p>The returned buffer is only valid until the module’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> attribute
 is reassigned or the module is destroyed.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.2:</span></p>
@@ -465,16 +465,16 @@ unencodable filenames, use <a class="reference internal" href="module.html#c:fun
 <p>The functions in the previous section work on any module object, including
 modules imported from Python code.</p>
 <p>Modules defined using the C API typically use a <em>module definition</em>,
-<a class="reference internal" href="module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a> – a statically allocated, constant “description" of
+<a class="reference internal" href="module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a> – a statically allocated, constant “description” of
 how a module should be created.</p>
-<p>The definition is usually used to define an extension's “main” module object
+<p>The definition is usually used to define an extension’s “main” module object
 (see <a href="extension-modules.html#extension-modules">Defining extension modules</a> for details).
 It is also used to
 <a href="module.html#moduledef-dynamic">create extension modules dynamically</a>.</p>
 <p>Unlike <a class="reference internal" href="module.html#c:function:PyModule_New"><code class="xref c function docutils literal">PyModule_New</code></a>, the definition allows management of
 <em>module state</em> – a piece of memory that is allocated and cleared together
 with the module object.
-Unlike the module's Python attributes, Python code cannot replace or delete
+Unlike the module’s Python attributes, Python code cannot replace or delete
 data stored in module state.</p>
 <dl class="c type">
   <dt id="c:type:PyModuleDef"><code class="sig-name">PyModuleDef</code></dt>
@@ -515,7 +515,7 @@ sub-interpreters, because it has global state.
 Negative <code>m_size</code> is only allowed when using
 <a href="extension-modules.html#single-phase-initialization">legacy single-phase initialization</a>
 or when <a href="module.html#moduledef-dynamic">creating modules dynamically</a>.</p>
-<p>See :PEP:`3121` for more details.</p>
+<p>See <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-3121/"><strong>PEP 3121</strong></a> for more details.</p>
 </dd>
 </dl>
 <dl class="c member">
@@ -625,7 +625,7 @@ The <em>value</em> pointer of this slot must point to a function of the signatur
   <dd></dd>
 </dl>
 <p>The function receives a <a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">ModuleSpec</code></a>
-instance, as defined in :PEP:`451`, and the module definition.
+instance, as defined in <span class="target" id="index-7"></span><a class="pep reference external" href="https://peps.python.org/pep-0451/"><strong>PEP 451</strong></a>, and the module definition.
 It should return a new module object, or set an error
 and return <code>NULL</code>.</p>
 <p>This function should be kept minimal. In particular, it should not
@@ -677,7 +677,7 @@ order they appear in the <em>m_slots</em> array.</p>
 <dl class="c macro">
   <dt id="c:macro:Py_MOD_MULTIPLE_INTERPRETERS_SUPPORTED"><code class="sig-name">Py_MOD_MULTIPLE_INTERPRETERS_SUPPORTED</code></dt>
   <dd><p>The module supports being imported in subinterpreters,
-but only when they share the main interpreter's GIL.
+but only when they share the main interpreter’s GIL.
 (See <a href="../howto/isolating-extensions.html#isolating-extensions-howto">Isolating Extension Modules</a>.)</p>
 </dd>
 </dl>
@@ -728,7 +728,7 @@ this module will cause the GIL to be automatically enabled. See
 <a id="moduledef-dynamic"></a>
 <h1 id="creating-extension-modules-dynamically">Creating extension modules dynamically</h1>
 <p>The following functions may be used to create a module outside of an
-extension's <a href="extension-modules.html#extension-export-hook">initialization function</a>.
+extension’s <a href="extension-modules.html#extension-export-hook">initialization function</a>.
 They are also used in
 <a href="extension-modules.html#single-phase-initialization">single-phase initialization</a>.</p>
 <dl class="c function">
@@ -811,13 +811,13 @@ useful for versioning. This may change in the future.</p>
 <h1 id="support-functions">Support functions</h1>
 <p>The following functions are provided to help initialize a module
 state.
-They are intended for a module's execution slots (<a class="reference internal" href="module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">Py_mod_exec</code></a>),
+They are intended for a module’s execution slots (<a class="reference internal" href="module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">Py_mod_exec</code></a>),
 the initialization function for legacy <a href="extension-modules.html#single-phase-initialization">single-phase initialization</a>,
 or code that creates modules dynamically.</p>
 <dl class="c function">
   <dt id="c:function:PyModule_AddObjectRef"><code class="sig-name">int PyModule_AddObjectRef(PyObject *module, const char *name, PyObject *value)</code></dt>
   <dd><p>Add an object to <em>module</em> as <em>name</em>.  This is a convenience function which
-can be used from the module's initialization function.</p>
+can be used from the module’s initialization function.</p>
 <p>On success, return <code>0</code>. On error, raise an exception and return <code>-1</code>.</p>
 <p>Example usage:</p>
 <div class="highlight hl-code"><pre>
@@ -851,7 +851,7 @@ this case, since <em>obj</em> can be <code>NULL</code>.</p>
 <p>The number of different <em>name</em> strings passed to this function
 should be kept small, usually by only using statically allocated strings
 as <em>name</em>.
-For names that aren't known at compile time, prefer calling
+For names that aren’t known at compile time, prefer calling
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString</code></a> and <a class="reference internal" href="object.html#c:function:PyObject_SetAttr"><code class="xref c function docutils literal">PyObject_SetAttr</code></a> directly.
 For more details, see <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternFromString"><code class="xref c function docutils literal">PyUnicode_InternFromString</code></a>, which may be
 used internally to create a key object.</p>
@@ -862,7 +862,7 @@ used internally to create a key object.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyModule_Add"><code class="sig-name">int PyModule_Add(PyObject *module, const char *name, PyObject *value)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="module.html#c:function:PyModule_AddObjectRef"><code class="xref c function docutils literal">PyModule_AddObjectRef</code></a>, but "steals" a reference
+  <dd><p>Similar to <a class="reference internal" href="module.html#c:function:PyModule_AddObjectRef"><code class="xref c function docutils literal">PyModule_AddObjectRef</code></a>, but “steals” a reference
 to <em>value</em>.
 It can be called with a result of function that returns a new reference
 without bothering to check its result or even saving it to a variable.</p>
@@ -916,7 +916,7 @@ only releases the reference to <em>value</em> <strong>on success</strong>.</p>
 <dl class="c function">
   <dt id="c:function:PyModule_AddIntConstant"><code class="sig-name">int PyModule_AddIntConstant(PyObject *module, const char *name, long value)</code></dt>
   <dd><p>Add an integer constant to <em>module</em> as <em>name</em>.  This convenience function can be
-used from the module's initialization function.
+used from the module’s initialization function.
 Return <code>-1</code> with an exception set on error, <code>0</code> on success.</p>
 <p>This is a convenience function that calls <a class="reference internal" href="long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong</code></a> and
 <a class="reference internal" href="module.html#c:function:PyModule_AddObjectRef"><code class="xref c function docutils literal">PyModule_AddObjectRef</code></a>; see their documentation for details.</p>
@@ -925,7 +925,7 @@ Return <code>-1</code> with an exception set on error, <code>0</code> on success
 <dl class="c function">
   <dt id="c:function:PyModule_AddStringConstant"><code class="sig-name">int PyModule_AddStringConstant(PyObject *module, const char *name, const char *value)</code></dt>
   <dd><p>Add a string constant to <em>module</em> as <em>name</em>.  This convenience function can be
-used from the module's initialization function.  The string <em>value</em> must be
+used from the module’s initialization function.  The string <em>value</em> must be
 <code>NULL</code>-terminated.
 Return <code>-1</code> with an exception set on error, <code>0</code> on success.</p>
 <p>This is a convenience function that calls
@@ -963,7 +963,7 @@ Return <code>-1</code> with an exception set on error, <code>0</code> on success
   <dd><p>Add the functions from the <code>NULL</code> terminated <em>functions</em> array to <em>module</em>.
 Refer to the <a class="reference internal" href="structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">PyMethodDef</code></a> documentation for details on individual
 entries (due to the lack of a shared module namespace, module level
-"functions" implemented in C typically receive the module as their first
+“functions” implemented in C typically receive the module as their first
 parameter, making them similar to instance methods on Python classes).</p>
 <p>This function is called automatically when creating a module from
 <code>PyModuleDef</code> (such as when using <a href="extension-modules.html#multi-phase-initialization">Multi-phase initialization</a>,
@@ -993,7 +993,7 @@ This function is called automatically when creating a module from
   <dt id="c:function:PyUnstable_Module_SetGIL"><code class="sig-name">int PyUnstable_Module_SetGIL(PyObject *module, void *gil)</code></dt>
   <dd><p>Indicate that <em>module</em> does or does not support running without the global
 interpreter lock (GIL), using one of the values from
-<a class="reference internal" href="module.html#c:macro:Py_mod_gil"><code class="xref c macro docutils literal">Py_mod_gil</code></a>. It must be called during <em>module</em>'s initialization
+<a class="reference internal" href="module.html#c:macro:Py_mod_gil"><code class="xref c macro docutils literal">Py_mod_gil</code></a>. It must be called during <em>module</em>’s initialization
 function when using <a href="extension-modules.html#single-phase-initialization">Legacy single-phase initialization</a>.
 If this function is not called during module initialization, the
 import machinery assumes the module does not support running without the
@@ -1028,7 +1028,7 @@ the module object to be accessible via <a class="reference internal" href="modul
 <p>Python calls <code>PyState_AddModule</code> automatically after importing a module
 that uses <a href="extension-modules.html#single-phase-initialization">single-phase initialization</a>,
 so it is unnecessary (but harmless) to call it from module initialization
-code. An explicit call is needed only if the module's own init code
+code. An explicit call is needed only if the module’s own init code
 subsequently calls <code>PyState_FindModule</code>.
 The function is mainly intended for implementing alternative import
 mechanisms (either by calling it directly, or by referring to its

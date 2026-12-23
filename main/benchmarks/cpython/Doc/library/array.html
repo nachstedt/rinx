@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -582,7 +582,7 @@ defined:</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
 <p><code>array('u')</code> now uses <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> as C type instead of deprecated
-<code>Py_UNICODE</code>. This change doesn't affect its behavior because
+<code>Py_UNICODE</code>. This change doesn’t affect its behavior because
 <code>Py_UNICODE</code> is alias of <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> since Python 3.3.</p>
 </div>
 <div class="directive-error">
@@ -613,10 +613,10 @@ from the optional <em>initializer</em> value, which must be a <a class="referenc
 or <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> object, a Unicode string, or iterable over elements
 of the appropriate type.</p>
 <p>If given a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> object, the initializer
-is passed to the new array's <a class="reference internal" href="array.html#py:method:array.array.frombytes"><code class="xref py method docutils literal">frombytes</code></a> method;
+is passed to the new array’s <a class="reference internal" href="array.html#py:method:array.array.frombytes"><code class="xref py method docutils literal">frombytes</code></a> method;
 if given a Unicode string, the initializer is passed to the
 <a class="reference internal" href="array.html#py:method:array.array.fromunicode"><code class="xref py method docutils literal">fromunicode</code></a> method;
-otherwise, the initializer's iterator is passed to the <a class="reference internal" href="array.html#py:method:array.array.extend"><code class="xref py method docutils literal">extend</code></a> method
+otherwise, the initializer’s iterator is passed to the <a class="reference internal" href="array.html#py:method:array.array.extend"><code class="xref py method docutils literal">extend</code></a> method
 to add initial items to the array.</p>
 <p>Array objects support the ordinary sequence operations of indexing, slicing,
 concatenation, and multiplication.  When using slice assignment, the assigned
@@ -645,7 +645,7 @@ and may be used wherever <a class="reference internal" href="../glossary.html#te
 <dl class="py method">
   <dt id="py:method:array.array.buffer_info"><code class="sig-name">buffer_info()</code></dt>
   <dd><p>Return a tuple <code>(address, length)</code> giving the current memory address and the
-length in elements of the buffer used to hold array's contents.  The size of the
+length in elements of the buffer used to hold array’s contents.  The size of the
 memory buffer in bytes can be computed as <code>array.buffer_info()[1] *
 array.itemsize</code>.  This is occasionally useful when working with low-level (and
 inherently unsafe) I/O interfaces that require memory addresses, such as certain
@@ -663,7 +663,7 @@ documented in <a href="../c-api/buffer.html#bufferobjects">Buffer Protocol</a>.<
 </dl>
 <dl class="py method">
   <dt id="py:method:array.array.byteswap"><code class="sig-name">byteswap()</code></dt>
-  <dd><p>"Byteswap" all items of the array.  This is only supported for values which are
+  <dd><p>“Byteswap” all items of the array.  This is only supported for values which are
 1, 2, 4, or 8 bytes in size; for other types of values, <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is
 raised.  It is useful when reading data from a file written on a machine with a
 different byte order.</p>

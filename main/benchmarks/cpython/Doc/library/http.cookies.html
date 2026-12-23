@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -467,7 +467,7 @@ cookies, and provides an abstraction for having any serializable data-type as
 cookie value.</p>
 <p>The module formerly strictly applied the parsing rules described in the
 <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> and <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2068.html"><strong>RFC 2068</strong></a> specifications.  It has since been discovered that
-MSIE 3.0x didn't follow the character rules outlined in those specs; many
+MSIE 3.0x didn’t follow the character rules outlined in those specs; many
 current-day browsers and servers have also relaxed parsing rules when it comes
 to cookie handling.  As a result, this module now uses parsing rules that are a
 bit less strict than they once were.</p>
@@ -476,7 +476,7 @@ bit less strict than they once were.</p>
 in a cookie name (as <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.key"><code class="xref py attribute docutils literal">key</code></a>).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>Allowed ':' as a valid cookie name character.</p>
+<p>Allowed ‘:’ as a valid cookie name character.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -540,7 +540,7 @@ be overridden.</p>
 <dl class="py method">
   <dt id="py:method:http.cookies.BaseCookie.output"><code class="sig-name">BaseCookie.output(attrs=None, header='Set-Cookie:', sep='\r\n')</code></dt>
   <dd><p>Return a string representation suitable to be sent as HTTP headers. <em>attrs</em> and
-<em>header</em> are sent to each <a class="reference internal" href="http.cookies.html#py:class:http.cookies.Morsel"><code class="xref py class docutils literal">Morsel</code></a>'s <a class="reference internal" href="http.cookies.html#py:method:http.cookies.Morsel.output"><code class="xref py method docutils literal">output</code></a> method. <em>sep</em> is used
+<em>header</em> are sent to each <a class="reference internal" href="http.cookies.html#py:class:http.cookies.Morsel"><code class="xref py class docutils literal">Morsel</code></a>’s <a class="reference internal" href="http.cookies.html#py:method:http.cookies.Morsel.output"><code class="xref py method docutils literal">output</code></a> method. <em>sep</em> is used
 to join the headers together, and is by default the combination <code>'\r\n'</code>
 (CRLF).</p>
 </dd>
@@ -587,9 +587,9 @@ in HTTP requests, and is not accessible through JavaScript. This is intended
 to mitigate some forms of cross-site scripting.</p>
 <p>The attribute <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.samesite"><code class="xref py attribute docutils literal">samesite</code></a> controls when the browser sends the cookie with
 cross-site requests. This helps to mitigate CSRF attacks. Valid values are
-"Strict" (only sent with same-site requests), "Lax" (sent with same-site
-requests and top-level navigations), and "None" (sent with same-site and
-cross-site requests). When using "None", the "secure" attribute must also
+“Strict” (only sent with same-site requests), “Lax” (sent with same-site
+requests and top-level navigations), and “None” (sent with same-site and
+cross-site requests). When using “None”, the “secure” attribute must also
 be set, as required by modern browsers.</p>
 <p>The attribute <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.partitioned"><code class="xref py attribute docutils literal">partitioned</code></a> indicates to user agents that these
 cross-site cookies <em>should</em> only be available in the same top-level context

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -346,7 +346,7 @@ ordering of data).</p>
   <dt id="c:function:PyObject_AsFileDescriptor"><code class="sig-name">int PyObject_AsFileDescriptor(PyObject *p)</code></dt>
   <dd><p>Return the file descriptor associated with <em>p</em> as an :c:expr:`int`.  If the
 object is an integer, its value is returned.  If not, the
-object's <a class="reference internal" href="../library/io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method is called if it exists; the
+object’s <a class="reference internal" href="../library/io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method is called if it exists; the
 method must return an integer, which is returned as the file descriptor
 value.  Sets an exception and returns <code>-1</code> on failure.</p>
 </dd>
@@ -372,7 +372,7 @@ through the provided handler.</p>
 <p>The <em>handler</em> is a function of type:</p>
 <dl class="c type">
   <dt id="c:type:Py_OpenCodeHookFunction"><code class="sig-name">PyObject * (*Py_OpenCodeHookFunction)(PyObject *, void *)</code></dt>
-  <dd><p>Equivalent of :c:expr:`PyObject *(*)(PyObject *path,
+  <dd><p>Equivalent of :c:expr:`PyObject *(\*)(PyObject *path,
 void *userData)`, where <em>path</em> is guaranteed to be
 <a class="reference internal" href="unicode.html#c:type:PyUnicodeObject"><code class="xref c type docutils literal">PyUnicodeObject</code></a>.</p>
 </dd>

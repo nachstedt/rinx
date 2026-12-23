@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -263,6 +268,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -308,7 +318,7 @@
       </nav>
       
       <h1 id="current-module">Current Module</h1>
-<p>Real Sphinx's <code>.. currentmodule::</code> directive (equivalently,
+<p>Real Sphinx’s <code>.. currentmodule::</code> directive (equivalently,
 <code>.. py:currentmodule::</code> with an explicit domain prefix) sets the current
 <code>py</code>-domain module for the rest of the document, exactly like
 <code>.. py:module::</code> does for scoping unqualified cross-references — but,
@@ -316,7 +326,7 @@ unlike <code>.. py:module::</code>, it documents nothing itself: it creates no i
 entry and renders no HTML of its own. This is the shape real-world narrative
 documentation (tutorials, howto guides) commonly uses: a chapter discussing a
 module that is defined and documented on a <em>different</em> page, switching
-context with <code>currentmodule</code> before referencing that module's members
+context with <code>currentmodule</code> before referencing that module’s members
 unqualified.</p>
 <p>This page defines no domain objects of its own — every object referenced
 below is defined on the Domains page (<code>greetings.shout</code> and
@@ -326,18 +336,18 @@ files exactly as <code>py:module</code> does within one.</p>
 bare, with no <code>greetings.</code> prefix, and with no <code>.. py:module::</code> anywhere
 on this page — still resolves to <code>greetings.shout</code>, exactly as if this
 page had opened with <code>.. py:module:: greetings</code> itself.</p>
-<p>Switching the current module again reaches a different page's objects the
+<p>Switching the current module again reaches a different page’s objects the
 same way: <a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.now</code></a> resolves to <code>clock.clock.now</code>. The module
 switch to <code>clock</code> supplies the module tier of the search, and the <code>clock</code>
 class prefix written in the target itself supplies the rest — together
 reaching the same classmethod the Domains page cross-references as
 <code>clock.clock.now</code> after nesting under both <code>py:module:: clock</code> and
 <code>py:class:: clock</code> there.</p>
-<p><code>.. currentmodule:: None</code> is real Sphinx's reset form: it clears the
+<p><code>.. currentmodule:: None</code> is real Sphinx’s reset form: it clears the
 current module entirely, as if no <code>currentmodule</code>/<code>module</code> directive had
 ever appeared on this page. A bare reference written after the reset would no
 longer resolve — this page is built with <code>strict_links</code>, so that failure
-case isn't demonstrated directly, but <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">greetings.shout</code></a> still
+case isn’t demonstrated directly, but <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">greetings.shout</code></a> still
 resolves here because it is written fully qualified, independent of module
 scope.</p>
 

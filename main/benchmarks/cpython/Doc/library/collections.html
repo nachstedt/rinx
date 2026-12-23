@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -457,7 +457,7 @@
 <p><strong>Source code:</strong> :source:`Lib/collections/__init__.py`</p>
 <hr />
 <p>This module implements specialized container datatypes providing alternatives to
-Python's general purpose built-in containers, <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>, <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>,
+Python’s general purpose built-in containers, <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>, <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>,
 <a class="reference internal" href="stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a>, and <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a>.</p>
 <table>
 <tbody>
@@ -605,7 +605,7 @@ starting with the last mapping:</p>
 in the Enthought <a href="https://github.com/enthought/codetools">CodeTools package</a> has options to support
 writing to any mapping in the chain.</p>
 </li>
-<li><p>Django's <a href="https://github.com/django/django/blob/main/django/template/context.py">Context class</a>
+<li><p>Django’s <a href="https://github.com/django/django/blob/main/django/template/context.py">Context class</a>
 for templating is a read-only chain of mappings.  It also features
 pushing and popping of contexts similar to the
 <a class="reference internal" href="collections.html#py:method:collections.ChainMap.new_child"><code class="xref py method docutils literal">new_child</code></a> method and the
@@ -621,7 +621,7 @@ any mapping in the chain.</p>
 </div>
 <h3 id="chainmap-examples-and-recipes"><a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> Examples and Recipes</h3>
 <p>This section shows various approaches to working with chained maps.</p>
-<p>Example of simulating Python's internal lookup chain:</p>
+<p>Example of simulating Python’s internal lookup chain:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">builtins</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pylookup</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ChainMap</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">locals</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">globals</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">vars</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">builtins</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -772,7 +772,7 @@ dictionaries:</p>
   <dt id="py:method:collections.Counter.elements"><code class="sig-name">elements()</code></dt>
   <dd><p>Return an iterator over elements repeating each as many times as its
 count.  Elements are returned in the order first encountered. If an
-element's count is less than one, <a class="reference internal" href="collections.html#py:method:collections.Counter.elements"><code class="xref py method docutils literal">elements</code></a> will ignore it.</p>
+element’s count is less than one, <a class="reference internal" href="collections.html#py:method:collections.Counter.elements"><code class="xref py method docutils literal">elements</code></a> will ignore it.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; c = Counter(a=4, b=2, c=0, d=-2)
@@ -968,8 +968,8 @@ elements, see <a class="reference internal" href="itertools.html#py:function:ite
   <dt id="py:class:collections.deque"><em class="property">class</em> <code class="sig-name">deque([iterable, [maxlen]])</code></dt>
   <dd><p>Returns a new deque object initialized left-to-right (using <a class="reference internal" href="collections.html#py:method:collections.deque.append"><code class="xref py method docutils literal">append</code></a>) with
 data from <em>iterable</em>.  If <em>iterable</em> is not specified, the new deque is empty.</p>
-<p>Deques are a generalization of stacks and queues (the name is pronounced "deck"
-and is short for "double-ended queue").  Deques support thread-safe, memory
+<p>Deques are a generalization of stacks and queues (the name is pronounced “deck”
+and is short for “double-ended queue”).  Deques support thread-safe, memory
 efficient appends and pops from either side of the deque with approximately the
 same <em>O</em>(1) performance in either direction.</p>
 <p>Though <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> objects support similar operations, they are optimized for
@@ -1371,7 +1371,7 @@ that matches <em>typename</em>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>The <em>verbose</em> and <em>rename</em> parameters became
-<a href="../glossary.html#keyword-only_parameter">keyword-only arguments</a>.</p>
+<a href="../glossary.html#keyword-only-parameter">keyword-only arguments</a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -1592,19 +1592,19 @@ suitable for implementing various kinds of LRU caches.</p>
 </li>
 <li><p>The <a class="reference internal" href="collections.html#py:method:collections.OrderedDict.popitem"><code class="xref py method docutils literal">popitem</code></a> method of <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> has a different
 signature.  It accepts an optional argument to specify which item is popped.</p>
-<p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate OrderedDict's <code>od.popitem(last=True)</code>
+<p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate OrderedDict’s <code>od.popitem(last=True)</code>
 with <code>d.popitem()</code> which is guaranteed to pop the rightmost (last) item.</p>
-<p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate OrderedDict's <code>od.popitem(last=False)</code>
+<p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate OrderedDict’s <code>od.popitem(last=False)</code>
 with <code>(k := next(iter(d)), d.pop(k))</code> which will return and remove the
 leftmost (first) item if it exists.</p>
 </li>
 <li><p><a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> has a <a class="reference internal" href="collections.html#py:method:collections.OrderedDict.move_to_end"><code class="xref py method docutils literal">move_to_end</code></a> method to efficiently
 reposition an element to an endpoint.</p>
-<p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate OrderedDict's <code>od.move_to_end(k,
+<p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate OrderedDict’s <code>od.move_to_end(k,
 last=True)</code> with <code>d[k] = d.pop(k)</code> which will move the key and its
 associated value to the rightmost (last) position.</p>
 <p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> does not have an efficient equivalent for
-OrderedDict's <code>od.move_to_end(k, last=False)</code> which moves the key
+OrderedDict’s <code>od.move_to_end(k, last=False)</code> which moves the key
 and its associated value to the leftmost (first) position.</p>
 </li>
 <li><p>Until Python 3.8, <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> lacked a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__reversed__"><code class="xref py method docutils literal">__reversed__</code></a> method.</p>
@@ -1648,7 +1648,7 @@ not exist:</p>
 </dl>
 <p>In addition to the usual mapping methods, ordered dictionaries also support
 reverse iteration using <a class="reference internal" href="functions.html#py:function:reversed"><code class="xref py function docutils literal">reversed</code></a>.</p>
-<a id="collections_ordereddict__eq__"></a>
+<a id="collections-ordereddict-eq"></a>
 <p>Equality tests between <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> objects are order-sensitive
 and are roughly equivalent to <code>list(od1.items())==list(od2.items())</code>.</p>
 <p>Equality tests between <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> objects and other
@@ -1755,7 +1755,7 @@ to work with because the underlying dictionary is accessible as an
 attribute.</p>
 <dl class="py class">
   <dt id="py:class:collections.UserDict"><em class="property">class</em> <code class="sig-name">UserDict([initialdata])</code></dt>
-  <dd><p>Class that simulates a dictionary.  The instance's contents are kept in a
+  <dd><p>Class that simulates a dictionary.  The instance’s contents are kept in a
 regular dictionary, which is accessible via the <a class="reference internal" href="collections.html#py:attribute:collections.UserDict.data"><code class="xref py attribute docutils literal">data</code></a> attribute of
 <a class="reference internal" href="collections.html#py:class:collections.UserDict"><code class="xref py class docutils literal">UserDict</code></a> instances.  If <em>initialdata</em> is provided, <a class="reference internal" href="collections.html#py:attribute:collections.UserDict.data"><code class="xref py attribute docutils literal">data</code></a> is
 initialized with its contents; note that a reference to <em>initialdata</em> will not
@@ -1780,9 +1780,9 @@ subclass directly from <a class="reference internal" href="stdtypes.html#py:clas
 to work with because the underlying list is accessible as an attribute.</p>
 <dl class="py class">
   <dt id="py:class:collections.UserList"><em class="property">class</em> <code class="sig-name">UserList([list])</code></dt>
-  <dd><p>Class that simulates a list.  The instance's contents are kept in a regular
+  <dd><p>Class that simulates a list.  The instance’s contents are kept in a regular
 list, which is accessible via the <a class="reference internal" href="collections.html#py:attribute:collections.UserList.data"><code class="xref py attribute docutils literal">data</code></a> attribute of <a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a>
-instances.  The instance's contents are initially set to a copy of <em>list</em>,
+instances.  The instance’s contents are initially set to a copy of <em>list</em>,
 defaulting to the empty list <code>[]</code>.  <em>list</em> can be any iterable, for
 example a real Python list or a <a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a> object.</p>
 <p>In addition to supporting the methods and operations of mutable sequences,
@@ -1813,9 +1813,9 @@ to work with because the underlying string is accessible as an
 attribute.</p>
 <dl class="py class">
   <dt id="py:class:collections.UserString"><em class="property">class</em> <code class="sig-name">UserString(seq)</code></dt>
-  <dd><p>Class that simulates a string object.  The instance's
+  <dd><p>Class that simulates a string object.  The instance’s
 content is kept in a regular string object, which is accessible via the
-<a class="reference internal" href="collections.html#py:attribute:collections.UserString.data"><code class="xref py attribute docutils literal">data</code></a> attribute of <a class="reference internal" href="collections.html#py:class:collections.UserString"><code class="xref py class docutils literal">UserString</code></a> instances.  The instance's
+<a class="reference internal" href="collections.html#py:attribute:collections.UserString.data"><code class="xref py attribute docutils literal">data</code></a> attribute of <a class="reference internal" href="collections.html#py:class:collections.UserString"><code class="xref py class docutils literal">UserString</code></a> instances.  The instance’s
 contents are initially set to a copy of <em>seq</em>.  The <em>seq</em> argument can
 be any object which can be converted into a string using the built-in
 <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> function.</p>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -197,7 +197,7 @@
       <a id="execmodel"></a>
 <h1 id="execution-model"><span class="section-number">4. </span>Execution model</h1>
 <span id="index-0"></span>
-<a id="prog_structure"></a>
+<a id="prog-structure"></a>
 <h2 id="structure-of-a-program"><span class="section-number">4.1. </span>Structure of a program</h2>
 <span id="index-1"></span>
 <p>A Python program is constructed from code blocks.
@@ -214,11 +214,11 @@ code block.</p>
 <span id="index-2"></span>
 <p>A code block is executed in an :dfn:`execution frame`.  A frame contains some
 administrative information (used for debugging) and determines where and how
-execution continues after the code block's execution has completed.</p>
+execution continues after the code block’s execution has completed.</p>
 <a id="naming"></a>
 <h2 id="naming-and-binding"><span class="section-number">4.2. </span>Naming and binding</h2>
 <span id="index-3"></span>
-<a id="bind_names"></a>
+<a id="bind-names"></a>
 <h3 id="binding-of-names"><span class="section-number">4.2.1. </span>Binding of names</h3>
 <span id="index-4"></span>
 <p>:dfn:`Names` refer to objects.  Names are introduced by name binding operations.</p>
@@ -267,7 +267,7 @@ block are local and global.)  If a variable is used in a code block but not
 defined there, it is a <a class="reference internal" href="../glossary.html#term-free-variable"><span class="xref std std-term">free variable</span></a>.</p>
 <p>Each occurrence of a name in the program text refers to the :dfn:`binding` of
 that name established by the following name resolution rules.</p>
-<a id="resolve_names"></a>
+<a id="resolve-names"></a>
 <h3 id="resolution-of-names"><span class="section-number">4.2.2. </span>Resolution of names</h3>
 <span id="index-7"></span>
 <p>A :dfn:`scope` defines the visibility of a name within a block.  If a local
@@ -277,7 +277,7 @@ within the defining one, unless a contained block introduces a different binding
 for the name.</p>
 <span id="index-8"></span>
 <p>When a name is used in a code block, it is resolved using the nearest enclosing
-scope.  The set of all such scopes visible to a code block is called the block's
+scope.  The set of all such scopes visible to a code block is called the block’s
 :dfn:`environment`.</p>
 <span id="index-9"></span>
 <p>When a name is not found at all, a <a class="reference internal" href="../library/exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a> exception is raised.
@@ -350,11 +350,11 @@ but with some exceptions discussed below.</p>
 <li><p>Type parameter lists for <a href="compound_stmts.html#generic-type-aliases">generic type aliases</a>.</p>
 </li>
 <li><p>Type parameter lists for <a href="compound_stmts.html#generic-functions">generic functions</a>.
-A generic function's annotations are
+A generic function’s annotations are
 executed within the annotation scope, but its defaults and decorators are not.</p>
 </li>
 <li><p>Type parameter lists for <a href="compound_stmts.html#generic-classes">generic classes</a>.
-A generic class's base classes and
+A generic class’s base classes and
 keyword arguments are executed within the annotation scope, but its decorators are not.</p>
 </li>
 <li><p>The bounds, constraints, and default values for type parameters
@@ -441,7 +441,7 @@ as if they were used in the immediately enclosing scope.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
 </div>
-<a id="restrict_exec"></a>
+<a id="restrict-exec"></a>
 <h3 id="builtins-and-restricted-execution"><span class="section-number">4.2.5. </span>Builtins and restricted execution</h3>
 <span id="index-11"></span>
 <div class="directive-error">
@@ -456,7 +456,7 @@ as if they were used in the immediately enclosing scope.</p>
 <p>The builtins namespace associated with the execution of a code block
 is actually found by looking up the name <code>__builtins__</code> in its
 global namespace; this should be a dictionary or a module (in the
-latter case the module's dictionary is used).  By default, when in the
+latter case the module’s dictionary is used).  By default, when in the
 <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module, <code>__builtins__</code> is the built-in module
 <a class="reference internal" href="../library/builtins.html#py:module:builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py module docutils literal">builtins</code></a>; when in any other module, <code>__builtins__</code> is an
 alias for the dictionary of the <a class="reference internal" href="../library/builtins.html#py:module:builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py module docutils literal">builtins</code></a> module itself.</p>
@@ -492,7 +492,7 @@ clause of such a statement can be used to specify cleanup code which does not
 handle the exception, but is executed whether an exception occurred or not in
 the preceding code.</p>
 <span id="index-14"></span>
-<p>Python uses the "termination" model of error handling: an exception handler can
+<p>Python uses the “termination” model of error handling: an exception handler can
 find out what happened and continue execution at an outer level, but it cannot
 repair the cause of the error and retry the failing operation (except by
 re-entering the offending piece of code from the top).</p>
@@ -516,8 +516,8 @@ and :keyword:`raise` statement in section <a href="simple_stmts.html#raise">The 
 <a id="execcomponents"></a>
 <h2 id="runtime-components"><span class="section-number">4.4. </span>Runtime Components</h2>
 <h3 id="general-computing-model"><span class="section-number">4.4.1. </span>General Computing Model</h3>
-<p>Python's execution model does not operate in a vacuum.  It runs on
-a host machine and through that host's runtime environment, including
+<p>Python’s execution model does not operate in a vacuum.  It runs on
+a host machine and through that host’s runtime environment, including
 its operating system (OS), if there is one.  When a program runs,
 the conceptual layers of how it runs on the host look something
 like this:</p>
@@ -533,7 +533,7 @@ like this:</p>
 </div>
 </blockquote>
 <p>Each process represents a program running on the host.  Think of each
-process itself as the data part of its program.  Think of the process'
+process itself as the data part of its program.  Think of the process’
 threads as the execution part of the program.  This distinction will
 be important to understand the conceptual Python runtime.</p>
 <p>The process, as the data part, is the execution context in which the
@@ -541,32 +541,32 @@ program runs.  It mostly consists of the set of resources assigned to
 the program by the host, including memory, signals, file handles,
 sockets, and environment variables.</p>
 <p>Processes are isolated and independent from one another.  (The same
-is true for hosts.)  The host manages the process' access to its
+is true for hosts.)  The host manages the process’ access to its
 assigned resources, in addition to coordinating between processes.</p>
-<p>Each thread represents the actual execution of the program's machine
-code, running relative to the resources assigned to the program's
-process.  It's strictly up to the host how and when that execution
+<p>Each thread represents the actual execution of the program’s machine
+code, running relative to the resources assigned to the program’s
+process.  It’s strictly up to the host how and when that execution
 takes place.</p>
 <p>From the point of view of Python, a program always starts with exactly
 one thread.  However, the program may grow to run in multiple
 simultaneous threads.  Not all hosts support multiple threads per
 process, but most do.  Unlike processes, threads in a process are not
 isolated and independent from one another.  Specifically, all threads
-in a process share all of the process' resources.</p>
+in a process share all of the process’ resources.</p>
 <p>The fundamental point of threads is that each one does <em>run</em>
 independently, at the same time as the others.  That may be only
-conceptually at the same time ("concurrently") or physically
-("in parallel").  Either way, the threads effectively run
+conceptually at the same time (“concurrently”) or physically
+(“in parallel”).  Either way, the threads effectively run
 at a non-synchronized rate.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>That non-synchronized rate means none of the process' memory is
+<p>That non-synchronized rate means none of the process’ memory is
 guaranteed to stay consistent for the code running in any given
 thread.  Thus multi-threaded programs must take care to coordinate
 access to intentionally shared resources.  Likewise, they must take
 care to be absolutely diligent about not accessing any <em>other</em>
 resources in multiple threads; otherwise two threads running at the
-same time might accidentally interfere with each other's use of some
+same time might accidentally interfere with each other’s use of some
 shared data.  All this is true for both Python programs and the
 Python runtime.</p>
 <p>The cost of this broad, unstructured requirement is the tradeoff for
@@ -587,7 +587,7 @@ extra data layers specific to Python:</p>
 <div class="line-block">
 <div class="line">Python interpreter (<em>state</em>)</div>
 <div class="line-block">
-<div class="line"><strong>thread</strong> (runs Python bytecode and "C-API")</div>
+<div class="line"><strong>thread</strong> (runs Python bytecode and “C-API”)</div>
 <div class="line-block">
 <div class="line">Python thread <em>state</em></div>
 </div>
@@ -603,19 +603,19 @@ multiple interpreters, and each interpreter may grow to include
 multiple thread states.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>A Python implementation won't necessarily implement the runtime
+<p>A Python implementation won’t necessarily implement the runtime
 layers distinctly or even concretely.  The only exception is places
 where distinct layers are directly specified or exposed to users,
 like through the <a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The initial interpreter is typically called the "main" interpreter.
+<p>The initial interpreter is typically called the “main” interpreter.
 Some Python implementations, like CPython, assign special roles
 to the main interpreter.</p>
 <p>Likewise, the host thread where the runtime was initialized is known
-as the "main" thread.  It may be different from the process' initial
-thread, though they are often the same.  In some cases "main thread"
+as the “main” thread.  It may be different from the process’ initial
+thread, though they are often the same.  In some cases “main thread”
 may be even more specific and refer to the initial thread state.
 A Python runtime might assign specific responsibilities
 to the main thread, such as handling signals.</p>
@@ -631,22 +631,22 @@ resources.  The runtime is responsible for managing these global
 resources safely.  The actual nature and management of these resources
 is implementation-specific.  Ultimately, the external utility of the
 global runtime is limited to managing interpreters.</p>
-<p>In contrast, an "interpreter" is conceptually what we would normally
-think of as the (full-featured) "Python runtime".  When machine code
+<p>In contrast, an “interpreter” is conceptually what we would normally
+think of as the (full-featured) “Python runtime”.  When machine code
 executing in a host thread interacts with the Python runtime, it calls
 into Python in the context of a specific interpreter.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The term "interpreter" here is not the same as the "bytecode
-interpreter", which is what regularly runs in threads, executing
+<p>The term “interpreter” here is not the same as the “bytecode
+interpreter”, which is what regularly runs in threads, executing
 compiled Python code.</p>
-<p>In an ideal world, "Python runtime" would refer to what we currently
-call "interpreter".  However, it's been called "interpreter" at least
+<p>In an ideal world, “Python runtime” would refer to what we currently
+call “interpreter”.  However, it’s been called “interpreter” at least
 since introduced in 1997 (<a href="https://github.com/python/cpython/commit/a027efa5b">CPython:a027efa5b</a>).</p>
 </div>
 <p>Each interpreter completely encapsulates all of the non-process-global,
 non-thread-specific state needed for the Python runtime to work.
-Notably, the interpreter's state persists between uses.  It includes
+Notably, the interpreter’s state persists between uses.  It includes
 fundamental data like <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>.  The runtime ensures
 multiple threads using the same interpreter will safely
 share it between them.</p>
@@ -658,14 +658,14 @@ one another.  For example, each interpreter has its own
 states, which it manages, in the same way the global runtime contains
 a set of interpreters.  It can have thread states for as many host
 threads as it needs.  It may even have multiple thread states for
-the same host thread, though that isn't as common.</p>
+the same host thread, though that isn’t as common.</p>
 <p>Each thread state, conceptually, has all the thread-specific runtime
 data an interpreter needs to operate in one host thread.  The thread
-state includes the current raised exception and the thread's Python
+state includes the current raised exception and the thread’s Python
 call stack.  It may include other thread-specific resources.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The term "Python thread" can sometimes refer to a thread state, but
+<p>The term “Python thread” can sometimes refer to a thread state, but
 normally it means a thread created using the <a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module.</p>
 </div>
 <p>Each thread state, over its lifetime, is always tied to exactly one
@@ -675,7 +675,7 @@ that thread and with that interpreter.</p>
 different interpreters or even the same interpreter.  However, for any
 given host thread, only one of the thread states tied to it can be used
 by the thread at a time.</p>
-<p>Thread states are isolated and independent from one another and don't
+<p>Thread states are isolated and independent from one another and don’t
 share any data, except for possibly sharing an interpreter and objects
 or other resources belonging to that interpreter.</p>
 <p>Once a program is running, new Python threads can be created using the

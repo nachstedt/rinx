@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -286,20 +286,20 @@ The parameter must not be <code>NULL</code>.  This function always succeeds.</p>
   <dt id="c:function:PyFunction_New"><code class="sig-name">PyObject* PyFunction_New(PyObject *code, PyObject *globals)</code></dt>
   <dd><p>Return a new function object associated with the code object <em>code</em>. <em>globals</em>
 must be a dictionary with the global variables accessible to the function.</p>
-<p>The function's docstring and name are retrieved from the code object.
+<p>The function’s docstring and name are retrieved from the code object.
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__module__"><code class="xref py attribute docutils literal">__module__</code></a>
 is retrieved from <em>globals</em>. The argument defaults, annotations and closure are
 set to <code>NULL</code>. <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__qualname__"><code class="xref py attribute docutils literal">__qualname__</code></a> is set to the same value as
-the code object's <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_qualname"><code class="xref py attribute docutils literal">co_qualname</code></a> field.</p>
+the code object’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_qualname"><code class="xref py attribute docutils literal">co_qualname</code></a> field.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyFunction_NewWithQualName"><code class="sig-name">PyObject* PyFunction_NewWithQualName(PyObject *code, PyObject *globals, PyObject *qualname)</code></dt>
-  <dd><p>As <a class="reference internal" href="function.html#c:function:PyFunction_New"><code class="xref c function docutils literal">PyFunction_New</code></a>, but also allows setting the function object's
+  <dd><p>As <a class="reference internal" href="function.html#c:function:PyFunction_New"><code class="xref c function docutils literal">PyFunction_New</code></a>, but also allows setting the function object’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__qualname__"><code class="xref py attribute docutils literal">__qualname__</code></a> attribute.
 <em>qualname</em> should be a unicode object or <code>NULL</code>;
 if <code>NULL</code>, the <code class="xref py attribute docutils literal">__qualname__</code> attribute is set to the same value as
-the code object's <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_qualname"><code class="xref py attribute docutils literal">co_qualname</code></a> field.</p>
+the code object’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_qualname"><code class="xref py attribute docutils literal">co_qualname</code></a> field.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>

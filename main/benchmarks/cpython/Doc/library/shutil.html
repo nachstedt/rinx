@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -508,7 +508,7 @@ is asked to do so, it will do nothing and return.</p>
   <dt id="py:function:shutil.copystat"><code class="sig-name">copystat(src, dst, *, follow_symlinks=True)</code></dt>
   <dd><p>Copy the permission bits, last access time, last modification time, and
 flags from <em>src</em> to <em>dst</em>.  On Linux, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> also copies the
-"extended attributes" where possible.  The file contents, owner, and
+“extended attributes” where possible.  The file contents, owner, and
 group are unaffected.  <em>src</em> and <em>dst</em> are <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like objects</span></a> or path
 names given as strings.</p>
 <p>If <em>follow_symlinks</em> is false, and <em>src</em> and <em>dst</em> both
@@ -565,9 +565,9 @@ it will be replaced. Returns the path to the newly created file.</p>
 <em>dst</em> will be created as a symbolic link.  If <em>follow_symlinks</em>
 is true and <em>src</em> is a symbolic link, <em>dst</em> will be a copy of
 the file <em>src</em> refers to.</p>
-<p><a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a> copies the file data and the file's permission
+<p><a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a> copies the file data and the file’s permission
 mode (see <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>).  Other metadata, like the
-file's creation and modification times, is not preserved.
+file’s creation and modification times, is not preserved.
 To preserve all file metadata from the original, use
 <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> instead.</p>
 <div class="directive-error">
@@ -646,12 +646,12 @@ individual files are copied using <a class="reference internal" href="shutil.htm
 symbolic links in the new tree and the metadata of the original links will
 be copied as far as the platform allows; if false or omitted, the contents
 and metadata of the linked files are copied to the new tree.</p>
-<p>When <em>symlinks</em> is false, if the file pointed to by the symlink doesn't
+<p>When <em>symlinks</em> is false, if the file pointed to by the symlink doesn’t
 exist, an exception will be added in the list of errors raised in
 an <a class="reference internal" href="shutil.html#py:exception:shutil.Error"><code class="xref py exception docutils literal">Error</code></a> exception at the end of the copy process.
 You can set the optional <em>ignore_dangling_symlinks</em> flag to true if you
 want to silence this exception. Notice that this option has no effect
-on platforms that don't support <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink</code></a>.</p>
+on platforms that don’t support <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink</code></a>.</p>
 <p>If <em>ignore</em> is given, it must be a callable that will receive as its
 arguments the directory being visited by <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a>, and a list of its
 contents, as returned by <a class="reference internal" href="os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir</code></a>.  Since <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a> is
@@ -707,14 +707,14 @@ symbolic link to a directory).  If <em>ignore_errors</em> is true, errors result
 from failed removals will be ignored; if false or omitted, such errors are
 handled by calling a handler specified by <em>onexc</em> or <em>onerror</em> or, if both
 are omitted, exceptions are propagated to the caller.</p>
-<p>This function can support <a href="os.html#dir_fd">paths relative to directory descriptors</a>.</p>
+<p>This function can support <a href="os.html#dir-fd">paths relative to directory descriptors</a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>On platforms that support the necessary fd-based functions a symlink
 attack resistant version of <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree</code></a> is used by default.  On other
 platforms, the <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree</code></a> implementation is susceptible to a symlink
 attack: given proper timing and circumstances, attackers can manipulate
-symlinks on the filesystem to delete files they wouldn't be able to access
+symlinks on the filesystem to delete files they wouldn’t be able to access
 otherwise.  Applications can use the <a href="#" class="broken-link"><code class="xref py data docutils literal">rmtree.avoids_symlink_attacks</code></a>
 function attribute to determine which case applies.</p>
 </div>
@@ -800,7 +800,7 @@ copy the metadata, at the expense of not copying any of the metadata.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>Added explicit symlink handling for foreign filesystems, thus adapting
-it to the behavior of GNU's <strong class="program">mv</strong>.
+it to the behavior of GNU’s <strong class="program">mv</strong>.
 Now returns <em>dst</em>.</p>
 </div>
 <div class="versionchanged">
@@ -828,7 +828,7 @@ directory.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>On Unix filesystems, <em>path</em> must point to a path within a <strong>mounted</strong>
-filesystem partition. On those platforms, CPython doesn't attempt to
+filesystem partition. On those platforms, CPython doesn’t attempt to
 retrieve disk usage information from non-mounted filesystems.</p>
 </div>
 <div class="versionadded">
@@ -873,13 +873,13 @@ least one argument is required.</p>
 called.  If no <em>cmd</em> would be called, return <code>None</code>.</p>
 <p><em>mode</em> is a permission mask passed to <a class="reference internal" href="os.html#py:function:os.access"><code class="xref py function docutils literal">os.access</code></a>, by default
 determining if the file exists and is executable.</p>
-<p><em>path</em> is a "<code>PATH</code> string" specifying the directories to look in,
+<p><em>path</em> is a “<code>PATH</code> string” specifying the directories to look in,
 delimited by <a class="reference internal" href="os.html#py:data:os.pathsep"><code class="xref py data docutils literal">os.pathsep</code></a>. When no <em>path</em> is specified, the
 :envvar:`PATH` environment variable is read from <a class="reference internal" href="os.html#py:data:os.environ"><code class="xref py data docutils literal">os.environ</code></a>,
 falling back to <a class="reference internal" href="os.html#py:data:os.defpath"><code class="xref py data docutils literal">os.defpath</code></a> if it is not set.</p>
 <p>If <em>cmd</em> contains a directory component, <code class="xref py function docutils literal">which</code> only checks the
 specified path directly and does not search the directories listed in
-<em>path</em> or in the system's :envvar:`PATH` environment variable.</p>
+<em>path</em> or in the system’s :envvar:`PATH` environment variable.</p>
 <p>On Windows, the current directory is prepended to the <em>path</em> if <em>mode</em> does
 not include <code>os.X_OK</code>. When the <em>mode</em> does include <code>os.X_OK</code>, the
 Windows API <code>NeedCurrentDirectoryForExePathW</code> will be consulted to
@@ -931,10 +931,10 @@ operation. For <a class="reference internal" href="shutil.html#py:function:shuti
 <p>Starting from Python 3.8, all functions involving a file copy
 (<a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile</code></a>, <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a>, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a>,
 <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a>, and <a class="reference internal" href="shutil.html#py:function:shutil.move"><code class="xref py function docutils literal">move</code></a>) may use
-platform-specific "fast-copy" syscalls in order to copy the file more
+platform-specific “fast-copy” syscalls in order to copy the file more
 efficiently (see 33671).
-"fast-copy" means that the copying operation occurs within the kernel, avoiding
-the use of userspace buffers in Python as in "<code>outfd.write(infd.read())</code>".</p>
+“fast-copy” means that the copying operation occurs within the kernel, avoiding
+the use of userspace buffers in Python as in “<code>outfd.write(infd.read())</code>”.</p>
 <p>On macOS <a href="http://www.manpagez.com/man/3/copyfile/">fcopyfile</a> is used to copy the file content (not metadata).</p>
 <p>On Linux <a class="reference internal" href="os.html#py:function:os.copy_file_range"><code class="xref py function docutils literal">os.copy_file_range</code></a> or <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile</code></a> is used.</p>
 <p>On Solaris <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile</code></a> is used.</p>
@@ -1008,9 +1008,9 @@ provided.  They rely on the <a class="reference internal" href="zipfile.html#py:
 <p><em>base_name</em> is the name of the file to create, including the path, minus
 any format-specific extension.</p>
 <p><em>format</em> is the archive format: one of
-"zip" (if the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module is available), "tar", "gztar" (if the
-<a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module is available), "bztar" (if the <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module is
-available), "xztar" (if the <a class="reference internal" href="lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module is available), or "zstdtar"
+“zip” (if the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module is available), “tar”, “gztar” (if the
+<a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module is available), “bztar” (if the <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module is
+available), “xztar” (if the <a class="reference internal" href="lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module is available), or “zstdtar”
 (if the <a class="reference internal" href="compression.zstd.html#py:module:compression.zstd" title="compression.zstd: Low-level interface to compression and decompression routines in the zstd library."><code class="xref py module docutils literal">compression.zstd</code></a> module is available).</p>
 <p><em>root_dir</em> is a directory that will be the root directory of the
 archive, all paths in the archive will be relative to it; for example,
@@ -1062,11 +1062,11 @@ Each element of the returned sequence is a tuple <code>(name, description)</code
 </li>
 <li><p><em>tar</em>: Uncompressed tar file. Uses POSIX.1-2001 pax format for new archives.</p>
 </li>
-<li><p><em>gztar</em>: gzip'ed tar-file (if the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module is available).</p>
+<li><p><em>gztar</em>: gzip’ed tar-file (if the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module is available).</p>
 </li>
-<li><p><em>bztar</em>: bzip2'ed tar-file (if the <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module is available).</p>
+<li><p><em>bztar</em>: bzip2’ed tar-file (if the <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module is available).</p>
 </li>
-<li><p><em>xztar</em>: xz'ed tar-file (if the <a class="reference internal" href="lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module is available).</p>
+<li><p><em>xztar</em>: xz’ed tar-file (if the <a class="reference internal" href="lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module is available).</p>
 </li>
 <li><p><em>zstdtar</em>: Zstandard compressed tar-file (if the <a class="reference internal" href="compression.zstd.html#py:module:compression.zstd" title="compression.zstd: Low-level interface to compression and decompression routines in the zstd library."><code class="xref py module docutils literal">compression.zstd</code></a>
 module is available).</p>
@@ -1109,8 +1109,8 @@ list of archivers.  Defaults to an empty string.</p>
   <dd><p>Unpack an archive. <em>filename</em> is the full path of the archive.</p>
 <p><em>extract_dir</em> is the name of the target directory where the archive is
 unpacked. If not provided, the current working directory is used.</p>
-<p><em>format</em> is the archive format: one of "zip", "tar", "gztar", "bztar",
-"xztar", or "zstdtar".  Or any other format registered with
+<p><em>format</em> is the archive format: one of “zip”, “tar”, “gztar”, “bztar”,
+“xztar”, or “zstdtar”.  Or any other format registered with
 <a class="reference internal" href="shutil.html#py:function:shutil.register_unpack_format"><code class="xref py function docutils literal">register_unpack_format</code></a>.  If not provided, <a class="reference internal" href="shutil.html#py:function:shutil.unpack_archive"><code class="xref py function docutils literal">unpack_archive</code></a>
 will use the archive file name extension and see if an unpacker was
 registered for that extension.  In case none is found,
@@ -1129,7 +1129,7 @@ For tar files, it is recommended to use <code>'data'</code> (default since Pytho
 <p>Never extract archives from untrusted sources without prior inspection.
 It is possible that files are created outside of the path specified in
 the <em>extract_dir</em> argument, e.g. members that have absolute filenames
-starting with "/" or filenames with two dots "..".</p>
+starting with “/” or filenames with two dots “..”.</p>
 <p>Since Python 3.14, the defaults for both built-in formats (zip and tar
 files) will prevent the most dangerous of such security issues,
 but will not prevent <em>all</em> unintended behavior.
@@ -1186,11 +1186,11 @@ module is available).</p>
 </li>
 <li><p><em>tar</em>: uncompressed tar file.</p>
 </li>
-<li><p><em>gztar</em>: gzip'ed tar-file (if the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module is available).</p>
+<li><p><em>gztar</em>: gzip’ed tar-file (if the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module is available).</p>
 </li>
-<li><p><em>bztar</em>: bzip2'ed tar-file (if the <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module is available).</p>
+<li><p><em>bztar</em>: bzip2’ed tar-file (if the <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module is available).</p>
 </li>
-<li><p><em>xztar</em>: xz'ed tar-file (if the <a class="reference internal" href="lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module is available).</p>
+<li><p><em>xztar</em>: xz’ed tar-file (if the <a class="reference internal" href="lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module is available).</p>
 </li>
 <li><p><em>zstdtar</em>: Zstandard compressed tar-file (if the <a class="reference internal" href="compression.zstd.html#py:module:compression.zstd" title="compression.zstd: Low-level interface to compression and decompression routines in the zstd library."><code class="xref py module docutils literal">compression.zstd</code></a>
 module is available).</p>
@@ -1202,7 +1202,7 @@ formats, by using <a class="reference internal" href="shutil.html#py:function:sh
 </dl>
 <a id="shutil-archiving-example"></a>
 <h3 id="archiving-example">Archiving example</h3>
-<p>In this example, we create a gzip'ed tar-file archive containing all files
+<p>In this example, we create a gzip’ed tar-file archive containing all files
 found in the :file:`.ssh` directory of the user:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">shutil</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">make_archive</span></span></span>
@@ -1270,7 +1270,7 @@ the value is a positive integer, it is used.</p>
 the terminal connected to <a class="reference internal" href="sys.html#py:data:sys.__stdout__"><code class="xref py data docutils literal">sys.__stdout__</code></a> is queried
 by invoking <a class="reference internal" href="os.html#py:function:os.get_terminal_size"><code class="xref py function docutils literal">os.get_terminal_size</code></a>.</p>
 <p>If the terminal size cannot be successfully queried, either because
-the system doesn't support querying, or because we are not
+the system doesn’t support querying, or because we are not
 connected to a terminal, the value given in <code>fallback</code> parameter
 is used. <code>fallback</code> defaults to <code>(80, 24)</code> which is the default
 size used by many terminal emulators.</p>

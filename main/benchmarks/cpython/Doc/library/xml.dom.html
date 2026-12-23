@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -416,7 +416,7 @@
 </div>
 <p><strong>Source code:</strong> :source:`Lib/xml/dom/__init__.py`</p>
 <hr />
-<p>The Document Object Model, or "DOM," is a cross-language API from the World Wide
+<p>The Document Object Model, or “DOM,” is a cross-language API from the World Wide
 Web Consortium (W3C) for accessing and modifying XML documents.  A DOM
 implementation presents an XML document as a tree structure, or allows client
 code to build such a structure from scratch.  It then gives access to the
@@ -425,14 +425,14 @@ structure through a set of objects which provided well-known interfaces.</p>
 a view of one bit of the document at a time.  If you are looking at one SAX
 element, you have no access to another.  If you are looking at a text node, you
 have no access to a containing element. When you write a SAX application, you
-need to keep track of your program's position in the document somewhere in your
+need to keep track of your program’s position in the document somewhere in your
 own code.  SAX does not do it for you.  Also, if you need to look ahead in the
 XML document, you are just out of luck.</p>
 <p>Some applications are simply impossible in an event driven model with no access
 to a tree.  Of course you could build some sort of tree yourself in SAX events,
 but the DOM allows you to avoid writing that code.  The DOM is a standard tree
 representation for XML data.</p>
-<p>The Document Object Model is being defined by the W3C in stages, or "levels" in
+<p>The Document Object Model is being defined by the W3C in stages, or “levels” in
 their terminology.  The Python mapping of the API is substantially based on the
 DOM Level 2 recommendation.</p>
 <p>DOM applications typically start by parsing some XML into a DOM.  How this is
@@ -702,7 +702,7 @@ attribute.</p>
   <dt id="py:attribute:xml.dom.Node.previousSibling"><code class="sig-name">Node.previousSibling</code></dt>
   <dd><p>The node that immediately precedes this one with the same parent.  For
 instance the element with an end-tag that comes just before the <em>self</em>
-element's start-tag.  Of course, XML documents are made up of more than just
+element’s start-tag.  Of course, XML documents are made up of more than just
 elements so the previous sibling could be text, a comment, or something else.
 If this node is the first child of the parent, this attribute will be
 <code>None</code>. This is a read-only attribute.</p>
@@ -783,8 +783,8 @@ useful for DOM implementations which use any sort of proxy architecture (because
 more than one object can refer to the same node).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>This is based on a proposed DOM Level 3 API which is still in the "working
-draft" stage, but this particular interface appears uncontroversial.  Changes
+<p>This is based on a proposed DOM Level 3 API which is still in the “working
+draft” stage, but this particular interface appears uncontroversial.  Changes
 from the W3C will not necessarily affect this method in the Python DOM interface
 (though any new W3C API for this would also be supported).</p>
 </div>
@@ -802,7 +802,7 @@ the tree, it is removed first.</p>
   <dd><p>Insert a new child node before an existing child.  It must be the case that
 <em>refChild</em> is a child of this node; if not, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.
 <em>newChild</em> is returned. If <em>refChild</em> is <code>None</code>, it inserts <em>newChild</em> at the
-end of the children's list.</p>
+end of the children’s list.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -842,7 +842,7 @@ interface to represent query results.</p>
 objects:</p>
 <dl class="py method">
   <dt id="py:method:xml.dom.NodeList.item"><code class="sig-name">NodeList.item(i)</code></dt>
-  <dd><p>Return the <em>i</em>'th item from the sequence, if there is one, or <code>None</code>.  The
+  <dd><p>Return the <em>i</em>’th item from the sequence, if there is one, or <code>None</code>.  The
 index <em>i</em> is not allowed to be less than zero or greater than or equal to the
 length of the sequence.</p>
 </dd>
@@ -867,9 +867,9 @@ function.</p>
 <p>Information about the notations and entities declared by a document (including
 the external subset if the parser uses it and can provide the information) is
 available from a <a href="#" class="broken-link"><code class="xref py class docutils literal">DocumentType</code></a> object.  The <a href="#" class="broken-link"><code class="xref py class docutils literal">DocumentType</code></a> for a
-document is available from the <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> object's <a href="#" class="broken-link"><code class="xref py attribute docutils literal">doctype</code></a>
+document is available from the <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> object’s <a href="#" class="broken-link"><code class="xref py attribute docutils literal">doctype</code></a>
 attribute; if there is no <code>DOCTYPE</code> declaration for the document, the
-document's <a href="#" class="broken-link"><code class="xref py attribute docutils literal">doctype</code></a> attribute will be set to <code>None</code> instead of an
+document’s <a href="#" class="broken-link"><code class="xref py attribute docutils literal">doctype</code></a> attribute will be set to <code>None</code> instead of an
 instance of this interface.</p>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">DocumentType</code></a> is a specialization of <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a>, and adds the
 following attributes:</p>
@@ -980,13 +980,13 @@ element.  You must use <a href="#" class="broken-link"><code class="xref py meth
 </dl>
 <dl class="py method">
   <dt id="py:method:xml.dom.Document.getElementsByTagName"><code class="sig-name">Document.getElementsByTagName(tagName)</code></dt>
-  <dd><p>Search for all descendants (direct children, children's children, etc.) with a
+  <dd><p>Search for all descendants (direct children, children’s children, etc.) with a
 particular element type name.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:xml.dom.Document.getElementsByTagNameNS"><code class="sig-name">Document.getElementsByTagNameNS(namespaceURI, localName)</code></dt>
-  <dd><p>Search for all descendants (direct children, children's children, etc.) with a
+  <dd><p>Search for all descendants (direct children, children’s children, etc.) with a
 particular namespace URI and localname.  The localname is the part of the
 namespace after the prefix.</p>
 </dd>
@@ -1150,7 +1150,7 @@ include them.</p>
 <a id="dom-text-objects"></a>
 <h3 id="text-and-cdatasection-objects">Text and CDATASection Objects</h3>
 <p>The <a href="#" class="broken-link"><code class="xref py class docutils literal">Text</code></a> interface represents text in the XML document.  If the parser
-and DOM implementation support the DOM's XML extension, portions of the text
+and DOM implementation support the DOM’s XML extension, portions of the text
 enclosed in CDATA marked sections are stored in <a href="#" class="broken-link"><code class="xref py class docutils literal">CDATASection</code></a> objects.
 These two interfaces are identical, but provide different values for the
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">nodeType</code></a> attribute.</p>
@@ -1235,7 +1235,7 @@ present elsewhere in the document.</p>
 <dl class="py exception">
   <dt id="py:exception:xml.dom.InvalidCharacterErr"><em class="property">exception</em> <code class="sig-name">InvalidCharacterErr</code></dt>
   <dd><p>This exception is raised when a string parameter contains a character that is
-not permitted in the context it's being used in by the XML 1.0 recommendation.
+not permitted in the context it’s being used in by the XML 1.0 recommendation.
 For example, attempting to create an <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> node with a space in the
 element type name will cause this error to be raised.</p>
 </dd>
@@ -1463,8 +1463,8 @@ Mapping the IDL declarations</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">readonly</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">attribute</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">string</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">someValue</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span></span>
 <span class="hl-source hl-python">         <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">attribute</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">string</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">anotherValue</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span></span></pre></div>
-<p>yields three accessor functions:  a "get" method for <a href="#" class="broken-link"><code class="xref py attribute docutils literal">someValue</code></a>
-(<a href="#" class="broken-link"><code class="xref py method docutils literal">_get_someValue</code></a>), and "get" and "set" methods for <a href="#" class="broken-link"><code class="xref py attribute docutils literal">anotherValue</code></a>
+<p>yields three accessor functions:  a “get” method for <a href="#" class="broken-link"><code class="xref py attribute docutils literal">someValue</code></a>
+(<a href="#" class="broken-link"><code class="xref py method docutils literal">_get_someValue</code></a>), and “get” and “set” methods for <a href="#" class="broken-link"><code class="xref py attribute docutils literal">anotherValue</code></a>
 (<a href="#" class="broken-link"><code class="xref py method docutils literal">_get_anotherValue</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">_set_anotherValue</code></a>).  The mapping, in
 particular, does not require that the IDL attributes are accessible as normal
 Python attributes:  <code>object.someValue</code> is <em>not</em> required to work, and may
@@ -1480,10 +1480,10 @@ implementations.</p>
 <p>In the Python DOM API, accessor functions are not required.  If provided, they
 should take the form defined by the Python IDL mapping, but these methods are
 considered unnecessary since the attributes are accessible directly from Python.
-"Set" accessors should never be provided for <code>readonly</code> attributes.</p>
+“Set” accessors should never be provided for <code>readonly</code> attributes.</p>
 <p>The IDL definitions do not fully embody the requirements of the W3C DOM API,
 such as the notion of certain objects, such as the return value of
-<a href="#" class="broken-link"><code class="xref py method docutils literal">getElementsByTagName</code></a>, being "live".  The Python DOM API does not require
+<a href="#" class="broken-link"><code class="xref py method docutils literal">getElementsByTagName</code></a>, being “live”.  The Python DOM API does not require
 implementations to enforce such requirements.</p>
 
       

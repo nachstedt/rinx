@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -421,7 +421,7 @@ instead of <code>import pdb; pdb.set_trace()</code>.</p>
 <span class="hl-source hl-python">   <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">val</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">val</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"> * 2 is </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">double</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">val</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The debugger's prompt is <code>(Pdb)</code>, which is the indicator that you are in debug mode:</p>
+<p>The debugger’s prompt is <code>(Pdb)</code>, which is the indicator that you are in debug mode:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">double</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">breakpoint</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -444,8 +444,8 @@ example:</p>
 <p>When invoked as a module, pdb will automatically enter post-mortem debugging if
 the program being debugged exits abnormally.  After post-mortem debugging (or
 after normal exit of the program), pdb will restart the program.  Automatic
-restarting preserves pdb's state (such as breakpoints) and in most cases is more
-useful than quitting the debugger upon program's exit.</p>
+restarting preserves pdb’s state (such as breakpoints) and in most cases is more
+useful than quitting the debugger upon program’s exit.</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:pdb.-c"><a id="std:cmdoption:pdb.--command"></a><code class="sig-name">-c, --command &lt;command&gt;</code></dt>
   <dd><p>To execute commands as if given in a :file:`.pdbrc` file; see
@@ -475,7 +475,7 @@ the debugger will pause execution just before the first line of the module.</p>
 </dd>
 </dl>
 <p>To attach to a running Python process for remote debugging, use the <code>-p</code> or
-<code>--pid</code> option with the target process's PID:</p>
+<code>--pid</code> option with the target process’s PID:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pdb</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1234</span></span></pre></div>
 <div class="admonition note">
@@ -712,12 +712,12 @@ typed.  Alternatives in the command syntax are separated by a vertical bar
 (<code>|</code>).</p>
 <p>Entering a blank line repeats the last command entered.  Exception: if the last
 command was a list command, the next 11 lines are listed.</p>
-<p>Commands that the debugger doesn't recognize are assumed to be Python statements
+<p>Commands that the debugger doesn’t recognize are assumed to be Python statements
 and are executed in the context of the program being debugged.  Python
 statements can also be prefixed with an exclamation point (<code>!</code>).  This is a
 powerful way to inspect the program being debugged; it is even possible to
 change a variable or call a function.  When an exception occurs in such a
-statement, the exception name is printed but the debugger's state is not
+statement, the exception name is printed but the debugger’s state is not
 changed.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -736,7 +736,7 @@ is to use implicit string concatenation <code>';'';'</code> or <code>";"";"</cod
 <p>To set a temporary global variable, use a <em>convenience variable</em>. A <em>convenience
 variable</em> is a variable whose name starts with <code>$</code>.  For example, <code>$foo = 1</code>
 sets a global variable <code>$foo</code> which you can use in the debugger session.  The
-<em>convenience variables</em> are cleared when the program resumes execution so it's
+<em>convenience variables</em> are cleared when the program resumes execution so it’s
 less likely to interfere with your program compared to using normal variables
 like <code>foo = 1</code>.</p>
 <p>There are four preset <em>convenience variables</em>:</p>
@@ -759,7 +759,7 @@ like <code>foo = 1</code>.</p>
 <p>Added the <code>$_asynctask</code> convenience variable.</p>
 </div>
 <span id="index-2"></span>
-<p>If a file :file:`.pdbrc` exists in the user's home directory or in the current
+<p>If a file :file:`.pdbrc` exists in the user’s home directory or in the current
 directory, it is read with <code>'utf-8'</code> encoding and executed as if it had been
 typed at the debugger prompt, with the exception that empty lines and lines
 starting with <code>#</code> are ignored.  This is particularly useful for aliases.  If both

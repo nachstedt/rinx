@@ -252,6 +252,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="../smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="../rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -263,6 +268,11 @@
         
           <li class="toctree-l1">
             <a href="../dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../generated/index.html">Generated documents</a>
             
           </li>
         
@@ -350,18 +360,18 @@
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="../dropdown/reference.html">&larr; Referring to a Dropdown</a>
+        <a class="prev" href="../generated/tasting.html">&larr; Tasting notes</a>
         <a class="next" href="columns.html">Columns &rarr;</a>
       </nav>
       
       <a id="grid-index"></a>
 <h1 id="grid-directives">Grid Directives</h1>
-<p><code>.. grid::</code> is sphinx-design's responsive row and <code>.. grid-item::</code> is one
+<p><code>.. grid::</code> is sphinx-design’s responsive row and <code>.. grid-item::</code> is one
 cell of it. Like <code>.. dropdown::</code> neither is part of docutils or Sphinx, and
 like it they earn their place by <em>containing</em> things: an unknown directive
 never parses its body, so before these existed everything written inside a grid
 — prose, targets, entities, diagrams — was invisible to every later phase.</p>
-<p>A grid's argument says how many of twelve columns the row splits into. One
+<p>A grid’s argument says how many of twelve columns the row splits into. One
 value applies at every breakpoint; four are read as <em>xs sm md lg</em>:</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
@@ -370,7 +380,7 @@ value applies at every breakpoint; four are read as <em>xs sm md lg</em>:</p>
 and the two cells stack.</p>
 </div>
 <div class="sd-col sd-d-flex-column sd-p-3 sd-border-1 docutils">
-<p>Each cell's body is ordinary block content, so it can hold anything a
+<p>Each cell’s body is ordinary block content, so it can hold anything a
 document can — including the directives on the pages below.</p>
 </div>
 </div>
@@ -405,7 +415,7 @@ document can — including the directives on the pages below.</p>
   </li>
 </ul>
 <h2 id="columns">Columns</h2>
-<p>"Columns" shows the row's own count and a cell's <code>:columns:</code> override. A
+<p>“Columns” shows the row’s own count and a cell’s <code>:columns:</code> override. A
 twelve-column row with one cell spanning four of them:</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-12 sd-row-cols-xs-12 sd-row-cols-sm-12 sd-row-cols-md-12 sd-row-cols-lg-12 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
@@ -418,7 +428,7 @@ twelve-column row with one cell spanning four of them:</p>
 </div>
 </div>
 <h2 id="spacing">Spacing</h2>
-<p>"Spacing" shows <code>:gutter:</code>, <code>:margin:</code> and <code>:padding:</code>. The gutter is the
+<p>“Spacing” shows <code>:gutter:</code>, <code>:margin:</code> and <code>:padding:</code>. The gutter is the
 space <em>between</em> cells and takes the same one-or-four breakpoint values the
 column counts do:</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 sd-p-2 sd-border-1 docutils">
@@ -435,7 +445,7 @@ column counts do:</p>
 </div>
 </div>
 <h2 id="alignment">Alignment</h2>
-<p>"Alignment" shows <code>:child-direction:</code> and <code>:child-align:</code>, which govern how
+<p>“Alignment” shows <code>:child-direction:</code> and <code>:child-align:</code>, which govern how
 a cell lays <em>its own</em> content out, and <code>:reverse:</code>, which lays the row out
 right to left:</p>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
@@ -449,12 +459,12 @@ right to left:</p>
 </div>
 </div>
 <h2 id="nesting">Nesting</h2>
-<p>"Nesting" is the page this family was added for: it draws a PlantUML diagram
+<p>“Nesting” is the page this family was added for: it draws a PlantUML diagram
 from inside a <code>.. grid-item::</code>.</p>
 
       
       <nav class="page-relations">
-        <a class="prev" href="../dropdown/reference.html">&larr; Referring to a Dropdown</a>
+        <a class="prev" href="../generated/tasting.html">&larr; Tasting notes</a>
         <a class="next" href="columns.html">Columns &rarr;</a>
       </nav>
       

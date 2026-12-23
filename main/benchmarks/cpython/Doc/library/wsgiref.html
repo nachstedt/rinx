@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -486,7 +486,7 @@ server software and web applications written in Python. Having a standard
 interface makes it easy to use an application that supports WSGI with a number
 of different web servers.</p>
 <p>Only authors of web servers and programming frameworks need to know every detail
-and corner case of the WSGI design.  You don't need to understand every detail
+and corner case of the WSGI design.  You don’t need to understand every detail
 of WSGI just to install a WSGI application or to write a web application using
 an existing framework.</p>
 <p><a class="reference internal" href="wsgiref.html#py:module:wsgiref" title="wsgiref: WSGI Utilities and Reference Implementation."><code class="xref py module docutils literal">wsgiref</code></a> is a reference implementation of the WSGI specification that can
@@ -512,20 +512,20 @@ parameter expect a WSGI-compliant dictionary to be supplied; please see
 in type annotations.</p>
 <dl class="py function">
   <dt id="py:function:wsgiref.util.guess_scheme"><code class="sig-name">guess_scheme(environ)</code></dt>
-  <dd><p>Return a guess for whether <code>wsgi.url_scheme</code> should be "http" or "https", by
+  <dd><p>Return a guess for whether <code>wsgi.url_scheme</code> should be “http” or “https”, by
 checking for a <code>HTTPS</code> environment variable in the <em>environ</em> dictionary.  The
 return value is a string.</p>
 <p>This function is useful when creating a gateway that wraps CGI or a CGI-like
 protocol such as FastCGI.  Typically, servers providing such protocols will
-include a <code>HTTPS</code> variable with a value of "1", "yes", or "on" when a request
-is received via SSL.  So, this function returns "https" if such a value is
-found, and "http" otherwise.</p>
+include a <code>HTTPS</code> variable with a value of “1”, “yes”, or “on” when a request
+is received via SSL.  So, this function returns “https” if such a value is
+found, and “http” otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:wsgiref.util.request_uri"><code class="sig-name">request_uri(environ, include_query=True)</code></dt>
   <dd><p>Return the full request URI, optionally including the query string, using the
-algorithm found in the "URL Reconstruction" section of <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-3333/"><strong>PEP 3333</strong></a>.  If
+algorithm found in the “URL Reconstruction” section of <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-3333/"><strong>PEP 3333</strong></a>.  If
 <em>include_query</em> is false, the query string is not included in the resulting URI.</p>
 </dd>
 </dl>
@@ -548,13 +548,13 @@ modifies the passed-in environment to make it suitable for invoking another WSGI
 application that is located at the target URI. For example, if there is a WSGI
 application at <code>/foo</code>, and the request URI path is <code>/foo/bar/baz</code>, and the
 WSGI application at <code>/foo</code> calls <a class="reference internal" href="wsgiref.html#py:function:wsgiref.util.shift_path_info"><code class="xref py function docutils literal">shift_path_info</code></a>, it will receive the
-string "bar", and the environment will be updated to be suitable for passing to
+string “bar”, and the environment will be updated to be suitable for passing to
 a WSGI application at <code>/foo/bar</code>.  That is, <code>SCRIPT_NAME</code> will change from
 <code>/foo</code> to <code>/foo/bar</code>, and <code>PATH_INFO</code> will change from <code>/bar/baz</code> to
 <code>/baz</code>.</p>
-<p>When <code>PATH_INFO</code> is just a "/", this routine returns an empty string and
+<p>When <code>PATH_INFO</code> is just a “/”, this routine returns an empty string and
 appends a trailing slash to <code>SCRIPT_NAME</code>, even though empty path segments are
-normally ignored, and <code>SCRIPT_NAME</code> doesn't normally end in a slash.  This is
+normally ignored, and <code>SCRIPT_NAME</code> doesn’t normally end in a slash.  This is
 intentional behavior, to ensure that an application can tell the difference
 between URIs ending in <code>/x</code> from ones ending in <code>/x/</code> when using this
 routine to do object traversal.</p>
@@ -602,7 +602,7 @@ for another example):</p>
 also provides these miscellaneous utilities:</p>
 <dl class="py function">
   <dt id="py:function:wsgiref.util.is_hop_by_hop"><code class="sig-name">is_hop_by_hop(header_name)</code></dt>
-  <dd><p>Return <code>True</code> if 'header_name' is an HTTP/1.1 "Hop-by-Hop" header, as defined by
+  <dd><p>Return <code>True</code> if ‘header_name’ is an HTTP/1.1 “Hop-by-Hop” header, as defined by
 <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2616.html"><strong>RFC 2616</strong></a>.</p>
 </dd>
 </dl>
@@ -613,10 +613,10 @@ protocol used to convert a file-like object to an <a class="reference internal" 
 The resulting objects
 are <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterable</span></a>s. As the object is iterated over, the
 optional <em>blksize</em> parameter will be repeatedly passed to the <em>filelike</em>
-object's <a href="#" class="broken-link"><code class="xref py method docutils literal">read</code></a> method to obtain bytestrings to yield.  When <a href="#" class="broken-link"><code class="xref py method docutils literal">read</code></a>
+object’s <a href="#" class="broken-link"><code class="xref py method docutils literal">read</code></a> method to obtain bytestrings to yield.  When <a href="#" class="broken-link"><code class="xref py method docutils literal">read</code></a>
 returns an empty bytestring, iteration is ended and is not resumable.</p>
 <p>If <em>filelike</em> has a <a href="#" class="broken-link"><code class="xref py method docutils literal">close</code></a> method, the returned object will also have a
-<a href="#" class="broken-link"><code class="xref py method docutils literal">close</code></a> method, and it will invoke the <em>filelike</em> object's <a href="#" class="broken-link"><code class="xref py method docutils literal">close</code></a>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">close</code></a> method, and it will invoke the <em>filelike</em> object’s <a href="#" class="broken-link"><code class="xref py method docutils literal">close</code></a>
 method when called.</p>
 <p>Example usage:</p>
 <div class="highlight hl-code"><pre>
@@ -655,10 +655,10 @@ an empty list.</p>
 these methods, the key is the header name (treated case-insensitively), and the
 value is the first value associated with that header name.  Setting a header
 deletes any existing values for that header, then adds a new value at the end of
-the wrapped header list.  Headers' existing order is generally maintained, with
+the wrapped header list.  Headers’ existing order is generally maintained, with
 new headers added to the end of the wrapped list.</p>
 <p>Unlike a dictionary, <a class="reference internal" href="wsgiref.html#py:class:wsgiref.headers.Headers"><code class="xref py class docutils literal">Headers</code></a> objects do not raise an error when you try
-to get or delete a key that isn't in the wrapped header list. Getting a
+to get or delete a key that isn’t in the wrapped header list. Getting a
 nonexistent header just returns <code>None</code>, and deleting a nonexistent header does
 nothing.</p>
 <p><a class="reference internal" href="wsgiref.html#py:class:wsgiref.headers.Headers"><code class="xref py class docutils literal">Headers</code></a> objects also support <a href="#" class="broken-link"><code class="xref py method docutils literal">keys</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">values</code></a>, and
@@ -745,8 +745,8 @@ application object, as defined by <span class="target" id="index-7"></span><a cl
 <dl class="py function">
   <dt id="py:function:wsgiref.simple_server.demo_app"><code class="sig-name">demo_app(environ, start_response)</code></dt>
   <dd><p>This function is a small but complete WSGI application that returns a text page
-containing the message "Hello world!" and a list of the key/value pairs provided
-in the <em>environ</em> parameter.  It's useful for verifying that a WSGI server (such
+containing the message “Hello world!” and a list of the key/value pairs provided
+in the <em>environ</em> parameter.  It’s useful for verifying that a WSGI server (such
 as <a class="reference internal" href="wsgiref.html#py:module:wsgiref.simple_server" title="wsgiref.simple_server: A simple WSGI HTTP server."><code class="xref py module docutils literal">wsgiref.simple_server</code></a>) is able to run a simple WSGI application
 correctly.</p>
 <p>The <em>start_response</em> callable should follow the <a class="reference internal" href="wsgiref.html#py:class:wsgiref.types.StartResponse"><code class="xref py class docutils literal">StartResponse</code></a> protocol.</p>
@@ -792,7 +792,7 @@ subclasses:</p>
   <dt id="py:method:wsgiref.simple_server.WSGIRequestHandler.get_environ"><code class="sig-name">WSGIRequestHandler.get_environ()</code></dt>
   <dd><p>Return a <a class="reference internal" href="wsgiref.html#py:data:wsgiref.types.WSGIEnvironment"><code class="xref py data docutils literal">WSGIEnvironment</code></a> dictionary for a
 request.  The default
-implementation copies the contents of the <a class="reference internal" href="wsgiref.html#py:class:wsgiref.simple_server.WSGIServer"><code class="xref py class docutils literal">WSGIServer</code></a> object's
+implementation copies the contents of the <a class="reference internal" href="wsgiref.html#py:class:wsgiref.simple_server.WSGIServer"><code class="xref py class docutils literal">WSGIServer</code></a> object’s
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">base_environ</code></a> dictionary attribute and then adds various headers derived
 from the HTTP request.  Each call to this method should return a new dictionary
 containing all of the relevant CGI environment variables as specified in
@@ -820,7 +820,7 @@ interface.</p>
   <dd></dd>
 </dl>
 <p>When creating new WSGI application objects, frameworks, servers, or middleware,
-it can be useful to validate the new code's conformance using
+it can be useful to validate the new code’s conformance using
 <a class="reference internal" href="wsgiref.html#py:module:wsgiref.validate" title="wsgiref.validate: WSGI conformance checker."><code class="xref py module docutils literal">wsgiref.validate</code></a>.  This module provides a function that creates WSGI
 application objects that validate communications between a WSGI server or
 gateway and a WSGI application object, to check both sides for protocol
@@ -829,8 +829,8 @@ conformance.</p>
 absence of errors from this module does not necessarily mean that errors do not
 exist.  However, if this module does produce an error, then it is virtually
 certain that either the server or application is not 100% compliant.</p>
-<p>This module is based on the <a href="#" class="broken-link"><code class="xref py module docutils literal">paste.lint</code></a> module from Ian Bicking's "Python
-Paste" library.</p>
+<p>This module is based on the <a href="#" class="broken-link"><code class="xref py module docutils literal">paste.lint</code></a> module from Ian Bicking’s “Python
+Paste” library.</p>
 <dl class="py function">
   <dt id="py:function:wsgiref.validate.validator"><code class="sig-name">validator(application)</code></dt>
   <dd><p>Wrap <em>application</em> and return a new WSGI application object.  The returned
@@ -840,7 +840,7 @@ the WSGI specification and to <span class="target" id="index-10"></span><a class
 <p>Any detected nonconformance results in an <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> being raised;
 note, however, that how these errors are handled is server-dependent.  For
 example, <a class="reference internal" href="wsgiref.html#py:module:wsgiref.simple_server" title="wsgiref.simple_server: A simple WSGI HTTP server."><code class="xref py module docutils literal">wsgiref.simple_server</code></a> and other servers based on
-<a class="reference internal" href="wsgiref.html#py:module:wsgiref.handlers" title="wsgiref.handlers: WSGI server/gateway base classes."><code class="xref py module docutils literal">wsgiref.handlers</code></a> (that don't override the error handling methods to do
+<a class="reference internal" href="wsgiref.html#py:module:wsgiref.handlers" title="wsgiref.handlers: WSGI server/gateway base classes."><code class="xref py module docutils literal">wsgiref.handlers</code></a> (that don’t override the error handling methods to do
 something else) will simply output a message that an error has occurred, and
 dump the traceback to <code>sys.stderr</code> or some other error stream.</p>
 <p>This wrapper may also generate output using the <a class="reference internal" href="warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module to
@@ -904,7 +904,7 @@ environment.</p>
 <dl class="py class">
   <dt id="py:class:wsgiref.handlers.IISCGIHandler"><em class="property">class</em> <code class="sig-name">IISCGIHandler()</code></dt>
   <dd><p>A specialized alternative to <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.CGIHandler"><code class="xref py class docutils literal">CGIHandler</code></a>, for use when deploying on
-Microsoft's IIS web server, without having set the config allowPathInfo
+Microsoft’s IIS web server, without having set the config allowPathInfo
 option (IIS&gt;=7) or metabase allowPathInfoForScriptMappings (IIS&lt;7).</p>
 <p>By default, IIS gives a <code>PATH_INFO</code> that duplicates the <code>SCRIPT_NAME</code> at
 the front, causing problems for WSGI applications that wish to implement
@@ -933,7 +933,7 @@ The <em>multithread</em> and <em>multiprocess</em> values are used to set the
 <code>wsgi.multithread</code> and <code>wsgi.multiprocess</code> flags for any applications run by
 the handler instance.</p>
 <p>This class is a subclass of <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.SimpleHandler"><code class="xref py class docutils literal">SimpleHandler</code></a> intended for use with
-software other than HTTP "origin servers".  If you are writing a gateway
+software other than HTTP “origin servers”.  If you are writing a gateway
 protocol implementation (such as CGI, FastCGI, SCGI, etc.) that uses a
 <code>Status:</code> header to send an HTTP status, you probably want to subclass this
 instead of <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.SimpleHandler"><code class="xref py class docutils literal">SimpleHandler</code></a>.</p>
@@ -973,7 +973,7 @@ customizing the process.</p>
 <p>The following methods MUST be overridden in a subclass:</p>
 <dl class="py method">
   <dt id="py:method:wsgiref.handlers.BaseHandler._write"><code class="sig-name">BaseHandler._write(data)</code></dt>
-  <dd><p>Buffer the bytes <em>data</em> for transmission to the client.  It's okay if this
+  <dd><p>Buffer the bytes <em>data</em> for transmission to the client.  It’s okay if this
 method actually transmits the data; <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a> just separates write
 and flush operations for greater efficiency when the underlying system actually
 has such a distinction.</p>
@@ -981,7 +981,7 @@ has such a distinction.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:wsgiref.handlers.BaseHandler._flush"><code class="sig-name">BaseHandler._flush()</code></dt>
-  <dd><p>Force buffered data to be transmitted to the client.  It's okay if this method
+  <dd><p>Force buffered data to be transmitted to the client.  It’s okay if this method
 is a no-op (i.e., if <a class="reference internal" href="wsgiref.html#py:method:wsgiref.handlers.BaseHandler._write"><code class="xref py method docutils literal">_write</code></a> actually sends the data).</p>
 </dd>
 </dl>
@@ -1033,7 +1033,7 @@ true by default.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:wsgiref.handlers.BaseHandler.os_environ"><code class="sig-name">BaseHandler.os_environ</code></dt>
-  <dd><p>The default environment variables to be included in every request's WSGI
+  <dd><p>The default environment variables to be included in every request’s WSGI
 environment.  By default, this is a copy of <code>os.environ</code> at the time that
 <a class="reference internal" href="wsgiref.html#py:module:wsgiref.handlers" title="wsgiref.handlers: WSGI server/gateway base classes."><code class="xref py module docutils literal">wsgiref.handlers</code></a> was imported, but subclasses can either create their own
 at the class or instance level.  Note that the dictionary should be considered
@@ -1043,15 +1043,15 @@ instances.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:wsgiref.handlers.BaseHandler.server_software"><code class="sig-name">BaseHandler.server_software</code></dt>
-  <dd><p>If the <a class="reference internal" href="wsgiref.html#py:attribute:wsgiref.handlers.BaseHandler.origin_server"><code class="xref py attribute docutils literal">origin_server</code></a> attribute is set, this attribute's value is used to
+  <dd><p>If the <a class="reference internal" href="wsgiref.html#py:attribute:wsgiref.handlers.BaseHandler.origin_server"><code class="xref py attribute docutils literal">origin_server</code></a> attribute is set, this attribute’s value is used to
 set the default <code>SERVER_SOFTWARE</code> WSGI environment variable, and also to set a
 default <code>Server:</code> header in HTTP responses.  It is ignored for handlers (such
 as <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.BaseCGIHandler"><code class="xref py class docutils literal">BaseCGIHandler</code></a> and <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.CGIHandler"><code class="xref py class docutils literal">CGIHandler</code></a>) that are not HTTP origin
 servers.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>The term "Python" is replaced with implementation specific term like
-"CPython", "Jython" etc.</p>
+<p>The term “Python” is replaced with implementation specific term like
+“CPython”, “Jython” etc.</p>
 </div>
 </dd>
 </dl>
@@ -1059,8 +1059,8 @@ servers.</p>
   <dt id="py:method:wsgiref.handlers.BaseHandler.get_scheme"><code class="sig-name">BaseHandler.get_scheme()</code></dt>
   <dd><p>Return the URL scheme being used for the current request.  The default
 implementation uses the <a href="#" class="broken-link"><code class="xref py function docutils literal">guess_scheme</code></a> function from <a class="reference internal" href="wsgiref.html#py:module:wsgiref.util" title="wsgiref.util: WSGI environment utilities."><code class="xref py module docutils literal">wsgiref.util</code></a>
-to guess whether the scheme should be "http" or "https", based on the current
-request's <a href="#" class="broken-link"><code class="xref py attribute docutils literal">environ</code></a> variables.</p>
+to guess whether the scheme should be “http” or “https”, based on the current
+request’s <a href="#" class="broken-link"><code class="xref py attribute docutils literal">environ</code></a> variables.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1078,7 +1078,7 @@ and the <a class="reference internal" href="wsgiref.html#py:attribute:wsgiref.ha
   <dt id="py:method:wsgiref.handlers.BaseHandler.log_exception"><code class="sig-name">BaseHandler.log_exception(exc_info)</code></dt>
   <dd><p>Log the <em>exc_info</em> tuple in the server log.  <em>exc_info</em> is a <code>(type, value,
 traceback)</code> tuple.  The default implementation simply writes the traceback to
-the request's <code>wsgi.errors</code> stream and flushes it.  Subclasses can override
+the request’s <code>wsgi.errors</code> stream and flushes it.  Subclasses can override
 this method to change the format or retarget the output, mail the traceback to
 an administrator, or whatever other action may be deemed suitable.</p>
 </dd>
@@ -1095,15 +1095,15 @@ an administrator, or whatever other action may be deemed suitable.</p>
 only invoked if an error occurs before headers are sent to the client.</p>
 <p>This method can access the current error using <code>sys.exception()</code>,
 and should pass that information to <em>start_response</em> when calling it (as
-described in the "Error Handling" section of <span class="target" id="index-12"></span><a class="pep reference external" href="https://peps.python.org/pep-3333/"><strong>PEP 3333</strong></a>). In particular,
+described in the “Error Handling” section of <span class="target" id="index-12"></span><a class="pep reference external" href="https://peps.python.org/pep-3333/"><strong>PEP 3333</strong></a>). In particular,
 the <em>start_response</em> callable should follow the <a class="reference internal" href="wsgiref.html#py:class:wsgiref.types.StartResponse"><code class="xref py class docutils literal">StartResponse</code></a>
 protocol.</p>
 <p>The default implementation just uses the <a class="reference internal" href="wsgiref.html#py:attribute:wsgiref.handlers.BaseHandler.error_status"><code class="xref py attribute docutils literal">error_status</code></a>,
 <a class="reference internal" href="wsgiref.html#py:attribute:wsgiref.handlers.BaseHandler.error_headers"><code class="xref py attribute docutils literal">error_headers</code></a>, and <a class="reference internal" href="wsgiref.html#py:attribute:wsgiref.handlers.BaseHandler.error_body"><code class="xref py attribute docutils literal">error_body</code></a> attributes to generate an output
 page.  Subclasses can override this to produce more dynamic error output.</p>
-<p>Note, however, that it's not recommended from a security perspective to spit out
+<p>Note, however, that it’s not recommended from a security perspective to spit out
 diagnostics to any old user; ideally, you should have to do something special to
-enable diagnostic output, which is why the default implementation doesn't
+enable diagnostic output, which is why the default implementation doesn’t
 include any.</p>
 </dd>
 </dl>
@@ -1123,12 +1123,12 @@ default list just sets the content type to <code>text/plain</code>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:wsgiref.handlers.BaseHandler.error_body"><code class="sig-name">BaseHandler.error_body</code></dt>
   <dd><p>The error response body.  This should be an HTTP response body bytestring. It
-defaults to the plain text, "A server error occurred.  Please contact the
-administrator."</p>
+defaults to the plain text, “A server error occurred.  Please contact the
+administrator.”</p>
 </dd>
 </dl>
-<p>Methods and attributes for <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-3333/"><strong>PEP 3333</strong></a>'s "Optional Platform-Specific File
-Handling" feature:</p>
+<p>Methods and attributes for <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-3333/"><strong>PEP 3333</strong></a>’s “Optional Platform-Specific File
+Handling” feature:</p>
 <dl class="py attribute">
   <dt id="py:attribute:wsgiref.handlers.BaseHandler.wsgi_file_wrapper"><code class="sig-name">BaseHandler.wsgi_file_wrapper</code></dt>
   <dd><p>A <code>wsgi.file_wrapper</code> factory, compatible with
@@ -1139,7 +1139,7 @@ of this attribute is the <a class="reference internal" href="wsgiref.html#py:cla
 <dl class="py method">
   <dt id="py:method:wsgiref.handlers.BaseHandler.sendfile"><code class="sig-name">BaseHandler.sendfile()</code></dt>
   <dd><p>Override to implement platform-specific file transmission.  This method is
-called only if the application's return value is an instance of the class
+called only if the application’s return value is an instance of the class
 specified by the <a class="reference internal" href="wsgiref.html#py:attribute:wsgiref.handlers.BaseHandler.wsgi_file_wrapper"><code class="xref py attribute docutils literal">wsgi_file_wrapper</code></a> attribute.  It should return a true
 value if it was able to successfully transmit the file, so that the default
 transmission code will not be executed. The default implementation of this
@@ -1149,11 +1149,11 @@ method just returns a false value.</p>
 <p>Miscellaneous methods and attributes:</p>
 <dl class="py attribute">
   <dt id="py:attribute:wsgiref.handlers.BaseHandler.origin_server"><code class="sig-name">BaseHandler.origin_server</code></dt>
-  <dd><p>This attribute should be set to a true value if the handler's <a class="reference internal" href="wsgiref.html#py:method:wsgiref.handlers.BaseHandler._write"><code class="xref py method docutils literal">_write</code></a> and
+  <dd><p>This attribute should be set to a true value if the handler’s <a class="reference internal" href="wsgiref.html#py:method:wsgiref.handlers.BaseHandler._write"><code class="xref py method docutils literal">_write</code></a> and
 <a class="reference internal" href="wsgiref.html#py:method:wsgiref.handlers.BaseHandler._flush"><code class="xref py method docutils literal">_flush</code></a> are being used to communicate directly to the client, rather than
 via a CGI-like gateway protocol that wants the HTTP status in a special
 <code>Status:</code> header.</p>
-<p>This attribute's default value is true in <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but false in
+<p>This attribute’s default value is true in <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but false in
 <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.BaseCGIHandler"><code class="xref py class docutils literal">BaseCGIHandler</code></a> and <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.CGIHandler"><code class="xref py class docutils literal">CGIHandler</code></a>.</p>
 </dd>
 </dl>
@@ -1167,11 +1167,11 @@ version of the response set to the client.  It defaults to <code>"1.0"</code>.</
 </dl>
 <dl class="py function">
   <dt id="py:function:wsgiref.handlers.read_environ"><code class="sig-name">read_environ()</code></dt>
-  <dd><p>Transcode CGI variables from <code>os.environ</code> to <span class="target" id="index-16"></span><a class="pep reference external" href="https://peps.python.org/pep-3333/"><strong>PEP 3333</strong></a> "bytes in unicode"
+  <dd><p>Transcode CGI variables from <code>os.environ</code> to <span class="target" id="index-16"></span><a class="pep reference external" href="https://peps.python.org/pep-3333/"><strong>PEP 3333</strong></a> “bytes in unicode”
 strings, returning a new dictionary.  This function is used by
 <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.CGIHandler"><code class="xref py class docutils literal">CGIHandler</code></a> and <a class="reference internal" href="wsgiref.html#py:class:wsgiref.handlers.IISCGIHandler"><code class="xref py class docutils literal">IISCGIHandler</code></a> in place of directly using
 <code>os.environ</code>, which is not necessarily WSGI-compliant on all platforms
-and web servers using Python 3 – specifically, ones where the OS's
+and web servers using Python 3 – specifically, ones where the OS’s
 actual environment is Unicode (i.e. Windows), or ones where the environment
 is bytes, but the system encoding used by Python to decode it is anything
 other than ISO-8859-1 (e.g. Unix systems using UTF-8).</p>
@@ -1227,7 +1227,7 @@ protocol.</p>
 </dd>
 </dl>
 <h2 id="examples">Examples</h2>
-<p>This is a working "Hello World" WSGI application, where the <em>start_response</em>
+<p>This is a working “Hello World” WSGI application, where the <em>start_response</em>
 callable should follow the <a class="reference internal" href="wsgiref.html#py:class:wsgiref.types.StartResponse"><code class="xref py class docutils literal">StartResponse</code></a> protocol:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-block hl-documentation hl-python"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-python">&quot;&quot;&quot;</span></span></span>

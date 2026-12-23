@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -204,7 +204,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="sysconfig.html">sysconfig — Provide access to Python&#x27;s configuration information</a>
+            <a href="sysconfig.html">sysconfig — Provide access to Python’s configuration information</a>
             
           </li>
         
@@ -450,7 +450,7 @@
 <span id="index-0"></span>
 <hr />
 <p>Warning messages are typically issued in situations where it is useful to alert
-the user of some condition in a program, where that condition (normally) doesn't
+the user of some condition in a program, where that condition (normally) doesn’t
 warrant raising an exception and terminating the program.  For example, one
 might want to issue a warning when a program uses an obsolete module.</p>
 <p>Python programmers issue warnings by calling the <a class="reference internal" href="warnings.html#py:function:warnings.warn"><code class="xref py function docutils literal">warn</code></a> function defined
@@ -593,7 +593,7 @@ resource usage (ignored by default).</p>
 <p>Previously <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> and <a class="reference internal" href="exceptions.html#py:exception:FutureWarning"><code class="xref py exception docutils literal">FutureWarning</code></a> were
 distinguished based on whether a feature was being removed entirely or
 changing its behaviour. They are now distinguished based on their
-intended audience and the way they're handled by the default warnings
+intended audience and the way they’re handled by the default warnings
 filters.</p>
 </div>
 <a id="warning-filter"></a>
@@ -612,7 +612,7 @@ the disposition of the match.  Each entry is a tuple of the form (<em>action</em
 <tr>
 <th><p>Value</p>
 </th>
-<th colspan="2"><p>Disposition</p>
+<th><p>Disposition</p>
 </th>
 </tr>
 </thead>
@@ -620,7 +620,7 @@ the disposition of the match.  Each entry is a tuple of the form (<em>action</em
 <tr>
 <td><p><code>"default"</code></p>
 </td>
-<td colspan="2"><p>print the first occurrence of matching
+<td><p>print the first occurrence of matching
 warnings for each location (module +
 line number) where the warning is issued</p>
 </td>
@@ -628,31 +628,31 @@ line number) where the warning is issued</p>
 <tr>
 <td><p><code>"error"</code></p>
 </td>
-<td colspan="2"><p>turn matching warnings into exceptions</p>
+<td><p>turn matching warnings into exceptions</p>
 </td>
 </tr>
 <tr>
 <td><p><code>"ignore"</code></p>
 </td>
-<td colspan="2"><p>never print matching warnings</p>
+<td><p>never print matching warnings</p>
 </td>
 </tr>
 <tr>
 <td><p><code>"always"</code></p>
 </td>
-<td colspan="2"><p>always print matching warnings</p>
+<td><p>always print matching warnings</p>
 </td>
 </tr>
 <tr>
 <td><p><code>"all"</code></p>
 </td>
-<td colspan="2"><p>alias to "always"</p>
+<td><p>alias to “always”</p>
 </td>
 </tr>
 <tr>
 <td><p><code>"module"</code></p>
 </td>
-<td colspan="2"><p>print the first occurrence of matching
+<td><p>print the first occurrence of matching
 warnings for each module where the warning
 is issued (regardless of line number)</p>
 </td>
@@ -660,7 +660,7 @@ is issued (regardless of line number)</p>
 <tr>
 <td><p><code>"once"</code></p>
 </td>
-<td colspan="2"><p>print only the first occurrence of matching
+<td><p>print only the first occurrence of matching
 warnings, regardless of location</p>
 </td>
 </tr>
@@ -688,8 +688,8 @@ match, or <code>0</code> to match all line numbers.</p>
 </ul>
 <p>Since the <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a> class is derived from the built-in <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>
 class, to turn a warning into an error we simply raise <code>category(message)</code>.</p>
-<p>If a warning is reported and doesn't match any registered filter then the
-"default" action is applied (hence its name).</p>
+<p>If a warning is reported and doesn’t match any registered filter then the
+“default” action is applied (hence its name).</p>
 <h3 id="repeated-warning-suppression-criteria">Repeated Warning Suppression Criteria</h3>
 <p>The filters that suppress repeated warnings apply the following criteria to determine if a warning is considered a repeat:</p>
 <ul>
@@ -715,7 +715,7 @@ colons:</p>
 When listing multiple filters on a single line (as for
 :envvar:`PYTHONWARNINGS`), the individual filters are separated by commas and
 the filters listed later take precedence over those listed before them (as
-they're applied left-to-right, and the most recently applied filters take
+they’re applied left-to-right, and the most recently applied filters take
 precedence over earlier ones).</p>
 <p>Commonly used warning filters apply to either all warnings, warnings in a
 particular category, or warnings raised by particular modules or packages.
@@ -873,7 +873,7 @@ entries from the warnings list before each new operation).</p>
 <h2 id="updating-code-for-new-versions-of-dependencies">Updating Code For New Versions of Dependencies</h2>
 <p>Warning categories that are primarily of interest to Python developers (rather
 than end users of applications written in Python) are ignored by default.</p>
-<p>Notably, this "ignored by default" list includes <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>
+<p>Notably, this “ignored by default” list includes <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>
 (for every module except <code>__main__</code>), which means developers should make sure
 to test their code with typically ignored warnings made visible in order to
 receive timely notifications of future breaking API changes (whether in the
@@ -904,7 +904,7 @@ functions written in Python, like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">deprecated_api</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">message</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">warnings</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">warn</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">message</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">DeprecationWarning</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">stacklevel</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>This makes the warning refer to <code>deprecated_api</code>'s caller, rather than to
+<p>This makes the warning refer to <code>deprecated_api</code>’s caller, rather than to
 the source of <code>deprecated_api</code> itself (since the latter would defeat the
 purpose of the warning message).</p>
 <p>The <em>skip_file_prefixes</em> keyword argument can be used to indicate which
@@ -1121,7 +1121,7 @@ thread-safe.</p>
 <p>The <em>record</em> parameter of the context handler also behaves differently
 depending on the value of the flag.  When <em>record</em> is true and the flag is
 false, the context manager works by replacing and then later restoring the
-module's <a class="reference internal" href="warnings.html#py:function:warnings.showwarning"><code class="xref py function docutils literal">showwarning</code></a> function.  That is not concurrent-safe.</p>
+module’s <a class="reference internal" href="warnings.html#py:function:warnings.showwarning"><code class="xref py function docutils literal">showwarning</code></a> function.  That is not concurrent-safe.</p>
 <p>When <em>record</em> is true and the flag is true, the <a class="reference internal" href="warnings.html#py:function:warnings.showwarning"><code class="xref py function docutils literal">showwarning</code></a> function
 is not replaced.  Instead, the recording status is indicated by an internal
 property in the context variable.  In this case, the <a class="reference internal" href="warnings.html#py:function:warnings.showwarning"><code class="xref py function docutils literal">showwarning</code></a>

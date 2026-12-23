@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -513,7 +513,7 @@ performance.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>Added the <em>backend</em> parameter.</p>
 </div>
-<p>The following methods of <a class="reference internal" href="bdb.html#py:class:bdb.Bdb"><code class="xref py class docutils literal">Bdb</code></a> normally don't need to be overridden.</p>
+<p>The following methods of <a class="reference internal" href="bdb.html#py:class:bdb.Bdb"><code class="xref py class docutils literal">Bdb</code></a> normally don’t need to be overridden.</p>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.canonic"><code class="sig-name">canonic(filename)</code></dt>
   <dd><p>Return canonical form of <em>filename</em>.</p>
@@ -614,7 +614,7 @@ Raise a <a class="reference internal" href="bdb.html#py:exception:bdb.BdbQuit"><
 <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch</code></a> method for further tracing in that scope.</p>
 </dd>
 </dl>
-<p>Normally derived classes don't override the following methods, but they may
+<p>Normally derived classes don’t override the following methods, but they may
 if they want to redefine the definition of stopping and breakpoints.</p>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.is_skipped_line"><code class="sig-name">is_skipped_line(module_name)</code></dt>
@@ -635,7 +635,7 @@ breakpoints based on information from <a class="reference internal" href="bdb.ht
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.break_anywhere"><code class="sig-name">break_anywhere(frame)</code></dt>
-  <dd><p>Return <code>True</code> if any breakpoint exists for <em>frame</em>'s filename.</p>
+  <dd><p>Return <code>True</code> if any breakpoint exists for <em>frame</em>’s filename.</p>
 </dd>
 </dl>
 <p>Derived classes should override these methods to gain control over debugger
@@ -697,7 +697,7 @@ reached or when returning from current frame.</p>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.set_trace"><code class="sig-name">set_trace([frame])</code></dt>
   <dd><p>Start debugging from <em>frame</em>.  If <em>frame</em> is not specified, debugging
-starts from caller's frame.</p>
+starts from caller’s frame.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
 <p><a class="reference internal" href="bdb.html#py:function:bdb.set_trace"><code class="xref py function docutils literal">set_trace</code></a> will enter the debugger immediately, rather than
@@ -723,7 +723,7 @@ breakpoints.  These methods return a string containing an error message if
 something went wrong, or <code>None</code> if all is well.</p>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.set_break"><code class="sig-name">set_break(filename, lineno, temporary=False, cond=None, funcname=None)</code></dt>
-  <dd><p>Set a new breakpoint.  If the <em>lineno</em> line doesn't exist for the
+  <dd><p>Set a new breakpoint.  If the <em>lineno</em> line doesn’t exist for the
 <em>filename</em> passed as argument, return an error message.  The <em>filename</em>
 should be in canonical form, as described in the <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.canonic"><code class="xref py method docutils literal">canonic</code></a> method.</p>
 </dd>
@@ -894,7 +894,7 @@ temporary breakpoint should be deleted, is <code>False</code> only when the
 </dl>
 <dl class="py function">
   <dt id="py:function:bdb.set_trace"><code class="sig-name">set_trace()</code></dt>
-  <dd><p>Start debugging with a <a class="reference internal" href="bdb.html#py:class:bdb.Bdb"><code class="xref py class docutils literal">Bdb</code></a> instance from caller's frame.</p>
+  <dd><p>Start debugging with a <a class="reference internal" href="bdb.html#py:class:bdb.Bdb"><code class="xref py class docutils literal">Bdb</code></a> instance from caller’s frame.</p>
 </dd>
 </dl>
 

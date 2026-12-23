@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -388,7 +388,7 @@ instead, unless they want precise control over the OS-level primitives used.</p>
 <p>It defines a <a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a> abstract base class, along with several
 concrete implementations (<a class="reference internal" href="selectors.html#py:class:selectors.KqueueSelector"><code class="xref py class docutils literal">KqueueSelector</code></a>, <a class="reference internal" href="selectors.html#py:class:selectors.EpollSelector"><code class="xref py class docutils literal">EpollSelector</code></a>…),
 that can be used to wait for I/O readiness notification on multiple file
-objects. In the following, "file object" refers to any object with a
+objects. In the following, “file object” refers to any object with a
 <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method, or a raw file descriptor. See <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.</p>
 <p><a class="reference internal" href="selectors.html#py:class:selectors.DefaultSelector"><code class="xref py class docutils literal">DefaultSelector</code></a> is an alias to the most efficient implementation
 available on the current platform: this should be the default choice for most
@@ -493,7 +493,7 @@ could be used to store a per-client session ID.</p>
   <dd><p>A <a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a> is used to wait for I/O event readiness on multiple
 file objects. It supports file stream registration, unregistration, and a
 method to wait for I/O events on those streams, with an optional timeout.
-It's an abstract base class, so cannot be instantiated. Use
+It’s an abstract base class, so cannot be instantiated. Use
 <a class="reference internal" href="selectors.html#py:class:selectors.DefaultSelector"><code class="xref py class docutils literal">DefaultSelector</code></a> instead, or one of <a class="reference internal" href="selectors.html#py:class:selectors.SelectSelector"><code class="xref py class docutils literal">SelectSelector</code></a>,
 <a class="reference internal" href="selectors.html#py:class:selectors.KqueueSelector"><code class="xref py class docutils literal">KqueueSelector</code></a> etc. if you want to specifically use an
 implementation, and your platform supports it.
@@ -524,7 +524,7 @@ method or its <code>fileno()</code> method has an invalid return value).</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:selectors.BaseSelector.modify"><code class="sig-name">modify(fileobj, events, data=None)</code></dt>
-  <dd><p>Change a registered file object's monitored events or attached data.</p>
+  <dd><p>Change a registered file object’s monitored events or attached data.</p>
 <p>This is equivalent to <code>BaseSelector.unregister(fileobj)</code> followed
 by <code>BaseSelector.register(fileobj, events, data)</code>, except that it
 can be implemented more efficiently.</p>
@@ -538,7 +538,7 @@ can be implemented more efficiently.</p>
   <dd><p>Wait until some registered file objects become ready, or the timeout
 expires.</p>
 <p>If <code>timeout &gt; 0</code>, this specifies the maximum wait time, in seconds.
-If <code>timeout &lt;= 0</code>, the call won't block, and will report the currently
+If <code>timeout &lt;= 0</code>, the call won’t block, and will report the currently
 ready file objects.
 If <em>timeout</em> is <code>None</code>, the call will block until a monitored file object
 becomes ready.</p>

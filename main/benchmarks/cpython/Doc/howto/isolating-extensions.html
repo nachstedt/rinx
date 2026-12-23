@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -304,15 +304,15 @@ two cases to think about—users may run interpreters:</p>
 <li><p>in sequence, with several <a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeEx"><code class="xref c function docutils literal">Py_InitializeEx</code></a>/<a class="reference internal" href="../c-api/init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a>
 cycles, and</p>
 </li>
-<li><p>in parallel, managing "sub-interpreters" using
+<li><p>in parallel, managing “sub-interpreters” using
 <a class="reference internal" href="../c-api/init.html#c:function:Py_NewInterpreter"><code class="xref c function docutils literal">Py_NewInterpreter</code></a>/<a class="reference internal" href="../c-api/init.html#c:function:Py_EndInterpreter"><code class="xref c function docutils literal">Py_EndInterpreter</code></a>.</p>
 </li>
 </ul>
 <p>Both cases (and combinations of them) would be most useful when
-embedding Python within a library. Libraries generally shouldn't make
+embedding Python within a library. Libraries generally shouldn’t make
 assumptions about the application that uses them, which include
-assuming a process-wide "main Python interpreter".</p>
-<p>Historically, Python extension modules don't handle this use case well.
+assuming a process-wide “main Python interpreter”.</p>
+<p>Historically, Python extension modules don’t handle this use case well.
 Many extension modules (and even some stdlib modules) use <em>per-process</em>
 global state, because C <code>static</code> variables are extremely easy to use.
 Thus, data that should be specific to an interpreter ends up being shared
@@ -323,7 +323,7 @@ more than one interpreter in the same process.</p>
 authors tend to not keep multiple interpreters in mind when developing,
 and it is currently cumbersome to test the behavior.</p>
 <h3 id="enter-per-module-state">Enter Per-Module State</h3>
-<p>Instead of focusing on per-interpreter state, Python's C API is evolving
+<p>Instead of focusing on per-interpreter state, Python’s C API is evolving
 to better support the more granular <em>per-module</em> state.
 This means that C-level data should be attached to a <em>module object</em>.
 Each interpreter creates its own module object, keeping the data separate.
@@ -331,10 +331,10 @@ For testing the isolation, multiple module objects corresponding to a single
 extension can even be loaded in a single interpreter.</p>
 <p>Per-module state provides an easy way to think about lifetime and
 resource ownership: the extension module will initialize when a
-module object is created, and clean up when it's freed. In this regard,
-a module is just like any other :c:expr:`PyObject *`; there are no "on
-interpreter shutdown" hooks to think—or forget—about.</p>
-<p>Note that there are use cases for different kinds of "globals":
+module object is created, and clean up when it’s freed. In this regard,
+a module is just like any other :c:expr:`PyObject *`; there are no “on
+interpreter shutdown” hooks to think—or forget—about.</p>
+<p>Note that there are use cases for different kinds of “globals”:
 per-process, per-interpreter, per-thread or per-task state.
 With per-module state as the default, these are still possible,
 but you should treat them as exceptional cases:
@@ -387,12 +387,12 @@ binascii.Error: Non-hexadecimal digit found</pre></div>
 <p>This is expected. Notice that pure-Python modules behave the same way:
 it is a part of how Python works.</p>
 <p>The goal is to make extension modules safe at the C level, not to make
-hacks behave intuitively. Mutating <code>sys.modules</code> "manually" counts
+hacks behave intuitively. Mutating <code>sys.modules</code> “manually” counts
 as a hack.</p>
 <h2 id="making-modules-safe-with-multiple-interpreters">Making Modules Safe with Multiple Interpreters</h2>
 <h3 id="managing-global-state">Managing Global State</h3>
 <p>Sometimes, the state associated with a Python module is not specific to that module, but
-to the entire process (or something else "more global" than a module).
+to the entire process (or something else “more global” than a module).
 For example:</p>
 <ul>
 <li><p>The <code>readline</code> module manages <em>the</em> terminal.</p>
@@ -417,13 +417,13 @@ This signals that your module supports multiple interpreters correctly.</p>
 <p>Set <code>PyModuleDef.m_size</code> to a positive number to request that many
 bytes of storage local to the module. Usually, this will be set to the
 size of some module-specific <code>struct</code>, which can store all of the
-module's C-level state. In particular, it is where you should put
+module’s C-level state. In particular, it is where you should put
 pointers to classes (including exceptions, but excluding static types)
-and settings (e.g. <code>csv</code>'s <a href="#" class="broken-link"><code class="xref py data docutils literal">field_size_limit</code></a>)
+and settings (e.g. <code>csv</code>’s <a href="#" class="broken-link"><code class="xref py data docutils literal">field_size_limit</code></a>)
 which the C code needs to function.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Another option is to store state in the module's <code>__dict__</code>,
+<p>Another option is to store state in the module’s <code>__dict__</code>,
 but you must avoid crashing when users modify <code>__dict__</code> from
 Python code. This usually means error- and type-checking at the C level,
 which is easy to get wrong and hard to test sufficiently.</p>
@@ -469,9 +469,9 @@ process. For example:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> ... rest of initialization
 </span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
-<p>If your module's <a class="reference internal" href="../c-api/module.html#c:member:PyModuleDef.m_clear"><code class="xref c member docutils literal">PyModuleDef.m_clear</code></a> function is able to prepare
+<p>If your module’s <a class="reference internal" href="../c-api/module.html#c:member:PyModuleDef.m_clear"><code class="xref c member docutils literal">PyModuleDef.m_clear</code></a> function is able to prepare
 for future re-initialization, it should clear the <code>loaded</code> flag.
-In this case, your module won't support multiple instances existing
+In this case, your module won’t support multiple instances existing
 <em>concurrently</em>, but it will, for example, support being loaded after
 Python runtime shutdown (<a class="reference internal" href="../c-api/init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a>) and re-initialization
 (<a class="reference internal" href="../c-api/init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>).</p>
@@ -494,7 +494,7 @@ the state, you can use <code>PyModule_GetState</code>:</p>
   <p class="admonition-title">Note</p>
 <p><code>PyModule_GetState</code> may return <code>NULL</code> without setting an
 exception if there is no module state, i.e. <code>PyModuleDef.m_size</code> was
-zero. In your own module, you're in control of <code>m_size</code>, so this is
+zero. In your own module, you’re in control of <code>m_size</code>, so this is
 easy to prevent.</p>
 </div>
 <h2 id="heap-types">Heap Types</h2>
@@ -504,7 +504,7 @@ initialized using <code>PyType_Ready()</code>.</p>
 <p>Such types are necessarily shared across the process. Sharing them
 between module objects requires paying attention to any state they own
 or access. To limit the possible issues, static types are immutable at
-the Python level: for example, you can't set <code>str.myattribute = 123</code>.</p>
+the Python level: for example, you can’t set <code>str.myattribute = 123</code>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
 <pre class="directive-error-source">.. impl-detail::
@@ -516,15 +516,15 @@ the Python level: for example, you can't set <code>str.myattribute = 123</code>.
    depends on CPython's current, process-wide GIL.</pre>
 </div>
 <p>Because they are immutable and process-global, static types cannot access
-"their" module state.
+“their” module state.
 If any method of such a type requires access to module state,
 the type must be converted to a <em>heap-allocated type</em>, or <em>heap type</em>
-for short. These correspond more closely to classes created by Python's
+for short. These correspond more closely to classes created by Python’s
 <code>class</code> statement.</p>
 <p>For new modules, using heap types by default is a good rule of thumb.</p>
 <h3 id="changing-static-types-to-heap-types">Changing Static Types to Heap Types</h3>
 <p>Static types can be converted to heap types, but note that
-the heap type API was not designed for "lossless" conversion
+the heap type API was not designed for “lossless” conversion
 from static types—that is, creating a type that works exactly like a given
 static type.
 So, when rewriting the class definition in a new API,
@@ -544,7 +544,7 @@ You can prevent this with the <a class="reference internal" href="../c-api/typeo
 </ul>
 <h3 id="defining-heap-types">Defining Heap Types</h3>
 <p>Heap types can be created by filling a <a href="#" class="broken-link"><code class="xref c struct docutils literal">PyType_Spec</code></a> structure, a
-description or "blueprint" of a class, and calling
+description or “blueprint” of a class, and calling
 <a class="reference internal" href="../c-api/type.html#c:function:PyType_FromModuleAndSpec"><code class="xref c function docutils literal">PyType_FromModuleAndSpec</code></a> to construct a new class object.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -553,11 +553,11 @@ heap types, but <a class="reference internal" href="../c-api/type.html#c:functio
 with the class, allowing access to the module state from methods.</p>
 </div>
 <p>The class should generally be stored in <em>both</em> the module state (for
-safe access from C) and the module's <code>__dict__</code> (for access from
+safe access from C) and the module’s <code>__dict__</code> (for access from
 Python code).</p>
 <h3 id="garbage-collection-protocol">Garbage-Collection Protocol</h3>
 <p>Instances of heap types hold a reference to their type.
-This ensures that the type isn't destroyed before all its instances are,
+This ensures that the type isn’t destroyed before all its instances are,
 but may result in reference cycles that need to be broken by the
 garbage collector.</p>
 <p>To avoid memory leaks, instances of heap types must implement the
@@ -615,7 +615,7 @@ Note that only heap type are expected to visit the type in <code>tp_traverse</co
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_VISIT</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_TYPE</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">self</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></pre></div>
-<p>It is not necessary to handle the type's reference count in
+<p>It is not necessary to handle the type’s reference count in
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> and <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a>.</p>
 <h4 id="defining-tp-dealloc">Defining <code>tp_dealloc</code></h4>
 <p>If your type has a custom <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> function,
@@ -626,7 +626,7 @@ it needs to:</p>
 <li><p>decrement the reference count of the type.</p>
 </li>
 </ul>
-<p>To keep the type valid while <code>tp_free</code> is called, the type's refcount needs
+<p>To keep the type valid while <code>tp_free</code> is called, the type’s refcount needs
 to be decremented <em>after</em> the instance is deallocated. For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">void</span> <span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">my_dealloc</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>
@@ -639,7 +639,7 @@ to be decremented <em>after</em> the instance is deallocated. For example:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>The default <code>tp_dealloc</code> function does this, so
 if your type does <em>not</em> override
-<code>tp_dealloc</code> you don't need to add it.</p>
+<code>tp_dealloc</code> you don’t need to add it.</p>
 <h4 id="not-overriding-tp-free">Not overriding <code>tp_free</code></h4>
 <p>The <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot of a heap type must be set to
 <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a>.
@@ -648,7 +648,7 @@ This is the default; do not override it.</p>
 <p>GC-tracked objects need to be allocated using GC-aware functions.</p>
 <p>If you use <a class="reference internal" href="../c-api/allocation.html#c:macro:PyObject_New"><code class="xref c function docutils literal">PyObject_New</code></a> or <a class="reference internal" href="../c-api/allocation.html#c:macro:PyObject_NewVar"><code class="xref c function docutils literal">PyObject_NewVar</code></a>:</p>
 <ul>
-<li><p>Get and call type's <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot, if possible.
+<li><p>Get and call type’s <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot, if possible.
 That is, replace <code>TYPE *o = PyObject_New(TYPE, typeobj)</code> with:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">TYPE <span class="hl-keyword hl-operator hl-c">*</span>o <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> typeobj<span class="hl-punctuation hl-accessor hl-c">-&gt;</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">tp_alloc</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">typeobj<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
@@ -666,7 +666,7 @@ call <a class="reference internal" href="../c-api/gcsupport.html#c:macro:PyObjec
 <h3 id="module-state-access-from-classes">Module State Access from Classes</h3>
 <p>If you have a type object defined with <a class="reference internal" href="../c-api/type.html#c:function:PyType_FromModuleAndSpec"><code class="xref c function docutils literal">PyType_FromModuleAndSpec</code></a>,
 you can call <a class="reference internal" href="../c-api/type.html#c:function:PyType_GetModule"><code class="xref c function docutils literal">PyType_GetModule</code></a> to get the associated module, and then
-<a class="reference internal" href="../c-api/module.html#c:function:PyModule_GetState"><code class="xref c function docutils literal">PyModule_GetState</code></a> to get the module's state.</p>
+<a class="reference internal" href="../c-api/module.html#c:function:PyModule_GetState"><code class="xref c function docutils literal">PyModule_GetState</code></a> to get the module’s state.</p>
 <p>To save a some tedious error-handling boilerplate code, you can combine
 these two steps with <a class="reference internal" href="../c-api/type.html#c:function:PyType_GetModuleState"><code class="xref c function docutils literal">PyType_GetModuleState</code></a>, resulting in:</p>
 <div class="highlight hl-code"><pre>
@@ -680,7 +680,7 @@ complicated, but is possible thanks to API introduced in Python 3.9.
 To get the state, you need to first get the <em>defining class</em>, and then
 get the module state from it.</p>
 <p>The largest roadblock is getting <em>the class a method was defined in</em>, or
-that method's "defining class" for short. The defining class can have a
+that method’s “defining class” for short. The defining class can have a
 reference to the module it is part of.</p>
 <p>Do not confuse the defining class with <code>Py_TYPE(self)</code>. If the method
 is called on a <em>subclass</em> of your type, <code>Py_TYPE(self)</code> will refer to
@@ -703,8 +703,8 @@ if <code>type(self) == Sub</code>:</p>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
 </div>
 </div>
-<p>For a method to get its "defining class", it must use the
-<a href="../c-api/structures.html#meth_method-meth_fastcall-meth_keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>
+<p>For a method to get its “defining class”, it must use the
+<a href="../c-api/structures.html#meth-method-meth-fastcall-meth-keywords">METH_METHOD | METH_FASTCALL | METH_KEYWORDS</a>
 <a class="reference internal" href="../c-api/structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">calling convention</code></a>
 and the corresponding <a class="reference internal" href="../c-api/structures.html#c:type:PyCMethod"><code class="xref c type docutils literal">PyCMethod</code></a> signature:</p>
 <div class="highlight hl-code"><pre>
@@ -754,7 +754,7 @@ the state of its associated module.</p>
 <p>Slot methods—the fast C equivalents for special methods, such as
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyNumberMethods.nb_add"><code class="xref c member docutils literal">nb_add</code></a> for <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__add__</code></a> or
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> for initialization—have a very simple API that
-doesn't allow passing in the defining class, unlike with <a class="reference internal" href="../c-api/structures.html#c:type:PyCMethod"><code class="xref c type docutils literal">PyCMethod</code></a>.
+doesn’t allow passing in the defining class, unlike with <a class="reference internal" href="../c-api/structures.html#c:type:PyCMethod"><code class="xref c type docutils literal">PyCMethod</code></a>.
 The same goes for getters and setters defined with
 <a class="reference internal" href="../c-api/structures.html#c:type:PyGetSetDef"><code class="xref c type docutils literal">PyGetSetDef</code></a>.</p>
 <p>To access the module state in these cases, use the
@@ -797,7 +797,7 @@ libraries.</p>
 in the future—perhaps, ironically, to allow a proper solution for
 per-class scope).</p>
 <h3 id="lossless-conversion-to-heap-types">Lossless Conversion to Heap Types</h3>
-<p>The heap type API was not designed for "lossless" conversion from static types;
+<p>The heap type API was not designed for “lossless” conversion from static types;
 that is, creating a type that works exactly like a given static type.</p>
 
       

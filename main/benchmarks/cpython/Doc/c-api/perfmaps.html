@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -262,9 +262,9 @@ on generating machine code on the fly.</p>
 <p>Note that holding an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> is not required for these APIs.</p>
 <dl class="c function">
   <dt id="c:function:PyUnstable_PerfMapState_Init"><code class="sig-name">int PyUnstable_PerfMapState_Init(void)</code></dt>
-  <dd><p>Open the <code>/tmp/perf-$pid.map</code> file, unless it's already opened, and create
+  <dd><p>Open the <code>/tmp/perf-$pid.map</code> file, unless it’s already opened, and create
 a lock to ensure thread-safe writes to the file (provided the writes are
-done through <a class="reference internal" href="perfmaps.html#c:function:PyUnstable_WritePerfMapEntry"><code class="xref c function docutils literal">PyUnstable_WritePerfMapEntry</code></a>). Normally, there's no need
+done through <a class="reference internal" href="perfmaps.html#c:function:PyUnstable_WritePerfMapEntry"><code class="xref c function docutils literal">PyUnstable_WritePerfMapEntry</code></a>). Normally, there’s no need
 to call this explicitly; just use <a class="reference internal" href="perfmaps.html#c:function:PyUnstable_WritePerfMapEntry"><code class="xref c function docutils literal">PyUnstable_WritePerfMapEntry</code></a>
 and it will initialize the state on first call.</p>
 <p>Returns <code>0</code> on success, <code>-1</code> on failure to create/open the perf map file,
@@ -288,7 +288,7 @@ same error codes as <a class="reference internal" href="perfmaps.html#c:function
   <dt id="c:function:PyUnstable_PerfMapState_Fini"><code class="sig-name">void PyUnstable_PerfMapState_Fini(void)</code></dt>
   <dd><p>Close the perf map file opened by <a class="reference internal" href="perfmaps.html#c:function:PyUnstable_PerfMapState_Init"><code class="xref c function docutils literal">PyUnstable_PerfMapState_Init</code></a>.
 This is called by the runtime itself during interpreter shut-down. In
-general, there shouldn't be a reason to explicitly call this, except to
+general, there shouldn’t be a reason to explicitly call this, except to
 handle specific scenarios such as forking.</p>
 </dd>
 </dl>

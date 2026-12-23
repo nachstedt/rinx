@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -581,7 +581,7 @@ flag is set to <em>true</em>.  The flag is set to <em>false</em> initially.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
 <p>Removed the <em>loop</em> parameter.</p>
 </div>
-<a id="asyncio_example_sync_event"></a>
+<a id="asyncio-example-sync-event"></a>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">waiter</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">event</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -824,7 +824,7 @@ At that point all of the waiting tasks would unblock simultaneously.</p>
 <p>:keyword:`async with` can be used as an alternative to awaiting on
 <a class="reference internal" href="asyncio-sync.html#py:method:asyncio.Barrier.wait"><code class="xref py method docutils literal">wait</code></a>.</p>
 <p>The barrier can be reused any number of times.</p>
-<a id="asyncio_example_barrier"></a>
+<a id="asyncio-example-barrier"></a>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">example_barrier</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -865,7 +865,7 @@ At that point all of the waiting tasks would unblock simultaneously.</p>
 this function, they are all unblocked simultaneously.</p>
 <p>When a waiting or blocked task in the barrier is cancelled,
 this task exits the barrier which stays in the same state.
-If the state of the barrier is "filling", the number of waiting task
+If the state of the barrier is “filling”, the number of waiting task
 decreases by 1.</p>
 <p>The return value is an integer in the range of 0 to <code>parties-1</code>, different
 for each task. This can be used to select a task to do some special

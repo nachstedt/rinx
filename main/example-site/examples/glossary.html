@@ -93,6 +93,11 @@
             
           </li>
         
+          <li class="toctree-l2">
+            <a href="glossary.html#the-std-spelling">The std Spelling</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -264,6 +269,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -275,6 +285,11 @@
         
           <li class="toctree-l1">
             <a href="dropdown/index.html">Dropdown Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="generated/index.html">Generated documents</a>
             
           </li>
         
@@ -335,21 +350,48 @@ output action, such as rendering HTML.</p>
   <dd><p>The directory containing the <code>conf.py</code> (or <code>rinx.toml</code>)
 file. Multiple terms can share the same definition.</p>
 </dd>
+  <dt id="term-conf.py-file"><code>conf.py</code> <em>file</em></dt>
+  <dd><p>A term may hold inline markup. It is named by its text alone, so
+<a class="reference internal" href="glossary.html#term-conf.py-file"><span class="xref std std-term">conf.py file</span></a> links here.</p>
+</dd>
+  <dt id="term-7-bit-clean">7-bit clean</dt>
+  <dd><p>Every term is listed in the general index. This one is found under
+<em>S</em>, its index key, instead of among the symbols.</p>
+</dd>
+  <dt id="term-CSS">CSS</dt>
+  <dd><p>A term keeps its case, on the page and in <code>objects.inv</code>. A reference
+finds it in any case: <a class="reference internal" href="glossary.html#term-CSS"><span class="xref std std-term">css</span></a>.</p>
+</dd>
+  <dt id="term-Make">Make</dt>
+  <dd><p>The build tool. It is another term than <a class="reference internal" href="glossary.html#term-make"><span class="xref std std-term">make</span></a>, since a reference
+looks for the exact spelling first.</p>
+</dd>
+  <dt id="term-make">make</dt>
+  <dd><p>To build a target with <a class="reference internal" href="glossary.html#term-Make"><span class="xref std std-term">Make</span></a>.</p>
+</dd>
 </dl>
 <h2 id="sorted-glossary">Sorted Glossary</h2>
 <p>Using the <code>:sorted:</code> option, terms are displayed alphabetically regardless
 of the order they appear in the source.</p>
 <dl class="glossary">
-  <dt id="term-python">Python</dt>
+  <dt id="term-Python">Python</dt>
   <dd><p>The programming language in which Sphinx is originally implemented.</p>
 </dd>
-  <dt id="term-restructuredtext">reStructuredText</dt>
+  <dt id="term-reStructuredText">reStructuredText</dt>
   <dd><p>The markup language used as input by Sphinx and Rinx,
 commonly abbreviated as RST.</p>
 </dd>
-  <dt id="term-rust">Rust</dt>
+  <dt id="term-Rust">Rust</dt>
   <dd><p>A systems programming language focused on safety, speed, and
 concurrency. Rinx is implemented in Rust.</p>
+</dd>
+</dl>
+<h2 id="the-std-spelling">The <code>std</code> Spelling</h2>
+<p>The glossary belongs to the <code>std</code> domain, so <code>.. std:glossary::</code> is the
+same directive, as <code>:std:term:</code> is the same role: <a class="reference internal" href="glossary.html#term-toolchain"><span class="xref std std-term">toolchain</span></a>.</p>
+<dl class="glossary">
+  <dt id="term-toolchain">toolchain</dt>
+  <dd><p>The compiler and tools a build runs.</p>
 </dd>
 </dl>
 

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -447,7 +447,7 @@ is operating on it, the result is undefined. For example, using
 <a class="reference internal" href="bisect.html#py:function:bisect.insort_left"><code class="xref py function docutils literal">insort_left</code></a> on the same list from multiple threads
 may result in the list becoming unsorted.</p>
 </div>
-<a id="bisect functions"></a>
+<a id="bisect-functions"></a>
 <p>The following functions are provided:</p>
 <dl class="py function">
   <dt id="py:function:bisect.bisect_left"><code class="sig-name">bisect_left(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
@@ -533,7 +533,7 @@ is dominated by the linear time insertion step.</p>
 <li><p>The search functions are stateless and discard key function results after
 they are used.  Consequently, if the search functions are used in a loop,
 the key function may be called again and again on the same array elements.
-If the key function isn't fast, consider wrapping it with
+If the key function isn’t fast, consider wrapping it with
 <a class="reference internal" href="functools.html#py:function:functools.cache"><code class="xref py function docutils literal">functools.cache</code></a> to avoid duplicate computations.  Alternatively,
 consider searching an array of precomputed keys to locate the insertion
 point (as shown in the examples section below).</p>
@@ -553,7 +553,7 @@ unnecessary calls to the key function during searches.</p>
 </ul>
 </div>
 <h2 id="searching-sorted-lists">Searching Sorted Lists</h2>
-<p>The above <a href="#bisect functions">bisect functions</a> are useful for finding insertion points but
+<p>The above <a href="#bisect-functions">bisect functions</a> are useful for finding insertion points but
 can be tricky or awkward to use for common searching tasks. The following five
 functions show how to transform them into the standard lookups for sorted
 lists:</p>
@@ -596,8 +596,8 @@ lists:</p>
 <a id="bisect-example"></a>
 <p>The <a class="reference internal" href="bisect.html#py:function:bisect.bisect"><code class="xref py function docutils literal">bisect</code></a> function can be useful for numeric table lookups. This
 example uses <a class="reference internal" href="bisect.html#py:function:bisect.bisect"><code class="xref py function docutils literal">bisect</code></a> to look up a letter grade for an exam score (say)
-based on a set of ordered numeric breakpoints: 90 and up is an 'A', 80 to 89 is
-a 'B', and so on:</p>
+based on a set of ordered numeric breakpoints: 90 and up is an ‘A’, 80 to 89 is
+a ‘B’, and so on:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">grade</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">score</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">breakpoints</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">60</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">70</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">80</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">90</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">grades</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">FDCBA<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">bisect</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">breakpoints</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">score</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

@@ -20,7 +20,7 @@
         <ul class="nav-tree">
         
           <li class="toctree-l1">
-            <a href="../whatsnew/index.html">What&#x27;s New in Python</a>
+            <a href="../whatsnew/index.html">What’s New in Python</a>
             
           </li>
         
@@ -347,7 +347,7 @@ This is equivalent to the Python expression <code>key in p</code>.</p>
 <dl class="c function">
   <dt id="c:function:PyDict_SetItem"><code class="sig-name">int PyDict_SetItem(PyObject *p, PyObject *key, PyObject *val)</code></dt>
   <dd><p>Insert <em>val</em> into the dictionary <em>p</em> with a key of <em>key</em>.  <em>key</em> must be
-<a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>; if it isn't, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> will be raised. Return
+<a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>; if it isn’t, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> will be raised. Return
 <code>0</code> on success or <code>-1</code> on failure.  This function <em>does not</em> steal a
 reference to <em>val</em>.</p>
 </dd>
@@ -362,7 +362,7 @@ rather than a :c:expr:`PyObject*`.</p>
 <dl class="c function">
   <dt id="c:function:PyDict_DelItem"><code class="sig-name">int PyDict_DelItem(PyObject *p, PyObject *key)</code></dt>
   <dd><p>Remove the entry in dictionary <em>p</em> with key <em>key</em>. <em>key</em> must be <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>;
-if it isn't, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.
+if it isn’t, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.
 If <em>key</em> is not in the dictionary, <a class="reference internal" href="../library/exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is raised.
 Return <code>0</code> on success or <code>-1</code> on failure.</p>
 </dd>
@@ -416,7 +416,7 @@ reason. It is no longer allowed.</p>
   <dd><p>Variant of <a class="reference internal" href="dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem</code></a> that does not suppress
 exceptions. Return <code>NULL</code> <strong>with</strong> an exception set if an exception
 occurred.  Return <code>NULL</code> <strong>without</strong> an exception set if the key
-wasn't present.</p>
+wasn’t present.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -469,7 +469,7 @@ On failure, returns <code>-1</code>, sets an exception, and sets <code>*result</
 to <code>NULL</code>.</p>
 <p>For clarity: if you have a strong reference to <em>default_value</em> before
 calling this function, then after it returns, you hold a strong reference
-to both <em>default_value</em> and <em>*result</em> (if it's not <code>NULL</code>).
+to both <em>default_value</em> and <em>*result</em> (if it’s not <code>NULL</code>).
 These may refer to the same object: in that case you hold two separate
 references to it.</p>
 <div class="versionadded">
@@ -613,9 +613,9 @@ success or <code>-1</code> if an exception was raised.</p>
 <dl class="c function">
   <dt id="c:function:PyDict_Update"><code class="sig-name">int PyDict_Update(PyObject *a, PyObject *b)</code></dt>
   <dd><p>This is the same as <code>PyDict_Merge(a, b, 1)</code> in C, and is similar to
-<code>a.update(b)</code> in Python except that <a class="reference internal" href="dict.html#c:function:PyDict_Update"><code class="xref c function docutils literal">PyDict_Update</code></a> doesn't fall
+<code>a.update(b)</code> in Python except that <a class="reference internal" href="dict.html#c:function:PyDict_Update"><code class="xref c function docutils literal">PyDict_Update</code></a> doesn’t fall
 back to the iterating over a sequence of key value pairs if the second
-argument has no "keys" attribute.  Return <code>0</code> on success or <code>-1</code> if an
+argument has no “keys” attribute.  Return <code>0</code> on success or <code>-1</code> if an
 exception was raised.</p>
 </dd>
 </dl>
@@ -767,7 +767,7 @@ always succeeds.</p>
 </dd>
 </dl>
 <h2 id="ordered-dictionaries">Ordered Dictionaries</h2>
-<p>Python's C API provides interface for <a class="reference internal" href="../library/collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">collections.OrderedDict</code></a> from C.
+<p>Python’s C API provides interface for <a class="reference internal" href="../library/collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">collections.OrderedDict</code></a> from C.
 Since Python 3.7, dictionaries are ordered by default, so there is usually
 little need for these functions; prefer <code>PyDict*</code> where possible.</p>
 <dl class="c member">
