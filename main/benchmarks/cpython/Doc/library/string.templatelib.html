@@ -452,10 +452,7 @@ This may be easier to understand when tuples are aligned</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">template</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">strings</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span>  <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Ah! We do have <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span>              <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">template</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">values</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span>   <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span>                   <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Camembert<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span>    <span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 </div>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Attributes</pre>
-</div>
+<p class="rubric">Attributes</p>
 <dl class="py attribute">
   <dt id="py:attribute:string.templatelib.Template.strings"><code class="sig-name">strings</code></dt>
   <dd><p class="type">Type: tuple[str, ...]</p><p>A <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> of the static strings in the template.</p>
@@ -512,10 +509,7 @@ values than the <code>strings</code> tuple:</p>
 <code>tuple(i.value for i in template.interpolations)</code>.</p>
 </dd>
 </dl>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Methods</pre>
-</div>
+<p class="rubric">Methods</p>
 <dl class="py method">
   <dt id="py:method:string.templatelib.Template.__new__"><code class="sig-name">__new__(*args: str | Interpolation)</code></dt>
   <dd><p>While literal syntax is the most common way to create a <code class="xref py class docutils literal">Template</code>,
@@ -621,10 +615,7 @@ Interpolation(3.0, '1. + 2.', None, '.2f')
 ...         print(value, expression, conversion, format_spec, sep=' | ')
 ...
 3.0 | 1. + 2. | None | .2f</pre></div>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Attributes</pre>
-</div>
+<p class="rubric">Attributes</p>
 <dl class="py attribute">
   <dt id="py:attribute:string.templatelib.Interpolation.value"><code class="sig-name">value</code></dt>
   <dd><p class="type">Type: object</p><p>The evaluated value of the interpolation.</p>
@@ -688,10 +679,7 @@ including those that do not conform to the <a class="reference internal" href="f
 </div>
 </dd>
 </dl>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Methods</pre>
-</div>
+<p class="rubric">Methods</p>
 <dl class="py method">
   <dt id="py:method:string.templatelib.Interpolation.__new__"><code class="sig-name">__new__(value: object, expression: str, conversion: typing.Literal['a', 'r', 's'] | None = None, format_spec: str = '')</code></dt>
   <dd><p>Create a new <code class="xref py class docutils literal">Interpolation</code> object from component parts.</p>

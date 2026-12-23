@@ -14,8 +14,8 @@
         <h2 class="project-name">rinx</h2>
         
         <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
-        
-        
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
       </div>
       <nav class="sidebar-nav">
         
@@ -104,7 +104,17 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
             
           </li>
         
@@ -141,7 +151,7 @@
       
       <nav class="page-relations">
         <a class="prev" href="syntax.html">&larr; Supported syntax</a>
-        <a class="next" href="entities.html">Entities &rarr;</a>
+        <a class="next" href="features/index.html">Features &rarr;</a>
       </nav>
       
       <a id="compatibility"></a>
@@ -1046,8 +1056,8 @@ discards the directive.</p>
 <td></td>
 </tr>
 <tr>
-<td><p>Admonitions (<code>.. note::</code>, <code>.. warning::</code>, …,
-<code>.. admonition::</code>)</p>
+<td><p><a class="reference internal" href="features/boxes/admonitions.html"><span class="doc">Admonitions</span></a> (<code>.. note::</code>,
+<code>.. warning::</code>, …, <code>.. admonition::</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -1058,7 +1068,7 @@ discards the directive.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. seealso::</code></p>
+<td><p><a class="reference internal" href="features/boxes/seealso.html"><span class="doc">See also</span></a> (<code>.. seealso::</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -1069,8 +1079,8 @@ discards the directive.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. versionadded::</code>, <code>.. versionchanged::</code>,
-<code>.. deprecated::</code></p>
+<td><p><a class="reference internal" href="features/boxes/version_changes.html"><span class="doc">Version changes</span></a>
+(<code>.. versionadded::</code>, <code>.. versionchanged::</code>, <code>.. deprecated::</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
@@ -1248,8 +1258,15 @@ and <code>a b</code>), or whose label leaves nothing for one, is numbered
 </td>
 </tr>
 <tr>
+<td><p><a class="reference internal" href="features/text/rubric.html"><span class="doc">Rubrics</span></a> (<code>.. rubric::</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
 <td><a id="compatibility-topic"></a>
-<p><code>.. topic::</code>, <code>.. sidebar::</code>, <code>.. rubric::</code></p>
+<p><code>.. topic::</code>, <code>.. sidebar::</code></p>
 </td>
 <td><p>❌</p>
 </td>
@@ -1462,50 +1479,30 @@ always available, and its name cannot be used by an entity schema.</p>
 </thead>
 <tbody>
 <tr>
-<td><p><code>.. dropdown::</code> (sphinx-design)</p>
+<td><p><a class="reference internal" href="features/boxes/dropdown.html"><span class="doc">Dropdowns</span></a> (<code>.. dropdown::</code>,
+sphinx-design)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
-<td><ul>
-<li><p>The bundled octicons are newer than sphinx-design’s: <code>commit</code> is
-unknown, 57 newer names are accepted.</p>
-</li>
-<li><p><code>sd_custom_directives</code> and per-directive option defaults are not
-supported.</p>
-</li>
-</ul>
+<td><p>No project-wide defaults for the options.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. grid::</code> / <code>.. grid-item::</code> (sphinx-design)</p>
+<td><p><a class="reference internal" href="features/boxes/grid.html"><span class="doc">Grids</span></a> (<code>.. grid::</code>,
+<code>.. grid-item::</code>, sphinx-design)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
-<td><ul>
-<li><p><code>sd_custom_directives</code> and per-directive option defaults are not
-supported.</p>
-</li>
-<li><p>Breakpoints use Bootstrap’s widths; sphinx-design’s stylesheet is
-not bundled.</p>
-</li>
-</ul>
+<td><p>No project-wide defaults for the options.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. button-link::</code> (sphinx-design)</p>
+<td><p><a class="reference internal" href="features/boxes/button_link.html"><span class="doc">Buttons</span></a> (<code>.. button-link::</code>,
+sphinx-design)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
-<td><ul>
-<li><p>No <code>reference external</code> classes on the link.</p>
-</li>
-<li><p><code>:ref-type:</code> is refused.</p>
-</li>
-<li><p><code>:outline:</code> without <code>:color:</code> warns.</p>
-</li>
-<li><p>A reference inside the label renders as its text.</p>
-</li>
-</ul>
+<td><p><code>:ref-type:</code> is refused.</p>
 </td>
 </tr>
 <tr>
@@ -1737,6 +1734,23 @@ stay sections.</p>
 <li><p>An unknown builder name warns.</p>
 </li>
 <li><p>An empty selected body warns.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-rst-example"></a>
+<p><code>.. rst-example::</code> (sphinx-immaterial), also as
+<code>.. rest-example::</code> (sphinx-toolbox)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Either name takes the options of both, except <code>:tab-width:</code>.</p>
+</li>
+<li><p><code>.. myst-example::</code> is not supported.</p>
+</li>
+<li><p>The other directives and roles of both extensions are not supported.</p>
 </li>
 </ul>
 </td>
@@ -2769,7 +2783,7 @@ than <code>startswith</code>/<code>endswith</code> and <code>filter_func</code> 
       
       <nav class="page-relations">
         <a class="prev" href="syntax.html">&larr; Supported syntax</a>
-        <a class="next" href="entities.html">Entities &rarr;</a>
+        <a class="next" href="features/index.html">Features &rarr;</a>
       </nav>
       
     </main>

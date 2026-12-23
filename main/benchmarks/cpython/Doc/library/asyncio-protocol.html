@@ -465,10 +465,7 @@
       
       <a id="asyncio-transports-protocols"></a>
 <h1 id="transports-and-protocols">Transports and Protocols</h1>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Preface</pre>
-</div>
+<p class="rubric">Preface</p>
 <p>Transports and Protocols are used by the <strong>low-level</strong> event loop
 APIs such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection()</code></a>.  They use
 callback-based programming style and enable high-performance
@@ -477,10 +474,7 @@ implementations of network or IPC protocols (e.g. HTTP).</p>
 libraries and frameworks and never in high-level asyncio
 applications.</p>
 <p>This documentation page covers both <a href="#transports">Transports</a> and <a href="#protocols">Protocols</a>.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Introduction</pre>
-</div>
+<p class="rubric">Introduction</p>
 <p>At the highest level, the transport is concerned with <em>how</em> bytes
 are transmitted, while the protocol determines <em>which</em> bytes to
 transmit (and to some extent when).</p>
@@ -500,10 +494,7 @@ has been received.</p>
 <em>protocol_factory</em> argument used to create a <em>Protocol</em> object
 for an accepted connection, represented by a <em>Transport</em> object.
 Such methods usually return a tuple of <code>(transport, protocol)</code>.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Contents</pre>
-</div>
+<p class="rubric">Contents</p>
 <p>This documentation page contains the following sections:</p>
 <ul>
 <li><p>The <a href="#transports">Transports</a> section documents asyncio <a class="reference internal" href="asyncio-protocol.html#py:class:asyncio.BaseTransport"><code class="xref py class docutils literal">BaseTransport</code></a>,
@@ -926,10 +917,7 @@ processes (unidirectional pipes).</p>
 </dl>
 <h3 id="base-protocol">Base Protocol</h3>
 <p>All asyncio protocols can implement Base Protocol callbacks.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Connection Callbacks</pre>
-</div>
+<p class="rubric">Connection Callbacks</p>
 <p>Connection callbacks are called on all protocols, exactly once per
 a successful connection.  All other protocol callbacks can only be
 called between those two methods.</p>
@@ -949,10 +937,7 @@ The latter means a regular EOF is received, or the connection was
 aborted or closed by this side of the connection.</p>
 </dd>
 </dl>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Flow Control Callbacks</pre>
-</div>
+<p class="rubric">Flow Control Callbacks</p>
 <p>Flow control callbacks can be called by transports to pause or
 resume writing performed by the protocol.</p>
 <p>See the documentation of the <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.set_write_buffer_limits"><code class="xref py method docutils literal">set_write_buffer_limits()</code></a>

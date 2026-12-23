@@ -293,10 +293,7 @@ execute Python code remotely.</p>
 <p>Attaching to a running Python process for remote debugging requires elevated
 privileges on most platforms. The specific requirements and troubleshooting
 steps depend on your operating system:</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Linux</pre>
-</div>
+<p class="rubric">Linux</p>
 <p>The tracer process must have the <code>CAP_SYS_PTRACE</code> capability or equivalent
 privileges. You can only trace processes you own and can signal. Tracing may
 fail if the process is already being traced, or if it is running with
@@ -317,19 +314,13 @@ in trusted environments.</p>
 <blockquote>
 <p><code>sudo -E !!</code></p>
 </blockquote>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: macOS</pre>
-</div>
+<p class="rubric">macOS</p>
 <p>To attach to another process, you typically need to run your debugging tool
 with elevated privileges. This can be done by using <code>sudo</code> or running as
 root.</p>
 <p>Even when attaching to processes you own, macOS may block debugging unless
 the debugger is run with root privileges due to system security restrictions.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Windows</pre>
-</div>
+<p class="rubric">Windows</p>
 <p>To attach to another process, you usually need to run your debugging tool
 with administrative privileges. Start the command prompt or terminal as
 Administrator.</p>
@@ -406,10 +397,7 @@ in the target process.</p>
 </ol>
 <p>The sections below explain how to do this on each supported platform and
 include example code.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Linux (ELF)</pre>
-</div>
+<p class="rubric">Linux (ELF)</p>
 <p>To find the <code>PyRuntime</code> structure on Linux:</p>
 <ol class="arabic period">
 <li><p>Read the process’s memory map (for example, <code>/proc/&lt;pid&gt;/maps</code>) to find
@@ -462,10 +450,7 @@ headers and match the section name. The section header then provides the offset
 where that section exists in the file, which can be used to calculate its
 runtime address when the binary is loaded into memory.</p>
 <p>You can read more about the ELF file format in the <a href="https://en.wikipedia.org/wiki/Executable_and_Linkable_Format">ELF specification</a>.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: macOS (Mach-O)</pre>
-</div>
+<p class="rubric">macOS (Mach-O)</p>
 <p>To find the <code>PyRuntime</code> structure on macOS:</p>
 <ol class="arabic period">
 <li><p>Call <code>task_for_pid()</code> to get the <code>mach_port_t</code> task port for the target
@@ -525,10 +510,7 @@ headers.</p>
 <p>Note that accessing another process’s memory on macOS typically requires
 elevated privileges - either root access or special security entitlements
 granted to the debugging process.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Windows (PE)</pre>
-</div>
+<p class="rubric">Windows (PE)</p>
 <p>To find the <code>PyRuntime</code> structure on Windows:</p>
 <ol class="arabic period">
 <li><p>Use the ToolHelp API to enumerate all modules loaded in the target process.

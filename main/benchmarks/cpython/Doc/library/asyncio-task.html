@@ -661,10 +661,7 @@ in an :keyword:`await` expression.  Many asyncio APIs are designed to
 accept awaitables.</p>
 <p>There are three main types of <em>awaitable</em> objects:
 <strong>coroutines</strong>, <strong>Tasks</strong>, and <strong>Futures</strong>.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Coroutines</pre>
-</div>
+<p class="rubric">Coroutines</p>
 <p>Python coroutines are <em>awaitables</em> and therefore can be awaited from
 other coroutines:</p>
 <div class="highlight hl-code"><pre>
@@ -695,10 +692,7 @@ two closely related concepts:</p>
 </li>
 </ul>
 </div>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Tasks</pre>
-</div>
+<p class="rubric">Tasks</p>
 <p><em>Tasks</em> are used to schedule coroutines <em>concurrently</em>.</p>
 <p>When a coroutine is wrapped into a <em>Task</em> with functions like
 <a class="reference internal" href="asyncio-task.html#py:function:asyncio.create_task"><code class="xref py function docutils literal">asyncio.create_task()</code></a> the coroutine is automatically
@@ -719,10 +713,7 @@ scheduled to run soon:</p>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">task</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Futures</pre>
-</div>
+<p class="rubric">Futures</p>
 <p>A <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> is a special <strong>low-level</strong> awaitable object that
 represents an <strong>eventual result</strong> of an asynchronous operation.</p>
 <p>When a Future object is <em>awaited</em> it means that the coroutine will

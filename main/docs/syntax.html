@@ -14,8 +14,8 @@
         <h2 class="project-name">rinx</h2>
         
         <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
-        
-        
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
       </div>
       <nav class="sidebar-nav">
         
@@ -69,7 +69,17 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
             
           </li>
         
@@ -113,8 +123,8 @@
 <h1 id="supported-syntax">Supported syntax</h1>
 <p>rinx implements the parts of reStructuredText and Sphinx that documentation
 projects use most, and grows from there. This page is an overview;
-<a href="compatibility.html#compatibility">Compatibility status</a> lists every construct with its deviations. The <a href="../example-site/examples/index.html">example site</a> shows each construct
-rendered.</p>
+<a href="compatibility.html#compatibility">Compatibility status</a> lists every construct with its deviations.
+<a href="features/index.html#features">Features</a> shows each construct rendered.</p>
 <p>A construct rinx does not know is never dropped silently. An unknown directive
 is reported as a warning and drawn as a visible error block quoting its source.
 A role rinx does not know is reported and keeps the source it was written as,
@@ -202,7 +212,7 @@ reported as <code>default-role.unknown-role</code>.</p>
 <p>Not yet supported: footnotes and citations, field lists beyond a document’s
 leading <code>:orphan:</code>, <code>.. raw::</code>, <code>.. class::</code>, <code>.. role::</code> with a base
 other than <code>code</code>, <code>sub</code> or <code>sup</code>, <code>.. topic::</code>,
-<code>.. sidebar::</code>, <code>.. rubric::</code> and <code>.. parsed-literal::</code>.</p>
+<code>.. sidebar::</code> and <code>.. parsed-literal::</code>.</p>
 <h2 id="sphinx">Sphinx</h2>
 <p>Supported:</p>
 <ul>
@@ -271,11 +281,9 @@ the same <code>rfc_base_url</code> and shows <em>RFC 2822</em>, with no general 
 and no bold. Its target is a number of at least 1 with an optional <code>#</code>
 section; anything else is reported as <code>rfc-reference.invalid-number</code>.</p>
 </li>
-<li><p>Admonitions, <code>.. seealso::</code>, <code>.. versionadded::</code>,
-<code>.. versionchanged::</code> and <code>.. deprecated::</code>. As in Sphinx, text after
-the <code>::</code> starts the body — <code>.. seealso:: :pep:`634`</code> is a complete
-directive — except for the generic <code>.. admonition::</code>, whose argument is
-its title, and a version change’s version, which is its first word.</p>
+<li><p>Admonitions, <code>.. seealso::</code> and version changes: <a href="features/boxes/index.html#features-boxes">Boxes and buttons</a>.</p>
+</li>
+<li><p><code>.. rubric::</code>, a heading that is no section: <a href="features/text/rubric.html#rubric">Rubrics</a>.</p>
 </li>
 <li><p><code>.. code-block::</code>, <code>.. highlight::</code> and <code>.. literalinclude::</code>, all
 highlighted at build time.</p>
@@ -322,8 +330,9 @@ with the spelling it may have meant.</p>
 <p>These directives come from popular Sphinx extensions and are always
 available. rinx has no <code>extensions =</code> setting.</p>
 <ul>
-<li><p><strong>sphinx-design:</strong> <code>.. dropdown::</code>, <code>.. grid::</code> and
-<code>.. button-link::</code>.</p>
+<li><p><strong>sphinx-design:</strong> <a class="reference internal" href="features/boxes/dropdown.html"><span class="doc">dropdowns</span></a>,
+<a class="reference internal" href="features/boxes/grid.html"><span class="doc">grids</span></a> and
+<a class="reference internal" href="features/boxes/button_link.html"><span class="doc">buttons</span></a>.</p>
 </li>
 <li><p><strong>sphinx-needs:</strong> project-defined entities with <code>needtable</code>,
 <code>needflow</code>, <code>needsequence</code>, <code>needpie</code>, <code>needbar</code>, <code>needimport</code> and
@@ -333,6 +342,22 @@ available. rinx has no <code>extensions =</code> setting.</p>
 <code>diagrams = True</code> on the library.</p>
 </li>
 <li><p><strong>sphinx-simplepdf:</strong> <code>.. if-builder::</code>.</p>
+</li>
+<li><p><strong>sphinx-immaterial:</strong> <code>.. rst-example::</code>, which shows reStructuredText as
+its source and as what it renders to, also under sphinx-toolbox’s name
+<code>.. rest-example::</code>:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> tip<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Written once, shown twice.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Written once, shown twice.</p>
+</div>
+</div>
+</div>
 </li>
 <li><p>Jinja-templated sources, which a Sphinx project gets from a <code>source-read</code>
 hook, with <code>jinja = True</code> on the library.</p>

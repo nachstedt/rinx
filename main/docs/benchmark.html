@@ -14,8 +14,8 @@
         <h2 class="project-name">rinx</h2>
         
         <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
-        
-        
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
       </div>
       <nav class="sidebar-nav">
         
@@ -42,7 +42,17 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
             
           </li>
         
@@ -265,7 +275,7 @@
 <p><code>bazel run //scripts:benchmark_entities</code> builds a real sphinx-needs project — <strong>useblocks’ own `sphinx-needs demo &lt;https://github.com/useblocks/sphinx-needs-demo&gt;`__</strong>, pinned at tag <code>v0.1.5</code> — against rinx’s entity model, and reports everything the pipeline did not understand.</p>
 <p>It is deliberately <em>not</em> a throughput measurement. 39 documents will not stress the pipeline the way CPython’s 500-odd do. What it produces is a triage list: every line is either a bug in the conversion or a genuine gap in the entity model.</p>
 <h2 id="why-this-corpus">Why this corpus</h2>
-<p>The entity feature exists mostly to replace sphinx-needs, and until this benchmark existed it was exercised only by <code>examples/entities/</code> — a schema we wrote ourselves against documents we wrote ourselves, which cannot tell us what a real sphinx-needs project writes.</p>
+<p>The entity feature exists mostly to replace sphinx-needs, and until this benchmark existed it was exercised only by <code>docs/entities/</code> — a schema we wrote ourselves against documents we wrote ourselves, which cannot tell us what a real sphinx-needs project writes.</p>
 <p>Three public corpora were considered:</p>
 <table class="list-table">
 <thead>

@@ -830,20 +830,14 @@ time.</p>
 signal handler, the sleep is restarted with a recomputed timeout.</p>
 <p>The suspension time may be longer than requested by an arbitrary amount,
 because of the scheduling of other activity in the system.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Windows implementation</pre>
-</div>
+<p class="rubric">Windows implementation</p>
 <p>On Windows, if <em>secs</em> is zero, the thread relinquishes the remainder of its
 time slice to any other thread that is ready to run. If there are no other
 threads ready to run, the function returns immediately, and the thread
 continues execution.  On Windows 10 and newer the implementation uses
 a <a href="https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-createwaitabletimerexw">high-resolution timer</a>
 which provides resolution of 100 nanoseconds. If <em>secs</em> is zero, <code>Sleep(0)</code> is used.</p>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Unix implementation</pre>
-</div>
+<p class="rubric">Unix implementation</p>
 <ul>
 <li><p>Use <code>clock_nanosleep()</code> if available (resolution: 1 nanosecond);</p>
 </li>
@@ -1736,10 +1730,7 @@ inverse of <a class="reference internal" href="time.html#py:function:time.gmtime
 </dd>
 </dl>
 </div>
-<div class="directive-error">
-<p class="directive-error-message">unknown directive type 'rubric'</p>
-<pre class="directive-error-source">.. rubric:: Footnotes</pre>
-</div>
+<p class="rubric">Footnotes</p>
 
       
       <nav class="page-relations">

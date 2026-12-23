@@ -336,7 +336,8 @@ tbody.modindex-group:has(.modindex-toggle:not(:checked)) tr.modindex-submodule {
   font-weight: 500;
 }
 
-.document > .page-relations:first-child {
+/* Not `:first-child`: the version switcher puts its banner above them. */
+.document > .page-relations:not(:last-child) {
   margin-bottom: 1.5rem;
 }
 
@@ -365,6 +366,8 @@ tbody.modindex-group:has(.modindex-toggle:not(:checked)) tr.modindex-submodule {
 
 .document {
   flex: 1;
+  /* A flex item is otherwise at least as wide as its longest code line. */
+  min-width: 0;
   max-width: 64rem;
   padding: 4rem 5rem;
   margin: 0 auto;
@@ -397,20 +400,39 @@ tbody.modindex-group:has(.modindex-toggle:not(:checked)) tr.modindex-submodule {
   margin-bottom: 1rem;
 }
 
+/* `.. rubric::`: a heading that is no section. */
+.document p.rubric {
+  margin: 1.75rem 0 0.75rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-header);
+}
+
+/* No larger than the title of the box it stands in. */
+.document .admonition > p.rubric {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+}
+
+.document .sd-summary-content > p.rubric:first-child { margin-top: 0; }
+
 .document p {
   margin-bottom: 1.25rem;
   color: #334155;
   font-size: 1.05rem;
 }
 
-.document a {
+/* A button brings a colour and a border of its own. `:where()` keeps the
+   exclusion from outranking the other rules for links. */
+.document a:where(:not(.sd-btn)) {
   color: var(--primary);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s;
 }
 
-.document a:hover {
+.document a:where(:not(.sd-btn)):hover {
   border-bottom-color: var(--primary);
 }
 
@@ -767,17 +789,18 @@ font-style: italic;
   margin: 0 0 0.75rem 0;
   font-weight: 700;
   font-size: 1.1rem;
-  display: flex;
-  align-items: center;
   color: var(--text-header);
 }
 
 .admonition.note { border-left-color: #3b82f6; background: #eff6ff; }
 .admonition.warning { border-left-color: #eab308; background: #fefce8; }
-.admonition.danger { border-left-color: #ef4444; background: #fef2f2; }
-.admonition.tip { border-left-color: #22c55e; background: #f0fdf4; }
+.admonition.danger,
+.admonition.error { border-left-color: #ef4444; background: #fef2f2; }
+.admonition.tip,
+.admonition.hint { border-left-color: #22c55e; background: #f0fdf4; }
 .admonition.important { border-left-color: #a855f7; background: #faf5ff; }
-.admonition.caution { border-left-color: #f97316; background: #fff7ed; }
+.admonition.caution,
+.admonition.attention { border-left-color: #f97316; background: #fff7ed; }
 .admonition.seealso { border-left-color: #06b6d4; background: #ecfeff; }
 
 details.admonition summary {
@@ -810,6 +833,47 @@ details.admonition[open] summary {
   margin-bottom: 1rem;
 }
 
+/* ── Examples (`.. rst-example::`) ─────────────────────────────────── */
+
+/* One frame around both halves: the source above, what it renders to below.
+   The class names are sphinx-immaterial's. */
+.document .results {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.document .results > div[class^="highlight-"],
+.document .results > div[class^="highlight-"] > .highlight.hl-code {
+  margin-bottom: 0;
+}
+
+.document .results > div[class^="highlight-"] > .highlight.hl-code {
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  box-shadow: none;
+}
+
+/* Below a caption the code no longer reaches the frame's upper corners. */
+.document .results > div[class^="highlight-"] > .code-block-caption + .highlight.hl-code {
+  border-radius: 0;
+}
+
+.document .results > .results-prefix {
+  padding: 0.75rem 1.25rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* A flow root, so a floated figure in the result stays inside the frame. */
+.document .results > .result {
+  display: flow-root;
+  padding: 1rem 1.25rem;
+}
+
+.document .results > .result > :first-child { margin-top: 0; }
+.document .results > .result > :last-child { margin-bottom: 0; }
+
 /* ── Dropdowns (sphinx-design's `.. dropdown::`) ────────────────────── */
 
 /* The class names below are sphinx-design's, so a page written for that
@@ -840,6 +904,8 @@ details.admonition[open] summary {
 .sd-dropdown > .sd-summary-title::-webkit-details-marker { display: none; }
 
 .sd-summary-text { flex: 1 1 auto; }
+
+.sd-octicon { fill: currentColor; }
 
 .sd-summary-icon,
 .sd-summary-state-marker {
@@ -1475,9 +1541,10 @@ figure.align-center {
 
 /* ── Version-Change Directives ─────────────────────────────────────── */
 
+/* `div`, since the title inside a deprecation carries the class as well. */
 .versionadded,
 .versionchanged,
-.deprecated {
+div.deprecated {
   margin: 1.5rem 0;
   padding: 0.75rem 1rem;
   border-radius: var(--radius);
@@ -1497,7 +1564,7 @@ figure.align-center {
   color: #1e3a8a;
 }
 
-.deprecated {
+div.deprecated {
   background: #fefce8;
   border-color: #eab308;
   color: #713f12;

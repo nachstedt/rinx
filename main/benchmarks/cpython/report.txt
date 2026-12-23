@@ -7,7 +7,6 @@ audit-event: 221
 sectionauthor: 194
 opcode: 127
 moduleauthor: 121
-rubric: 116
 deprecated-removed: 100
 envvar: 87
 corresponding-type-slot: 82
@@ -95,7 +94,7 @@ Toctree Options Exercised Summary:
 Parser Diagnostics Summary:
 ---------------------------
 interpreted.unsupported-role: 3663
-directive.unknown: 1880
+directive.unknown: 1764
 interpreted.unknown-role: 354
 c-decl.unparsed: 108
 option.malformed-spec: 63
@@ -108,7 +107,7 @@ default-role.unknown-role: 1
 
 Language Server Warnings Summary:
 ---------------------------------
-directive.unknown: 1851
+directive.unknown: 1735
 link.type-mismatch: 220
 c-decl.unparsed: 108
 option.malformed-spec: 63

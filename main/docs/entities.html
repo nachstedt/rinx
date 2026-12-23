@@ -14,8 +14,8 @@
         <h2 class="project-name">rinx</h2>
         
         <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
-        
-        
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
       </div>
       <nav class="sidebar-nav">
         
@@ -38,6 +38,11 @@
         
           <li class="toctree-l1">
             <a href="compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
             
           </li>
         
@@ -144,6 +149,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="intersphinx.html">Linking between documentation sites</a>
             
           </li>
@@ -175,8 +185,8 @@
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="compatibility.html">&larr; Compatibility status</a>
-        <a class="next" href="intersphinx.html">Linking between documentation sites &rarr;</a>
+        <a class="prev" href="features/problems/ignored_roles/index.html">&larr; Ignored Roles</a>
+        <a class="next" href="entities/index.html">Entities &rarr;</a>
       </nav>
       
       <h1 id="entities">Entities</h1>
@@ -190,7 +200,7 @@ treats the result as a first-class construct: parsed, validated, indexed
 project-wide, cross-referenceable, and rendered.</p>
 <p>Sphinx-needs, in this model, is <em>a schema</em>, not a feature.</p>
 <p>There is a worked schema and a set of documents using it under
-<code>examples/entities/</code>; every example in this guide is taken from there, so the
+<code>docs/entities/</code>; every example in this guide is taken from there, so the
 two cannot drift apart.</p>
 <h2 id="the-four-kinds-of-declaration">The four kinds of declaration</h2>
 <p>An entity type declares four different kinds of thing, and knowing which to
@@ -595,7 +605,7 @@ type: a project that declares a new <code>.. req::</code> needs no CSS of its ow
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_site</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">entity_templates</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//examples/entities:entity_audit_event.html<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">entity_templates</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//docs/entities:entity_audit_event.html<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </div>
 <p>The split is ADR-001’s rule — a sandboxed build relocates files, so a path in
@@ -694,7 +704,7 @@ use it, <em>and</em> on the site that assembles them.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_site</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">site<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">entity_schema</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//examples/entities:entities.toml<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">entity_schema</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//docs/entities:entities.toml<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">deps</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">:docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </div>
@@ -743,7 +753,7 @@ checked in. After changing them:</p>
 <span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">cargo</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> run<span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell"> -</span>p</span> rinx<span class="hl-keyword hl-operator hl-end-of-options hl-shell"> --</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> entity_json_schema <span class="hl-keyword hl-operator hl-assignment hl-redirection hl-shell">&gt;</span> schemas/entities.schema.json</span></span></pre></div>
 </div>
 <p>A test regenerates and compares, so a stale file fails the build; another
-validates <code>examples/entities/entities.toml</code> against it, so the schema, the
+validates <code>docs/entities/entities.toml</code> against it, so the schema, the
 example and the loader cannot drift apart.</p>
 <h2 id="listing-entities">Listing entities</h2>
 <p><em>(Why it is built this way: ``docs/decisions/011-entity-listing.md``.)</em></p>
@@ -1309,7 +1319,7 @@ alone never reads the index.</p>
 <p><strong>A chart needs no ``diagrams = True``.</strong> It is the one picture here that is not
 compiled: its SVG is drawn while the page is rendered, so it creates no build
 action, writes no <code>.puml</code>, and starts no JVM. Keep charts in an ordinary
-library — <code>examples/entities/charts.rst</code> does, beside the tables rather than in
+library — <code>docs/entities/charts.rst</code> does, beside the tables rather than in
 <code>diagram_docs</code>.</p>
 <p>Three things are reported rather than passed over:</p>
 <ul>
@@ -1612,7 +1622,7 @@ with DejaVu fonts the build brings, so neither a Graphviz <code>dot</code> nor a
 need to be installed, and a diagram looks the same on every machine. See
 <code>docs/decisions/012-entity-diagrams.md</code>.</p>
 <h2 id="migrating-from-sphinx-needs">Migrating from sphinx-needs</h2>
-<p><code>examples/entities/entities.toml</code> reproduces the built-in vocabulary — <code>req</code>,
+<p><code>docs/entities/entities.toml</code> reproduces the built-in vocabulary — <code>req</code>,
 <code>spec</code>, <code>impl</code>, <code>test</code>, their statuses and tags, <code>links</code> and its back-link, and
 the <code>:need:</code> role — closely enough that documents using those constructs work
 unchanged.</p>
@@ -2170,8 +2180,8 @@ once.</p>
 
       
       <nav class="page-relations">
-        <a class="prev" href="compatibility.html">&larr; Compatibility status</a>
-        <a class="next" href="intersphinx.html">Linking between documentation sites &rarr;</a>
+        <a class="prev" href="features/problems/ignored_roles/index.html">&larr; Ignored Roles</a>
+        <a class="next" href="entities/index.html">Entities &rarr;</a>
       </nav>
       
     </main>
