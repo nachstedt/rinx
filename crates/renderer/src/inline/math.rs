@@ -13,7 +13,6 @@ use rinx_index::{EquationLocation, ProjectIndex};
 
 use crate::math::{MathError, MathRenderer};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
-use rinx_ast::equation_anchor_id;
 use rinx_index::relative_doc_href;
 
 /// Renders a `:math:` role.
@@ -59,14 +58,9 @@ pub(super) fn render_equation_reference(
 ) {
     let target_name = rinx_ast::TargetName::new(label);
     if let Some(location) = index.equations.get(&target_name) {
-        write_equation_link(html, &target_name, location, doc_path);
+        write_equation_link(html, location, doc_path);
     } else {
-        let id = equation_anchor_id(&target_name);
-        let anchor = html_escape::encode_double_quoted_attribute(&id);
-        let _ = write!(
-            html,
-            "<a href=\"#{anchor}\" class=\"broken-link\"><span class=\"eqno\">(?)</span></a>"
-        );
+        html.push_str("<a href=\"#\" class=\"broken-link\"><span class=\"eqno\">(?)</span></a>");
         broken_links.push(BrokenLink {
             kind: BrokenLinkKind::EquationReference
                 .unless_contested(index.ambiguous_definitions.equations.get(&target_name)),
@@ -95,24 +89,24 @@ pub(super) fn equation_reference_target(
     ReferenceTarget::in_document(
         format!("({})", location.number),
         &location.doc_path,
-        Some(equation_anchor_id(label)),
+        Some(location.anchor.clone()),
     )
     .defined_as(rinx_index::DefinitionKey::Equation(label.clone()))
 }
 
-/// Writes a link to the equation labeled `label`, showing its number — what
-/// every reference that resolved to an equation renders as.
-pub(super) fn write_equation_link(
-    html: &mut String,
-    label: &rinx_ast::TargetName,
-    location: &EquationLocation,
-    doc_path: &str,
-) {
-    let href = format!(
+/// The href a page at `doc_path` links the equation at `location` by.
+pub(super) fn equation_href(location: &EquationLocation, doc_path: &str) -> String {
+    format!(
         "{}#{}",
         relative_doc_href(&location.doc_path, doc_path),
-        equation_anchor_id(label)
-    );
+        location.anchor
+    )
+}
+
+/// Writes a link to the equation at `location`, showing its number — what
+/// every reference that resolved to an equation renders as.
+pub(super) fn write_equation_link(html: &mut String, location: &EquationLocation, doc_path: &str) {
+    let href = equation_href(location, doc_path);
     let href_attr = html_escape::encode_double_quoted_attribute(&href);
     let _ = write!(
         html,
@@ -132,7 +126,7 @@ mod tests {
         let mut index = ProjectIndex::default();
         index.equations.insert(
             rinx_ast::TargetName::new(label),
-            EquationLocation::new(doc_path, number),
+            EquationLocation::new(doc_path, number, format!("equation-{label}")),
         );
         index
     }
@@ -191,6 +185,30 @@ mod tests {
              <span class=\"eqno\">(3)</span></a>"
         );
         assert!(broken.is_empty());
+    }
+
+    #[test]
+    fn test_an_equation_is_linked_by_the_anchor_the_index_records() {
+        // Given — an anchor that does not follow from the label
+        let mut index = ProjectIndex::default();
+        index.equations.insert(
+            rinx_ast::TargetName::new("a b"),
+            EquationLocation::new("math.rst", 2, "equation-0"),
+        );
+
+        // When
+        let target = equation_target(&index, "a b").unwrap();
+        let href = equation_href(&index.equations[&rinx_ast::TargetName::new("a b")], "x.rst");
+
+        // Then
+        assert_eq!(
+            target.destination,
+            crate::Destination::Document {
+                doc_path: "math.rst".to_string(),
+                anchor: Some("equation-0".to_string()),
+            }
+        );
+        assert_eq!(href, "math.html#equation-0");
     }
 
     #[test]

@@ -651,3 +651,29 @@ fn test_e2e_an_entity_in_the_justification_of_its_own_update_is_shown_once_in_th
     // show it again
     assert_eq!(pages[0].html.matches("Because:").count(), 2);
 }
+
+#[test]
+fn test_e2e_the_permalink_of_a_copied_equation_leads_to_the_original() {
+    // Given
+    let updates = updates_with(".. math:: y\n   :label: copied");
+
+    // When
+    let pages = render_site(
+        &[("reqs.rst", REQS), ("specs/updates.rst", &updates)],
+        &SiteConfig::default(),
+        true,
+    );
+
+    // Then — the copy carries no id of its own
+    let permalink = |href: &str| format!("<a class=\"headerlink\" href=\"{href}\"");
+    let shown = copy(&pages[0].html);
+    assert!(
+        shown.contains(&permalink("specs/updates.html#equation-copied")),
+        "{shown}"
+    );
+    let written = original(&pages[1].html);
+    assert!(
+        written.contains(&permalink("#equation-copied")),
+        "{written}"
+    );
+}

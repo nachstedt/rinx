@@ -345,7 +345,7 @@ mod tests {
             .insert(term.clone(), TermLocation::new("page.rst", "term-foo"));
         index.equations.insert(
             label.clone(),
-            EquationLocation::new("page.rst".to_string(), 1),
+            EquationLocation::new("page.rst", 1, "equation-eq1"),
         );
         index.insert_domain_object(module, "pkg", "page.rst");
         let duplicates = [

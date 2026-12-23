@@ -16,6 +16,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use unicode_normalization::UnicodeNormalization;
 
+use crate::target_name::TargetName;
 use crate::term_name::TermName;
 
 /// Characters docutils replaces with a two-letter ASCII expansion before
@@ -226,9 +227,9 @@ pub struct AnchorIdAllocator {
     used: BTreeSet<String>,
     /// Per-prefix counters, mirroring docutils' `document.id_counter`.
     counters: BTreeMap<String, usize>,
-    /// How many numbered ids glossary terms were given, Sphinx's
-    /// `new_serialno('term')`: counted apart from docutils' and from 0.
-    numbered_terms: usize,
+    /// How many numbered ids the definitions of each prefix (`term`) were
+    /// given, Sphinx's `new_serialno`: counted apart from docutils' and from 0.
+    serial_numbers: BTreeMap<&'static str, usize>,
 }
 
 impl AnchorIdAllocator {
@@ -273,12 +274,28 @@ impl AnchorIdAllocator {
     /// whose id is taken, get `term-0`, `term-1`, ….
     pub(crate) fn allocate_term(&mut self, name: &TermName) -> String {
         let slug = sphinx_slug(&format!("term-{}", name.as_str()));
-        if slug != "term" && self.used.insert(slug.clone()) {
+        self.allocate_definition("term", slug)
+    }
+
+    /// The id for the next equation, labelled `label`: docutils' `make_id` of
+    /// `equation-<label>`, as in Sphinx. A label that leaves nothing usable,
+    /// and one whose id is taken, get `equation-0`, `equation-1`, …, where
+    /// Sphinx writes one id twice.
+    pub(crate) fn allocate_equation(&mut self, label: &TargetName) -> String {
+        let slug = section_slug(&format!("equation-{}", label.as_str()));
+        self.allocate_definition("equation", slug)
+    }
+
+    /// `slug`, an id beginning with `prefix`, unless it is taken or `prefix`
+    /// is all of it: then the next free `<prefix>-<n>`, counting from 0.
+    fn allocate_definition(&mut self, prefix: &'static str, slug: String) -> String {
+        if slug != prefix && self.used.insert(slug.clone()) {
             return slug;
         }
+        let number = self.serial_numbers.entry(prefix).or_default();
         loop {
-            let candidate = format!("term-{}", self.numbered_terms);
-            self.numbered_terms += 1;
+            let candidate = format!("{prefix}-{number}");
+            *number += 1;
             if self.used.insert(candidate.clone()) {
                 return candidate;
             }
@@ -632,5 +649,37 @@ mod tests {
         assert_eq!(allocator.allocate_target("inline-spot"), "inline-spot-1");
         assert_eq!(allocator.allocate_target("\u{6587}"), "target-1");
         assert_eq!(allocator.allocate_target("\u{5b57}"), "target-2");
+    }
+
+    #[test]
+    fn test_allocate_equation_spells_a_label_as_sphinx_does() {
+        for (label, id) in [
+            ("euler", "equation-euler"),
+            ("my eq", "equation-my-eq"),
+            ("eq:mass_energy", "equation-eq-mass-energy"),
+            ("1.2", "equation-1-2"),
+        ] {
+            // Given
+            let mut allocator = AnchorIdAllocator::new();
+
+            // When / Then
+            assert_eq!(allocator.allocate_equation(&TargetName::new(label)), id);
+        }
+    }
+
+    #[test]
+    fn test_allocate_definition_numbers_each_prefix_from_zero() {
+        // Given
+        let mut allocator = AnchorIdAllocator::new();
+        let mut allocate =
+            |prefix, slug: &str| allocator.allocate_definition(prefix, slug.to_string());
+
+        // When / Then — a taken id, and one that is the prefix alone
+        assert_eq!(allocate("term", "term-c"), "term-c");
+        assert_eq!(allocate("term", "term-c"), "term-0");
+        assert_eq!(allocate("equation", "equation"), "equation-0");
+        assert_eq!(allocate("equation", "equation-1"), "equation-1");
+        assert_eq!(allocate("equation", "equation"), "equation-2");
+        assert_eq!(allocate("term", "term"), "term-1");
     }
 }

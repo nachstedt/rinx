@@ -71,7 +71,10 @@ still shows what its author wrote instead of dropping the content.
 directives* per document, and letting both count would put two disagreeing sets
 of numbers on one page. `convert_with_local_state` is called instead, and
 `rinx_analyzer`'s `number_equations` assigns the numbers, storing them
-in `ProjectIndex::equations` so a cross-document `:eq:` can read them.
+in `ProjectIndex::equations` so a cross-document `:eq:` can read them. The
+equation's `id` is stored beside the number: it depends on the page's other
+equations (`a_b` and `a b` ask for one id), so a link cannot derive it from the
+label.
 
 One visible edge follows from converting each block independently: under
 `:nowrap:`, a self-numbering environment such as `align` restarts its own count

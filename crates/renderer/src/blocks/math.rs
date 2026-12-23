@@ -14,7 +14,7 @@
 use std::fmt::Write as _;
 
 use math_core::MathDisplay;
-use rinx_ast::{Span, TargetName, equation_anchor_id};
+use rinx_ast::{Span, TargetName};
 
 use crate::RenderCtx;
 use crate::math::MathError;
@@ -49,14 +49,13 @@ fn assemble_latex(parts: &[String]) -> String {
 }
 
 /// Renders the `<span class="eqno">` an equation's number lives in, with the
-/// permalink anchor beside it.
-fn render_equation_number(html: &mut String, label: &TargetName, number: usize) {
-    let id = equation_anchor_id(label);
-    let anchor = html_escape::encode_double_quoted_attribute(&id);
+/// permalink to `href` beside it.
+fn render_equation_number(html: &mut String, number: usize, href: &str) {
+    let href = html_escape::encode_double_quoted_attribute(href);
     let _ = write!(
         html,
         "<span class=\"eqno\">({number})\
-         <a class=\"headerlink\" href=\"#{anchor}\" title=\"Permalink to this equation\">¶</a>\
+         <a class=\"headerlink\" href=\"{href}\" title=\"Permalink to this equation\">¶</a>\
          </span>"
     );
 }
@@ -86,11 +85,10 @@ pub(super) fn render_math(
     // for a labeled, non-`:nowrap:` block. Reading the number back out of the
     // index rather than recomputing it here keeps one source of truth: the
     // same lookup an `:eq:` in another document performs.
-    let number = label
+    let location = label
         .filter(|_| !nowrap)
         .and_then(|name| ctx.index.equations.get(name))
-        .filter(|location| location.doc_path == ctx.original_doc_path)
-        .map(|location| location.number);
+        .filter(|location| location.doc_path == ctx.original_doc_path);
 
     let mut class_names = String::from("math notranslate nohighlight");
     for class in classes {
@@ -102,17 +100,19 @@ pub(super) fn render_math(
     }
 
     let _ = write!(html, "<div class=\"{class_names}\"");
-    if let Some(name) = label.filter(|_| !nowrap) {
-        let id = equation_anchor_id(name);
-        if ctx.claim_anchor_id(&id) {
-            let anchor = html_escape::encode_double_quoted_attribute(&id);
-            let _ = write!(html, " id=\"{anchor}\"");
-        }
+    if let Some(id) = label
+        .filter(|_| !nowrap)
+        .and_then(|name| ctx.claim_equation_id(name))
+    {
+        let id_attr = html_escape::encode_double_quoted_attribute(id);
+        let _ = write!(html, " id=\"{id_attr}\"");
     }
     let _ = writeln!(html, ">");
 
-    if let (Some(name), Some(number)) = (label, number) {
-        render_equation_number(html, name, number);
+    if let Some(location) = location {
+        // A copy on another page carries no id, so it links the original.
+        let href = ctx.page_uri(&format!("#{}", location.anchor)).into_owned();
+        render_equation_number(html, location.number, &href);
     }
 
     match ctx.math.to_html(&latex, MathDisplay::Block) {
@@ -202,7 +202,7 @@ mod tests {
         let mut html = String::new();
 
         // When
-        render_equation_number(&mut html, &TargetName::new("euler"), 3);
+        render_equation_number(&mut html, 3, "#equation-euler");
 
         // Then
         assert!(html.contains("<span class=\"eqno\">(3)"), "{html}");
@@ -229,7 +229,7 @@ mod render_tests {
         let mut index = ProjectIndex::default();
         index.equations.insert(
             TargetName::new(label),
-            EquationLocation::new(doc_path, number),
+            EquationLocation::new(doc_path, number, format!("equation-{label}")),
         );
         index
     }

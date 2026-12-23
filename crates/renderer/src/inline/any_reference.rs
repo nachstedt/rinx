@@ -17,7 +17,7 @@ use super::domain_object_reference::{
     domain_object_href, domain_object_reference_target, module_title_attribute,
 };
 use super::external_link::write_external_link;
-use super::math::{equation_reference_target, write_equation_link};
+use super::math::{equation_href, equation_reference_target, write_equation_link};
 use super::reference::{
     label_href, label_link_text, label_reference_target, special_page_target,
     write_special_page_link,
@@ -25,7 +25,6 @@ use super::reference::{
 use super::term_reference::{term_href, term_reference_target};
 use crate::resolution::{AnyHit, AnyResolution, AnyResolver, unresolved_kind};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
-use rinx_ast::equation_anchor_id;
 
 /// An `:any:` as the author wrote it.
 #[derive(Debug, Clone, Copy)]
@@ -222,11 +221,7 @@ fn hit_href(hit: &AnyHit<'_>, index: &ProjectIndex, doc_path: &str) -> String {
         AnyHit::Document {
             doc_path: target_doc,
         } => relative_doc_href(target_doc, doc_path),
-        AnyHit::Equation { label, location } => format!(
-            "{}#{}",
-            relative_doc_href(&location.doc_path, doc_path),
-            equation_anchor_id(label)
-        ),
+        AnyHit::Equation { location, .. } => equation_href(location, doc_path),
         AnyHit::SpecialPage { page } => crate::css_relative_path(doc_path, page.path),
         AnyHit::DomainObject {
             object_type,
@@ -248,8 +243,8 @@ fn write_hit(
     let shown = title.unwrap_or(target);
     let inner = match hit {
         // An equation shows its number whatever was written, as `:eq:` does.
-        AnyHit::Equation { label, location } => {
-            write_equation_link(html, label, location, doc_path);
+        AnyHit::Equation { location, .. } => {
+            write_equation_link(html, location, doc_path);
             return;
         }
         AnyHit::Label { name, .. } => {
@@ -484,7 +479,7 @@ mod tests {
         let mut index = ProjectIndex::default();
         index.equations.insert(
             TargetName::new("euler"),
-            EquationLocation::new("math.rst", 2),
+            EquationLocation::new("math.rst", 2, "equation-euler"),
         );
         let written = AnyRef {
             title: Some("Euler"),

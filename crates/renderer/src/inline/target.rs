@@ -413,7 +413,7 @@ mod tests {
         let mut index = ProjectIndex::default();
         index.equations.insert(
             TargetName::new("euler"),
-            EquationLocation::new("math.rst", 3),
+            EquationLocation::new("math.rst", 3, "equation-euler"),
         );
         let reference = rinx_ast::InlineNode::EquationReference {
             label: "euler".to_string(),

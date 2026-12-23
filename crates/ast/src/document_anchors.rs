@@ -13,17 +13,18 @@
 //! (`index-0`) come first: a section or label whose own id would be one of
 //! them gives way, wherever it is written. docutils would let a section
 //! written first keep it, moving the term or leaving the page with the
-//! equation's id twice; this way a link to an equation or an entity needs
-//! nothing but its name, and a term's id depends on the terms alone. Those
-//! can ask for one id (`C` and `C++`), so they are numbered among themselves,
-//! as Sphinx numbers them, and the index records the outcome.
+//! equation's id twice; this way a link to an entity needs nothing but its
+//! name, and a term's or an equation's id depends on the page's other terms or
+//! equations alone. Two of those can ask for one id (`C` and `C++`, `a_b` and
+//! `a b`), so they are numbered among themselves, as Sphinx numbers terms, and
+//! the index records the outcome.
 //!
 //! A domain object's id (`py:function:run`) is left out: its colons keep it
 //! apart from every section's.
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::anchor_naming::{entity_anchor, equation_anchor_id};
+use crate::anchor_naming::entity_anchor;
 use crate::chained_targets::ChainedTargets;
 use crate::directive::Directive;
 use crate::explicit_target::{ExplicitTargetKind, explicit_targets_among};
@@ -46,6 +47,9 @@ pub struct DocumentAnchors {
     targets: BTreeMap<TargetName, String>,
     /// The id of every glossary term.
     terms: BTreeMap<TermName, String>,
+    /// The id of every labelled equation but a `:nowrap:` one, which is
+    /// written without.
+    equations: BTreeMap<TargetName, String>,
     /// The labels whose id the section below them carries.
     on_section: BTreeSet<TargetName>,
     /// The labels chained to a target with a destination, which no place in
@@ -132,6 +136,14 @@ impl DocumentAnchors {
         self.terms.get(name).map(String::as_str)
     }
 
+    /// The id the equation labelled `label` carries, or `None` for a label no
+    /// numbered equation of this document has. A label given to two has one,
+    /// the first equation's.
+    #[must_use]
+    pub fn equation(&self, label: &TargetName) -> Option<&str> {
+        self.equations.get(label).map(String::as_str)
+    }
+
     /// Whether the label `name` needs an anchor of its own: not when the
     /// section below it carries its id, nor when it leads where the target
     /// below it does.
@@ -149,11 +161,14 @@ impl DocumentAnchors {
     }
 
     /// Takes the ids that follow from what a definition anywhere in `nodes` is
-    /// called, a glossary term's among them, and those the parser numbered its
-    /// index entries with.
+    /// called, a glossary term's and an equation's among them, and those the
+    /// parser numbered its index entries with.
     fn take_definition_ids(&mut self, nodes: &[Node]) {
         let Self {
-            allocator, terms, ..
+            allocator,
+            terms,
+            equations,
+            ..
         } = self;
         walk_nodes(nodes, &mut |node| {
             let Node::Directive { directive, .. } = node else {
@@ -167,12 +182,16 @@ impl DocumentAnchors {
                         }
                     }
                 }
-                // A `:nowrap:` equation is written without an id.
                 Directive::Math {
                     label: Some(label),
                     nowrap: false,
                     ..
-                } => allocator.reserve(equation_anchor_id(label.value())),
+                } => {
+                    let label = label.value();
+                    if !equations.contains_key(label) {
+                        equations.insert(label.clone(), allocator.allocate_equation(label));
+                    }
+                }
                 Directive::Entity(entity) => {
                     allocator.reserve(entity_anchor(entity.id.value().as_str()));
                 }
@@ -597,6 +616,31 @@ mod tests {
         assert_eq!(id("GIL").as_deref(), Some("term-GIL"));
         assert_eq!(id("gil"), None);
         assert_eq!(section_ids(&nodes), ["term-0-1"]);
+    }
+
+    #[test]
+    fn test_equation_ids_depend_on_the_equations_of_the_page_alone() {
+        // Given — a section and a label written first, two equations asking
+        // for one id, one of them defined again, and one written without id
+        let nodes = vec![
+            heading("Equation 0"),
+            label("equation a b"),
+            equation("a_b", false),
+            equation("a b", false),
+            equation("a_b", false),
+            equation("raw", true),
+        ];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then
+        let id = |label: &str| anchors.equation(&TargetName::new(label));
+        assert_eq!(id("a_b"), Some("equation-a-b"));
+        assert_eq!(id("a b"), Some("equation-0"));
+        assert_eq!(id("raw"), None);
+        assert_eq!(section_ids(&nodes), ["equation-0-1"]);
+        assert_eq!(target_id(&nodes, "equation a b"), "equation-a-b-1");
     }
 
     #[test]

@@ -17,6 +17,7 @@ mod duplicate_definitions;
 mod entity_import;
 mod entity_update;
 mod entity_update_justification;
+mod equation_ids;
 mod generated_files;
 mod glossary_general_index;
 mod glossary_term_ids;

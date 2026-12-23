@@ -283,6 +283,15 @@ impl<'a> RenderCtx<'a> {
         anchors.term(name).filter(|id| self.claim_anchor_id(id))
     }
 
+    /// The `id` the equation labelled `label` carries, when the page does not
+    /// hold it yet, as [`Self::claim_anchor_id`] decides.
+    pub(crate) fn claim_equation_id(&mut self, label: &TargetName) -> Option<&'a str> {
+        let anchors = self.anchors;
+        anchors
+            .equation(label)
+            .filter(|id| self.claim_anchor_id(id))
+    }
+
     /// The anchor the general index links an entry to, `id`, to be written —
     /// `None` in a copy, whose entry is where the content is written.
     pub(crate) fn index_anchor<'n>(&self, id: &'n str) -> Option<&'n str> {

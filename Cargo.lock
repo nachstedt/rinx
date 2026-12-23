@@ -999,6 +999,7 @@ version = "0.2.1"
 dependencies = [
  "anyhow",
  "lsp-server",
+ "proptest",
  "rinx_analyzer",
  "rinx_ast",
  "rinx_entity",

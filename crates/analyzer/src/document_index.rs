@@ -116,9 +116,9 @@ pub(crate) fn analyze_with_definitions<'m>(
     // Once every label's own title, anchor and number subject is recorded.
     index_label_aliases(&doc.nodes, &anchors, &doc.path, &mut index);
     for (label, number) in number_equations(doc) {
-        index
-            .equations
-            .insert(label, EquationLocation::new(doc.path.clone(), number));
+        let anchor = anchors.equation(&label).unwrap_or_default();
+        let location = EquationLocation::new(doc.path.clone(), number, anchor);
+        index.equations.insert(label, location);
     }
     contest_duplicates(&spans.duplicates(), &doc.path, &mut index);
     // Last, once everything a justification may name is recorded.
