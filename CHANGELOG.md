@@ -154,6 +154,13 @@ incompatible ways.
 - A substitution definition's name may wrap over lines, its directive may stand
   on the line below, and the arguments of its `image` and `unicode` may continue
   there; before, all of these were silently lost.
+- A `unicode` substitution keeps text that is no character code, so
+  `.. |x| unicode:: BogusMegaCorp U+2122` shows "BogusMegaCorp™" rather than
+  dropping the word with a warning, and reads its codes in any letter case
+  (`u+2122`). A code naming no character is still reported, and now shown.
+- An image inside a substitution definition reports `:align:` `left`, `center`
+  and `right` as `image.invalid-align` rather than applying them, as docutils
+  refuses them there.
 - A hyperlink target or substitution definition after more than one space
   (`..  _name:`) is read rather than dropped as a comment.
 - Diagrams on macOS are measured with the bundled DejaVu fonts, as on Linux,
@@ -249,7 +256,7 @@ incompatible ways.
   A broken embedded one is now reported at its line, where `.. noqa:` reaches it.
 - Completing the `:align:` of a figure, a block-level image or a chart no
   longer offers `top`, `middle` and `bottom`, which only an image inside a
-  substitution definition takes; there completion offers all six, and no
+  substitution definition takes; there completion offers only these, and no
   longer `:name:`, which is refused there.
 - Completing an entity relation that takes one target — any relation not
   declared `multiple = true` — no longer treats its value as a

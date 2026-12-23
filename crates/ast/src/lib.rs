@@ -171,7 +171,7 @@ pub use grid::{
 pub use hashed_content::HashedContent;
 pub use image::{
     Figure, FigureWidth, ImageAlign, ImageLoading, ImageOptions, ImageTarget, InvalidLength,
-    Length, LengthOrPercentage, LengthUnit, Percentage, is_vertical_name, scaled_width,
+    Length, LengthOrPercentage, LengthUnit, Percentage, scaled_width,
 };
 pub use include_site::IncludeSite;
 pub use index_entry::{IndexEntry, IndexEntryType, InvalidIndexEntry};

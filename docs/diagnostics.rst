@@ -903,9 +903,9 @@ A ``:scale:`` that is not a non-negative integer percentage.
 image.invalid-align
 ~~~~~~~~~~~~~~~~~~~
 
-An ``:align:`` naming none of ``left``/``center``/``right`` — including the
-three vertical alignments, which docutils accepts only on an image inside a
-substitution definition.
+An ``:align:`` naming none of ``left``/``center``/``right`` or, on an image
+inside a substitution definition, none of ``top``/``middle``/``bottom``. As in
+docutils, neither place accepts the other's values.
 
 image.invalid-loading
 ~~~~~~~~~~~~~~~~~~~~~
@@ -1372,8 +1372,8 @@ written.
 substitution.invalid-unicode-code
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A ``unicode`` substitution's codepoint token was neither a decimal number, a
-recognized hexadecimal form, nor an XML character entity.
+A number in a ``unicode`` substitution that is the code of no character text
+can hold, such as ``U+110000`` or ``0``; shown as written.
 
 substitution.image-name-not-allowed
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

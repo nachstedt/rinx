@@ -4,7 +4,7 @@
 //! stand. The other two depend on whether the picture stands alone or inside a
 //! substitution definition, so each place has a group of its own:
 //! [`BlockOnlyImageOption`] holds `:name:` and the horizontal `:align:`,
-//! [`SubstitutionImageAlign`] an `:align:` with the vertical values too. Each
+//! [`SubstitutionImageAlign`] the vertical `:align:`. Each
 //! directive's spec thus offers an editor only what its parser accepts.
 //! `.. figure::` layers its own `:figwidth:`/`:figclass:` on top.
 //!
@@ -14,7 +14,7 @@
 
 use rinx_ast::{
     AssetUri, Diagnostic, DiagnosticCode, ImageAlign, ImageLoading, ImageOptions, ImageTarget,
-    Length, LengthOrPercentage, Named, TargetName, is_vertical_name,
+    Length, LengthOrPercentage, Named, TargetName,
 };
 
 use crate::context::ParseCtx;
@@ -29,12 +29,37 @@ use crate::directives::options::{
 ///
 /// A block-level `.. image::`/`.. figure::` accepts only the three horizontal
 /// alignments; an image inside a substitution definition
-/// (`.. |name| image:: ...`) also accepts the three vertical ones, since only
-/// there is there a text baseline to align to.
+/// (`.. |name| image:: ...`) stands in a line of text and accepts only the
+/// three vertical ones.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum ImageContext {
     Standalone,
     Substitution,
+}
+
+impl ImageContext {
+    /// The alignments valid here.
+    const fn alignments(self) -> &'static [ImageAlign] {
+        match self {
+            Self::Standalone => ImageAlign::HORIZONTAL,
+            Self::Substitution => ImageAlign::VERTICAL,
+        }
+    }
+
+    /// Reads an `:align:` value valid here.
+    fn parse_align(self, value: &str) -> Option<ImageAlign> {
+        match self {
+            Self::Standalone => ImageAlign::parse(value),
+            Self::Substitution => ImageAlign::parse_vertical(value),
+        }
+    }
+
+    const fn other(self) -> Self {
+        match self {
+            Self::Standalone => Self::Substitution,
+            Self::Substitution => Self::Standalone,
+        }
+    }
 }
 
 /// The nine options both image directives accept, before a URI is attached.
@@ -122,11 +147,11 @@ directive_options! {
 
 directive_options! {
     /// The `:align:` of a picture inside a substitution definition, which
-    /// also takes the vertical three: only there is there a text baseline to
-    /// align to.
+    /// takes the vertical three: only there is there a text baseline to align
+    /// to.
     pub(in crate::directives) enum SubstitutionImageAlign {
         /// `:align:`.
-        Align => (["align"], Choice(|| choice_names(ImageAlign::ALL, ImageAlign::as_str)), "Where the picture sits, or how it aligns with the line's text."),
+        Align => (["align"], Choice(|| choice_names(ImageAlign::VERTICAL, ImageAlign::as_str)), "How the picture aligns with the line's text."),
     }
 }
 
@@ -141,7 +166,7 @@ directive_options! {
 
 directive_options! {
     /// The options an image inside a substitution definition takes:
-    /// docutils' nine but `:name:`, `:align:` with the vertical values too.
+    /// docutils' nine but `:name:`, `:align:` with the vertical values.
     pub(in crate::directives) enum SubstitutionImageOption {
         ;
         Image(ImageOption),
@@ -194,8 +219,8 @@ pub(in crate::directives) fn read_block_only_image_option(
 /// Records an image's `:align:`, reporting a value not valid where the
 /// picture stands.
 ///
-/// Read here rather than into a typed value, so a vertical value written
-/// outside a substitution definition gets its own explanation.
+/// Read here rather than into a typed value, so a value valid only in the
+/// other place gets its own explanation.
 fn read_image_align(
     line: &OptionLine,
     options: &mut CommonImageOptions,
@@ -204,11 +229,7 @@ fn read_image_align(
     ctx: &ParseCtx<'_>,
 ) {
     let ImageSite { directive, context } = image;
-    let parsed = match context {
-        ImageContext::Standalone => ImageAlign::parse(&line.value),
-        ImageContext::Substitution => ImageAlign::parse_any(&line.value),
-    };
-    match parsed {
+    match context.parse_align(&line.value) {
         Some(align) => options.align = Some(align),
         None => report_invalid_align(line, directive, context, diagnostics, ctx),
     }
@@ -261,12 +282,9 @@ pub(in crate::directives) fn parse_substitution_image_options<'a>(
 
 /// Reports an `:align:` value that is not valid in `context`.
 ///
-/// In the standalone context, a vertical name gets its own sentence: docutils
-/// *does* accept those, but only on an image inside a substitution
-/// definition, so an author who writes one outside of one has hit a real
-/// docutils rule rather than a typo, and listing the three horizontal values
-/// alone would not explain why. Inside a substitution definition all six are
-/// valid, so an unrecognized value there is simply unrecognized.
+/// A value valid in the other context gets its own sentence: it is a real
+/// docutils value rather than a typo, and listing the three valid ones alone
+/// would not explain why it is refused.
 fn report_invalid_align(
     line: &OptionLine,
     directive: &str,
@@ -274,26 +292,22 @@ fn report_invalid_align(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) {
-    let candidates = match context {
-        ImageContext::Standalone => ImageAlign::HORIZONTAL,
-        ImageContext::Substitution => ImageAlign::ALL,
-    };
-    let valid = candidates
-        .iter()
-        .map(|align| align.as_str())
-        .collect::<Vec<_>>()
-        .join(", ");
-    let message = if context == ImageContext::Standalone && is_vertical_name(&line.value) {
-        format!(
-            "{directive}: :align: '{}' aligns an image to the surrounding text baseline, \
-             which is only meaningful inside a substitution definition; expected one of {valid}",
-            line.value
-        )
+    let valid = choice_names(context.alignments(), ImageAlign::as_str).join(", ");
+    let value = &line.value;
+    let message = if context.other().parse_align(value).is_none() {
+        format!("{directive}: :align: expects one of {valid}, found '{value}'")
     } else {
-        format!(
-            "{directive}: :align: expects one of {valid}, found '{}'",
-            line.value
-        )
+        let reason = match context {
+            ImageContext::Standalone => {
+                "aligns an image to the surrounding text baseline, \
+                 which is only meaningful inside a substitution definition"
+            }
+            ImageContext::Substitution => {
+                "places an image standing on its own, \
+                 which one inside a substitution definition does not"
+            }
+        };
+        format!("{directive}: :align: '{value}' {reason}; expected one of {valid}")
     };
     diagnostics.push(Diagnostic::at(
         DiagnosticCode::ImageInvalidAlign,
@@ -688,12 +702,24 @@ mod tests {
     }
 
     #[test]
-    fn test_a_substitution_picture_offers_every_alignment() {
+    fn test_a_substitution_picture_offers_the_vertical_alignments_only() {
         // When / Then
         assert_eq!(
             align_choices::<SubstitutionImageOption>(),
-            ["left", "center", "right", "top", "middle", "bottom"]
+            ["top", "middle", "bottom"]
         );
+    }
+
+    #[test]
+    fn test_image_context_reads_the_alignments_it_lists() {
+        for context in [ImageContext::Standalone, ImageContext::Substitution] {
+            // Given / When / Then — none of them valid in the other context
+            assert_ne!(context.other(), context);
+            for align in context.alignments() {
+                assert_eq!(context.parse_align(align.as_str()), Some(*align));
+                assert_eq!(context.other().parse_align(align.as_str()), None);
+            }
+        }
     }
 
     #[test]
@@ -744,20 +770,25 @@ mod tests {
     }
 
     #[test]
-    fn test_substitution_context_still_accepts_horizontal_alignment() {
-        // Given
-        let body = [":align: center"];
+    fn test_substitution_context_refuses_a_horizontal_alignment_saying_why() {
+        for align in ImageAlign::HORIZONTAL {
+            // Given
+            let body = format!(":align: {align}");
 
-        // When
-        let (options, _, diagnostics) = parse_in_substitution(&body);
+            // When
+            let (options, _, diagnostics) = parse_in_substitution(&[&body]);
 
-        // Then
-        assert_eq!(options.align, Some(ImageAlign::Center));
-        assert!(diagnostics.entries().is_empty());
+            // Then
+            assert_eq!(options.align, None);
+            assert_eq!(codes(&diagnostics), [DiagnosticCode::ImageInvalidAlign]);
+            let message = &diagnostics.entries()[0].message;
+            assert!(message.contains("substitution definition"), "{message}");
+            assert!(message.contains("top, middle, bottom"), "{message}");
+        }
     }
 
     #[test]
-    fn test_substitution_context_rejects_an_unknown_alignment_listing_all_six() {
+    fn test_substitution_context_rejects_an_unknown_alignment_listing_the_vertical_three() {
         // Given
         let body = [":align: sideways"];
 
@@ -766,10 +797,9 @@ mod tests {
 
         // Then
         assert_eq!(codes(&diagnostics), vec![DiagnosticCode::ImageInvalidAlign]);
-        assert!(
-            diagnostics.entries()[0].message.contains("top"),
-            "expected all six alignments listed, got: {}",
-            diagnostics.entries()[0].message
+        assert_eq!(
+            diagnostics.entries()[0].message,
+            "image: :align: expects one of top, middle, bottom, found 'sideways'"
         );
     }
 

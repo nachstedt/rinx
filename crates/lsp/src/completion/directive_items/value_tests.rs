@@ -32,7 +32,7 @@ fn test_value_items_of_a_block_picture_s_align_are_the_horizontal_three() {
 }
 
 #[test]
-fn test_value_items_of_a_substitution_image_s_align_are_all_six() {
+fn test_value_items_of_a_substitution_image_s_align_are_the_vertical_three() {
     // Given
     let DirectiveContext::Value(mut context) = value_context("image", "align", "", 0) else {
         panic!("a value context");
@@ -43,10 +43,7 @@ fn test_value_items_of_a_substitution_image_s_align_are_all_six() {
     let labels = labels(&DirectiveContext::Value(context));
 
     // Then
-    assert_eq!(
-        labels,
-        ["left", "center", "right", "top", "middle", "bottom"]
-    );
+    assert_eq!(labels, ["top", "middle", "bottom"]);
 }
 
 #[test]

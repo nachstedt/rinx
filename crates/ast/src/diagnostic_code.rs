@@ -540,9 +540,9 @@ diagnostic_codes! {
     ImageInvalidLength => "image.invalid-length",
     /// A `:scale:` that is not a non-negative integer percentage.
     ImageInvalidScale => "image.invalid-scale",
-    /// An `:align:` naming none of `left`/`center`/`right` — including the
-    /// three vertical alignments, which docutils accepts only on an image
-    /// inside a substitution definition.
+    /// An `:align:` naming none of `left`/`center`/`right` or, on an image
+    /// inside a substitution definition, none of `top`/`middle`/`bottom`. As
+    /// in docutils, neither place accepts the other's values.
     ImageInvalidAlign => "image.invalid-align",
     /// A `:loading:` naming none of `embed`/`link`/`lazy`.
     ImageInvalidLoading => "image.invalid-loading",
@@ -811,8 +811,8 @@ diagnostic_codes! {
     /// next one several times over multiply with every level. A reference that
     /// does not fit is shown as written.
     SubstitutionTotalExceeded => "substitution.total-exceeded",
-    /// A `unicode` substitution's codepoint token was neither a decimal
-    /// number, a recognized hexadecimal form, nor an XML character entity.
+    /// A number in a `unicode` substitution that is the code of no
+    /// character text can hold, such as `U+110000` or `0`; shown as written.
     SubstitutionInvalidUnicodeCode => "substitution.invalid-unicode-code",
     /// A `:name:` on an image inside a substitution definition. docutils
     /// refuses this: a substitution may be referenced more than once, but a

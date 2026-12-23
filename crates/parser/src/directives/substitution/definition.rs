@@ -289,7 +289,7 @@ fn second_paragraph(lines: &[String]) -> Option<usize> {
 
 /// The spec of `.. image::` inside a substitution definition, for an editor
 /// to offer what [`parse_image_kind`] reads: the vertical `:align:` values
-/// a block-level image refuses among them, and no `:name:`.
+/// a block-level image refuses, and no `:name:`.
 pub(in crate::directives) const SUBSTITUTION_IMAGE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &["image"],
     doc: "A picture a substitution reference shows inline.",

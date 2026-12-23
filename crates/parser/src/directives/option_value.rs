@@ -304,7 +304,7 @@ impl<T: ChoiceValue> OptionValueType for T {
 }
 
 /// A block-level picture's alignment: the horizontal three. A picture inside
-/// a substitution, which also takes the vertical three, reads its own.
+/// a substitution, which takes the vertical three, reads its own.
 impl ChoiceValue for ImageAlign {
     fn choices() -> Vec<&'static str> {
         Self::HORIZONTAL.iter().copied().map(Self::as_str).collect()
