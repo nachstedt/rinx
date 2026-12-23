@@ -128,6 +128,9 @@ incompatible ways.
 - The editor preview shows an image, or a `rinx_site`'s stylesheet, template or
   entity template, edited on the disk at once, rather than the version from
   before the edit until the page was loaded or rendered again.
+- The language server catches up with files changed before the editor began to
+  report changes, such as one renamed while VS Code was still starting, instead
+  of showing references as they were until the file changed again.
 - A `rinx/preview` request without a `resourceRoot`, as a client other than
   VS Code may send, embeds a `:loading: embed` image's bytes in the page, as the
   build does, instead of drawing it blank or linking it.

@@ -62,6 +62,7 @@ use super::bazel_manifests::{BazelManifests, ManifestSource};
 use super::conf_runs::{ConfExecution, ConfRunEvent, ConfRuns};
 use super::handlers::publish_diagnostics;
 use super::inventories::InventoryFetches;
+use super::missed_changes::WatchStart;
 use super::projects::ProjectId;
 use super::renames::EditShape;
 use super::scan::ScanEvent;
@@ -151,6 +152,8 @@ pub struct ServerState {
     completion: ItemStyle,
     /// Whether the client watches files for the server when asked to.
     watched_files: bool,
+    /// Whether changes made before the client watched are still to be found.
+    pub(super) watch_start: WatchStart,
     /// The scan's progress while one runs.
     pub(super) scan: Option<RunningScan>,
     /// The id the next request the server sends will carry.
@@ -244,6 +247,7 @@ impl ServerState {
                 reopens: false,
             },
             watched_files: false,
+            watch_start: WatchStart::default(),
             scan: None,
             next_request_id: 1,
             fetches: InventoryFetches::default(),
@@ -378,6 +382,7 @@ impl ServerState {
         if self.folders.is_empty() {
             return Vec::new();
         }
+        self.note_scan_start();
         let request_id = self.next_request_id();
         let (progress, mut messages) = ScanProgress::start(self.progress_supported, request_id);
         self.scan = Some(RunningScan {
@@ -1408,6 +1413,7 @@ impl ServerState {
     /// created or deleted with one inside — finds its folder's projects
     /// again first, since which files are documents may have changed.
     pub(super) fn on_watched_files(&mut self, changes: &[FileEvent]) -> Vec<Message> {
+        self.note_watching();
         let paths: Vec<PathBuf> = changes
             .iter()
             .filter_map(|event| file_path(&event.uri))

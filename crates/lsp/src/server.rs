@@ -14,7 +14,8 @@
 //! manifests from the client; [`handlers`] are the pure functions from one
 //! message to the replies, and [`run`] is the loop around them. [`scan`] is
 //! the thread scanning the workspace beside the loop; the file-system
-//! events the client reports reach [`state`] like any other notification.
+//! events the client reports reach [`state`] like any other notification, and
+//! [`missed_changes`] finds those made before the client watched.
 //! [`check`] drives the same state in-process over a whole folder, for
 //! measuring a corpus rather than serving an editor.
 
@@ -23,6 +24,7 @@ mod check;
 mod conf_runs;
 mod handlers;
 mod inventories;
+mod missed_changes;
 mod projects;
 mod renames;
 mod run;

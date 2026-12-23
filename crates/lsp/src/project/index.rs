@@ -341,6 +341,11 @@ impl Project {
         self.model.settings.intersphinx.cache_limit_days
     }
 
+    /// Every file the project's inventories may be read from.
+    pub fn inventory_files(&self) -> impl Iterator<Item = PathBuf> + '_ {
+        self.inventories.files(&self.model.source_root)
+    }
+
     /// Reads every inventory read from the file at `path` again, as it
     /// changed on the disk — returning whether one is.
     pub fn reload_inventory_file(&mut self, path: &Path) -> bool {

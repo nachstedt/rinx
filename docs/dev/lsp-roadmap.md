@@ -283,6 +283,13 @@ parsed in parallel: touching all 528 CPython documents takes 0.5 s, the
 scan's time. A client without dynamic registration for
 `didChangeWatchedFiles` is not watched.
 
+A client may begin to watch only after the scan: VS Code answers the
+registration at once but starts its watcher in the background, and never
+reports what changed before. The first report proves that it watches, so once
+it arrives the server looks for what changed since the scan started — by the
+files' times, on a thread of its own — and handles that as if reported
+(`server/missed_changes.rs`).
+
 ---
 
 ## M2: Plain Sphinx projects (legacy mode)

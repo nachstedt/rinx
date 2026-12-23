@@ -4,6 +4,7 @@ import * as vscode from 'vscode';
 import type { RinxApi } from '../../extension';
 import { statusText } from '../../status';
 import { waitFor } from '../e2e/wait';
+import { removeProbe, watching } from '../e2e/watching';
 
 /** `file` of the fixture's Bazel workspace. */
 function workspaceFile(file: string): vscode.Uri {
@@ -179,29 +180,7 @@ suite('Bazel project (e2e)', () => {
     });
 
     suite("editing the site's own files on disk", () => {
-        const probe = workspaceFile('watching.probe');
         const originals = new Map<string, Uint8Array>();
-
-        /**
-         * Waits until VS Code reports the workspace's file changes: its watcher
-         * starts in the background, and a change made before is never told.
-         * Writes a file no feature reads, again and again, until one is.
-         */
-        async function watching(): Promise<void> {
-            const watcher = vscode.workspace.createFileSystemWatcher('**/watching.probe');
-            let seen = false;
-            watcher.onDidCreate(() => (seen = true));
-            watcher.onDidChange(() => (seen = true));
-            const write = () => void vscode.workspace.fs.writeFile(probe, Buffer.from(String(Date.now())));
-            write();
-            const writing = setInterval(write, 500);
-            try {
-                await waitFor('a file change to be reported', () => seen);
-            } finally {
-                clearInterval(writing);
-                watcher.dispose();
-            }
-        }
 
         /** Replaces `from` by `to` in the workspace's `file`, on the disk, until the test is over. */
         async function editOnDisk(file: string, from: string, to: string): Promise<void> {
@@ -233,11 +212,7 @@ suite('Bazel project (e2e)', () => {
             // Leave the fixture as the other tests expect it.
             for (const [file, bytes] of originals) await vscode.workspace.fs.writeFile(workspaceFile(file), bytes);
             originals.clear();
-            try {
-                await vscode.workspace.fs.delete(probe, { useTrash: false });
-            } catch {
-                // Never written: the test failed before.
-            }
+            await removeProbe();
         });
 
         test('the preview loads an edited stylesheet anew', async () => {
