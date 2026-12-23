@@ -422,7 +422,9 @@ The template receives:
    * - ``id``, ``type``, ``label``, ``title``
      - the entity's identity; ``title`` may be absent
    * - ``anchor``
-     - the ``id`` attribute a link to this entity targets
+     - the ``id`` attribute a link to this entity targets, never empty and never
+       twice on a page: a second entity declared under the same id
+       (``entity.duplicate-id``) gets a number after it (``entity-REQ_001-1``)
    * - ``content``
      - the content section, **as rendered HTML**
    * - ``sections``

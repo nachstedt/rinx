@@ -90,6 +90,10 @@ incompatible ways.
   keeps the plain id and the other gets a number after it (`setup-1`);
   `:ref:`, navigation and `objects.inv` link to each one's own. The entries of
   several `.. contents::` on one page are numbered through.
+- An entity type's `template` gets an `anchor` of its own
+  (`entity-REQ_001-1`) for a second entity declared under one id in a document,
+  so a template writing `id="{{ anchor }}"` no longer puts the id on the page
+  twice.
 - A paragraph ending in a `::` after a space or on a line of its own drops the
   whole `::`, as in docutils, instead of keeping a `:`.
 - A paragraph ending in an escaped `\::` keeps both colons and introduces no

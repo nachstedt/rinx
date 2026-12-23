@@ -79,7 +79,7 @@ fn resolve_anchor_id(contents: &Contents, title: &str, ctx: &mut RenderCtx<'_>) 
     match ctx.claim_target_id(contents.options.name.as_ref().map(rinx_ast::Named::value)) {
         Some(id) => id.to_string(),
         None => ctx
-            .contents_id_allocator
+            .id_allocator
             .allocate_section(title)
             .as_str()
             .to_string(),
@@ -140,7 +140,7 @@ fn write_contents_entry(
             // has something to link back to — docutils' `toc-entry-N`
             // convention (see `transforms/parts.py::Contents`), counted on
             // through every `.. contents::` of the page.
-            let entry_id = ctx.contents_id_allocator.allocate_numbered("toc-entry");
+            let entry_id = ctx.id_allocator.allocate_numbered("toc-entry");
             let entry_id_attr = html_escape::encode_double_quoted_attribute(&entry_id);
             let _ = write!(
                 html,

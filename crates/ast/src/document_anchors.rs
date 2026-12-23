@@ -108,7 +108,8 @@ impl DocumentAnchors {
     }
 
     /// An allocator every id of the document is already taken in, for what
-    /// only the renderer names: a `.. contents::` and its entries.
+    /// only the renderer names: a `.. contents::` and its entries, and a
+    /// templated entity declared under an id a second time.
     #[must_use]
     pub fn allocator(&self) -> AnchorIdAllocator {
         self.allocator.clone()

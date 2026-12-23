@@ -78,8 +78,14 @@ mod template;
 pub use template::{EntityTemplates, load_entity_templates};
 
 /// Renders one entity, through its type's template when it declares one.
+///
+/// An id declared twice is anchored by its first entity only. That is settled
+/// here, before anything is rendered, so neither an entity nested in this one
+/// nor a template that fails can cost this one its anchor.
 pub(super) fn render_entity(html: &mut String, entity: &EntityBody, ctx: &mut RenderCtx<'_>) {
-    match template::render_with_template(entity, ctx) {
+    let anchor = entity_anchor(entity.id.value().as_str());
+    let claimed = ctx.claim_anchor_id(&anchor).then_some(anchor.as_str());
+    match template::render_with_template(entity, claimed, ctx) {
         Some(Ok(rendered)) => {
             html.push_str(&rendered);
             return;
@@ -90,11 +96,18 @@ pub(super) fn render_entity(html: &mut String, entity: &EntityBody, ctx: &mut Re
         Some(Err(error)) => ctx.entity_template_errors.push(error),
         None => {}
     }
-    render_builtin(html, entity, ctx);
+    render_builtin(html, entity, claimed, ctx);
 }
 
 /// The built-in rendering, which every type gets without configuring anything.
-fn render_builtin(html: &mut String, entity: &EntityBody, ctx: &mut RenderCtx<'_>) {
+///
+/// `anchor` is the entity's anchor id, `None` when the page already holds it.
+fn render_builtin(
+    html: &mut String,
+    entity: &EntityBody,
+    anchor: Option<&str>,
+    ctx: &mut RenderCtx<'_>,
+) {
     let fields = EntityFields::of(
         entity.id.value(),
         &entity.type_name,
@@ -103,16 +116,12 @@ fn render_builtin(html: &mut String, entity: &EntityBody, ctx: &mut RenderCtx<'_
         ctx.schema,
     );
 
-    // An id declared twice is anchored by its first entity only.
-    let anchor = entity_anchor(entity.id.value().as_str());
-    let id = if ctx.claim_anchor_id(&anchor) {
+    let id = anchor.map_or_else(String::new, |anchor| {
         format!(
             " id=\"{}\"",
-            html_escape::encode_double_quoted_attribute(&anchor)
+            html_escape::encode_double_quoted_attribute(anchor)
         )
-    } else {
-        String::new()
-    };
+    });
     let _ = write!(
         html,
         "<div class=\"entity entity-{}\"{id}>",
