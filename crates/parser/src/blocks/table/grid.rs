@@ -151,8 +151,8 @@ pub(crate) fn try_parse_grid_table(
         .rows()
         .map(|row| TableRow {
             cells: row
-                .into_iter()
-                .map(|cell| TableCell {
+                .iter()
+                .map(|&cell| TableCell {
                     colspan: traced.colspan(cell),
                     rowspan: traced.rowspan(cell),
                     content: cell_area(&grid, cell, start_i).parse(
