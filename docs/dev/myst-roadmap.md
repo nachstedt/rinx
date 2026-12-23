@@ -1,0 +1,249 @@
+# MyST Markdown roadmap
+
+The steps to a `.md` document that can do everything a `.rst` document can.
+The design is `docs/decisions/054-myst-markdown.md`. Each step is one pull
+request, in one stack; a step that grows past about 1,500 changed lines, tests
+not counted, is split in two.
+
+**End state:** a project may write any page in MyST Markdown, with the
+directives, roles, cross-references, Bazel rules, language server and preview
+it has for reStructuredText. rinx's decision records are pages of its own site.
+
+**Done when:**
+
+1. Every entry of the `DIRECTIVES` and `ROLES` registries, and every
+   domain-object, scope and entity directive, gives the same AST from its RST
+   and its MyST spelling, without exceptions.
+2. All CommonMark examples pass in `rinx_markdown`. Every MyST-Parser fixture
+   passes or is listed with a reason.
+3. `lsp_parity.rs` and `ast_round_trip.rs` cover `.md` files.
+4. The decision records are pages of `//docs:site`, with `strict_links = True`.
+5. Both benchmark corpora build in CI, and every remaining warning is
+   mystmd-only, unsupported in RST too, or a filed issue.
+
+What rinx lacks in RST stays out and is reported by name: footnotes (#708),
+field lists (#709), `.. raw::` (#710), `:class:` on admonitions, and so on. Raw
+HTML in Markdown is in, as part of CommonMark.
+
+## Status
+
+A finished step's heading is marked ✅ with its pull request, a partly finished
+one 🔶. No marker means the step has not started.
+
+- **Done:** #1 (the pull request adding this file).
+- **Next: #2, source formats and docnames.**
+
+The pull request that finishes a step updates this section and the marker.
+
+---
+
+## A. Groundwork, without a change in behaviour
+
+Steps 2 to 5 leave the HTML of both sites byte-identical.
+
+### 1. Decision record and roadmap ✅ (this pull request)
+
+- ADR-054 and this file
+- Issues for footnotes (#708), field lists (#709) and `raw` (#710)
+
+### 2. Source formats and docnames
+
+- `SourceFormat` in `rinx_ast`: the format of a path, and its docname
+- It replaces the `.rst` checks in `toctree`, `analyzer`, `renderer` and `lsp`
+- A logical path ends in the canonical suffix of its format; `library.bzl` and
+  `toctree/src/declared.rs` pass document names with their suffix
+- A docname resolves against the known documents
+- The index phase refuses `a.rst` beside `a.md`, naming both
+
+### 3. Roles without RST spelling
+
+- `RoleInvocation`, built by the RST scanner and read by every handler in
+  `inline/roles/`, in place of regular expressions over ``:name:`text` ``
+
+### 4. Directives without RST spelling
+
+- `directives/dispatch.rs` and `reader.rs` split into reading an RST block and
+  interpreting an invocation
+- `OptionLine` holds the positions of name and value as the reader found them,
+  instead of computing them from `:name:`
+- `Directive::Unknown` and `Directive::Malformed` get a `source` field with the
+  block as written
+
+### 5. Nested inline content
+
+- `Emphasis`, `Strong` and `Hyperlink` hold `Vec<InlineNode>`
+- A limit on how deep inline content nests
+
+---
+
+## B. The grammar: `rinx_markdown`
+
+Each step fuzzes for 10 minutes and tests that long pathological inputs parse
+in linear time.
+
+### 6. Blocks
+
+- The crate, its `BUILD.bazel` and publishing metadata
+- All CommonMark block rules, with positions through nested quotes and lists
+
+### 7. Inlines
+
+- All CommonMark inline rules, and link reference definitions
+- The CommonMark suite, through an HTML writer in the tests
+- Property tests against `pulldown-cmark`; a `markdown` target for
+  `fuzz/run.sh` and CI
+- `THIRD_PARTY.md`: the ported code (MIT) and the examples (CC-BY-SA, not in
+  the published crate)
+
+### 8. What MyST always enables
+
+- Tables, front matter, roles, `(label)=`, `% comment`, `+++`
+- Footnotes, recognised in order to be refused
+
+---
+
+## C. The front end: `parser/src/myst/`
+
+From here on, inserting lines above a document's text must change nothing in
+its `.ast` but the positions allowed there. Until step 12, markup that is not
+lowered yet (roles, front matter, `(label)=`, links to pages) is shown as
+written and reported, never dropped.
+
+### 9. Plain Markdown pages, end to end
+
+- `ParseCtx` carries the format; `parse_blocks` and `scan_inline_text` dispatch
+  on it
+- One type for heading levels in both formats
+- Headings, lists, code, quotes, tables, links to URLs, images
+- New nodes: raw HTML, hard line breaks, link and image titles, cell alignment
+- `rinx parse` and `rinx_library` accept `.md`; `rst_prolog` and `rst_epilog`
+  do not apply to it; `rinx_library` fails on `a.rst` beside `a.md`
+- MyST-Parser's fixtures run in a test, with a list of those that do not pass
+  and why. Each later step shortens the list
+- The CPython benchmark shows RST is no slower
+
+### 10. Directives
+
+- Backtick and tilde fences; `:option:` lines and `---` blocks, ported from
+  `options.py`; nesting; `{eval-rst}`, whose positions are right with tabs
+  inside a quote
+- One helper on `ParseCtx` spells a construct in a message by the format of the
+  text; the renderer does the same for the role it suggests
+- The twin test, driven by the registry. Its samples have no roles or targets
+  until steps 11 and 12 add them
+
+### 11. Roles, comments and `noqa`
+
+- All roles, through the twin test
+- `% noqa: code`
+- Front matter as document metadata (`orphan`, …), and the YAML reader
+
+### 12. Links and targets
+
+- `(label)=`, `[text](#label)`, `[](page.md#heading)`, `<project:…>`,
+  `<path:…>`, `<inv:…>`, links to files as downloads
+- The `MarkdownLink` node, resolved in the renderer
+- The index records slugs, the ids of title headings and the files that links
+  name; `rinx index` gets a flag with the paths of the declared downloads, which
+  `site.bzl` passes
+- The `[myst]` table, with the heading anchors and `all_links_external`
+
+### 13. Mixing formats
+
+- Toctrees across formats; `literalinclude`, Jinja, doctests, diagrams and
+  entities from `.md`
+- Includes in both directions: the accepted `:parser:` names,
+  `:heading-offset:`, `:relative-docs:` and `:relative-images:`
+- A `.md` case in each matching `tests/test_*.sh`
+
+---
+
+## D. Optional syntax: the `[myst]` table
+
+### 14. The rest of the configuration, and structure
+
+- Every field and extension of ADR-054's tables is read or refused by name
+- Overrides in a document's front matter
+- `colon_fence`, `deflist`, `tasklist`, `strikethrough`, `alert`
+
+### 15. Math
+
+- `dollarmath`, `amsmath` and the `dmath_*` settings
+
+### 16. Text
+
+- `substitution`, rendered through `rinx_template`
+- `linkify`, `gfm_autolink`, `replacements`, `smartquotes`
+
+### 17. Attributes and HTML
+
+May be two pull requests, the `classes` field and the attributes first.
+
+- A shared `classes` field on the nodes MyST-Parser puts classes on, written on
+  the element itself
+- `attrs_inline`, `attrs_block`, `html_image`, `html_admonition`
+- `url_schemes`, `links_external_new_tab`, `fence_as_directive`
+
+---
+
+## E. Documentation, examples and measurement
+
+### 18. Example project and feature pages
+
+- A third team in `examples/`, written in MyST, linking to the RST teams and
+  linked from them; `ast_round_trip.rs` covers its `.md` files
+- `docs/features/markdown/`, itself in MyST, with every variant beside its
+  result, for which `myst-example` joins `rst-example`
+- A MyST section in `docs/compatibility.rst`; `.md` in getting started and the
+  rules page
+
+### 19. The decision records on the site
+
+- `docs/decisions/` as a library with an `index.md`, in a new "Development"
+  chapter; its links keep working on GitHub
+- `docs/dev/` stays off the site
+- `CLAUDE.md` no longer says the records are not pages
+
+### 20. Benchmarks
+
+- `scripts/benchmark_myst.py` on `benchmark_common.py`, with two pinned
+  corpora: the documentation of MyST-Parser and of mystmd, its navigation
+  generated from `myst.yml`
+- Supported and unsupported constructs by category, timings, stale whitelist
+  entries; part of `benchmarks.yml` and the showcase page
+
+---
+
+## F. Editors
+
+### 21. Language server: projects
+
+- `.md` documents in discovery, `lsp_manifest.json` and `lsp_parity.rs`
+- Each suffix in `source_suffix` maps to a format, and a document gets that
+  format's canonical suffix; `a.rst` beside `a.md` is a diagnostic
+- Files on disk count as declared downloads in a project without a manifest
+- `myst_*` from `conf.py`; `rinx init --from-sphinx` writes `[myst]` and
+  `.md` sources
+- A Markdown file outside every project, such as a README, gets no diagnostics
+
+### 22. Language server: features reading the text
+
+- Completion of directives, options, roles and targets; rename, hover, folding,
+  semantic tokens; the `% noqa:` and dependency quick fixes
+
+### 23. VS Code, Neovim, Emacs and Helix
+
+- Activation, preview and scroll sync for Markdown; the snippets, their tests
+  and the pages about them
+
+---
+
+## G. Closing the gaps
+
+### 24. Parity audit
+
+As many pull requests as it needs.
+
+- Go through the list at the top and both corpora, and fix every gap RST does
+  not share; file an issue for each of the rest
+- Decide on `{figure-md}`, `{sub-ref}` and the `section_ref` extension
