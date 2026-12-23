@@ -91,7 +91,7 @@ Supported:
 Not yet supported: footnotes and citations, field lists beyond a document's
 leading ``:orphan:``, ``.. raw::``, ``.. class::``, ``.. role::`` with a base
 other than ``code``, ``sub`` or ``sup``, ``.. topic::``,
-``.. sidebar::``, ``.. rubric::`` and ``.. parsed-literal::``.
+``.. sidebar::`` and ``.. parsed-literal::``.
 
 Sphinx
 ------
@@ -155,6 +155,7 @@ Supported:
   and no bold. Its target is a number of at least 1 with an optional ``#``
   section; anything else is reported as ``rfc-reference.invalid-number``.
 - Admonitions, ``.. seealso::`` and version changes: :ref:`features-boxes`.
+- ``.. rubric::``, a heading that is no section: :ref:`rubric`.
 - ``.. code-block::``, ``.. highlight::`` and ``.. literalinclude::``, all
   highlighted at build time.
 - ``.. math::``, rendered to MathML at build time.

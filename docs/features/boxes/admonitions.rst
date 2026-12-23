@@ -89,8 +89,20 @@ admonitions.
 
       .. tip:: They leave you alone, too.
 
-A section title inside a box is reported; use a bold line instead. See
-:ref:`headings-misplaced`.
+A section title inside a box is reported. Use a :ref:`rubric <rubric>`, a
+heading that is no section:
+
+.. rst-example::
+
+   .. note::
+
+      .. rubric:: Before noon
+
+      Pick the apples.
+
+      .. rubric:: After noon
+
+      Press them.
 
 Differences from Sphinx
 -----------------------

@@ -408,7 +408,7 @@ fn index_glossary(
 
 /// Records the title a `:ref:` with no explicit title shows for each target:
 /// the heading an internal target is written directly above, or the caption
-/// of a figure, table or code block — for the targets above it and for its
+/// of a figure, table or code block, or a rubric — for the targets above it and for its
 /// own `:name:` alike, as Sphinx takes them.
 ///
 /// Follows docutils' `PropagateTargets`: consecutive targets chain onto the
@@ -464,6 +464,13 @@ fn element_title(node: &Node) -> (Option<&TargetName>, Option<String>) {
         } => (
             block.name.as_ref().map(Named::value),
             block.caption.as_deref().map(rinx_ast::inline_plain_text),
+        ),
+        Node::Directive {
+            directive: Directive::Rubric(rubric),
+            ..
+        } => (
+            rubric.name.as_ref().map(Named::value),
+            Some(rinx_ast::inline_plain_text(&rubric.title)),
         ),
         _ => (None, None),
     }

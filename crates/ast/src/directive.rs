@@ -23,6 +23,7 @@ use crate::inline_node::InlineNode;
 use crate::named::Named;
 use crate::node::Node;
 use crate::rst_example::RstExample;
+use crate::rubric::Rubric;
 use crate::sectnum::SectnumOptions;
 use crate::span::Span;
 use crate::substitution::SubstitutionDefinition;
@@ -109,6 +110,8 @@ pub enum Directive {
     ///
     /// Boxed like [`Self::Dropdown`], for the same reason.
     RstExample(Box<RstExample>),
+    /// `.. rubric::` — a heading that is no section.
+    Rubric(Box<Rubric>),
     /// `.. grid::` — sphinx-design's responsive row of cells.
     ///
     /// Boxed like [`Self::Dropdown`], for the same reason, and here for the

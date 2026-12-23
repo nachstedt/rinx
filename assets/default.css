@@ -400,6 +400,23 @@ tbody.modindex-group:has(.modindex-toggle:not(:checked)) tr.modindex-submodule {
   margin-bottom: 1rem;
 }
 
+/* `.. rubric::`: a heading that is no section. */
+.document p.rubric {
+  margin: 1.75rem 0 0.75rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-header);
+}
+
+/* No larger than the title of the box it stands in. */
+.document .admonition > p.rubric {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+}
+
+.document .sd-summary-content > p.rubric:first-child { margin-top: 0; }
+
 .document p {
   margin-bottom: 1.25rem;
   color: #334155;

@@ -291,7 +291,7 @@ mod tests {
 
         // When / Then
         assert_eq!(
-            links.directive("rubric", profiles),
+            links.directive("topic", profiles),
             CompatibilityLink {
                 anchor: "compatibility-topic",
                 listed: true

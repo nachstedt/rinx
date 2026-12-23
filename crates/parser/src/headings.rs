@@ -398,7 +398,8 @@ pub(super) fn try_parse_heading(
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::HeadingUnexpected,
             "a section title may only stand at the top level of a document or section, \
-             not inside a block quote, list, table or directive body",
+             not inside a block quote, list, table or directive body; \
+             a `.. rubric::` is a heading that may stand here",
             ctx.line_span(text_line, lines[text_line]),
         ));
     }
