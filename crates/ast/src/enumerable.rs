@@ -101,7 +101,8 @@ pub fn enumerable_elements(nodes: &[Node]) -> Vec<EnumerableElement<'_>> {
 /// The `.. _label:` targets written directly above `siblings[index]`, in the
 /// order they were written.
 ///
-/// A chain of internal targets all name the element after them; anything else
+/// A chain of internal targets all name the element after them, an anonymous
+/// one in it naming it without a label; anything else
 /// — a target with a URI, a comment, a paragraph — ends the chain, as it ends
 /// docutils' propagation of a target to the next element.
 #[must_use]
@@ -109,12 +110,9 @@ pub fn preceding_labels(siblings: &[Node], index: usize) -> Vec<&TargetName> {
     let mut labels: Vec<&TargetName> = siblings[..index]
         .iter()
         .rev()
-        .map_while(|node| match node {
-            Node::Target {
-                name,
-                destination: None,
-                ..
-            } => Some(name.value()),
+        .take_while(|node| node.is_internal_target())
+        .filter_map(|node| match node {
+            Node::Target { name, .. } => Some(name.value()),
             _ => None,
         })
         .collect();
@@ -323,6 +321,23 @@ mod tests {
 
         // Then
         assert_eq!(labels, vec![&TargetName::new("near")]);
+    }
+
+    #[test]
+    fn test_preceding_labels_pass_over_an_internal_anonymous_target() {
+        // Given
+        let nodes = vec![
+            target("first"),
+            Node::AnonymousTarget { destination: None },
+            target("near"),
+            Node::Transition { block: None },
+        ];
+
+        // When / Then
+        assert_eq!(
+            preceding_labels(&nodes, 3),
+            vec![&TargetName::new("first"), &TargetName::new("near")]
+        );
     }
 
     #[test]

@@ -319,7 +319,8 @@ fn justification_html(update_index: usize, ctx: &mut RenderCtx<'_>) -> String {
     else {
         return String::new();
     };
-    let document_links = std::mem::replace(&mut ctx.anonymous_links, AnonymousLinks::of(&body));
+    let body_links = AnonymousLinks::of(&body, ctx.id_allocator);
+    let document_links = std::mem::replace(&mut ctx.anonymous_links, body_links);
     let html = render_nodes_to_html(&body, ctx);
     ctx.anonymous_links = document_links;
     html

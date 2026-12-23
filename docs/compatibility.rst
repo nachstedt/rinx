@@ -110,6 +110,10 @@ Inline markup
          ``name_`` and ``:ref:`` report ``link.ambiguous-target`` rather than
          link the last one, as Sphinx does for a duplicate label. Only the
          first definition writes its anchor ``id``.
+       - A name starting with an underscore is written escaped or in
+         backquotes (``.. _`_a`: url``): ``.. __a: url`` is malformed.
+       - An anonymous target without a destination (``.. __:``, or ``__`` on
+         a line of its own) leads to what follows it.
        - A document with more or fewer anonymous references than anonymous
          targets links as many as pair up, in order; docutils links none.
        - A label or section whose ``id`` would be a glossary term's, an

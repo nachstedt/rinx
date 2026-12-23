@@ -69,13 +69,7 @@ impl DocumentAnchors {
                 anchors.sections.insert(index, id);
             }
             let named = anchors.name_targets(node);
-            if matches!(
-                node,
-                Node::Target {
-                    destination: None,
-                    ..
-                }
-            ) {
+            if node.is_internal_target() {
                 labels_above.extend(named);
             } else {
                 labels_above.clear();
@@ -312,6 +306,23 @@ mod tests {
         assert_eq!(anchors.target(&TargetName::new("setup")), "setup");
         assert_eq!(anchors.sections()[&1].as_str(), "setup-1");
         assert!(!anchors.is_on_section(&TargetName::new("setup")));
+    }
+
+    #[test]
+    fn test_an_anonymous_target_between_a_label_and_its_section_keeps_them_together() {
+        // Given
+        let nodes = vec![
+            label("sec"),
+            Node::AnonymousTarget { destination: None },
+            heading("Sec"),
+        ];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then
+        assert_eq!(anchors.sections()[&2].as_str(), "sec");
+        assert!(anchors.is_on_section(&TargetName::new("sec")));
     }
 
     #[test]

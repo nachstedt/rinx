@@ -399,13 +399,10 @@ fn index_glossary(
 fn record_target_titles(nodes: &[Node], index: &mut ProjectIndex) {
     let mut pending: Vec<&TargetName> = Vec::new();
     for node in nodes {
-        if let Node::Target {
-            name,
-            destination: None,
-            ..
-        } = node
-        {
-            pending.push(name.value());
+        if node.is_internal_target() {
+            if let Node::Target { name, .. } = node {
+                pending.push(name.value());
+            }
             continue;
         }
         let (own_name, title) = element_title(node);

@@ -27,7 +27,7 @@ use super::option_list::try_parse_option_list;
 use super::simple_table::try_parse_simple_table;
 use super::splice::parse_spliced;
 use super::table::try_parse_grid_table;
-use super::target::try_parse_target;
+use super::target::{opens_target, try_parse_target};
 use super::transition::try_parse_transition;
 
 /// Parses an RST-formatted string into a [`Document`], beside the
@@ -466,6 +466,16 @@ fn parse_paragraph(
         );
         paragraph_text.push_str(trimmed);
         current_pos_line += 1;
+
+        // A malformed target is a paragraph of its own: it holds the indented
+        // lines a target would, not the block written directly below.
+        if opens_target(lines[i])
+            && lines
+                .get(current_pos_line)
+                .is_some_and(|next| !next.starts_with(' '))
+        {
+            break;
+        }
 
         // Peek at next line to ensure we don't consume a heading's text line or overline
         if current_pos_line < lines.len() && detect_adornment(lines, current_pos_line).is_some() {

@@ -361,6 +361,7 @@ pub fn render_with_page_assets(
     let hyperlink_targets =
         hyperlink_target::DocumentHyperlinkTargets::collect(doc, index, &anchors);
     let mut id_allocator = anchors.allocator();
+    let anonymous_links = AnonymousLinks::of(&doc.nodes, &mut id_allocator);
     let numbering = numbering::Numbering::new(doc, index, config);
     let scopes = DocumentScopes::of(&doc.nodes);
     let mut ctx = RenderCtx {
@@ -373,7 +374,7 @@ pub fn render_with_page_assets(
         entity_templates,
         entity_template_errors: &mut entity_template_errors,
         doc_path,
-        anonymous_links: AnonymousLinks::of(&doc.nodes),
+        anonymous_links,
         hyperlink_targets: &hyperlink_targets,
         original_doc_path: &doc.path,
         broken_links: &mut broken_links,
@@ -1186,9 +1187,9 @@ Para.
                         .unwrap(),
                     items: vec![ListItem {
                         nodes: vec![Node::AnonymousTarget {
-                            destination: rinx_ast::LinkDestination::Uri(
+                            destination: Some(rinx_ast::LinkDestination::Uri(
                                 "https://example.com/".to_string(),
-                            ),
+                            )),
                         }],
                         block: None,
                     }],
@@ -1226,10 +1227,14 @@ Para.
                     },
                 ]),
                 Node::AnonymousTarget {
-                    destination: rinx_ast::LinkDestination::Uri("https://first.com".to_string()),
+                    destination: Some(rinx_ast::LinkDestination::Uri(
+                        "https://first.com".to_string(),
+                    )),
                 },
                 Node::AnonymousTarget {
-                    destination: rinx_ast::LinkDestination::Uri("https://second.com".to_string()),
+                    destination: Some(rinx_ast::LinkDestination::Uri(
+                        "https://second.com".to_string(),
+                    )),
                 },
             ],
         );
@@ -1260,7 +1265,9 @@ Para.
                     },
                 ]),
                 Node::AnonymousTarget {
-                    destination: rinx_ast::LinkDestination::Uri("https://target.com".to_string()),
+                    destination: Some(rinx_ast::LinkDestination::Uri(
+                        "https://target.com".to_string(),
+                    )),
                 },
             ],
         );

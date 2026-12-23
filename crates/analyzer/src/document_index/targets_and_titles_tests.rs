@@ -904,6 +904,28 @@ fn test_analyze_gives_every_chained_target_the_heading_title() {
 }
 
 #[test]
+fn test_analyze_records_a_title_across_an_internal_anonymous_target() {
+    // Given — docutils hands the label on through the anonymous target
+    let doc = Document::new(
+        "guide.rst".to_string(),
+        vec![
+            label("install"),
+            Node::AnonymousTarget { destination: None },
+            heading("Installing"),
+        ],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then
+    assert_eq!(
+        index.target_titles.get(&TargetName::new("install")),
+        Some(&"Installing".to_string())
+    );
+}
+
+#[test]
 fn test_analyze_records_no_title_for_a_target_labelling_a_paragraph() {
     // Given
     let doc = Document::new(

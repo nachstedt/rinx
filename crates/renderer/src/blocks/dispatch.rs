@@ -27,7 +27,7 @@ use super::math::render_math;
 use super::option_list::render_option_list;
 use super::source_line::{LineExtent, mark_source_lines};
 use super::table_directive::{TableDirectiveParams, render_table_directive};
-use super::target_anchor::render_target_anchor;
+use super::target_anchor::{render_anonymous_target_anchor, render_target_anchor};
 use super::uml::render_uml_directive;
 use crate::RenderCtx;
 use crate::inline::render_inline;
@@ -190,8 +190,10 @@ pub(crate) fn render_nodes_with_paragraph_class(
             } => {
                 render_target_anchor(html, name.value(), ctx);
             }
-            // External targets, anonymous targets and comments produce no
-            // HTML output.
+            Node::AnonymousTarget { destination: None } => {
+                render_anonymous_target_anchor(html, node, ctx);
+            }
+            // External targets and comments produce no HTML output.
             Node::Target { .. } | Node::AnonymousTarget { .. } | Node::Comment => {}
             Node::Transition { .. } => {
                 let _ = writeln!(html, "<hr />");

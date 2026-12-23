@@ -604,10 +604,11 @@ diagnostic_codes! {
     // --- Hyperlink targets ---------------------------------------------------
     /// A `.. _` line that is no hyperlink target: its name is not ended by a
     /// colon followed by a blank or the end of the line (`.. _name`,
-    /// `.. _a:b`), or opens a backquote it never closes. docutils' "malformed
-    /// hyperlink target". The line stays on the page as a paragraph. A name
-    /// holding such a colon is written escaped (`.. _a\: b: url`) or in
-    /// backquotes (`` .. _`a: b`: url ``).
+    /// `.. _a:b`), opens with an underscore (`.. __a: url`), or opens a
+    /// backquote it never closes. docutils' "malformed hyperlink target". The
+    /// line stays on the page as a paragraph. A name holding such a colon or
+    /// underscore is written escaped (`.. _a\: b: url`) or in backquotes
+    /// (`` .. _`a: b`: url ``).
     TargetMalformed => "target.malformed",
 
     // --- Definitions several documents claim --------------------------------

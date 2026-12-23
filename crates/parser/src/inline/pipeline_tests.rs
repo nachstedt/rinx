@@ -245,7 +245,9 @@ fn test_parse_creates_anonymous_target_node() {
     assert_eq!(
         doc.nodes[0],
         Node::AnonymousTarget {
-            destination: rinx_ast::LinkDestination::Uri("https://example.com".to_string())
+            destination: Some(rinx_ast::LinkDestination::Uri(
+                "https://example.com".to_string()
+            ))
         }
     );
 }

@@ -52,9 +52,11 @@ pub enum Node {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         block: Option<BlockId>,
     },
-    /// `.. __: destination`, consumed in order by anonymous references.
+    /// `.. __: destination`, or `__ destination` for short, consumed in order
+    /// by anonymous references. Without a destination it is an internal
+    /// target, leading to what follows as `.. _name:` does.
     AnonymousTarget {
-        destination: LinkDestination,
+        destination: Option<LinkDestination>,
     },
     BulletList {
         bullet: char,
@@ -186,6 +188,21 @@ impl Node {
         }
     }
 
+    /// Whether this is an internal target — `.. _name:` or the anonymous
+    /// `.. __:` — which stands for the element after it. A run of them
+    /// all stand for the same element, as docutils' `PropagateTargets` hands
+    /// each on to the next.
+    #[must_use]
+    pub fn is_internal_target(&self) -> bool {
+        matches!(
+            self,
+            Self::Target {
+                destination: None,
+                ..
+            } | Self::AnonymousTarget { destination: None }
+        )
+    }
+
     /// The lines this node was written over, when the parse recorded them:
     /// its handle into the [`SourceMap`](crate::SourceMap).
     #[must_use]
@@ -239,6 +256,24 @@ impl Node {
 mod tests {
     use super::*;
     use crate::table::TableCell;
+
+    #[test]
+    fn test_is_internal_target_tells_a_target_without_a_destination() {
+        // Given
+        let named = |destination| Node::Target {
+            name: TargetName::new("a").into(),
+            destination,
+            block: None,
+        };
+        let uri = || Some(LinkDestination::Uri("https://example.org".to_string()));
+
+        // When / Then
+        assert!(named(None).is_internal_target());
+        assert!(Node::AnonymousTarget { destination: None }.is_internal_target());
+        assert!(!named(uri()).is_internal_target());
+        assert!(!Node::AnonymousTarget { destination: uri() }.is_internal_target());
+        assert!(!Node::Comment.is_internal_target());
+    }
 
     #[test]
     fn test_table_node_serialization_roundtrip() {

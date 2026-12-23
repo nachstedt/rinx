@@ -65,6 +65,7 @@ fn with_ctx_over<R>(
     let math = crate::math::MathRenderer::new();
     let highlighter = crate::highlight::Highlighter::new();
     let anchors = rinx_ast::DocumentAnchors::of(nodes);
+    let mut id_allocator = anchors.allocator();
     // No test here renders a numbered caption through this context: numbering
     // needs the document, and these tests render one construct at a time.
     let config = crate::config::SiteConfig::default();
@@ -84,7 +85,7 @@ fn with_ctx_over<R>(
         entity_templates: &crate::blocks::EntityTemplates::new(),
         entity_template_errors: &mut Vec::new(),
         doc_path,
-        anonymous_links: crate::anonymous_links::AnonymousLinks::of(nodes),
+        anonymous_links: crate::anonymous_links::AnonymousLinks::of(nodes, &mut id_allocator),
         hyperlink_targets: &crate::hyperlink_target::DocumentHyperlinkTargets::default(),
         original_doc_path: doc_path,
         broken_links: &mut Vec::new(),
@@ -112,7 +113,7 @@ fn with_ctx_over<R>(
         anchors: &anchors,
         at_top_level: true,
         contents_backlinks: &mut std::collections::HashMap::new(),
-        id_allocator: &mut anchors.allocator(),
+        id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
         scopes: &rinx_scope::DocumentScopes::of(nodes),
