@@ -1,0 +1,10 @@
+{# Draws a `.. harvest::` as a sentence. #}
+<div class="harvest" id="{{ anchor }}">
+  <p>
+    🧺 <strong>{{ attributes.variety }}</strong>
+    {%- if attributes.weight %}, {{ attributes.weight }}{% endif %}
+    {%- if attributes.picked %},
+    picked on {{ attributes.picked }}{% endif %}
+  </p>
+  {{ content }}
+</div>

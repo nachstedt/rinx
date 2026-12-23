@@ -71,8 +71,10 @@ if grep -q "diagrams = True" "$ENTITY_BUILD_FILE"; then
     exit 1
 fi
 
-if build_output=$($BAZEL build "$TARGET" 2>&1); then
-    echo "ERROR: The build succeeded although entities/diagrams.rst draws a flowchart."
+# `--keep_going`, since the two kinds of picture are on two pages, and Bazel
+# otherwise stops at whichever fails first.
+if build_output=$($BAZEL build --keep_going "$TARGET" 2>&1); then
+    echo "ERROR: The build succeeded although entities/flowcharts.rst draws one."
     exit 1
 fi
 if grep -q "entity-flow.diagrams-disabled" <<<"$build_output" \
@@ -85,7 +87,7 @@ else
 fi
 
 echo "=== Testing that a generated sequence diagram needs the same opt-in ==="
-# The same failed build: entities/diagrams.rst draws both kinds of picture.
+# The same failed build: entities/sequence_diagrams.rst draws these.
 if grep -q "entity-sequence.diagrams-disabled" <<<"$build_output"; then
     echo "SUCCESS: A sequence diagram without the opt-in failed under its own code."
 else

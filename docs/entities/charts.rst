@@ -1,196 +1,165 @@
-Charting the graph
-==================
+.. _entity-charts:
 
-An ``.. entity-pie::`` asks the entity graph the question an
-``.. entity-table::`` asks, and answers it as proportions instead of as rows.
-Each line of its body is one filter, and the wedge it draws is how many
-entities that filter selects.
+Charts
+======
 
-``.. needpie::`` is accepted as a second spelling of the same directive, so a
-project migrating from sphinx-needs keeps its documents unchanged.
+Two directives count entities and draw the numbers. rinx draws the charts
+itself, so you need not allow diagrams for them.
 
-Unlike the flowcharts and diagrams on the neighbouring page, a chart is drawn
-while the page is rendered rather than compiled by a build action — so this
-library sets no ``diagrams = True``, starts no JVM, and pays nothing for the
-charts below beyond drawing them.
+Pie charts
+----------
 
-Counting by type
-----------------
+Each line of an ``.. entity-pie::`` is a :ref:`filter <entity-filters>`, and its
+slice is as large as the number of entities it selects. ``.. needpie::`` is the
+name of sphinx-needs for it.
 
-The argument is the chart's title, and ``:labels:`` names the wedges in the
-order their filters were written.
+.. rst-example::
 
-.. entity-pie:: Entities by type
-   :labels: Requirements, Specifications, Implementations, Tests
+   .. entity-pie:: Requirements by status
+      :labels: Open, In progress, Closed
+      :legend:
 
-   type == "req"
-   type == "spec"
-   type == "impl"
-   type == "test"
+      type == "req" and status == "open"
+      type == "req" and status == "in_progress"
+      type == "req" and status == "closed"
 
-A legend and colours of your own
---------------------------------
+A line can also be a number, for things that are not entities:
 
-``:legend:`` draws a key naming each wedge with its count, and ``:colors:``
-replaces the built-in palette — as CSS hex or one of the basic colour
-keywords. A ``:name:`` makes the chart a cross-reference target like any other
-figure.
+.. rst-example::
 
-.. entity-pie:: Requirements by status
-   :labels: Open, In progress, Closed
-   :legend:
-   :colors: #4c72b0, #dd852c, #55a868
-   :caption: Where the requirements on this site stand
-   :align: center
-   :width: 520px
-   :name: requirement-status-chart
+   .. entity-pie:: Where the apples go
+      :labels: Cider, Pies, Wasps
+      :colors: #dd852c, #55a868, #f2c94c
+      :width: 320px
+      :caption: Apples of last year, in baskets
+      :name: apples-pie
 
-   type == "req" and status == "open"
-   type == "req" and status == "in_progress"
-   type == "req" and status == "closed"
+      40
+      12
+      3
 
-The chart above is :ref:`requirement-status-chart`.
+   The wasps of :ref:`apples-pie` came uninvited.
 
-Scoping a whole chart once
---------------------------
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-A ``:filter:`` narrows the entities before any wedge counts them, so a chart
-about one part of the project need not repeat that condition on every line.
-``startswith`` and ``endswith`` are the two string methods the filter language
-has, which is how a chart selects by id prefix.
-
-.. needpie:: Requirements by id prefix
-   :filter: type == "req"
-   :labels: REQ_, everything else
-   :legend:
-
-   id.startswith("REQ_")
-   not id.startswith("REQ_")
-
-Numbers written outright
-------------------------
-
-A body line that is a plain number is used as the wedge's size directly,
-for a chart whose data does not come from the graph at all.
-
-.. entity-pie:: Effort by phase (person-days)
-   :labels: Analysis, Design, Implementation, Verification
-   :legend:
-
-   12
-   18
-   40
-   25
+   * - Option
+     - Effect
+   * - ``:labels:``
+     - The names of the slices, in the order of the lines.
+   * - ``:legend:``
+     - Shows a list of the slices with their numbers.
+   * - ``:filter:``
+     - Counts only the entities that this filter selects as well.
+   * - ``:colors:``
+     - The colours of the slices, such as ``#4c72b0``, ``#abc`` or ``green``.
+       A short list starts again from its beginning.
+   * - ``:text_color:``
+     - The colour of the percentages.
+   * - ``:caption:``, ``:name:``, ``:align:``, ``:width:``, ``:scale:``,
+       ``:class:``
+     - As on every :ref:`diagram <diagrams>`.
 
 Bar charts
 ----------
 
-An ``.. entity-bar::`` (sphinx-needs' ``.. needbar::``) asks the same question
-in two dimensions. Each body line is one *series* — a legend entry, drawn in one
-colour — and each comma-separated cell of it is one *category* along the axis.
-A cell is a filter whose count is the bar's height, or a number written
-outright.
+Each line of an ``.. entity-bar::`` is a row of numbers or filters, separated by
+commas. ``.. needbar::`` is the name of sphinx-needs for it.
 
-``:xlabels: FROM_DATA`` takes the category names from the first line and
-``:ylabels: FROM_DATA`` the series names from the first cell of every line —
-the shape sphinx-needs' own examples use. ``:stacked:`` piles a category's
-series on top of each other, ``:show_sum:`` writes each bar's value inside it
-and ``:show_top_sum:`` the stack's total above it.
+.. rst-example::
 
-.. needbar:: Work done and left to do
-   :legend:
-   :xlabels: FROM_DATA
-   :ylabels: FROM_DATA
-   :stacked:
-   :show_sum:
-   :show_top_sum:
-   :name: status-bar-chart
+   .. entity-bar:: Requirements with and without tags
+      :filter: type == "req"
+      :xlabels: FROM_DATA
+      :ylabels: FROM_DATA
+      :legend:
 
-   , Still to do, Done
-   Requirements, type == "req" and status != "closed", type == "req" and status == "closed"
-   Specifications, type == "spec" and status == "draft", type == "spec" and status == "approved"
+      , With, Without
+      Cellar, owner=="cellar" and tags, owner=="cellar" and not tags
+      Workshop, owner=="workshop" and tags, owner=="workshop" and not tags
 
-The chart above is :ref:`status-bar-chart`.
+``FROM_DATA`` takes the names from the first line and from the first entry of
+each line. You can also write them in the options:
 
-Labels, axis titles and turned text
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. rst-example::
 
-Labels may equally be written as options, pairing with the rows and columns by
-position. Without ``:stacked:`` the series stand side by side. Axis titles
-name the axes, and the three rotation options turn the category labels, the
-value labels and the written values by any whole number of degrees.
+   .. entity-bar:: Baskets picked
+      :xlabels: August, September, October
+      :ylabels: Apples, Pears
+      :x_axis_title: Month
+      :y_axis_title: Baskets
+      :stacked:
+      :show_sum:
+      :show_top_sum:
+      :legend:
 
-.. entity-bar:: Entities by type
-   :xlabels: Requirements, Specifications, Implementations, Tests
-   :ylabels: Count
-   :x_axis_title: Entity type
-   :y_axis_title: Entities
-   :xlabels_rotation: 30
-   :show_top_sum:
-   :caption: Every type this site declares, counted
-   :align: center
-   :width: 560px
+      14, 40, 22
+      6, 11, 0
 
-   type == "req", type == "spec", type == "impl", type == "test"
+.. rst-example::
 
-Horizontal, transposed, and numbers written outright
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   .. entity-bar:: Baskets per picker
+      :xlabels: Ada, Bruno, Cleo
+      :ylabels: Baskets
+      :horizontal:
+      :show_top_sum:
+      :colors: #55a868
+      :width: 420px
 
-``:horizontal:`` runs the bars rightwards, the first category at the top, and
-``:transpose:`` swaps series and categories after the labels are read.
-``:separator:`` changes what a body line is split on — useful when a filter
-itself holds a comma; the label options are always comma-separated — and ``:colors:`` and ``:text_color:`` take the same spellings
-a pie chart's do.
+      31, 24, 38
 
-.. entity-bar:: Effort by phase (person-days)
-   :xlabels: Analysis, Design, Build
-   :ylabels: Planned, Spent
-   :separator: ;
-   :horizontal:
-   :transpose:
-   :legend:
-   :show_sum:
-   :sum_rotation: 0
-   :colors: #8fb3de, #f2b880
-   :text_color: #333333
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
 
-   12; 18; 40
-   10; 21; 35
+   * - Option
+     - Effect
+   * - ``:xlabels:``, ``:ylabels:``
+     - The names of the columns and of the rows, or ``FROM_DATA``.
+   * - ``:legend:``
+     - Shows which colour is which row.
+   * - ``:stacked:``
+     - Puts the rows on top of each other instead of side by side.
+   * - ``:horizontal:``
+     - Draws the bars from left to right.
+   * - ``:transpose:``
+     - Swaps rows and columns.
+   * - ``:show_sum:``
+     - Writes the number into each bar.
+   * - ``:show_top_sum:``
+     - Writes the number, or the sum of the stack, at the end of the bar.
+   * - ``:x_axis_title:``, ``:y_axis_title:``
+     - Names the axes.
+   * - ``:xlabels_rotation:``, ``:ylabels_rotation:``, ``:sum_rotation:``
+     - Turns the names or numbers by so many degrees.
+   * - ``:separator:``
+     - What separates the entries of a line, if not a comma.
+   * - ``:filter:``, ``:text_color:``
+     - As on a pie chart.
+   * - ``:colors:``
+     - The colours of the rows. After a short list, rinx goes on with its own.
+   * - ``:caption:``, ``:name:``, ``:align:``, ``:width:``, ``:scale:``,
+       ``:class:``
+     - As on every :ref:`diagram <diagrams>`.
 
-Scoping a whole bar chart once
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+If a filter holds a comma itself, choose another ``:separator:``. The labels in
+the options are always separated by commas.
 
-As on a pie, ``:filter:`` narrows the entities before any cell counts them.
+Differences from sphinx-needs
+-----------------------------
 
-.. entity-bar:: Requirements by owner and status
-   :filter: type == "req"
-   :xlabels: Open, In progress, Closed
-   :ylabels: platform, everyone else
-   :legend:
-   :stacked:
+- A chart in which everything counts zero gets a warning and is not drawn.
+- If the number of labels does not fit, or a line is too short, you get a
+  warning and a chart. sphinx-needs stops the build.
+- Degrees have to be whole numbers.
+- ``:style:``, ``:tags:``, ``:status:``, ``:types:`` and ``:cypher:`` are not
+  supported on either chart.
+- On a pie chart, ``:explode:``, ``:shadow:``, ``:filter-func:`` and
+  ``:filter_warning:`` are not supported either.
 
-   owner == "platform" and status == "open", owner == "platform" and status == "in_progress", owner == "platform" and status == "closed"
-   owner != "platform" and status == "open", owner != "platform" and status == "in_progress", owner != "platform" and status == "closed"
+See also
+--------
 
-When nothing matches
---------------------
-
-A chart whose every wedge counts zero has nothing to draw, and that is
-reported rather than left as a blank space — an empty chart is far more often
-a filter that no longer matches than a deliberate statement. The suppression
-below is what keeps this example page warning-free.
-
-.. noqa: entity-pie.empty-result
-
-.. entity-pie:: Entities of a type nothing declares
-   :labels: Nothing
-
-   type == "no-such-type"
-
-The same holds for a bar chart whose every cell counts zero.
-
-.. noqa: entity-bar.empty-result
-
-.. entity-bar:: Entities of a type nothing declares
-
-   type == "no-such-type", type == "nor-this-one"
+- :ref:`diagnostics`: the codes that start with ``entity-pie.`` and
+  ``entity-bar.``.

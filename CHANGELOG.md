@@ -511,6 +511,11 @@ incompatible ways.
 - The editor preview no longer stays empty when it is closed and opened again
   while VS Code is still loading it for the first time: a page that has not
   loaded after five seconds is shown in a new panel.
+- Flowcharts, sequence diagrams and architecture diagrams show the relations and
+  fields that an `.. entity-update::` changed, as tables already did.
+- The default stylesheet no longer draws an empty band in an entity without a
+  text and a bar before a link to an entity. It frames an `.. entity-update::`,
+  and keeps a chart within the width of the text.
 
 ## [0.2.1] - 2026-12-14
 

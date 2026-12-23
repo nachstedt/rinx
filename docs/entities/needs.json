@@ -1,66 +1,69 @@
 {
     "created": "2026-09-13T09:00:00.000000",
     "current_version": "2.0",
-    "project": "Upstream platform",
+    "project": "Press Maker Ltd",
     "versions": {
         "1.0": {
             "created": "2026-03-01T09:00:00.000000",
             "needs": {
-                "PLAT_REQ_1": {
-                    "id": "PLAT_REQ_1",
+                "PM_REQ_1": {
+                    "id": "PM_REQ_1",
                     "type": "req",
-                    "title": "Retired: the platform boots",
+                    "title": "The motor starts",
                     "status": "closed",
-                    "owner": "platform-team",
-                    "docname": "upstream/requirements",
+                    "owner": "press maker",
+                    "docname": "press/requirements",
                     "lineno": 14,
                     "is_need": true,
-                    "type_name": "Requirement",
-                    "type_color": "#BFD8D2"
+                    "type_name": "Requirement"
                 }
             }
         },
         "2.0": {
             "created": "2026-09-01T09:00:00.000000",
             "needs": {
-                "PLAT_REQ_1": {
-                    "id": "PLAT_REQ_1",
+                "PM_REQ_1": {
+                    "id": "PM_REQ_1",
                     "type": "req",
-                    "title": "The platform boots within one second",
+                    "title": "The motor starts within one second",
                     "status": "closed",
-                    "owner": "platform-team",
-                    "tags": ["startup", "performance"],
-                    "links": ["PLAT_SPEC_1"],
-                    "content": "Measured from power-on to the first rendered frame.\n\nThe upstream project owns this requirement; this site only shows it.",
-                    "docname": "upstream/requirements",
+                    "owner": "press maker",
+                    "tags": [
+                        "motor"
+                    ],
+                    "links": [
+                        "PM_SPEC_1"
+                    ],
+                    "content": "Measured with an *empty* basket.",
+                    "docname": "press/requirements",
                     "lineno": 14,
                     "is_need": true,
-                    "type_name": "Requirement",
-                    "type_color": "#BFD8D2",
-                    "parent_needs": [],
-                    "sections": ["Boot"]
+                    "type_name": "Requirement"
                 },
-                "PLAT_REQ_2": {
-                    "id": "PLAT_REQ_2",
+                "PM_REQ_2": {
+                    "id": "PM_REQ_2",
                     "type": "req",
-                    "title": "The platform survives a power cut",
+                    "title": "The motor survives a blocked basket",
                     "status": "open",
-                    "owner": "platform-team",
-                    "tags": ["resilience"],
-                    "content": "No data written before the cut is lost.",
-                    "docname": "upstream/requirements",
+                    "owner": "press maker",
+                    "tags": [
+                        "motor",
+                        "safety"
+                    ],
+                    "content": "It switches itself off when it gets hot.",
+                    "docname": "press/requirements",
                     "lineno": 31,
                     "is_need": true,
                     "type_name": "Requirement"
                 },
-                "PLAT_SPEC_1": {
-                    "id": "PLAT_SPEC_1",
+                "PM_SPEC_1": {
+                    "id": "PM_SPEC_1",
                     "type": "spec",
-                    "title": "Boot sequence",
+                    "title": "Motor controller",
                     "status": "approved",
-                    "content": "The loader starts three services in parallel.",
-                    "docname": "upstream/specifications",
-                    "lineno": 8,
+                    "content": "One relay, no software.",
+                    "docname": "press/requirements",
+                    "lineno": 48,
                     "is_need": true,
                     "type_name": "Specification"
                 }

@@ -15,7 +15,6 @@ rinx_library(
         "compatibility.rst",
         "diagnostics.rst",
         "editors.rst",
-        "entities.rst",
         "getting_started.rst",
         "index.rst",
         "intersphinx.rst",
@@ -46,7 +45,7 @@ rinx_site(
     # action derives back-links from its relations, and each render action
     # reads its labels.
     entity_schema = "//docs/entities:entities.toml",
-    entity_templates = ["//docs/entities:entity_audit_event.html"],
+    entity_templates = ["//docs/entities:entity_harvest.html"],
     # Other sites this one links into, Sphinx's intersphinx. A reference no
     # document here defines is looked up in these; see
     # `features/links/intersphinx/index.rst`.

@@ -9,7 +9,7 @@
 #   - `.. csv-table::` with `:file:`   (docs/features/tables/csv_table.rst)
 #   - `.. include::`                   (docs/features/structure/includes.rst)
 #   - `.. literalinclude::`            (docs/features/code/literalinclude.rst)
-#   - `.. needimport::`                (docs/entities/imported.rst)
+#   - `.. needimport::`                (docs/entities/importing.rst)
 #
 # The last one lives in a different package, which is why the BUILD file to
 # edit is a parameter rather than a constant: `entities.toml` is a parse-time
@@ -31,7 +31,7 @@ ENTITY_BUILD=docs/entities/BUILD.bazel
 CSV_DOC=docs/features/tables/csv_table.rst
 INCLUDE_DOC=docs/features/structure/includes.rst
 LITERAL_DOC=docs/features/code/literalinclude.rst
-IMPORT_DOC=docs/entities/imported.rst
+IMPORT_DOC=docs/entities/importing.rst
 
 # Every file this run has copied aside, so a failure at any point puts the
 # working tree back exactly as it found it.

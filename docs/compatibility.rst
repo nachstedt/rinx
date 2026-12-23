@@ -480,78 +480,46 @@ always available, and its name cannot be used by an entity schema.
        (sphinx-design)
      - ❌
      -
-   * - ``.. needtable::`` (sphinx-needs), as ``.. entity-table::``
+   * - :doc:`Tables of entities <entities/tables>` (``.. entity-table::``, ``..
+       needtable::`` of sphinx-needs)
      - ✅ ℹ️
-     - - ``:style: datatables`` is refused.
-       - ``:show_filters:``, ``:show_parts:``, ``:filter-func:``,
-         ``:filter_warning:``, ``:cypher:``, ``:export_id:``,
-         ``:max_items:``, ``:page_size:``, ``:sort_by:``, ``:style_row:``,
-         ``:style_col:`` and ``:tags:``/``:status:``/``:types:`` are not
+     - - ``:style: datatables`` and the options that call Python are not
          supported.
-       - Rows are ordered by id unless ``:sort:`` is given.
-   * - ``.. needflow::`` (sphinx-needs), as ``.. entity-flow::``
+   * - :doc:`Flowcharts of entities <entities/flowcharts>` (``..
+       entity-flow::``, ``.. needflow::`` of sphinx-needs)
      - ✅ ℹ️
-     - - Without ``:relations:``, every declared relation is drawn, not just
-         ``links``.
-       - Edges to entities outside the filter are not drawn.
-       - ``:direction:`` is ``TB`` or ``LR`` only.
-       - ``:show_filters:``, ``:show_legend:``, ``:highlight:``,
-         ``:border_color:``, ``:filter-func:``, ``:cypher:``,
-         ``:filter_warning:``, ``:export_id:``, ``:max_items:``,
-         ``:sort_by:``, ``:engine:``, ``:alt:``, ``:height:``, the
-         ``:root_id:`` family and ``:tags:``/``:status:``/``:types:`` are
-         refused.
-       - Needs ``diagrams = True`` on the library.
-   * - ``.. needsequence::`` (sphinx-needs), as ``.. entity-sequence::``
+     - - Draws every relation, not just ``links``.
+       - ``:highlight:``, ``:root_id:`` and others are not supported.
+   * - :doc:`Sequence diagrams of entities <entities/sequence_diagrams>` (``..
+       entity-sequence::``, ``.. needsequence::`` of sphinx-needs)
      - ✅ ℹ️
      - - ``:relations:`` is mandatory.
-       - Several starts share one visited set: nothing is drawn twice.
-       - Every lifeline is declared with its title.
-       - An unknown start warns; the other starts are still drawn.
-       - ``:show_filters:``, ``:show_legend:``, ``:show_link_names:``,
-         ``:highlight:``, ``:filter-func:``, ``:sort_by:``, ``:export_id:``,
-         ``:filter_warning:``, ``:height:``, ``:engine:`` and
-         ``:tags:``/``:status:``/``:types:`` are refused.
-       - Needs ``diagrams = True`` on the library.
-   * - ``.. needpie::`` (sphinx-needs), as ``.. entity-pie::``
+   * - :doc:`Pie charts <entities/charts>` (``.. entity-pie::``, ``..
+       needpie::`` of sphinx-needs)
      - ✅ ℹ️
-     - - ``:labels:`` of the wrong length warns; the wedges are still drawn.
-       - ``:explode:``, ``:shadow:``, ``:style:``, ``:filter-func:``,
-         ``:filter_warning:``, ``:cypher:`` and
-         ``:tags:``/``:status:``/``:types:`` are refused.
-   * - ``.. needbar::`` (sphinx-needs), as ``.. entity-bar::``
+     - - ``:explode:``, ``:shadow:`` and ``:style:`` are not supported.
+   * - :doc:`Bar charts <entities/charts>` (``.. entity-bar::``, ``..
+       needbar::`` of sphinx-needs)
      - ✅ ℹ️
-     - - A ragged row is padded with zeros and warns.
-       - A label list of the wrong length keeps the data and warns.
-       - A rotation that is not whole degrees is refused.
-       - ``:style:`` and ``:status:``/``:tags:``/``:types:``/``:cypher:``
-         are refused.
+     - - ``:style:`` is not supported.
    * - .. _compatibility-needlist:
 
        ``.. needlist::`` (sphinx-needs)
      - ❌
      -
-   * - ``.. needimport::`` (sphinx-needs)
+   * - :doc:`Importing needs <entities/importing>` (``.. needimport::`` of
+       sphinx-needs)
      - ✅ ℹ️
-     - - The file must be declared in ``parse_data``; a URL is refused.
-       - ``needs_import_keys`` is the ``[import_keys]`` table of the entity
-         schema; an undeclared key is refused.
-       - ``:hide:``, ``:collapse:``, ``:layout:``, ``:style:``,
-         ``:template:``, ``:pre_template:``, ``:post_template:``,
-         ``:allow_type_coercion:`` and ``:parse_by_doctype:`` are refused.
-       - Named sections cannot be imported.
-       - Warnings from imported prose carry no position.
-   * - ``.. needextend::`` (sphinx-needs), as ``.. entity-update::``
+     - - Nothing is downloaded.
+       - The options for layouts and templates are not supported.
+   * - :doc:`Updating entities <entities/updates>` (``.. entity-update::``,
+       ``.. needextend::`` of sphinx-needs)
      - ✅ ℹ️
-     - - Renders a box by default; set ``show_entity_updates`` to hide it.
-       - The original value and every change stay traceable.
-       - Conflicting updates warn.
-       - ``id``, ``type``, ``type_name``, ``docname``, ``title`` and
-         sections cannot be changed.
+     - - Contradicting updates warn, and the title cannot be changed.
    * - ``.. needservice::`` (sphinx-needs)
      - ❌
-     - - Refused: the build never queries external services. Import a
-         ``needs.json`` with ``.. needimport::`` instead.
+     - - Refused, since a build asks no services. :doc:`Import a needs.json
+         <entities/importing>` instead.
    * - Dynamic functions (``[[copy('id')]]``, sphinx-needs)
      - ❌
      -
@@ -561,11 +529,11 @@ always available, and its name cannot be used by an entity schema.
      - - Needs ``diagrams = True`` on the library.
        - ``:alt:``, ``:height:``, ``:max-width:``, ``:html_format:`` and
          ``:latex_format:`` are not supported.
-   * - ``.. needuml::`` / ``.. needarch::`` (sphinx-needs), as
-       ``.. entity-diagram::`` / ``.. entity-arch::``
+   * - :doc:`Architecture diagrams <entities/architecture>` (``..
+       entity-diagram::``, ``.. entity-arch::``, ``.. needuml::`` and ``..
+       needarch::`` of sphinx-needs)
      - ✅ ℹ️
-     - - As ``.. uml::``. ``:save:`` is not supported.
-       - ``imports()`` takes an explicit id.
+     - - ``:save:`` is not supported, and ``imports()`` takes an id.
    * - :doc:`features/structure/if_builder` (``.. if-builder::`` of
        sphinx-simplepdf)
      - ✅ ℹ️
@@ -955,46 +923,25 @@ A project-declared construct vocabulary covering the ground of `sphinx-needs
    * - Feature
      - Status
      - Notes
-   * - User-declared entity types (``.. req::``, …)
+   * - :doc:`Entity types of your own <entities/schema>` (``.. req::``, …), with
+       attributes, sections, relations, back-links, roles and ids
      - ✅
      -
-   * - Typed attributes
-     - ✅
-     -
-   * - Named prose sections
-     - ✅
-     -
-   * - Typed relations and derived back-links
-     - ✅
-     -
-   * - Entity roles
-     - ✅
-     -
-   * - Explicit, derived and generated ids
-     - ✅
-     -
-   * - Value patterns (sphinx-needs' ``schemas.json`` ``pattern``)
+   * - :ref:`Patterns for values and ids <entity-patterns>`
      - ✅ ℹ️
-     - - Rust ``regex`` dialect: no lookaround or backreferences.
-       - Conditional and network rules are not converted.
-   * - sphinx-needs configuration (``needs_*``, ``ubproject.toml``,
-       ``schemas.json``) as an entity schema
+     - - No look-around and no backreferences.
+   * - :ref:`Filters <entity-filters>`
      - ✅ ℹ️
-     - - Converted by ``rinx needs_schema`` for the build, and read by the
-         language server from ``conf.py`` and its ``needs_from_toml``.
-       - Need types, fields, links, statuses, ``needs_id_required``,
-         ``needs_import_keys`` and type-scoped ``schemas.json`` rules carry
-         over; constraints, variants, global options, computed links and
-         conditional or network rules are reported, not converted.
-       - Every field and link is declared on every type, as sphinx-needs
-         scopes none.
-   * - Filter strings
+     - - A language of rinx's own, close to Python's. Values cannot be compared
+         by size.
+   * - :doc:`Converting the settings of sphinx-needs <entities/sphinx_needs>`
+       (``needs_*``, ``ubproject.toml``, ``schemas.json``)
      - ✅ ℹ️
-     - - Arithmetic, ordering comparisons, attribute access, calls other
-         than ``startswith``/``endswith`` and ``filter_func`` are refused.
-   * - JSON Schema for the entity schema file
-     - ✅ ℹ️
-     - - Checks structure only; the build checks references.
-   * - Per-type presentation templates
+     - - Constraints, variants, global options, computed links and conditional
+         rules are reported, not converted.
+   * - :doc:`Templates for entity types <entities/appearance>`
      - ✅
      -
+   * - A JSON schema that checks the entity schema in an editor
+     - ✅ ℹ️
+     - - Checks the keys. Only the build checks what they refer to.

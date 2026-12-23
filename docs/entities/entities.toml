@@ -1,28 +1,12 @@
 #:schema ../../schemas/entities.schema.json
 #
-# A worked entity meta-model.
-#
-# The first half reproduces sphinx-needs' built-in vocabulary closely enough
-# that an existing project can migrate by choosing a schema rather than by
-# changing its documents. The second half is CPython's `.. audit-event::`,
-# which is here to prove the model is not sphinx-needs in disguise: it maps a
-# comma-separated signature onto three attributes and derives its id from one
-# of them, neither of which sphinx-needs can express.
+# The entity types that the pages in this directory use. The first four are
+# the ones sphinx-needs has built in; the others show that an entity need not
+# be a requirement. `schema.rst` explains what each key means.
 
-# ── Import keys ─────────────────────────────────────────────────────
-#
-# Names a `.. needimport::` may write instead of a path — sphinx-needs spells
-# this `needs_import_keys` in its `conf.py`. It lives here rather than in the
-# build file because the alias is written in a *document*, so its meaning
-# belongs with the project's own vocabulary.
-#
-# A value resolves the way every written path in this build does: relative to
-# this file, or to the source root with a leading `/`. The file must still be
-# declared in the library's `parse_data`, since only the build system can put
-# it in the parse action's sandbox.
-
+# Names that a `.. needimport::` may write instead of a path.
 [import_keys]
-upstream_platform = "needs.json"
+press_maker = "needs.json"
 
 # ── Requirements ────────────────────────────────────────────────────
 
@@ -32,14 +16,11 @@ label = "Requirement"
 argument = { fields = ["title"] }
 id = { prefix = "REQ_" }
 
-
-# `title` is an ordinary attribute; nothing about the name is privileged in
-# the schema. The rendering convention is that an attribute called `title`
-# becomes the entity's heading rather than a row of its field table.
 [[entity_type.attribute]]
 name = "title"
 label = "Title"
 type = "string"
+
 [[entity_type.attribute]]
 name = "status"
 label = "Status"
@@ -56,15 +37,10 @@ type = "list<string>"
 name = "owner"
 label = "Owner"
 type = "string"
-required = true
 
-# Sections are the part that goes beyond sphinx-needs: their content is
-# fully-parsed RST, not a string, so it may hold nested directives,
-# cross-references, code blocks — anything a document may hold.
 [[entity_type.section]]
 name = "verification-criteria"
 label = "Verification criteria"
-required = true
 
 [[entity_type.section]]
 name = "safety-comment"
@@ -94,14 +70,11 @@ label = "Specification"
 argument = { fields = ["title"] }
 id = { prefix = "SPEC_" }
 
-
-# `title` is an ordinary attribute; nothing about the name is privileged in
-# the schema. The rendering convention is that an attribute called `title`
-# becomes the entity's heading rather than a row of its field table.
 [[entity_type.attribute]]
 name = "title"
 label = "Title"
 type = "string"
+
 [[entity_type.attribute]]
 name = "status"
 label = "Status"
@@ -123,27 +96,19 @@ incoming_label = "Implements"
 
 # ── Implementations ─────────────────────────────────────────────────
 
-# An implementation's id and module follow naming conventions, declared as
-# patterns — what a sphinx-needs project writes as `schemas.json` rules. A
-# mismatching id is reported as `entity.id-pattern-mismatch` and kept; a
-# mismatching module is refused like a value outside an enum. A pattern is
-# searched for, so both are anchored with `^…$`.
 [[entity_type]]
 name = "impl"
 label = "Implementation"
 argument = { fields = ["title"] }
 id = { prefix = "IMPL_", pattern = "^IMPL_[0-9]{3}$" }
 
-
-# `title` is an ordinary attribute; nothing about the name is privileged in
-# the schema. The rendering convention is that an attribute called `title`
-# becomes the entity's heading rather than a row of its field table.
 [[entity_type.attribute]]
 name = "title"
 label = "Title"
 type = "string"
-# A dotted Python module path. A TOML literal string, so the regex needs no
-# second layer of escaping.
+
+# A dotted Python module path. A TOML literal string, in single quotes, needs
+# no second backslash.
 [[entity_type.attribute]]
 name = "module"
 label = "Module"
@@ -158,14 +123,11 @@ label = "Test case"
 argument = { fields = ["title"] }
 id = { prefix = "TEST_" }
 
-
-# `title` is an ordinary attribute; nothing about the name is privileged in
-# the schema. The rendering convention is that an attribute called `title`
-# becomes the entity's heading rather than a row of its field table.
 [[entity_type.attribute]]
 name = "title"
 label = "Title"
 type = "string"
+
 [[entity_type.attribute]]
 name = "automated"
 label = "Automated"
@@ -181,12 +143,11 @@ multiple = true
 incoming = "verified_by"
 incoming_label = "Verified by"
 
-# ── Runtime components and the messages between them ────────────────
+# ── Components and the messages between them ────────────────────────
 #
-# The shape a sequence diagram walks: a component *calls* a message, and the
-# message *calls* the component that receives it. The same relation name on
-# both types is what lets `.. entity-sequence::` follow sender → message →
-# receiver along one `:relations:` entry.
+# A component *calls* a message, and the message *calls* the component that
+# receives it. The same relation on both types is what `.. entity-sequence::`
+# follows from sender to receiver.
 
 [[entity_type]]
 name = "component"
@@ -207,7 +168,7 @@ multiple = true
 
 [[entity_type.relation]]
 name = "stops"
-label = "Sends on shutdown"
+label = "Sends when stopping"
 to = ["message"]
 multiple = true
 
@@ -230,43 +191,35 @@ multiple = true
 
 [[entity_type.relation]]
 name = "stops"
-label = "Received on shutdown by"
+label = "Received when stopping by"
 to = ["component"]
 multiple = true
 
-# ── CPython's audit events ──────────────────────────────────────────
+# ── Harvests ────────────────────────────────────────────────────────
 
 [[entity_type]]
-name = "audit-event"
-label = "Audit event"
-# A comma-separated signature rather than a title, and an id built out of the
-# first field instead of generated.
-argument = { fields = ["name", "args", "version"], split = "comma" }
-# Renders as prose rather than as a titled box; the file is supplied by the
-# site's `entity_templates` attribute, and referred to here by name only.
-template = "entity_audit_event.html"
-id = { from = ["name"] }
+name = "harvest"
+label = "Harvest"
+argument = { fields = ["variety", "weight", "picked"], split = "comma" }
+id = { from = ["variety", "picked"] }
+template = "entity_harvest.html"
 
 [[entity_type.attribute]]
-name = "name"
-label = "Event"
+name = "variety"
+label = "Variety"
 type = "string"
 
 [[entity_type.attribute]]
-name = "args"
-label = "Arguments"
+name = "weight"
+label = "Weight"
 type = "string"
 
 [[entity_type.attribute]]
-name = "version"
-label = "Added in"
+name = "picked"
+label = "Picked on"
 type = "string"
 
 # ── Roles ───────────────────────────────────────────────────────────
-#
-# Optional: every entity is reachable by `:ref:` and by the built-in
-# `:entity:` role without any of these. What a declared role adds is the type
-# check on the link, and the spelling an existing project already writes.
 
 [[role]]
 name = "req"
@@ -280,11 +233,11 @@ types = ["spec"]
 name = "test"
 types = ["test"]
 
-# sphinx-needs' own spelling, which refers to any of the four.
+# As in sphinx-needs, for any of the four.
 [[role]]
 name = "need"
 types = ["req", "spec", "impl", "test"]
 
 [[role]]
-name = "audit-event"
-types = ["audit-event"]
+name = "harvest"
+types = ["harvest"]

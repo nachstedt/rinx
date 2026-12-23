@@ -1815,8 +1815,9 @@ dl.py dd > p.canonical {
 
 /* A card, like an admonition, since an entity is a self-contained block that
    interrupts the prose around it. The accent is on the left edge for the same
-   reason, and the type badge repeats the colour so the two read as one unit. */
-.entity {
+   reason, and the type badge repeats the colour so the two read as one unit.
+   A link to an entity has the class too, and is no card. */
+.entity:not(.xref) {
   margin: 2rem 0;
   border: 1px solid var(--border);
   border-left: 5px solid var(--primary);
@@ -1903,7 +1904,16 @@ dl.py dd > p.canonical {
   color: var(--text-muted);
 }
 
-.entity-content,
+/* A paragraph, whose general margin would leave an empty band in the card of
+   an entity without a text. */
+.document .entity-header {
+  margin: 0;
+}
+
+.entity-content {
+  padding: 1.25rem 1.25rem 0;
+}
+
 .entity-section {
   padding: 0 1.25rem;
 }
@@ -2069,6 +2079,33 @@ dl.py dd > p.canonical {
 .entity-more > .entity-section:first-of-type,
 .entity-more > .entity-links {
   border-top: none;
+}
+
+/* ── Entity updates (`.. entity-update::` / `.. needextend::`) ─────── */
+
+/* A note about another entity, so it is quieter than the card of one. */
+.entity-update {
+  margin: 1.5rem 0;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.document .entity-update-target {
+  margin-bottom: 0.5rem;
+}
+
+.entity-update-justification > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Entity charts (`.. entity-pie::`, `.. entity-bar::`) ──────────── */
+
+.entity-pie-figure svg,
+.entity-bar-figure svg {
+  max-width: 100%;
+  height: auto;
 }
 
 /* ── Audit events ──────────────────────────────────────────────────── */

@@ -25,7 +25,7 @@ BAZEL=${BAZEL:-bazel}
 DIAGRAM_DOC=examples/team_a/index.rst
 OTHER_DOC=examples/team_b/index.rst
 # A document declaring entities a flowchart draws, in yet another library.
-ENTITY_DOC=docs/entities/requirements.rst
+ENTITY_DOC=docs/entities/writing.rst
 TARGET=//examples:site
 
 cp "$DIAGRAM_DOC" "$DIAGRAM_DOC.bak"
@@ -100,10 +100,10 @@ restore() {
     mv "$OTHER_DOC.bak" "$OTHER_DOC"
     mv "$ENTITY_DOC.bak" "$ENTITY_DOC"
 }
-# The flowchart in docs/entities/diagrams.rst draws this requirement's
+# The flowchart in docs/entities/flowcharts.rst draws this requirement's
 # title, and that document does not mention this one at all — the picture is
 # derived from the project index, which is exactly what has to be caught here.
-sed -i 's/^.. req:: The system shall boot within two seconds$/.. req:: The system shall boot within one second/' "$ENTITY_DOC"
+sed -i 's/^   .. req:: The press stops when its lid is opened$/   .. req:: The press halts when its lid is opened/' "$ENTITY_DOC"
 
 if plantuml_ran; then
     echo "SUCCESS: PlantUML re-ran after the entity graph a flowchart draws changed."
