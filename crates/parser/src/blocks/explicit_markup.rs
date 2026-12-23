@@ -1,12 +1,16 @@
 //! What every explicit markup block — a directive, target, substitution
-//! definition or comment — shares: its `.. ` start, and placing what is
-//! written in it, which may wrap over its lines.
+//! definition or comment — shares: its `.. ` start, placing what is
+//! written in it, which may wrap over its lines, and the blank line it ends at.
 
 use std::ops::Range;
 
-use rinx_ast::Span;
+use rinx_ast::{DiagnosticCode, Span};
 
 use crate::context::ParseCtx;
+use crate::diagnostics::Diagnostics;
+
+use super::block_marker::opens_explicit_markup;
+use super::indented_block::{ends_without_blank_line, missing_blank_line};
 
 /// The text after the explicit markup start of `line`: `..` and any number
 /// of spaces, docutils' `\.\.[ ]+`. `None` when `line` starts otherwise, so
@@ -33,6 +37,31 @@ pub(crate) fn span_in_block(
         )
     };
     Some(place(part.start)?.to(place(part.end)?))
+}
+
+/// Reports the explicit markup block on `lines[start..end]`, if it is one,
+/// when other text follows it directly — docutils' `explicit_list`, which any
+/// further explicit markup continues.
+///
+/// Placed on `lines[reported_on]`, which has to be a line a `.. noqa:` above
+/// the block covers.
+pub(super) fn report_explicit_markup_end(
+    lines: &[&str],
+    Range { start, end }: Range<usize>,
+    reported_on: usize,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) {
+    if opens_explicit_markup(lines[start])
+        && ends_without_blank_line(lines, end)
+        && !opens_explicit_markup(lines[end])
+    {
+        diagnostics.push(missing_blank_line(
+            DiagnosticCode::ExplicitMarkupNoBlankLine,
+            "Explicit markup",
+            ctx.line_span(reported_on, lines[reported_on].trim_end()),
+        ));
+    }
 }
 
 #[cfg(test)]
@@ -64,5 +93,26 @@ mod tests {
             span,
             Some(Span::new(Position::new(4, 2), Position::new(4, 5)))
         );
+    }
+
+    #[test]
+    fn test_report_explicit_markup_end_needs_explicit_markup_then_other_text() {
+        // Given
+        let reports = |lines: &[&str]| {
+            let mut diagnostics = Diagnostics::default();
+            report_explicit_markup_end(lines, 0..1, 1, &mut diagnostics, &ParseCtx::default());
+            !diagnostics.is_empty()
+        };
+
+        // When / Then
+        assert!(reports(&[".. c", "text"]));
+        for lines in [
+            ["- a", "text"],
+            [".. c", ""],
+            [".. c", ".. d"],
+            [".. c", "__ d"],
+        ] {
+            assert!(!reports(&lines), "for {lines:?}");
+        }
     }
 }

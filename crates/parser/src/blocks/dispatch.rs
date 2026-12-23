@@ -1,19 +1,17 @@
 //! The block-level dispatch chain: the crate's `parse` entry points, the
-//! `parse_blocks` loop each construct plugs into, and the paragraph fallback
+//! `parse_blocks` loop each construct plugs into, ending at the paragraph
 //! every line that matches nothing else lands in.
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::try_parse_directive;
 use crate::document_roles::{DocumentRoles, RolesInForce};
-use crate::headings::{Adornment, detect_adornment, try_parse_heading};
-use crate::inline::{SourceMap, parse_inline_text_mapped};
+use crate::headings::{Adornment, try_parse_heading};
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::{TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 use rinx_ast::{
-    BlockKind, CodeLanguage, Diagnostic, DiagnosticCode, Document, Node, Span, SuppressionCodes,
-    SuppressionSite,
+    BlockKind, Diagnostic, DiagnosticCode, Document, Node, Span, SuppressionCodes, SuppressionSite,
 };
 
 use super::block_quote::try_parse_block_quote;
@@ -22,13 +20,14 @@ use super::comment::{parse_noqa_comment, try_parse_comment};
 use super::definition_list::try_parse_definition_list;
 use super::doctest_block::try_parse_doctest_block;
 use super::enumerated_list::try_parse_enumerated_list;
+use super::explicit_markup::report_explicit_markup_end;
 use super::line_block::try_parse_line_block;
-use super::literal_block::{collect_literal_block_body, paragraph_before_literal_marker};
 use super::option_list::try_parse_option_list;
+use super::paragraph::parse_paragraph;
 use super::simple_table::try_parse_simple_table;
 use super::splice::parse_spliced;
 use super::table::try_parse_grid_table;
-use super::target::{opens_target, try_parse_target};
+use super::target::try_parse_target;
 use super::transition::try_parse_transition;
 
 /// Parses an RST-formatted string into a [`Document`], beside the
@@ -317,6 +316,10 @@ pub(crate) fn parse_blocks(
         if let Some((consumed, node)) = try_parse_comment(lines, i, ctx) {
             ctx.record_block(BlockKind::Comment, written_extent(lines, i, consumed, ctx));
             nodes.push(node);
+            // On the line below: a `.. noqa:` above a comment covers the next
+            // block, not the comment.
+            let end = i + consumed;
+            report_explicit_markup_end(lines, i..end, end, diagnostics, ctx);
             i += consumed;
             continue;
         }
@@ -324,6 +327,8 @@ pub(crate) fn parse_blocks(
         let (consumed, mut new_nodes) =
             try_parse_construct(lines, i, &nodes, adornment_order, diagnostics, ctx)
                 .unwrap_or_else(|| parse_paragraph(lines, i, diagnostics, ctx));
+        let end = i + consumed;
+        report_explicit_markup_end(lines, i..end, end - 1, diagnostics, ctx);
         resolve_block_suppressions(&mut pending_noqa, diagnostics, ctx, i, consumed);
         record_block_syntax(&new_nodes, lines, i, consumed, ctx);
         record_block_lines(&mut new_nodes, lines, i, consumed, ctx);
@@ -440,104 +445,6 @@ fn resolve_block_suppressions(
     }
 }
 
-fn parse_paragraph(
-    lines: &[&str],
-    i: usize,
-    diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
-) -> (usize, Vec<Node>) {
-    let mut paragraph_text = String::new();
-    // Built alongside the joined text, because this loop is the only place
-    // both forms exist at once: once the lines are trimmed and joined, which
-    // line a byte offset came from is no longer recoverable.
-    let mut map = SourceMap::none();
-    let mut current_pos_line = i;
-
-    while current_pos_line < lines.len() {
-        let line = lines[current_pos_line].trim_end();
-        if line.trim().is_empty() {
-            break;
-        }
-
-        if !paragraph_text.is_empty() {
-            paragraph_text.push('\n');
-        }
-        let trimmed = line.trim();
-        map.push(
-            paragraph_text.len(),
-            trimmed,
-            current_pos_line,
-            // The leading whitespace `trim` just removed, in characters.
-            line.chars().take_while(|c| c.is_whitespace()).count(),
-        );
-        paragraph_text.push_str(trimmed);
-        current_pos_line += 1;
-
-        // A malformed target is a paragraph of its own: it holds the indented
-        // lines a target would, not the block written directly below.
-        if opens_target(lines[i])
-            && lines
-                .get(current_pos_line)
-                .is_some_and(|next| !next.starts_with(' '))
-        {
-            break;
-        }
-
-        // Peek at next line to ensure we don't consume a heading's text line or overline
-        if current_pos_line < lines.len() && detect_adornment(lines, current_pos_line).is_some() {
-            break;
-        }
-    }
-
-    if let Some(kept) = paragraph_before_literal_marker(&paragraph_text) {
-        let lit_start = current_pos_line;
-        let (lit_consumed, content) =
-            collect_literal_block_body(lines, lit_start, diagnostics, ctx);
-        let total_consumed = current_pos_line - i + lit_consumed;
-        let literal_node = if let Some(content) = content {
-            // Folded from the `::` line, as a directive is from its marker.
-            let literal_lines = written_extent(lines, lit_start - 1, lit_consumed + 1, ctx);
-            ctx.record_block(BlockKind::LiteralBlock, literal_lines);
-            Some(Node::LiteralBlock {
-                language: CodeLanguage::Inherit,
-                content,
-                block: ctx.record_block_lines(literal_lines),
-            })
-        } else {
-            diagnostics.push(Diagnostic::at(
-                DiagnosticCode::LiteralBlockExpected,
-                "Literal block expected; none found.",
-                double_colon_span(lines[lit_start - 1], lit_start - 1, ctx),
-            ));
-            None
-        };
-        if kept.is_empty() {
-            // A bare "::" is suppressed; emit only the literal block
-            return (total_consumed, literal_node.into_iter().collect());
-        }
-        let inlines = parse_inline_text_mapped(kept, ctx.default_domain, &map, ctx);
-        let paragraph = Node::Paragraph {
-            content: inlines,
-            block: ctx.record_block_lines(written_extent(lines, i, current_pos_line - i, ctx)),
-        };
-        let mut nodes = vec![paragraph];
-        nodes.extend(literal_node);
-        return (total_consumed, nodes);
-    }
-
-    let inlines = parse_inline_text_mapped(&paragraph_text, ctx.default_domain, &map, ctx);
-    (current_pos_line - i, vec![Node::paragraph(inlines)])
-}
-
-/// The span of the `::` ending `line`, the `local_line`-th of the slice being
-/// parsed: where a missing literal block is reported, since that is what the
-/// author would change, and inside the paragraph a `.. noqa:` before it covers.
-fn double_colon_span(line: &str, local_line: usize, ctx: &ParseCtx<'_>) -> Option<Span> {
-    let end = line.trim_end().chars().count();
-    let start = ctx.position(local_line, end.saturating_sub(2))?;
-    Some(start.to(ctx.position(local_line, end)?))
-}
-
 /// The span of the `consumed` lines from `first`, up to the last one that is
 /// not blank — where a block ends for an editor folding it — or `None` when
 /// all of them are blank or the lines came from no source.
@@ -594,19 +501,6 @@ mod tests {
 
     use super::*;
     use rinx_ast::InlineNode;
-
-    #[test]
-    fn test_double_colon_span_covers_the_two_trailing_colons() {
-        // Given — the second line of a slice, with trailing whitespace
-        let ctx = ParseCtx::default();
-
-        // When
-        let span = double_colon_span("  text::  ", 1, &ctx).expect("a span");
-
-        // Then — 1-based columns 7 and 8, ending after the second colon
-        assert_eq!(span.start, rinx_ast::Position::new(2, 7));
-        assert_eq!(span.end, rinx_ast::Position::new(2, 9));
-    }
 
     /// The lines `nodes` were placed at by [`record_block_lines`], reading
     /// `lines` from the source, one row per placed node.

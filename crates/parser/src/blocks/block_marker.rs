@@ -60,7 +60,7 @@ pub(super) fn ends_definition_list(line: &str) -> bool {
 
 /// Whether `line` opens explicit markup (`.. `) or an anonymous target
 /// (`__ `): the marker, then a space or nothing.
-fn opens_explicit_markup(line: &str) -> bool {
+pub(super) fn opens_explicit_markup(line: &str) -> bool {
     ["..", "__"].iter().any(|marker| {
         line.strip_prefix(marker)
             .is_some_and(|rest| rest.is_empty() || rest.starts_with(' '))

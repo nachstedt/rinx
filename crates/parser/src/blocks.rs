@@ -21,6 +21,7 @@ mod index_ids;
 mod line_block;
 mod literal_block;
 mod option_list;
+mod paragraph;
 mod refused_roles;
 mod simple_table;
 mod splice;
@@ -49,6 +50,8 @@ mod pipeline_tests;
 mod simple_name_pipeline_tests;
 #[cfg(test)]
 mod tab_stop_pipeline_tests;
+#[cfg(test)]
+mod text_end_pipeline_tests;
 
 pub(crate) use block_marker::opens_marked_block;
 pub use dispatch::{Parsed, PrefixParse, parse, parse_prefix};

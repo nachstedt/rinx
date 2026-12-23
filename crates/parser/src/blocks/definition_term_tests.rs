@@ -164,7 +164,7 @@ fn test_parse_shows_a_refused_marker_above_indented_text_as_a_paragraph() {
     // Given — lines docutils never reads as text, refused by the construct
     // they open. docutils drops most of them with an error;
     // here they stay visible, but not as a term.
-    for line in [".. _malformed", "========", "+---+---+", "===  ==="] {
+    for line in [".. _malformed", "========", "===  ==="] {
         let input = format!("Intro.\n\n{line}\n   body\n\nText.");
 
         // When / Then
@@ -174,6 +174,12 @@ fn test_parse_shows_a_refused_marker_above_indented_text_as_a_paragraph() {
             "for {line:?}"
         );
     }
+
+    // Then — a grid table ends at an indented line even when it is refused
+    assert_eq!(
+        document_shapes("Intro.\n\n+---+---+\n   body\n\nText."),
+        ["paragraph", "paragraph", "other", "paragraph"]
+    );
 }
 
 #[test]

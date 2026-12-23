@@ -286,6 +286,22 @@ diagnostic_codes! {
     /// block quote instead.
     LiteralBlockUnexpectedIndentation => "literal-block.unexpected-indentation",
 
+    /// An indented literal block ended by an unindented line directly after it,
+    /// with no blank line in between.
+    LiteralBlockNoBlankLine => "literal-block.no-blank-line",
+
+    // --- Paragraphs ----------------------------------------------------------
+    /// A paragraph ended by an indented line directly after it, with no blank
+    /// line in between. The indented lines are read as a block of their own,
+    /// a block quote unless the paragraph ends in `::`.
+    ParagraphUnexpectedIndentation => "paragraph.unexpected-indentation",
+
+    // --- Explicit markup -----------------------------------------------------
+    /// A directive, comment, target or other `..` block ended by a
+    /// less-indented line directly after it that opens no further one, with no
+    /// blank line in between.
+    ExplicitMarkupNoBlankLine => "explicit-markup.no-blank-line",
+
     // --- Block quotes --------------------------------------------------------
     /// A block quote ended because a less-indented line followed it directly,
     /// with no blank line in between.
