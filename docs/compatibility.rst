@@ -420,15 +420,15 @@ Directives
    * - ``.. index::`` ``see``/``seealso`` entries
      - ✅
      -
-   * - Admonitions (``.. note::``, ``.. warning::``, …,
-       ``.. admonition::``)
+   * - :doc:`Admonitions <features/boxes/admonitions>` (``.. note::``,
+       ``.. warning::``, …, ``.. admonition::``)
      - 🔶
      - - ``:class:`` and ``:name:`` are not supported.
-   * - ``.. seealso::``
+   * - :doc:`features/boxes/seealso` (``.. seealso::``)
      - 🔶
      - - ``:class:``, ``:name:`` and ``:collapsible:`` are not supported.
-   * - ``.. versionadded::``, ``.. versionchanged::``,
-       ``.. deprecated::``
+   * - :doc:`Version changes <features/boxes/version_changes>`
+       (``.. versionadded::``, ``.. versionchanged::``, ``.. deprecated::``)
      - ✅
      -
    * - .. _compatibility-versionremoved:
@@ -627,24 +627,18 @@ always available, and its name cannot be used by an entity schema.
    * - Feature
      - Status
      - Notes
-   * - ``.. dropdown::`` (sphinx-design)
+   * - :doc:`Dropdowns <features/boxes/dropdown>` (``.. dropdown::``,
+       sphinx-design)
      - ✅ ℹ️
-     - - The bundled octicons are newer than sphinx-design's: ``commit`` is
-         unknown, 57 newer names are accepted.
-       - ``sd_custom_directives`` and per-directive option defaults are not
-         supported.
-   * - ``.. grid::`` / ``.. grid-item::`` (sphinx-design)
+     - No project-wide defaults for the options.
+   * - :doc:`Grids <features/boxes/grid>` (``.. grid::``,
+       ``.. grid-item::``, sphinx-design)
      - ✅ ℹ️
-     - - ``sd_custom_directives`` and per-directive option defaults are not
-         supported.
-       - Breakpoints use Bootstrap's widths; sphinx-design's stylesheet is
-         not bundled.
-   * - ``.. button-link::`` (sphinx-design)
+     - No project-wide defaults for the options.
+   * - :doc:`Buttons <features/boxes/button_link>` (``.. button-link::``,
+       sphinx-design)
      - ✅ ℹ️
-     - - No ``reference external`` classes on the link.
-       - ``:ref-type:`` is refused.
-       - ``:outline:`` without ``:color:`` warns.
-       - A reference inside the label renders as its text.
+     - ``:ref-type:`` is refused.
    * - .. _compatibility-sphinx-design:
 
        ``:octicon:`` role, material icons, ``.. button-ref::``,

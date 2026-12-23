@@ -1,102 +1,103 @@
 .. _admonitions:
 
-Admonitions Showcase
-=====================
+Admonitions
+===========
 
-This page demonstrates all supported admonition types in Rinx.
+An admonition lifts something out of the running text: a tip, a condition, a
+danger. Its name decides its title and colour.
 
-Standard Admonitions
---------------------
+.. rst-example::
 
-.. note::
-   This is a standard note. It uses the default "Note" title.
+   .. tip::
 
-.. warning::
-   This is a warning! Be careful when performing this action.
+      Pick apples in the morning, while they are still cool.
 
-.. danger::
-   This is a danger admonition. Something very bad might happen!
-
-.. tip::
-   Here is a helpful tip for using the system more efficiently.
-
-.. important::
-   This is an important piece of information that you should not miss.
-
-.. caution::
-   Proceed with caution.
-
-.. hint::
-   Did you know you can use recursive blocks inside admonitions?
-
-      This paragraph is indented further and belongs to the same admonition.
-
-.. attention::
-   Please pay attention to the details.
-
-.. error::
-   An error has occurred.
-
-.. Note::
-   The letter case of a directive's name does not matter, nor does that of an
-   option's or a role's, such as :PEP:`8`.
-
-Generic Admonitions
--------------------
-
-.. admonition:: Custom Title
-
-   This is a generic admonition with a custom title provided as an argument.
-
-Content on the Directive Line
------------------------------
-
-Every admonition but the generic one reads text after the ``::`` as the first
-line of its body:
-
-.. note:: A one-line note.
-
-.. warning:: A warning starting on the directive line,
-   continued below it.
-   :collapsible: open
-
-   Options may follow that first block, and the body after a blank line.
-
-Collapsible Admonitions
------------------------
-
-.. note::
-   :collapsible:
-   
-   This note is collapsible and closed by default.
-
-.. warning::
-   :collapsible: open
-   
-   This warning is collapsible but starts in the open state.
-
-.. admonition:: Collapsible Custom Admonition
-   :collapsible:
-   
-   You can also make generic admonitions collapsible.
-
-The title is inline markup, so it can hold emphasis, literals and references:
-
-.. admonition:: Read *this* before :ref:`headings-misplaced`
-
-   A reference in the title is checked like any other.
-
-Nested Content
+The nine kinds
 --------------
 
-.. note::
-   Admonitions can contain other blocks:
-   
-   * Bullet lists
-   * Multiple paragraphs
+.. rst-example::
 
-   **A bold line**
+   .. note:: The orchard opens at eight.
 
-   stands in for a heading: a section title may not stand inside an
-   admonition, and one written there is reported, as
-   :ref:`headings-misplaced` shows.
+   .. tip:: Bring your own basket.
+
+   .. hint:: The sweetest apples hang on the sunny side.
+
+   .. important:: Weigh your basket before you fill it.
+
+   .. attention:: The lower gate closes at noon.
+
+   .. caution:: The grass is slippery after rain.
+
+   .. warning:: Do not shake the trees.
+
+   .. error:: The scales show the wrong weight today.
+
+   .. danger:: Never stand under a ladder in use.
+
+Text after the ``::`` is the first line of the body. It may go on below,
+indented, and further paragraphs follow after a blank line.
+
+A title of your own
+-------------------
+
+``.. admonition::`` takes its title as the argument. The title is inline
+markup, so it can hold emphasis, literals and references:
+
+.. rst-example::
+
+   .. admonition:: Read this *before* you climb
+
+      Check that the ladder stands on level ground.
+
+Collapsible boxes
+-----------------
+
+``:collapsible:`` lets readers open and close the box. It starts closed, or
+open with ``:collapsible: open``:
+
+.. rst-example::
+
+   .. note::
+      :collapsible:
+
+      Closed until you click it.
+
+   .. admonition:: What we grow
+      :collapsible: open
+
+      Apples, pears and a few stubborn quinces.
+
+For more control over the bar, its icon and its colour, use a
+:doc:`dropdown <dropdown>`.
+
+What fits inside
+----------------
+
+Anything but a section title: lists, tables, code, images, further
+admonitions.
+
+.. rst-example::
+
+   .. important::
+
+      Before you leave the orchard:
+
+      * close the gate,
+      * hang the ladder back up,
+      * and leave the wasps alone.
+
+      .. tip:: They leave you alone, too.
+
+A section title inside a box is reported; use a bold line instead. See
+:ref:`headings-misplaced`.
+
+Differences from Sphinx
+-----------------------
+
+- ``:class:`` and ``:name:`` are not supported.
+
+See also
+--------
+
+:doc:`seealso`, :doc:`dropdown`

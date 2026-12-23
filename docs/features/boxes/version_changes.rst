@@ -1,31 +1,46 @@
 .. _version-changes:
 
-Version Change Directives
-=========================
+Version changes
+===============
 
-.. versionadded:: 1.0
+Three directives record when a feature came, changed or is about to go. The
+first word is the version; the description follows.
 
-   This feature was introduced in version 1.0.
+.. rst-example::
 
-.. versionchanged:: 2.3
+   .. versionadded:: 1.2
+      The ``--ripe-only`` flag.
 
-   The API was updated to support async operations.
+   .. versionchanged:: 2.0
+      Weights are given in kilograms.
 
-.. deprecated:: 3.0
+   .. deprecated:: 3.0
+      Use ``harvest --all`` instead of ``--everything``.
 
-   Use :program:`new-tool` instead. This will be removed in version 4.0.
+Short and long forms
+--------------------
 
-Text after the version starts the body, as in Sphinx:
+The description may start on the first line, take several paragraphs, or be
+left out:
 
-.. versionadded:: 1.2 The ``--fast`` flag.
+.. rst-example::
 
-.. versionchanged:: 2.4 Accepts a path as well as a string,
-   continued on the next line.
+   .. versionadded:: 1.2 The ``--ripe-only`` flag.
 
-Body-less variants (version string only):
+   .. versionchanged:: 2.0
 
-.. versionadded:: 1.5
+      Weights are given in kilograms.
 
-.. versionchanged:: 2.0
+      Old reports are converted when they are opened.
 
-.. deprecated:: 2.5
+   .. deprecated:: 3.0
+
+Differences from Sphinx
+-----------------------
+
+- ``.. versionremoved::`` is not supported.
+
+See also
+--------
+
+:doc:`admonitions`, :doc:`seealso`

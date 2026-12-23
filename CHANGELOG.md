@@ -99,6 +99,12 @@ incompatible ways.
 
 ### Fixed
 
+- The default theme draws a coloured `.. button-link::`'s label in a readable
+  colour and its border on all sides, gives `hint`, `attention` and `error`
+  admonitions a colour, and no longer draws a second box around the title of
+  `.. deprecated::`. The icon and marker of a dark `.. dropdown::` bar take the
+  title's colour, emphasis in an admonition's title keeps the spaces around
+  it, and a long code line no longer widens the page.
 - A section title's `id` and name, and the `id` of a `.. contents::`, are made
   of the title as it is written, as in Sphinx, not of what smart typography or a
   substitution shows: `` `a -- b`_ `` links to its section, `a--b` has the id

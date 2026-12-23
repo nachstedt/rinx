@@ -1,7 +1,7 @@
 """Documents whose sources are rendered as Jinja templates before parsing.
 
 The one library in this site with `jinja = True`. Its own package for
-the reason `//docs/features/boxes/dropdown` is: the feature is opt-in per library, so
+the reason `//docs/features/structure/rst_prolog` is: the feature is opt-in per library, so
 showing it needs a library that opts in — and keeping it here means every
 other library still proves that `{{` and `{%` are ordinary text
 without it.
