@@ -418,7 +418,7 @@ higher-level system APIs, and that includes using <a class="reference internal" 
 </dl>
 <dl class="py function">
   <dt id="py:function:pty.openpty"><code class="sig-name">openpty()</code></dt>
-  <dd><p>Open a new pseudo-terminal pair, using <a class="reference internal" href="os.html#py:function:os.openpty"><code class="xref py function docutils literal">os.openpty</code></a> if possible, or
+  <dd><p>Open a new pseudo-terminal pair, using <a class="reference internal" href="os.html#py:function:os.openpty"><code class="xref py function docutils literal">os.openpty()</code></a> if possible, or
 emulation code for generic Unix systems. Return a pair of file descriptors
 <code>(master, slave)</code>, for the master and the slave end, respectively.</p>
 </dd>
@@ -448,8 +448,8 @@ that. If <em>stdin_read</em> signals EOF the controlling terminal can no longer
 communicate with the parent process OR the child process. Unless the child
 process will quit without any input, <em>spawn</em> will then loop forever. If
 <em>master_read</em> signals EOF the same behavior results (on linux at least).</p>
-<p>Return the exit status value from <a class="reference internal" href="os.html#py:function:os.waitpid"><code class="xref py function docutils literal">os.waitpid</code></a> on the child process.</p>
-<p><a class="reference internal" href="os.html#py:function:os.waitstatus_to_exitcode"><code class="xref py function docutils literal">os.waitstatus_to_exitcode</code></a> can be used to convert the exit status into
+<p>Return the exit status value from <a class="reference internal" href="os.html#py:function:os.waitpid"><code class="xref py function docutils literal">os.waitpid()</code></a> on the child process.</p>
+<p><a class="reference internal" href="os.html#py:function:os.waitstatus_to_exitcode"><code class="xref py function docutils literal">os.waitstatus_to_exitcode()</code></a> can be used to convert the exit status into
 an exit code.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -457,7 +457,7 @@ an exit code.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p><a class="reference internal" href="pty.html#py:function:pty.spawn"><code class="xref py function docutils literal">spawn</code></a> now returns the status value from <a class="reference internal" href="os.html#py:function:os.waitpid"><code class="xref py function docutils literal">os.waitpid</code></a>
+<p><a class="reference internal" href="pty.html#py:function:pty.spawn"><code class="xref py function docutils literal">spawn()</code></a> now returns the status value from <a class="reference internal" href="os.html#py:function:os.waitpid"><code class="xref py function docutils literal">os.waitpid()</code></a>
 on the child process.</p>
 </div>
 </dd>

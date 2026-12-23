@@ -383,10 +383,10 @@ instead return to the calling code.</p>
   <dt id="py:function:code.interact"><code class="sig-name">interact(banner=None, readfunc=None, local=None, exitmsg=None, local_exit=False)</code></dt>
   <dd><p>Convenience function to run a read-eval-print loop.  This creates a new
 instance of <a class="reference internal" href="code.html#py:class:code.InteractiveConsole"><code class="xref py class docutils literal">InteractiveConsole</code></a> and sets <em>readfunc</em> to be used as
-the <a class="reference internal" href="code.html#py:method:code.InteractiveConsole.raw_input"><code class="xref py method docutils literal">InteractiveConsole.raw_input</code></a> method, if provided.  If <em>local</em> is
+the <a class="reference internal" href="code.html#py:method:code.InteractiveConsole.raw_input"><code class="xref py method docutils literal">InteractiveConsole.raw_input()</code></a> method, if provided.  If <em>local</em> is
 provided, it is passed to the <a class="reference internal" href="code.html#py:class:code.InteractiveConsole"><code class="xref py class docutils literal">InteractiveConsole</code></a> constructor for
 use as the default namespace for the interpreter loop.  If <em>local_exit</em> is provided,
-it is passed to the <a class="reference internal" href="code.html#py:class:code.InteractiveConsole"><code class="xref py class docutils literal">InteractiveConsole</code></a> constructor.  The <a class="reference internal" href="code.html#py:method:code.InteractiveConsole.interact"><code class="xref py method docutils literal">interact</code></a>
+it is passed to the <a class="reference internal" href="code.html#py:class:code.InteractiveConsole"><code class="xref py class docutils literal">InteractiveConsole</code></a> constructor.  The <a class="reference internal" href="code.html#py:method:code.InteractiveConsole.interact"><code class="xref py method docutils literal">interact()</code></a>
 method of the instance is then run with <em>banner</em> and <em>exitmsg</em> passed as the
 banner and exit message to use, if provided.  The console object is discarded
 after use.</p>
@@ -424,20 +424,20 @@ invalid literal.</p>
 <dl class="py method">
   <dt id="py:method:code.InteractiveInterpreter.runsource"><code class="sig-name">InteractiveInterpreter.runsource(source, filename="&lt;input&gt;", symbol="single")</code></dt>
   <dd><p>Compile and run some source in the interpreter. Arguments are the same as for
-<a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command</code></a>; the default for <em>filename</em> is <code>'&lt;input&gt;'</code>, and for
+<a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command()</code></a>; the default for <em>filename</em> is <code>'&lt;input&gt;'</code>, and for
 <em>symbol</em> is <code>'single'</code>.  One of several things can happen:</p>
 <ul>
-<li><p>The input is incorrect; <a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command</code></a> raised an exception
+<li><p>The input is incorrect; <a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command()</code></a> raised an exception
 (<a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>).  A syntax traceback will be
-printed by calling the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.showsyntaxerror"><code class="xref py method docutils literal">showsyntaxerror</code></a> method.  <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource</code></a>
+printed by calling the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.showsyntaxerror"><code class="xref py method docutils literal">showsyntaxerror()</code></a> method.  <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource()</code></a>
 returns <code>False</code>.</p>
 </li>
-<li><p>The input is incomplete, and more input is required; <a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command</code></a>
-returned <code>None</code>. <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource</code></a> returns <code>True</code>.</p>
+<li><p>The input is incomplete, and more input is required; <a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command()</code></a>
+returned <code>None</code>. <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource()</code></a> returns <code>True</code>.</p>
 </li>
-<li><p>The input is complete; <a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command</code></a> returned a code object.  The
-code is executed by calling the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runcode"><code class="xref py method docutils literal">runcode</code></a> (which also handles run-time
-exceptions, except for <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a>). <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource</code></a> returns <code>False</code>.</p>
+<li><p>The input is complete; <a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command()</code></a> returned a code object.  The
+code is executed by calling the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runcode"><code class="xref py method docutils literal">runcode()</code></a> (which also handles run-time
+exceptions, except for <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a>). <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource()</code></a> returns <code>False</code>.</p>
 </li>
 </ul>
 <p>The return value can be used to decide whether to use <code>sys.ps1</code> or <code>sys.ps2</code>
@@ -446,7 +446,7 @@ to prompt the next line.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:code.InteractiveInterpreter.runcode"><code class="sig-name">InteractiveInterpreter.runcode(code)</code></dt>
-  <dd><p>Execute a code object. When an exception occurs, <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.showtraceback"><code class="xref py method docutils literal">showtraceback</code></a> is called
+  <dd><p>Execute a code object. When an exception occurs, <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.showtraceback"><code class="xref py method docutils literal">showtraceback()</code></a> is called
 to display a traceback.  All exceptions are caught except <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a>,
 which is allowed to propagate.</p>
 <p>A note about <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>: this exception may occur elsewhere in
@@ -460,14 +460,14 @@ with it.</p>
 trace because there isn’t one for syntax errors. If <em>filename</em> is given, it is
 stuffed into the exception instead of the default filename provided by Python’s
 parser, because it always uses <code>'&lt;string&gt;'</code> when reading from a string. The
-output is written by the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.write"><code class="xref py method docutils literal">write</code></a> method.</p>
+output is written by the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.write"><code class="xref py method docutils literal">write()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:code.InteractiveInterpreter.showtraceback"><code class="sig-name">InteractiveInterpreter.showtraceback()</code></dt>
   <dd><p>Display the exception that just occurred.  We remove the first stack item
 because it is within the interpreter object implementation. The output is
-written by the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.write"><code class="xref py method docutils literal">write</code></a> method.</p>
+written by the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.write"><code class="xref py method docutils literal">write()</code></a> method.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>The full chained traceback is displayed instead
@@ -510,12 +510,12 @@ Pass the empty string to suppress the exit message. If <em>exitmsg</em> is not g
   <dt id="py:method:code.InteractiveConsole.push"><code class="sig-name">InteractiveConsole.push(line)</code></dt>
   <dd><p>Push a line of source text to the interpreter. The line should not have a
 trailing newline; it may have internal newlines.  The line is appended to a
-buffer and the interpreter’s <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource</code></a> method is called with the
+buffer and the interpreter’s <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource()</code></a> method is called with the
 concatenated contents of the buffer as source.  If this indicates that the
 command was executed or invalid, the buffer is reset; otherwise, the command is
 incomplete, and the buffer is left as it was after the line was appended.  The
 return value is <code>True</code> if more input is required, <code>False</code> if the line was
-dealt with in some way (this is the same as <code class="xref py method docutils literal">runsource</code>).</p>
+dealt with in some way (this is the same as <code class="xref py method docutils literal">runsource()</code>).</p>
 </dd>
 </dl>
 <dl class="py method">

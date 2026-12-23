@@ -376,13 +376,13 @@ which in turn uses an ANSI C locale implementation if available.</p>
 <p>The <a class="reference internal" href="locale.html#py:module:locale" title="locale: Internationalization services."><code class="xref py module docutils literal">locale</code></a> module defines the following exception and functions:</p>
 <dl class="py exception">
   <dt id="py:exception:locale.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
-  <dd><p>Exception raised when the locale passed to <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> is not
+  <dd><p>Exception raised when the locale passed to <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a> is not
 recognized.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:locale.setlocale"><code class="sig-name">setlocale(category, locale=None)</code></dt>
-  <dd><p>If <em>locale</em> is given and not <code>None</code>, <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> modifies the locale
+  <dd><p>If <em>locale</em> is given and not <code>None</code>, <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a> modifies the locale
 setting for the <em>category</em>. The available categories are listed in the data
 description below. <em>locale</em> may be a <a href="locale.html#locale-name">string</a>, or a pair,
 language code and encoding. An empty string specifies the user’s
@@ -395,7 +395,7 @@ but without encoding and <code>@</code>-modifier.
 The language code and encoding can be <code>None</code>.</p>
 <p>If <em>locale</em> is omitted or <code>None</code>, the current setting for <em>category</em> is
 returned.</p>
-<p><a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> is not thread-safe on most systems. Applications typically
+<p><a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a> is not thread-safe on most systems. Applications typically
 start with a call of</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span></span></span>
@@ -632,7 +632,7 @@ monetary strings are non-ASCII. This temporary change affects other threads.</p>
 available on all systems, and the set of possible options might also vary
 across platforms.  The possible argument values are numbers, for which
 symbolic constants are available in the locale module.</p>
-<p>The <a class="reference internal" href="locale.html#py:function:locale.nl_langinfo"><code class="xref py function docutils literal">nl_langinfo</code></a> function accepts one of the following keys.  Most
+<p>The <a class="reference internal" href="locale.html#py:function:locale.nl_langinfo"><code class="xref py function docutils literal">nl_langinfo()</code></a> function accepts one of the following keys.  Most
 descriptions are taken from the corresponding description in the GNU C
 library.</p>
 <dl class="py data">
@@ -643,25 +643,25 @@ selected locale.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.D_T_FMT"><code class="sig-name">D_T_FMT</code></dt>
-  <dd><p>Get a string that can be used as a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a> to
+  <dd><p>Get a string that can be used as a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a> to
 represent date and time in a locale-specific way.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.D_FMT"><code class="sig-name">D_FMT</code></dt>
-  <dd><p>Get a string that can be used as a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a> to
+  <dd><p>Get a string that can be used as a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a> to
 represent a date in a locale-specific way.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.T_FMT"><code class="sig-name">T_FMT</code></dt>
-  <dd><p>Get a string that can be used as a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a> to
+  <dd><p>Get a string that can be used as a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a> to
 represent a time in a locale-specific way.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.T_FMT_AMPM"><code class="sig-name">T_FMT_AMPM</code></dt>
-  <dd><p>Get a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a> to represent time in the am/pm
+  <dd><p>Get a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a> to represent time in the am/pm
 format.</p>
 </dd>
 </dl>
@@ -770,7 +770,7 @@ define this value is the Japanese one.  In Japan, the traditional
 representation of dates includes the name of the era corresponding to the
 then-emperor’s reign.</p>
 <p>Normally it should not be necessary to use this value directly. Specifying
-the <code>E</code> modifier in their format strings causes the <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>
+the <code>E</code> modifier in their format strings causes the <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a>
 function to use this information.
 The format of the returned string is specified in <em>The Open Group Base
 Specifications Issue 8</em>, paragraph <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap07.html#tag_07_03_05_02">7.3.5.2 LC_TIME C-Language Access</a>.</p>
@@ -778,19 +778,19 @@ Specifications Issue 8</em>, paragraph <a href="https://pubs.opengroup.org/onlin
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.ERA_D_T_FMT"><code class="sig-name">ERA_D_T_FMT</code></dt>
-  <dd><p>Get a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a> to represent date and time in a
+  <dd><p>Get a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a> to represent date and time in a
 locale-specific era-based way.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.ERA_D_FMT"><code class="sig-name">ERA_D_FMT</code></dt>
-  <dd><p>Get a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a> to represent a date in a
+  <dd><p>Get a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a> to represent a date in a
 locale-specific era-based way.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.ERA_T_FMT"><code class="sig-name">ERA_T_FMT</code></dt>
-  <dd><p>Get a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a> to represent a time in a
+  <dd><p>Get a format string for <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a> to represent a time in a
 locale-specific era-based way.</p>
 </dd>
 </dl>
@@ -856,7 +856,7 @@ The “C” locale is represented as <code>(None, None)</code>.</p>
 preferences.  User preferences are expressed differently on different
 systems, and might not be available programmatically on some systems, so
 this function only returns a guess.</p>
-<p>On some systems, it is necessary to invoke <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> to obtain the
+<p>On some systems, it is necessary to invoke <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a> to obtain the
 user preferences, so this function is not thread-safe. If invoking setlocale
 is not necessary or desired, <em>do_setlocale</em> should be set to <code>False</code>.</p>
 <p>On Android or if the <a href="os.html#utf8-mode">Python UTF-8 Mode</a> is enabled, always
@@ -897,10 +897,10 @@ function ignores the <a href="os.html#utf8-mode">Python UTF-8 Mode</a>.</p>
 <dl class="py function">
   <dt id="py:function:locale.normalize"><code class="sig-name">normalize(localename)</code></dt>
   <dd><p>Returns a normalized locale code for the given locale name.  The returned locale
-code is formatted for use with <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a>.  If normalization fails, the
+code is formatted for use with <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a>.  If normalization fails, the
 original name is returned unchanged.</p>
 <p>If the given encoding is not known, the function defaults to the default
-encoding for the locale code just like <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a>.</p>
+encoding for the locale code just like <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -946,7 +946,7 @@ international currency symbol is used.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function will not work with the ‘C’ locale, so you have to set a
-locale via <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> first.</p>
+locale via <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a> first.</p>
 </div>
 </dd>
 </dl>
@@ -977,7 +977,7 @@ locale via <a class="reference internal" href="locale.html#py:function:locale.se
 <dl class="py function">
   <dt id="py:function:locale.atof"><code class="sig-name">atof(string, func=float)</code></dt>
   <dd><p>Converts a string to a number, following the <a class="reference internal" href="locale.html#py:data:locale.LC_NUMERIC"><code class="xref py data docutils literal">LC_NUMERIC</code></a> settings,
-by calling <em>func</em> on the result of calling <a class="reference internal" href="locale.html#py:function:locale.delocalize"><code class="xref py function docutils literal">delocalize</code></a> on <em>string</em>.</p>
+by calling <em>func</em> on the result of calling <a class="reference internal" href="locale.html#py:function:locale.delocalize"><code class="xref py function docutils literal">delocalize()</code></a> on <em>string</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1000,27 +1000,27 @@ equivalents like <a class="reference internal" href="../c-api/conversion.html#c:
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.LC_COLLATE"><code class="sig-name">LC_COLLATE</code></dt>
-  <dd><p>Locale category for sorting strings.  The functions <a class="reference internal" href="locale.html#py:function:locale.strcoll"><code class="xref py function docutils literal">strcoll</code></a> and
-<a class="reference internal" href="locale.html#py:function:locale.strxfrm"><code class="xref py function docutils literal">strxfrm</code></a> of the <a class="reference internal" href="locale.html#py:module:locale" title="locale: Internationalization services."><code class="xref py module docutils literal">locale</code></a> module are affected.</p>
+  <dd><p>Locale category for sorting strings.  The functions <a class="reference internal" href="locale.html#py:function:locale.strcoll"><code class="xref py function docutils literal">strcoll()</code></a> and
+<a class="reference internal" href="locale.html#py:function:locale.strxfrm"><code class="xref py function docutils literal">strxfrm()</code></a> of the <a class="reference internal" href="locale.html#py:module:locale" title="locale: Internationalization services."><code class="xref py module docutils literal">locale</code></a> module are affected.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.LC_TIME"><code class="sig-name">LC_TIME</code></dt>
-  <dd><p>Locale category for the formatting of time.  The function <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>
+  <dd><p>Locale category for the formatting of time.  The function <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a>
 follows these conventions.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.LC_MONETARY"><code class="sig-name">LC_MONETARY</code></dt>
   <dd><p>Locale category for formatting of monetary values.  The available options are
-available from the <a class="reference internal" href="locale.html#py:function:locale.localeconv"><code class="xref py function docutils literal">localeconv</code></a> function.</p>
+available from the <a class="reference internal" href="locale.html#py:function:locale.localeconv"><code class="xref py function docutils literal">localeconv()</code></a> function.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.LC_MESSAGES"><code class="sig-name">LC_MESSAGES</code></dt>
   <dd><p>Locale category for message display. Python currently does not support
 application specific locale-aware messages.  Messages displayed by the operating
-system, like those returned by <a class="reference internal" href="os.html#py:function:os.strerror"><code class="xref py function docutils literal">os.strerror</code></a> might be affected by this
+system, like those returned by <a class="reference internal" href="os.html#py:function:os.strerror"><code class="xref py function docutils literal">os.strerror()</code></a> might be affected by this
 category.</p>
 <p>This value may not be available on operating systems not conforming to the
 POSIX standard, most notably Windows.</p>
@@ -1028,8 +1028,8 @@ POSIX standard, most notably Windows.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:locale.LC_NUMERIC"><code class="sig-name">LC_NUMERIC</code></dt>
-  <dd><p>Locale category for formatting numbers.  The functions <a class="reference internal" href="locale.html#py:function:locale.format_string"><code class="xref py function docutils literal">format_string</code></a>,
-<a class="reference internal" href="locale.html#py:function:locale.atoi"><code class="xref py function docutils literal">atoi</code></a>, <a class="reference internal" href="locale.html#py:function:locale.atof"><code class="xref py function docutils literal">atof</code></a> and <a class="reference internal" href="locale.html#py:function:locale.str"><code class="xref py function docutils literal">str</code></a> of the <a class="reference internal" href="locale.html#py:module:locale" title="locale: Internationalization services."><code class="xref py module docutils literal">locale</code></a> module are
+  <dd><p>Locale category for formatting numbers.  The functions <a class="reference internal" href="locale.html#py:function:locale.format_string"><code class="xref py function docutils literal">format_string()</code></a>,
+<a class="reference internal" href="locale.html#py:function:locale.atoi"><code class="xref py function docutils literal">atoi()</code></a>, <a class="reference internal" href="locale.html#py:function:locale.atof"><code class="xref py function docutils literal">atof()</code></a> and <a class="reference internal" href="locale.html#py:function:locale.str"><code class="xref py function docutils literal">str()</code></a> of the <a class="reference internal" href="locale.html#py:module:locale" title="locale: Internationalization services."><code class="xref py module docutils literal">locale</code></a> module are
 affected by that category.  All other numeric formatting operations are not
 affected.</p>
 </dd>
@@ -1046,23 +1046,18 @@ string can be later used to restore the settings.</p>
 <dl class="py data">
   <dt id="py:data:locale.CHAR_MAX"><code class="sig-name">CHAR_MAX</code></dt>
   <dd><p>This is a symbolic constant used for different values returned by
-<a class="reference internal" href="locale.html#py:function:locale.localeconv"><code class="xref py function docutils literal">localeconv</code></a>.</p>
+<a class="reference internal" href="locale.html#py:function:locale.localeconv"><code class="xref py function docutils literal">localeconv()</code></a>.</p>
 </dd>
 </dl>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loc</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> get current locale
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> use German locale; name might vary with platform
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loc</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> get current locale</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> use German locale; name might vary with platform</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">LC_ALL</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">de_DE<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">strcoll</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">f<span class="hl-constant hl-character hl-escape hl-hex hl-python">\xe4</span>n<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> compare a string containing an umlaut
-</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">LC_ALL</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> use user&#39;s preferred locale
-</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">LC_ALL</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">C<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> use default (C) locale
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">strcoll</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">f<span class="hl-constant hl-character hl-escape hl-hex hl-python">\xe4</span>n<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> compare a string containing an umlaut</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">LC_ALL</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> use user&#39;s preferred locale</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">LC_ALL</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">C<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> use default (C) locale</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setlocale</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">locale</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">LC_ALL</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loc</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> restore saved locale</span></span></pre></div>
 <h2 id="background-details-hints-tips-and-caveats">Background, details, hints, tips and caveats</h2>
 <p>The C standard defines the locale as a program-wide property that may be
@@ -1075,19 +1070,19 @@ what the user’s preferred locale is.  There is one exception: the
 encoding to the user’s preferred locale encoding. The program must explicitly
 say that it wants the user’s preferred locale settings for other categories by
 calling <code>setlocale(LC_ALL, '')</code>.</p>
-<p>It is generally a bad idea to call <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a> in some library routine,
+<p>It is generally a bad idea to call <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a> in some library routine,
 since as a side effect it affects the entire program.  Saving and restoring it
 is almost as bad: it is expensive and affects other threads that happen to run
 before the settings have been restored.</p>
 <p>If, when coding a module for general use, you need a locale independent version
 of an operation that is affected by the locale (such as
-certain formats used with <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>), you will have to find a way to
+certain formats used with <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a>), you will have to find a way to
 do it without using the standard library routine.  Even better is convincing
 yourself that using locale settings is okay.  Only as a last resort should you
 document that your module is not compatible with non-<code>C</code> locale settings.</p>
 <p>The only way to perform numeric operations according to the locale is to use the
-special functions defined by this module: <a class="reference internal" href="locale.html#py:function:locale.atof"><code class="xref py function docutils literal">atof</code></a>, <a class="reference internal" href="locale.html#py:function:locale.atoi"><code class="xref py function docutils literal">atoi</code></a>,
-<a class="reference internal" href="locale.html#py:function:locale.format_string"><code class="xref py function docutils literal">format_string</code></a>, <a class="reference internal" href="locale.html#py:function:locale.str"><code class="xref py function docutils literal">str</code></a>.</p>
+special functions defined by this module: <a class="reference internal" href="locale.html#py:function:locale.atof"><code class="xref py function docutils literal">atof()</code></a>, <a class="reference internal" href="locale.html#py:function:locale.atoi"><code class="xref py function docutils literal">atoi()</code></a>,
+<a class="reference internal" href="locale.html#py:function:locale.format_string"><code class="xref py function docutils literal">format_string()</code></a>, <a class="reference internal" href="locale.html#py:function:locale.str"><code class="xref py function docutils literal">str()</code></a>.</p>
 <p>There is no way to perform case conversions and character classifications
 according to the locale.  For (Unicode) text strings these are done according
 to the character value only, while for byte strings, the conversions and
@@ -1136,7 +1131,7 @@ Only the underscore separator is supported in this format.</p>
 <p>The “C” locale is supported on all platforms.</p>
 <a id="embedding-locale"></a>
 <h2 id="for-extension-writers-and-programs-that-embed-python">For extension writers and programs that embed Python</h2>
-<p>Extension modules should never call <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale</code></a>, except to find out what
+<p>Extension modules should never call <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">setlocale()</code></a>, except to find out what
 the current locale is.  But since the return value can only be used portably to
 restore it, that is not very useful (except perhaps to find out whether or not
 the locale is <code>C</code>).</p>
@@ -1173,9 +1168,9 @@ library.</p>
   <dd></dd>
 </dl>
 <p>The locale module exposes the C library’s gettext interface on systems that
-provide this interface.  It consists of the functions <a class="reference internal" href="locale.html#py:function:locale.gettext"><code class="xref py function docutils literal">gettext</code></a>,
-<a class="reference internal" href="locale.html#py:function:locale.dgettext"><code class="xref py function docutils literal">dgettext</code></a>, <a class="reference internal" href="locale.html#py:function:locale.dcgettext"><code class="xref py function docutils literal">dcgettext</code></a>, <a class="reference internal" href="locale.html#py:function:locale.textdomain"><code class="xref py function docutils literal">textdomain</code></a>, <a class="reference internal" href="locale.html#py:function:locale.bindtextdomain"><code class="xref py function docutils literal">bindtextdomain</code></a>,
-and <a class="reference internal" href="locale.html#py:function:locale.bind_textdomain_codeset"><code class="xref py function docutils literal">bind_textdomain_codeset</code></a>.  These are similar to the same functions in
+provide this interface.  It consists of the functions <a class="reference internal" href="locale.html#py:function:locale.gettext"><code class="xref py function docutils literal">gettext()</code></a>,
+<a class="reference internal" href="locale.html#py:function:locale.dgettext"><code class="xref py function docutils literal">dgettext()</code></a>, <a class="reference internal" href="locale.html#py:function:locale.dcgettext"><code class="xref py function docutils literal">dcgettext()</code></a>, <a class="reference internal" href="locale.html#py:function:locale.textdomain"><code class="xref py function docutils literal">textdomain()</code></a>, <a class="reference internal" href="locale.html#py:function:locale.bindtextdomain"><code class="xref py function docutils literal">bindtextdomain()</code></a>,
+and <a class="reference internal" href="locale.html#py:function:locale.bind_textdomain_codeset"><code class="xref py function docutils literal">bind_textdomain_codeset()</code></a>.  These are similar to the same functions in
 the <a class="reference internal" href="gettext.html#py:module:gettext" title="gettext: Multilingual internationalization services."><code class="xref py module docutils literal">gettext</code></a> module, but use the C library’s binary format for message
 catalogs, and the C library’s search algorithms for locating message catalogs.</p>
 <p>Python applications should normally find no need to invoke these functions, and

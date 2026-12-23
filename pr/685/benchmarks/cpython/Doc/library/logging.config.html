@@ -447,22 +447,22 @@ corresponding to an actual logging level.</p>
 </ul>
 <p>Parsing is performed by the <a href="#" class="broken-link"><code class="xref py class docutils literal">DictConfigurator</code></a> class, whose
 constructor is passed the dictionary used for configuration, and
-has a <a href="#" class="broken-link"><code class="xref py method docutils literal">configure</code></a> method.  The <a class="reference internal" href="logging.config.html#py:module:logging.config" title="logging.config: Configuration of the logging module."><code class="xref py module docutils literal">logging.config</code></a> module
+has a <a href="#" class="broken-link"><code class="xref py method docutils literal">configure()</code></a> method.  The <a class="reference internal" href="logging.config.html#py:module:logging.config" title="logging.config: Configuration of the logging module."><code class="xref py module docutils literal">logging.config</code></a> module
 has a callable attribute <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a>
 which is initially set to <a href="#" class="broken-link"><code class="xref py class docutils literal">DictConfigurator</code></a>.
 You can replace the value of <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> with a
 suitable implementation of your own.</p>
-<p><a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> calls <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> passing
-the specified dictionary, and then calls the <a href="#" class="broken-link"><code class="xref py method docutils literal">configure</code></a> method on
+<p><a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a> calls <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> passing
+the specified dictionary, and then calls the <a href="#" class="broken-link"><code class="xref py method docutils literal">configure()</code></a> method on
 the returned object to put the configuration into effect:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dictConfig</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">config</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dictConfigClass</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">config</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">configure</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>For example, a subclass of <a href="#" class="broken-link"><code class="xref py class docutils literal">DictConfigurator</code></a> could call
-<code>DictConfigurator.__init__()</code> in its own <a href="#" class="broken-link"><code class="xref py method docutils literal">__init__</code></a>, then
+<code>DictConfigurator.__init__()</code> in its own <a href="#" class="broken-link"><code class="xref py method docutils literal">__init__()</code></a>, then
 set up custom prefixes which would be usable in the subsequent
-<a href="#" class="broken-link"><code class="xref py method docutils literal">configure</code></a> call. <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> would be bound to
-this new subclass, and then <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> could be called exactly as
+<a href="#" class="broken-link"><code class="xref py method docutils literal">configure()</code></a> call. <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> would be bound to
+this new subclass, and then <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a> could be called exactly as
 in the default, uncustomized state.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -487,11 +487,11 @@ empty.</p>
 <code class="xref py class docutils literal">RawConfigParser</code>-derived instance is passed, it is used as
 is. Otherwise, a <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> is
 instantiated, and the configuration read by it from the
-object passed in <code>fname</code>. If that has a <a href="#" class="broken-link"><code class="xref py method docutils literal">readline</code></a>
+object passed in <code>fname</code>. If that has a <a href="#" class="broken-link"><code class="xref py method docutils literal">readline()</code></a>
 method, it is assumed to be a file-like object and read using
-<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_file"><code class="xref py method docutils literal">read_file</code></a>; otherwise,
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_file"><code class="xref py method docutils literal">read_file()</code></a>; otherwise,
 it is assumed to be a filename and passed to
-<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">read</code></a>.</p>
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">read()</code></a>.</p>
 </dd>
 <dt>:param defaults: Defaults to be passed to the <code class="xref py class docutils literal">ConfigParser</code> can be specified</dt>
 <dd><p>in this argument.</p>
@@ -539,11 +539,11 @@ doesn’t exist or is invalid or empty.</p>
   <dd><p>Starts up a socket server on the specified port, and listens for new
 configurations. If no port is specified, the module’s default
 <a href="#" class="broken-link"><code class="xref py data docutils literal">DEFAULT_LOGGING_CONFIG_PORT</code></a> is used. Logging configurations will be
-sent as a file suitable for processing by <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> or
-<a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>. Returns a <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> instance on which
-you can call <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start</code></a> to start the server, and which
-you can <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> when appropriate. To stop the server,
-call <a class="reference internal" href="logging.config.html#py:function:logging.config.stopListening"><code class="xref py function docutils literal">stopListening</code></a>.</p>
+sent as a file suitable for processing by <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a> or
+<a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig()</code></a>. Returns a <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> instance on which
+you can call <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start()</code></a> to start the server, and which
+you can <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> when appropriate. To stop the server,
+call <a class="reference internal" href="logging.config.html#py:function:logging.config.stopListening"><code class="xref py function docutils literal">stopListening()</code></a>.</p>
 <p>The <code>verify</code> argument, if specified, should be a callable which should
 verify whether bytes received across the socket are valid and should be
 processed. This could be done by encrypting and/or signing what is sent
@@ -561,19 +561,19 @@ string packed in binary using <code>struct.pack('&gt;L', n)</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Because portions of the configuration are passed through
-<a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>, use of this function may open its users to a security risk.
+<a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>, use of this function may open its users to a security risk.
 While the function only binds to a socket on <code>localhost</code>, and so does
 not accept connections from remote machines, there are scenarios where
 untrusted code could be run under the account of the process which calls
-<a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a>. Specifically, if the process calling <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a> runs
+<a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a>. Specifically, if the process calling <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a> runs
 on a multi-user machine where users cannot trust each other, then a
 malicious user could arrange to run essentially arbitrary code in a
 victim user’s process, simply by connecting to the victim’s
-<a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a> socket and sending a configuration which runs whatever
+<a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a> socket and sending a configuration which runs whatever
 code the attacker wants to have executed in the victim’s process. This is
 especially easy to do if the default port is used, but not hard even if a
 different port is used. To avoid the risk of this happening, use the
-<code>verify</code> argument to <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a> to prevent unrecognised
+<code>verify</code> argument to <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a> to prevent unrecognised
 configurations from being applied.</p>
 </div>
 <div class="versionchanged">
@@ -584,7 +584,7 @@ configurations from being applied.</p>
   <p class="admonition-title">Note</p>
 <p>If you want to send configurations to the listener which don’t
 disable existing loggers, you will need to use a JSON format for
-the configuration, which will use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> for configuration.
+the configuration, which will use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a> for configuration.
 This method allows you to specify <code>disable_existing_loggers</code> as
 <code>False</code> in the configuration you send.</p>
 </div>
@@ -592,9 +592,9 @@ This method allows you to specify <code>disable_existing_loggers</code> as
 </dl>
 <dl class="py function">
   <dt id="py:function:logging.config.stopListening"><code class="sig-name">stopListening()</code></dt>
-  <dd><p>Stops the listening server which was created with a call to <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a>.
-This is typically called before calling <a href="#" class="broken-link"><code class="xref py method docutils literal">join</code></a> on the return value from
-<a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a>.</p>
+  <dd><p>Stops the listening server which was created with a call to <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a>.
+This is typically called before calling <a href="#" class="broken-link"><code class="xref py method docutils literal">join()</code></a> on the return value from
+<a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="security-considerations">Security considerations</h2>
@@ -620,7 +620,7 @@ objects such as <code>sys.stderr</code>.  The syntax for describing these
 objects and connections is defined in <a href="logging.config.html#logging-config-dict-connections">Object connections</a>
 below.</p>
 <h3 id="dictionary-schema-details">Dictionary Schema Details</h3>
-<p>The dictionary passed to <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> must contain the following
+<p>The dictionary passed to <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a> must contain the following
 keys:</p>
 <ul>
 <li><p><em>version</em> - to be set to an integer value representing the schema
@@ -747,13 +747,13 @@ that the <code>propagate</code> setting will not be applicable.</p>
 incremental to the existing configuration.  This value defaults to
 <code>False</code>, which means that the specified configuration replaces the
 existing configuration with the same semantics as used by the
-existing <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a> API.</p>
+existing <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig()</code></a> API.</p>
 <p>If the specified value is <code>True</code>, the configuration is processed
 as described in the section on <a href="logging.config.html#logging-config-dict-incremental">Incremental Configuration</a>.</p>
 </li>
 <li><p><em>disable_existing_loggers</em> - whether any existing non-root loggers are
 to be disabled. This setting mirrors the parameter of the same name in
-<a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>. If absent, this parameter defaults to <code>True</code>.
+<a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig()</code></a>. If absent, this parameter defaults to <code>True</code>.
 This value is ignored if <em>incremental</em> is <code>True</code>.</p>
 </li>
 </ul>
@@ -801,26 +801,19 @@ and the destination object with that id.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">formatters</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
 <span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">brief</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
-<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration for formatter with id &#39;brief&#39; goes here
-</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration for formatter with id &#39;brief&#39; goes here</span></span>
 <span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">precise</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
-<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration for formatter with id &#39;precise&#39; goes here
-</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration for formatter with id &#39;precise&#39; goes here</span></span>
 <span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">handlers</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
-<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">h1</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span>This is an id
-</span></span>
-<span class="hl-source hl-yaml">   <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration of handler with id &#39;h1&#39; goes here
-</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">h1</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span>This is an id</span></span>
+<span class="hl-source hl-yaml">   <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration of handler with id &#39;h1&#39; goes here</span></span>
 <span class="hl-source hl-yaml">   <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">formatter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">brief</span></span>
-<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">h2</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span>This is another id
-</span></span>
-<span class="hl-source hl-yaml">   <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration of handler with id &#39;h2&#39; goes here
-</span></span>
+<span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">h2</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span>This is another id</span></span>
+<span class="hl-source hl-yaml">   <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration of handler with id &#39;h2&#39; goes here</span></span>
 <span class="hl-source hl-yaml">   <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">formatter</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">precise</span></span>
 <span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">loggers</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
 <span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">foo.bar.baz</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
-<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> other configuration for logger &#39;foo.bar.baz&#39;
-</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> other configuration for logger &#39;foo.bar.baz&#39;</span></span>
 <span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">handlers</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-meta hl-flow-sequence hl-yaml"><span class="hl-punctuation hl-definition hl-sequence hl-begin hl-yaml">[</span><span class="hl-string hl-unquoted hl-plain hl-in hl-yaml">h1</span><span class="hl-punctuation hl-separator hl-sequence hl-yaml">,</span> <span class="hl-string hl-unquoted hl-plain hl-in hl-yaml">h2</span><span class="hl-punctuation hl-definition hl-sequence hl-end hl-yaml">]</span></span></span></pre></div>
 </div>
 <p>(Note: YAML used here because it’s a little more readable than the
@@ -1011,8 +1004,7 @@ resolution system allows the user to specify:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-yaml"><span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">handlers</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
 <span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">file</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
-<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration of file handler goes here
-</span></span>
+<span class="hl-source hl-yaml">    <span class="hl-comment hl-line hl-number-sign hl-yaml"><span class="hl-punctuation hl-definition hl-comment hl-line hl-number-sign hl-yaml">#</span> configuration of file handler goes here</span></span>
 <span class="hl-source hl-yaml"></span>
 <span class="hl-source hl-yaml">  <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">custom</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span></span>
 <span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">()</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml">my.package.MyHandler</span></span>
@@ -1058,7 +1050,7 @@ to <code>config_dict['handlers']['myhandler']['mykey']['123']</code> if that
 fails.</p>
 <a id="logging-import-resolution"></a>
 <h3 id="import-resolution-and-custom-importers">Import resolution and custom importers</h3>
-<p>Import resolution, by default, uses the builtin <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> function
+<p>Import resolution, by default, uses the builtin <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> function
 to do its importing. You may want to replace this with your own importing
 mechanism: if so, you can replace the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">importer</code></a> attribute of the
 <a href="#" class="broken-link"><code class="xref py class docutils literal">DictConfigurator</code></a> or its superclass, the
@@ -1066,13 +1058,13 @@ mechanism: if so, you can replace the <a href="#" class="broken-link"><code clas
 careful because of the way functions are accessed from classes via
 descriptors. If you are using a Python callable to do your imports, and you
 want to define it at class level rather than instance level, you need to wrap
-it with <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a>. For example:</p>
+it with <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod()</code></a>. For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">importlib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">import_module</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">logging</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">config</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">BaseConfigurator</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">BaseConfigurator</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">importer</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">staticmethod</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">import_module</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>You don’t need to wrap with <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a> if you’re setting the import
+<p>You don’t need to wrap with <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod()</code></a> if you’re setting the import
 callable on a configurator <em>instance</em>.</p>
 <a id="configure-queue"></a>
 <h3 id="configuring-queuehandler-and-queuelistener">Configuring QueueHandler and QueueListener</h3>
@@ -1081,7 +1073,7 @@ is normally used in conjunction with a <a class="reference internal" href="loggi
 can configure both together. After the configuration, the <code>QueueListener</code> instance
 will be available as the <a class="reference internal" href="logging.handlers.html#py:attribute:logging.handlers.QueueHandler.listener"><code class="xref py attribute docutils literal">listener</code></a> attribute of
 the created handler, and that in turn will be available to you using
-<a class="reference internal" href="logging.html#py:function:logging.getHandlerByName"><code class="xref py function docutils literal">getHandlerByName</code></a> and passing the name you have used for the
+<a class="reference internal" href="logging.html#py:function:logging.getHandlerByName"><code class="xref py function docutils literal">getHandlerByName()</code></a> and passing the name you have used for the
 <code>QueueHandler</code> in your configuration. The dictionary schema for configuring the pair
 is shown in the example YAML snippet below.</p>
 <div class="highlight-yaml notranslate">
@@ -1102,7 +1094,7 @@ is shown in the example YAML snippet below.</p>
 <li><p>An object implementing the <a class="reference internal" href="queue.html#py:method:queue.Queue.put_nowait"><code class="xref py method docutils literal">Queue.put_nowait</code></a>
 and <a class="reference internal" href="queue.html#py:method:queue.Queue.get"><code class="xref py method docutils literal">Queue.get</code></a> public API. For instance, this may be
 an actual instance of <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> or a subclass thereof, or a proxy
-obtained by <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.SyncManager.Queue"><code class="xref py method docutils literal">multiprocessing.managers.SyncManager.Queue</code></a>.</p>
+obtained by <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.SyncManager.Queue"><code class="xref py method docutils literal">multiprocessing.managers.SyncManager.Queue()</code></a>.</p>
 <p>This is of course only possible if you are constructing or modifying
 the configuration dictionary in code.</p>
 </li>
@@ -1144,7 +1136,7 @@ initialization signatures as <a class="reference internal" href="logging.handler
 </div>
 <a id="logging-config-fileformat"></a>
 <h2 id="configuration-file-format">Configuration file format</h2>
-<p>The configuration file format understood by <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a> is based on
+<p>The configuration file format understood by <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig()</code></a> is based on
 <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> functionality. The file must contain sections called
 <code>[loggers]</code>, <code>[handlers]</code> and <code>[formatters]</code> which identify by name the
 entities of each type which are defined in the file. For each such entity, there
@@ -1158,43 +1150,34 @@ specified in a section called <code>[formatter_form01]</code>. The root logger
 configuration must be specified in a section called <code>[logger_root]</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a> API is older than the <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> API and does
+<p>The <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig()</code></a> API is older than the <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a> API and does
 not provide functionality to cover certain aspects of logging. For example,
 you cannot configure <a class="reference internal" href="logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> objects, which provide for
-filtering of messages beyond simple integer levels, using <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>.
+filtering of messages beyond simple integer levels, using <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig()</code></a>.
 If you need to have instances of <a class="reference internal" href="logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> in your logging
-configuration, you will need to use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>. Note that future
+configuration, you will need to use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a>. Note that future
 enhancements to configuration functionality will be added to
-<a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>, so it’s worth considering transitioning to this newer
+<a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a>, so it’s worth considering transitioning to this newer
 API when it’s convenient to do so.</p>
 </div>
 <p>Examples of these sections in the file are given below.</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">loggers</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">keys</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">root,log02,log03,log04,log05,log06,log07</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handlers</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">keys</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">hand01,hand02,hand03,hand04,hand05,hand06,hand07,hand08,hand09</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">formatters</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">loggers</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">keys</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">root,log02,log03,log04,log05,log06,log07</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handlers</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">keys</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">hand01,hand02,hand03,hand04,hand05,hand06,hand07,hand08,hand09</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">formatters</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">keys</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form01,form02,form03,form04,form05,form06,form07,form08,form09</span></span></span></span></pre></div>
 </div>
 <p>The root logger must specify a level and a list of handlers. An example of a
 root logger section is given below.</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">logger_root</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">NOTSET</span></span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">logger_root</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">NOTSET</span></span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">handlers</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">hand01</span></span></span></span></pre></div>
 </div>
 <p>The <code>level</code> entry can be one of <code>DEBUG, INFO, WARNING, ERROR, CRITICAL</code> or
@@ -1209,14 +1192,10 @@ file.</p>
 This is illustrated by the following example.</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">logger_parser</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">DEBUG</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">handlers</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">hand01</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">propagate</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">1</span></span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">logger_parser</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">DEBUG</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">handlers</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">hand01</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">propagate</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">1</span></span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">qualname</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">compiler.parser</span></span></span></span></pre></div>
 </div>
 <p>The <code>level</code> and <code>handlers</code> entries are interpreted as for the root logger,
@@ -1230,17 +1209,13 @@ say the name used by the application to get the logger.</p>
 <p>Sections which specify handler configuration are exemplified by the following.</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand01</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">StreamHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">NOTSET</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form01</span></span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand01</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">StreamHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">NOTSET</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form01</span></span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(sys.stdout,)</span></span></span></span></pre></div>
 </div>
-<p>The <code>class</code> entry indicates the handler’s class (as determined by <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>
+<p>The <code>class</code> entry indicates the handler’s class (as determined by <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>
 in the <code>logging</code> package’s namespace). The <code>level</code> is interpreted as for
 loggers, and <code>NOTSET</code> is taken to mean ‘log everything’.</p>
 <p>The <code>formatter</code> entry indicates the key name of the formatter for this
@@ -1257,121 +1232,66 @@ to <code>()</code>.</p>
 for the handler class. If not provided, it defaults to <code>{}</code>.</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand02</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">FileHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">DEBUG</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form02</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;python.log&#39;, &#39;w&#39;)</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand03</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.SocketHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">INFO</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form03</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;localhost&#39;, handlers.DEFAULT_TCP_LOGGING_PORT)</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand04</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.DatagramHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">WARN</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form04</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;localhost&#39;, handlers.DEFAULT_UDP_LOGGING_PORT)</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand05</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.SysLogHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">ERROR</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form05</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">((&#39;localhost&#39;, handlers.SYSLOG_UDP_PORT), handlers.SysLogHandler.LOG_USER)</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand06</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.NTEventLogHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">CRITICAL</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form06</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;Python Application&#39;, &#39;&#39;, &#39;Application&#39;)</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand07</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.SMTPHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">WARN</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form07</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;localhost&#39;, &#39;from@abc&#39;, [&#39;user1@abc&#39;, &#39;user2@xyz&#39;], &#39;Logger Subject&#39;)</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">kwargs</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">{&#39;timeout&#39;: 10.0}</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand08</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.MemoryHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">NOTSET</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form08</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">target</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(10, ERROR)</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini">
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand09</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.HTTPHandler</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">NOTSET</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form09</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;localhost:9022&#39;, &#39;/log&#39;, &#39;GET&#39;)</span></span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand02</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">FileHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">DEBUG</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form02</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;python.log&#39;, &#39;w&#39;)</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand03</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.SocketHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">INFO</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form03</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;localhost&#39;, handlers.DEFAULT_TCP_LOGGING_PORT)</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand04</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.DatagramHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">WARN</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form04</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;localhost&#39;, handlers.DEFAULT_UDP_LOGGING_PORT)</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand05</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.SysLogHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">ERROR</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form05</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">((&#39;localhost&#39;, handlers.SYSLOG_UDP_PORT), handlers.SysLogHandler.LOG_USER)</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand06</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.NTEventLogHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">CRITICAL</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form06</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;Python Application&#39;, &#39;&#39;, &#39;Application&#39;)</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand07</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.SMTPHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">WARN</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form07</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;localhost&#39;, &#39;from@abc&#39;, [&#39;user1@abc&#39;, &#39;user2@xyz&#39;], &#39;Logger Subject&#39;)</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">kwargs</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">{&#39;timeout&#39;: 10.0}</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand08</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.MemoryHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">NOTSET</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form08</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">target</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(10, ERROR)</span></span></span></span>
+<span class="hl-source hl-ini"></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">handler_hand09</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">handlers.HTTPHandler</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">level</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">NOTSET</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">formatter</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">form09</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">args</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">(&#39;localhost:9022&#39;, &#39;/log&#39;, &#39;GET&#39;)</span></span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">kwargs</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">{&#39;secure&#39;: True}</span></span></span></span></pre></div>
 </div>
 <p>Sections which specify formatter configuration are typified by the following.</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">formatter_form01</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">format</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">F1 %(asctime)s %(levelname)s %(message)s %(customfield)s</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">datefmt</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">style</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">%</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">validate</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">True</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">defaults</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">{&#39;customfield&#39;: &#39;defaultvalue&#39;}</span></span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">formatter_form01</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">format</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">F1 %(asctime)s %(levelname)s %(message)s %(customfield)s</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">datefmt</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">style</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">%</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">validate</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">True</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">defaults</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">{&#39;customfield&#39;: &#39;defaultvalue&#39;}</span></span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">class</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">logging.Formatter</span></span></span></span></pre></div>
 </div>
 <p>The arguments for the formatter configuration are the same as the keys
@@ -1381,11 +1301,11 @@ the <code>logging</code> package’s namespace, is a dictionary of default value
 custom formatting fields. If not provided, it defaults to <code>None</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Due to the use of <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> as described above, there are
-potential security risks which result from using the <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a> to send
+<p>Due to the use of <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a> as described above, there are
+potential security risks which result from using the <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a> to send
 and receive configurations via sockets. The risks are limited to where
 multiple users with no mutual trust run code on the same machine; see the
-<a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a> documentation for more information.</p>
+<a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a> documentation for more information.</p>
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>

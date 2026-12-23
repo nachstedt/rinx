@@ -161,7 +161,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="reprlib.html">reprlib — Alternate repr implementation</a>
+            <a href="reprlib.html">reprlib — Alternate repr() implementation</a>
             
           </li>
         
@@ -415,7 +415,7 @@
 <p>This module allows you to output calendars like the Unix <strong class="program">cal</strong> program,
 and provides additional useful functions related to the calendar. By default,
 these calendars have Monday as the first day of the week, and Sunday as the last
-(the European convention). Use <a class="reference internal" href="calendar.html#py:function:calendar.setfirstweekday"><code class="xref py function docutils literal">setfirstweekday</code></a> to set the first day of
+(the European convention). Use <a class="reference internal" href="calendar.html#py:function:calendar.setfirstweekday"><code class="xref py function docutils literal">setfirstweekday()</code></a> to set the first day of
 the week to Sunday (6) or to any other weekday.  Parameters that specify dates
 are given as integers. For related
 functionality, see also the <a class="reference internal" href="datetime.html#py:module:datetime" title="datetime: Basic date and time types."><code class="xref py module docutils literal">datetime</code></a> and <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> modules.</p>
@@ -438,8 +438,8 @@ itself. This is the job of subclasses.</p>
   <dt id="py:attribute:calendar.Calendar.firstweekday"><code class="sig-name">firstweekday</code></dt>
   <dd><p>The first weekday as an integer (0–6).</p>
 <p>This property can also be set and read using
-<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.setfirstweekday"><code class="xref py method docutils literal">setfirstweekday</code></a> and
-<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.getfirstweekday"><code class="xref py method docutils literal">getfirstweekday</code></a> respectively.</p>
+<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.setfirstweekday"><code class="xref py method docutils literal">setfirstweekday()</code></a> and
+<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.getfirstweekday"><code class="xref py method docutils literal">getfirstweekday()</code></a> respectively.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -472,7 +472,7 @@ month that are required to get a complete week.</p>
 <dl class="py method">
   <dt id="py:method:calendar.Calendar.itermonthdays"><code class="sig-name">itermonthdays(year, month)</code></dt>
   <dd><p>Return an iterator for the month <em>month</em> in the year <em>year</em> similar to
-<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.itermonthdates"><code class="xref py method docutils literal">itermonthdates</code></a>, but not restricted by the <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a>
+<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.itermonthdates"><code class="xref py method docutils literal">itermonthdates()</code></a>, but not restricted by the <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a>
 range. Days returned will simply be day of the month numbers.  For the
 days outside of the specified month, the day number is <code>0</code>.</p>
 </dd>
@@ -480,7 +480,7 @@ days outside of the specified month, the day number is <code>0</code>.</p>
 <dl class="py method">
   <dt id="py:method:calendar.Calendar.itermonthdays2"><code class="sig-name">itermonthdays2(year, month)</code></dt>
   <dd><p>Return an iterator for the month <em>month</em> in the year <em>year</em> similar to
-<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.itermonthdates"><code class="xref py method docutils literal">itermonthdates</code></a>, but not restricted by the <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a>
+<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.itermonthdates"><code class="xref py method docutils literal">itermonthdates()</code></a>, but not restricted by the <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a>
 range. Days returned will be tuples consisting of a day of the month
 number and a week day number.</p>
 </dd>
@@ -488,7 +488,7 @@ number and a week day number.</p>
 <dl class="py method">
   <dt id="py:method:calendar.Calendar.itermonthdays3"><code class="sig-name">itermonthdays3(year, month)</code></dt>
   <dd><p>Return an iterator for the month <em>month</em> in the year <em>year</em> similar to
-<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.itermonthdates"><code class="xref py method docutils literal">itermonthdates</code></a>, but not restricted by the <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a>
+<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.itermonthdates"><code class="xref py method docutils literal">itermonthdates()</code></a>, but not restricted by the <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a>
 range. Days returned will be tuples consisting of a year, a month and a day
 of the month numbers.</p>
 <div class="versionadded">
@@ -499,7 +499,7 @@ of the month numbers.</p>
 <dl class="py method">
   <dt id="py:method:calendar.Calendar.itermonthdays4"><code class="sig-name">itermonthdays4(year, month)</code></dt>
   <dd><p>Return an iterator for the month <em>month</em> in the year <em>year</em> similar to
-<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.itermonthdates"><code class="xref py method docutils literal">itermonthdates</code></a>, but not restricted by the <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a>
+<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.itermonthdates"><code class="xref py method docutils literal">itermonthdates()</code></a>, but not restricted by the <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a>
 range. Days returned will be tuples consisting of a year, a month, a day
 of the month, and a day of the week numbers.</p>
 <div class="versionadded">
@@ -537,14 +537,14 @@ each week contains 1–7 days. Days are <a class="reference internal" href="date
 <dl class="py method">
   <dt id="py:method:calendar.Calendar.yeardays2calendar"><code class="sig-name">yeardays2calendar(year, width=3)</code></dt>
   <dd><p>Return the data for the specified year ready for formatting (similar to
-<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.yeardatescalendar"><code class="xref py method docutils literal">yeardatescalendar</code></a>). Entries in the week lists are tuples of day
+<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.yeardatescalendar"><code class="xref py method docutils literal">yeardatescalendar()</code></a>). Entries in the week lists are tuples of day
 numbers and weekday numbers. Day numbers outside this month are zero.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:calendar.Calendar.yeardayscalendar"><code class="sig-name">yeardayscalendar(year, width=3)</code></dt>
   <dd><p>Return the data for the specified year ready for formatting (similar to
-<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.yeardatescalendar"><code class="xref py method docutils literal">yeardatescalendar</code></a>). Entries in the week lists are day numbers. Day
+<a class="reference internal" href="calendar.html#py:method:calendar.Calendar.yeardatescalendar"><code class="xref py method docutils literal">yeardatescalendar()</code></a>). Entries in the week lists are day numbers. Day
 numbers outside this month are zero.</p>
 </dd>
 </dl>
@@ -567,7 +567,7 @@ is unused.</p>
   <dd><p>Return a single week in a string with no newline. If <em>w</em> is provided, it
 specifies the width of the date columns, which are centered. Depends
 on the first weekday as specified in the constructor or set by the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">setfirstweekday</code></a> method.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">setfirstweekday()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -590,7 +590,7 @@ settings and are padded to the specified width.</p>
 specifies the width of the date columns, which are centered. If <em>l</em> is
 given, it specifies the number of lines that each week will use. Depends
 on the first weekday as specified in the constructor or set by the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">setfirstweekday</code></a> method.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">setfirstweekday()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -603,7 +603,7 @@ and month for the name to be formatted respectively.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:calendar.TextCalendar.prmonth"><code class="sig-name">prmonth(theyear, themonth, w=0, l=0)</code></dt>
-  <dd><p>Print a month’s calendar as returned by <a class="reference internal" href="calendar.html#py:method:calendar.TextCalendar.formatmonth"><code class="xref py method docutils literal">formatmonth</code></a>.</p>
+  <dd><p>Print a month’s calendar as returned by <a class="reference internal" href="calendar.html#py:method:calendar.TextCalendar.formatmonth"><code class="xref py method docutils literal">formatmonth()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -612,13 +612,13 @@ and month for the name to be formatted respectively.</p>
 Optional parameters <em>w</em>, <em>l</em>, and <em>c</em> are for date column width, lines per
 week, and number of spaces between month columns, respectively. Depends on
 the first weekday as specified in the constructor or set by the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">setfirstweekday</code></a> method.  The earliest year for which a calendar
+<a href="#" class="broken-link"><code class="xref py method docutils literal">setfirstweekday()</code></a> method.  The earliest year for which a calendar
 can be generated is platform-dependent.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:calendar.TextCalendar.pryear"><code class="sig-name">pryear(theyear, w=2, l=1, c=6, m=3)</code></dt>
-  <dd><p>Print the calendar for an entire year as returned by <a class="reference internal" href="calendar.html#py:method:calendar.TextCalendar.formatyear"><code class="xref py method docutils literal">formatyear</code></a>.</p>
+  <dd><p>Print the calendar for an entire year as returned by <a class="reference internal" href="calendar.html#py:method:calendar.TextCalendar.formatyear"><code class="xref py method docutils literal">formatyear()</code></a>.</p>
 </dd>
 </dl>
 </dd>
@@ -688,7 +688,7 @@ The default is the same as <a class="reference internal" href="calendar.html#py:
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:calendar.HTMLCalendar.cssclass_month_head"><code class="sig-name">cssclass_month_head</code></dt>
-  <dd><p>The month’s head CSS class (used by <a class="reference internal" href="calendar.html#py:method:calendar.HTMLCalendar.formatmonthname"><code class="xref py method docutils literal">formatmonthname</code></a>).
+  <dd><p>The month’s head CSS class (used by <a class="reference internal" href="calendar.html#py:method:calendar.HTMLCalendar.formatmonthname"><code class="xref py method docutils literal">formatmonthname()</code></a>).
 The default value is <code>"month"</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -697,7 +697,7 @@ The default value is <code>"month"</code>.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:calendar.HTMLCalendar.cssclass_month"><code class="sig-name">cssclass_month</code></dt>
-  <dd><p>The CSS class for the whole month’s table (used by <a class="reference internal" href="calendar.html#py:method:calendar.HTMLCalendar.formatmonth"><code class="xref py method docutils literal">formatmonth</code></a>).
+  <dd><p>The CSS class for the whole month’s table (used by <a class="reference internal" href="calendar.html#py:method:calendar.HTMLCalendar.formatmonth"><code class="xref py method docutils literal">formatmonth()</code></a>).
 The default value is <code>"month"</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -707,7 +707,7 @@ The default value is <code>"month"</code>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:calendar.HTMLCalendar.cssclass_year"><code class="sig-name">cssclass_year</code></dt>
   <dd><p>The CSS class for the whole year’s table of tables (used by
-<a class="reference internal" href="calendar.html#py:method:calendar.HTMLCalendar.formatyear"><code class="xref py method docutils literal">formatyear</code></a>). The default value is <code>"year"</code>.</p>
+<a class="reference internal" href="calendar.html#py:method:calendar.HTMLCalendar.formatyear"><code class="xref py method docutils literal">formatyear()</code></a>). The default value is <code>"year"</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
@@ -716,7 +716,7 @@ The default value is <code>"month"</code>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:calendar.HTMLCalendar.cssclass_year_head"><code class="sig-name">cssclass_year_head</code></dt>
   <dd><p>The CSS class for the table head for the whole year (used by
-<a class="reference internal" href="calendar.html#py:method:calendar.HTMLCalendar.formatyear"><code class="xref py method docutils literal">formatyear</code></a>). The default value is <code>"year"</code>.</p>
+<a class="reference internal" href="calendar.html#py:method:calendar.HTMLCalendar.formatyear"><code class="xref py method docutils literal">formatyear()</code></a>). The default value is <code>"year"</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
@@ -752,7 +752,7 @@ locale.</p>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The constructor, <code class="xref py method docutils literal">formatweekday</code> and <code class="xref py method docutils literal">formatmonthname</code> methods
+<p>The constructor, <code class="xref py method docutils literal">formatweekday()</code> and <code class="xref py method docutils literal">formatmonthname()</code> methods
 of these two classes temporarily change the <code>LC_TIME</code> locale to the given
 <em>locale</em>. Because the current locale is a process-wide setting, they are
 not thread-safe.</p>
@@ -808,37 +808,37 @@ specified <em>year</em> and <em>month</em>.</p>
   <dt id="py:function:calendar.monthcalendar"><code class="sig-name">monthcalendar(year, month)</code></dt>
   <dd><p>Returns a matrix representing a month’s calendar.  Each row represents a week;
 days outside of the month are represented by zeros. Each week begins with Monday
-unless set by <a class="reference internal" href="calendar.html#py:function:calendar.setfirstweekday"><code class="xref py function docutils literal">setfirstweekday</code></a>.</p>
+unless set by <a class="reference internal" href="calendar.html#py:function:calendar.setfirstweekday"><code class="xref py function docutils literal">setfirstweekday()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:calendar.prmonth"><code class="sig-name">prmonth(theyear, themonth, w=0, l=0)</code></dt>
-  <dd><p>Prints a month’s calendar as returned by <a class="reference internal" href="calendar.html#py:function:calendar.month"><code class="xref py function docutils literal">month</code></a>.</p>
+  <dd><p>Prints a month’s calendar as returned by <a class="reference internal" href="calendar.html#py:function:calendar.month"><code class="xref py function docutils literal">month()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:calendar.month"><code class="sig-name">month(theyear, themonth, w=0, l=0)</code></dt>
-  <dd><p>Returns a month’s calendar in a multi-line string using the <a class="reference internal" href="calendar.html#py:method:calendar.TextCalendar.formatmonth"><code class="xref py method docutils literal">formatmonth</code></a>
+  <dd><p>Returns a month’s calendar in a multi-line string using the <a class="reference internal" href="calendar.html#py:method:calendar.TextCalendar.formatmonth"><code class="xref py method docutils literal">formatmonth()</code></a>
 of the <a class="reference internal" href="calendar.html#py:class:calendar.TextCalendar"><code class="xref py class docutils literal">TextCalendar</code></a> class.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:calendar.prcal"><code class="sig-name">prcal(year, w=0, l=0, c=6, m=3)</code></dt>
-  <dd><p>Prints the calendar for an entire year as returned by  <a class="reference internal" href="calendar.html#py:function:calendar.calendar"><code class="xref py function docutils literal">calendar</code></a>.</p>
+  <dd><p>Prints the calendar for an entire year as returned by  <a class="reference internal" href="calendar.html#py:function:calendar.calendar"><code class="xref py function docutils literal">calendar()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:calendar.calendar"><code class="sig-name">calendar(year, w=2, l=1, c=6, m=3)</code></dt>
   <dd><p>Returns a 3-column calendar for an entire year as a multi-line string using
-the <a class="reference internal" href="calendar.html#py:method:calendar.TextCalendar.formatyear"><code class="xref py method docutils literal">formatyear</code></a> of the <a class="reference internal" href="calendar.html#py:class:calendar.TextCalendar"><code class="xref py class docutils literal">TextCalendar</code></a> class.</p>
+the <a class="reference internal" href="calendar.html#py:method:calendar.TextCalendar.formatyear"><code class="xref py method docutils literal">formatyear()</code></a> of the <a class="reference internal" href="calendar.html#py:class:calendar.TextCalendar"><code class="xref py class docutils literal">TextCalendar</code></a> class.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:calendar.timegm"><code class="sig-name">timegm(tuple)</code></dt>
   <dd><p>An unrelated but handy function that takes a time tuple such as returned by
-the <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> function in the <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module, and returns the
+the <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a> function in the <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module, and returns the
 corresponding Unix timestamp value, assuming an epoch of 1970, and the POSIX
-encoding.  In fact, <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">time.gmtime</code></a> and <a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">timegm</code></a> are each others’
+encoding.  In fact, <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">time.gmtime()</code></a> and <a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">timegm()</code></a> are each others’
 inverse.</p>
 </dd>
 </dl>

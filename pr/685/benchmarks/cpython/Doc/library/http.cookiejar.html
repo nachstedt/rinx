@@ -525,7 +525,7 @@ responsible for storing and retrieving cookies from a file or database.</p>
 other arguments, see the documentation for the corresponding attributes.</p>
 <p>A <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a> which can load cookies from, and perhaps save cookies to, a
 file on disk.  Cookies are <strong>NOT</strong> loaded from the named file until either the
-<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.load"><code class="xref py method docutils literal">load</code></a> or <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.revert"><code class="xref py method docutils literal">revert</code></a> method is called.  Subclasses of this class are
+<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.load"><code class="xref py method docutils literal">load()</code></a> or <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.revert"><code class="xref py method docutils literal">revert()</code></a> method is called.  Subclasses of this class are
 documented in section <a href="http.cookiejar.html#file-cookie-jar-classes">FileCookieJar subclasses and co-operation with web browsers</a>.</p>
 <p>This should not be initialized directly – use its subclasses below instead.</p>
 <div class="versionchanged">
@@ -565,7 +565,7 @@ fine-tuning of policy.</p>
   <dt id="py:class:http.cookiejar.Cookie"><em class="property">class</em> <code class="sig-name">Cookie()</code></dt>
   <dd><p>This class represents Netscape, <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> and <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2965.html"><strong>RFC 2965</strong></a> cookies.  It is not
 expected that users of <a class="reference internal" href="http.cookiejar.html#py:module:http.cookiejar" title="http.cookiejar: Classes for automatic handling of HTTP cookies."><code class="xref py module docutils literal">http.cookiejar</code></a> construct their own <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.Cookie"><code class="xref py class docutils literal">Cookie</code></a>
-instances.  Instead, if necessary, call <a href="#" class="broken-link"><code class="xref py method docutils literal">make_cookies</code></a> on a
+instances.  Instead, if necessary, call <a href="#" class="broken-link"><code class="xref py method docutils literal">make_cookies()</code></a> on a
 <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a> instance.</p>
 </dd>
 </dl>
@@ -611,14 +611,14 @@ contained <a class="reference internal" href="http.cookiejar.html#py:class:http.
 the <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a>’s <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookiePolicy"><code class="xref py class docutils literal">CookiePolicy</code></a> instance are true and false
 respectively), the :mailheader:`Cookie2` header is also added when appropriate.</p>
 <p>The <em>request</em> object (usually a <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">urllib.request.Request</code></a> instance)
-must support the methods <a href="#" class="broken-link"><code class="xref py method docutils literal">get_full_url</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">has_header</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">get_header</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">header_items</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">add_unredirected_header</code></a>
+must support the methods <a href="#" class="broken-link"><code class="xref py method docutils literal">get_full_url()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">has_header()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">get_header()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">header_items()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">add_unredirected_header()</code></a>
 and the attributes <a href="#" class="broken-link"><code class="xref py attribute docutils literal">host</code></a>, <code class="xref py attribute docutils literal">type</code>, <a href="#" class="broken-link"><code class="xref py attribute docutils literal">unverifiable</code></a>
 and <a href="#" class="broken-link"><code class="xref py attribute docutils literal">origin_req_host</code></a> as documented by <a class="reference internal" href="urllib.request.html#py:module:urllib.request" title="urllib.request: Extensible library for opening URLs."><code class="xref py module docutils literal">urllib.request</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p><em>request</em> object needs <a href="#" class="broken-link"><code class="xref py attribute docutils literal">origin_req_host</code></a> attribute. Dependency on a
-deprecated method <a href="#" class="broken-link"><code class="xref py method docutils literal">get_origin_req_host</code></a> has been removed.</p>
+deprecated method <a href="#" class="broken-link"><code class="xref py method docutils literal">get_origin_req_host()</code></a> has been removed.</p>
 </div>
 </dd>
 </dl>
@@ -628,12 +628,12 @@ deprecated method <a href="#" class="broken-link"><code class="xref py method do
 where allowed by policy.</p>
 <p>The <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">CookieJar</code></a> will look for allowable :mailheader:`Set-Cookie` and
 :mailheader:`Set-Cookie2` headers in the <em>response</em> argument, and store cookies
-as appropriate (subject to the <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.set_ok"><code class="xref py method docutils literal">CookiePolicy.set_ok</code></a> method’s approval).</p>
+as appropriate (subject to the <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.set_ok"><code class="xref py method docutils literal">CookiePolicy.set_ok()</code></a> method’s approval).</p>
 <p>The <em>response</em> object (usually the result of a call to
-<a href="#" class="broken-link"><code class="xref py method docutils literal">urllib.request.urlopen</code></a>, or similar) should support an <a href="#" class="broken-link"><code class="xref py method docutils literal">info</code></a>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">urllib.request.urlopen()</code></a>, or similar) should support an <a href="#" class="broken-link"><code class="xref py method docutils literal">info()</code></a>
 method, which returns an <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> instance.</p>
 <p>The <em>request</em> object (usually a <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">urllib.request.Request</code></a> instance)
-must support the method <a href="#" class="broken-link"><code class="xref py method docutils literal">get_full_url</code></a> and the attributes
+must support the method <a href="#" class="broken-link"><code class="xref py method docutils literal">get_full_url()</code></a> and the attributes
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">host</code></a>, <a href="#" class="broken-link"><code class="xref py attribute docutils literal">unverifiable</code></a> and <a href="#" class="broken-link"><code class="xref py attribute docutils literal">origin_req_host</code></a>,
 as documented by <a class="reference internal" href="urllib.request.html#py:module:urllib.request" title="urllib.request: Extensible library for opening URLs."><code class="xref py module docutils literal">urllib.request</code></a>.  The request is used to set
 default values for cookie-attributes as well as for checking that the
@@ -641,7 +641,7 @@ cookie is allowed to be set.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p><em>request</em> object needs <a href="#" class="broken-link"><code class="xref py attribute docutils literal">origin_req_host</code></a> attribute. Dependency on a
-deprecated method <a href="#" class="broken-link"><code class="xref py method docutils literal">get_origin_req_host</code></a> has been removed.</p>
+deprecated method <a href="#" class="broken-link"><code class="xref py method docutils literal">get_origin_req_host()</code></a> has been removed.</p>
 </div>
 </dd>
 </dl>
@@ -653,7 +653,7 @@ deprecated method <a href="#" class="broken-link"><code class="xref py method do
 <dl class="py method">
   <dt id="py:method:http.cookiejar.CookieJar.make_cookies"><code class="sig-name">CookieJar.make_cookies(response, request)</code></dt>
   <dd><p>Return sequence of <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.Cookie"><code class="xref py class docutils literal">Cookie</code></a> objects extracted from <em>response</em> object.</p>
-<p>See the documentation for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookieJar.extract_cookies"><code class="xref py method docutils literal">extract_cookies</code></a> for the interfaces required of
+<p>See the documentation for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookieJar.extract_cookies"><code class="xref py method docutils literal">extract_cookies()</code></a> for the interfaces required of
 the <em>response</em> and <em>request</em> arguments.</p>
 </dd>
 </dl>
@@ -686,7 +686,7 @@ given three arguments, then the cookie with the specified <em>domain</em>, <em>p
 (usually because they had either no <code>max-age</code> or <code>expires</code> cookie-attribute,
 or an explicit <code>discard</code> cookie-attribute).  For interactive browsers, the end
 of a session usually corresponds to closing the browser window.</p>
-<p>Note that the <a href="#" class="broken-link"><code class="xref py method docutils literal">save</code></a> method won’t save session cookies anyway, unless you
+<p>Note that the <a href="#" class="broken-link"><code class="xref py method docutils literal">save()</code></a> method won’t save session cookies anyway, unless you
 ask otherwise by passing a true <em>ignore_discard</em> argument.</p>
 </dd>
 </dl>
@@ -703,15 +703,15 @@ the constructor, if any); if <a href="#" class="broken-link"><code class="xref p
 <p><em>ignore_discard</em>: save even cookies set to be discarded. <em>ignore_expires</em>: save
 even cookies that have expired</p>
 <p>The file is overwritten if it already exists, thus wiping all the cookies it
-contains.  Saved cookies can be restored later using the <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.load"><code class="xref py method docutils literal">load</code></a> or
-<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.revert"><code class="xref py method docutils literal">revert</code></a> methods.</p>
+contains.  Saved cookies can be restored later using the <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.load"><code class="xref py method docutils literal">load()</code></a> or
+<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.revert"><code class="xref py method docutils literal">revert()</code></a> methods.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:http.cookiejar.FileCookieJar.load"><code class="sig-name">FileCookieJar.load(filename=None, ignore_discard=False, ignore_expires=False)</code></dt>
   <dd><p>Load cookies from a file.</p>
 <p>Old cookies are kept unless overwritten by newly loaded ones.</p>
-<p>Arguments are as for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.save"><code class="xref py method docutils literal">save</code></a>.</p>
+<p>Arguments are as for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.save"><code class="xref py method docutils literal">save()</code></a>.</p>
 <p>The named file must be in the format understood by the class, or
 <a class="reference internal" href="http.cookiejar.html#py:exception:http.cookiejar.LoadError"><code class="xref py exception docutils literal">LoadError</code></a> will be raised.  Also, <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> may be raised, for
 example if the file does not exist.</p>
@@ -724,7 +724,7 @@ example if the file does not exist.</p>
 <dl class="py method">
   <dt id="py:method:http.cookiejar.FileCookieJar.revert"><code class="sig-name">FileCookieJar.revert(filename=None, ignore_discard=False, ignore_expires=False)</code></dt>
   <dd><p>Clear all cookies and reload cookies from a saved file.</p>
-<p><a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.revert"><code class="xref py method docutils literal">revert</code></a> can raise the same exceptions as <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.load"><code class="xref py method docutils literal">load</code></a>. If there is a
+<p><a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.revert"><code class="xref py method docutils literal">revert()</code></a> can raise the same exceptions as <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.FileCookieJar.load"><code class="xref py method docutils literal">load()</code></a>. If there is a
 failure, the object’s state will not be altered.</p>
 </dd>
 </dl>
@@ -788,7 +788,7 @@ methods:</p>
   <dd><p>Return boolean value indicating whether cookie should be accepted from server.</p>
 <p><em>cookie</em> is a <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.Cookie"><code class="xref py class docutils literal">Cookie</code></a> instance.  <em>request</em> is an object
 implementing the interface defined by the documentation for
-<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookieJar.extract_cookies"><code class="xref py method docutils literal">CookieJar.extract_cookies</code></a>.</p>
+<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookieJar.extract_cookies"><code class="xref py method docutils literal">CookieJar.extract_cookies()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -796,7 +796,7 @@ implementing the interface defined by the documentation for
   <dd><p>Return boolean value indicating whether cookie should be returned to server.</p>
 <p><em>cookie</em> is a <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.Cookie"><code class="xref py class docutils literal">Cookie</code></a> instance.  <em>request</em> is an object
 implementing the interface defined by the documentation for
-<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookieJar.add_cookie_header"><code class="xref py method docutils literal">CookieJar.add_cookie_header</code></a>.</p>
+<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookieJar.add_cookie_header"><code class="xref py method docutils literal">CookieJar.add_cookie_header()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -804,25 +804,25 @@ implementing the interface defined by the documentation for
   <dd><p>Return <code>False</code> if cookies should not be returned, given cookie domain.</p>
 <p>This method is an optimization.  It removes the need for checking every cookie
 with a particular domain (which might involve reading many files).  Returning
-true from <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.domain_return_ok"><code class="xref py method docutils literal">domain_return_ok</code></a> and <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok</code></a> leaves all the
-work to <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok</code></a>.</p>
-<p>If <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.domain_return_ok"><code class="xref py method docutils literal">domain_return_ok</code></a> returns true for the cookie domain,
-<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok</code></a> is called for the cookie path.  Otherwise,
-<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok</code></a> and <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok</code></a> are never called for that cookie
-domain.  If <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok</code></a> returns true, <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok</code></a> is called
+true from <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.domain_return_ok"><code class="xref py method docutils literal">domain_return_ok()</code></a> and <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok()</code></a> leaves all the
+work to <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok()</code></a>.</p>
+<p>If <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.domain_return_ok"><code class="xref py method docutils literal">domain_return_ok()</code></a> returns true for the cookie domain,
+<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok()</code></a> is called for the cookie path.  Otherwise,
+<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok()</code></a> and <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok()</code></a> are never called for that cookie
+domain.  If <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok()</code></a> returns true, <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok()</code></a> is called
 with the <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.Cookie"><code class="xref py class docutils literal">Cookie</code></a> object itself for a full check.  Otherwise,
-<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok</code></a> is never called for that cookie path.</p>
-<p>Note that <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.domain_return_ok"><code class="xref py method docutils literal">domain_return_ok</code></a> is called for every <em>cookie</em> domain, not just
+<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok()</code></a> is never called for that cookie path.</p>
+<p>Note that <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.domain_return_ok"><code class="xref py method docutils literal">domain_return_ok()</code></a> is called for every <em>cookie</em> domain, not just
 for the <em>request</em> domain.  For example, the function might be called with both
 <code>".example.com"</code> and <code>"www.example.com"</code> if the request domain is
-<code>"www.example.com"</code>.  The same goes for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok</code></a>.</p>
-<p>The <em>request</em> argument is as documented for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok</code></a>.</p>
+<code>"www.example.com"</code>.  The same goes for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="xref py method docutils literal">path_return_ok()</code></a>.</p>
+<p>The <em>request</em> argument is as documented for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.return_ok"><code class="xref py method docutils literal">return_ok()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:http.cookiejar.CookiePolicy.path_return_ok"><code class="sig-name">CookiePolicy.path_return_ok(path, request)</code></dt>
   <dd><p>Return <code>False</code> if cookies should not be returned, given cookie path.</p>
-<p>See the documentation for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.domain_return_ok"><code class="xref py method docutils literal">domain_return_ok</code></a>.</p>
+<p>See the documentation for <a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.CookiePolicy.domain_return_ok"><code class="xref py method docutils literal">domain_return_ok()</code></a>.</p>
 </dd>
 </dl>
 <p>In addition to implementing the methods above, implementations of the
@@ -874,8 +874,8 @@ blocking some benign cookies).</p>
 <p>A domain blocklist and allowlist is provided (both off by default). Only domains
 not in the blocklist and present in the allowlist (if the allowlist is active)
 participate in cookie setting and returning.  Use the <em>blocked_domains</em>
-constructor argument, and <a href="#" class="broken-link"><code class="xref py method docutils literal">blocked_domains</code></a> and
-<a href="#" class="broken-link"><code class="xref py method docutils literal">set_blocked_domains</code></a> methods (and the corresponding argument and methods
+constructor argument, and <a href="#" class="broken-link"><code class="xref py method docutils literal">blocked_domains()</code></a> and
+<a href="#" class="broken-link"><code class="xref py method docutils literal">set_blocked_domains()</code></a> methods (and the corresponding argument and methods
 for <em>allowed_domains</em>).  If you set an allowlist, you can turn it off again by
 setting it to <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 <p>Domains in block or allow lists that do not start with a dot must equal the
@@ -1060,7 +1060,7 @@ case <a class="reference internal" href="http.cookiejar.html#py:attribute:http.c
 <dl class="py attribute">
   <dt id="py:attribute:http.cookiejar.Cookie.expires"><code class="sig-name">Cookie.expires</code></dt>
   <dd><p>Integer expiry date in seconds since epoch, or <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.  See also the
-<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.Cookie.is_expired"><code class="xref py method docutils literal">is_expired</code></a> method.</p>
+<a class="reference internal" href="http.cookiejar.html#py:method:http.cookiejar.Cookie.is_expired"><code class="xref py method docutils literal">is_expired()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py attribute">

@@ -299,8 +299,8 @@ the list type.  This function always succeeds.</p>
   <p class="admonition-title">Note</p>
 <p>If <em>len</em> is greater than zero, the returned list object’s items are
 set to <code>NULL</code>. Thus you cannot use abstract API functions such as
-<a class="reference internal" href="sequence.html#c:function:PySequence_SetItem"><code class="xref c function docutils literal">PySequence_SetItem</code></a> or expose the object to Python code before
-setting all items to a real object with <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a> or
+<a class="reference internal" href="sequence.html#c:function:PySequence_SetItem"><code class="xref c function docutils literal">PySequence_SetItem()</code></a> or expose the object to Python code before
+setting all items to a real object with <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a> or
 <a class="reference internal" href="list.html#c:function:PyList_SET_ITEM"><code class="xref c function docutils literal">PyList_SET_ITEM()</code></a>. The following APIs are safe APIs before
 the list is fully initialized: <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a> and <a class="reference internal" href="list.html#c:function:PyList_SET_ITEM"><code class="xref c function docutils literal">PyList_SET_ITEM()</code></a>.</p>
 </div>
@@ -315,7 +315,7 @@ the list is fully initialized: <a class="reference internal" href="list.html#c:f
 </dl>
 <dl class="c function">
   <dt id="c:function:PyList_GET_SIZE"><code class="sig-name">Py_ssize_t PyList_GET_SIZE(PyObject *list)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="list.html#c:function:PyList_Size"><code class="xref c function docutils literal">PyList_Size</code></a>, but without error checking.</p>
+  <dd><p>Similar to <a class="reference internal" href="list.html#c:function:PyList_Size"><code class="xref c function docutils literal">PyList_Size()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -331,13 +331,13 @@ return <code>NULL</code> and set an <a class="reference internal" href="../libra
 </dl>
 <dl class="c function">
   <dt id="c:function:PyList_GetItem"><code class="sig-name">PyObject* PyList_GetItem(PyObject *list, Py_ssize_t index)</code></dt>
-  <dd><p>Like <a class="reference internal" href="list.html#c:function:PyList_GetItemRef"><code class="xref c function docutils literal">PyList_GetItemRef</code></a>, but returns a
+  <dd><p>Like <a class="reference internal" href="list.html#c:function:PyList_GetItemRef"><code class="xref c function docutils literal">PyList_GetItemRef()</code></a>, but returns a
 <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a> instead of a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyList_GET_ITEM"><code class="sig-name">PyObject* PyList_GET_ITEM(PyObject *list, Py_ssize_t i)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a>, but without error checking.</p>
+  <dd><p>Similar to <a class="reference internal" href="list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -354,14 +354,14 @@ an item already in the list at the affected position.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyList_SET_ITEM"><code class="sig-name">void PyList_SET_ITEM(PyObject *list, Py_ssize_t i, PyObject *o)</code></dt>
-  <dd><p>Macro form of <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a> without error checking. This is
+  <dd><p>Macro form of <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a> without error checking. This is
 normally only used to fill in new lists where there is no previous content.</p>
 <p>Bounds checking is performed as an assertion if Python is built in
 <a href="../using/configure.html#debug-build">debug mode</a> or <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-assertions"><code class="xref std cmdoption docutils literal">with assertions</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This macro “steals” a reference to <em>item</em>, and, unlike
-<a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a>, does <em>not</em> discard a reference to any item that
+<a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a>, does <em>not</em> discard a reference to any item that
 is being replaced; any reference in <em>list</em> at position <em>i</em> will be
 leaked.</p>
 </div>

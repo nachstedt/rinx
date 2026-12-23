@@ -423,9 +423,9 @@ are always unescaped, even if <em>entities</em> is provided.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:xml.sax.saxutils.quoteattr"><code class="sig-name">quoteattr(data, entities={})</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="xml.sax.utils.html#py:function:xml.sax.saxutils.escape"><code class="xref py function docutils literal">escape</code></a>, but also prepares <em>data</em> to be used as an
+  <dd><p>Similar to <a class="reference internal" href="xml.sax.utils.html#py:function:xml.sax.saxutils.escape"><code class="xref py function docutils literal">escape()</code></a>, but also prepares <em>data</em> to be used as an
 attribute value.  The return value is a quoted version of <em>data</em> with any
-additional required replacements. <a class="reference internal" href="xml.sax.utils.html#py:function:xml.sax.saxutils.quoteattr"><code class="xref py function docutils literal">quoteattr</code></a> will select a quote
+additional required replacements. <a class="reference internal" href="xml.sax.utils.html#py:function:xml.sax.saxutils.quoteattr"><code class="xref py function docutils literal">quoteattr()</code></a> will select a quote
 character based on the content of <em>data</em>, attempting to avoid encoding any
 quote characters in the string.  If both single- and double-quote characters
 are already in <em>data</em>, the double-quote characters will be encoded and <em>data</em>
@@ -472,7 +472,7 @@ fully resolved <a class="reference internal" href="xml.sax.reader.html#py:class:
 reading.  The input source can be given as a string, a file-like object, or
 an <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.InputSource"><code class="xref py class docutils literal">InputSource</code></a> object; parsers will use this
 function to implement the polymorphic <em>source</em> argument to their
-<a class="reference internal" href="xml.sax.reader.html#py:method:xml.sax.xmlreader.XMLReader.parse"><code class="xref py method docutils literal">parse</code></a> method.</p>
+<a class="reference internal" href="xml.sax.reader.html#py:method:xml.sax.xmlreader.XMLReader.parse"><code class="xref py method docutils literal">parse()</code></a> method.</p>
 </dd>
 </dl>
 

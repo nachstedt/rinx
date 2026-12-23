@@ -432,8 +432,8 @@
 <p><strong>Source code:</strong> :source:`Lib/xml/sax/xmlreader.py`</p>
 <hr />
 <p>SAX parsers implement the <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.XMLReader"><code class="xref py class docutils literal">XMLReader</code></a> interface. They are implemented in
-a Python module, which must provide a function <a href="#" class="broken-link"><code class="xref py function docutils literal">create_parser</code></a>. This
-function is invoked by  <a class="reference internal" href="xml.sax.html#py:function:xml.sax.make_parser"><code class="xref py function docutils literal">xml.sax.make_parser</code></a> with no arguments to create
+a Python module, which must provide a function <a href="#" class="broken-link"><code class="xref py function docutils literal">create_parser()</code></a>. This
+function is invoked by  <a class="reference internal" href="xml.sax.html#py:function:xml.sax.make_parser"><code class="xref py function docutils literal">xml.sax.make_parser()</code></a> with no arguments to create
 a new  parser object.</p>
 <dl class="py class">
   <dt id="py:class:xml.sax.xmlreader.XMLReader"><em class="property">class</em> <code class="sig-name">XMLReader()</code></dt>
@@ -444,9 +444,9 @@ a new  parser object.</p>
   <dt id="py:class:xml.sax.xmlreader.IncrementalParser"><em class="property">class</em> <code class="sig-name">IncrementalParser()</code></dt>
   <dd><p>In some cases, it is desirable not to parse an input source at once, but to feed
 chunks of the document as they get available. Note that the reader will normally
-not read the entire file, but read it in chunks as well; still <a href="#" class="broken-link"><code class="xref py method docutils literal">parse</code></a>
+not read the entire file, but read it in chunks as well; still <a href="#" class="broken-link"><code class="xref py method docutils literal">parse()</code></a>
 won’t return until the entire document is processed. So these interfaces should
-be used if the blocking behaviour of <a href="#" class="broken-link"><code class="xref py method docutils literal">parse</code></a> is not desirable.</p>
+be used if the blocking behaviour of <a href="#" class="broken-link"><code class="xref py method docutils literal">parse()</code></a> is not desirable.</p>
 <p>When the parser is instantiated it is ready to begin accepting data from the
 feed method immediately. After parsing has been finished with a call to close
 the reset method must be called to make the parser ready to accept new data,
@@ -474,7 +474,7 @@ entities.</p>
 identifier, byte stream (possibly with character encoding information) and/or
 the character stream of an entity.</p>
 <p>Applications will create objects of this class for use in the
-<a class="reference internal" href="xml.sax.reader.html#py:method:xml.sax.xmlreader.XMLReader.parse"><code class="xref py method docutils literal">XMLReader.parse</code></a> method and for returning from
+<a class="reference internal" href="xml.sax.reader.html#py:method:xml.sax.xmlreader.XMLReader.parse"><code class="xref py method docutils literal">XMLReader.parse()</code></a> method and for returning from
 EntityResolver.resolveEntity.</p>
 <p>An <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.InputSource"><code class="xref py class docutils literal">InputSource</code></a> belongs to the application, the <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.XMLReader"><code class="xref py class docutils literal">XMLReader</code></a> is
 not allowed to modify <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.InputSource"><code class="xref py class docutils literal">InputSource</code></a> objects passed to it from the
@@ -485,7 +485,7 @@ application, although it may make copies and modify those.</p>
   <dt id="py:class:xml.sax.xmlreader.AttributesImpl"><em class="property">class</em> <code class="sig-name">AttributesImpl(attrs)</code></dt>
   <dd><p>This is an implementation of the <a href="#" class="broken-link"><code class="xref py class docutils literal">Attributes</code></a> interface (see section
 <a href="xml.sax.reader.html#attributes-objects">The Attributes Interface</a>).  This is a dictionary-like object which
-represents the element attributes in a <a href="#" class="broken-link"><code class="xref py method docutils literal">startElement</code></a> call. In addition
+represents the element attributes in a <a href="#" class="broken-link"><code class="xref py method docutils literal">startElement()</code></a> call. In addition
 to the most useful dictionary operations, it supports a number of other
 methods as described by the interface. Objects of this class should be
 instantiated by readers; <em>attrs</em> must be a dictionary-like object containing
@@ -495,7 +495,7 @@ a mapping from attribute names to attribute values.</p>
 <dl class="py class">
   <dt id="py:class:xml.sax.xmlreader.AttributesNSImpl"><em class="property">class</em> <code class="sig-name">AttributesNSImpl(attrs, qnames)</code></dt>
   <dd><p>Namespace-aware variant of <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.AttributesImpl"><code class="xref py class docutils literal">AttributesImpl</code></a>, which will be passed to
-<a href="#" class="broken-link"><code class="xref py method docutils literal">startElementNS</code></a>. It is derived from <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.AttributesImpl"><code class="xref py class docutils literal">AttributesImpl</code></a>, but
+<a href="#" class="broken-link"><code class="xref py method docutils literal">startElementNS()</code></a>. It is derived from <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.AttributesImpl"><code class="xref py class docutils literal">AttributesImpl</code></a>, but
 understands attribute names as two-tuples of <em>namespaceURI</em> and
 <em>localname</em>. In addition, it provides a number of methods expecting qualified
 names as they appear in the original document.  This class implements the
@@ -510,7 +510,7 @@ names as they appear in the original document.  This class implements the
 system identifier (a string identifying the input source – typically a file
 name or a URL), a <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> or <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like</span></a>
 object, or an <a class="reference internal" href="xml.sax.reader.html#py:class:xml.sax.xmlreader.InputSource"><code class="xref py class docutils literal">InputSource</code></a> object. When
-<a class="reference internal" href="xml.sax.reader.html#py:method:xml.sax.xmlreader.XMLReader.parse"><code class="xref py method docutils literal">parse</code></a> returns, the input is completely processed, and the parser object
+<a class="reference internal" href="xml.sax.reader.html#py:method:xml.sax.xmlreader.XMLReader.parse"><code class="xref py method docutils literal">parse()</code></a> returns, the input is completely processed, and the parser object
 can be discarded or reset.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -716,10 +716,10 @@ stream and will not attempt to open a URI connection to the system identifier.</
 </dl>
 <a id="attributes-objects"></a>
 <h2 id="the-attributes-interface">The <a href="#" class="broken-link"><code class="xref py class docutils literal">Attributes</code></a> Interface</h2>
-<p><a href="#" class="broken-link"><code class="xref py class docutils literal">Attributes</code></a> objects implement a portion of the <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mapping protocol</span></a>, including the methods <a href="#" class="broken-link"><code class="xref py method docutils literal">copy</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">get</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:method:object.__contains__"><code class="xref py method docutils literal">__contains__</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">items</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">keys</code></a>,
-and <a href="#" class="broken-link"><code class="xref py method docutils literal">values</code></a>.  The following methods
+<p><a href="#" class="broken-link"><code class="xref py class docutils literal">Attributes</code></a> objects implement a portion of the <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mapping protocol</span></a>, including the methods <a href="#" class="broken-link"><code class="xref py method docutils literal">copy()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">get()</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:method:object.__contains__"><code class="xref py method docutils literal">__contains__()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">items()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">keys()</code></a>,
+and <a href="#" class="broken-link"><code class="xref py method docutils literal">values()</code></a>.  The following methods
 are also provided:</p>
 <dl class="py method">
   <dt id="py:method:xml.sax.xmlreader.Attributes.getLength"><code class="sig-name">Attributes.getLength()</code></dt>

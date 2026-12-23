@@ -471,7 +471,7 @@ is recommended for a higher-level HTTP client interface.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>On macOS it is unsafe to use this module in programs using
-<a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork</code></a> because the <a class="reference internal" href="urllib.request.html#py:function:urllib.request.getproxies"><code class="xref py function docutils literal">getproxies</code></a> implementation for
+<a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork()</code></a> because the <a class="reference internal" href="urllib.request.html#py:function:urllib.request.getproxies"><code class="xref py function docutils literal">getproxies()</code></a> implementation for
 macOS uses a higher-level system API. Set the environment variable
 <code>no_proxy</code> to <code>*</code> to avoid this problem
 (e.g. <code>os.environ["no_proxy"] = "*"</code>).</p>
@@ -521,7 +521,7 @@ environment variable like :envvar:`!http_proxy` is set),
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a> is default installed and makes sure the requests are
 handled through the proxy.</p>
 <p>The legacy <code>urllib.urlopen</code> function from Python 2.6 and earlier has been
-discontinued; <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urllib.request.urlopen</code></a> corresponds to the old
+discontinued; <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urllib.request.urlopen()</code></a> corresponds to the old
 <code>urllib2.urlopen</code>.  Proxy handling, which was done by passing a dictionary
 parameter to <code>urllib.urlopen</code>, can be obtained by using
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a> objects.</p>
@@ -552,7 +552,7 @@ parameter to <code>urllib.urlopen</code>, can be obtained by using
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
 <p>HTTPS connection now send an ALPN extension with protocol indicator
 <code>http/1.1</code> when no <em>context</em> is given. Custom <em>context</em> should set
-ALPN protocols with <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_alpn_protocols"><code class="xref py method docutils literal">set_alpn_protocols</code></a>.</p>
+ALPN protocols with <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_alpn_protocols"><code class="xref py method docutils literal">set_alpn_protocols()</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -565,8 +565,8 @@ parameter instead.</p>
   <dt id="py:function:urllib.request.install_opener"><code class="sig-name">install_opener(opener)</code></dt>
   <dd><p>Install an <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> instance as the default global opener.
 Installing an opener is only necessary if you want urlopen to use that
-opener; otherwise, simply call <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">OpenerDirector.open</code></a> instead of
-<a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a>.  The code does not check for a real
+opener; otherwise, simply call <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">OpenerDirector.open()</code></a> instead of
+<a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a>.  The code does not check for a real
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>, and any class with the appropriate interface will
 work.</p>
 </dd>
@@ -591,7 +591,7 @@ attribute to modify its position in the handlers list.</p>
 <dl class="py function">
   <dt id="py:function:urllib.request.pathname2url"><code class="sig-name">pathname2url(path, *, add_scheme=False)</code></dt>
   <dd><p>Convert the given local path to a <code>file:</code> URL. This function uses
-<a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.quote"><code class="xref py function docutils literal">quote</code></a> function to encode the path.</p>
+<a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.quote"><code class="xref py function docutils literal">quote()</code></a> function to encode the path.</p>
 <p>If <em>add_scheme</em> is false (the default), the return value omits the
 <code>file:</code> scheme prefix. Set <em>add_scheme</em> to true to return a complete URL.</p>
 <p>This example shows the function being used on Windows:</p>
@@ -621,14 +621,14 @@ the URL <code>///etc/hosts</code>.</p>
 <dl class="py function">
   <dt id="py:function:urllib.request.url2pathname"><code class="sig-name">url2pathname(url, *, require_scheme=False, resolve_host=False)</code></dt>
   <dd><p>Convert the given <code>file:</code> URL to a local path. This function uses
-<a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.unquote"><code class="xref py function docutils literal">unquote</code></a> to decode the URL.</p>
+<a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.unquote"><code class="xref py function docutils literal">unquote()</code></a> to decode the URL.</p>
 <p>If <em>require_scheme</em> is false (the default), the given value should omit a
 <code>file:</code> scheme prefix. If <em>require_scheme</em> is set to true, the given
 value should include the prefix; a <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a> is raised
 if it doesn’t.</p>
 <p>The URL authority is discarded if it is empty, <code>localhost</code>, or the local
 hostname. Otherwise, if <em>resolve_host</em> is set to true, the authority is
-resolved using <a class="reference internal" href="socket.html#py:function:socket.gethostbyname"><code class="xref py function docutils literal">socket.gethostbyname</code></a> and discarded if it matches a
+resolved using <a class="reference internal" href="socket.html#py:function:socket.gethostbyname"><code class="xref py function docutils literal">socket.gethostbyname()</code></a> and discarded if it matches a
 local IP address (as per <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc8089.html#section-3"><strong>RFC 8089 §3</strong></a>). If the
 authority is still unhandled, then on Windows a UNC path is returned, and
 on other platforms a <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a> is raised.</p>
@@ -698,11 +698,11 @@ bytes objects, while <code>Transfer-Encoding: chunked</code> as specified in
 <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7230.html"><strong>RFC 7230</strong></a>, Section 3.3.1 will be used to send files and other iterables.</p>
 <p>For an HTTP POST request method, <em>data</em> should be a buffer in the
 standard :mimetype:`application/x-www-form-urlencoded` format.  The
-<a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlencode"><code class="xref py function docutils literal">urllib.parse.urlencode</code></a> function takes a mapping or sequence
+<a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlencode"><code class="xref py function docutils literal">urllib.parse.urlencode()</code></a> function takes a mapping or sequence
 of 2-tuples and returns an ASCII string in this format. It should
 be encoded to bytes before being used as the <em>data</em> parameter.</p>
 <p><em>headers</em> should be a dictionary, and will be treated as if
-<a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.add_header"><code class="xref py method docutils literal">add_header</code></a> was called with each key and value as arguments.
+<a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.add_header"><code class="xref py method docutils literal">add_header()</code></a> was called with each key and value as arguments.
 This is often used to “spoof” the <code>User-Agent</code> header value, which is
 used by a browser to identify itself – some HTTP servers only
 allow requests coming from common browsers as opposed to scripts.
@@ -732,7 +732,7 @@ document, and the user had no option to approve the automatic
 fetching of the image, this should be true.</p>
 <p><em>method</em> should be a string that indicates the HTTP request method that
 will be used (e.g. <code>'HEAD'</code>).  If provided, its value is stored in the
-<a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.method"><code class="xref py attribute docutils literal">method</code></a> attribute and is used by <a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method</code></a>.
+<a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.method"><code class="xref py attribute docutils literal">method</code></a> attribute and is used by <a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method()</code></a>.
 The default is <code>'GET'</code> if <em>data</em> is <code>None</code> or <code>'POST'</code> otherwise.
 Subclasses may indicate a different default method by setting the
 <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.method"><code class="xref py attribute docutils literal">method</code></a> attribute in the class itself.</p>
@@ -806,7 +806,7 @@ list of hostname suffixes, optionally with <code>:port</code> appended, for exam
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p><code>HTTP_PROXY</code> will be ignored if a variable <code>REQUEST_METHOD</code> is set;
-see the documentation on <a class="reference internal" href="urllib.request.html#py:function:urllib.request.getproxies"><code class="xref py function docutils literal">getproxies</code></a>.</p>
+see the documentation on <a class="reference internal" href="urllib.request.html#py:function:urllib.request.getproxies"><code class="xref py function docutils literal">getproxies()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -1017,9 +1017,9 @@ by <span class="target" id="index-7"></span><a class="rfc reference external" hr
 <dl class="py attribute">
   <dt id="py:attribute:urllib.request.Request.method"><code class="sig-name">Request.method</code></dt>
   <dd><p>The HTTP request method to use.  By default its value is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>,
-which means that <a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method</code></a> will do its normal computation
+which means that <a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method()</code></a> will do its normal computation
 of the method to be used.  Its value can be set (thus overriding the default
-computation in <a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method</code></a>) either by providing a default
+computation in <a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method()</code></a>) either by providing a default
 value by setting it at the class level in a <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> subclass, or by
 passing a value in to the <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> constructor via the <em>method</em>
 argument.</p>
@@ -1118,27 +1118,27 @@ since 3.3 have been removed.</p>
   <dd><p><em>handler</em> should be an instance of <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>.  The following methods
 are searched, and added to the possible chains (note that HTTP errors are a
 special case).  Note that, in the following, <em>protocol</em> should be replaced
-with the actual protocol to handle, for example <a href="#" class="broken-link"><code class="xref py method docutils literal">http_response</code></a> would
+with the actual protocol to handle, for example <a href="#" class="broken-link"><code class="xref py method docutils literal">http_response()</code></a> would
 be the HTTP protocol response handler.  Also <em>type</em> should be replaced with
-the actual HTTP code, for example <a href="#" class="broken-link"><code class="xref py method docutils literal">http_error_404</code></a> would handle HTTP
+the actual HTTP code, for example <a href="#" class="broken-link"><code class="xref py method docutils literal">http_error_404()</code></a> would handle HTTP
 404 errors.</p>
 <ul>
-<li><p><code class="xref py method docutils literal">&lt;protocol&gt;_open</code> — signal that the handler knows how to open <em>protocol</em>
+<li><p><code class="xref py method docutils literal">&lt;protocol&gt;_open()</code> — signal that the handler knows how to open <em>protocol</em>
 URLs.</p>
 <p>See |protocol_open|_ for more information.</p>
 </li>
-<li><p><code class="xref py method docutils literal">http_error_&lt;type&gt;</code> — signal that the handler knows how to handle HTTP
+<li><p><code class="xref py method docutils literal">http_error_&lt;type&gt;()</code> — signal that the handler knows how to handle HTTP
 errors with HTTP error code <em>type</em>.</p>
 <p>See |http_error_nnn|_ for more information.</p>
 </li>
-<li><p><code class="xref py method docutils literal">&lt;protocol&gt;_error</code> — signal that the handler knows how to handle errors
+<li><p><code class="xref py method docutils literal">&lt;protocol&gt;_error()</code> — signal that the handler knows how to handle errors
 from (non-<code>http</code>) <em>protocol</em>.</p>
 </li>
-<li><p><code class="xref py method docutils literal">&lt;protocol&gt;_request</code> — signal that the handler knows how to pre-process
+<li><p><code class="xref py method docutils literal">&lt;protocol&gt;_request()</code> — signal that the handler knows how to pre-process
 <em>protocol</em> requests.</p>
 <p>See |protocol_request|_ for more information.</p>
 </li>
-<li><p><code class="xref py method docutils literal">&lt;protocol&gt;_response</code> — signal that the handler knows how to
+<li><p><code class="xref py method docutils literal">&lt;protocol&gt;_response()</code> — signal that the handler knows how to
 post-process <em>protocol</em> responses.</p>
 <p>See |protocol_response|_ for more information.</p>
 </li>
@@ -1149,7 +1149,7 @@ post-process <em>protocol</em> responses.</p>
   <dt id="py:method:urllib.request.OpenerDirector.open"><code class="sig-name">OpenerDirector.open(url, data=None[, timeout])</code></dt>
   <dd><p>Open the given <em>url</em> (which can be a request object or a string), optionally
 passing the given <em>data</em>. Arguments, return values and exceptions raised are
-the same as those of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> (which simply calls the <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open</code></a>
+the same as those of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a> (which simply calls the <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open()</code></a>
 method on the currently installed global <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>).  The
 optional <em>timeout</em> parameter specifies a timeout in seconds for blocking
 operations like the connection attempt (if not specified, the global default
@@ -1162,32 +1162,32 @@ HTTP, HTTPS and FTP connections.</p>
   <dd><p>Handle an error of the given protocol.  This will call the registered error
 handlers for the given protocol with the given arguments (which are protocol
 specific).  The HTTP protocol is a special case which uses the HTTP response
-code to determine the specific error handler; refer to the <code class="xref py method docutils literal">http_error_&lt;type&gt;</code>
+code to determine the specific error handler; refer to the <code class="xref py method docutils literal">http_error_&lt;type&gt;()</code>
 methods of the handler classes.</p>
-<p>Return values and exceptions raised are the same as those of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a>.</p>
+<p>Return values and exceptions raised are the same as those of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a>.</p>
 </dd>
 </dl>
 <p>OpenerDirector objects open URLs in three stages:</p>
 <p>The order in which these methods are called within each stage is determined by
 sorting the handler instances.</p>
 <ol class="arabic period">
-<li><p>Every handler with a method named like <code class="xref py method docutils literal">&lt;protocol&gt;_request</code> has that
+<li><p>Every handler with a method named like <code class="xref py method docutils literal">&lt;protocol&gt;_request()</code> has that
 method called to pre-process the request.</p>
 </li>
-<li><p>Handlers with a method named like <code class="xref py method docutils literal">&lt;protocol&gt;_open</code> are called to handle
+<li><p>Handlers with a method named like <code class="xref py method docutils literal">&lt;protocol&gt;_open()</code> are called to handle
 the request. This stage ends when a handler either returns a non-<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>
 value (ie. a response), or raises an exception (usually
 <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a>).  Exceptions are allowed to propagate.</p>
 <p>In fact, the above algorithm is first tried for methods named
-<a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.default_open"><code class="xref py method docutils literal">default_open</code></a>.  If all such methods return <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the algorithm
-is repeated for methods named like <code class="xref py method docutils literal">&lt;protocol&gt;_open</code>.  If all such methods
+<a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.default_open"><code class="xref py method docutils literal">default_open()</code></a>.  If all such methods return <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the algorithm
+is repeated for methods named like <code class="xref py method docutils literal">&lt;protocol&gt;_open()</code>.  If all such methods
 return <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the algorithm is repeated for methods named
-<a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.unknown_open"><code class="xref py method docutils literal">unknown_open</code></a>.</p>
+<a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.unknown_open"><code class="xref py method docutils literal">unknown_open()</code></a>.</p>
 <p>Note that the implementation of these methods may involve calls of the parent
-<a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> instance’s <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open</code></a> and
-<a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.error"><code class="xref py method docutils literal">error</code></a> methods.</p>
+<a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> instance’s <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open()</code></a> and
+<a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.error"><code class="xref py method docutils literal">error()</code></a> methods.</p>
 </li>
-<li><p>Every handler with a method named like <code class="xref py method docutils literal">&lt;protocol&gt;_response</code> has that
+<li><p>Every handler with a method named like <code class="xref py method docutils literal">&lt;protocol&gt;_response()</code> has that
 method called to post-process the response.</p>
 </li>
 </ol>
@@ -1211,7 +1211,7 @@ intended for direct use:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The convention has been adopted that subclasses defining
-<code class="xref py method docutils literal">&lt;protocol&gt;_request</code> or <code class="xref py method docutils literal">&lt;protocol&gt;_response</code> methods are named
+<code class="xref py method docutils literal">&lt;protocol&gt;_request()</code> or <code class="xref py method docutils literal">&lt;protocol&gt;_response()</code> methods are named
 <code class="xref py class docutils literal">*Processor</code>; all others are named <code class="xref py class docutils literal">*Handler</code>.</p>
 </div>
 <dl class="py attribute">
@@ -1226,7 +1226,7 @@ protocol, or handle errors.</p>
 define it if they want to catch all URLs.</p>
 <p>This method, if implemented, will be called by the parent
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>.  It should return a file-like object as described in
-the return value of the <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open</code></a> method of <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>, or <code>None</code>.
+the return value of the <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open()</code></a> method of <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>, or <code>None</code>.
 It should raise <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a>, unless a truly exceptional
 thing happens (for example, <a class="reference internal" href="exceptions.html#py:exception:MemoryError"><code class="xref py exception docutils literal">MemoryError</code></a> should not be mapped to
 <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a>).</p>
@@ -1239,7 +1239,7 @@ thing happens (for example, <a class="reference internal" href="exceptions.html#
   <dd><p>This method is <em>not</em> defined in <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but subclasses should
 define it if they want to handle URLs with the given protocol.</p>
 <p>This method, if defined, will be called by the parent <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>.
-Return values should be the same as for  <a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.default_open"><code class="xref py method docutils literal">default_open</code></a>.</p>
+Return values should be the same as for  <a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.default_open"><code class="xref py method docutils literal">default_open()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1249,7 +1249,7 @@ define it if they want to catch all URLs with no specific registered handler to
 open it.</p>
 <p>This method, if implemented, will be called by the <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.BaseHandler.parent"><code class="xref py attribute docutils literal">parent</code></a>
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>.  Return values should be the same as for
-<a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.default_open"><code class="xref py method docutils literal">default_open</code></a>.</p>
+<a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.default_open"><code class="xref py method docutils literal">default_open()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1272,7 +1272,7 @@ the error, and should not normally be called in other circumstances.</p>
 </li>
 </ol>
 <p>Return values and exceptions raised should be the same as those of
-<a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a>.</p>
+<a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a>.</p>
 </dd>
 </dl>
 <a id="http-error-nnn"></a>
@@ -1283,7 +1283,7 @@ in <a class="reference internal" href="urllib.request.html#py:class:urllib.reque
 subclass, when an HTTP error with code <em>nnn</em> occurs.</p>
 <p>Subclasses should override this method to handle specific HTTP errors.</p>
 <p>Arguments, return values and exceptions raised should be the same as for
-<a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.http_error_default"><code class="xref py method docutils literal">http_error_default</code></a>.</p>
+<a class="reference internal" href="urllib.request.html#py:method:urllib.request.BaseHandler.http_error_default"><code class="xref py method docutils literal">http_error_default()</code></a>.</p>
 </dd>
 </dl>
 <a id="protocol-request"></a>
@@ -1303,9 +1303,9 @@ define it if they want to pre-process requests of the given protocol.</p>
 define it if they want to post-process responses of the given protocol.</p>
 <p>This method, if defined, will be called by the parent <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>.
 <em>req</em> will be a <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> object. <em>response</em> will be an object
-implementing the same interface as the return value of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a>.  The
+implementing the same interface as the return value of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a>.  The
 return value should implement the same interface as the return value of
-<a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a>.</p>
+<a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a>.</p>
 </dd>
 </dl>
 <a id="http-redirect-handler"></a>
@@ -1322,9 +1322,9 @@ HTTPS or FTP URL.</p>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.redirect_request"><code class="sig-name">HTTPRedirectHandler.redirect_request(req, fp, code, msg, hdrs, newurl)</code></dt>
   <dd><p>Return a <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> or <code>None</code> in response to a redirect. This is called
-by the default implementations of the <code class="xref py method docutils literal">http_error_30*</code> methods when a
+by the default implementations of the <code class="xref py method docutils literal">http_error_30*()</code> methods when a
 redirection is received from the server.  If a redirection should take place,
-return a new <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> to allow <code class="xref py method docutils literal">http_error_30*</code> to perform the
+return a new <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> to allow <code class="xref py method docutils literal">http_error_30*()</code> to perform the
 redirect to <em>newurl</em>.  Otherwise, raise <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> if
 no other handler should try to handle this URL, or return <code>None</code> if you
 can’t but another handler might.</p>
@@ -1346,24 +1346,24 @@ parent <a class="reference internal" href="urllib.request.html#py:class:urllib.r
 </dl>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_302"><code class="sig-name">HTTPRedirectHandler.http_error_302(req, fp, code, msg, hdrs)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the ‘found’ response.</p>
+  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301()</code></a>, but called for the ‘found’ response.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_303"><code class="sig-name">HTTPRedirectHandler.http_error_303(req, fp, code, msg, hdrs)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the ‘see other’ response.</p>
+  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301()</code></a>, but called for the ‘see other’ response.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_307"><code class="sig-name">HTTPRedirectHandler.http_error_307(req, fp, code, msg, hdrs)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the ‘temporary redirect’
+  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301()</code></a>, but called for the ‘temporary redirect’
 response. It does not allow changing the request method from <code>POST</code>
 to <code>GET</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_308"><code class="sig-name">HTTPRedirectHandler.http_error_308(req, fp, code, msg, hdrs)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301</code></a>, but called for the ‘permanent redirect’
+  <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301()</code></a>, but called for the ‘permanent redirect’
 response. It does not allow changing the request method from <code>POST</code>
 to <code>GET</code>.</p>
 <div class="versionadded">
@@ -1383,7 +1383,7 @@ to <code>GET</code>.</p>
 <h2 id="proxyhandler-objects">ProxyHandler Objects</h2>
 <dl class="py method">
   <dt><code class="sig-name">ProxyHandler.&lt;protocol&gt;_open(request)</code></dt>
-  <dd><p>The <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a> will have a method <code class="xref py method docutils literal">&lt;protocol&gt;_open</code> for every
+  <dd><p>The <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a> will have a method <code class="xref py method docutils literal">&lt;protocol&gt;_open()</code> for every
 <em>protocol</em> which has a proxy in the <em>proxies</em> dictionary given in the
 constructor.  The method will modify requests to go through the proxy, by
 calling <code>request.set_proxy()</code>, and call the next handler in the chain to
@@ -1417,7 +1417,7 @@ tracking URIs for which authentication credentials should always be sent.</p>
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.add_password"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.add_password(realm, uri, user, passwd, is_authenticated=False)</code></dt>
   <dd><p><em>realm</em>, <em>uri</em>, <em>user</em>, <em>passwd</em> are as for
-<a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPPasswordMgr.add_password"><code class="xref py method docutils literal">HTTPPasswordMgr.add_password</code></a>.  <em>is_authenticated</em> sets the initial
+<a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPPasswordMgr.add_password"><code class="xref py method docutils literal">HTTPPasswordMgr.add_password()</code></a>.  <em>is_authenticated</em> sets the initial
 value of the <code>is_authenticated</code> flag for the given URI or list of URIs.
 If <em>is_authenticated</em> is specified as <code>True</code>, <em>realm</em> is ignored.</p>
 </dd>
@@ -1569,7 +1569,7 @@ following additional methods:</p>
   <dd><p>Process HTTP error responses.</p>
 <p>For 200 error codes, the response object is returned immediately.</p>
 <p>For non-200 error codes, this simply passes the job on to the
-<code class="xref py method docutils literal">http_error_&lt;type&gt;</code> handler methods, via <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.error"><code class="xref py method docutils literal">OpenerDirector.error</code></a>.
+<code class="xref py method docutils literal">http_error_&lt;type&gt;()</code> handler methods, via <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.error"><code class="xref py method docutils literal">OpenerDirector.error()</code></a>.
 Eventually, <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPDefaultErrorHandler"><code class="xref py class docutils literal">HTTPDefaultErrorHandler</code></a> will raise an
 <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> if no other handler handles the error.</p>
 </dd>
@@ -1577,7 +1577,7 @@ Eventually, <a class="reference internal" href="urllib.request.html#py:class:url
 <dl class="py method">
   <dt id="py:method:urllib.request.HTTPErrorProcessor.https_response"><code class="sig-name">HTTPErrorProcessor.https_response(request, response)</code></dt>
   <dd><p>Process HTTPS error responses.</p>
-<p>The behavior is same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPErrorProcessor.http_response"><code class="xref py method docutils literal">http_response</code></a>.</p>
+<p>The behavior is same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPErrorProcessor.http_response"><code class="xref py method docutils literal">http_response()</code></a>.</p>
 </dd>
 </dl>
 <a id="urllib-request-examples"></a>
@@ -1636,8 +1636,7 @@ when the Python installation supports SSL.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Got</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Data</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">This data is passed to stdin of the CGI<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span></pre></div>
 <p>The code for the sample CGI used in the above example is:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>!/usr/bin/env python
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>!/usr/bin/env python</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdin</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Content-type: text/plain<span class="hl-constant hl-character hl-escape hl-python">\n</span><span class="hl-constant hl-character hl-escape hl-python">\n</span>Got Data: &quot;<span class="hl-constant hl-other hl-placeholder hl-python">%s</span>&quot;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1653,20 +1652,18 @@ when the Python installation supports SSL.</p>
 <p>Use of Basic HTTP Authentication:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create an OpenerDirector with support for Basic HTTP Authentication...
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create an OpenerDirector with support for Basic HTTP Authentication...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">auth_handler</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">HTTPBasicAuthHandler</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">auth_handler</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_password</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">realm</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">PDQ Application<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                          <span class="hl-variable hl-parameter hl-python">uri</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">https://mahler:8092/site-updates.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                          <span class="hl-variable hl-parameter hl-python">user</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">klem<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                          <span class="hl-variable hl-parameter hl-python">passwd</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">kadidd!ehopper<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">opener</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">build_opener</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">auth_handler</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ...and install it globally so it can be used with urlopen.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ...and install it globally so it can be used with urlopen.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">install_opener</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">opener</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">urlopen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">http://www.example.com/login.html<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">f</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decode</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">utf-8<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p><a class="reference internal" href="urllib.request.html#py:function:urllib.request.build_opener"><code class="xref py function docutils literal">build_opener</code></a> provides many handlers by default, including a
+<p><a class="reference internal" href="urllib.request.html#py:function:urllib.request.build_opener"><code class="xref py function docutils literal">build_opener()</code></a> provides many handlers by default, including a
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a>.  By default, <a class="reference internal" href="urllib.request.html#py:class:urllib.request.ProxyHandler"><code class="xref py class docutils literal">ProxyHandler</code></a> uses the environment
 variables named <code>&lt;scheme&gt;_proxy</code>, where <code>&lt;scheme&gt;</code> is the URL scheme
 involved.  For example, the :envvar:`!http_proxy` environment variable is read to
@@ -1680,8 +1677,7 @@ programmatically supplied proxy URLs, and adds proxy authorization support with
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proxy_auth_handler</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_password</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">realm<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">host<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">username<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">password<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">opener</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">build_opener</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proxy_handler</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proxy_auth_handler</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> This time, rather than install the OpenerDirector, we use it directly:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> This time, rather than install the OpenerDirector, we use it directly:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">opener</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">http://www.example.com/login.html<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">f</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">   <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decode</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">utf-8<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Adding HTTP headers:</p>
@@ -1690,8 +1686,7 @@ programmatically supplied proxy URLs, and adds proxy authorization support with
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">req</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Request</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">http://www.example.com/<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">req</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_header</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Referer<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">http://www.python.org/<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Customize the default User-Agent header value:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Customize the default User-Agent header value:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">req</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_header</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">User-Agent<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">urllib-example/0.1 (Contact: . . .)<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">request</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">urlopen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">req</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">f</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decode</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">utf-8<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1705,8 +1700,8 @@ every <a class="reference internal" href="urllib.request.html#py:class:urllib.re
 <span class="hl-source hl-python">   <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decode</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">utf-8<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Also, remember that a few standard headers (:mailheader:`Content-Length`,
 :mailheader:`Content-Type` and :mailheader:`Host`)
-are added when the <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> is passed to <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> (or
-<a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">OpenerDirector.open</code></a>).</p>
+are added when the <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> is passed to <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a> (or
+<a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">OpenerDirector.open()</code></a>).</p>
 <a id="urllib-examples"></a>
 <p>Here is an example session that uses the <code>GET</code> method to retrieve a URL
 containing parameters:</p>
@@ -1754,8 +1749,8 @@ some point in the future.</p>
 points to a local file, the object will not be copied unless filename is supplied.
 Return a tuple <code>(filename, headers)</code> where <em>filename</em> is the
 local file name under which the object can be found, and <em>headers</em> is whatever
-the <code class="xref py method docutils literal">info</code> method of the object returned by <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> returned (for
-a remote object). Exceptions are the same as for <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a>.</p>
+the <code class="xref py method docutils literal">info()</code> method of the object returned by <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a> returned (for
+a remote object). Exceptions are the same as for <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a>.</p>
 <p>The second argument, if present, specifies the file location to copy to (if
 absent, the location will be a tempfile with a generated name). The third
 argument, if present, is a callable that will be called once on
@@ -1774,8 +1769,8 @@ size in response to a retrieval request.</p>
 argument may be given to specify a <code>POST</code> request (normally the request
 type is <code>GET</code>).  The <em>data</em> argument must be a bytes object in standard
 :mimetype:`application/x-www-form-urlencoded` format; see the
-<a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlencode"><code class="xref py function docutils literal">urllib.parse.urlencode</code></a> function.</p>
-<p><a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve</code></a> will raise <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.ContentTooShortError"><code class="xref py exception docutils literal">ContentTooShortError</code></a> when it detects that
+<a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlencode"><code class="xref py function docutils literal">urllib.parse.urlencode()</code></a> function.</p>
+<p><a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve()</code></a> will raise <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.ContentTooShortError"><code class="xref py exception docutils literal">ContentTooShortError</code></a> when it detects that
 the amount of data available  was less than the expected amount (which is the
 size reported by a  <em>Content-Length</em> header). This can occur, for example, when
 the  download is interrupted.</p>
@@ -1792,7 +1787,7 @@ to assume that the download was successful.</p>
 <dl class="py function">
   <dt id="py:function:urllib.request.urlcleanup"><code class="sig-name">urlcleanup()</code></dt>
   <dd><p>Cleans up temporary files that may have been left behind by previous
-calls to <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve</code></a>.</p>
+calls to <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="urllib-request-restrictions"><a class="reference internal" href="urllib.request.html#py:module:urllib.request" title="urllib.request: Extensible library for opening URLs."><code class="xref py module docutils literal">urllib.request</code></a> Restrictions</h2>
@@ -1805,7 +1800,7 @@ calls to <a class="reference internal" href="urllib.request.html#py:function:url
 <p>Added support for data URLs.</p>
 </div>
 </li>
-<li><p>The caching feature of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve</code></a> has been disabled until someone
+<li><p>The caching feature of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve()</code></a> has been disabled until someone
 finds the time to hack proper processing of Expiration time headers.</p>
 </li>
 <li><p>There should be a function to query whether a particular URL is in the cache.</p>
@@ -1814,13 +1809,13 @@ finds the time to hack proper processing of Expiration time headers.</p>
 file can’t be opened, the URL is re-interpreted using the FTP protocol.  This
 can sometimes cause confusing error messages.</p>
 </li>
-<li><p>The <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> and <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve</code></a> functions can cause arbitrarily
+<li><p>The <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a> and <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve()</code></a> functions can cause arbitrarily
 long delays while waiting for a network connection to be set up.  This means
 that it is difficult to build an interactive web client using these functions
 without using threads.</p>
 <span id="index-1"></span>
 </li>
-<li><p>The data returned by <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> or <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve</code></a> is the raw data
+<li><p>The data returned by <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a> or <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve()</code></a> is the raw data
 returned by the server.  This may be binary data (such as an image), plain text
 or (for example) HTML.  The HTTP protocol provides type information in the reply
 header, which can be inspected by looking at the :mailheader:`Content-Type`

@@ -377,16 +377,16 @@ of <a class="reference internal" href="numbers.html#py:class:numbers.Rational"><
 with a value equal to <code>numerator/denominator</code>.
 If <em>denominator</em> is zero, it raises a <a class="reference internal" href="exceptions.html#py:exception:ZeroDivisionError"><code class="xref py exception docutils literal">ZeroDivisionError</code></a>.</p>
 <p>The second version requires that <em>number</em> is an instance of
-<a class="reference internal" href="numbers.html#py:class:numbers.Rational"><code class="xref py class docutils literal">numbers.Rational</code></a> or has the <code class="xref py method docutils literal">as_integer_ratio</code> method
+<a class="reference internal" href="numbers.html#py:class:numbers.Rational"><code class="xref py class docutils literal">numbers.Rational</code></a> or has the <code class="xref py method docutils literal">as_integer_ratio()</code> method
 (this includes <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> and <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">decimal.Decimal</code></a>).
 It returns a <a class="reference internal" href="fractions.html#py:class:fractions.Fraction"><code class="xref py class docutils literal">Fraction</code></a> instance with exactly the same value.
-Assumed, that the <code class="xref py method docutils literal">as_integer_ratio</code> method returns a pair
+Assumed, that the <code class="xref py method docutils literal">as_integer_ratio()</code> method returns a pair
 of coprime integers and last one is positive.
 Note that due to the
 usual issues with binary point (see <a href="../tutorial/floatingpoint.html#tut-fp-issues">Floating-Point Arithmetic:  Issues and Limitations</a>), the
 argument to <code>Fraction(1.1)</code> is not exactly equal to 11/10, and so
 <code>Fraction(1.1)</code> does <em>not</em> return <code>Fraction(11, 10)</code> as one might expect.
-(But see the documentation for the <a class="reference internal" href="fractions.html#py:method:fractions.Fraction.limit_denominator"><code class="xref py method docutils literal">limit_denominator</code></a> method below.)</p>
+(But see the documentation for the <a class="reference internal" href="fractions.html#py:method:fractions.Fraction.limit_denominator"><code class="xref py method docutils literal">limit_denominator()</code></a> method below.)</p>
 <p>The last version of the constructor expects a string.
 The usual form for this instance is:</p>
 <div class="highlight hl-code"><pre>
@@ -436,8 +436,8 @@ and should be treated as immutable.  In addition,
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
-<p>The <a class="reference internal" href="math.html#py:function:math.gcd"><code class="xref py function docutils literal">math.gcd</code></a> function is now used to normalize the <em>numerator</em>
-and <em>denominator</em>. <a class="reference internal" href="math.html#py:function:math.gcd"><code class="xref py function docutils literal">math.gcd</code></a> always returns an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> type.
+<p>The <a class="reference internal" href="math.html#py:function:math.gcd"><code class="xref py function docutils literal">math.gcd()</code></a> function is now used to normalize the <em>numerator</em>
+and <em>denominator</em>. <a class="reference internal" href="math.html#py:function:math.gcd"><code class="xref py function docutils literal">math.gcd()</code></a> always returns an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> type.
 Previously, the GCD type depended on <em>numerator</em> and <em>denominator</em>.</p>
 </div>
 <div class="versionchanged">
@@ -468,7 +468,7 @@ now supports fill, alignment, sign handling, minimum width and grouping.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>The <a class="reference internal" href="fractions.html#py:class:fractions.Fraction"><code class="xref py class docutils literal">Fraction</code></a> constructor now accepts any objects with the
-<code class="xref py method docutils literal">as_integer_ratio</code> method.</p>
+<code class="xref py method docutils literal">as_integer_ratio()</code> method.</p>
 </div>
 <dl class="py attribute">
   <dt id="py:attribute:fractions.Fraction.numerator"><code class="sig-name">numerator</code></dt>
@@ -528,7 +528,7 @@ instance.</p>
   <dd><p>Alternative constructor which only accepts instances of
 <a class="reference internal" href="numbers.html#py:class:numbers.Integral"><code class="xref py class docutils literal">numbers.Integral</code></a>, <a class="reference internal" href="numbers.html#py:class:numbers.Rational"><code class="xref py class docutils literal">numbers.Rational</code></a>,
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> or <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">decimal.Decimal</code></a>, and objects with
-the <code class="xref py method docutils literal">as_integer_ratio</code> method, but not strings.</p>
+the <code class="xref py method docutils literal">as_integer_ratio()</code> method, but not strings.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
@@ -561,7 +561,7 @@ Fraction(11, 10)</pre></div>
 <dl class="py method">
   <dt id="py:method:fractions.Fraction.__floor__"><code class="sig-name">__floor__()</code></dt>
   <dd><p>Returns the greatest <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> <code>&lt;= self</code>.  This method can
-also be accessed through the <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">math.floor</code></a> function:</p>
+also be accessed through the <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">math.floor()</code></a> function:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from math import floor
@@ -573,7 +573,7 @@ also be accessed through the <a class="reference internal" href="math.html#py:fu
 <dl class="py method">
   <dt id="py:method:fractions.Fraction.__ceil__"><code class="sig-name">__ceil__()</code></dt>
   <dd><p>Returns the least <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> <code>&gt;= self</code>.  This method can
-also be accessed through the <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">math.ceil</code></a> function.</p>
+also be accessed through the <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">math.ceil()</code></a> function.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -583,13 +583,13 @@ also be accessed through the <a class="reference internal" href="math.html#py:fu
 rounding half to even. The second version rounds <code>self</code> to the
 nearest multiple of <code>Fraction(1, 10**ndigits)</code> (logically, if
 <code>ndigits</code> is negative), again rounding half toward even.  This
-method can also be accessed through the <a class="reference internal" href="functions.html#py:function:round"><code class="xref py function docutils literal">round</code></a> function.</p>
+method can also be accessed through the <a class="reference internal" href="functions.html#py:function:round"><code class="xref py function docutils literal">round()</code></a> function.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:fractions.Fraction.__format__"><code class="sig-name">__format__(format_spec, /)</code></dt>
   <dd><p>Provides support for formatting of <a class="reference internal" href="fractions.html#py:class:fractions.Fraction"><code class="xref py class docutils literal">Fraction</code></a> instances via the
-<a class="reference internal" href="stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> method, the <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format</code></a> built-in function, or
+<a class="reference internal" href="stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format()</code></a> method, the <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format()</code></a> built-in function, or
 <a href="../reference/lexical_analysis.html#f-strings">Formatted string literals</a>.</p>
 <p>If the <code>format_spec</code> format specification string does not end with one
 of the presentation types <code>'e'</code>, <code>'E'</code>, <code>'f'</code>, <code>'F'</code>, <code>'g'</code>,

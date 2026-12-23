@@ -271,7 +271,7 @@
       <h1 id="curses-c-api">Curses C API</h1>
 <p><a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> exposes a small C interface for extension modules.
 Consumers must include the header file :file:`py_curses.h` (which is not
-included by default by :file:`Python.h`) and <a class="reference internal" href="curses.html#c:macro:import_curses"><code class="xref c function docutils literal">import_curses</code></a> must
+included by default by :file:`Python.h`) and <a class="reference internal" href="curses.html#c:macro:import_curses"><code class="xref c function docutils literal">import_curses()</code></a> must
 be invoked, usually as part of the module initialisation function, to populate
 <a class="reference internal" href="curses.html#c:member:PyCurses_API"><code class="xref c member docutils literal">PyCurses_API</code></a>.</p>
 <div class="admonition warning">
@@ -284,11 +284,10 @@ with subinterpreters.</p>
   <dd><p>Import the curses C API. The macro does not need a semi-colon to be called.</p>
 <p>On success, populate the <a class="reference internal" href="curses.html#c:member:PyCurses_API"><code class="xref c member docutils literal">PyCurses_API</code></a> pointer.</p>
 <p>On failure, set <a class="reference internal" href="curses.html#c:member:PyCurses_API"><code class="xref c member docutils literal">PyCurses_API</code></a> to NULL and set an exception.
-The caller must check if an error occurred via <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a>:</p>
+The caller must check if an error occurred via <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a>:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">import_curses</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> semi-colon is optional but recommended
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">import_curses</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> semi-colon is optional but recommended</span></span>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyErr_Occurred</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> cleanup <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span> <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></pre></div>
 </div>
 </dd>
@@ -300,8 +299,8 @@ This variable is only available once <a class="reference internal" href="curses.
 <p><code>PyCurses_API[0]</code> corresponds to <a class="reference internal" href="curses.html#c:member:PyCursesWindow_Type"><code class="xref c member docutils literal">PyCursesWindow_Type</code></a>.</p>
 <p><code>PyCurses_API[1]</code>, <code>PyCurses_API[2]</code>, and <code>PyCurses_API[3]</code>
 are pointers to predicate functions of type <code>int (*)(void)</code>.</p>
-<p>When called, these predicates return whether <a class="reference internal" href="../library/curses.html#py:function:curses.setupterm"><code class="xref py function docutils literal">curses.setupterm</code></a>,
-<a class="reference internal" href="../library/curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">curses.initscr</code></a>, and <a class="reference internal" href="../library/curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">curses.start_color</code></a> have been called
+<p>When called, these predicates return whether <a class="reference internal" href="../library/curses.html#py:function:curses.setupterm"><code class="xref py function docutils literal">curses.setupterm()</code></a>,
+<a class="reference internal" href="../library/curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">curses.initscr()</code></a>, and <a class="reference internal" href="../library/curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">curses.start_color()</code></a> have been called
 respectively.</p>
 <p>See also the convenience macros <a class="reference internal" href="curses.html#c:macro:PyCursesSetupTermCalled"><code class="xref c macro docutils literal">PyCursesSetupTermCalled</code></a>,
 <a class="reference internal" href="curses.html#c:macro:PyCursesInitialised"><code class="xref c macro docutils literal">PyCursesInitialised</code></a>, and <a class="reference internal" href="curses.html#c:macro:PyCursesInitialisedColor"><code class="xref c macro docutils literal">PyCursesInitialisedColor</code></a>.</p>
@@ -334,7 +333,7 @@ In particular, they can only be used as <code>macro;</code> or <code>macro</code
 <code>macro()</code> or <code>macro();</code>.</p>
 <dl class="c macro">
   <dt id="c:macro:PyCursesSetupTermCalled"><code class="sig-name">PyCursesSetupTermCalled</code></dt>
-  <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.setupterm"><code class="xref py function docutils literal">curses.setupterm</code></a> has been called.</p>
+  <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.setupterm"><code class="xref py function docutils literal">curses.setupterm()</code></a> has been called.</p>
 <p>The macro expansion is roughly equivalent to:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
@@ -350,7 +349,7 @@ In particular, they can only be used as <code>macro;</code> or <code>macro</code
 </dl>
 <dl class="c macro">
   <dt id="c:macro:PyCursesInitialised"><code class="sig-name">PyCursesInitialised</code></dt>
-  <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">curses.initscr</code></a> has been called.</p>
+  <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">curses.initscr()</code></a> has been called.</p>
 <p>The macro expansion is roughly equivalent to:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
@@ -366,7 +365,7 @@ In particular, they can only be used as <code>macro;</code> or <code>macro</code
 </dl>
 <dl class="c macro">
   <dt id="c:macro:PyCursesInitialisedColor"><code class="sig-name">PyCursesInitialisedColor</code></dt>
-  <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">curses.start_color</code></a> has been called.</p>
+  <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">curses.start_color()</code></a> has been called.</p>
 <p>The macro expansion is roughly equivalent to:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
@@ -385,7 +384,7 @@ In particular, they can only be used as <code>macro;</code> or <code>macro</code
 internal-only.</p>
 <dl class="c macro">
   <dt id="c:macro:PyCurses_CAPSULE_NAME"><code class="sig-name">PyCurses_CAPSULE_NAME</code></dt>
-  <dd><p>Name of the curses capsule to pass to <a class="reference internal" href="capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import</code></a>.</p>
+  <dd><p>Name of the curses capsule to pass to <a class="reference internal" href="capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import()</code></a>.</p>
 <p>Internal usage only. Use <a class="reference internal" href="curses.html#c:macro:import_curses"><code class="xref c macro docutils literal">import_curses</code></a> instead.</p>
 </dd>
 </dl>

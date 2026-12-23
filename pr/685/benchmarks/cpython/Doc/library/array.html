@@ -149,7 +149,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="reprlib.html">reprlib — Alternate repr implementation</a>
+            <a href="reprlib.html">reprlib — Alternate repr() implementation</a>
             
           </li>
         
@@ -613,10 +613,10 @@ from the optional <em>initializer</em> value, which must be a <a class="referenc
 or <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> object, a Unicode string, or iterable over elements
 of the appropriate type.</p>
 <p>If given a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> object, the initializer
-is passed to the new array’s <a class="reference internal" href="array.html#py:method:array.array.frombytes"><code class="xref py method docutils literal">frombytes</code></a> method;
+is passed to the new array’s <a class="reference internal" href="array.html#py:method:array.array.frombytes"><code class="xref py method docutils literal">frombytes()</code></a> method;
 if given a Unicode string, the initializer is passed to the
-<a class="reference internal" href="array.html#py:method:array.array.fromunicode"><code class="xref py method docutils literal">fromunicode</code></a> method;
-otherwise, the initializer’s iterator is passed to the <a class="reference internal" href="array.html#py:method:array.array.extend"><code class="xref py method docutils literal">extend</code></a> method
+<a class="reference internal" href="array.html#py:method:array.array.fromunicode"><code class="xref py method docutils literal">fromunicode()</code></a> method;
+otherwise, the initializer’s iterator is passed to the <a class="reference internal" href="array.html#py:method:array.array.extend"><code class="xref py method docutils literal">extend()</code></a> method
 to add initial items to the array.</p>
 <p>Array objects support the ordinary sequence operations of indexing, slicing,
 concatenation, and multiplication.  When using slice assignment, the assigned
@@ -649,7 +649,7 @@ length in elements of the buffer used to hold array’s contents.  The size of t
 memory buffer in bytes can be computed as <code>array.buffer_info()[1] *
 array.itemsize</code>.  This is occasionally useful when working with low-level (and
 inherently unsafe) I/O interfaces that require memory addresses, such as certain
-<code class="xref c function docutils literal">ioctl</code> operations.  The returned numbers are valid as long as the array
+<code class="xref c function docutils literal">ioctl()</code> operations.  The returned numbers are valid as long as the array
 exists and no length-changing operations are applied to it.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -686,10 +686,10 @@ must be the right type to be appended to the array.</p>
   <dt id="py:method:array.array.frombytes"><code class="sig-name">frombytes(buffer)</code></dt>
   <dd><p>Appends items from the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>, interpreting
 its content as an array of machine values (as if it had been read
-from a file using the <a class="reference internal" href="array.html#py:method:array.array.fromfile"><code class="xref py method docutils literal">fromfile</code></a> method).</p>
+from a file using the <a class="reference internal" href="array.html#py:method:array.array.fromfile"><code class="xref py method docutils literal">fromfile()</code></a> method).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
-<p><code class="xref py method docutils literal">fromstring</code> is renamed to <a class="reference internal" href="array.html#py:method:array.array.frombytes"><code class="xref py method docutils literal">frombytes</code></a> for clarity.</p>
+<p><code class="xref py method docutils literal">fromstring()</code> is renamed to <a class="reference internal" href="array.html#py:method:array.array.frombytes"><code class="xref py method docutils literal">frombytes()</code></a> for clarity.</p>
 </div>
 </dd>
 </dl>
@@ -762,10 +762,10 @@ returned.</p>
   <dt id="py:method:array.array.tobytes"><code class="sig-name">tobytes()</code></dt>
   <dd><p>Convert the array to an array of machine values and return the bytes
 representation (the same sequence of bytes that would be written to a file by
-the <a class="reference internal" href="array.html#py:method:array.array.tofile"><code class="xref py method docutils literal">tofile</code></a> method.)</p>
+the <a class="reference internal" href="array.html#py:method:array.array.tofile"><code class="xref py method docutils literal">tofile()</code></a> method.)</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
-<p><code class="xref py method docutils literal">tostring</code> is renamed to <a class="reference internal" href="array.html#py:method:array.array.tobytes"><code class="xref py method docutils literal">tobytes</code></a> for clarity.</p>
+<p><code class="xref py method docutils literal">tostring()</code> is renamed to <a class="reference internal" href="array.html#py:method:array.array.tobytes"><code class="xref py method docutils literal">tobytes()</code></a> for clarity.</p>
 </div>
 </dd>
 </dl>
@@ -794,7 +794,7 @@ The <em>initializer</em> is omitted if the array is empty, otherwise it is
 a Unicode string if the <em>typecode</em> is <code>'u'</code> or <code>'w'</code>, otherwise it is
 a list of numbers.
 The string representation is guaranteed to be able to be converted back to an
-array with the same type and value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>, so long as the
+array with the same type and value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>, so long as the
 <a class="reference internal" href="array.html#py:class:array.array"><code class="xref py class docutils literal">array</code></a> class has been imported using <code>from array import array</code>.
 Variables <code>inf</code> and <code>nan</code> must also be defined if it contains
 corresponding floating-point values.

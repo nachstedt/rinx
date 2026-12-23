@@ -310,7 +310,7 @@ the bytes object are uninitialized.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyBytes_FromFormat"><code class="sig-name">PyObject* PyBytes_FromFormat(const char *format, ...)</code></dt>
-  <dd><p>Take a C <a href="#" class="broken-link"><code class="xref c function docutils literal">printf</code></a>-style <em>format</em> string and a variable number of
+  <dd><p>Take a C <a href="#" class="broken-link"><code class="xref c function docutils literal">printf()</code></a>-style <em>format</em> string and a variable number of
 arguments, calculate the size of the resulting Python bytes object and return
 a bytes object with the values formatted into it.  The variable arguments
 must be C types and must correspond exactly to the format characters in the
@@ -451,7 +451,7 @@ copied as-is to the result object, and any extra arguments discarded.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyBytes_FromFormatV"><code class="sig-name">PyObject* PyBytes_FromFormatV(const char *format, va_list vargs)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="bytes.html#c:function:PyBytes_FromFormat"><code class="xref c function docutils literal">PyBytes_FromFormat</code></a> except that it takes exactly two
+  <dd><p>Identical to <a class="reference internal" href="bytes.html#c:function:PyBytes_FromFormat"><code class="xref c function docutils literal">PyBytes_FromFormat()</code></a> except that it takes exactly two
 arguments.</p>
 </dd>
 </dl>
@@ -468,7 +468,7 @@ protocol.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyBytes_GET_SIZE"><code class="sig-name">Py_ssize_t PyBytes_GET_SIZE(PyObject *o)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:PyBytes_Size"><code class="xref c function docutils literal">PyBytes_Size</code></a>, but without error checking.</p>
+  <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:PyBytes_Size"><code class="xref c function docutils literal">PyBytes_Size()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -479,13 +479,13 @@ bytes.  The last byte in the buffer is always null, regardless of
 whether there are any other null bytes.  The data must not be
 modified in any way, unless the object was just created using
 <code>PyBytes_FromStringAndSize(NULL, size)</code>. It must not be deallocated.  If
-<em>o</em> is not a bytes object at all, <a class="reference internal" href="bytes.html#c:function:PyBytes_AsString"><code class="xref c function docutils literal">PyBytes_AsString</code></a> returns <code>NULL</code>
+<em>o</em> is not a bytes object at all, <a class="reference internal" href="bytes.html#c:function:PyBytes_AsString"><code class="xref c function docutils literal">PyBytes_AsString()</code></a> returns <code>NULL</code>
 and raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyBytes_AS_STRING"><code class="sig-name">char* PyBytes_AS_STRING(PyObject *string)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:PyBytes_AsString"><code class="xref c function docutils literal">PyBytes_AsString</code></a>, but without error checking.</p>
+  <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:PyBytes_AsString"><code class="xref c function docutils literal">PyBytes_AsString()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -500,7 +500,7 @@ if it does, the function returns <code>-1</code> and a <a class="reference inter
 additional null byte at the end (not counted in <em>length</em>).  The data
 must not be modified in any way, unless the object was just created using
 <code>PyBytes_FromStringAndSize(NULL, size)</code>.  It must not be deallocated.  If
-<em>obj</em> is not a bytes object at all, <a class="reference internal" href="bytes.html#c:function:PyBytes_AsStringAndSize"><code class="xref c function docutils literal">PyBytes_AsStringAndSize</code></a>
+<em>obj</em> is not a bytes object at all, <a class="reference internal" href="bytes.html#c:function:PyBytes_AsStringAndSize"><code class="xref c function docutils literal">PyBytes_AsStringAndSize()</code></a>
 returns <code>-1</code> and raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -529,8 +529,8 @@ to <em>newpart</em> (i.e. decrements its reference count).</p>
   <dt id="c:function:PyBytes_Join"><code class="sig-name">PyObject* PyBytes_Join(PyObject *sep, PyObject *iterable)</code></dt>
   <dd><p>Similar to <code>sep.join(iterable)</code> in Python.</p>
 <p><em>sep</em> must be Python <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.
-(Note that <a class="reference internal" href="unicode.html#c:function:PyUnicode_Join"><code class="xref c function docutils literal">PyUnicode_Join</code></a> accepts <code>NULL</code> separator and treats
-it as a space, whereas <a class="reference internal" href="bytes.html#c:function:PyBytes_Join"><code class="xref c function docutils literal">PyBytes_Join</code></a> doesn’t accept <code>NULL</code>
+(Note that <a class="reference internal" href="unicode.html#c:function:PyUnicode_Join"><code class="xref c function docutils literal">PyUnicode_Join()</code></a> accepts <code>NULL</code> separator and treats
+it as a space, whereas <a class="reference internal" href="bytes.html#c:function:PyBytes_Join"><code class="xref c function docutils literal">PyBytes_Join()</code></a> doesn’t accept <code>NULL</code>
 separator.)</p>
 <p><em>iterable</em> must be an iterable object yielding objects that implement the
 <a href="buffer.html#bufferobjects">buffer protocol</a>.</p>
@@ -558,7 +558,7 @@ returned.</p>
 <dl class="c function">
   <dt id="c:function:PyBytes_Repr"><code class="sig-name">PyObject *PyBytes_Repr(PyObject *bytes, int smartquotes)</code></dt>
   <dd><p>Get the string representation of <em>bytes</em>. This function is currently used to
-implement <code class="xref py method docutils literal">bytes.__repr__</code> in Python.</p>
+implement <code class="xref py method docutils literal">bytes.__repr__()</code> in Python.</p>
 <p>This function does not do type checking; it is undefined behavior to pass
 <em>bytes</em> as a non-bytes object or <code>NULL</code>.</p>
 <p>If <em>smartquotes</em> is true, the representation will use a double-quoted string

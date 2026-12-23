@@ -513,13 +513,13 @@ string <em>ustring</em> and the integer <em>length</em> telling how much of the 
 was consumed.</p>
 </li>
 <li><p><em>stream_reader</em> is a class that supports decoding input from a stream.
-<em>stream_reader(file_obj)</em> returns an object that supports the <code class="xref py method docutils literal">read</code>,
-<code class="xref py method docutils literal">readline</code>, and <code class="xref py method docutils literal">readlines</code> methods.  These methods will all
+<em>stream_reader(file_obj)</em> returns an object that supports the <code class="xref py method docutils literal">read()</code>,
+<code class="xref py method docutils literal">readline()</code>, and <code class="xref py method docutils literal">readlines()</code> methods.  These methods will all
 translate from the given encoding and return Unicode strings.</p>
 </li>
 <li><p><em>stream_writer</em>, similarly, is a class that supports encoding output to a
 stream.  <em>stream_writer(file_obj)</em> returns an object that supports the
-<code class="xref py method docutils literal">write</code> and <code class="xref py method docutils literal">writelines</code> methods.  These methods expect Unicode
+<code class="xref py method docutils literal">write()</code> and <code class="xref py method docutils literal">writelines()</code> methods.  These methods expect Unicode
 strings, translating them to the given encoding on output.</p>
 </li>
 </ul>
@@ -555,7 +555,7 @@ pick out the elements that meet a certain criterion, or apply some function to
 each element.  For example, given a list of strings, you might want to pull out
 all the strings containing a given substring, or strip off trailing whitespace
 from each line.</p>
-<p>The existing <a class="reference internal" href="../library/functions.html#py:function:map"><code class="xref py function docutils literal">map</code></a> and <a class="reference internal" href="../library/functions.html#py:function:filter"><code class="xref py function docutils literal">filter</code></a> functions can be used for this
+<p>The existing <a class="reference internal" href="../library/functions.html#py:function:map"><code class="xref py function docutils literal">map()</code></a> and <a class="reference internal" href="../library/functions.html#py:function:filter"><code class="xref py function docutils literal">filter()</code></a> functions can be used for this
 purpose, but they require a function as one of their arguments.  This is fine if
 there’s an existing built-in function that can be passed directly, but if there
 isn’t, you have to create a little function to do the required work, and
@@ -564,10 +564,8 @@ additional information.  Take the first example in the previous paragraph,
 finding all the strings in the list containing a given substring.  You could
 write the following to do it:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Given the list L, make a list of all strings
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> containing the substring S.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Given the list L, make a list of all strings</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> containing the substring S.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sublist</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">filter</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span> <span class="hl-meta hl-function hl-inline hl-python"><span class="hl-storage hl-type hl-function hl-inline hl-python"><span class="hl-keyword hl-declaration hl-function hl-inline hl-python">lambda</span></span></span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-meta hl-function hl-inline hl-parameters hl-python"> <span class="hl-variable hl-parameter hl-python">s</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">substring</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">S</span></span><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">string</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">find</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">substring</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">!=</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                  <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">L</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -597,10 +595,8 @@ following Python code:</p>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">exprN</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sequenceN</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">             <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">condition</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
-<span class="hl-source hl-python">                  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Append the value of
-</span></span>
-<span class="hl-source hl-python">                  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> the expression to the
-</span></span>
+<span class="hl-source hl-python">                  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Append the value of</span></span>
+<span class="hl-source hl-python">                  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> the expression to the</span></span>
 <span class="hl-source hl-python">                  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> resulting list.</span></span></pre></div>
 <p>This means that when there are multiple :keyword:`!for`…:keyword:`!in`
 clauses, the resulting list will be equal to the product of the lengths of all
@@ -616,11 +612,9 @@ long:</p>
 creating a tuple, it must be surrounded with parentheses.  The first list
 comprehension below is a syntax error, while the second one is correct:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Syntax error
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Syntax error</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">y</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">x</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">seq1</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">y</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">seq2</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Correct
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Correct</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">y</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">x</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">seq1</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">y</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">seq2</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
 <p>The idea of list comprehensions originally comes from the functional programming
 language Haskell (https://www.haskell.org).  Greg Ewing argued most effectively
@@ -635,7 +629,7 @@ variable  <code>a</code> by 2, equivalent to the slightly lengthier <code>a = a 
 <p>The full list of supported assignment operators is <code>+=</code>, <code>-=</code>, <code>*=</code>,
 <code>/=</code>, <code>%=</code>, <code>**=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&gt;&gt;=</code>, and <code>&lt;&lt;=</code>.  Python
 classes can override the augmented assignment operators by defining methods
-named <code class="xref py method docutils literal">__iadd__</code>, <code class="xref py method docutils literal">__isub__</code>, etc.  For example, the following
+named <code class="xref py method docutils literal">__iadd__()</code>, <code class="xref py method docutils literal">__isub__()</code>, etc.  For example, the following
 <code class="xref py class docutils literal">Number</code> class stores a number and supports using += to create a new
 instance with an incremented value.</p>
 <div class="highlight hl-code"><pre>
@@ -648,7 +642,7 @@ instance with an incremented value.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Number</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span> <span class="hl-keyword hl-operator hl-assignment hl-augmented hl-python">+=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-other hl-print hl-python">print</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">value</span></span></span></pre></div>
-<p>The <code class="xref py method docutils literal">__iadd__</code> special method is called with the value of the increment,
+<p>The <code class="xref py method docutils literal">__iadd__()</code> special method is called with the value of the increment,
 and should return a new instance with an appropriately modified value; this
 return value is bound as the new value of the variable on the left-hand side.</p>
 <p>Augmented assignment operators were first introduced in the C programming
@@ -660,7 +654,7 @@ Thomas Wouters.</p>
 which was usually a front-end for the <code class="xref py module docutils literal">strop</code> module written in C.  The
 addition of Unicode posed a difficulty for the <code class="xref py module docutils literal">strop</code> module, because the
 functions would all need to be rewritten in order to accept either 8-bit or
-Unicode strings.  For functions such as <code class="xref py function docutils literal">string.replace</code>, which takes 3
+Unicode strings.  For functions such as <code class="xref py function docutils literal">string.replace()</code>, which takes 3
 string arguments, that means eight possible permutations, and correspondingly
 complicated code.</p>
 <p>Instead, Python 2.0 pushes the problem onto the string type, making string
@@ -679,12 +673,12 @@ strings, and do not modify the string on which they operate.</p>
 <p>The old <a class="reference internal" href="../library/string.html#py:module:string" title="string: Common string operations."><code class="xref py module docutils literal">string</code></a> module is still around for backwards compatibility, but it
 mostly acts as a front-end to the new string methods.</p>
 <p>Two methods which have no parallel in pre-2.0 versions, although they did exist
-in JPython for quite some time, are <code class="xref py method docutils literal">startswith</code> and <code class="xref py method docutils literal">endswith</code>.
+in JPython for quite some time, are <code class="xref py method docutils literal">startswith()</code> and <code class="xref py method docutils literal">endswith()</code>.
 <code>s.startswith(t)</code> is equivalent to <code>s[:len(t)] == t</code>, while
 <code>s.endswith(t)</code> is equivalent to <code>s[-len(t):] == t</code>.</p>
-<p>One other method which deserves special mention is <code class="xref py method docutils literal">join</code>.  The
-<code class="xref py method docutils literal">join</code> method of a string receives one parameter, a sequence of strings,
-and is equivalent to the <code class="xref py function docutils literal">string.join</code> function from the old <a class="reference internal" href="../library/string.html#py:module:string" title="string: Common string operations."><code class="xref py module docutils literal">string</code></a>
+<p>One other method which deserves special mention is <code class="xref py method docutils literal">join()</code>.  The
+<code class="xref py method docutils literal">join()</code> method of a string receives one parameter, a sequence of strings,
+and is equivalent to the <code class="xref py function docutils literal">string.join()</code> function from the old <a class="reference internal" href="../library/string.html#py:module:string" title="string: Common string operations."><code class="xref py module docutils literal">string</code></a>
 module, with the arguments reversed. In other words, <code>s.join(seq)</code> is
 equivalent to the old <code>string.join(seq, s)</code>.</p>
 <h2 id="garbage-collection-of-cycles">Garbage Collection of Cycles</h2>
@@ -742,23 +736,21 @@ None of the changes are very far-reaching, but they’re handy conveniences.</p>
 <h3 id="minor-language-changes">Minor Language Changes</h3>
 <p>A new syntax makes it more convenient to call a given function with a tuple of
 arguments and/or a dictionary of keyword arguments. In Python 1.5 and earlier,
-you’d use the <code class="xref py function docutils literal">apply</code> built-in function: <code>apply(f, args, kw)</code> calls the
-function <code class="xref py function docutils literal">f</code> with the argument tuple <em>args</em> and the keyword arguments in
-the dictionary <em>kw</em>.  <code class="xref py function docutils literal">apply</code>  is the same in 2.0, but thanks to a patch
+you’d use the <code class="xref py function docutils literal">apply()</code> built-in function: <code>apply(f, args, kw)</code> calls the
+function <code class="xref py function docutils literal">f()</code> with the argument tuple <em>args</em> and the keyword arguments in
+the dictionary <em>kw</em>.  <code class="xref py function docutils literal">apply()</code>  is the same in 2.0, but thanks to a patch
 from Greg Ewing, <code>f(*args, **kw)</code> is a shorter and clearer way to achieve the
 same effect.  This syntax is symmetrical with the syntax for defining
 functions:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-keyword hl-operator hl-unpacking hl-sequence hl-python">*</span><span class="hl-variable hl-parameter hl-python">args</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-mapping hl-python">**</span><span class="hl-variable hl-parameter hl-python">kw</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> args is a tuple of positional args,
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> kw is a dictionary of keyword args
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> args is a tuple of positional args,</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> kw is a dictionary of keyword args</span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 <p>The <code>print</code> statement can now have its output directed to a file-like
 object by following the <code>print</code> with  <code>&gt;&gt; file</code>, similar to the
 redirection operator in Unix shells. Previously you’d either have to use the
-<code class="xref py method docutils literal">write</code> method of the file-like object, which lacks the convenience and
+<code class="xref py method docutils literal">write()</code> method of the file-like object, which lacks the convenience and
 simplicity of <code>print</code>, or you could assign a new value to
 <code>sys.stdout</code> and then restore the old value.  For sending output to standard
 error, it’s much easier to write this:</p>
@@ -768,16 +760,16 @@ error, it’s much easier to write this:</p>
 as name</code> or <code>from module import name as othername</code>.  The patch was submitted
 by Thomas Wouters.</p>
 <p>A new format style is available when using the <code>%</code> operator; ‘%r’ will insert
-the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> of its argument.  This was also added from symmetry
+the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> of its argument.  This was also added from symmetry
 considerations, this time for symmetry with the existing ‘%s’ format style,
-which inserts the <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> of its argument.  For example, <code>'%r %s' % ('abc',
+which inserts the <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> of its argument.  For example, <code>'%r %s' % ('abc',
 'abc')</code> returns a string containing <code>'abc' abc</code>.</p>
 <p>Previously there was no way to implement a class that overrode Python’s built-in
 :keyword:`in` operator and implemented a custom version.  <code>obj in seq</code> returns
 true if <em>obj</em> is present in the sequence <em>seq</em>; Python computes this by simply
 trying every index of the sequence until either <em>obj</em> is found or an
 <a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is encountered.  Moshe Zadka contributed a patch which adds a
-<code class="xref py method docutils literal">__contains__</code> magic method for providing a custom implementation for
+<code class="xref py method docutils literal">__contains__()</code> magic method for providing a custom implementation for
 :keyword:`!in`. Additionally, new built-in objects written in C can define what
 :keyword:`!in` means for them via a new slot in the sequence protocol.</p>
 <p>Earlier versions of Python used a recursive algorithm for deleting objects.
@@ -797,7 +789,7 @@ the python-dev mailing list for the discussion leading up to this
 implementation, and some useful relevant links.    Note that comparisons can now
 also raise exceptions. In earlier versions of Python, a comparison operation
 such as <code>cmp(a,b)</code> would always produce an answer, even if a user-defined
-<code class="xref py method docutils literal">__cmp__</code> method encountered an error, since the resulting exception would
+<code class="xref py method docutils literal">__cmp__()</code> method encountered an error, since the resulting exception would
 simply be silently swallowed.</p>
 <p>Work has been done on porting Python to 64-bit Windows on the Itanium processor,
 mostly by Trent Mick of ActiveState.  (Confusingly, <code>sys.platform</code> is still
@@ -824,13 +816,13 @@ raised should still work.</p>
 introduced.  They’re both subclasses of <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a>, and are raised when
 Python code is found to be improperly indented.</p>
 <h3 id="changes-to-built-in-functions">Changes to Built-in Functions</h3>
-<p>A new built-in, <code>zip(seq1, seq2, ...)</code>, has been added.  <a class="reference internal" href="../library/functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a>
+<p>A new built-in, <code>zip(seq1, seq2, ...)</code>, has been added.  <a class="reference internal" href="../library/functions.html#py:function:zip"><code class="xref py function docutils literal">zip()</code></a>
 returns a list of tuples where each tuple contains the i-th element from each of
-the argument sequences.  The difference between <a class="reference internal" href="../library/functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a> and <code>map(None,
-seq1, seq2)</code> is that <a class="reference internal" href="../library/functions.html#py:function:map"><code class="xref py function docutils literal">map</code></a> pads the sequences with <code>None</code> if the
-sequences aren’t all of the same length, while <a class="reference internal" href="../library/functions.html#py:function:zip"><code class="xref py function docutils literal">zip</code></a> truncates the
+the argument sequences.  The difference between <a class="reference internal" href="../library/functions.html#py:function:zip"><code class="xref py function docutils literal">zip()</code></a> and <code>map(None,
+seq1, seq2)</code> is that <a class="reference internal" href="../library/functions.html#py:function:map"><code class="xref py function docutils literal">map()</code></a> pads the sequences with <code>None</code> if the
+sequences aren’t all of the same length, while <a class="reference internal" href="../library/functions.html#py:function:zip"><code class="xref py function docutils literal">zip()</code></a> truncates the
 returned list to the length of the shortest argument sequence.</p>
-<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">int</code></a> and <code class="xref py function docutils literal">long</code> functions now accept an optional “base”
+<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">int()</code></a> and <code class="xref py function docutils literal">long()</code> functions now accept an optional “base”
 parameter when the first argument is a string. <code>int('123', 10)</code> returns 123,
 while <code>int('123', 16)</code> returns 291.  <code>int(123, 16)</code> raises a
 <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception with the message “can’t convert non-string with
@@ -841,8 +833,8 @@ level, serial)</code> For example, in a hypothetical 2.0.1beta1, <code>sys.versi
 would be <code>(2, 0, 1, 'beta', 1)</code>. <em>level</em> is a string such as <code>"alpha"</code>,
 <code>"beta"</code>, or <code>"final"</code> for a final release.</p>
 <p>Dictionaries have an odd new method, <code>setdefault(key, default)</code>, which
-behaves similarly to the existing <code class="xref py method docutils literal">get</code> method.  However, if the key is
-missing, <code class="xref py method docutils literal">setdefault</code> both returns the value of <em>default</em> as <code class="xref py method docutils literal">get</code>
+behaves similarly to the existing <code class="xref py method docutils literal">get()</code> method.  However, if the key is
+missing, <code class="xref py method docutils literal">setdefault()</code> both returns the value of <em>default</em> as <code class="xref py method docutils literal">get()</code>
 would do, and also inserts it into the dictionary as the value for <em>key</em>.  Thus,
 the following lines of code:</p>
 <div class="highlight hl-code"><pre>
@@ -854,8 +846,8 @@ the following lines of code:</p>
 <p>The interpreter sets a maximum recursion depth in order to catch runaway
 recursion before filling the C stack and causing a core dump or GPF..
 Previously this limit was fixed when you compiled Python, but in 2.0 the maximum
-recursion depth can be read and modified using <a class="reference internal" href="../library/sys.html#py:function:sys.getrecursionlimit"><code class="xref py function docutils literal">sys.getrecursionlimit</code></a> and
-<a class="reference internal" href="../library/sys.html#py:function:sys.setrecursionlimit"><code class="xref py function docutils literal">sys.setrecursionlimit</code></a>. The default value is 1000, and a rough maximum
+recursion depth can be read and modified using <a class="reference internal" href="../library/sys.html#py:function:sys.getrecursionlimit"><code class="xref py function docutils literal">sys.getrecursionlimit()</code></a> and
+<a class="reference internal" href="../library/sys.html#py:function:sys.setrecursionlimit"><code class="xref py function docutils literal">sys.setrecursionlimit()</code></a>. The default value is 1000, and a rough maximum
 value for a given platform can be found by running a new script,
 :file:`Misc/find_recursionlimit.py`.</p>
 <h2 id="porting-to-2-0">Porting to 2.0</h2>
@@ -868,7 +860,7 @@ break.</p>
 <p>The change which will probably break the most code is tightening up the
 arguments accepted by some methods.  Some methods would take multiple arguments
 and treat them as a tuple, particularly various list methods such as
-<a class="reference internal" href="../library/stdtypes.html#py:method:list.append"><code class="xref py method docutils literal">append</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:method:list.insert"><code class="xref py method docutils literal">insert</code></a>.
+<a class="reference internal" href="../library/stdtypes.html#py:method:list.append"><code class="xref py method docutils literal">append()</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:method:list.insert"><code class="xref py method docutils literal">insert()</code></a>.
 In earlier versions of Python, if <code>L</code> is
 a list, <code>L.append( 1,2 )</code> appends the tuple <code>(1,2)</code> to the list.  In Python
 2.0 this causes a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception to be raised, with the message:
@@ -876,7 +868,7 @@ a list, <code>L.append( 1,2 )</code> appends the tuple <code>(1,2)</code> to the
 extra set of parentheses to pass both values as a tuple:  <code>L.append( (1,2) )</code>.</p>
 <p>The earlier versions of these methods were more forgiving because they used an
 old function in Python’s C interface to parse their arguments; 2.0 modernizes
-them to use <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>, the current argument parsing function,
+them to use <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>, the current argument parsing function,
 which provides more helpful error messages and treats multi-argument calls as
 errors.  If you absolutely must use 2.0 but can’t fix your code, you can edit
 :file:`Objects/listobject.c` and define the preprocessor symbol
@@ -901,7 +893,7 @@ message was just the missing attribute name <code>eggs</code>, and code written 
 advantage of this fact will break in 2.0.</p>
 <p>Some work has been done to make integers and long integers a bit more
 interchangeable.  In 1.5.2, large-file support was added for Solaris, to allow
-reading files larger than 2 GiB; this made the <code class="xref py method docutils literal">tell</code> method of file
+reading files larger than 2 GiB; this made the <code class="xref py method docutils literal">tell()</code> method of file
 objects return a long integer instead of a regular integer.  Some code would
 subtract two file offsets and attempt to use the result to multiply a sequence
 or slice a string, but this raised a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.  In 2.0, long integers
@@ -909,20 +901,20 @@ can be used to multiply or slice a sequence, and it’ll behave as you’d
 intuitively expect it to; <code>3L * 'abc'</code> produces ‘abcabcabc’, and
 <code>(0,1,2,3)[2L:4L]</code> produces (2,3). Long integers can also be used in various
 contexts where previously only integers were accepted, such as in the
-<code class="xref py method docutils literal">seek</code> method of file objects, and in the formats supported by the <code>%</code>
+<code class="xref py method docutils literal">seek()</code> method of file objects, and in the formats supported by the <code>%</code>
 operator (<code>%d</code>, <code>%i</code>, <code>%x</code>, etc.).  For example, <code>"%d" % 2L**64</code> will
 produce the string <code>18446744073709551616</code>.</p>
-<p>The subtlest long integer change of all is that the <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> of a long
-integer no longer has a trailing ‘L’ character, though <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> still
+<p>The subtlest long integer change of all is that the <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> of a long
+integer no longer has a trailing ‘L’ character, though <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> still
 includes it.  The ‘L’ annoyed many people who wanted to print long integers that
 looked just like regular integers, since they had to go out of their way to chop
 off the character.  This is no longer a problem in 2.0, but code which does
 <code>str(longval)[:-1]</code> and assumes the ‘L’ is there, will now lose the final
 digit.</p>
-<p>Taking the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> of a float now uses a different formatting precision
-than <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a>.  <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> uses <code>%.17g</code> format string for C’s
-<code class="xref py function docutils literal">sprintf</code>, while <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> uses <code>%.12g</code> as before.  The effect is that
-<a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> may occasionally show more decimal places than  <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a>, for
+<p>Taking the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> of a float now uses a different formatting precision
+than <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a>.  <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> uses <code>%.17g</code> format string for C’s
+<code class="xref py function docutils literal">sprintf()</code>, while <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> uses <code>%.12g</code> as before.  The effect is that
+<a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> may occasionally show more decimal places than  <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a>, for
 certain numbers.  For example, the number 8.1 can’t be represented exactly in
 binary, so <code>repr(8.1)</code> is <code>'8.0999999999999996'</code>, while str(8.1) is
 <code>'8.1'</code>.</p>
@@ -943,7 +935,7 @@ due to how Windows DLLs work, so Python will raise an exception and the import
 will fail.</p>
 <p>Users of Jim Fulton’s ExtensionClass module will be pleased to find out that
 hooks have been added so that ExtensionClasses are now supported by
-<a class="reference internal" href="../library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> and <a class="reference internal" href="../library/functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a>. This means you no longer have to
+<a class="reference internal" href="../library/functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance()</code></a> and <a class="reference internal" href="../library/functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass()</code></a>. This means you no longer have to
 remember to write code such as <code>if type(obj) == myExtensionClass</code>, but can use
 the more natural <code>if isinstance(obj, myExtensionClass)</code>.</p>
 <p>The :file:`Python/importdl.c` file, which was a mass of #ifdefs to support
@@ -955,7 +947,7 @@ directory that held various portability hacks; they’ve been merged into a sing
 file, :file:`Include/pyport.h`.</p>
 <p>Vladimir Marangozov’s long-awaited malloc restructuring was completed, to make
 it easy to have the Python interpreter use a custom allocator instead of C’s
-standard <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>.  For documentation, read the comments in
+standard <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>.  For documentation, read the comments in
 :file:`Include/pymem.h` and :file:`Include/objimpl.h`.  For the lengthy
 discussions during which the interface was hammered out, see the web archives of
 the ‘patches’ and ‘python-dev’ lists at python.org.</p>
@@ -978,14 +970,14 @@ size of literal lists and dictionaries in Python source; occasionally people who
 are generating Python code would run into this limit.  A patch by Charles G.
 Waldman raises the limit from <code>2**16</code> to <code>2**32</code>.</p>
 <p>Three new convenience functions intended for adding constants to a module’s
-dictionary at module initialization time were added: <a class="reference internal" href="../c-api/module.html#c:function:PyModule_AddObject"><code class="xref c function docutils literal">PyModule_AddObject</code></a>,
-<a class="reference internal" href="../c-api/module.html#c:function:PyModule_AddIntConstant"><code class="xref c function docutils literal">PyModule_AddIntConstant</code></a>, and <a class="reference internal" href="../c-api/module.html#c:function:PyModule_AddStringConstant"><code class="xref c function docutils literal">PyModule_AddStringConstant</code></a>.  Each
+dictionary at module initialization time were added: <a class="reference internal" href="../c-api/module.html#c:function:PyModule_AddObject"><code class="xref c function docutils literal">PyModule_AddObject()</code></a>,
+<a class="reference internal" href="../c-api/module.html#c:function:PyModule_AddIntConstant"><code class="xref c function docutils literal">PyModule_AddIntConstant()</code></a>, and <a class="reference internal" href="../c-api/module.html#c:function:PyModule_AddStringConstant"><code class="xref c function docutils literal">PyModule_AddStringConstant()</code></a>.  Each
 of these functions takes a module object, a null-terminated C string containing
 the name to be added, and a third argument for the value to be assigned to the
 name.  This third argument is, respectively, a Python object, a C long, or a C
 string.</p>
-<p>A wrapper API was added for Unix-style signal handlers. <a class="reference internal" href="../c-api/sys.html#c:function:PyOS_getsig"><code class="xref c function docutils literal">PyOS_getsig</code></a> gets
-a signal handler and <a class="reference internal" href="../c-api/sys.html#c:function:PyOS_setsig"><code class="xref c function docutils literal">PyOS_setsig</code></a> will set a new handler.</p>
+<p>A wrapper API was added for Unix-style signal handlers. <a class="reference internal" href="../c-api/sys.html#c:function:PyOS_getsig"><code class="xref c function docutils literal">PyOS_getsig()</code></a> gets
+a signal handler and <a class="reference internal" href="../c-api/sys.html#c:function:PyOS_setsig"><code class="xref c function docutils literal">PyOS_setsig()</code></a> will set a new handler.</p>
 <h2 id="distutils-making-modules-easy-to-install">Distutils: Making Modules Easy to Install</h2>
 <p>Before Python 2.0, installing modules was a tedious affair – there was no way
 to figure out automatically where Python is installed, or what compiler options
@@ -1059,9 +1051,9 @@ documentation.</p>
 <p>SAX defines an event-driven interface for parsing XML.  To use SAX, you must
 write a SAX handler class.  Handler classes inherit from various classes
 provided by SAX, and override various methods that will then be called by the
-XML parser.  For example, the <a class="reference internal" href="../library/xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.startElement"><code class="xref py method docutils literal">startElement</code></a> and <a class="reference internal" href="../library/xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.endElement"><code class="xref py method docutils literal">endElement</code></a>
+XML parser.  For example, the <a class="reference internal" href="../library/xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.startElement"><code class="xref py method docutils literal">startElement()</code></a> and <a class="reference internal" href="../library/xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.endElement"><code class="xref py method docutils literal">endElement()</code></a>
 methods are called for every starting and end tag encountered by the parser, the
-<a class="reference internal" href="../library/xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.characters"><code class="xref py method docutils literal">characters</code></a> method is called for every chunk of character data, and so
+<a class="reference internal" href="../library/xml.sax.handler.html#py:method:xml.sax.handler.ContentHandler.characters"><code class="xref py method docutils literal">characters()</code></a> method is called for every chunk of character data, and so
 forth.</p>
 <p>The advantage of the event-driven approach is that the whole document doesn’t
 have to be resident in memory at any one time, which matters if you are
@@ -1081,17 +1073,14 @@ using it:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">endElement</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">name</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-other hl-print hl-python">print</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">End of element:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create a parser object
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create a parser object</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sax</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">make_parser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Tell it what handler to use
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Tell it what handler to use</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">handler</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">SimpleHandler</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setContentHandler</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">handler</span></span> <span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Parse a file!
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Parse a file!</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">parse</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hamlet.xml<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>For more information, consult the Python documentation, or the XML HOWTO at
 https://pyxml.sourceforge.net/topics/howto/xml-howto.html.</p>
@@ -1110,7 +1099,7 @@ convert it to XML, which can be a more flexible way of producing XML output than
 simply writing <code>&lt;tag1&gt;</code>…<code>&lt;/tag1&gt;</code> to a file.</p>
 <p>The DOM implementation included with Python lives in the <a class="reference internal" href="../library/xml.dom.minidom.html#py:module:xml.dom.minidom" title="xml.dom.minidom: Minimal Document Object Model (DOM) implementation."><code class="xref py module docutils literal">xml.dom.minidom</code></a>
 module.  It’s a lightweight implementation of the Level 1 DOM with support for
-XML namespaces.  The  <code class="xref py function docutils literal">parse</code> and <code class="xref py function docutils literal">parseString</code> convenience
+XML namespaces.  The  <code class="xref py function docutils literal">parse()</code> and <code class="xref py function docutils literal">parseString()</code> convenience
 functions are provided for generating a DOM tree:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">xml</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">dom</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">minidom</span></span></span>
@@ -1118,7 +1107,7 @@ functions are provided for generating a DOM tree:</p>
 <p><code>doc</code> is a <code class="xref py class docutils literal">Document</code> instance.  <code class="xref py class docutils literal">Document</code>, like all the other
 DOM classes such as <code class="xref py class docutils literal">Element</code> and <a href="#" class="broken-link"><code class="xref py class docutils literal">Text</code></a>, is a subclass of the
 <code class="xref py class docutils literal">Node</code> base class.  All the nodes in a DOM tree therefore support certain
-common methods, such as <code class="xref py method docutils literal">toxml</code> which returns a string containing the XML
+common methods, such as <code class="xref py method docutils literal">toxml()</code> which returns a string containing the XML
 representation of the node and its children.  Each class also has special
 methods of its own; for example, <code class="xref py class docutils literal">Element</code> and <code class="xref py class docutils literal">Document</code>
 instances have a method to find all child elements with a given tag name.
@@ -1136,18 +1125,14 @@ its children can be easily modified by deleting, adding, or removing nodes:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">doc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">documentElement</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Remove the first child
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Remove the first child</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">removeChild</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">childNodes</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Move the new first child to the end
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Move the new first child to the end</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">appendChild</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">childNodes</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Insert the new first child (originally,
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> the third child) before the 20th child.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Insert the new first child (originally,</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> the third child) before the 20th child.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">insertBefore</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">childNodes</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">childNodes</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">20</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Again, I will refer you to the Python documentation for a complete listing of
 the different <code class="xref py class docutils literal">Node</code> classes and their various methods.</p>
@@ -1215,7 +1200,7 @@ module.</p>
 <li><p><a class="reference internal" href="../library/atexit.html#py:module:atexit" title="atexit: Register and execute cleanup functions."><code class="xref py module docutils literal">atexit</code></a>:  For registering functions to be called before the Python
 interpreter exits. Code that currently sets <code>sys.exitfunc</code> directly should be
 changed to  use the <a class="reference internal" href="../library/atexit.html#py:module:atexit" title="atexit: Register and execute cleanup functions."><code class="xref py module docutils literal">atexit</code></a> module instead, importing <a class="reference internal" href="../library/atexit.html#py:module:atexit" title="atexit: Register and execute cleanup functions."><code class="xref py module docutils literal">atexit</code></a> and
-calling <a class="reference internal" href="../library/atexit.html#py:function:atexit.register"><code class="xref py function docutils literal">atexit.register</code></a> with  the function to be called on exit.
+calling <a class="reference internal" href="../library/atexit.html#py:function:atexit.register"><code class="xref py function docutils literal">atexit.register()</code></a> with  the function to be called on exit.
 (Contributed by Skip Montanaro.)</p>
 </li>
 <li><p><a class="reference internal" href="../library/codecs.html#py:module:codecs" title="codecs: Encode and decode data and streams."><code class="xref py module docutils literal">codecs</code></a>, <code class="xref py module docutils literal">encodings</code>, <a class="reference internal" href="../library/unicodedata.html#py:module:unicodedata" title="unicodedata: Access the Unicode Database."><code class="xref py module docutils literal">unicodedata</code></a>:  Added as part of the new

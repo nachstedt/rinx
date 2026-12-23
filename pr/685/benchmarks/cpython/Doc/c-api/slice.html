@@ -364,7 +364,7 @@ before.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PySlice_GetIndicesEx"><code class="sig-name">int PySlice_GetIndicesEx(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step, Py_ssize_t *slicelength)</code></dt>
-  <dd><p>Usable replacement for <a class="reference internal" href="slice.html#c:function:PySlice_GetIndices"><code class="xref c function docutils literal">PySlice_GetIndices</code></a>.  Retrieve the start,
+  <dd><p>Usable replacement for <a class="reference internal" href="slice.html#c:function:PySlice_GetIndices"><code class="xref c function docutils literal">PySlice_GetIndices()</code></a>.  Retrieve the start,
 stop, and step indices from the slice object <em>slice</em> assuming a sequence of
 length <em>length</em>, and store the length of the slice in <em>slicelength</em>.  Out
 of bounds indices are clipped in a manner consistent with the handling of
@@ -374,17 +374,15 @@ normal slices.</p>
   <p class="admonition-title">Note</p>
 <p>This function is considered not safe for resizable sequences.
 Its invocation should be replaced by a combination of
-<a class="reference internal" href="slice.html#c:function:PySlice_Unpack"><code class="xref c function docutils literal">PySlice_Unpack</code></a> and <a class="reference internal" href="slice.html#c:function:PySlice_AdjustIndices"><code class="xref c function docutils literal">PySlice_AdjustIndices</code></a> where</p>
+<a class="reference internal" href="slice.html#c:function:PySlice_Unpack"><code class="xref c function docutils literal">PySlice_Unpack()</code></a> and <a class="reference internal" href="slice.html#c:function:PySlice_AdjustIndices"><code class="xref c function docutils literal">PySlice_AdjustIndices()</code></a> where</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PySlice_GetIndicesEx</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">slice<span class="hl-punctuation hl-separator hl-c">,</span> length<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>start<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>stop<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>step<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>slicelength</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span> <span class="hl-keyword hl-operator hl-comparison hl-c">&lt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> return error
-</span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> return error</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></pre></div>
 <p>is replaced by</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PySlice_Unpack</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">slice<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>start<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>stop<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>step</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span> <span class="hl-keyword hl-operator hl-comparison hl-c">&lt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> return error
-</span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> return error</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span>
 <span class="hl-source hl-c">slicelength <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PySlice_AdjustIndices</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">length<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>start<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>stop<span class="hl-punctuation hl-separator hl-c">,</span> step</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 </div>
@@ -397,15 +395,15 @@ before.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6.1:</span></p>
 <p>If <code>Py_LIMITED_API</code> is not set or set to the value between <code>0x03050400</code>
 and <code>0x03060000</code> (not including) or <code>0x03060100</code> or higher
-<code class="xref c function docutils literal">PySlice_GetIndicesEx</code> is implemented as a macro using
-<code class="xref c function docutils literal">PySlice_Unpack</code> and <code class="xref c function docutils literal">PySlice_AdjustIndices</code>.
+<code class="xref c function docutils literal">PySlice_GetIndicesEx()</code> is implemented as a macro using
+<code class="xref c function docutils literal">PySlice_Unpack()</code> and <code class="xref c function docutils literal">PySlice_AdjustIndices()</code>.
 Arguments <em>start</em>, <em>stop</em> and <em>step</em> are evaluated more than once.</p>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.6.1:</span></p>
 <p>If <code>Py_LIMITED_API</code> is set to the value less than <code>0x03050400</code> or
 between <code>0x03060000</code> and <code>0x03060100</code> (not including)
-<code class="xref c function docutils literal">PySlice_GetIndicesEx</code> is a deprecated function.</p>
+<code class="xref c function docutils literal">PySlice_GetIndicesEx()</code> is a deprecated function.</p>
 </div>
 </dd>
 </dl>

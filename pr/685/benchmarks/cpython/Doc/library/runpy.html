@@ -398,7 +398,7 @@ returned.</p>
 the module’s globals dictionary before the code is executed.
 <em>init_globals</em> will not be modified. If any of the special global variables
 below are defined in <em>init_globals</em>, those definitions are
-overridden by <a class="reference internal" href="runpy.html#py:function:runpy.run_module"><code class="xref py function docutils literal">run_module</code></a>.</p>
+overridden by <a class="reference internal" href="runpy.html#py:function:runpy.run_module"><code class="xref py function docutils literal">run_module()</code></a>.</p>
 <p>The special global variables <code>__name__</code>, <code>__spec__</code>, <code>__file__</code>,
 <code>__cached__</code>, <code>__loader__</code> and <code>__package__</code> are set in the globals
 dictionary before the module code is executed. (Note that this is a
@@ -469,7 +469,7 @@ there is no such module at the specified location.</p>
 the module’s globals dictionary before the code is executed.
 <em>init_globals</em> will not be modified. If any of the special global variables
 below are defined in <em>init_globals</em>, those definitions are
-overridden by <a class="reference internal" href="runpy.html#py:function:runpy.run_path"><code class="xref py function docutils literal">run_path</code></a>.</p>
+overridden by <a class="reference internal" href="runpy.html#py:function:runpy.run_path"><code class="xref py function docutils literal">run_path()</code></a>.</p>
 <p>The special global variables <code>__name__</code>, <code>__spec__</code>, <code>__file__</code>,
 <code>__cached__</code>, <code>__loader__</code> and <code>__package__</code> are set in the globals
 dictionary before the module code is executed. (Note that this is a
@@ -492,7 +492,7 @@ with the value of <em>file_path</em> and <code>sys.modules[__name__]</code> is u
 with a temporary module object for the module being executed. All
 modifications to items in <a class="reference internal" href="sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> are reverted before the function
 returns.</p>
-<p>Note that, unlike <a class="reference internal" href="runpy.html#py:function:runpy.run_module"><code class="xref py function docutils literal">run_module</code></a>, the alterations made to <a class="reference internal" href="sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a>
+<p>Note that, unlike <a class="reference internal" href="runpy.html#py:function:runpy.run_module"><code class="xref py function docutils literal">run_module()</code></a>, the alterations made to <a class="reference internal" href="sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a>
 are not optional in this function as these adjustments are essential to
 allowing the execution of <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> entries. As the thread-safety
 limitations still apply, use of this function in threaded code should be
@@ -533,7 +533,7 @@ than being executed directly.</p>
 </dd>
 </dl>
 <p><a href="../using/cmdline.html#using-on-general">Command line and environment</a> - CPython command line details</p>
-<p>The <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module</code></a> function</p>
+<p>The <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module()</code></a> function</p>
 </div>
 
       

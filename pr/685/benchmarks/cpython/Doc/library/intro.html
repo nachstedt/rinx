@@ -383,7 +383,7 @@ networking, signals, or other forms of inter-process communication (IPC), is
 either not available or may not work as on other Unix-like systems. File I/O,
 file system, and Unix permission-related functions are restricted, too.
 Emscripten does not permit blocking I/O. Other blocking operations like
-<a class="reference internal" href="time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep</code></a> block the browser event loop.</p>
+<a class="reference internal" href="time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep()</code></a> block the browser event loop.</p>
 <p>The properties and behavior of Python on WebAssembly platforms depend on the
 <a href="https://emscripten.org/">Emscripten</a>-SDK or <a href="https://wasi.dev/">WASI</a>-SDK version, WASM runtimes (browser, NodeJS,
 <a href="https://wasmtime.dev/">wasmtime</a>), and Python build time flags. WebAssembly, Emscripten, and WASI
@@ -396,9 +396,9 @@ DOM APIs as well as limited networking capabilities with JavaScript’s
 <code>XMLHttpRequest</code> and <code>Fetch</code> APIs.</p>
 <ul>
 <li><p>Process-related APIs are not available or always fail with an error. That
-includes APIs that spawn new processes (<a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">fork</code></a>,
-<a class="reference internal" href="os.html#py:function:os.execve"><code class="xref py function docutils literal">execve</code></a>), wait for processes (<a class="reference internal" href="os.html#py:function:os.waitpid"><code class="xref py function docutils literal">waitpid</code></a>), send signals
-(<a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">kill</code></a>), or otherwise interact with processes. The
+includes APIs that spawn new processes (<a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">fork()</code></a>,
+<a class="reference internal" href="os.html#py:function:os.execve"><code class="xref py function docutils literal">execve()</code></a>), wait for processes (<a class="reference internal" href="os.html#py:function:os.waitpid"><code class="xref py function docutils literal">waitpid()</code></a>), send signals
+(<a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">kill()</code></a>), or otherwise interact with processes. The
 <a class="reference internal" href="subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a> is importable but does not work.</p>
 </li>
 <li><p>The <a class="reference internal" href="socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> module is available, but is limited and behaves

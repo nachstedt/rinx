@@ -1129,6 +1129,9 @@ flattened.</p>
 <li><p>Options that select nothing are reported, as is <code>:code:</code> beside
 <code>:literal:</code>.</p>
 </li>
+<li><p><code>:number-lines:</code> must be positive; zero or a negative number is
+reported.</p>
+</li>
 <li><p>Includes nest at most 16 deep, and files included repeatedly add up to
 at most 16 MiB.</p>
 </li>
@@ -1225,8 +1228,9 @@ labelled equations are numbered, per document.</p>
 <li><p>Under <code>:nowrap:</code>, environments such as <code>align</code> restart their
 count in every directive.</p>
 </li>
-<li><p>An equation whose label has no ASCII letter or digit keeps the
-label in its <code>id</code>; Sphinx gives all of them the id <code>equation</code>.</p>
+<li><p>An equation whose <code>id</code> another equation of the page has (<code>a_b</code>
+and <code>a b</code>), or whose label leaves nothing for one, is numbered
+<code>equation-0</code>, <code>equation-1</code>, …; Sphinx writes one <code>id</code> twice.</p>
 </li>
 </ul>
 </td>

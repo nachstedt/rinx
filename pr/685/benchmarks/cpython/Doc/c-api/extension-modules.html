@@ -238,7 +238,7 @@ One suitable tool is Setuptools, whose documentation can be found at
 https://setuptools.pypa.io/en/latest/setuptools.html.</p>
 </div>
 <p>Normally, the initialization function returns a module definition initialized
-using <a class="reference internal" href="extension-modules.html#c:function:PyModuleDef_Init"><code class="xref c function docutils literal">PyModuleDef_Init</code></a>.
+using <a class="reference internal" href="extension-modules.html#c:function:PyModuleDef_Init"><code class="xref c function docutils literal">PyModuleDef_Init()</code></a>.
 This allows splitting the creation process into several phases:</p>
 <ul>
 <li><p>Before any substantial code is executed, Python can determine which
@@ -246,12 +246,12 @@ capabilities the module supports, and it can adjust the environment or
 refuse loading an incompatible extension.</p>
 </li>
 <li><p>By default, Python itself creates the module object – that is, it does
-the equivalent of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">object.__new__</code></a> for classes.
+the equivalent of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">object.__new__()</code></a> for classes.
 It also sets initial attributes like <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__package__"><code class="xref py attribute docutils literal">__package__</code></a> and
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__loader__"><code class="xref py attribute docutils literal">__loader__</code></a>.</p>
 </li>
 <li><p>Afterwards, the module object is initialized using extension-specific
-code – the equivalent of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> on classes.</p>
+code – the equivalent of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a> on classes.</p>
 </li>
 </ul>
 <p>This is called <em>multi-phase initialization</em> to distinguish it from the legacy
@@ -273,7 +273,7 @@ This mirrors the behavior of pure-Python modules.</p>
 <p>Additional module instances may be created in
 <a href="init.html#sub-interpreter-support">sub-interpreters</a>
 or after Python runtime reinitialization
-(<a class="reference internal" href="init.html#c:function:Py_Finalize"><code class="xref c function docutils literal">Py_Finalize</code></a> and <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>).
+(<a class="reference internal" href="init.html#c:function:Py_Finalize"><code class="xref c function docutils literal">Py_Finalize()</code></a> and <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>).
 In these cases, sharing Python objects between module instances would likely
 cause crashes or undefined behavior.</p>
 <p>To avoid such issues, each instance of an extension module should
@@ -384,8 +384,8 @@ are encouraged to use multi-phase initialization instead.</p>
 <p>In single-phase initialization, the
 <a href="extension-modules.html#extension-export-hook">initialization function</a> (<code>PyInit_modulename</code>)
 should create, populate and return a module object.
-This is typically done using <a class="reference internal" href="module.html#c:function:PyModule_Create"><code class="xref c function docutils literal">PyModule_Create</code></a> and functions like
-<a class="reference internal" href="module.html#c:function:PyModule_AddObjectRef"><code class="xref c function docutils literal">PyModule_AddObjectRef</code></a>.</p>
+This is typically done using <a class="reference internal" href="module.html#c:function:PyModule_Create"><code class="xref c function docutils literal">PyModule_Create()</code></a> and functions like
+<a class="reference internal" href="module.html#c:function:PyModule_AddObjectRef"><code class="xref c function docutils literal">PyModule_AddObjectRef()</code></a>.</p>
 <p>Single-phase initialization differs from the <a href="extension-modules.html#multi-phase-initialization">default</a>
 in the following ways:</p>
 <ul>
@@ -428,7 +428,7 @@ object as soon as possible, before any other module objects can be created.</p>
 <li><p>Non-ASCII module names (<code>PyInitU_modulename</code>) are not supported.</p>
 </li>
 <li><p>Single-phase modules support module lookup functions like
-<a class="reference internal" href="module.html#c:function:PyState_FindModule"><code class="xref c function docutils literal">PyState_FindModule</code></a>.</p>
+<a class="reference internal" href="module.html#c:function:PyState_FindModule"><code class="xref c function docutils literal">PyState_FindModule()</code></a>.</p>
 </li>
 </ul>
 

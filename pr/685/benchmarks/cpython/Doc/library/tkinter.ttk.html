@@ -587,7 +587,7 @@ scrollbar.</p>
 <p>When the view in the widget’s window change, the widget
 will generate a Tcl command based on the scrollcommand.</p>
 <p>Usually this option consists of the method
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Scrollbar.set</code></a> of some scrollbar. This will cause
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Scrollbar.set()</code></a> of some scrollbar. This will cause
 the scrollbar to be updated whenever the view in the
 window changes.</p>
 </td>
@@ -645,7 +645,7 @@ used for mnemonic activation.</p>
 <td><p>Specifies an image to display. This is a list of 1 or more
 elements. The first element is the default image name. The
 rest of the list if a sequence of statespec/value pairs as
-defined by <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.map"><code class="xref py method docutils literal">Style.map</code></a>, specifying different images
+defined by <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.map"><code class="xref py method docutils literal">Style.map()</code></a>, specifying different images
 to use when the widget is in a particular state or a
 combination of states. All images in the list should have
 the same size.</p>
@@ -702,7 +702,7 @@ unspecified, the natural width of the text label is used.</p>
 </td>
 <td><p>May be set to “normal” or “disabled” to control the “disabled”
 state bit. This is a write-only option: setting it changes the
-widget state, but the <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state</code></a> method does not
+widget state, but the <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state()</code></a> method does not
 affect this option.</p>
 </td>
 </tr>
@@ -789,7 +789,7 @@ window</p>
 an exclamation point indicating that the bit is off.</p>
 <h3 id="ttk-widget">ttk.Widget</h3>
 <p>Besides the methods described below, the <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Widget</code></a> supports the
-methods <a href="#" class="broken-link"><code class="xref py method docutils literal">tkinter.Widget.cget</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">tkinter.Widget.configure</code></a>.</p>
+methods <a href="#" class="broken-link"><code class="xref py method docutils literal">tkinter.Widget.cget()</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">tkinter.Widget.configure()</code></a>.</p>
 <dl class="py class">
   <dt id="py:class:tkinter.ttk.Widget"><em class="property">class</em> <code class="sig-name">Widget</code></dt>
   <dd><dl class="py method">
@@ -821,12 +821,12 @@ the currently enabled state flags.</p>
 <h2 id="combobox">Combobox</h2>
 <p>The <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Combobox</code></a> widget combines a text field with a pop-down list of
 values. This widget is a subclass of <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>.</p>
-<p>Besides the methods inherited from <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Widget"><code class="xref py class docutils literal">Widget</code></a>: <a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.cget</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.instate"><code class="xref py method docutils literal">Widget.instate</code></a>
-and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state</code></a>, and the following inherited from <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>:
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.bbox</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.delete</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.icursor</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.index</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.insert</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.selection</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.xview</code></a>, it has some other methods, described at
+<p>Besides the methods inherited from <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Widget"><code class="xref py class docutils literal">Widget</code></a>: <a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.cget()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.configure()</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify()</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.instate"><code class="xref py method docutils literal">Widget.instate()</code></a>
+and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state()</code></a>, and the following inherited from <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>:
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.bbox()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.delete()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.icursor()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.index()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.insert()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.selection()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.xview()</code></a>, it has some other methods, described at
 <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Combobox</code></a>.</p>
 <h3 id="options">Options</h3>
 <p>This widget accepts the following specific options:</p>
@@ -939,11 +939,11 @@ position <em>newindex</em>. Otherwise, returns the index of the current value or
 <p>The <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Spinbox</code></a> widget is a <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Entry</code></a> enhanced with increment
 and decrement arrows.  It can be used for numbers or lists of string values.
 This widget is a subclass of <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>.</p>
-<p>Besides the methods inherited from <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Widget"><code class="xref py class docutils literal">Widget</code></a>: <a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.cget</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.instate"><code class="xref py method docutils literal">Widget.instate</code></a>
-and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state</code></a>, and the following inherited from <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>:
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.bbox</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.delete</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.icursor</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.index</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.insert</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.xview</code></a>,
+<p>Besides the methods inherited from <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Widget"><code class="xref py class docutils literal">Widget</code></a>: <a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.cget()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.configure()</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify()</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.instate"><code class="xref py method docutils literal">Widget.instate()</code></a>
+and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state()</code></a>, and the following inherited from <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>:
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.bbox()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.delete()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.icursor()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.index()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.insert()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.xview()</code></a>,
 it has some other methods, described at <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Spinbox</code></a>.</p>
 <h3 id="options-1">Options</h3>
 <p>This widget accepts the following specific options:</p>
@@ -1121,7 +1121,7 @@ shown.</p>
 area. Value is a string containing zero or more of the
 characters “n”, “s”, “e” or “w”. Each letter refers to a
 side (north, south, east or west) that the child window will
-stick to, as per the <a href="#" class="broken-link"><code class="xref py method docutils literal">grid</code></a> geometry manager.</p>
+stick to, as per the <a href="#" class="broken-link"><code class="xref py method docutils literal">grid()</code></a> geometry manager.</p>
 </td>
 </tr>
 <tr>
@@ -1158,7 +1158,7 @@ the case both options text and image are present. See
 </td>
 <td><p>Specifies the index (0-based) of a character to underline in
 the text string. The underlined character is used for
-mnemonic activation if <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.enable_traversal"><code class="xref py method docutils literal">Notebook.enable_traversal</code></a> is
+mnemonic activation if <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.enable_traversal"><code class="xref py method docutils literal">Notebook.enable_traversal()</code></a> is
 called.</p>
 </td>
 </tr>
@@ -1177,7 +1177,7 @@ of the following forms:</p>
 <li><p>The literal string “current”, which identifies the currently selected tab</p>
 </li>
 <li><p>The literal string “end”, which returns the number of tabs (only valid for
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.index"><code class="xref py method docutils literal">Notebook.index</code></a>)</p>
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.index"><code class="xref py method docutils literal">Notebook.index()</code></a>)</p>
 </li>
 </ul>
 <h3 id="virtual-events-2">Virtual Events</h3>
@@ -1205,7 +1205,7 @@ associated window.</p>
   <dd><p>Hides the tab specified by <em>tab_id</em>.</p>
 <p>The tab will not be displayed, but the associated window remains
 managed by the notebook and its configuration remembered. Hidden tabs
-may be restored with the <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.add"><code class="xref py method docutils literal">add</code></a> command.</p>
+may be restored with the <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.add"><code class="xref py method docutils literal">add()</code></a> command.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1354,7 +1354,7 @@ by the current theme to provide additional animation effects.</p>
   <dd><dl class="py method">
   <dt id="py:method:tkinter.ttk.Progressbar.start"><code class="sig-name">start(interval=None)</code></dt>
   <dd><p>Begin autoincrement mode: schedules a recurring timer event that calls
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Progressbar.step"><code class="xref py method docutils literal">Progressbar.step</code></a> every <em>interval</em> milliseconds. If omitted,
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Progressbar.step"><code class="xref py method docutils literal">Progressbar.step()</code></a> every <em>interval</em> milliseconds. If omitted,
 <em>interval</em> defaults to 50 milliseconds.</p>
 </dd>
 </dl>
@@ -1367,7 +1367,7 @@ by the current theme to provide additional animation effects.</p>
 <dl class="py method">
   <dt id="py:method:tkinter.ttk.Progressbar.stop"><code class="sig-name">stop()</code></dt>
   <dd><p>Stop autoincrement mode: cancels any recurring timer event initiated by
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Progressbar.start"><code class="xref py method docutils literal">Progressbar.start</code></a> for this progress bar.</p>
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Progressbar.start"><code class="xref py method docutils literal">Progressbar.start()</code></a> for this progress bar.</p>
 </dd>
 </dl>
 </dd>
@@ -1439,7 +1439,7 @@ top level of the hierarchy.</p>
 with individual items and control the appearance of the item.</p>
 <p>The Treeview widget supports horizontal and vertical scrolling, according to
 the options described in <a href="#scrollable-widget-options">Scrollable Widget Options</a> and the methods
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.xview"><code class="xref py method docutils literal">Treeview.xview</code></a> and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.yview"><code class="xref py method docutils literal">Treeview.yview</code></a>.</p>
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.xview"><code class="xref py method docutils literal">Treeview.xview()</code></a> and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.yview"><code class="xref py method docutils literal">Treeview.yview()</code></a>.</p>
 <h3 id="options-5">Options</h3>
 <p>This widget accepts the following specific options:</p>
 <div class="directive-error">
@@ -1680,7 +1680,7 @@ open=False.</p>
 </tr>
 </tbody>
 </table>
-<p>The <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.focus"><code class="xref py method docutils literal">Treeview.focus</code></a> and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.selection"><code class="xref py method docutils literal">Treeview.selection</code></a> methods can be used
+<p>The <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.focus"><code class="xref py method docutils literal">Treeview.focus()</code></a> and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.selection"><code class="xref py method docutils literal">Treeview.selection()</code></a> methods can be used
 to determine the affected item or items.</p>
 <h3 id="ttk-treeview">ttk.Treeview</h3>
 <dl class="py class">
@@ -1914,7 +1914,7 @@ the first child of its parent.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:tkinter.ttk.Treeview.reattach"><code class="sig-name">reattach(item, parent, index)</code></dt>
-  <dd><p>An alias for <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.move"><code class="xref py method docutils literal">Treeview.move</code></a>.</p>
+  <dd><p>An alias for <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.move"><code class="xref py method docutils literal">Treeview.move()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -2022,7 +2022,7 @@ elements making up the widget and how they are arranged, along with dynamic
 and default settings for element options. By default the style name is the
 same as the widget’s class name, but it may be overridden by the widget’s style
 option. If you don’t know the class name of a widget, use the method
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Misc.winfo_class</code></a> (somewidget.winfo_class()).</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Misc.winfo_class()</code></a> (somewidget.winfo_class()).</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
@@ -2171,7 +2171,7 @@ base image’s width is used as a default.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">img1</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">pressed<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">img2</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">active<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">img3</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                     <span class="hl-variable hl-parameter hl-python">border</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">sticky</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">we<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If “from” is used as the value of <em>etype</em>,
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">element_create</code></a> will clone an existing
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">element_create()</code></a> will clone an existing
 element. <em>args</em> is expected to contain a themename, from which
 the element will be cloned, and optionally an element to clone from.
 If this element to clone from is not specified, an empty element will
@@ -2180,7 +2180,7 @@ be used. <em>kw</em> is discarded.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">style</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ttk</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Style</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">style</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">element_create</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">plain.background<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">from<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">default<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>If “vsapi” is used as the value of <em>etype</em>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">element_create</code></a>
+<p>If “vsapi” is used as the value of <em>etype</em>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">element_create()</code></a>
 will create a new element in the current theme whose visual appearance
 is drawn using the Microsoft Visual Styles API which is responsible
 for the themed styles on Windows XP and Vista.
@@ -2257,7 +2257,7 @@ See the comments for <em>width</em>.</p>
 <p>It is an error if <em>themename</em> already exists. If <em>parent</em> is specified,
 the new theme will inherit styles, elements and layouts from the parent
 theme. If <em>settings</em> are present they are expected to have the same
-syntax used for <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.theme_settings"><code class="xref py method docutils literal">theme_settings</code></a>.</p>
+syntax used for <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.theme_settings"><code class="xref py method docutils literal">theme_settings()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -2267,8 +2267,8 @@ syntax used for <a class="reference internal" href="tkinter.ttk.html#py:method:t
 <p>Each key in <em>settings</em> is a style and each value may contain the keys
 ‘configure’, ‘map’, ‘layout’ and ‘element create’ and they are expected
 to have the same format as specified by the methods
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.configure"><code class="xref py method docutils literal">Style.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.map"><code class="xref py method docutils literal">Style.map</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.layout"><code class="xref py method docutils literal">Style.layout</code></a> and
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">Style.element_create</code></a> respectively.</p>
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.configure"><code class="xref py method docutils literal">Style.configure()</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.map"><code class="xref py method docutils literal">Style.map()</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.layout"><code class="xref py method docutils literal">Style.layout()</code></a> and
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">Style.element_create()</code></a> respectively.</p>
 <p>As an example, let’s change the Combobox for the default theme a bit:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">tkinter</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">ttk</span></span></span>
@@ -2326,7 +2326,7 @@ entire cavity.</p>
 </dd>
 <dt><em>unit</em>: 0 or 1</dt>
 <dd><p>If set to 1, causes the element and all of its descendants to be treated as
-a single element for the purposes of <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a> et al. It’s
+a single element for the purposes of <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify()</code></a> et al. It’s
 used for things like scrollbar thumbs with grips.</p>
 </dd>
 <dt><em>children</em>: [sublayout… ]</dt>

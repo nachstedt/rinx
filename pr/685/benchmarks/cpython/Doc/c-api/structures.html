@@ -272,7 +272,7 @@ to a Python object can be cast to a :c:expr:`PyObject*`.</p>
   <dt id="c:member:PyObject.ob_refcnt"><code class="sig-name">Py_ssize_t ob_refcnt</code></dt>
   <dd><p>The object’s reference count, as returned by <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c macro docutils literal">Py_REFCNT</code></a>.
 Do not use this field directly; instead use functions and macros such as
-<code class="xref c macro docutils literal">Py_REFCNT</code>, <a class="reference internal" href="refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> and <a class="reference internal" href="refcounting.html#c:function:Py_DecRef"><code class="xref c function docutils literal">Py_DecRef</code></a>.</p>
+<code class="xref c macro docutils literal">Py_REFCNT</code>, <a class="reference internal" href="refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a> and <a class="reference internal" href="refcounting.html#c:function:Py_DecRef"><code class="xref c function docutils literal">Py_DecRef()</code></a>.</p>
 <p>The field type may be different from <code>Py_ssize_t</code>, depending on
 build configuration and platform.</p>
 </dd>
@@ -281,7 +281,7 @@ build configuration and platform.</p>
   <dt id="c:member:PyObject.ob_type"><code class="sig-name">PyTypeObject* ob_type</code></dt>
   <dd><p>The object’s type.
 Do not use this field directly; use <a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c macro docutils literal">Py_TYPE</code></a> and
-<a class="reference internal" href="structures.html#c:function:Py_SET_TYPE"><code class="xref c function docutils literal">Py_SET_TYPE</code></a> instead.</p>
+<a class="reference internal" href="structures.html#c:function:Py_SET_TYPE"><code class="xref c function docutils literal">Py_SET_TYPE()</code></a> instead.</p>
 </dd>
 </dl>
 </dd>
@@ -299,12 +299,12 @@ instead use macros such as <a class="reference internal" href="structures.html#c
   <dd><p>A size field, whose contents should be considered an object’s internal
 implementation detail.</p>
 <p>Do not use this field directly; use <a class="reference internal" href="structures.html#c:function:Py_SIZE"><code class="xref c macro docutils literal">Py_SIZE</code></a> instead.</p>
-<p>Object creation functions such as <a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c function docutils literal">PyObject_NewVar</code></a> will
+<p>Object creation functions such as <a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c function docutils literal">PyObject_NewVar()</code></a> will
 generally set this field to the requested size (number of items).
 After creation, arbitrary values can be stored in <code class="xref c member docutils literal">ob_size</code>
 using <a class="reference internal" href="structures.html#c:function:Py_SET_SIZE"><code class="xref c macro docutils literal">Py_SET_SIZE</code></a>.</p>
 <p>To get an object’s publicly exposed length, as returned by
-the Python function <a class="reference internal" href="../library/functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a>, use <a class="reference internal" href="object.html#c:function:PyObject_Length"><code class="xref c function docutils literal">PyObject_Length</code></a>
+the Python function <a class="reference internal" href="../library/functions.html#py:function:len"><code class="xref py function docutils literal">len()</code></a>, use <a class="reference internal" href="object.html#c:function:PyObject_Length"><code class="xref c function docutils literal">PyObject_Length()</code></a>
 instead.</p>
 </dd>
 </dl>
@@ -373,7 +373,7 @@ the same as <code>x is False</code> in Python.</p>
   <dt id="c:function:Py_TYPE"><code class="sig-name">PyTypeObject* Py_TYPE(PyObject *o)</code></dt>
   <dd><p>Get the type of the Python object <em>o</em>.</p>
 <p>The returned reference is <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed</span></a> from <em>o</em>.
-Do not release it with <a class="reference internal" href="refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> or similar.</p>
+Do not release it with <a class="reference internal" href="refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> or similar.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p><a class="reference internal" href="structures.html#c:function:Py_TYPE"><code class="xref c function docutils literal">Py_TYPE()</code></a> is changed to an inline static function.
@@ -396,7 +396,7 @@ Equivalent to: <code>Py_TYPE(o) == type</code>.</p>
 counting.</p>
 <p>This is a very low-level operation.
 Consider instead setting the Python attribute <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__class__"><code class="xref py attribute docutils literal">__class__</code></a>
-using <a class="reference internal" href="object.html#c:function:PyObject_SetAttrString"><code class="xref c function docutils literal">PyObject_SetAttrString</code></a> or similar.</p>
+using <a class="reference internal" href="object.html#c:function:PyObject_SetAttrString"><code class="xref c function docutils literal">PyObject_SetAttrString()</code></a> or similar.</p>
 <p>Note that assigning an incompatible type can lead to undefined behavior.</p>
 <p>If <em>type</em> is a <a href="typeobj.html#heap-types">heap type</a>, the caller must create a
 new reference to it.
@@ -554,7 +554,7 @@ convention.</p>
 The first one is the <em>self</em> object for methods; for module functions, it is
 the module object.  The second parameter (often called <em>args</em>) is a tuple
 object representing all arguments. This parameter is typically processed
-using <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> or <a class="reference internal" href="arg.html#c:function:PyArg_UnpackTuple"><code class="xref c function docutils literal">PyArg_UnpackTuple</code></a>.</p>
+using <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> or <a class="reference internal" href="arg.html#c:function:PyArg_UnpackTuple"><code class="xref c function docutils literal">PyArg_UnpackTuple()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c macro">
@@ -572,7 +572,7 @@ using <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple">
 The function expects three parameters: <em>self</em>, <em>args</em>, <em>kwargs</em> where
 <em>kwargs</em> is a dictionary of all the keyword arguments or possibly <code>NULL</code>
 if there are no keyword arguments.  The parameters are typically processed
-using <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a>.</p>
+using <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c macro">
@@ -643,7 +643,7 @@ parameter will be <code>NULL</code>.</p>
 <dl class="c macro">
   <dt id="c:macro:METH_O"><code class="sig-name">METH_O</code></dt>
   <dd><p>Methods with a single object argument can be listed with the <a class="reference internal" href="structures.html#c:macro:METH_O"><code class="xref c macro docutils literal">METH_O</code></a>
-flag, instead of invoking <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> with a <code>"O"</code> argument.
+flag, instead of invoking <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> with a <code>"O"</code> argument.
 They have the type <a class="reference internal" href="structures.html#c:type:PyCFunction"><code class="xref c type docutils literal">PyCFunction</code></a>, with the <em>self</em> parameter, and a
 :c:expr:`PyObject*` parameter representing the single argument.</p>
 </dd>
@@ -657,7 +657,7 @@ method.</p>
   <dd><span id="index-0"></span>
 <p>The method will be passed the type object as the first parameter rather
 than an instance of the type.  This is used to create <em>class methods</em>,
-similar to what is created when using the <a class="reference internal" href="../library/functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a> built-in
+similar to what is created when using the <a class="reference internal" href="../library/functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod()</code></a> built-in
 function.</p>
 </dd>
 </dl>
@@ -666,7 +666,7 @@ function.</p>
   <dd><span id="index-1"></span>
 <p>The method will be passed <code>NULL</code> as the first parameter rather than an
 instance of the type.  This is used to create <em>static methods</em>, similar to
-what is created when using the <a class="reference internal" href="../library/functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a> built-in function.</p>
+what is created when using the <a class="reference internal" href="../library/functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod()</code></a> built-in function.</p>
 </dd>
 </dl>
 <p>One other constant controls whether a method is loaded in place of another
@@ -677,7 +677,7 @@ definition with the same method name.</p>
 <em>METH_COEXIST</em>, the default is to skip repeated definitions.  Since slot
 wrappers are loaded before the method table, the existence of a
 <em>sq_contains</em> slot, for example, would generate a wrapped method named
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__contains__"><code class="xref py method docutils literal">__contains__</code></a> and preclude the loading of a corresponding
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__contains__"><code class="xref py method docutils literal">__contains__()</code></a> and preclude the loading of a corresponding
 PyCFunction with the same name.  With the flag defined, the PyCFunction
 will be loaded in place of the wrapper object and will co-exist with the
 slot.  This is helpful because calls to PyCFunctions are optimized more
@@ -698,7 +698,7 @@ or a subtype of it. This function always succeeds.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCMethod_CheckExact"><code class="sig-name">int PyCMethod_CheckExact(PyObject *op)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCMethod_Check"><code class="xref c function docutils literal">PyCMethod_Check</code></a>, but does not account for
+  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCMethod_Check"><code class="xref c function docutils literal">PyCMethod_Check()</code></a>, but does not account for
 subtypes.</p>
 </dd>
 </dl>
@@ -741,7 +741,7 @@ or a subtype of it. This function always succeeds.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCFunction_CheckExact"><code class="sig-name">int PyCFunction_CheckExact(PyObject *op)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_Check"><code class="xref c function docutils literal">PyCFunction_Check</code></a>, but does not account for
+  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_Check"><code class="xref c function docutils literal">PyCFunction_Check()</code></a>, but does not account for
 subtypes.</p>
 </dd>
 </dl>
@@ -767,7 +767,7 @@ exception set on failure.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCFunction_GET_FLAGS"><code class="sig-name">int PyCFunction_GET_FLAGS(PyObject *func)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetFlags"><code class="xref c function docutils literal">PyCFunction_GetFlags</code></a>, but without error
+  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetFlags"><code class="xref c function docutils literal">PyCFunction_GetFlags()</code></a>, but without error
 or type checking.</p>
 </dd>
 </dl>
@@ -783,7 +783,7 @@ exception set on failure.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCFunction_GET_FUNCTION"><code class="sig-name">int PyCFunction_GET_FUNCTION(PyObject *func)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetFunction"><code class="xref c function docutils literal">PyCFunction_GetFunction</code></a>, but without error
+  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetFunction"><code class="xref c function docutils literal">PyCFunction_GetFunction()</code></a>, but without error
 or type checking.</p>
 </dd>
 </dl>
@@ -801,7 +801,7 @@ on success, and <code>NULL</code> with an exception set on failure.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCFunction_GET_SELF"><code class="sig-name">PyObject *PyCFunction_GET_SELF(PyObject *func)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetSelf"><code class="xref c function docutils literal">PyCFunction_GetSelf</code></a>, but without error or
+  <dd><p>This is the same as <a class="reference internal" href="structures.html#c:function:PyCFunction_GetSelf"><code class="xref c function docutils literal">PyCFunction_GetSelf()</code></a>, but without error or
 type checking.</p>
 </dd>
 </dl>
@@ -850,7 +850,7 @@ Certain types, like <a class="reference internal" href="structures.html#c:macro:
 Only <a class="reference internal" href="structures.html#c:macro:Py_T_OBJECT_EX"><code class="xref c macro docutils literal">Py_T_OBJECT_EX</code></a> (and legacy <a class="reference internal" href="structures.html#c:macro:T_OBJECT"><code class="xref c macro docutils literal">T_OBJECT</code></a>) members can
 be deleted.</p>
 <a id="pymemberdef-offsets"></a>
-<p>For heap-allocated types (created using <a class="reference internal" href="type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec</code></a> or similar),
+<p>For heap-allocated types (created using <a class="reference internal" href="type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec()</code></a> or similar),
 <code>PyMemberDef</code> may contain a definition for the special member
 <code>"__vectorcalloffset__"</code>, corresponding to
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_vectorcall_offset"><code class="xref c member docutils literal">tp_vectorcall_offset</code></a> in type objects.
@@ -862,7 +862,7 @@ This member must be defined with <code>Py_T_PYSSIZET</code>, and either
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">     <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">offsetof</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">Spam_object<span class="hl-punctuation hl-separator hl-c">,</span> vectorcall</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-separator hl-c">,</span> Py_READONLY<span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span><span class="hl-punctuation hl-separator hl-c">,</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span><span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span>  <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> Sentinel <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>(You may need to <code>#include &lt;stddef.h&gt;</code> for <code class="xref c function docutils literal">offsetof</code>.)</p>
+<p>(You may need to <code>#include &lt;stddef.h&gt;</code> for <code class="xref c function docutils literal">offsetof()</code>.)</p>
 <p>The legacy offsets <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dictoffset"><code class="xref c member docutils literal">tp_dictoffset</code></a> and
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_weaklistoffset"><code class="xref c member docutils literal">tp_weaklistoffset</code></a> can be defined similarly using
 <code>"__dictoffset__"</code> and <code>"__weaklistoffset__"</code> members, but extensions
@@ -961,7 +961,7 @@ When it is set from Python, it will be converted back to the C type.
 If that is not possible, an exception such as <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> or
 <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
 <p>Unless marked (D), attributes defined this way cannot be deleted
-using e.g. :keyword:`del` or <a class="reference internal" href="../library/functions.html#py:function:delattr"><code class="xref py function docutils literal">delattr</code></a>.</p>
+using e.g. :keyword:`del` or <a class="reference internal" href="../library/functions.html#py:function:delattr"><code class="xref py function docutils literal">delattr()</code></a>.</p>
 <table>
 <thead>
 <tr>

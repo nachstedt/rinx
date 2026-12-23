@@ -273,13 +273,13 @@ Hello
 </div>
 <p>Many people use the interactive mode as a convenient yet highly programmable
 calculator.  When you want to end your interactive Python session,
-call the <a href="#" class="broken-link"><code class="xref py function docutils literal">exit</code></a> function or hold the :kbd:`Ctrl` key down
+call the <a href="#" class="broken-link"><code class="xref py function docutils literal">exit()</code></a> function or hold the :kbd:`Ctrl` key down
 while you enter a :kbd:`Z`, then hit the “:kbd:`Enter`” key to get
 back to your Windows command prompt.</p>
 <p>You may also find that you have a Start-menu entry such as :menuselection:`Start
 --&gt; Programs --&gt; Python 3.x --&gt; Python (command line)` that results in you
 seeing the <code>&gt;&gt;&gt;</code> prompt in a new window.  If so, the window will disappear
-after you call the <a href="#" class="broken-link"><code class="xref py function docutils literal">exit</code></a> function or enter the :kbd:`Ctrl-Z`
+after you call the <a href="#" class="broken-link"><code class="xref py function docutils literal">exit()</code></a> function or enter the :kbd:`Ctrl-Z`
 character; Windows is running a single “python”
 command in the window, and closes it when you terminate the interpreter.</p>
 <p>Now that we know the <code>py</code> command is recognized, you can give your
@@ -369,13 +369,10 @@ into Python! (This is the second key undocumented fact.)</p>
 with your extension module.</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-keyword hl-operator hl-variadic hl-c">...</span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_Initialize</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Initialize Python.
-</span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">initmyAppc</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Initialize (import) the helper class.
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_Initialize</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Initialize Python.</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">initmyAppc</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Initialize (import) the helper class.</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyRun_SimpleString</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>import myApp<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Import the shadow class.</span></span></pre></div>
 </div>
 </li>

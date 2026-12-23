@@ -587,9 +587,9 @@ time.  The return value is a <a class="reference internal" href="time.html#py:cl
 The return value is a string in the form: <code>"DD-Mmm-YYYY HH:MM:SS
 +HHMM"</code> (including double-quotes).  The <em>date_time</em> argument can
 be a number (int or float) representing seconds since epoch (as
-returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time.time</code></a>), a 9-tuple representing local time
+returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time.time()</code></a>), a 9-tuple representing local time
 an instance of <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">time.struct_time</code></a> (as returned by
-<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">time.localtime</code></a>), an aware instance of
+<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">time.localtime()</code></a>), an aware instance of
 <a class="reference internal" href="datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a>, or a double-quoted string.  In the last
 case, it is assumed to already be in the correct format.</p>
 </dd>
@@ -688,7 +688,7 @@ enabled.  Currently only the <code>UTF8=ACCEPT</code> capability is supported
 (see <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6855.html"><strong>RFC 6855</strong></a>).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
-<p>The <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.enable"><code class="xref py method docutils literal">enable</code></a> method itself, and <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6855.html"><strong>RFC 6855</strong></a> support.</p>
+<p>The <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.enable"><code class="xref py method docutils literal">enable()</code></a> method itself, and <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6855.html"><strong>RFC 6855</strong></a> support.</p>
 </div>
 </dd>
 </dl>
@@ -741,7 +741,7 @@ IMAP4 <code>IDLE</code> command as defined in <span class="target" id="index-6">
 (including any that arrive before the server acknowledges the command) will
 be available via iteration. Any leftover responses (those not iterated in
 the :keyword:`with` context) can be retrieved in the usual way after
-<code>IDLE</code> ends, using <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.response"><code class="xref py method docutils literal">IMAP4.response</code></a>.</p>
+<code>IDLE</code> ends, using <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.response"><code class="xref py method docutils literal">IMAP4.response()</code></a>.</p>
 <p>Responses are represented as <code>(type, [data, ...])</code> tuples, as described
 in <a href="imaplib.html#imap4-objects">IMAP4 Objects</a>.</p>
 <p>The <em>duration</em> argument sets a maximum duration (in seconds) to keep idling,
@@ -785,7 +785,7 @@ processing 3 responses...
 <div class="admonition tip">
   <p class="admonition-title">Tip</p>
 <p>The <code>IDLE</code> context’s maximum duration, as passed to
-<a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.idle"><code class="xref py method docutils literal">IMAP4.idle</code></a>, is respected when waiting for the first response
+<a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.idle"><code class="xref py method docutils literal">IMAP4.idle()</code></a>, is respected when waiting for the first response
 in a burst. Therefore, an expired <code class="xref py class docutils literal">Idler</code> will cause this
 generator to return immediately without producing anything. Callers
 should consider this if using it in a loop.</p>
@@ -794,10 +794,10 @@ should consider this if using it in a loop.</p>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The iterator returned by <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.idle"><code class="xref py method docutils literal">IMAP4.idle</code></a> is usable only within a
+<p>The iterator returned by <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.idle"><code class="xref py method docutils literal">IMAP4.idle()</code></a> is usable only within a
 :keyword:`with` statement. Before or after that context, unsolicited
 responses are collected internally whenever a command finishes, and can
-be retrieved with <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.response"><code class="xref py method docutils literal">IMAP4.response</code></a>.</p>
+be retrieved with <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.response"><code class="xref py method docutils literal">IMAP4.response()</code></a>.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -874,8 +874,8 @@ is used. Also note that if the <em>timeout</em> parameter is set to be zero,
 it will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py class docutils literal">ValueError</code></a> to reject creating a non-blocking socket.
 This method is implicitly called by the <a class="reference internal" href="imaplib.html#py:class:imaplib.IMAP4"><code class="xref py class docutils literal">IMAP4</code></a> constructor.
 The connection objects established by this method will be used in
-the <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.read"><code class="xref py method docutils literal">IMAP4.read</code></a>, <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.readline"><code class="xref py method docutils literal">IMAP4.readline</code></a>, <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.send"><code class="xref py method docutils literal">IMAP4.send</code></a>,
-and <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.shutdown"><code class="xref py method docutils literal">IMAP4.shutdown</code></a> methods. You may override this method.</p>
+the <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.read"><code class="xref py method docutils literal">IMAP4.read()</code></a>, <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.readline"><code class="xref py method docutils literal">IMAP4.readline()</code></a>, <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.send"><code class="xref py method docutils literal">IMAP4.send()</code></a>,
+and <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.shutdown"><code class="xref py method docutils literal">IMAP4.shutdown()</code></a> methods. You may override this method.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: imaplib.open self,host,port imaplib.IMAP4.open</pre>
@@ -931,16 +931,14 @@ code, instead of the usual type.</p>
 no <code>CHARSET</code> will be specified in the request to the server.  The IMAP
 protocol requires that at least one criterion be specified; an exception will be
 raised when the server returns an error.  <em>charset</em> must be <code>None</code> if
-the <code>UTF8=ACCEPT</code> capability was enabled using the <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.enable"><code class="xref py method docutils literal">enable</code></a>
+the <code>UTF8=ACCEPT</code> capability was enabled using the <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.enable"><code class="xref py method docutils literal">enable()</code></a>
 command.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> M is a connected IMAP4 instance...
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> M is a connected IMAP4 instance...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">typ</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">msgnums</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">M</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">search</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">FROM<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&quot;LDJ&quot;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> or:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> or:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">typ</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">msgnums</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">M</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">search</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">(FROM &quot;LDJ&quot;)<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </dd>
 </dl>
@@ -981,7 +979,7 @@ QUOTA extension defined in rfc2087.</p>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.shutdown"><code class="sig-name">IMAP4.shutdown()</code></dt>
   <dd><p>Close connection established in <code>open</code>.  This method is implicitly
-called by <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.logout"><code class="xref py method docutils literal">IMAP4.logout</code></a>.  You may override this method.</p>
+called by <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.logout"><code class="xref py method docutils literal">IMAP4.logout()</code></a>.  You may override this method.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1090,9 +1088,9 @@ will be raised.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:imaplib.IMAP4.unselect"><code class="sig-name">IMAP4.unselect()</code></dt>
-  <dd><p><a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.unselect"><code class="xref py method docutils literal">imaplib.IMAP4.unselect</code></a> frees server’s resources associated with the
+  <dd><p><a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.unselect"><code class="xref py method docutils literal">imaplib.IMAP4.unselect()</code></a> frees server’s resources associated with the
 selected mailbox and returns the server to the authenticated
-state. This command performs the same actions as <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.close"><code class="xref py method docutils literal">imaplib.IMAP4.close</code></a>, except
+state. This command performs the same actions as <a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.close"><code class="xref py method docutils literal">imaplib.IMAP4.close()</code></a>, except
 that no messages are permanently removed from the currently
 selected mailbox.</p>
 <div class="versionadded">
@@ -1121,7 +1119,7 @@ the module variable <code>Debug</code>.  Values greater than three trace each co
 <dl class="py attribute">
   <dt id="py:attribute:imaplib.IMAP4.utf8_enabled"><code class="sig-name">IMAP4.utf8_enabled</code></dt>
   <dd><p>Boolean value that is normally <code>False</code>, but is set to <code>True</code> if an
-<a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.enable"><code class="xref py method docutils literal">enable</code></a> command is successfully issued for the <code>UTF8=ACCEPT</code>
+<a class="reference internal" href="imaplib.html#py:method:imaplib.IMAP4.enable"><code class="xref py method docutils literal">enable()</code></a> command is successfully issued for the <code>UTF8=ACCEPT</code>
 capability.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>

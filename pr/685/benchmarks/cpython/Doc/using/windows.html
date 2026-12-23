@@ -1262,7 +1262,7 @@ paths longer than this would not resolve and errors would result.</p>
 32,000 characters. Your administrator will need to activate the “Enable Win32
 long paths” group policy, or set <code>LongPathsEnabled</code> to <code>1</code> in the registry
 key <code>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem</code>.</p>
-<p>This allows the <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function, the <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module and most other
+<p>This allows the <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> function, the <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module and most other
 path functionality to accept and return paths longer than 260 characters.</p>
 <p>After changing the above option and rebooting, no further configuration is
 required.</p>
@@ -1273,7 +1273,7 @@ required.</p>
 </div>
 <p>Windows still uses legacy encodings for the system encoding (the ANSI Code
 Page).  Python uses it for the default encoding of text files (e.g.
-<a class="reference internal" href="../library/locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding</code></a>).</p>
+<a class="reference internal" href="../library/locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding()</code></a>).</p>
 <p>This may cause issues because UTF-8 is widely used on the internet
 and most Unix systems, including WSL (Windows Subsystem for Linux).</p>
 <p>You can use the <a href="../library/os.html#utf8-mode">Python UTF-8 Mode</a> to change the default text
@@ -1369,7 +1369,7 @@ listed.</p>
 </li>
 <li><p>If you are loading :file:`python3.dll` or :file:`python37.dll` in your own
 executable, explicitly set <a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.module_search_paths"><code class="xref c member docutils literal">PyConfig.module_search_paths</code></a> before
-<a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a>.</p>
+<a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a>.</p>
 </li>
 <li><p>Clear and/or overwrite :envvar:`PYTHONPATH` and set :envvar:`PYTHONHOME`
 before launching :file:`python.exe` from your application.</p>
@@ -1518,7 +1518,7 @@ approximately 32,000 characters. Your administrator will need to activate the
 “Enable Win32 long paths” group policy, or set <code>LongPathsEnabled</code> to <code>1</code>
 in the registry key
 <code>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem</code>.</p>
-<p>This allows the <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function, the <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module and most other
+<p>This allows the <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> function, the <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module and most other
 path functionality to accept and return paths longer than 260 characters.</p>
 <p>After changing the above option, no further configuration is required.</p>
 <div class="versionchanged">
@@ -2003,8 +2003,7 @@ the global Python version.</p>
 following contents</p>
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>! python
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>! python</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdout</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">write</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">hello from Python <span class="hl-constant hl-other hl-placeholder hl-python">%s</span><span class="hl-constant hl-character hl-escape hl-python">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">version</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </div>
@@ -2108,8 +2107,7 @@ executable (additional arguments specified in the .INI will be quoted as part
 of the filename).</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">commands</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">commands</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">/bin/xpython</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">C:\Program Files\XPython\python.exe</span></span></span></span></pre></div>
 </div>
 <p>Any commands not found in the .INI file are treated as <strong>Windows</strong> executable
@@ -2202,8 +2200,7 @@ an environment variable will override things specified in the INI file.</p>
 </ul>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">defaults</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">defaults</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">python</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">3.7</span></span></span></span></pre></div>
 </div>
 <ul>
@@ -2213,10 +2210,8 @@ containing:</p>
 </ul>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">defaults</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">python</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">3</span></span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-tag hl-section hl-ini"><span class="hl-punctuation hl-definition hl-section hl-ini">[</span><span class="hl-entity hl-section hl-ini">defaults</span><span class="hl-punctuation hl-definition hl-section hl-ini">]</span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">python</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">3</span></span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">python3</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">3.7</span></span></span></span></pre></div>
 </div>
 <h3 id="diagnostics"><span class="section-number">4.12.5. </span>Diagnostics</h3>

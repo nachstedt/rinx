@@ -346,7 +346,7 @@ for details.</p>
 </div>
 </dd>
 </dl>
-<p>The <a class="reference internal" href="reflection.html#c:function:PyEval_GetFrame"><code class="xref c function docutils literal">PyEval_GetFrame</code></a> and <a class="reference internal" href="init.html#c:function:PyThreadState_GetFrame"><code class="xref c function docutils literal">PyThreadState_GetFrame</code></a> functions
+<p>The <a class="reference internal" href="reflection.html#c:function:PyEval_GetFrame"><code class="xref c function docutils literal">PyEval_GetFrame()</code></a> and <a class="reference internal" href="init.html#c:function:PyThreadState_GetFrame"><code class="xref c function docutils literal">PyThreadState_GetFrame()</code></a> functions
 can be used to get a frame object.</p>
 <p>See also <a href="reflection.html#reflection">Reflection</a>.</p>
 <dl class="c member">
@@ -454,7 +454,7 @@ Does not raise an exception, even if the return value is <code>NULL</code>.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyFrame_GetVarString"><code class="sig-name">PyObject* PyFrame_GetVarString(PyFrameObject *frame, const char *name)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="frame.html#c:function:PyFrame_GetVar"><code class="xref c function docutils literal">PyFrame_GetVar</code></a>, but the variable name is a C string
+  <dd><p>Similar to <a class="reference internal" href="frame.html#c:function:PyFrame_GetVar"><code class="xref c function docutils literal">PyFrame_GetVar()</code></a>, but the variable name is a C string
 encoded in UTF-8.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -466,9 +466,9 @@ encoded in UTF-8.</p>
   <dd><p>Get the <em>frame</em>’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_locals"><code class="xref py attribute docutils literal">f_locals</code></a> attribute.
 If the frame refers to an <a class="reference internal" href="../glossary.html#term-optimized-scope"><span class="xref std std-term">optimized scope</span></a>, this returns a
 write-through proxy object that allows modifying the locals.
-In all other cases (classes, modules, <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a>, <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>) it returns
+In all other cases (classes, modules, <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a>, <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>) it returns
 the mapping representing the frame locals directly (as described for
-<a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a>).</p>
+<a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals()</code></a>).</p>
 <p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -496,12 +496,12 @@ the live local variables in the frame itself.</p>
 <p>See <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0667/"><strong>PEP 667</strong></a> for more information.</p>
 <dl class="c member">
   <dt id="c:member:PyFrameLocalsProxy_Type"><code class="sig-name">PyTypeObject PyFrameLocalsProxy_Type</code></dt>
-  <dd><p>The type of frame <a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a> proxy objects.</p>
+  <dd><p>The type of frame <a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals()</code></a> proxy objects.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyFrameLocalsProxy_Check"><code class="sig-name">int PyFrameLocalsProxy_Check(PyObject *obj)</code></dt>
-  <dd><p>Return non-zero if <em>obj</em> is a frame <a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a> proxy.</p>
+  <dd><p>Return non-zero if <em>obj</em> is a frame <a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals()</code></a> proxy.</p>
 </dd>
 </dl>
 <h2 id="legacy-local-variable-apis">Legacy Local Variable APIs</h2>
@@ -538,7 +538,7 @@ variables to be visible to frame objects.</p>
   <dt id="c:function:PyFrame_FastToLocalsWithError"><code class="sig-name">int PyFrame_FastToLocalsWithError(PyFrameObject *f)</code></dt>
   <dd><p>This function is <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> and does nothing.</p>
 <p>Prior to Python 3.13, this function was similar to
-<a class="reference internal" href="frame.html#c:function:PyFrame_FastToLocals"><code class="xref c function docutils literal">PyFrame_FastToLocals</code></a>, but would return <code>0</code> on success, and
+<a class="reference internal" href="frame.html#c:function:PyFrame_FastToLocals"><code class="xref c function docutils literal">PyFrame_FastToLocals()</code></a>, but would return <code>0</code> on success, and
 <code>-1</code> with an exception set on failure.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>

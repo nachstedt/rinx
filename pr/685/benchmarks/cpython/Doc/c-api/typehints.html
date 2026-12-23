@@ -335,15 +335,14 @@ returned.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-keyword hl-operator hl-variadic hl-c">...</span></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyMethodDef my_obj_methods<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Other methods.
-</span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Other methods.</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-operator hl-variadic hl-c">...</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>__class_getitem__<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> Py_GenericAlias<span class="hl-punctuation hl-separator hl-c">,</span> METH_O<span class="hl-keyword hl-operator hl-arithmetic hl-c">|</span>METH_CLASS<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>See PEP 585<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-operator hl-variadic hl-c">...</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></pre></div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>The data model method <a class="reference internal" href="../reference/datamodel.html#py:method:object.__class_getitem__"><code class="xref py method docutils literal">__class_getitem__</code></a>.</p>
+<p>The data model method <a class="reference internal" href="../reference/datamodel.html#py:method:object.__class_getitem__"><code class="xref py method docutils literal">__class_getitem__()</code></a>.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -352,7 +351,7 @@ returned.</p>
 </dl>
 <dl class="c member">
   <dt id="c:member:Py_GenericAliasType"><code class="sig-name">PyTypeObject Py_GenericAliasType</code></dt>
-  <dd><p>The C type of the object returned by <a class="reference internal" href="typehints.html#c:function:Py_GenericAlias"><code class="xref c function docutils literal">Py_GenericAlias</code></a>. Equivalent to
+  <dd><p>The C type of the object returned by <a class="reference internal" href="typehints.html#c:function:Py_GenericAlias"><code class="xref c function docutils literal">Py_GenericAlias()</code></a>. Equivalent to
 <a class="reference internal" href="../library/types.html#py:class:types.GenericAlias"><code class="xref py class docutils literal">types.GenericAlias</code></a> in Python.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>

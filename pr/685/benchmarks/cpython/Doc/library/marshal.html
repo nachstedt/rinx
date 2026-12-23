@@ -423,7 +423,7 @@ of short strings.</p>
 file must be a writeable <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">binary file</span></a>.</p>
 <p>If the value has (or contains an object that has) an unsupported type, a
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception is raised — but garbage data will also be written
-to the file.  The object will not be properly read back by <a class="reference internal" href="marshal.html#py:function:marshal.load"><code class="xref py function docutils literal">load</code></a>.
+to the file.  The object will not be properly read back by <a class="reference internal" href="marshal.html#py:function:marshal.load"><code class="xref py function docutils literal">load()</code></a>.
 <a href="../reference/datamodel.html#code-objects">Code objects</a> are only supported if <em>allow_code</em> is true.</p>
 <p>The <em>version</em> argument indicates the data format that <code>dump</code> should use
 (see below).</p>
@@ -450,8 +450,8 @@ The file must be a readable <a class="reference internal" href="../glossary.html
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>If an object containing an unsupported type was marshalled with <a class="reference internal" href="marshal.html#py:function:marshal.dump"><code class="xref py function docutils literal">dump</code></a>,
-<a class="reference internal" href="marshal.html#py:function:marshal.load"><code class="xref py function docutils literal">load</code></a> will substitute <code>None</code> for the unmarshallable type.</p>
+<p>If an object containing an unsupported type was marshalled with <a class="reference internal" href="marshal.html#py:function:marshal.dump"><code class="xref py function docutils literal">dump()</code></a>,
+<a class="reference internal" href="marshal.html#py:function:marshal.load"><code class="xref py function docutils literal">load()</code></a> will substitute <code>None</code> for the unmarshallable type.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>

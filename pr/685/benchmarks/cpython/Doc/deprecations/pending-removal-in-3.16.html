@@ -128,9 +128,9 @@ for Unicode characters instead.</p>
 </li>
 <li><p><a class="reference internal" href="../library/asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a>:</p>
 <ul>
-<li><p><code class="xref py function docutils literal">asyncio.iscoroutinefunction</code> is deprecated
+<li><p><code class="xref py function docutils literal">asyncio.iscoroutinefunction()</code> is deprecated
 and will be removed in Python 3.16;
-use <a class="reference internal" href="../library/inspect.html#py:function:inspect.iscoroutinefunction"><code class="xref py function docutils literal">inspect.iscoroutinefunction</code></a> instead.
+use <a class="reference internal" href="../library/inspect.html#py:function:inspect.iscoroutinefunction"><code class="xref py function docutils literal">inspect.iscoroutinefunction()</code></a> instead.
 (Contributed by Jiahao Li and Kumar Aditya in 122875.)</p>
 </li>
 <li><p><a class="reference internal" href="../library/asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> policy system is deprecated and will be removed in Python 3.16.
@@ -144,12 +144,12 @@ In particular, the following classes and functions are deprecated:</p>
 </li>
 <li><p><a class="reference internal" href="../library/asyncio-policy.html#py:class:asyncio.WindowsProactorEventLoopPolicy"><code class="xref py class docutils literal">asyncio.WindowsProactorEventLoopPolicy</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../library/asyncio-policy.html#py:function:asyncio.get_event_loop_policy"><code class="xref py function docutils literal">asyncio.get_event_loop_policy</code></a></p>
+<li><p><a class="reference internal" href="../library/asyncio-policy.html#py:function:asyncio.get_event_loop_policy"><code class="xref py function docutils literal">asyncio.get_event_loop_policy()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../library/asyncio-policy.html#py:function:asyncio.set_event_loop_policy"><code class="xref py function docutils literal">asyncio.set_event_loop_policy</code></a></p>
+<li><p><a class="reference internal" href="../library/asyncio-policy.html#py:function:asyncio.set_event_loop_policy"><code class="xref py function docutils literal">asyncio.set_event_loop_policy()</code></a></p>
 </li>
 </ul>
-<p>Users should use <a class="reference internal" href="../library/asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run</code></a> or <a class="reference internal" href="../library/asyncio-runner.html#py:class:asyncio.Runner"><code class="xref py class docutils literal">asyncio.Runner</code></a> with
+<p>Users should use <a class="reference internal" href="../library/asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run()</code></a> or <a class="reference internal" href="../library/asyncio-runner.html#py:class:asyncio.Runner"><code class="xref py class docutils literal">asyncio.Runner</code></a> with
 <em>loop_factory</em> to use the desired event loop implementation.</p>
 <p>For example, to use <a class="reference internal" href="../library/asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">asyncio.SelectorEventLoop</code></a> on Windows:</p>
 <div class="highlight hl-code"><pre>
@@ -176,7 +176,7 @@ the underlying integer, convert to <code>int</code> explicitly (<code>~int(x)</c
 </li>
 <li><p><a class="reference internal" href="../library/functools.html#py:module:functools" title="functools: Higher-order functions and operations on callable objects."><code class="xref py module docutils literal">functools</code></a>:</p>
 <ul>
-<li><p>Calling the Python implementation of <a class="reference internal" href="../library/functools.html#py:function:functools.reduce"><code class="xref py function docutils literal">functools.reduce</code></a> with <em>function</em>
+<li><p>Calling the Python implementation of <a class="reference internal" href="../library/functools.html#py:function:functools.reduce"><code class="xref py function docutils literal">functools.reduce()</code></a> with <em>function</em>
 or <em>sequence</em> as keyword arguments has been deprecated since Python 3.14.</p>
 </li>
 </ul>
@@ -189,7 +189,7 @@ argument instead. (Contributed by Mariusz Felisiak in 115032.)</p>
 <li><p><a class="reference internal" href="../library/mimetypes.html#py:module:mimetypes" title="mimetypes: Mapping of filename extensions to MIME types."><code class="xref py module docutils literal">mimetypes</code></a>:</p>
 <ul>
 <li><p>Valid extensions start with a ‘.’ or are empty for
-<a class="reference internal" href="../library/mimetypes.html#py:method:mimetypes.MimeTypes.add_type"><code class="xref py method docutils literal">mimetypes.MimeTypes.add_type</code></a>.
+<a class="reference internal" href="../library/mimetypes.html#py:method:mimetypes.MimeTypes.add_type"><code class="xref py method docutils literal">mimetypes.MimeTypes.add_type()</code></a>.
 Undotted extensions are deprecated and will
 raise a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> in Python 3.16.
 (Contributed by Hugo van Kemenade in 75223.)</p>
@@ -214,7 +214,7 @@ has been deprecated since Python 3.14.</p>
 </li>
 <li><p><a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a>:</p>
 <ul>
-<li><p>The <a class="reference internal" href="../library/sys.html#py:function:sys._enablelegacywindowsfsencoding"><code class="xref py function docutils literal">_enablelegacywindowsfsencoding</code></a> function
+<li><p>The <a class="reference internal" href="../library/sys.html#py:function:sys._enablelegacywindowsfsencoding"><code class="xref py function docutils literal">_enablelegacywindowsfsencoding()</code></a> function
 has been deprecated since Python 3.13.
 Use the :envvar:`PYTHONLEGACYWINDOWSFSENCODING` environment variable instead.</p>
 </li>
@@ -222,9 +222,9 @@ Use the :envvar:`PYTHONLEGACYWINDOWSFSENCODING` environment variable instead.</p
 </li>
 <li><p><a class="reference internal" href="../library/sysconfig.html#py:module:sysconfig" title="sysconfig: Python's configuration information"><code class="xref py module docutils literal">sysconfig</code></a>:</p>
 <ul>
-<li><p>The <code class="xref py function docutils literal">sysconfig.expand_makefile_vars</code> function
+<li><p>The <code class="xref py function docutils literal">sysconfig.expand_makefile_vars()</code> function
 has been deprecated since Python 3.14.
-Use the <code>vars</code> argument of <a class="reference internal" href="../library/sysconfig.html#py:function:sysconfig.get_paths"><code class="xref py function docutils literal">sysconfig.get_paths</code></a> instead.</p>
+Use the <code>vars</code> argument of <a class="reference internal" href="../library/sysconfig.html#py:function:sysconfig.get_paths"><code class="xref py function docutils literal">sysconfig.get_paths()</code></a> instead.</p>
 </li>
 </ul>
 </li>

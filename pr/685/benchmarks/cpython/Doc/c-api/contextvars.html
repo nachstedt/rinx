@@ -326,12 +326,10 @@ C APIs were <strong>changed</strong> to use <a class="reference internal" href="
 of <a class="reference internal" href="contextvars.html#c:type:PyContext"><code class="xref c type docutils literal">PyContext</code></a>, <a class="reference internal" href="contextvars.html#c:type:PyContextVar"><code class="xref c type docutils literal">PyContextVar</code></a>, and
 <a class="reference internal" href="contextvars.html#c:type:PyContextToken"><code class="xref c type docutils literal">PyContextToken</code></a>, e.g.:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-c"><span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> in 3.7.0:
-</span></span>
+<span class="hl-source hl-c"><span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> in 3.7.0:</span></span>
 <span class="hl-source hl-c">PyContext <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">PyContext_New</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-storage hl-type hl-c">void</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"></span>
-<span class="hl-source hl-c"><span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> in 3.7.1+:
-</span></span>
+<span class="hl-source hl-c"><span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> in 3.7.1+:</span></span>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">PyContext_New</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-storage hl-type hl-c">void</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>See 34762 for more details.</p>
 </div>
@@ -423,7 +421,7 @@ and <code>-1</code> on error.</p>
 <dl class="c function">
   <dt id="c:function:PyContext_AddWatcher"><code class="sig-name">int PyContext_AddWatcher(PyContext_WatchCallback callback)</code></dt>
   <dd><p>Register <em>callback</em> as a context object watcher for the current interpreter.
-Return an ID which may be passed to <a class="reference internal" href="contextvars.html#c:function:PyContext_ClearWatcher"><code class="xref c function docutils literal">PyContext_ClearWatcher</code></a>.
+Return an ID which may be passed to <a class="reference internal" href="contextvars.html#c:function:PyContext_ClearWatcher"><code class="xref c function docutils literal">PyContext_ClearWatcher()</code></a>.
 In case of error (e.g. no more watcher IDs available),
 return <code>-1</code> and set an exception.</p>
 <div class="versionadded">
@@ -434,7 +432,7 @@ return <code>-1</code> and set an exception.</p>
 <dl class="c function">
   <dt id="c:function:PyContext_ClearWatcher"><code class="sig-name">int PyContext_ClearWatcher(int watcher_id)</code></dt>
   <dd><p>Clear watcher identified by <em>watcher_id</em> previously returned from
-<a class="reference internal" href="contextvars.html#c:function:PyContext_AddWatcher"><code class="xref c function docutils literal">PyContext_AddWatcher</code></a> for the current interpreter.
+<a class="reference internal" href="contextvars.html#c:function:PyContext_AddWatcher"><code class="xref c function docutils literal">PyContext_AddWatcher()</code></a> for the current interpreter.
 Return <code>0</code> on success, or <code>-1</code> and set an exception on error
 (e.g. if the given <em>watcher_id</em> was never registered.)</p>
 <div class="versionadded">
@@ -463,7 +461,7 @@ current.</p>
 is event-specific; see <a class="reference internal" href="contextvars.html#c:type:PyContextEvent"><code class="xref c type docutils literal">PyContextEvent</code></a> for details.</p>
 <p>If the callback returns with an exception set, it must return <code>-1</code>; this
 exception will be printed as an unraisable exception using
-<a class="reference internal" href="exceptions.html#c:function:PyErr_FormatUnraisable"><code class="xref c function docutils literal">PyErr_FormatUnraisable</code></a>. Otherwise it should return <code>0</code>.</p>
+<a class="reference internal" href="exceptions.html#c:function:PyErr_FormatUnraisable"><code class="xref c function docutils literal">PyErr_FormatUnraisable()</code></a>. Otherwise it should return <code>0</code>.</p>
 <p>There may already be a pending exception set on entry to the callback. In
 this case, the callback should return <code>0</code> with the same exception still
 set. This means the callback may not call any other API that can set an
@@ -510,7 +508,7 @@ a new token object for this change, or <code>NULL</code> if an error has occurre
 <dl class="c function">
   <dt id="c:function:PyContextVar_Reset"><code class="sig-name">int PyContextVar_Reset(PyObject *var, PyObject *token)</code></dt>
   <dd><p>Reset the state of the <em>var</em> context variable to that it was in before
-<a class="reference internal" href="contextvars.html#c:function:PyContextVar_Set"><code class="xref c function docutils literal">PyContextVar_Set</code></a> that returned the <em>token</em> was called.
+<a class="reference internal" href="contextvars.html#c:function:PyContextVar_Set"><code class="xref c function docutils literal">PyContextVar_Set()</code></a> that returned the <em>token</em> was called.
 This function returns <code>0</code> on success and <code>-1</code> on error.</p>
 </dd>
 </dl>

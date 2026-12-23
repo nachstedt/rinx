@@ -432,7 +432,7 @@ reading <a class="reference internal" href="sys.html#py:data:sys.stdin"><code cl
 <dl class="py function">
   <dt id="py:function:shlex.join"><code class="sig-name">join(split_command)</code></dt>
   <dd><p>Concatenate the tokens of the list <em>split_command</em> and return a string.
-This function is the inverse of <a class="reference internal" href="shlex.html#py:function:shlex.split"><code class="xref py function docutils literal">split</code></a>.</p>
+This function is the inverse of <a class="reference internal" href="shlex.html#py:function:shlex.split"><code class="xref py function docutils literal">split()</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from shlex import join
@@ -440,7 +440,7 @@ This function is the inverse of <a class="reference internal" href="shlex.html#p
 echo -n 'Multiple words'</pre></div>
 </blockquote>
 <p>The returned value is shell-escaped to protect against injection
-vulnerabilities (see <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">quote</code></a>).</p>
+vulnerabilities (see <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">quote()</code></a>).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
@@ -455,12 +455,12 @@ cases where you cannot use a list.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>The <code>shlex</code> module is <strong>only designed for Unix shells</strong>.</p>
-<p>The <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">quote</code></a> function is not guaranteed to be correct on non-POSIX
+<p>The <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">quote()</code></a> function is not guaranteed to be correct on non-POSIX
 compliant shells or shells from other operating systems such as Windows.
 Executing commands quoted by this module on such shells can open up the
 possibility of a command injection vulnerability.</p>
 <p>Consider using functions that pass command arguments with lists such as
-<a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">subprocess.run</code></a> with <code>shell=False</code>.</p>
+<a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">subprocess.run()</code></a> with <code>shell=False</code>.</p>
 </div>
 <p>This idiom would be unsafe:</p>
 <blockquote>
@@ -470,7 +470,7 @@ possibility of a command injection vulnerability.</p>
 &gt;&gt;&gt; print(command)  # executed by a shell: boom!
 ls -l somefile; rm -rf ~</pre></div>
 </blockquote>
-<p><a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">quote</code></a> lets you plug the security hole:</p>
+<p><a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">quote()</code></a> lets you plug the security hole:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from shlex import quote
@@ -481,7 +481,7 @@ ls -l 'somefile; rm -rf ~'
 &gt;&gt;&gt; print(remote_command)
 ssh home 'ls -l '"'"'somefile; rm -rf ~'"'"''</pre></div>
 </blockquote>
-<p>The quoting is compatible with UNIX shells and with <a class="reference internal" href="shlex.html#py:function:shlex.split"><code class="xref py function docutils literal">split</code></a>:</p>
+<p>The quoting is compatible with UNIX shells and with <a class="reference internal" href="shlex.html#py:function:shlex.split"><code class="xref py function docutils literal">split()</code></a>:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from shlex import split
@@ -503,7 +503,7 @@ ssh home 'ls -l '"'"'somefile; rm -rf ~'"'"''</pre></div>
   <dd><p>A <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance or subclass instance is a lexical analyzer
 object.  The initialization argument, if present, specifies where to read
 characters from.  It must be a file-/stream-like object with
-<a class="reference internal" href="io.html#py:method:io.TextIOBase.read"><code class="xref py method docutils literal">read</code></a> and <a class="reference internal" href="io.html#py:method:io.TextIOBase.readline"><code class="xref py method docutils literal">readline</code></a> methods, or
+<a class="reference internal" href="io.html#py:method:io.TextIOBase.read"><code class="xref py method docutils literal">read()</code></a> and <a class="reference internal" href="io.html#py:method:io.TextIOBase.readline"><code class="xref py method docutils literal">readline()</code></a> methods, or
 a string.  If no argument is given, input will be taken from <code>sys.stdin</code>.
 The second optional argument is a filename string, which sets the initial
 value of the <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.infile"><code class="xref py attribute docutils literal">infile</code></a> attribute.  If the <em>instream</em>
@@ -542,7 +542,7 @@ modified later.</p>
 <p>A <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance has the following methods:</p>
 <dl class="py method">
   <dt id="py:method:shlex.shlex.get_token"><code class="sig-name">shlex.get_token()</code></dt>
-  <dd><p>Return a token.  If tokens have been stacked using <a class="reference internal" href="shlex.html#py:method:shlex.shlex.push_token"><code class="xref py method docutils literal">push_token</code></a>, pop a
+  <dd><p>Return a token.  If tokens have been stacked using <a class="reference internal" href="shlex.html#py:method:shlex.shlex.push_token"><code class="xref py method docutils literal">push_token()</code></a>, pop a
 token off the stack.  Otherwise, read one from the input stream.  If reading
 encounters an immediate end-of-file, <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.eof"><code class="xref py attribute docutils literal">eof</code></a> is returned (the empty
 string (<code>''</code>) in non-POSIX mode, and <code>None</code> in POSIX mode).</p>
@@ -573,23 +573,23 @@ the name of the file immediately before it on the source inclusion stack is
 prepended (this behavior is like the way the C preprocessor handles <code>#include
 "file.h"</code>).</p>
 <p>The result of the manipulations is treated as a filename, and returned as the
-first component of the tuple, with <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> called on it to yield the second
+first component of the tuple, with <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> called on it to yield the second
 component. (Note: this is the reverse of the order of arguments in instance
 initialization!)</p>
 <p>This hook is exposed so that you can use it to implement directory search paths,
 addition of file extensions, and other namespace hacks. There is no
 corresponding ‘close’ hook, but a shlex instance will call the
-<a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> method of the sourced input stream when it returns
+<a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close()</code></a> method of the sourced input stream when it returns
 EOF.</p>
-<p>For more explicit control of source stacking, use the <a class="reference internal" href="shlex.html#py:method:shlex.shlex.push_source"><code class="xref py method docutils literal">push_source</code></a> and
-<a class="reference internal" href="shlex.html#py:method:shlex.shlex.pop_source"><code class="xref py method docutils literal">pop_source</code></a> methods.</p>
+<p>For more explicit control of source stacking, use the <a class="reference internal" href="shlex.html#py:method:shlex.shlex.push_source"><code class="xref py method docutils literal">push_source()</code></a> and
+<a class="reference internal" href="shlex.html#py:method:shlex.shlex.pop_source"><code class="xref py method docutils literal">pop_source()</code></a> methods.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:shlex.shlex.push_source"><code class="sig-name">shlex.push_source(newstream, newfile=None)</code></dt>
   <dd><p>Push an input source stream onto the input stack.  If the filename argument is
 specified it will later be available for use in error messages.  This is the
-same method used internally by the <a class="reference internal" href="shlex.html#py:method:shlex.shlex.sourcehook"><code class="xref py method docutils literal">sourcehook</code></a> method.</p>
+same method used internally by the <a class="reference internal" href="shlex.html#py:method:shlex.shlex.sourcehook"><code class="xref py method docutils literal">sourcehook()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -690,7 +690,7 @@ characters.</p>
 string will be recognized as a lexical-level inclusion request similar to the
 <code>source</code> keyword in various shells.  That is, the immediately following token
 will be opened as a filename and input will be taken from that stream until
-EOF, at which point the <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> method of that stream will be
+EOF, at which point the <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close()</code></a> method of that stream will be
 called and the input source will again become the original input stream.  Source
 requests may be stacked any number of levels deep.</p>
 </dd>

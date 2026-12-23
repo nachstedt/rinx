@@ -251,13 +251,13 @@
   <dd><p>Initialize a newly allocated object <em>op</em> with its type and initial
 reference.  Returns the initialized object.  Other fields of the object are
 not initialized.  Despite its name, this function is unrelated to the
-object’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a>
+object’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a> method (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a>
 slot).  Specifically, this function does <strong>not</strong> call the object’s
-<code class="xref py method docutils literal">__init__</code> method.</p>
+<code class="xref py method docutils literal">__init__()</code> method.</p>
 <p>In general, consider this function to be a low-level routine. Use
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> where possible.
 For implementing <code class="xref c member docutils literal">tp_alloc</code> for your type, prefer
-<a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a> or <a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c function docutils literal">PyObject_New</code></a>.</p>
+<a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc()</code></a> or <a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c function docutils literal">PyObject_New()</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function only initializes the object’s memory corresponding to the
@@ -267,7 +267,7 @@ initial <a class="reference internal" href="structures.html#c:type:PyObject"><co
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_InitVar"><code class="sig-name">PyVarObject* PyObject_InitVar(PyVarObject *op, PyTypeObject *type, Py_ssize_t size)</code></dt>
-  <dd><p>This does everything <a class="reference internal" href="allocation.html#c:function:PyObject_Init"><code class="xref c function docutils literal">PyObject_Init</code></a> does, and also initializes the
+  <dd><p>This does everything <a class="reference internal" href="allocation.html#c:function:PyObject_Init"><code class="xref c function docutils literal">PyObject_Init()</code></a> does, and also initializes the
 length information for a variable-size object.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -280,20 +280,20 @@ zero the rest.</p>
   <dt id="c:macro:PyObject_New"><code class="sig-name">PyObject_New(TYPE, typeobj)</code></dt>
   <dd><p>Allocates a new Python object using the C structure type <em>TYPE</em> and the
 Python type object <em>typeobj</em> (<code>PyTypeObject*</code>) by calling
-<a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a> to allocate memory and initializing it like
-<a class="reference internal" href="allocation.html#c:function:PyObject_Init"><code class="xref c function docutils literal">PyObject_Init</code></a>.  The caller will own the only reference to the
+<a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a> to allocate memory and initializing it like
+<a class="reference internal" href="allocation.html#c:function:PyObject_Init"><code class="xref c function docutils literal">PyObject_Init()</code></a>.  The caller will own the only reference to the
 object (i.e. its reference count will be one).</p>
 <p>Avoid calling this directly to allocate memory for an object; call the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot instead.</p>
 <p>When populating a type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
-<a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a> is preferred over a custom function that
+<a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc()</code></a> is preferred over a custom function that
 simply calls this macro.</p>
 <p>This macro does not call <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a>,
-<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> (<a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a>), or
-<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a> (<a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a>).</p>
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> (<a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__()</code></a>), or
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a> (<a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a>).</p>
 <p>This cannot be used for objects with <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> set in
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_flags"><code class="xref c member docutils literal">tp_flags</code></a>; use <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c macro docutils literal">PyObject_GC_New</code></a> instead.</p>
-<p>Memory allocated by this macro must be freed with <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a>
+<p>Memory allocated by this macro must be freed with <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a>
 (usually called via the object’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -312,11 +312,11 @@ fully initialized object, call <em>typeobj</em> instead.  For example:</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a></p>
 </li>
 <li><p><a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c macro docutils literal">PyObject_GC_New</code></a></p>
 </li>
-<li><p><a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a></p>
+<li><p><a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc()</code></a></p>
 </li>
 <li><p><a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a></p>
 </li>
@@ -332,7 +332,7 @@ fully initialized object, call <em>typeobj</em> instead.  For example:</p>
 (<code>Py_ssize_t</code>) fields of the size given by the
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_itemsize"><code class="xref c member docutils literal">tp_itemsize</code></a> field of <em>typeobj</em>.</p>
 </li>
-<li><p>The memory is initialized like <a class="reference internal" href="allocation.html#c:function:PyObject_InitVar"><code class="xref c function docutils literal">PyObject_InitVar</code></a>.</p>
+<li><p>The memory is initialized like <a class="reference internal" href="allocation.html#c:function:PyObject_InitVar"><code class="xref c function docutils literal">PyObject_InitVar()</code></a>.</p>
 </li>
 </ul>
 <p>This is useful for implementing objects like tuples, which are able to
@@ -342,12 +342,12 @@ memory management efficiency.</p>
 <p>Avoid calling this directly to allocate memory for an object; call the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot instead.</p>
 <p>When populating a type’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot,
-<a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a> is preferred over a custom function that
+<a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc()</code></a> is preferred over a custom function that
 simply calls this macro.</p>
 <p>This cannot be used for objects with <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> set in
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_flags"><code class="xref c member docutils literal">tp_flags</code></a>; use <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_NewVar"><code class="xref c macro docutils literal">PyObject_GC_NewVar</code></a>
 instead.</p>
-<p>Memory allocated by this function must be freed with <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a>
+<p>Memory allocated by this function must be freed with <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a>
 (usually called via the object’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -366,11 +366,11 @@ fully initialized object, call <em>typeobj</em> instead.  For example:</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a></p>
 </li>
 <li><p><a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_NewVar"><code class="xref c macro docutils literal">PyObject_GC_NewVar</code></a></p>
 </li>
-<li><p><a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a></p>
+<li><p><a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc()</code></a></p>
 </li>
 <li><p><a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a></p>
 </li>
@@ -430,7 +430,7 @@ They exist solely for backwards compatibility.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="allocation.html#c:function:PyObject_Init"><code class="xref c function docutils literal">PyObject_Init</code></a></p>
+<td><p><a class="reference internal" href="allocation.html#c:function:PyObject_Init"><code class="xref c function docutils literal">PyObject_Init()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -439,7 +439,7 @@ They exist solely for backwards compatibility.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="allocation.html#c:function:PyObject_InitVar"><code class="xref c function docutils literal">PyObject_InitVar</code></a></p>
+<td><p><a class="reference internal" href="allocation.html#c:function:PyObject_InitVar"><code class="xref c function docutils literal">PyObject_InitVar()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -448,7 +448,7 @@ They exist solely for backwards compatibility.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a></p>
+<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -457,7 +457,7 @@ They exist solely for backwards compatibility.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc</code></a></p>
+<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -466,7 +466,7 @@ They exist solely for backwards compatibility.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a></p>
+<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -475,7 +475,7 @@ They exist solely for backwards compatibility.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a></p>
+<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -484,7 +484,7 @@ They exist solely for backwards compatibility.</p>
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a></p>
+<td><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a></p>
 </td>
 </tr>
 </tbody>

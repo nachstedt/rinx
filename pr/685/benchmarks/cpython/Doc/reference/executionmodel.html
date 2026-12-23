@@ -209,7 +209,7 @@ interpreter) is a code block.  A script command (a command specified on the
 interpreter command line with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> option) is a code block.
 A module run as a top level script (as module <code>__main__</code>) from the command
 line using a <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> argument is also a code block. The string
-argument passed to the built-in functions <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> and <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> is a
+argument passed to the built-in functions <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a> and <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> is a
 code block.</p>
 <span id="index-2"></span>
 <p>A code block is executed in an :dfn:`execution frame`.  A frame contains some
@@ -313,7 +313,7 @@ cannot be rebound with the :keyword:`!nonlocal` statement.</p>
 <span id="index-10"></span>
 <p>The namespace for a module is automatically created the first time a module is
 imported.  The main module for a script is always called <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a>.</p>
-<p>Class definition blocks and arguments to <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> and <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> are
+<p>Class definition blocks and arguments to <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> and <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a> are
 special in the context of name resolution.
 A class definition is an executable statement that may use and define names.
 These references follow the normal rules for name resolution with an exception
@@ -470,11 +470,11 @@ This means that the following code will print 42:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> and <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> functions do not have access to the full
+<p>The <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a> and <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> functions do not have access to the full
 environment for resolving names.  Names may be resolved in the local and global
 namespaces of the caller.  Free variables are not resolved in the nearest
-enclosing namespace, but in the global namespace.  [#]_ The <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> and
-<a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> functions have optional arguments to override the global and local
+enclosing namespace, but in the global namespace.  [#]_ The <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> and
+<a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a> functions have optional arguments to override the global and local
 namespace.  If only one namespace is specified, it is used for both.</p>
 <h2 id="exceptions"><span class="section-number">4.3. </span>Exceptions</h2>
 <span id="index-12"></span>

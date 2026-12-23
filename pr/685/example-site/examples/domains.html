@@ -309,6 +309,11 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="function_parentheses_off/index.html">Functions without Parentheses</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
             <a href="rst_prolog/index.html">Prolog and Epilog</a>
             
           </li>
@@ -437,7 +442,7 @@ cross-reference target — as CPython’s <code>library/functions.rst</code> doe
 built-in types. It is still typeset, with no anchor:</p>
 <dl class="py function">
   <dt><code class="sig-name">greet(name)</code></dt>
-  <dd><p>A short reminder of <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">greet</code></a>, which links to the description at
+  <dd><p>A short reminder of <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">greet()</code></a>, which links to the description at
 the top of this page.</p>
 </dd>
 </dl>
@@ -767,6 +772,13 @@ produce the exact same kind of definition, just spelled differently.</p>
 </dd>
 </dl>
 <dl class="c member">
+  <dt id="c:member:separators"><code class="sig-name">const char separators[] = {',', ';', ']'}</code></dt>
+  <dd><p>The characters that end a word. An initializer is shown as written; the
+commas and brackets in it, quoted or not, are no part of the declaration
+around it.</p>
+</dd>
+</dl>
+<dl class="c member">
   <dt><code class="sig-name">int hidden_field</code></dt>
   <dd><p>A member with <code>:no-index:</code> set: it is still typeset here, but gets no
 cross-reference target at all (and, since <code>no-index</code> implies
@@ -890,12 +902,13 @@ sections below.</p>
 </dd>
 </dl>
 <h2 id="cross-references">Cross-References</h2>
-<p>Call <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">greet</code></a> to greet someone, or <a class="reference internal" href="domains.html#c:function:add"><code class="xref c function docutils literal">add</code></a> to add two numbers.
-See <a class="reference internal" href="domains.html#c:function:duplicate_greeting"><code class="xref c function docutils literal">duplicate_greeting</code></a> for the pointer-return-type function above.
-The bare role <a class="reference internal" href="domains.html#py:function:farewell"><code class="xref py function docutils literal">farewell</code></a> also resolves to the <code>py</code> domain, since
+<p>Call <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">greet()</code></a> to greet someone, or <a class="reference internal" href="domains.html#c:function:add"><code class="xref c function docutils literal">add()</code></a> to add two numbers.
+As in Sphinx, a function’s or method’s name is shown with <code>()</code> after it.
+See <a class="reference internal" href="domains.html#c:function:duplicate_greeting"><code class="xref c function docutils literal">duplicate_greeting()</code></a> for the pointer-return-type function above.
+The bare role <a class="reference internal" href="domains.html#py:function:farewell"><code class="xref py function docutils literal">farewell()</code></a> also resolves to the <code>py</code> domain, since
 that is this library’s default. The <a class="reference internal" href="domains.html#py:module:greetings" title="greetings: Greeting utilities. (deprecated) (Unix, Windows)"><code class="xref py module docutils literal">greetings</code></a> module holds both
 of them.</p>
-<p>See also Team A’s <a class="reference internal" href="team_a/index.html#c:function:subtract"><code class="xref c function docutils literal">subtract</code></a>, defined in a library whose
+<p>See also Team A’s <a class="reference internal" href="team_a/index.html#c:function:subtract"><code class="xref c function docutils literal">subtract()</code></a>, defined in a library whose
 <code>default_domain</code> is set to <code>c</code>.</p>
 <p>The <a class="reference internal" href="domains.html#c:macro:PY_SSIZE_T_MAX"><code class="xref c macro docutils literal">PY_SSIZE_T_MAX</code></a> macro and the <a class="reference internal" href="domains.html#c:macro:MAX"><code class="xref c macro docutils literal">MAX</code></a> function-like
 macro are both defined above. Like <code>:c:func:</code>, <code>:c:macro:</code> is C-only —
@@ -908,7 +921,7 @@ object type, and real-world docs like CPython’s <code>c-api/module.rst</code> 
 exactly this to reference macro-defined slot constants (e.g.
 <code>Py_mod_exec</code>) via <code>:c:data:</code>.</p>
 <p>The same looseness runs between <code>c:function</code> and <code>c:macro</code>, in both
-directions. <a class="reference internal" href="domains.html#c:macro:MAX"><code class="xref c function docutils literal">MAX</code></a> resolves against the <code>.. c:macro:: MAX(a, b)</code>
+directions. <a class="reference internal" href="domains.html#c:macro:MAX"><code class="xref c function docutils literal">MAX()</code></a> resolves against the <code>.. c:macro:: MAX(a, b)</code>
 definition above, the shape CPython’s <code>c-api/gcsupport.rst</code> uses when it
 documents the function-like macro <code>Py_VISIT</code> with <code>.. c:macro::</code> and then
 references it as <code>:c:func:`Py_VISIT`</code>. Conversely <a class="reference internal" href="domains.html#c:function:add"><code class="xref c macro docutils literal">add</code></a> resolves
@@ -932,7 +945,7 @@ members by full dotted name; the same target also resolves via
 type — unlike the <code>PY_SSIZE_T_MAX</code> case above, this one <em>does</em> have a real
 <code>.. c:member::</code> definition backing it. A dot-prefixed target,
 <a class="reference internal" href="domains.html#c:member:Data.count"><code class="xref c member docutils literal">count</code></a>, finds the same nested member via suffix search without
-repeating <code>Data.</code> at all — the same mechanism that lets <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a>
+repeating <code>Data.</code> at all — the same mechanism that lets <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout()</code></a>
 (demonstrated further below) reach into a module it never names. An
 unqualified target written <em>inside</em> <code>Data</code>’s own body (see the
 <code>c:struct</code> above) resolves too, via the enclosing <code>c:struct</code> container
@@ -963,29 +976,29 @@ to emphasize that it’s a constant. Both roles resolve to the same
 <code>.. py:data::</code> definition above.</p>
 <p>Every name a multi-signature directive declares resolves independently:
 <a class="reference internal" href="domains.html#py:data:AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>, <a class="reference internal" href="domains.html#py:data:AF_INET"><code class="xref py data docutils literal">AF_INET</code></a>, and <a class="reference internal" href="domains.html#py:data:AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a> all link to
-the same description, as do <a class="reference internal" href="domains.html#py:function:spawnl"><code class="xref py function docutils literal">spawnl</code></a> and <a class="reference internal" href="domains.html#py:function:spawnle"><code class="xref py function docutils literal">spawnle</code></a>.</p>
+the same description, as do <a class="reference internal" href="domains.html#py:function:spawnl"><code class="xref py function docutils literal">spawnl()</code></a> and <a class="reference internal" href="domains.html#py:function:spawnle"><code class="xref py function docutils literal">spawnle()</code></a>.</p>
 <p><a class="reference internal" href="domains.html#py:data:GREETING_ATTR_NORMAL"><code class="xref py data docutils literal">GREETING_ATTR_NORMAL</code></a> and <a class="reference internal" href="domains.html#py:data:GREETING_ATTR_BOLD"><code class="xref py data docutils literal">GREETING_ATTR_BOLD</code></a> resolve
 correctly even though both are defined inside the table above rather than as
 top-level directives — nested definitions like these are indexed for
 cross-referencing, not just rendered on the page.</p>
 <p>A domain-object role’s target may be prefixed with <code>!</code> to suppress the
-link entirely — e.g. <code class="xref py function docutils literal">not_a_real_function</code> renders as plain text
+link entirely — e.g. <code class="xref py function docutils literal">not_a_real_function()</code> renders as plain text
 with no warning, even though no such function is defined. A <code>~</code> prefix
 instead keeps the link but shortens the displayed text to the last dotted
-component — e.g. <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a> links to <code>greetings.shout</code>
-but displays only <code>shout</code>.</p>
+component — e.g. <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout()</code></a> links to <code>greetings.shout</code>
+but displays only <code>shout()</code>.</p>
 <p>A domain-object role’s target may also use Sphinx’s explicit-title syntax,
 <code>text &lt;target&gt;</code>, to display custom text while resolving against a
 different target — e.g. <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">the greet function</code></a> displays “the
 greet function” but links to the <code>greet</code> function defined above, exactly
 like <a href="index.html#home-index">the site home</a> already does for <code>:ref:</code>.</p>
-<p>A target may also carry a trailing <code>()</code>, so the reference reads as a call at
-the point of use — the shape CPython’s C API docs use throughout, e.g.
+<p>A target may also be written with a trailing <code>()</code>, as a call — the shape
+CPython’s C API docs use throughout, e.g.
 <code>:c:func:`Py_TYPE()`</code>. The parens are markup, not part of any name:
 <a class="reference internal" href="domains.html#c:function:add"><code class="xref c function docutils literal">add()</code></a> and <a class="reference internal" href="domains.html#c:macro:MAX"><code class="xref c macro docutils literal">MAX()</code></a> resolve against the plain
 <code>.. c:function:: int add(int a, int b)</code> and <code>.. c:macro:: MAX(a, b)</code>
 definitions above, because a declaration’s name is always cut at its first
-<code>(</code>. The reader still sees <code>add()</code> and <code>MAX()</code>. This is not a C-domain
+<code>(</code>. The reader sees <code>add()</code> and <code>MAX()</code>. This is not a C-domain
 quirk: <a class="reference internal" href="domains.html#py:function:greet"><code class="xref py function docutils literal">greet()</code></a> resolves the same way, since Sphinx’s Python domain
 strips a trailing <code>()</code> from the target too.</p>
 <p>The two domains differ in exactly one respect, and that difference is
@@ -1000,30 +1013,30 @@ the angle brackets, where they are stripped and never seen, since an explicit
 title decides the display on its own. And <code class="xref py function docutils literal">not_a_real_function()</code>
 suppresses the link entirely, leaving <code>not_a_real_function()</code> as literal text
 that is never looked up — so, as with every <code>!</code> target, no warning either.</p>
-<p>Calling <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a> — written bare, with no <code>greetings.</code> prefix — is
-the same as calling <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a>. This is the shape real-world
+<p>Calling <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout()</code></a> — written bare, with no <code>greetings.</code> prefix — is
+the same as calling <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout()</code></a>. This is the shape real-world
 Sphinx docs actually use (e.g. every CPython module page cross-references its
 own members unqualified): resolution first tries the reference against the
 current module/class scope (here, <code>greetings</code>, still in effect from the
 <code>py:module</code> directive above) before falling back to a global, unqualified
 lookup, mirroring how <code>shout</code>’s own definition was qualified when indexed.</p>
-<p>Call <a class="reference internal" href="domains.html#py:method:Greeter.greet"><code class="xref py method docutils literal">Greeter.greet</code></a> to greet someone synchronously, or await
-<a class="reference internal" href="domains.html#py:method:Greeter.greet_async"><code class="xref py method docutils literal">Greeter.greet_async</code></a> for the asynchronous variant. The bare role
-<a class="reference internal" href="domains.html#py:method:Greeter.create"><code class="xref py method docutils literal">Greeter.create</code></a> also resolves to the <code>py</code> domain, like the other
-bare roles above. As with <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a>, the <code>~</code> prefix
-shortens the display text — <a class="reference internal" href="domains.html#py:method:Greeter.validate"><code class="xref py method docutils literal">validate</code></a> links to
+<p>Call <a class="reference internal" href="domains.html#py:method:Greeter.greet"><code class="xref py method docutils literal">Greeter.greet()</code></a> to greet someone synchronously, or await
+<a class="reference internal" href="domains.html#py:method:Greeter.greet_async"><code class="xref py method docutils literal">Greeter.greet_async()</code></a> for the asynchronous variant. The bare role
+<a class="reference internal" href="domains.html#py:method:Greeter.create"><code class="xref py method docutils literal">Greeter.create()</code></a> also resolves to the <code>py</code> domain, like the other
+bare roles above. As with <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout()</code></a>, the <code>~</code> prefix
+shortens the display text — <a class="reference internal" href="domains.html#py:method:Greeter.validate"><code class="xref py method docutils literal">validate()</code></a> links to
 <code>Greeter.validate</code> but displays only <code>validate</code>. Note that none of these
 targets are written qualified anywhere in the <code>Greeter</code> class’s own
 directives above — the qualification comes entirely from nesting.</p>
-<p>The <a class="reference internal" href="domains.html#py:method:Greeter.from_nickname"><code class="xref py method docutils literal">Greeter.from_nickname</code></a> classmethod and <a class="reference internal" href="domains.html#py:method:Greeter.anonymous"><code class="xref py method docutils literal">Greeter.anonymous</code></a>
+<p>The <a class="reference internal" href="domains.html#py:method:Greeter.from_nickname"><code class="xref py method docutils literal">Greeter.from_nickname()</code></a> classmethod and <a class="reference internal" href="domains.html#py:method:Greeter.anonymous"><code class="xref py method docutils literal">Greeter.anonymous()</code></a>
 staticmethod — both defined above with the legacy <code>.. classmethod::</code> /
 <code>.. staticmethod::</code> directive spellings — resolve through the ordinary
 <code>:py:meth:</code> role just like the ones written as <code>.. py:method::</code>, proving
 the legacy aliases are indexed identically.</p>
-<p>The <code>.. decorator::</code> example above defines <a class="reference internal" href="domains.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a> — indexed
+<p>The <code>.. decorator::</code> example above defines <a class="reference internal" href="domains.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod()</code></a> — indexed
 as a plain <code>py:function</code>, so the ordinary <code>:func:</code> role resolves it, and
 its rendered signature is prefixed <code>@classmethod</code>. Likewise
-<a class="reference internal" href="domains.html#py:method:Registry.register"><code class="xref py method docutils literal">Registry.register</code></a>, defined via <code>.. decoratormethod::</code> nested inside
+<a class="reference internal" href="domains.html#py:method:Registry.register"><code class="xref py method docutils literal">Registry.register()</code></a>, defined via <code>.. decoratormethod::</code> nested inside
 <code>Registry</code>, resolves through <code>:meth:</code> exactly like a nested
 <code>.. py:method::</code> would, and renders as <code>@register(cls)</code>.</p>
 <p><a class="reference internal" href="domains.html#py:class:Greeter"><code class="xref py class docutils literal">Greeter</code></a> and the bare role <a class="reference internal" href="domains.html#py:class:ImmutableGreeter"><code class="xref py class docutils literal">ImmutableGreeter</code></a> both
@@ -1038,11 +1051,11 @@ the same target but displays only <code>name</code>.</p>
 <p>Raising a <a class="reference internal" href="domains.html#py:exception:GreeterError"><code class="xref py exception docutils literal">GreeterError</code></a> (or, using the bare role,
 <a class="reference internal" href="domains.html#py:exception:GreeterError"><code class="xref py exception docutils literal">GreeterError</code></a>) signals a greeting failure; <a class="reference internal" href="domains.html#py:exception:InvalidNameError"><code class="xref py exception docutils literal">InvalidNameError</code></a>
 is its <code>:final:</code> subclass. The nested method
-<a class="reference internal" href="domains.html#py:method:InvalidNameError.reason"><code class="xref py method docutils literal">InvalidNameError.reason</code></a> resolves too, proving <code>py:exception</code>
+<a class="reference internal" href="domains.html#py:method:InvalidNameError.reason"><code class="xref py method docutils literal">InvalidNameError.reason()</code></a> resolves too, proving <code>py:exception</code>
 bodies qualify nested domain objects exactly like <code>py:class</code> bodies do. As
 with the other roles above, <code>!</code>/<code>~</code> prefixes work the same way —
 <code class="xref py exception docutils literal">NotARealError</code> renders as plain text with no warning, and
-<a class="reference internal" href="domains.html#py:method:InvalidNameError.reason"><code class="xref py method docutils literal">reason</code></a> links to <code>InvalidNameError.reason</code>
+<a class="reference internal" href="domains.html#py:method:InvalidNameError.reason"><code class="xref py method docutils literal">reason()</code></a> links to <code>InvalidNameError.reason</code>
 but displays only <code>reason</code>.</p>
 <p>Both <a class="reference internal" href="domains.html#py:class:Fault"><code class="xref py exception docutils literal">Fault</code></a> and <a class="reference internal" href="domains.html#py:class:Fault"><code class="xref py class docutils literal">Fault</code></a> (or, using the bare roles,
 <a class="reference internal" href="domains.html#py:class:Fault"><code class="xref py exception docutils literal">Fault</code></a> and <a class="reference internal" href="domains.html#py:class:Fault"><code class="xref py class docutils literal">Fault</code></a>) resolve to the same <code>.. py:class::</code>
@@ -1077,11 +1090,11 @@ bare references above resolve against.</p>
 <dl class="py method">
   <dt id="py:method:clock.clock.now"><em class="property">classmethod</em> <code class="sig-name">clock.now()</code></dt>
   <dd><p>Returns the current time. Written as a flat, unnested sibling signature —
-compare with <a class="reference internal" href="domains.html#py:method:Greeter.greet"><code class="xref py method docutils literal">Greeter.greet</code></a> earlier on this page, which is
+compare with <a class="reference internal" href="domains.html#py:method:Greeter.greet"><code class="xref py method docutils literal">Greeter.greet()</code></a> earlier on this page, which is
 nested instead.</p>
 </dd>
 </dl>
-<p><a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.clock.now</code></a> resolves to the classmethod above, proving the
+<p><a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.clock.now()</code></a> resolves to the classmethod above, proving the
 module and class prefixes are both preserved rather than collapsed into each
 other just because they’re spelled the same.</p>
 <h2 id="target-resolution-order">Target Resolution Order</h2>
@@ -1096,12 +1109,12 @@ difference, because a module and a class there share the same name:</p>
 the current module’s scope first instead and so reaches the <code>py:class</code>
 <code>clock.clock</code>. The dot is markup: it steers the lookup and is never shown
 to the reader, so both of those render as <code>clock</code>.</p>
-<p>A dotted target may also be qualified further: <a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.now</code></a> resolves
+<p>A dotted target may also be qualified further: <a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.now()</code></a> resolves
 to <code>clock.clock.now</code>, the classmethod defined above, by prepending the
 current module to the target as written.</p>
 <p>When a dot-prefixed target matches nothing exactly, Sphinx falls back to
 treating it as a <em>suffix</em> and searching every documented object for it — this
-is how a reference can reach into a module it never names. <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a>
+is how a reference can reach into a module it never names. <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout()</code></a>
 resolves to <code>greetings.shout</code> that way: the current module here is
 <code>clock</code>, so neither <code>clock.shout</code> nor a bare <code>shout</code> exists, and only
 the suffix search finds it.</p>
@@ -1241,7 +1254,7 @@ section above. CPython’s <code>email.compat32-message.rst</code> documents
 <dl class="py function">
   <dt id="py:function:greetings.nod"><code class="sig-name">nod(name)</code></dt>
   <dd><p>Qualified as <code>greetings.nod</code>, under the module the <code>:no-index:</code>
-directive made current: <a class="reference internal" href="domains.html#py:function:greetings.nod"><code class="xref py function docutils literal">greetings.nod</code></a>.</p>
+directive made current: <a class="reference internal" href="domains.html#py:function:greetings.nod"><code class="xref py function docutils literal">greetings.nod()</code></a>.</p>
 </dd>
 </dl>
 

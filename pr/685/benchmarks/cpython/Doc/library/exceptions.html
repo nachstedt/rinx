@@ -433,7 +433,7 @@ attribute, as well as due to possible memory layout incompatibilities.</p>
   <dt id="py:exception:BaseException"><em class="property">exception</em> <code class="sig-name">BaseException</code></dt>
   <dd><p>The base class for all built-in exceptions.  It is not meant to be directly
 inherited by user-defined classes (for that, use <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>).  If
-<a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> is called on an instance of this class, the representation of
+<a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> is called on an instance of this class, the representation of
 the argument(s) to the instance are returned, or the empty string when
 there were no arguments.</p>
 <dl class="py attribute">
@@ -481,8 +481,8 @@ is not a string.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:BaseException.__notes__"><code class="sig-name">__notes__</code></dt>
-  <dd><p>A list of the notes of this exception, which were added with <a class="reference internal" href="exceptions.html#py:method:BaseException.add_note"><code class="xref py method docutils literal">add_note</code></a>.
-This attribute is created when <a class="reference internal" href="exceptions.html#py:method:BaseException.add_note"><code class="xref py method docutils literal">add_note</code></a> is called.</p>
+  <dd><p>A list of the notes of this exception, which were added with <a class="reference internal" href="exceptions.html#py:method:BaseException.add_note"><code class="xref py method docutils literal">add_note()</code></a>.
+This attribute is created when <a class="reference internal" href="exceptions.html#py:method:BaseException.add_note"><code class="xref py method docutils literal">add_note()</code></a> is called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
@@ -513,7 +513,7 @@ performed.</p>
   <dt id="py:exception:LookupError"><em class="property">exception</em> <code class="sig-name">LookupError</code></dt>
   <dd><p>The base class for the exceptions that are raised when a key or index used on
 a mapping or sequence is invalid: <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.  This
-can be raised directly by <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">codecs.lookup</code></a>.</p>
+can be raised directly by <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">codecs.lookup()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="concrete-exceptions">Concrete exceptions</h2>
@@ -549,9 +549,9 @@ set the corresponding attributes:</p>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:EOFError"><em class="property">exception</em> <code class="sig-name">EOFError</code></dt>
-  <dd><p>Raised when the <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input</code></a> function hits an end-of-file condition (EOF)
-without reading any data. (Note: the <code class="xref py method docutils literal">io.IOBase.read</code> and
-<a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">io.IOBase.readline</code></a> methods return an empty string when they hit EOF.)</p>
+  <dd><p>Raised when the <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input()</code></a> function hits an end-of-file condition (EOF)
+without reading any data. (Note: the <code class="xref py method docutils literal">io.IOBase.read()</code> and
+<a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">io.IOBase.readline()</code></a> methods return an empty string when they hit EOF.)</p>
 </dd>
 </dl>
 <dl class="py exception">
@@ -562,7 +562,7 @@ without reading any data. (Note: the <code class="xref py method docutils litera
 <dl class="py exception">
   <dt id="py:exception:GeneratorExit"><em class="property">exception</em> <code class="sig-name">GeneratorExit</code></dt>
   <dd><p>Raised when a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a> or <a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a> is closed;
-see <a class="reference internal" href="../reference/expressions.html#py:method:generator.close"><code class="xref py method docutils literal">generator.close</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:coroutine.close"><code class="xref py method docutils literal">coroutine.close</code></a>.  It
+see <a class="reference internal" href="../reference/expressions.html#py:method:generator.close"><code class="xref py method docutils literal">generator.close()</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:coroutine.close"><code class="xref py method docutils literal">coroutine.close()</code></a>.  It
 directly inherits from <a class="reference internal" href="exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> since
 it is technically not an error.</p>
 </dd>
@@ -635,7 +635,7 @@ quickly as possible or avoid raising it entirely. (See
   <dd><p>Raised when an operation runs out of memory but the situation may still be
 rescued (by deleting some objects).  The associated value is a string indicating
 what kind of (internal) operation ran out of memory. Note that because of the
-underlying memory management architecture (C’s <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> function), the
+underlying memory management architecture (C’s <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> function), the
 interpreter may not always be able to completely recover from this situation; it
 nevertheless raises an exception so that a stack traceback can be printed, in
 case a run-away program was the cause.</p>
@@ -717,17 +717,17 @@ does not exist.</p>
   <dt id="py:attribute:OSError.strerror"><code class="sig-name">strerror</code></dt>
   <dd><p>The corresponding error message, as provided by
 the operating system.  It is formatted by the C
-functions <code class="xref c function docutils literal">perror</code> under POSIX, and <code class="xref c function docutils literal">FormatMessage</code>
+functions <code class="xref c function docutils literal">perror()</code> under POSIX, and <code class="xref c function docutils literal">FormatMessage()</code>
 under Windows.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:OSError.filename"><code class="sig-name">filename</code></dt>
   <dt id="py:attribute:OSError.filename2"><code class="sig-name">filename2</code></dt>
-  <dd><p>For exceptions that involve a file system path (such as <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> or
-<a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink</code></a>), <a class="reference internal" href="exceptions.html#py:attribute:OSError.filename"><code class="xref py attribute docutils literal">filename</code></a> is the file name passed to the function.
+  <dd><p>For exceptions that involve a file system path (such as <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> or
+<a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink()</code></a>), <a class="reference internal" href="exceptions.html#py:attribute:OSError.filename"><code class="xref py attribute docutils literal">filename</code></a> is the file name passed to the function.
 For functions that involve two file system paths (such as
-<a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename</code></a>), <a class="reference internal" href="exceptions.html#py:attribute:OSError.filename2"><code class="xref py attribute docutils literal">filename2</code></a> corresponds to the second
+<a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename()</code></a>), <a class="reference internal" href="exceptions.html#py:attribute:OSError.filename2"><code class="xref py attribute docutils literal">filename2</code></a> corresponds to the second
 file name passed to the function.</p>
 </dd>
 </dl>
@@ -769,17 +769,17 @@ an operation is blocked during interpreter shutdown also known as
 </li>
 <li><p><a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">Joining</code></a> a running daemon thread.</p>
 </li>
-<li><p><a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork</code></a>.</p>
+<li><p><a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork()</code></a>.</p>
 </li>
 </ul>
-<p>See also the <a class="reference internal" href="sys.html#py:function:sys.is_finalizing"><code class="xref py function docutils literal">sys.is_finalizing</code></a> function.</p>
+<p>See also the <a class="reference internal" href="sys.html#py:function:sys.is_finalizing"><code class="xref py function docutils literal">sys.is_finalizing()</code></a> function.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 <p>Previously, a plain <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p><a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">threading.Thread.join</code></a> can now raise this exception.</p>
+<p><a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">threading.Thread.join()</code></a> can now raise this exception.</p>
 </div>
 </dd>
 </dl>
@@ -787,7 +787,7 @@ an operation is blocked during interpreter shutdown also known as
   <dt id="py:exception:RecursionError"><em class="property">exception</em> <code class="sig-name">RecursionError</code></dt>
   <dd><p>This exception is derived from <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.  It is raised when the
 interpreter detects that the maximum recursion depth (see
-<a class="reference internal" href="sys.html#py:function:sys.getrecursionlimit"><code class="xref py function docutils literal">sys.getrecursionlimit</code></a>) is exceeded.</p>
+<a class="reference internal" href="sys.html#py:function:sys.getrecursionlimit"><code class="xref py function docutils literal">sys.getrecursionlimit()</code></a>) is exceeded.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 <p>Previously, a plain <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
@@ -797,7 +797,7 @@ interpreter detects that the maximum recursion depth (see
 <dl class="py exception">
   <dt id="py:exception:ReferenceError"><em class="property">exception</em> <code class="sig-name">ReferenceError</code></dt>
   <dd><p>This exception is raised when a weak reference proxy, created by the
-<a class="reference internal" href="weakref.html#py:function:weakref.proxy"><code class="xref py function docutils literal">weakref.proxy</code></a> function, is used to access an attribute of the referent
+<a class="reference internal" href="weakref.html#py:function:weakref.proxy"><code class="xref py function docutils literal">weakref.proxy()</code></a> function, is used to access an attribute of the referent
 after it has been garbage collected. For more information on weak references,
 see the <a class="reference internal" href="weakref.html#py:module:weakref" title="weakref: Support for weak references and weak dictionaries."><code class="xref py module docutils literal">weakref</code></a> module.</p>
 </dd>
@@ -811,8 +811,8 @@ wrong.</p>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:StopIteration"><em class="property">exception</em> <code class="sig-name">StopIteration</code></dt>
-  <dd><p>Raised by built-in function <a class="reference internal" href="functions.html#py:function:next"><code class="xref py function docutils literal">next</code></a> and an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a>'s
-<a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> method to signal that there are no further
+  <dd><p>Raised by built-in function <a class="reference internal" href="functions.html#py:function:next"><code class="xref py function docutils literal">next()</code></a> and an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a>'s
+<a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__()</code></a> method to signal that there are no further
 items produced by the iterator.</p>
 <dl class="py attribute">
   <dt id="py:attribute:StopIteration.value"><code class="sig-name">StopIteration.value</code></dt>
@@ -847,7 +847,7 @@ error raised in a generator is transformed into a <a class="reference internal" 
 </dl>
 <dl class="py exception">
   <dt id="py:exception:StopAsyncIteration"><em class="property">exception</em> <code class="sig-name">StopAsyncIteration</code></dt>
-  <dd><p>Must be raised by <a class="reference internal" href="../reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a> method of an
+  <dd><p>Must be raised by <a class="reference internal" href="../reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__()</code></a> method of an
 <a class="reference internal" href="../glossary.html#term-asynchronous-iterator"><span class="xref std std-term">asynchronous iterator</span></a> object to stop the iteration.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -858,10 +858,10 @@ error raised in a generator is transformed into a <a class="reference internal" 
   <dt id="py:exception:SyntaxError"><em class="property">exception</em> <code class="sig-name">SyntaxError(message, details)</code></dt>
   <dd><p>Raised when the parser encounters a syntax error.  This may occur in an
 :keyword:`import` statement, in a call to the built-in functions
-<a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>, <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a>,
-or <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>, or when reading the initial script or standard input
+<a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a>, <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a>,
+or <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>, or when reading the initial script or standard input
 (also interactively).</p>
-<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> of the exception instance returns only the error message.
+<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> of the exception instance returns only the error message.
 Details is a tuple whose members are also available as separate attributes.</p>
 <dl class="py attribute">
   <dt id="py:attribute:SyntaxError.filename"><code class="sig-name">filename</code></dt>
@@ -937,22 +937,22 @@ program that triggered the error.</p>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:SystemExit"><em class="property">exception</em> <code class="sig-name">SystemExit</code></dt>
-  <dd><p>This exception is raised by the <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a> function.  It inherits from
+  <dd><p>This exception is raised by the <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a> function.  It inherits from
 <a class="reference internal" href="exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> so that it is not accidentally
 caught by code that catches <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>.  This allows the exception to
 properly propagate up and cause the interpreter to exit.  When it is not
 handled, the Python interpreter exits; no stack traceback is printed.  The
-constructor accepts the same optional argument passed to <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a>.
+constructor accepts the same optional argument passed to <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a>.
 If the value is an integer, it specifies the system exit status (passed to
-C’s <code class="xref c function docutils literal">exit</code> function); if it is <code>None</code>, the exit status is zero; if
+C’s <code class="xref c function docutils literal">exit()</code> function); if it is <code>None</code>, the exit status is zero; if
 it has another type (such as a string), the object’s value is printed and
 the exit status is one.</p>
-<p>A call to <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a> is translated into an exception so that clean-up
+<p>A call to <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a> is translated into an exception so that clean-up
 handlers (:keyword:`finally` clauses of :keyword:`try` statements) can be
 executed, and so that a debugger can execute a script without running the risk
-of losing control.  The <a class="reference internal" href="os.html#py:function:os._exit"><code class="xref py function docutils literal">os._exit</code></a> function can be used if it is
+of losing control.  The <a class="reference internal" href="os.html#py:function:os._exit"><code class="xref py function docutils literal">os._exit()</code></a> function can be used if it is
 absolutely positively necessary to exit immediately (for example, in the child
-process after a call to <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork</code></a>).</p>
+process after a call to <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork()</code></a>).</p>
 <dl class="py attribute">
   <dt id="py:attribute:SystemExit.code"><code class="sig-name">code</code></dt>
   <dd><p>The exit status or error message that is passed to the constructor.
@@ -1155,14 +1155,14 @@ for the rationale), instead of raising <a class="reference internal" href="excep
 </dl>
 <dl class="py exception">
   <dt id="py:exception:IsADirectoryError"><em class="property">exception</em> <code class="sig-name">IsADirectoryError</code></dt>
-  <dd><p>Raised when a file operation (such as <a class="reference internal" href="os.html#py:function:os.remove"><code class="xref py function docutils literal">os.remove</code></a>) is requested
+  <dd><p>Raised when a file operation (such as <a class="reference internal" href="os.html#py:function:os.remove"><code class="xref py function docutils literal">os.remove()</code></a>) is requested
 on a directory.
 Corresponds to <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a> <a class="reference internal" href="errno.html#py:data:errno.EISDIR"><code class="xref py data docutils literal">EISDIR</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:NotADirectoryError"><em class="property">exception</em> <code class="sig-name">NotADirectoryError</code></dt>
-  <dd><p>Raised when a directory operation (such as <a class="reference internal" href="os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir</code></a>) is requested on
+  <dd><p>Raised when a directory operation (such as <a class="reference internal" href="os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir()</code></a>) is requested on
 something which is not a directory.  On most POSIX platforms, it may also be
 raised if an operation attempts to open or traverse a non-directory file as if
 it were a directory.
@@ -1356,7 +1356,7 @@ true for such an exception group, it is included in the result in full.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:BaseExceptionGroup.split"><code class="sig-name">split(condition)</code></dt>
-  <dd><p>Like <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup</code></a>, but returns the pair <code>(match, rest)</code> where <code>match</code>
+  <dd><p>Like <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup()</code></a>, but returns the pair <code>(match, rest)</code> where <code>match</code>
 is <code>subgroup(condition)</code> and <code>rest</code> is the remaining non-matching
 part.</p>
 </dd>
@@ -1365,17 +1365,17 @@ part.</p>
   <dt id="py:method:BaseExceptionGroup.derive"><code class="sig-name">derive(excs)</code></dt>
   <dd><p>Returns an exception group with the same <a class="reference internal" href="exceptions.html#py:attribute:BaseExceptionGroup.message"><code class="xref py attribute docutils literal">message</code></a>, but which
 wraps the exceptions in <code>excs</code>.</p>
-<p>This method is used by <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup</code></a> and <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.split"><code class="xref py method docutils literal">split</code></a>, which
+<p>This method is used by <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup()</code></a> and <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.split"><code class="xref py method docutils literal">split()</code></a>, which
 are used in various contexts to break up an exception group. A
-subclass needs to override it in order to make <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup</code></a>
-and <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.split"><code class="xref py method docutils literal">split</code></a> return instances of the subclass rather
+subclass needs to override it in order to make <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup()</code></a>
+and <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.split"><code class="xref py method docutils literal">split()</code></a> return instances of the subclass rather
 than <a class="reference internal" href="exceptions.html#py:exception:ExceptionGroup"><code class="xref py exception docutils literal">ExceptionGroup</code></a>.</p>
-<p><a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup</code></a> and <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.split"><code class="xref py method docutils literal">split</code></a> copy the
+<p><a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.subgroup"><code class="xref py method docutils literal">subgroup()</code></a> and <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.split"><code class="xref py method docutils literal">split()</code></a> copy the
 <a class="reference internal" href="exceptions.html#py:attribute:BaseException.__traceback__"><code class="xref py attribute docutils literal">__traceback__</code></a>,
 <a class="reference internal" href="exceptions.html#py:attribute:BaseException.__cause__"><code class="xref py attribute docutils literal">__cause__</code></a>, <a class="reference internal" href="exceptions.html#py:attribute:BaseException.__context__"><code class="xref py attribute docutils literal">__context__</code></a> and
 <a class="reference internal" href="exceptions.html#py:attribute:BaseException.__notes__"><code class="xref py attribute docutils literal">__notes__</code></a> fields from
-the original exception group to the one returned by <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.derive"><code class="xref py method docutils literal">derive</code></a>, so
-these fields do not need to be updated by <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.derive"><code class="xref py method docutils literal">derive</code></a>.</p>
+the original exception group to the one returned by <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.derive"><code class="xref py method docutils literal">derive()</code></a>, so
+these fields do not need to be updated by <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.derive"><code class="xref py method docutils literal">derive()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; class MyGroup(ExceptionGroup):
 ...     def derive(self, excs):
@@ -1401,9 +1401,9 @@ these fields do not need to be updated by <a class="reference internal" href="ex
 True</pre></div>
 </dd>
 </dl>
-<p>Note that <a class="reference internal" href="exceptions.html#py:exception:BaseExceptionGroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a> defines <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a>, so
+<p>Note that <a class="reference internal" href="exceptions.html#py:exception:BaseExceptionGroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a> defines <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__()</code></a>, so
 subclasses that need a different constructor signature need to
-override that rather than <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a>. For example, the following
+override that rather than <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a>. For example, the following
 defines an exception group subclass which accepts an exit_code and
 constructs the group’s message from it.</p>
 <div class="highlight hl-code"><pre>

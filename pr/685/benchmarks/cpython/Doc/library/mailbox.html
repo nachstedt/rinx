@@ -418,8 +418,8 @@ with which they will be used and are only meaningful to that <code class="xref p
 instance. A key continues to identify a message even if the corresponding
 message is modified, such as by replacing it with another message.</p>
 <p>Messages may be added to a <code class="xref py class docutils literal">Mailbox</code> instance using the set-like
-method <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.add"><code class="xref py method docutils literal">add</code></a> and removed using a <code>del</code> statement or the set-like
-methods <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.remove"><code class="xref py method docutils literal">remove</code></a> and <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.discard"><code class="xref py method docutils literal">discard</code></a>.</p>
+method <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.add"><code class="xref py method docutils literal">add()</code></a> and removed using a <code>del</code> statement or the set-like
+methods <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.remove"><code class="xref py method docutils literal">remove()</code></a> and <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.discard"><code class="xref py method docutils literal">discard()</code></a>.</p>
 <p><code class="xref py class docutils literal">Mailbox</code> interface semantics differ from dictionary semantics in some
 noteworthy ways. Each time a message is requested, a new representation
 (typically a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> instance) is generated based upon the current
@@ -443,7 +443,7 @@ changed by some other process.  The safest mailbox format to use for such
 tasks is <a class="reference internal" href="mailbox.html#py:class:mailbox.Maildir"><code class="xref py class docutils literal">Maildir</code></a>; try to avoid using single-file formats such as
 <a class="reference internal" href="mailbox.html#py:class:mailbox.mbox"><code class="xref py class docutils literal">mbox</code></a> for
 concurrent writing.  If you’re modifying a mailbox, you <em>must</em> lock it by
-calling the <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.lock"><code class="xref py method docutils literal">lock</code></a> and <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.unlock"><code class="xref py method docutils literal">unlock</code></a> methods <em>before</em> reading any
+calling the <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.lock"><code class="xref py method docutils literal">lock()</code></a> and <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.unlock"><code class="xref py method docutils literal">unlock()</code></a> methods <em>before</em> reading any
 messages in the file or making any changes by adding or deleting a
 message.  Failing to lock the mailbox runs the risk of losing messages or
 corrupting the entire mailbox.</p>
@@ -473,9 +473,9 @@ format-specific information are used.</p>
   <dt id="py:method:mailbox.Mailbox.discard"><code class="sig-name">discard(key)</code></dt>
   <dd><p>Delete the message corresponding to <em>key</em> from the mailbox.</p>
 <p>If no such message exists, a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception is raised if the
-method was called as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.remove"><code class="xref py method docutils literal">remove</code></a> or <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__delitem__"><code class="xref py method docutils literal">__delitem__</code></a> but no
-exception is raised if the method was called as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.discard"><code class="xref py method docutils literal">discard</code></a>. The
-behavior of <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.discard"><code class="xref py method docutils literal">discard</code></a> may be preferred if the underlying mailbox
+method was called as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.remove"><code class="xref py method docutils literal">remove()</code></a> or <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__delitem__"><code class="xref py method docutils literal">__delitem__()</code></a> but no
+exception is raised if the method was called as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.discard"><code class="xref py method docutils literal">discard()</code></a>. The
+behavior of <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.discard"><code class="xref py method docutils literal">discard()</code></a> may be preferred if the underlying mailbox
 format supports concurrent modification by other processes.</p>
 </dd>
 </dl>
@@ -483,7 +483,7 @@ format supports concurrent modification by other processes.</p>
   <dt id="py:method:mailbox.Mailbox.__setitem__"><code class="sig-name">__setitem__(key, message)</code></dt>
   <dd><p>Replace the message corresponding to <em>key</em> with <em>message</em>. Raise a
 <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception if no message already corresponds to <em>key</em>.</p>
-<p>As with <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.add"><code class="xref py method docutils literal">add</code></a>, parameter <em>message</em> may be a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a>
+<p>As with <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.add"><code class="xref py method docutils literal">add()</code></a>, parameter <em>message</em> may be a <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a>
 instance, an <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> instance, a string, a byte
 string, or a file-like object (which should be open in binary mode). If
 <em>message</em> is an
@@ -501,7 +501,7 @@ currently corresponds to <em>key</em> is left unchanged.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.Mailbox.keys"><code class="sig-name">keys()</code></dt>
-  <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.iterkeys"><code class="xref py method docutils literal">iterkeys</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> is returned
+  <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.iterkeys"><code class="xref py method docutils literal">iterkeys()</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> is returned
 rather than an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a></p>
 </dd>
 </dl>
@@ -515,14 +515,14 @@ unless a custom message factory was specified when the <code class="xref py clas
 instance was initialized.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The behavior of <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__iter__"><code class="xref py method docutils literal">__iter__</code></a> is unlike that of dictionaries, which
+<p>The behavior of <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__iter__"><code class="xref py method docutils literal">__iter__()</code></a> is unlike that of dictionaries, which
 iterate over keys.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.Mailbox.values"><code class="sig-name">values()</code></dt>
-  <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.itervalues"><code class="xref py method docutils literal">itervalues</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> is returned
+  <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.itervalues"><code class="xref py method docutils literal">itervalues()</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> is returned
 rather than an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a></p>
 </dd>
 </dl>
@@ -537,7 +537,7 @@ when the <code class="xref py class docutils literal">Mailbox</code> instance wa
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.Mailbox.items"><code class="sig-name">items()</code></dt>
-  <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.iteritems"><code class="xref py method docutils literal">iteritems</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> of pairs is
+  <dd><p>The same as <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.iteritems"><code class="xref py method docutils literal">iteritems()</code></a>, except that a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> of pairs is
 returned rather than an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> of pairs.</p>
 </dd>
 </dl>
@@ -546,8 +546,8 @@ returned rather than an <a class="reference internal" href="../glossary.html#ter
   <dt id="py:method:mailbox.Mailbox.__getitem__"><code class="sig-name">__getitem__(key)</code></dt>
   <dd><p>Return a representation of the message corresponding to <em>key</em>. If no such
 message exists, <em>default</em> is returned if the method was called as
-<a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.get"><code class="xref py method docutils literal">get</code></a> and a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception is raised if the method was
-called as <code class="xref py method docutils literal">__getitem__</code>. The message is represented as an instance
+<a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.get"><code class="xref py method docutils literal">get()</code></a> and a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception is raised if the method was
+called as <code class="xref py method docutils literal">__getitem__()</code>. The message is represented as an instance
 of the appropriate format-specific <a class="reference internal" href="mailbox.html#py:class:mailbox.Message"><code class="xref py class docutils literal">Message</code></a> subclass unless a
 custom message factory was specified when the <code class="xref py class docutils literal">Mailbox</code> instance
 was initialized.</p>
@@ -640,7 +640,7 @@ when the <code class="xref py class docutils literal">Mailbox</code> instance wa
   <dd><p>Parameter <em>arg</em> should be a <em>key</em>-to-<em>message</em> mapping or an iterable of
 (<em>key</em>, <em>message</em>) pairs. Updates the mailbox so that, for each given
 <em>key</em> and <em>message</em>, the message corresponding to <em>key</em> is set to
-<em>message</em> as if by using <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a>. As with <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a>,
+<em>message</em> as if by using <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__setitem__"><code class="xref py method docutils literal">__setitem__()</code></a>. As with <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.__setitem__"><code class="xref py method docutils literal">__setitem__()</code></a>,
 each <em>key</em> must already correspond to a message in the mailbox or else a
 <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception will be raised, so in general it is incorrect
 for <em>arg</em> to be a <code class="xref py class docutils literal">Mailbox</code> instance.</p>
@@ -653,7 +653,7 @@ for <em>arg</em> to be a <code class="xref py class docutils literal">Mailbox</c
 <dl class="py method">
   <dt id="py:method:mailbox.Mailbox.flush"><code class="sig-name">flush()</code></dt>
   <dd><p>Write any pending changes to the filesystem. For some <a class="reference internal" href="mailbox.html#py:class:mailbox.Mailbox"><code class="xref py class docutils literal">Mailbox</code></a>
-subclasses, changes are always written immediately and <code class="xref py method docutils literal">flush</code> does
+subclasses, changes are always written immediately and <code class="xref py method docutils literal">flush()</code> does
 nothing, but you should still make a habit of calling this method.</p>
 </dd>
 </dl>
@@ -771,11 +771,11 @@ faster, because it does not open the message file.
 Use this method when iterating over the keys to determine which
 messages are interesting to get.</p>
 <p>If you do have a <a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> object, use
-its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_flags"><code class="xref py method docutils literal">get_flags</code></a> method instead, because
-changes made by the message’s <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_flags"><code class="xref py method docutils literal">set_flags</code></a>,
-<a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.add_flag"><code class="xref py method docutils literal">add_flag</code></a> and <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.remove_flag"><code class="xref py method docutils literal">remove_flag</code></a>
+its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_flags"><code class="xref py method docutils literal">get_flags()</code></a> method instead, because
+changes made by the message’s <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_flags"><code class="xref py method docutils literal">set_flags()</code></a>,
+<a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.add_flag"><code class="xref py method docutils literal">add_flag()</code></a> and <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.remove_flag"><code class="xref py method docutils literal">remove_flag()</code></a>
 methods are not reflected here until the mailbox’s
-<a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a> method is called.</p>
+<a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.__setitem__"><code class="xref py method docutils literal">__setitem__()</code></a> method is called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -792,9 +792,9 @@ Calling <code>some_mailbox.set_flags(key, flags)</code> is similar to</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">some_mailbox</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">key</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">one_message</span></span></span></pre></div>
 <p>but faster, because it does not open the message file.</p>
 <p>If you do have a <a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> object, use
-its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_flags"><code class="xref py method docutils literal">set_flags</code></a> method instead, because
+its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_flags"><code class="xref py method docutils literal">set_flags()</code></a> method instead, because
 changes made with this mailbox method will not be visible to the
-message object’s method, <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_flags"><code class="xref py method docutils literal">get_flags</code></a>.</p>
+message object’s method, <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_flags"><code class="xref py method docutils literal">get_flags()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -806,8 +806,8 @@ message object’s method, <a class="reference internal" href="mailbox.html#py:m
 by <em>flag</em> without changing other flags. To add more than one
 flag at a time, <em>flag</em> may be a string of more than one character.</p>
 <p>Considerations for using this method versus the message object’s
-<a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.add_flag"><code class="xref py method docutils literal">add_flag</code></a> method are similar to
-those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.set_flags"><code class="xref py method docutils literal">set_flags</code></a>; see the discussion there.</p>
+<a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.add_flag"><code class="xref py method docutils literal">add_flag()</code></a> method are similar to
+those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.set_flags"><code class="xref py method docutils literal">set_flags()</code></a>; see the discussion there.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -819,8 +819,8 @@ those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Mai
 by <em>flag</em> without changing other flags. To remove more than one
 flag at a time, <em>flag</em> may be a string of more than one character.</p>
 <p>Considerations for using this method versus the message object’s
-<a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.remove_flag"><code class="xref py method docutils literal">remove_flag</code></a> method are similar to
-those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.set_flags"><code class="xref py method docutils literal">set_flags</code></a>; see the discussion there.</p>
+<a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.remove_flag"><code class="xref py method docutils literal">remove_flag()</code></a> method are similar to
+those for <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.set_flags"><code class="xref py method docutils literal">set_flags()</code></a>; see the discussion there.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -835,9 +835,9 @@ faster, because it does not open the message file.
 Use this method when iterating over the keys to determine which
 messages are interesting to get.</p>
 <p>If you do have a <a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> object, use
-its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_info"><code class="xref py method docutils literal">get_info</code></a> method instead, because
-changes made by the message’s <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_info"><code class="xref py method docutils literal">set_info</code></a> method
-are not reflected here until the mailbox’s <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a> method
+its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_info"><code class="xref py method docutils literal">get_info()</code></a> method instead, because
+changes made by the message’s <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_info"><code class="xref py method docutils literal">set_info()</code></a> method
+are not reflected here until the mailbox’s <a class="reference internal" href="mailbox.html#py:method:mailbox.Maildir.__setitem__"><code class="xref py method docutils literal">__setitem__()</code></a> method
 is called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -854,9 +854,9 @@ Calling <code>some_mailbox.set_info(key, flags)</code> is similar to</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">some_mailbox</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">key</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">one_message</span></span></span></pre></div>
 <p>but faster, because it does not open the message file.</p>
 <p>If you do have a <a class="reference internal" href="mailbox.html#py:class:mailbox.MaildirMessage"><code class="xref py class docutils literal">MaildirMessage</code></a> object, use
-its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_info"><code class="xref py method docutils literal">set_info</code></a> method instead, because
+its <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.set_info"><code class="xref py method docutils literal">set_info()</code></a> method instead, because
 changes made with this mailbox method will not be visible to the
-message object’s method, <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_info"><code class="xref py method docutils literal">get_info</code></a>.</p>
+message object’s method, <a class="reference internal" href="mailbox.html#py:method:mailbox.MaildirMessage.get_info"><code class="xref py method docutils literal">get_info()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -948,8 +948,8 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.mbox.get_file"><code class="sig-name">get_file(key, from_=False)</code></dt>
-  <dd><p>Using the file after calling <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.flush"><code class="xref py method docutils literal">flush</code></a> or
-<a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.close"><code class="xref py method docutils literal">close</code></a> on the <code class="xref py class docutils literal">mbox</code> instance may yield
+  <dd><p>Using the file after calling <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.flush"><code class="xref py method docutils literal">flush()</code></a> or
+<a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.close"><code class="xref py method docutils literal">close()</code></a> on the <code class="xref py class docutils literal">mbox</code> instance may yield
 unpredictable results or raise an exception.</p>
 <p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
 The first line of an mbox file entry is the Unix “From “ line.
@@ -967,7 +967,7 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
   <dt id="py:method:mailbox.mbox.lock"><code class="sig-name">lock()</code></dt>
   <dt id="py:method:mailbox.mbox.unlock"><code class="sig-name">unlock()</code></dt>
   <dd><p>Three locking mechanisms are used—dot locking and, if available, the
-<code class="xref c function docutils literal">flock</code> and <code class="xref c function docutils literal">lockf</code> system calls.</p>
+<code class="xref c function docutils literal">flock()</code> and <code class="xref c function docutils literal">lockf()</code> system calls.</p>
 </dd>
 </dl>
 </dd>
@@ -1048,7 +1048,7 @@ sequences, the empty dictionary is returned.</p>
   <dt id="py:method:mailbox.MH.set_sequences"><code class="sig-name">set_sequences(sequences)</code></dt>
   <dd><p>Re-define the sequences that exist in the mailbox based upon <em>sequences</em>,
 a dictionary of names mapped to key lists, like returned by
-<a class="reference internal" href="mailbox.html#py:method:mailbox.MH.get_sequences"><code class="xref py method docutils literal">get_sequences</code></a>.</p>
+<a class="reference internal" href="mailbox.html#py:method:mailbox.MH.get_sequences"><code class="xref py method docutils literal">get_sequences()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1076,7 +1076,7 @@ a message for deletion by prepending a comma to its name is not used.</p>
   <dt id="py:method:mailbox.MH.lock"><code class="sig-name">lock()</code></dt>
   <dt id="py:method:mailbox.MH.unlock"><code class="sig-name">unlock()</code></dt>
   <dd><p>Three locking mechanisms are used—dot locking and, if available, the
-<code class="xref c function docutils literal">flock</code> and <code class="xref c function docutils literal">lockf</code> system calls. For MH mailboxes, locking
+<code class="xref c function docutils literal">flock()</code> and <code class="xref c function docutils literal">lockf()</code> system calls. For MH mailboxes, locking
 the mailbox means locking the :file:`.mh_sequences` file and, only for the
 duration of any operations that affect them, locking individual message
 files.</p>
@@ -1097,7 +1097,7 @@ nothing.</p>
 <dl class="py method">
   <dt id="py:method:mailbox.MH.close"><code class="sig-name">close()</code></dt>
   <dd><p><code class="xref py class docutils literal">MH</code> instances do not keep any open files, so this method is
-equivalent to <a class="reference internal" href="mailbox.html#py:method:mailbox.MH.unlock"><code class="xref py method docutils literal">unlock</code></a>.</p>
+equivalent to <a class="reference internal" href="mailbox.html#py:method:mailbox.MH.unlock"><code class="xref py method docutils literal">unlock()</code></a>.</p>
 </dd>
 </dl>
 </dd>
@@ -1168,7 +1168,7 @@ representation.</p>
   <dt id="py:method:mailbox.Babyl.lock"><code class="sig-name">lock()</code></dt>
   <dt id="py:method:mailbox.Babyl.unlock"><code class="sig-name">unlock()</code></dt>
   <dd><p>Three locking mechanisms are used—dot locking and, if available, the
-<code class="xref c function docutils literal">flock</code> and <code class="xref c function docutils literal">lockf</code> system calls.</p>
+<code class="xref c function docutils literal">flock()</code> and <code class="xref c function docutils literal">lockf()</code> system calls.</p>
 </dd>
 </dl>
 </dd>
@@ -1213,8 +1213,8 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:mailbox.MMDF.get_file"><code class="sig-name">get_file(key, from_=False)</code></dt>
-  <dd><p>Using the file after calling <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.flush"><code class="xref py method docutils literal">flush</code></a> or
-<a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.close"><code class="xref py method docutils literal">close</code></a> on the <code class="xref py class docutils literal">MMDF</code> instance may yield
+  <dd><p>Using the file after calling <a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.flush"><code class="xref py method docutils literal">flush()</code></a> or
+<a class="reference internal" href="mailbox.html#py:method:mailbox.Mailbox.close"><code class="xref py method docutils literal">close()</code></a> on the <code class="xref py class docutils literal">MMDF</code> instance may yield
 unpredictable results or raise an exception.</p>
 <p>Note: This method has an extra parameter (<em>from_</em>) compared with other classes.
 The first line of an mbox file entry is the Unix “From “ line.
@@ -1225,7 +1225,7 @@ If <em>from_</em> is False, the first line of the file is dropped.</p>
   <dt id="py:method:mailbox.MMDF.lock"><code class="sig-name">lock()</code></dt>
   <dt id="py:method:mailbox.MMDF.unlock"><code class="sig-name">unlock()</code></dt>
   <dd><p>Three locking mechanisms are used—dot locking and, if available, the
-<code class="xref c function docutils literal">flock</code> and <code class="xref c function docutils literal">lockf</code> system calls.</p>
+<code class="xref c function docutils literal">flock()</code> and <code class="xref c function docutils literal">lockf()</code> system calls.</p>
 </dd>
 </dl>
 </dd>
@@ -1643,8 +1643,8 @@ are excluded.</p>
 leading “From “ or trailing newline. For convenience, <em>time_</em> may be
 specified and will be formatted appropriately and appended to <em>from_</em>. If
 <em>time_</em> is specified, it should be a <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">time.struct_time</code></a> instance, a
-tuple suitable for passing to <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>, or <code>True</code> (to use
-<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">time.gmtime</code></a>).</p>
+tuple suitable for passing to <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a>, or <code>True</code> (to use
+<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">time.gmtime()</code></a>).</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -2300,8 +2300,8 @@ are excluded.</p>
 leading “From “ or trailing newline. For convenience, <em>time_</em> may be
 specified and will be formatted appropriately and appended to <em>from_</em>. If
 <em>time_</em> is specified, it should be a <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">time.struct_time</code></a> instance, a
-tuple suitable for passing to <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime</code></a>, or <code>True</code> (to use
-<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">time.gmtime</code></a>).</p>
+tuple suitable for passing to <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">time.strftime()</code></a>, or <code>True</code> (to use
+<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">time.gmtime()</code></a>).</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -2543,8 +2543,7 @@ interesting:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mailbox</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">message</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mailbox</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">mbox</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">~/mbox<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subject</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">message</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">subject<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span>       <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Could possibly be None.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subject</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">message</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">subject<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span>       <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Could possibly be None.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subject</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">python<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subject</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">lower</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subject</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>To copy all mail from a Babyl mailbox to an MH mailbox, converting all of the
@@ -2574,35 +2573,28 @@ due to malformed messages in the mailbox:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">message</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inbox</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">key</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-keyword hl-control hl-exception hl-catch hl-python">except</span> <span class="hl-meta hl-generic-name hl-python">email</span>.<span class="hl-meta hl-generic-name hl-python">errors</span>.<span class="hl-meta hl-generic-name hl-python">MessageParseError</span><span class="hl-punctuation hl-section hl-block hl-exception hl-catch hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-continue hl-python">continue</span>                <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> The message is malformed. Just leave it.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-continue hl-python">continue</span>                <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> The message is malformed. Just leave it.</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">name</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">list_names</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">list_id</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">message</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">list-id<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">list_id</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">list_id</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get mailbox to use
-</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get mailbox to use</span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">box</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">boxes</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Write copy to disk before removing original.
-</span></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> If there&#39;s a crash, you might duplicate a message, but
-</span></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> that&#39;s better than losing a message completely.
-</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Write copy to disk before removing original.</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> If there&#39;s a crash, you might duplicate a message, but</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> that&#39;s better than losing a message completely.</span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">box</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">lock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">box</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">message</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">box</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">flush</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">box</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">unlock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Remove original message
-</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Remove original message</span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inbox</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">lock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inbox</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">discard</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">key</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inbox</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">flush</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inbox</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">unlock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">            <span class="hl-keyword hl-control hl-flow hl-break hl-python">break</span>               <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Found destination, so stop looking.
-</span></span>
+<span class="hl-source hl-python">            <span class="hl-keyword hl-control hl-flow hl-break hl-python">break</span>               <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Found destination, so stop looking.</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">box</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">boxes</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">itervalues</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">box</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
