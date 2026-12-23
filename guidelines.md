@@ -174,6 +174,7 @@ details of a single construct belong in its ADR.
 
 - After every code change, run `cargo clippy --workspace --tests` (fixing warnings rather than suppressing them), `cargo fmt`, and `bazel build //examples:site`.
 - Do not commit unless explicitly asked.
+- Until the first stable release, choose the right behaviour over compatibility: changed URLs, output, rules and options need no fallback for the old form.
 - Give every commit a conventional-commit subject and a body summarizing what it does and the notable decisions behind it.
 - File a GitHub issue for every problem discovered but not resolved in the current change.
 - Resolve a bug at its cause, in every phase that shows it, rather than patching the one symptom reported.
