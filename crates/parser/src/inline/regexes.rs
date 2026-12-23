@@ -213,7 +213,7 @@ static LINKS: &[(&LazyLock<Regex>, &str)] = &[
     (&PHRASED_LINK_REGEX, "phrased"),
 ];
 
-/// Every pattern tried by [`parse_inline_text`], paired with the `kind` tag
+/// Every pattern tried by [`parse_inline_text`], with the `kind` tag
 /// [`handle_inline_match`] dispatches on: the roles, the links, and last the
 /// catch-all [`NAMED_ROLE_REGEX`].
 ///
@@ -228,12 +228,41 @@ static LINKS: &[(&LazyLock<Regex>, &str)] = &[
 ///
 /// [`parse_inline_text`]: super::text::parse_inline_text
 /// [`handle_inline_match`]: super::dispatch::handle_inline_match
-pub(super) fn scan_patterns() -> impl Iterator<Item = (&'static Regex, &'static str)> {
-    ROLES
-        .iter()
-        .map(|role| (&**role.pattern, role.kind))
-        .chain(LINKS.iter().map(|(pattern, kind)| (&***pattern, *kind)))
-        .chain(std::iter::once((&*NAMED_ROLE_REGEX, "named_role")))
+pub(super) fn scan_patterns() -> impl Iterator<Item = ScanPattern> {
+    let roles = ROLES.iter().map(|role| ScanPattern {
+        regex: role.pattern,
+        kind: role.kind,
+        reads: Reads::RolesNamed(role.spec.names),
+    });
+    let links = LINKS.iter().map(|&(regex, kind)| ScanPattern {
+        regex,
+        kind,
+        reads: Reads::Link,
+    });
+    let named = ScanPattern {
+        regex: &NAMED_ROLE_REGEX,
+        kind: "named_role",
+        reads: Reads::AnyRole,
+    };
+    roles.chain(links).chain(std::iter::once(named))
+}
+
+/// One pattern of [`scan_patterns`].
+pub(super) struct ScanPattern {
+    pub(super) regex: &'static LazyLock<Regex>,
+    pub(super) kind: &'static str,
+    pub(super) reads: Reads,
+}
+
+/// What a [`ScanPattern`] reads, as far as the text it opens with tells.
+#[derive(Debug, Clone, Copy)]
+pub(super) enum Reads {
+    /// ``:name:`text` `` for one of these names, less their prefixes.
+    RolesNamed(&'static [&'static str]),
+    /// ``:name:`text` `` for any name.
+    AnyRole,
+    /// A hyperlink reference, which opens with a backquote.
+    Link,
 }
 
 /// The shape of a role name this scan can match: what [`NAMED_ROLE_REGEX`]

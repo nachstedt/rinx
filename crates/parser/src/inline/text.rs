@@ -5,13 +5,15 @@
 use regex::{Match, Regex};
 use rinx_ast::{Domain, InlineNode};
 
+use super::anchored::{AnchoredPatterns, Opening};
 use super::dispatch::handle_inline_match;
 use super::escapes::{EscapedText, unescape, unescape_keeping_backslashes};
-use super::interpreted::{handle_interpreted_text, prefix_role_trailer, refused};
-use super::markup::{InlineMarkup, find_inline_markup};
+use super::interpreted::{handle_interpreted_text, is_prefix_role, prefix_role_trailer, refused};
+use super::markup::{Closes, InlineMarkup, find_inline_markup, inline_markup_at};
 use super::punctuation::may_open_markup_at;
 use super::regexes::scan_patterns;
-use super::simple_reference::find_simple_reference;
+use super::scan_ahead::Ahead;
+use super::simple_reference::{find_simple_reference, simple_reference_at};
 use super::source_map::SourceMap;
 use super::syntax::record_inline_syntax;
 use super::typography::apply_smart_typography;
@@ -41,82 +43,145 @@ pub(crate) fn parse_inline_text_mapped(
     let escaped = EscapedText::new(raw_text);
     let paragraph_text = escaped.as_str();
 
+    let mut finders = Finders::new(paragraph_text, AnchoredPatterns::shared());
     let mut inlines = Vec::new();
-    let mut last_match_end = 0;
+    // Where the plain text not yet pushed starts, and where the scan resumes:
+    // apart while start-strings that stay text are passed over, so the text
+    // around them still reaches smart typography as one run.
+    let mut text_start = 0;
+    let mut from = 0;
 
-    while last_match_end < paragraph_text.len() {
-        let remaining = &paragraph_text[last_match_end..];
-
-        let mut all_matches = Vec::new();
-        for (regex, kind) in scan_patterns() {
-            if let Some(m) = find_where_markup_may_open(regex, paragraph_text, last_match_end) {
-                all_matches.push((
-                    m.start() - last_match_end,
-                    m.end() - last_match_end,
-                    Candidate::Role(kind),
-                ));
-            }
-        }
-        if let Some((start, end, markup)) = find_inline_markup(paragraph_text, last_match_end) {
-            all_matches.push((start, end, Candidate::Markup(markup)));
-        }
-        if let Some((start, end, node)) = find_simple_reference(paragraph_text, last_match_end) {
-            all_matches.push((start, end, Candidate::Markup(InlineMarkup::Node(node))));
-        }
-
-        let earliest = all_matches
-            .into_iter()
-            .min_by_key(|(start, end, _)| (*start, std::cmp::Reverse(*end)));
-
-        if let Some((start, mut end, candidate)) = earliest {
-            if start > 0 {
-                inlines.push(unescape_node(InlineNode::Text(apply_smart_typography(
-                    &remaining[..start],
-                ))));
-            }
-            let node = match candidate {
-                Candidate::Role(kind) => match role_trailer(kind, &remaining[end..]) {
-                    Some((refusal, length)) => {
-                        end += length;
-                        refused(&remaining[start..end], refusal)
-                    }
-                    None => {
-                        handle_inline_match(kind, &remaining[start..end], None, default_domain, ctx)
-                    }
-                },
-                Candidate::Markup(InlineMarkup::Node(node)) => node,
-                Candidate::Markup(InlineMarkup::Interpreted { body, suffix_role }) => {
-                    handle_interpreted_text(
-                        &remaining[start..end],
-                        &body,
-                        suffix_role.as_deref(),
-                        default_domain,
-                        ctx,
-                    )
-                }
-            };
-            record_inline_syntax(
-                &remaining[start..end],
-                &node,
-                last_match_end + start,
-                map,
-                ctx,
-            );
-            let span = map.span(last_match_end + start, last_match_end + end, ctx);
-            inlines.push(unescape_node(node).with_span(span));
-            last_match_end += end;
-        } else {
-            inlines.push(unescape_node(InlineNode::Text(apply_smart_typography(
-                remaining,
-            ))));
+    while from < paragraph_text.len() {
+        let earliest = finders.earliest(paragraph_text, from);
+        let Some((start, mut end, candidate)) = earliest else {
             break;
+        };
+        let node = match candidate {
+            Candidate::Markup(InlineMarkup::Text) => {
+                from = end;
+                continue;
+            }
+            Candidate::Role(kind) => match role_trailer(kind, &paragraph_text[end..]) {
+                Some((refusal, length)) => {
+                    end += length;
+                    refused(&paragraph_text[start..end], refusal)
+                }
+                None => handle_inline_match(
+                    kind,
+                    &paragraph_text[start..end],
+                    None,
+                    default_domain,
+                    ctx,
+                ),
+            },
+            Candidate::Markup(InlineMarkup::Node(node)) => node,
+            Candidate::Markup(InlineMarkup::Interpreted { body, suffix_role }) => {
+                handle_interpreted_text(
+                    &paragraph_text[start..end],
+                    &body,
+                    suffix_role.as_deref(),
+                    default_domain,
+                    ctx,
+                )
+            }
+        };
+        if start > text_start {
+            inlines.push(unescape_node(InlineNode::Text(apply_smart_typography(
+                &paragraph_text[text_start..start],
+            ))));
         }
+        record_inline_syntax(&paragraph_text[start..end], &node, start, map, ctx);
+        let span = map.span(start, end, ctx);
+        inlines.push(unescape_node(node).with_span(span));
+        text_start = end;
+        from = end;
+    }
+    if text_start < paragraph_text.len() {
+        inlines.push(unescape_node(InlineNode::Text(apply_smart_typography(
+            &paragraph_text[text_start..],
+        ))));
     }
     inlines
 }
 
-/// The earliest match of `pattern` in `text` at or after byte `from` that
-/// starts where docutils' start-string context allows markup to open.
+/// Every finder the scan asks, with what each found ahead of it (see
+/// [`super::scan_ahead`]) and the paragraph's end-strings.
+struct Finders<'p> {
+    closes: Closes,
+    anchored: &'p AnchoredPatterns,
+    roles: Vec<Ahead<&'static str>>,
+    markup: Ahead<InlineMarkup>,
+    references: Ahead<InlineNode>,
+}
+
+impl<'p> Finders<'p> {
+    fn new(text: &str, anchored: &'p AnchoredPatterns) -> Self {
+        Self {
+            closes: Closes::find(text),
+            anchored,
+            roles: scan_patterns().map(|_| Ahead::new()).collect(),
+            markup: Ahead::new(),
+            references: Ahead::new(),
+        }
+    }
+
+    /// The earliest construct in `text` at or after `from`, where the scan
+    /// resumed, as its start and end byte offsets: the longest among those
+    /// starting there, and the first finder's among equally long ones.
+    ///
+    /// As docutils goes on with the rest of the string, every finder sees
+    /// nothing before `from`: the position after whatever the scan consumed —
+    /// a construct, or a start-string it refused — counts as a text start.
+    fn earliest(&mut self, text: &str, from: usize) -> Option<(usize, usize, Candidate)> {
+        let rest = &text[from..];
+        let opening = Opening::read(rest);
+        let mut all_matches = Vec::new();
+        for (index, (pattern, ahead)) in scan_patterns().zip(&mut self.roles).enumerate() {
+            let kind = pattern.kind;
+            let found = ahead.find(
+                from,
+                || {
+                    let m = self.anchored.find(index, &pattern, opening, rest)?;
+                    Some((from + m.start(), from + m.end(), kind))
+                },
+                || {
+                    find_where_markup_may_open(pattern.regex, text, from)
+                        .map(|m| (m.start(), m.end(), kind))
+                },
+            );
+            if let Some((start, end, kind)) = found {
+                all_matches.push((start, end, Candidate::Role(kind)));
+            }
+        }
+        // A backquote read as opening bare text is a role's, once the scan
+        // resumed right at the role: `x_:a.b:` before it.
+        self.markup
+            .forget_if(|start| is_prefix_role(text, from, start));
+        let found = self.markup.find(
+            from,
+            || inline_markup_at(text, from, from, &self.closes),
+            || find_inline_markup(text, from, &self.closes),
+        );
+        if let Some((start, end, markup)) = found {
+            all_matches.push((start, end, Candidate::Markup(markup)));
+        }
+        let found = self.references.find(
+            from,
+            || simple_reference_at(text, from),
+            || find_simple_reference(text, from),
+        );
+        if let Some((start, end, node)) = found {
+            all_matches.push((start, end, Candidate::Markup(InlineMarkup::Node(node))));
+        }
+        all_matches
+            .into_iter()
+            .min_by_key(|(start, end, _)| (*start, std::cmp::Reverse(*end)))
+    }
+}
+
+/// The earliest match of `pattern` in `text` at or after byte `from`, where
+/// the scan resumed, that starts where docutils' start-string context allows
+/// markup to open — `from` itself always does.
 ///
 /// The role and link patterns are matched against the text itself, so they
 /// cannot see what precedes them; asked here, ``word:func:`x` `` and
@@ -129,7 +194,7 @@ fn find_where_markup_may_open<'t>(
     let mut search_from = from;
     loop {
         let found = pattern.find_at(text, search_from)?;
-        if may_open_markup_at(text, found.start()) {
+        if may_open_markup_at(&text[from..], found.start() - from) {
             return Some(found);
         }
         search_from = found.start() + text[found.start()..].chars().next()?.len_utf8();
@@ -138,6 +203,7 @@ fn find_where_markup_may_open<'t>(
 
 /// One construct the scan could read next: a role or link from the role
 /// table, by its `kind` tag, or what the markup scan found.
+#[derive(Debug, PartialEq, Eq)]
 enum Candidate {
     Role(&'static str),
     Markup(InlineMarkup),
@@ -293,8 +359,8 @@ mod tests {
     }
 
     #[test]
-    fn test_find_where_markup_may_open_reads_the_context_before_from() {
-        // Given — the scan resumes right after a word
+    fn test_find_where_markup_may_open_reads_from_as_a_text_start() {
+        // Given — the scan resumed right after a word
         let pattern = Regex::new(":r:`[^`]+`").unwrap();
         let text = "word:r:`x` (:r:`y`)";
 
@@ -302,7 +368,76 @@ mod tests {
         let found = find_where_markup_may_open(&pattern, text, 4);
 
         // Then
-        assert_eq!(found.map(|m| m.start()), Some(12));
+        assert_eq!(found.map(|m| m.start()), Some(4));
+    }
+
+    #[test]
+    fn test_finders_earliest_prefers_the_earliest_then_the_longest() {
+        // Given — a role, and an emphasis before it
+        let text = "*a* :title:`b`";
+        let mut finders = Finders::new(text, AnchoredPatterns::shared());
+
+        // When / Then
+        assert_eq!(
+            finders.earliest(text, 0),
+            Some((
+                0,
+                3,
+                Candidate::Markup(InlineMarkup::Node(InlineNode::Emphasis("a".to_string())))
+            ))
+        );
+        assert!(matches!(
+            finders.earliest(text, 3),
+            Some((4, 14, Candidate::Role(_)))
+        ));
+    }
+
+    #[test]
+    fn test_finders_earliest_reads_a_role_right_where_the_scan_resumed() {
+        // Given — glued to an asterisk that opens nothing
+        let text = "*:title:`b`";
+        let mut finders = Finders::new(text, AnchoredPatterns::shared());
+
+        // When
+        let first = finders.earliest(text, 0);
+        let second = finders.earliest(text, 1);
+
+        // Then
+        assert!(
+            matches!(
+                first,
+                Some((0, 1, Candidate::Markup(InlineMarkup::Node(_))))
+            ),
+            "{first:?}"
+        );
+        assert!(
+            matches!(second, Some((1, 11, Candidate::Role(_)))),
+            "{second:?}"
+        );
+    }
+
+    #[test]
+    fn test_finders_earliest_compiles_an_anchored_copy_only_for_a_role_it_reads() {
+        // Given — plain text, a construct a colon or a backquote follows, and
+        // a role right after one: a process parses one document, so every
+        // copy compiled is startup time each document of a build pays
+        for (text, compiled) in [
+            ("Hello.", vec![]),
+            ("*a* and :sup:`2` or ``b``: `c`.", vec![]),
+            ("``a``:sup:`2`", vec!["script", "named_role"]),
+        ] {
+            let anchored = AnchoredPatterns::new();
+            let mut finders = Finders::new(text, &anchored);
+
+            // When
+            let mut from = 0;
+            while let Some((_, end, _)) = finders.earliest(text, from) {
+                from = end;
+            }
+
+            // Then
+            assert_eq!(anchored.compiled_kinds(), compiled, "{text}");
+        }
     }
 
     #[test]

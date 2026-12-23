@@ -3,11 +3,13 @@
 //!
 //! [`text`] drives the scan and owns the entry point; it consults
 //! [`regexes`] for what to look for, [`markup`] for emphasis/strong/literal
-//! spans, [`simple_reference`] for `name_` and `name__`, and [`dispatch`] to
-//! build a node once something matches — which in
-//! turn hands the domain roles to [`roles`]. [`interpreted`] is text in
-//! backquotes with no role before it: it reads the role written after, or
-//! the default role, and builds the node through that same dispatch.
+//! spans, [`simple_reference`] for `name_` and `name__`, keeping what each
+//! found ahead in [`scan_ahead`] and reading a role right where it resumed
+//! through [`anchored`], and [`dispatch`] to build a node once something
+//! matches — which in turn hands the domain roles to [`roles`].
+//! [`interpreted`] is text in backquotes with no role before it: it reads the
+//! role written after, or the default role, and builds the node through that
+//! same dispatch.
 //! [`escapes`], [`punctuation`], [`simple_name`] and [`typography`] are the
 //! text-level primitives the rest is phrased in; [`simple_name`]'s predicate
 //! is re-exported for an editor deciding whether a name needs backquotes.
@@ -22,6 +24,7 @@
 //! The escape primitives are re-exported for the block-level target parser,
 //! which reads a target's name with the same escapes.
 
+mod anchored;
 mod dispatch;
 mod escapes;
 mod interpreted;
@@ -30,6 +33,7 @@ mod markup;
 mod punctuation;
 mod regexes;
 mod roles;
+mod scan_ahead;
 mod simple_name;
 mod simple_reference;
 mod source_map;

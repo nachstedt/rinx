@@ -98,35 +98,31 @@ fn ends_markup(rest: &str) -> bool {
     rest.chars().next().is_none_or(can_follow_end_string)
 }
 
-/// Every backquote at or after `search_start` that could close interpreted
-/// text, with what follows it: not preceded by whitespace, not escaped, and
-/// followed by something [`read_trailer`] accepts.
+/// Every backquote in `text` that could close interpreted text, with what
+/// follows it: not preceded by whitespace, not escaped, and followed by
+/// something [`read_trailer`] accepts.
 ///
 /// Computed once per scan, as [`super::markup`] does for its markers, so a
 /// failed opener never rescans the text.
-pub(super) fn find_interpreted_closes(
-    full_text: &str,
-    search_start: usize,
-) -> Vec<(usize, Trailer, usize)> {
-    full_text[search_start..]
-        .match_indices('`')
-        .map(|(offset, _)| search_start + offset)
+pub(super) fn find_interpreted_closes(text: &str) -> Vec<(usize, Trailer, usize)> {
+    text.match_indices('`')
+        .map(|(position, _)| position)
         .filter(|&position| {
-            full_text[..position]
+            text[..position]
                 .chars()
                 .next_back()
                 .is_some_and(|c| !c.is_whitespace())
-                && !is_escaped_at(full_text, position)
+                && !is_escaped_at(text, position)
         })
         .filter_map(|position| {
-            read_trailer(&full_text[position + 1..])
-                .map(|(trailer, length)| (position, trailer, length))
+            read_trailer(&text[position + 1..]).map(|(trailer, length)| (position, trailer, length))
         })
         .collect()
 }
 
 /// Interpreted text opening with the backquote at `start_pos`, as the end
-/// byte offset and what was found, or `None` when it opens none.
+/// byte offset and what was found, or `None` when it opens none. The scan
+/// resumed at `from` (see [`super::markup::read_start_string`]).
 ///
 /// None when a role is written right before the backquote — the role table
 /// reads that, a role this build does not know included — or
@@ -134,17 +130,18 @@ pub(super) fn find_interpreted_closes(
 /// reads too. A role together with a reference is refused here, so the text
 /// is reported rather than half-read.
 pub(super) fn try_match_interpreted(
-    full_text: &str,
+    text: &str,
+    from: usize,
     start_pos: usize,
     closes: &[(usize, Trailer, usize)],
 ) -> Option<(usize, InlineMarkup)> {
-    if follows_prefix_role(full_text, start_pos) {
+    if follows_prefix_role(text, from, start_pos) {
         return None;
     }
-    let search_pos = opening_search_start(full_text, start_pos, 1)?;
+    let search_pos = opening_search_start(text, from, start_pos, 1)?;
     let index = closes.partition_point(|(position, _, _)| *position < search_pos);
     let (close, trailer, length) = closes.get(index)?;
-    let body = full_text[start_pos + 1..*close].to_string();
+    let body = text[start_pos + 1..*close].to_string();
     let end = close + 1 + length;
     let markup = match trailer {
         Trailer::None => InlineMarkup::Interpreted {
@@ -157,7 +154,7 @@ pub(super) fn try_match_interpreted(
         },
         Trailer::Reference => return None,
         Trailer::RoleAndReference => InlineMarkup::Node(refused(
-            &full_text[start_pos..end],
+            &text[start_pos..end],
             RoleRefusal::RoleAndReference,
         )),
     };
@@ -165,10 +162,18 @@ pub(super) fn try_match_interpreted(
 }
 
 /// Whether the backquote at `position` is the one after a ``:name:`` role,
-/// itself written where markup may start.
-fn follows_prefix_role(full_text: &str, position: usize) -> bool {
-    prefix_role_start(&full_text[..position])
-        .is_some_and(|start| may_open_markup_at(full_text, start))
+/// itself written where markup may start, in the text the scan sees from
+/// `from` on.
+pub(super) fn follows_prefix_role(text: &str, from: usize, position: usize) -> bool {
+    let seen = &text[from..];
+    prefix_role_start(&seen[..position - from]).is_some_and(|start| may_open_markup_at(seen, start))
+}
+
+/// Whether the text from `from` up to the backquote at `position` is a whole
+/// ``:name:`` role: one only a scan that resumed at `from` sees, when what
+/// precedes it is glued to it. Never one when the scan is past `position`.
+pub(super) fn is_prefix_role(text: &str, from: usize, position: usize) -> bool {
+    text.get(from..position).and_then(prefix_role_start) == Some(0)
 }
 
 /// A role whose trailer the scan refused, as the source text it is shown as.
@@ -266,11 +271,12 @@ fn spell_role(role: &str, body: &str) -> String {
 /// counts only if the schema declares it or the document has defined it by
 /// now: otherwise it would stay text, which is not a role.
 fn matching_role_kind(spelled: &str, ctx: &ParseCtx<'_>) -> Option<&'static str> {
-    let kind = scan_patterns().find_map(|(regex, kind)| {
-        regex
+    let kind = scan_patterns().find_map(|pattern| {
+        pattern
+            .regex
             .find(spelled)
             .is_some_and(|m| m.start() == 0 && m.end() == spelled.len())
-            .then_some(kind)
+            .then_some(pattern.kind)
     })?;
     let known = kind != "named_role"
         || handle_entity_role_match(spelled, ctx.schema).is_some()
@@ -406,7 +412,7 @@ mod tests {
         let text = crate::inline::escapes::EscapedText::new(r"`a ` \` b`:sub: c`x");
 
         // When
-        let closes = find_interpreted_closes(text.as_str(), 1);
+        let closes = find_interpreted_closes(text.as_str());
 
         // Then — the spaced and escaped ones close nothing, nor the last,
         // which a letter follows
@@ -417,10 +423,10 @@ mod tests {
     fn test_try_match_interpreted_reads_bare_text() {
         // Given
         let text = "a `b c` d";
-        let closes = find_interpreted_closes(text, 0);
+        let closes = find_interpreted_closes(text);
 
         // When
-        let found = try_match_interpreted(text, 2, &closes);
+        let found = try_match_interpreted(text, 0, 2, &closes);
 
         // Then
         assert_eq!(
@@ -439,10 +445,10 @@ mod tests {
     fn test_try_match_interpreted_reads_a_suffix_role() {
         // Given
         let text = "`2`:sup:";
-        let closes = find_interpreted_closes(text, 0);
+        let closes = find_interpreted_closes(text);
 
         // When
-        let found = try_match_interpreted(text, 0, &closes);
+        let found = try_match_interpreted(text, 0, 0, &closes);
 
         // Then
         assert_eq!(
@@ -461,20 +467,20 @@ mod tests {
     fn test_try_match_interpreted_leaves_a_reference_to_the_role_table() {
         // Given
         let text = "`link`_ and `x`";
-        let closes = find_interpreted_closes(text, 0);
+        let closes = find_interpreted_closes(text);
 
         // When / Then
-        assert_eq!(try_match_interpreted(text, 0, &closes), None);
+        assert_eq!(try_match_interpreted(text, 0, 0, &closes), None);
     }
 
     #[test]
     fn test_try_match_interpreted_refuses_a_role_and_a_reference() {
         // Given
         let text = "`x`:sub:_";
-        let closes = find_interpreted_closes(text, 0);
+        let closes = find_interpreted_closes(text);
 
         // When
-        let found = try_match_interpreted(text, 0, &closes);
+        let found = try_match_interpreted(text, 0, 0, &closes);
 
         // Then
         assert_eq!(
@@ -494,10 +500,10 @@ mod tests {
     fn test_try_match_interpreted_leaves_a_backquote_after_a_prefix_role() {
         // Given
         let text = ":a.b:`x`";
-        let closes = find_interpreted_closes(text, 0);
+        let closes = find_interpreted_closes(text);
 
         // When / Then
-        assert_eq!(try_match_interpreted(text, 5, &closes), None);
+        assert_eq!(try_match_interpreted(text, 0, 5, &closes), None);
     }
 
     #[test]
@@ -539,10 +545,28 @@ mod tests {
     #[test]
     fn test_follows_prefix_role_needs_the_role_where_markup_may_start() {
         // Given / When / Then
-        assert!(follows_prefix_role(":ab:`", 4));
-        assert!(follows_prefix_role("see :ab:`", 8));
-        assert!(!follows_prefix_role("x:ab:`", 5));
-        assert!(!follows_prefix_role("see:`", 4));
+        assert!(follows_prefix_role(":ab:`", 0, 4));
+        assert!(follows_prefix_role("see :ab:`", 0, 8));
+        assert!(!follows_prefix_role("x:ab:`", 0, 5));
+        assert!(!follows_prefix_role("see:`", 0, 4));
+    }
+
+    #[test]
+    fn test_follows_prefix_role_sees_nothing_before_where_the_scan_resumed() {
+        // Given / When / Then — glued to a word, unless the scan resumed
+        // right before the role; cut off, if it resumed inside it
+        assert!(follows_prefix_role("x:ab:`", 1, 5));
+        assert!(!follows_prefix_role(":ab:`", 1, 4));
+    }
+
+    #[test]
+    fn test_is_prefix_role_needs_the_role_to_fill_the_text() {
+        // Given / When / Then
+        assert!(is_prefix_role("x_:a.b:`", 2, 7));
+        assert!(!is_prefix_role("x_ :a.b:`", 2, 8));
+        assert!(!is_prefix_role("x_:a.b `", 2, 7));
+        assert!(!is_prefix_role("x_`", 2, 2));
+        assert!(!is_prefix_role(":a:`x`", 6, 3));
     }
 
     #[test]

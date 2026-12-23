@@ -96,11 +96,12 @@ impl SourceMap {
             .find(|segment| segment.text_offset <= offset)?;
         let within = offset - segment.text_offset;
         // Characters, not bytes — and clamped, since `within` may land past
-        // this segment's text or inside a multi-byte character.
-        let characters = segment
-            .text
-            .char_indices()
-            .take_while(|(index, _)| *index < within)
+        // this segment's text or inside a multi-byte character, which then
+        // counts. Counted over a slice rather than char by char: a long line
+        // holding many constructs asks once per construct.
+        let text = &segment.text;
+        let characters = text[..text.ceil_char_boundary(within.min(text.len()))]
+            .chars()
             .count();
         ctx.position(segment.source_line, segment.source_column + characters)
     }
@@ -198,6 +199,18 @@ mod tests {
 
         // Then it reports column 4 — the third character — not column 6
         assert_eq!(position.position, Position::new(1, 4));
+    }
+
+    #[test]
+    fn test_an_offset_inside_a_character_counts_that_character() {
+        // Given
+        let map = SourceMap::single_line("\u{3c0}x", 0, 0);
+
+        // When — one byte into the two-byte pi
+        let position = map.position(1, &ctx()).expect("within the segment");
+
+        // Then
+        assert_eq!(position.position, Position::new(1, 2));
     }
 
     #[test]

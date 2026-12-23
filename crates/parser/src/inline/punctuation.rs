@@ -70,6 +70,23 @@ pub(super) fn can_follow_end_string(c: char) -> bool {
         || in_ranges(c, CLOSING_DELIMITERS)
 }
 
+/// Whether `opener` and `closer` are a matching pair of opening and closing
+/// characters, as `(` and `)` or `„` and `“`: a start-string between them is
+/// quoted, and opens nothing.
+///
+/// docutils' `punctuation_chars.match_chars`: the closer at the opener's
+/// place in [`MATCHING_PAIRS`], or one of its [`QUOTE_PAIRS`].
+pub(super) fn match_chars(opener: char, closer: char) -> bool {
+    let Some(&(_, matching)) = MATCHING_PAIRS.iter().find(|&&(open, _)| open == opener) else {
+        return false;
+    };
+    closer == matching
+        || QUOTE_PAIRS
+            .iter()
+            .find(|&&(open, _)| open == opener)
+            .is_some_and(|(_, closers)| closers.contains(&closer))
+}
+
 /// Opening delimiters: a markup start-string may directly follow one.
 /// Expanded from docutils' `punctuation_chars.openers` (97 characters in 80 ranges).
 static OPENERS: &[(char, char)] = &[
@@ -379,6 +396,124 @@ static CLOSING_DELIMITERS: &[(char, char)] = &[
     ('\\', '\\'),
 ];
 
+/// docutils' `openers` and `closers` side by side: the closer at each
+/// opener's place. Kept in docutils' order, duplicate opener included, since
+/// `match_chars` takes the first place an opener has.
+static MATCHING_PAIRS: &[(char, char)] = &[
+    ('"', '"'),
+    ('\'', '\''),
+    ('(', ')'),
+    ('<', '>'),
+    ('\\', '\\'),
+    ('[', ']'),
+    ('{', '}'),
+    ('\u{f3a}', '\u{f3b}'),
+    ('\u{f3c}', '\u{f3d}'),
+    ('\u{169b}', '\u{169c}'),
+    ('\u{2045}', '\u{2046}'),
+    ('\u{207d}', '\u{207e}'),
+    ('\u{208d}', '\u{208e}'),
+    ('\u{2329}', '\u{232a}'),
+    ('\u{2768}', '\u{2769}'),
+    ('\u{276a}', '\u{276b}'),
+    ('\u{276c}', '\u{276d}'),
+    ('\u{276e}', '\u{276f}'),
+    ('\u{2770}', '\u{2771}'),
+    ('\u{2772}', '\u{2773}'),
+    ('\u{2774}', '\u{2775}'),
+    ('\u{27c5}', '\u{27c6}'),
+    ('\u{27e6}', '\u{27e7}'),
+    ('\u{27e8}', '\u{27e9}'),
+    ('\u{27ea}', '\u{27eb}'),
+    ('\u{27ec}', '\u{27ed}'),
+    ('\u{27ee}', '\u{27ef}'),
+    ('\u{2983}', '\u{2984}'),
+    ('\u{2985}', '\u{2986}'),
+    ('\u{2987}', '\u{2988}'),
+    ('\u{2989}', '\u{298a}'),
+    ('\u{298b}', '\u{298c}'),
+    ('\u{298d}', '\u{298e}'),
+    ('\u{298f}', '\u{2990}'),
+    ('\u{2991}', '\u{2992}'),
+    ('\u{2993}', '\u{2994}'),
+    ('\u{2995}', '\u{2996}'),
+    ('\u{2997}', '\u{2998}'),
+    ('\u{29d8}', '\u{29d9}'),
+    ('\u{29da}', '\u{29db}'),
+    ('\u{29fc}', '\u{29fd}'),
+    ('\u{2e22}', '\u{2e23}'),
+    ('\u{2e24}', '\u{2e25}'),
+    ('\u{2e26}', '\u{2e27}'),
+    ('\u{2e28}', '\u{2e29}'),
+    ('\u{3008}', '\u{3009}'),
+    ('\u{300a}', '\u{300b}'),
+    ('\u{300c}', '\u{300d}'),
+    ('\u{300e}', '\u{300f}'),
+    ('\u{3010}', '\u{3011}'),
+    ('\u{3014}', '\u{3015}'),
+    ('\u{3016}', '\u{3017}'),
+    ('\u{3018}', '\u{3019}'),
+    ('\u{301a}', '\u{301b}'),
+    ('\u{301d}', '\u{301e}'),
+    ('\u{301d}', '\u{301f}'),
+    ('\u{fd3e}', '\u{fd3f}'),
+    ('\u{fe17}', '\u{fe18}'),
+    ('\u{fe35}', '\u{fe36}'),
+    ('\u{fe37}', '\u{fe38}'),
+    ('\u{fe39}', '\u{fe3a}'),
+    ('\u{fe3b}', '\u{fe3c}'),
+    ('\u{fe3d}', '\u{fe3e}'),
+    ('\u{fe3f}', '\u{fe40}'),
+    ('\u{fe41}', '\u{fe42}'),
+    ('\u{fe43}', '\u{fe44}'),
+    ('\u{fe47}', '\u{fe48}'),
+    ('\u{fe59}', '\u{fe5a}'),
+    ('\u{fe5b}', '\u{fe5c}'),
+    ('\u{fe5d}', '\u{fe5e}'),
+    ('\u{ff08}', '\u{ff09}'),
+    ('\u{ff3b}', '\u{ff3d}'),
+    ('\u{ff5b}', '\u{ff5d}'),
+    ('\u{ff5f}', '\u{ff60}'),
+    ('\u{ff62}', '\u{ff63}'),
+    ('\u{ab}', '\u{bb}'),
+    ('\u{2018}', '\u{2019}'),
+    ('\u{201c}', '\u{201d}'),
+    ('\u{2039}', '\u{203a}'),
+    ('\u{2e02}', '\u{2e03}'),
+    ('\u{2e04}', '\u{2e05}'),
+    ('\u{2e09}', '\u{2e0a}'),
+    ('\u{2e0c}', '\u{2e0d}'),
+    ('\u{2e1c}', '\u{2e1d}'),
+    ('\u{2e20}', '\u{2e21}'),
+    ('\u{201a}', '\u{201b}'),
+    ('\u{201e}', '\u{201f}'),
+    ('\u{bb}', '\u{ab}'),
+    ('\u{2019}', '\u{2018}'),
+    ('\u{201d}', '\u{201c}'),
+    ('\u{203a}', '\u{2039}'),
+    ('\u{2e03}', '\u{2e02}'),
+    ('\u{2e05}', '\u{2e04}'),
+    ('\u{2e0a}', '\u{2e09}'),
+    ('\u{2e0d}', '\u{2e0c}'),
+    ('\u{2e1d}', '\u{2e1c}'),
+    ('\u{2e21}', '\u{2e20}'),
+    ('\u{201b}', '\u{201a}'),
+    ('\u{201f}', '\u{201e}'),
+];
+
+/// docutils' `quote_pairs`: the closing quotes other languages pair an
+/// opening quote with, beyond the one [`MATCHING_PAIRS`] gives it.
+static QUOTE_PAIRS: &[(char, &[char])] = &[
+    ('\u{bb}', &['\u{bb}']),
+    ('\u{2018}', &['\u{201a}']),
+    ('\u{2019}', &['\u{2019}']),
+    ('\u{201a}', &['\u{2018}', '\u{2019}']),
+    ('\u{201c}', &['\u{201e}']),
+    ('\u{201e}', &['\u{201c}', '\u{201d}']),
+    ('\u{201d}', &['\u{201d}']),
+    ('\u{203a}', &['\u{203a}']),
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -566,6 +701,44 @@ mod tests {
 
             // Then
             assert_eq!(count, expected, "{name} has the wrong character count");
+        }
+    }
+
+    // --- match_chars ---
+
+    #[test]
+    fn test_match_chars_pairs_an_opener_with_its_closer() {
+        // Given / When / Then
+        for (opener, closer) in [('(', ')'), ('"', '"'), ('[', ']'), ('\u{ab}', '\u{bb}')] {
+            assert!(match_chars(opener, closer), "{opener}{closer}");
+        }
+    }
+
+    #[test]
+    fn test_match_chars_pairs_a_language_specific_quote() {
+        // Given / When / Then — German and Swedish quotes
+        assert!(match_chars('\u{201e}', '\u{201c}'));
+        assert!(match_chars('\u{201e}', '\u{201d}'));
+        assert!(match_chars('\u{bb}', '\u{bb}'));
+    }
+
+    #[test]
+    fn test_match_chars_refuses_a_mismatch_or_a_non_opener() {
+        // Given / When / Then
+        assert!(!match_chars('(', ']'));
+        assert!(!match_chars(')', '('));
+        assert!(!match_chars('a', 'a'));
+    }
+
+    #[test]
+    fn test_matching_pairs_take_their_openers_and_closers_from_the_tables() {
+        // Given / When / Then — every pair but the backslash, which the
+        // regular-expression form escaped, is an opener and a closer
+        for &(opener, closer) in MATCHING_PAIRS {
+            if opener != '\\' {
+                assert!(in_ranges(opener, OPENERS), "{opener:?}");
+                assert!(in_ranges(closer, CLOSERS), "{closer:?}");
+            }
         }
     }
 }
