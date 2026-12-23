@@ -5,6 +5,7 @@
 //! Here because [`crate::DocumentAnchors`] keeps the document's other ids
 //! clear of them, and every later phase links to them.
 
+use crate::section_id::section_slug;
 use crate::target_name::TargetName;
 
 /// The `id` an entity's anchor carries, and the fragment a link to it uses.
@@ -28,11 +29,21 @@ pub fn entity_of_anchor(anchor: &str) -> Option<&str> {
     anchor.strip_prefix("entity-").filter(|id| !id.is_empty())
 }
 
-/// Builds the `id` an equation is anchored under, matching Sphinx so an
-/// `:eq:` href is predictable from the label alone.
+/// Builds the `id` an equation is anchored under, matching Sphinx's
+/// `make_id('equation-…')` so an `:eq:` href is predictable from the label
+/// alone.
+///
+/// A label holding nothing an id may be made of (`公式一`) keeps its
+/// characters, with hyphens for its blanks: Sphinx gives every such equation
+/// the id `equation`, so a link to the second would lead to the first.
 #[must_use]
 pub fn equation_anchor_id(label: &TargetName) -> String {
-    format!("equation-{}", label.as_str())
+    let id = section_slug(&format!("equation-{}", label.as_str()));
+    if id == "equation" {
+        format!("equation-{}", label.as_str().replace(' ', "-"))
+    } else {
+        id
+    }
 }
 
 #[cfg(test)]
@@ -72,6 +83,27 @@ mod tests {
 
         // When / Then
         assert_eq!(entity_anchor(id), entity_anchor(id));
+    }
+
+    #[test]
+    fn test_equation_anchor_id_is_spelled_as_an_id() {
+        // Given / When / Then — `make_id('equation-…')`, as in Sphinx
+        for (label, id) in [
+            ("my eq", "equation-my-eq"),
+            ("eq:mass_energy", "equation-eq-mass-energy"),
+            ("1.2", "equation-1-2"),
+        ] {
+            assert_eq!(equation_anchor_id(&TargetName::new(label)), id);
+        }
+    }
+
+    #[test]
+    fn test_equation_anchor_id_tells_labels_without_ascii_apart() {
+        // Given / When / Then — Sphinx gives each the id `equation`
+        assert_eq!(
+            equation_anchor_id(&TargetName::new("\u{6587} \u{5b57}")),
+            "equation-\u{6587}-\u{5b57}"
+        );
     }
 
     #[test]

@@ -73,6 +73,13 @@ incompatible ways.
 - Domain-object anchors keep the name's case (`#py:class:pkg.Greeter`, was
   `#py:class:pkg.greeter`), so hand-written links to the old lowercase fragments
   no longer reach their object.
+- The `id` of a label, a `:name:` or an equation is spelled as docutils and
+  Sphinx spell it: `.. _My label:` is `#my-label` (was `#my label`, no valid
+  `id`), `foo_bar` is `#foo-bar` and `3.4-changes` is `#changes`. `:ref:`,
+  `name_`, `:eq:` and `objects.inv` follow; a hand-written link to an old
+  fragment no longer reaches its place. Names made of lowercase letters, digits
+  and single hyphens, starting with a letter, keep their `id`, except that one
+  whose `id` another name of the page already has gets a number after it.
 
 ### Removed
 

@@ -30,8 +30,9 @@ pub struct ProjectIndex {
     pub target_titles: BTreeMap<TargetName, String>,
     /// The anchor a target renders with, for the targets whose anchor is not
     /// simply their name — an entity's is `entity-<id>`, in the id's own case,
-    /// and a label's has a number after it when something else on its page is
-    /// anchored by its name (`rinx_ast::DocumentAnchors`).
+    /// and a label's is its name as docutils spells an id (`my-label` for
+    /// `My label`), with a number after it when something else on its page
+    /// holds that one (`rinx_ast::DocumentAnchors`).
     ///
     /// Read through [`Self::target_anchor`], never directly: that is the one
     /// place a `:ref:` link and a written `objects.inv` entry learn where a
@@ -232,8 +233,8 @@ impl ProjectIndex {
     }
 
     /// The fragment a link to the internal target `name` uses: the anchor
-    /// recorded for it, or else the normalized name itself, which is what
-    /// every ordinary label renders its `id` as.
+    /// recorded for it, or else the normalized name itself, which is the `id`
+    /// of every label whose name is spelled like one already.
     #[must_use]
     pub fn target_anchor<'a>(&'a self, name: &'a TargetName) -> &'a str {
         self.target_anchors

@@ -146,14 +146,11 @@ mod tests {
     }
 
     #[test]
-    fn test_render_target_anchor_escapes_a_quote_in_the_name() {
+    fn test_render_target_anchor_spells_the_name_as_an_id() {
         // Given / When
         let html = page(".. _the \"best\" way:\n\nText.\n");
 
         // Then
-        assert_eq!(
-            html,
-            "<a id=\"the &quot;best&quot; way\"></a>\n<p>Text.</p>\n"
-        );
+        assert_eq!(html, "<a id=\"the-best-way\"></a>\n<p>Text.</p>\n");
     }
 }

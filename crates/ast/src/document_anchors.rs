@@ -54,8 +54,8 @@ pub struct DocumentAnchors {
 impl DocumentAnchors {
     /// Hands out the ids of the document whose top-level nodes are `nodes`.
     ///
-    /// A section directly below a label its title spells shares that label's
-    /// id: docutils moves the ids of a target onto the element after it. A
+    /// A section directly below a label spelled as the same id shares it:
+    /// docutils moves the ids of a target onto the element after it. A
     /// name defined twice keeps the id of its first definition; the later
     /// ones get none (`docs/decisions/039-duplicate-definitions.md`).
     ///
@@ -113,8 +113,8 @@ impl DocumentAnchors {
     }
 
     /// The id the label, `:name:` or inline target `name` carries — for a name
-    /// this document does not define, the name itself, which is what a label's
-    /// id is unless something else took it. An entity's id is [`entity_anchor`]'s.
+    /// this document does not define, the name itself. An entity's id is
+    /// [`entity_anchor`]'s.
     #[must_use]
     pub fn target<'a>(&'a self, name: &'a TargetName) -> &'a str {
         self.targets.get(name).map_or(name.as_str(), String::as_str)
@@ -142,7 +142,7 @@ impl DocumentAnchors {
         let slug = section_slug(title);
         let shared = labels
             .iter()
-            .find(|label| label.as_str() == slug)
+            .find(|label| !slug.is_empty() && section_slug(label.as_str()) == slug)
             .and_then(|label| {
                 let id = SectionId::from_normalized(self.targets.get(label)?)?;
                 Some((label.clone(), id))
@@ -161,7 +161,6 @@ impl DocumentAnchors {
     fn name_targets(&mut self, node: &Node, chained: &ChainedTargets<'_>) -> Vec<TargetName> {
         let mut named = Vec::new();
         for target in explicit_targets_among(std::slice::from_ref(node), chained) {
-            let name = target.name.as_str();
             let id = match target.kind {
                 ExplicitTargetKind::Chained(_) => {
                     self.chained.insert(target.name);
@@ -173,8 +172,9 @@ impl DocumentAnchors {
                 {
                     continue;
                 }
-                ExplicitTargetKind::Internal => self.allocator.allocate(name),
-                ExplicitTargetKind::Inline => self.allocator.allocate_inline_target(name),
+                ExplicitTargetKind::Internal | ExplicitTargetKind::Inline => {
+                    self.allocator.allocate_target(target.name.as_str())
+                }
             };
             self.targets.insert(target.name.clone(), id);
             named.push(target.name);
@@ -567,6 +567,64 @@ mod tests {
 
         // When / Then
         assert_eq!(section_ids(&nodes), ["equation-euler"]);
+    }
+
+    #[test]
+    fn test_a_label_is_spelled_as_docutils_spells_an_id() {
+        // Given — the last leaves nothing of its name
+        let nodes = vec![
+            label("My label"),
+            paragraph(),
+            label("foo_bar"),
+            paragraph(),
+            label("3.4-changes"),
+            paragraph(),
+            label("\u{6587}"),
+        ];
+
+        // When / Then
+        assert_eq!(target_id(&nodes, "my label"), "my-label");
+        assert_eq!(target_id(&nodes, "foo_bar"), "foo-bar");
+        assert_eq!(target_id(&nodes, "3.4-changes"), "changes");
+        assert_eq!(target_id(&nodes, "\u{6587}"), "target-1");
+    }
+
+    #[test]
+    fn test_labels_spelled_as_one_id_are_numbered() {
+        // Given
+        let nodes = vec![label("foo_bar"), label("foo-bar"), label("foo bar")];
+
+        // When / Then
+        assert_eq!(target_id(&nodes, "foo_bar"), "foo-bar");
+        assert_eq!(target_id(&nodes, "foo-bar"), "foo-bar-1");
+        assert_eq!(target_id(&nodes, "foo bar"), "foo-bar-2");
+    }
+
+    #[test]
+    fn test_a_section_shares_the_id_of_a_label_spelled_like_its_title() {
+        // Given — two names, one id
+        let nodes = vec![label("getting_started"), heading("Getting Started")];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then
+        assert_eq!(anchors.sections()[&1].as_str(), "getting-started");
+        assert!(!anchors.needs_anchor(&TargetName::new("getting_started")));
+    }
+
+    #[test]
+    fn test_a_label_and_a_section_leaving_no_id_stay_apart() {
+        // Given — neither name holds a character an id may hold
+        let nodes = vec![label("\u{6587}"), heading("\u{6587}")];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then
+        assert_eq!(anchors.target(&TargetName::new("\u{6587}")), "target-1");
+        assert_eq!(anchors.sections()[&1].as_str(), "section-1");
+        assert!(anchors.needs_anchor(&TargetName::new("\u{6587}")));
     }
 
     #[test]

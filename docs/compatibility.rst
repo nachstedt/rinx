@@ -493,6 +493,8 @@ Directives
          labelled equations are numbered, per document.
        - Under ``:nowrap:``, environments such as ``align`` restart their
          count in every directive.
+       - An equation whose label has no ASCII letter or digit keeps the
+         label in its ``id``; Sphinx gives all of them the id ``equation``.
    * - .. _compatibility-autodoc:
 
        autodoc (``.. automodule::``, ``.. autofunction::``, …)
