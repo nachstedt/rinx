@@ -1,6 +1,7 @@
 //! The parser module converts RST text into an Abstract Syntax Tree (Document).
 
 pub(crate) mod blocks;
+pub(crate) mod column_line;
 pub(crate) mod context;
 pub(crate) mod default_role;
 pub(crate) mod diagnostics;
@@ -12,6 +13,7 @@ pub(crate) mod headings;
 pub(crate) mod indent;
 pub(crate) mod inline;
 pub(crate) mod line_endings;
+pub(crate) mod line_shifts;
 pub(crate) mod parser_config;
 pub(crate) mod syntax_recorder;
 pub(crate) mod tab_expansion;

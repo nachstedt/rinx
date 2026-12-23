@@ -25,6 +25,7 @@ use rinx_entity::{EntitySchema, EntityType};
 
 use crate::default_role::DefaultRole;
 use crate::document_roles::DocumentRoles;
+use crate::line_shifts::LineShifts;
 use crate::parser_config::ParserConfig;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::TabColumns;
@@ -293,6 +294,11 @@ pub struct ParseCtx<'a> {
     /// A Jinja pass runs before the tabs are expanded, so a column passes
     /// through this first and through the template map second.
     tab_columns: Option<&'a TabColumns>,
+    /// How far the lines of the table cell being parsed are written from the
+    /// display column the cell starts at — see [`crate::line_shifts`]. Keyed
+    /// by the parsed text's own lines, and added to a column before its tabs
+    /// are undone.
+    line_shifts: Option<&'a LineShifts>,
     /// Whether a section title may stand here — see [`SectionTitles`].
     ///
     /// Not changed by [`Self::nested`], which only re-bases positions: the
@@ -357,6 +363,7 @@ impl<'a> ParseCtx<'a> {
             include_stack: &[],
             template_map: None,
             tab_columns: None,
+            line_shifts: None,
             section_titles: SectionTitles::Allowed,
             writable_suppressions: true,
         }
@@ -568,6 +575,35 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// The shifts of a table cell's lines, the first of them this slice's
+    /// `first_line`: `starts` pairs the display column the cell starts at with
+    /// the index of the character written there. Those of a cell this one is
+    /// nested in are added.
+    pub(crate) fn line_shifts(
+        &self,
+        first_line: usize,
+        starts: impl Iterator<Item = (usize, usize)>,
+    ) -> LineShifts {
+        // Without an origin no position is ever reported.
+        let first = self.origin.map_or(0, |origin| {
+            origin.line + u32::try_from(first_line).unwrap_or(0)
+        });
+        let shifts = starts.zip(first..).map(|((column, character), line)| {
+            let own = i32::try_from(character).unwrap_or(0) - i32::try_from(column).unwrap_or(0);
+            own + self.line_shifts.map_or(0, |outer| outer.at(line))
+        });
+        LineShifts::new(first, shifts.collect())
+    }
+
+    /// This context for a cell whose lines are written `shifts` away from its
+    /// display column.
+    pub(crate) fn with_line_shifts<'b>(&'b self, shifts: &'b LineShifts) -> ParseCtx<'b> {
+        ParseCtx {
+            line_shifts: Some(shifts),
+            ..*self
+        }
+    }
+
     /// `text`, the whole of `local_line`, with the tabs it was written with.
     ///
     /// For a directive reading its content as data in which a tab means
@@ -766,6 +802,7 @@ impl<'a> ParseCtx<'a> {
             file: Some(file),
             template_map: None,
             tab_columns: None,
+            line_shifts: None,
             ..*self
         }
     }
@@ -813,6 +850,7 @@ impl<'a> ParseCtx<'a> {
             // Its own are set by [`with_tab_columns`](Self::with_tab_columns):
             // the including file's tabs stood elsewhere.
             tab_columns: None,
+            line_shifts: None,
             // A fragment's titles are allowed exactly where the `.. include::`
             // stands allows them: the splice is transparent.
             section_titles: self.section_titles,
@@ -860,7 +898,9 @@ impl<'a> ParseCtx<'a> {
             .first_line_column
             .filter(|_| local_line == 0)
             .unwrap_or(origin.column);
-        let column = first_column + u32::try_from(local_column).unwrap_or(0);
+        let shift = self.line_shifts.map_or(0, |shifts| shifts.at(line));
+        let column =
+            (first_column + u32::try_from(local_column).unwrap_or(0)).saturating_add_signed(shift);
         Some(Position::new(line, column))
     }
 
@@ -1019,6 +1059,50 @@ mod tests {
         // Then — the included file's columns are its own
         let point = included.position(0, 8).expect("positioned");
         assert_eq!(point.position, Position::new(1, 9));
+    }
+
+    #[test]
+    fn test_line_shifts_move_a_nested_position_and_add_up_when_nested() {
+        // Given a cell at column 5 whose first line starts one character
+        // earlier, holding one at column 3 whose first line starts one later
+        let base = ParseCtx::with_domain(Domain::Py);
+        let outer = base.line_shifts(1, [(5, 4), (5, 5)].into_iter());
+        let shifted = base.with_line_shifts(&outer);
+        let cell = shifted.nested(1, 5);
+        let inner = cell.line_shifts(0, [(3, 5)].into_iter());
+        let inner_shifted = cell.with_line_shifts(&inner);
+        let inner_cell = inner_shifted.nested(0, 3);
+
+        // When
+        let columns = [
+            cell.position(0, 0),
+            cell.position(1, 0),
+            inner_cell.position(0, 0),
+        ]
+        .map(|point| point.map(|point| (point.position.line, point.position.column)));
+
+        // Then
+        assert_eq!(columns, [Some((2, 5)), Some((3, 6)), Some((2, 10))]);
+    }
+
+    #[test]
+    fn test_included_and_spliced_text_does_not_keep_the_line_shifts() {
+        // Given
+        let base = ParseCtx::with_domain(Domain::Py);
+        let shifts = base.line_shifts(0, std::iter::once((0, 4)));
+        let ctx = base.with_line_shifts(&shifts);
+        assert_eq!(ctx.position(0, 0).map(|at| at.position.column), Some(5));
+
+        // When
+        let contexts = [
+            ctx.included(FileId::new(0), "a.txt", &[]),
+            ctx.spliced(FileId::new(0)),
+        ];
+
+        // Then
+        for other in contexts {
+            assert_eq!(other.position(0, 0).map(|at| at.position.column), Some(1));
+        }
     }
 
     #[test]

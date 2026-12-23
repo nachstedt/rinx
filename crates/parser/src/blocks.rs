@@ -51,6 +51,8 @@ mod simple_name_pipeline_tests;
 #[cfg(test)]
 mod tab_stop_pipeline_tests;
 #[cfg(test)]
+mod table_pipeline_tests;
+#[cfg(test)]
 mod text_end_pipeline_tests;
 #[cfg(test)]
 mod title_in_paragraph_tests;

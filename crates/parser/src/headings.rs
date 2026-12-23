@@ -164,9 +164,12 @@ pub(super) fn detect_adornment(lines: &[&str], i: usize) -> Option<DetectedHeadi
 /// Only the title may be inset (docutils' `Line.indent`), and is measured with
 /// its inset; both adornments start in column 0. A short overline that does not
 /// match its underline is not one — below [`MIN_TOLERATED_ADORNMENT`] docutils
-/// reads it as text.
+/// reads it as text. Nor is one that is a block's marker, such as a lone `|`.
 fn detect_overlined_title(lines: &[&str], i: usize) -> Option<DetectedHeading> {
     let overline = column_zero_adornment(lines.get(i)?)?;
+    if opens_marked_block(overline) {
+        return None;
+    }
     let text = lines.get(i + 1)?.trim();
     let underline = column_zero_adornment(lines.get(i + 2)?)?;
     if text.is_empty() || is_section_adornment(text) {

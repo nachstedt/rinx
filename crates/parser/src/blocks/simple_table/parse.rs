@@ -1,11 +1,13 @@
 //! The simple-table parse itself: walking the table's lines, delimiting rows
 //! at each column-span underline, and lowering each row into cells.
 
+use crate::blocks::table::report_no_blank_line_after_table;
+use crate::column_line::ColumnLine;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
 use crate::indent::{indent_width, strip_indent};
-use rinx_ast::{Node, TableRow};
+use rinx_ast::{DiagnosticCode, Node, TableRow};
 
 use super::borders::{is_simple_table_top, parse_column_spans};
 use super::layout::{HeadBodyRule, collect_simple_table_lines, find_head_body_rule};
@@ -42,10 +44,10 @@ pub(crate) fn try_parse_simple_table(
         HeadBodyRule::At(index) => Some(index),
     };
 
-    let grid: Vec<Vec<char>> = raw_rows.iter().map(|row| row.chars().collect()).collect();
+    let grid: Vec<ColumnLine> = raw_rows.iter().map(|row| ColumnLine::new(row)).collect();
     let columns = parse_column_spans(&raw_rows[0]);
 
-    let mut ctx = SimpleTableCtx {
+    let mut table = SimpleTableCtx {
         grid: &grid,
         columns: &columns,
         indent,
@@ -54,7 +56,15 @@ pub(crate) fn try_parse_simple_table(
         diagnostics,
         parse_ctx: ctx,
     };
-    let rows = build_rows(&mut ctx, raw_rows.len())?;
+    let rows = build_rows(&mut table, raw_rows.len())?;
+
+    report_no_blank_line_after_table(
+        DiagnosticCode::TableSimpleNoBlankLine,
+        lines,
+        start_i + consumed,
+        diagnostics,
+        ctx,
+    );
 
     // The bottom border always terminates a row, so there is always at least
     // one. Rows starting after the header rule are body rows; if the rule has

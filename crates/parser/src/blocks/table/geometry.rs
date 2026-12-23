@@ -1,5 +1,3 @@
-use super::cell_borders::CellBorders;
-
 /// Whether `line` opens or closes a grid table, as docutils'
 /// `grid_table_top_pat` (`\+-[-+]+-\+ *$`) decides: a `+`/`-` border that
 /// starts with `+-` and ends with `-+`. A line of only `+` characters is a
@@ -27,16 +25,6 @@ fn is_border_line(line: &str, rule: char) -> bool {
     })
 }
 
-/// Extracts the text inside a cell's borders.
-pub(super) fn extract_cell_text(grid: &[Vec<char>], cell: CellBorders) -> NormalizedCell {
-    let cell_lines: Vec<String> = grid[cell.top + 1..cell.bottom]
-        .iter()
-        .map(|row| row[cell.left + 1..cell.right].iter().collect())
-        .collect();
-
-    normalize_cell_lines(cell_lines)
-}
-
 /// One table cell's content after normalization, together with where that
 /// content starts relative to the rectangle it was sliced from.
 ///
@@ -46,21 +34,19 @@ pub(super) fn extract_cell_text(grid: &[Vec<char>], cell: CellBorders) -> Normal
 /// without recording how much it dropped, every position inside a table cell
 /// would be wrong by that amount.
 #[derive(Debug)]
-pub(crate) struct NormalizedCell {
-    pub(crate) lines: Vec<String>,
+pub(super) struct NormalizedCell {
+    pub(super) lines: Vec<String>,
     /// Blank lines dropped from the top of the rectangle.
-    pub(crate) first_line_offset: usize,
+    pub(super) first_line_offset: usize,
     /// Characters of shared margin stripped from the left of every line.
-    pub(crate) column_offset: usize,
+    pub(super) column_offset: usize,
 }
 
 /// Normalizes the raw character rectangle sliced out for one table cell:
 /// strips the shared leading margin and trailing whitespace per line (RST
 /// spec: cell margins "are removed before processing"), and trims leading/
-/// trailing blank lines. Shared with [`super::simple_table`], whose cells are
-/// delimited by whitespace columns rather than `|` but need the exact same
-/// treatment once sliced.
-pub(crate) fn normalize_cell_lines(mut cell_lines: Vec<String>) -> NormalizedCell {
+/// trailing blank lines.
+pub(super) fn normalize_cell_lines(mut cell_lines: Vec<String>) -> NormalizedCell {
     let min_indent = cell_lines
         .iter()
         .filter(|l| !l.trim().is_empty())
@@ -221,54 +207,7 @@ mod tests {
         assert_eq!(accepted, [false; 5]);
     }
 
-    // --- extract_cell_text ---
-
-    const ONE_CELL: CellBorders = CellBorders {
-        top: 0,
-        left: 0,
-        bottom: 3,
-        right: 6,
-    };
-
-    #[test]
-    fn test_extract_cell_text_strips_shared_margin() {
-        let grid: Vec<Vec<char>> = vec![
-            "+-----+".chars().collect(),
-            "|  hi |".chars().collect(),
-            "|  yo |".chars().collect(),
-            "+-----+".chars().collect(),
-        ];
-        let cell = extract_cell_text(&grid, ONE_CELL);
-
-        assert_eq!(cell.lines, vec!["hi".to_string(), "yo".to_string()]);
-        // Two spaces of margin were stripped, and no blank line preceded the
-        // content — both are what a position inside the cell is offset by.
-        assert_eq!(cell.column_offset, 2);
-        assert_eq!(cell.first_line_offset, 0);
-    }
-
-    #[test]
-    fn test_extract_cell_text_trims_leading_and_trailing_blank_lines() {
-        let grid: Vec<Vec<char>> = vec![
-            "+-----+".chars().collect(),
-            "|     |".chars().collect(),
-            "| hi  |".chars().collect(),
-            "|     |".chars().collect(),
-            "+-----+".chars().collect(),
-        ];
-        let cell = extract_cell_text(
-            &grid,
-            CellBorders {
-                bottom: 4,
-                ..ONE_CELL
-            },
-        );
-
-        assert_eq!(cell.lines, vec!["hi".to_string()]);
-        // The one dropped blank line must be counted, or every diagnostic
-        // inside this cell would point one line too high.
-        assert_eq!(cell.first_line_offset, 1);
-    }
+    // --- normalize_cell_lines ---
 
     #[test]
     fn test_normalize_cell_lines_reports_no_offsets_for_flush_content() {

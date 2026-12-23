@@ -13,7 +13,8 @@ incompatible ways.
 
 - `list.bullet-no-blank-line`, `list.option-no-blank-line` and
   `list.definition-no-blank-line` warn when a bullet, option or definition
-  list ends without a blank line, as docutils does;
+  list ends without a blank line, as docutils does, and
+  `table.grid.no-blank-line` and `table.simple.no-blank-line` when a table does;
   `explicit-markup.no-blank-line` and `literal-block.no-blank-line` do so for
   a directive, comment or target and for a literal block.
 - `paragraph.unexpected-indentation` warns when an indented line directly
@@ -60,6 +61,15 @@ incompatible ways.
 
 ### Fixed
 
+- A grid table directly followed by text or an indented line ends at its bottom
+  border and is kept, as in docutils. It used to be refused as a whole and shown
+  as a paragraph.
+- Grid and simple tables are measured in display columns, as in docutils: an East
+  Asian wide character takes two and a combining character none, so a table that
+  lines up on screen is read rather than refused. A simple table whose wide
+  characters reach out of their column is reported.
+- A simple table's border directly above a run of `-` is no longer read as a
+  section title, nor is a line between two lone `-` or `|`.
 - A title and its underline directly below the text of a paragraph belong to
   that paragraph, as in docutils, and no longer start a section. So does a `::`
   there, which introduces a literal block. An overlined title is measured with

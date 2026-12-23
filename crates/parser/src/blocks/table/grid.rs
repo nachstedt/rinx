@@ -1,80 +1,52 @@
 //! Grid-table parsing: resolving the `+---+---+` / `|` character art into
 //! rows and cells, whose rectangles [`super::cell_borders`] finds.
 
-use crate::blocks::parse_blocks;
+use crate::column_line::ColumnLine;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
-use crate::indent::{indent_width, strip_indent};
 use rinx_ast::{Diagnostic, DiagnosticCode, Node, TableCell, TableRow};
 
+use super::cell_area::CellArea;
 use super::cell_borders::{CellBorders, UnclosedCell, trace_cells};
-use super::geometry::{extract_cell_text, is_grid_table_top, is_header_separator};
+use super::geometry::{is_grid_table_top, is_header_separator};
+use super::grid_extent::{closed_table_end, left_edge_end, report_unclosed_table};
+use super::table_end::report_no_blank_line_after_table;
 
-/// Collects the table's physical block: every consecutive non-blank line from
-/// `start_i`, with the common indent stripped. Validates that all lines share
-/// the top line's indent and exact width (a mismatch means a `+`/`|` boundary
-/// is misaligned), and that the block is terminated by a border line. Returns
-/// the stripped rows, or `None` (with a diagnostic) if malformed.
+/// The table's lines, from the top border at `start_i` through the border that
+/// closes it, all as wide as the top border (a mismatch means a `+`/`|`
+/// boundary is misaligned). `None` (with a diagnostic) if malformed.
 fn collect_grid_rows(
     lines: &[&str],
     start_i: usize,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<Vec<String>> {
-    let first_line = lines[start_i].trim_end();
-    let indent = indent_width(first_line);
-    let expected_width = strip_indent(first_line, indent).chars().count();
+    let edge_end = left_edge_end(lines, start_i);
+    let Some(end) = closed_table_end(lines, start_i, edge_end) else {
+        report_unclosed_table(lines, start_i, edge_end, diagnostics, ctx);
+        return None;
+    };
+    let rows: Vec<String> = lines[start_i..end]
+        .iter()
+        .map(|line| line.trim_end().to_string())
+        .collect();
 
-    let mut end = start_i;
-    while end < lines.len() && !lines[end].trim().is_empty() {
-        end += 1;
-    }
-
-    let mut raw_rows: Vec<String> = Vec::new();
-    for (offset, &raw_line) in lines[start_i..end].iter().enumerate() {
-        let line = raw_line.trim_end();
-        let this_indent = indent_width(line);
-        if this_indent != indent {
-            diagnostics.push(Diagnostic::at(
-                DiagnosticCode::TableGridInconsistentIndent,
-                format!(
-                    "grid table: inconsistent indentation (expected {indent}, got {this_indent})"
-                ),
-                ctx.line_span(start_i + offset, line),
-            ));
-            return None;
-        }
-        let content = strip_indent(line, indent);
-        if content.chars().count() != expected_width {
+    let expected_width = ColumnLine::new(&rows[0]).width();
+    for (offset, row) in rows.iter().enumerate() {
+        let width = ColumnLine::new(row).width();
+        if width != expected_width {
             diagnostics.push(Diagnostic::at(
                 DiagnosticCode::TableGridWidthMismatch,
                 format!(
-                    "grid table: width ({}) does not match the top border's width ({}) — a `+`/`|` column boundary is misaligned",
-                    content.chars().count(),
-                    expected_width,
+                    "grid table: width ({width}) does not match the top border's width ({expected_width}) — a `+`/`|` column boundary is misaligned"
                 ),
-                ctx.line_span(start_i + offset, line),
+                ctx.line_span(start_i + offset, row),
             ));
             return None;
         }
-        raw_rows.push(content.to_string());
     }
-
-    let is_closed = raw_rows.len() >= 2
-        && raw_rows
-            .last()
-            .is_some_and(|line| is_grid_table_top(line) || is_header_separator(line));
-    if !is_closed {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::TableGridUnterminated,
-            "grid table: not terminated by a border line",
-            ctx.lines_span(start_i, end - 1, lines[end - 1]),
-        ));
-        return None;
-    }
-
-    Some(raw_rows)
+    Some(rows)
 }
 
 /// The index of the at-most-one `=` header/body separator among `raw_rows`,
@@ -99,34 +71,20 @@ fn find_header_separator(
     Err(())
 }
 
-/// Parses the text inside `cell`'s borders. `start_i` is the document line of
-/// the table's top border, and `indent` what every line was stripped of.
-fn parse_cell_content(
-    grid: &[Vec<char>],
-    cell: CellBorders,
-    start_i: usize,
-    indent: usize,
-    adornment_order: &mut Vec<Adornment>,
-    diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
-) -> Vec<Node> {
-    let text = extract_cell_text(grid, cell);
-    let content_refs: Vec<&str> = text.lines.iter().map(String::as_str).collect();
-    // The cell's first content line, and its left edge, in the original
-    // document: past the blank lines normalization dropped, and past the
-    // table's own indent plus the `|` and the margin that were stripped.
-    let nested = ctx
-        .nested(
-            start_i + cell.top + 1 + text.first_line_offset,
-            indent + cell.left + 1 + text.column_offset,
-        )
-        .without_section_titles()
-        .in_table_cell();
-    parse_blocks(&content_refs, adornment_order, diagnostics, &nested)
+/// The text inside `cell`'s borders. `start_i` is the document line of the
+/// table's top border.
+fn cell_area(grid: &[ColumnLine], cell: CellBorders, start_i: usize) -> CellArea<'_> {
+    CellArea {
+        lines: &grid[cell.top + 1..cell.bottom],
+        first_line: start_i + cell.top + 1,
+        left: cell.left + 1,
+        right: Some(cell.right),
+    }
 }
 
 /// Tries to parse an RST grid table (the `+---+---+` / `|` / `=` ASCII-art
-/// syntax) starting at line `i`.
+/// syntax) starting at line `i`. Characters are measured as docutils does, see
+/// [`ColumnLine`].
 ///
 /// The cells are the rectangles [`trace_cells`] finds, as in docutils, so
 /// text is never mistaken for a border. A cell spans every row and column
@@ -145,13 +103,11 @@ pub(crate) fn try_parse_grid_table(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
-    let first_line = lines[start_i].trim_end();
-    let indent = indent_width(first_line);
-    if !is_grid_table_top(strip_indent(first_line, indent)) {
+    if !is_grid_table_top(lines[start_i].trim_end()) {
         return None;
     }
 
-    let raw_rows = collect_grid_rows(lines, start_i, diagnostics, ctx)?;
+    let mut raw_rows = collect_grid_rows(lines, start_i, diagnostics, ctx)?;
     let separator = find_header_separator(&raw_rows, lines, start_i, diagnostics, ctx).ok()?;
     if separator == Some(raw_rows.len() - 1) {
         diagnostics.push(Diagnostic::at(
@@ -166,17 +122,14 @@ pub(crate) fn try_parse_grid_table(
         return None;
     }
 
-    let mut grid: Vec<Vec<char>> = raw_rows.iter().map(|r| r.chars().collect()).collect();
     if let Some(separator) = separator {
         // An ordinary border from here on, as in docutils.
-        for c in &mut grid[separator] {
-            if *c == '=' {
-                *c = '-';
-            }
-        }
+        raw_rows[separator] = raw_rows[separator].replace('=', "-");
     }
+    let grid: Vec<ColumnLine> = raw_rows.iter().map(|row| ColumnLine::new(row)).collect();
+    let borders: Vec<Vec<char>> = grid.iter().map(|row| row.columns().to_vec()).collect();
 
-    let traced = match trace_cells(&grid) {
+    let traced = match trace_cells(&borders) {
         Ok(traced) => traced,
         Err(UnclosedCell { top, left }) => {
             // The cell's first line rather than the border above it, which
@@ -186,7 +139,7 @@ pub(crate) fn try_parse_grid_table(
                 DiagnosticCode::TableGridInconsistentColumnBoundary,
                 format!(
                     "grid table: the borders around the cell at the table's column {} do not line up",
-                    left + 1
+                    grid[top + 1].char_index(left) + 1
                 ),
                 ctx.line_span(line, lines[line]),
             ));
@@ -202,11 +155,7 @@ pub(crate) fn try_parse_grid_table(
                 .map(|cell| TableCell {
                     colspan: traced.colspan(cell),
                     rowspan: traced.rowspan(cell),
-                    content: parse_cell_content(
-                        &grid,
-                        cell,
-                        start_i,
-                        indent,
+                    content: cell_area(&grid, cell, start_i).parse(
                         adornment_order,
                         diagnostics,
                         ctx,
@@ -217,6 +166,13 @@ pub(crate) fn try_parse_grid_table(
         .collect();
     let body_rows = header_rows.split_off(separator.map_or(0, |row| traced.rows_above(row)));
 
+    report_no_blank_line_after_table(
+        DiagnosticCode::TableGridNoBlankLine,
+        lines,
+        start_i + raw_rows.len(),
+        diagnostics,
+        ctx,
+    );
     Some((
         raw_rows.len(),
         Node::Table {
@@ -232,6 +188,27 @@ mod tests {
     use super::*;
     use crate::parse_document;
     use rinx_ast::InlineNode;
+
+    // --- cell_area ---
+
+    #[test]
+    fn test_cell_area_lies_between_the_borders() {
+        // Given
+        let grid = ["+---+", "| a |", "+---+"].map(ColumnLine::new);
+        let cell = CellBorders {
+            top: 0,
+            left: 0,
+            bottom: 2,
+            right: 4,
+        };
+
+        // When
+        let area = cell_area(&grid, cell, 7);
+
+        // Then
+        assert_eq!(area.lines, &grid[1..2]);
+        assert_eq!((area.first_line, area.left, area.right), (8, 1, Some(4)));
+    }
 
     // --- try_parse_grid_table via parse() integration tests ---
 
