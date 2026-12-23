@@ -7,7 +7,7 @@ use crate::context::{LoadedFile, ParseCtx, ParseFileLoader};
 
 /// The schema every test below imports against.
 ///
-/// Deliberately close to `examples/entities/entities.toml`'s first half, since
+/// Deliberately close to `docs/entities/entities.toml`'s first half, since
 /// that is the vocabulary a migrating sphinx-needs project actually has.
 fn schema() -> EntitySchema {
     load_schema(

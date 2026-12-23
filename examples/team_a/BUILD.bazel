@@ -12,12 +12,3 @@ rinx_library(
     diagrams = True,
     visibility = ["//visibility:public"],
 )
-
-# A fragment `//examples:includes.rst` splices in, generated in a package other
-# than the including document's.
-genrule(
-    name = "generate_note",
-    outs = ["generated_note.rst"],
-    cmd = "echo 'This note was *generated* in the package of team A.' > $@",
-    visibility = ["//examples:__pkg__"],
-)

@@ -6,10 +6,10 @@
 # tree.
 #
 # Four directives read files at parse time, and each is checked here:
-#   - `.. csv-table::` with `:file:`   (examples/csv_table.rst)
-#   - `.. include::`                   (examples/includes.rst)
-#   - `.. literalinclude::`            (examples/includes.rst)
-#   - `.. needimport::`                (examples/entities/imported.rst)
+#   - `.. csv-table::` with `:file:`   (docs/features/tables/csv_table.rst)
+#   - `.. include::`                   (docs/features/structure/includes.rst)
+#   - `.. literalinclude::`            (docs/features/structure/includes.rst)
+#   - `.. needimport::`                (docs/entities/imported.rst)
 #
 # The last one lives in a different package, which is why the BUILD file to
 # edit is a parameter rather than a constant: `entities.toml` is a parse-time
@@ -18,7 +18,7 @@
 # A file a rule generates is declared alike and read through each of them,
 # although it lies below `bazel-out/` rather than at the path the document
 # names. So is a document in `srcs`, whose own paths resolve from its path in
-# the workspace (examples/generated/catalog.rst).
+# the workspace (docs/features/structure/generated/catalog.rst).
 
 set -euo pipefail
 
@@ -26,11 +26,11 @@ set -euo pipefail
 # is installed; override with BAZEL=... to pin a specific one.
 BAZEL=${BAZEL:-bazel}
 
-ROOT_BUILD=examples/BUILD.bazel
-ENTITY_BUILD=examples/entities/BUILD.bazel
-CSV_DOC=examples/csv_table.rst
-INCLUDE_DOC=examples/includes.rst
-IMPORT_DOC=examples/entities/imported.rst
+ROOT_BUILD=docs/features/BUILD.bazel
+ENTITY_BUILD=docs/entities/BUILD.bazel
+CSV_DOC=docs/features/tables/csv_table.rst
+INCLUDE_DOC=docs/features/structure/includes.rst
+IMPORT_DOC=docs/entities/imported.rst
 
 # Every file this run has copied aside, so a failure at any point puts the
 # working tree back exactly as it found it.
@@ -75,7 +75,7 @@ expect_failure_without() {
     fi
     force_reparse "$doc"
 
-    if $BAZEL build //examples:site > /dev/null 2>&1; then
+    if $BAZEL build //docs:site > /dev/null 2>&1; then
         echo "ERROR: Build succeeded but should have FAILED with $entry undeclared."
         exit 1
     fi
@@ -85,7 +85,7 @@ expect_failure_without() {
 }
 
 echo "=== Testing correctly declared parse_data ==="
-if $BAZEL build //examples:site > /dev/null 2>&1; then
+if $BAZEL build //docs:site > /dev/null 2>&1; then
     echo "SUCCESS: Valid build succeeded."
 else
     echo "ERROR: Valid build failed unexpectedly."
@@ -101,26 +101,26 @@ expect_on_page() {
 }
 
 echo "=== Testing generated parse_data is read ==="
-SITE_OUT=$(dirname "$($BAZEL cquery --output=files //examples:site 2>/dev/null | grep '/examples/includes\.html$')")
-expect_on_page csv_table.html "Quince"
-expect_on_page includes.html "This note was <em>generated</em> in the package of team A."
-expect_on_page includes.html "Quince, Golden"
-if grep -l "bazel-out" "$SITE_OUT/csv_table.html" "$SITE_OUT/includes.html"; then
+SITE_OUT=$(dirname "$($BAZEL cquery --output=files //docs:site 2>/dev/null | grep '/docs/features/index\.html$')")
+expect_on_page tables/csv_table.html "Quince"
+expect_on_page structure/includes.html "This note was <em>generated</em> in another package."
+expect_on_page structure/includes.html "Quince, Golden"
+if grep -l "bazel-out" "$SITE_OUT/tables/csv_table.html" "$SITE_OUT/structure/includes.html"; then
     echo "ERROR: the pages above name the output directory."
     exit 1
 fi
 echo "SUCCESS: The generated files' text is in the pages."
 
 echo "=== Testing a generated document is named by its path in the workspace ==="
-expect_on_page generated/catalog.html "This catalog lists 3 fruits."
-expect_on_page generated/catalog.html "<p>Plum</p>"
-expect_on_page generated/catalog.html "The catalog is <em>updated</em> every season."
-expect_on_page generated/catalog.html 'src="../../_images/examples/generated/fruit.svg"'
-expect_on_page generated/catalog.html '<a href="tasting.html">Tasting notes</a>'
-expect_on_page generated/index.html '<a href="catalog.html">Fruit catalog</a>'
-expect_on_page generated/index.html 'href="catalog.html"><span class="doc">Fruit catalog</span>'
-if grep -l "bazel-out" "$SITE_OUT"/generated/*.html bazel-bin/examples/generated/catalog.ast \
-    bazel-bin/examples/site.project.index; then
+expect_on_page structure/generated/catalog.html "This catalog lists 3 fruits."
+expect_on_page structure/generated/catalog.html "<p>Plum</p>"
+expect_on_page structure/generated/catalog.html "The catalog is <em>updated</em> every season."
+expect_on_page structure/generated/catalog.html 'src="../../../../_images/docs/features/structure/generated/fruit.svg"'
+expect_on_page structure/generated/catalog.html '<a href="tasting.html">Tasting notes</a>'
+expect_on_page structure/generated/index.html '<a href="catalog.html">Fruit catalog</a>'
+expect_on_page structure/generated/index.html 'href="catalog.html"><span class="doc">Fruit catalog</span>'
+if grep -l "bazel-out" "$SITE_OUT"/structure/generated/*.html bazel-bin/docs/features/structure/generated/catalog.ast \
+    bazel-bin/docs/site.project.index; then
     echo "ERROR: the files above name the output directory."
     exit 1
 fi
@@ -129,7 +129,7 @@ echo "SUCCESS: The generated document links and is linked like any other."
 expect_failure_without "$ROOT_BUILD"   "data/fruits.csv"       "$CSV_DOC"     "csv-table :file:"
 expect_failure_without "$ROOT_BUILD"   "shared/parameters.rst" "$INCLUDE_DOC" "include source"
 expect_failure_without "$ROOT_BUILD"   "shared/greeter.py"     "$INCLUDE_DOC" "literalinclude source"
-expect_failure_without "$ROOT_BUILD"   "//examples/team_a:generated_note.rst" "$INCLUDE_DOC" "generated include source"
+expect_failure_without "$ROOT_BUILD"   "//docs/features/structure/generated:generated_note.rst" "$INCLUDE_DOC" "generated include source"
 expect_failure_without "$ENTITY_BUILD" "needs.json"            "$IMPORT_DOC"  "needimport source"
 
 echo "=== All parse_data cases behaved correctly ==="

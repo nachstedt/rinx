@@ -11,15 +11,15 @@ set -euo pipefail
 BAZEL=${BAZEL:-$(command -v bazel)}
 
 echo "=== Testing the site's default outputs hold no manifest ==="
-if $BAZEL cquery --output=files //examples:site 2>/dev/null | grep -q 'lsp_manifest.json$'; then
-    echo "ERROR: building //examples:site writes the language server's manifest."
+if $BAZEL cquery --output=files //docs:site 2>/dev/null | grep -q 'lsp_manifest.json$'; then
+    echo "ERROR: building //docs:site writes the language server's manifest."
     exit 1
 fi
 echo "SUCCESS: the manifest is not a default output."
 
 echo "=== Testing the manifest describes each library ==="
-$BAZEL build --output_groups=lsp_manifest //examples:site > /dev/null 2>&1
-MANIFEST=$($BAZEL cquery --output=files --output_groups=lsp_manifest //examples:site 2>/dev/null | grep 'lsp_manifest.json$')
+$BAZEL build --output_groups=lsp_manifest //docs:site > /dev/null 2>&1
+MANIFEST=$($BAZEL cquery --output=files --output_groups=lsp_manifest //docs:site 2>/dev/null | grep 'lsp_manifest.json$')
 EXECROOT=$($BAZEL info execution_root 2>/dev/null)
 python3 - "$MANIFEST" "$EXECROOT" <<'PY'
 import json
@@ -37,28 +37,27 @@ def check(condition, message):
         sys.exit(1)
 
 check(manifest["version"] == 1, f"version is {manifest['version']}, not 1")
-check(manifest["site"]["label"] == "//examples:site", f"site is {manifest['site']['label']}")
-check(libraries["//examples/default_role:configured_docs"]["default_role"] == "any",
+check(manifest["site"]["label"] == "//docs:site", f"site is {manifest['site']['label']}")
+check(libraries["//docs/features/text/default_role:configured_docs"]["default_role"] == "any",
       "configured_docs' default_role is not 'any'")
-check(libraries["//examples/team_a:docs"]["default_domain"] == "c", "team_a's domain is not 'c'")
-check(libraries["//examples/rst_prolog:docs"]["rst_prolog"] == {"source": "examples/rst_prolog/prolog.rst"},
+check(libraries["//docs/features/structure/rst_prolog:docs"]["rst_prolog"] == {"source": "docs/features/structure/rst_prolog/prolog.rst"},
       "rst_prolog's prolog is not recorded")
-check(libraries["//examples/ignored_roles:docs"]["parse_config"] == {"source": "examples/ignored_roles/rinx_parser.toml"},
+check(libraries["//docs/features/problems/ignored_roles:docs"]["parse_config"] == {"source": "docs/features/problems/ignored_roles/rinx_parser.toml"},
       "ignored_roles' parse_config is not recorded")
-check(libraries["//examples/entities:docs"]["entity_schema"] == {"source": "examples/entities/entities.toml"},
+check(libraries["//docs/entities:docs"]["entity_schema"] == {"source": "docs/entities/entities.toml"},
       "the entities library's schema is not recorded")
-check(libraries["//examples/jinja:docs"]["jinja"], "the jinja library is not recorded as templated")
-check("examples/shared/parameters.rst" in libraries["//examples:root_docs"]["parse_data"],
-      "root_docs' parse_data is not recorded")
-check(set(libraries["//examples:root_docs"]["generated_parse_data"]) ==
-      {"examples/data/generated_harvest.csv", "examples/team_a/generated_note.rst"},
-      "root_docs' generated parse_data is not located")
-check(set(libraries["//examples:root_docs"]["generated_images"]) == {"examples/data/generated_logo.svg"},
-      "root_docs' generated image is not located")
-generated_docs = [src["generated"] for src in libraries["//examples/generated:docs"]["srcs"] if "generated" in src]
-check(len(generated_docs) == 1 and generated_docs[0].endswith("/bin/examples/generated/catalog.rst"),
+check(libraries["//docs/features/structure/jinja:docs"]["jinja"], "the jinja library is not recorded as templated")
+check("docs/features/shared/parameters.rst" in libraries["//docs/features:features"]["parse_data"],
+      "the features library's parse_data is not recorded")
+check(set(libraries["//docs/features:features"]["generated_parse_data"]) ==
+      {"docs/features/data/generated_harvest.csv", "docs/features/structure/generated/generated_note.rst"},
+      "the features library's generated parse_data is not located")
+check(set(libraries["//docs/features:features"]["generated_images"]) == {"docs/features/data/generated_logo.svg"},
+      "the features library's generated image is not located")
+generated_docs = [src["generated"] for src in libraries["//docs/features/structure/generated:docs"]["srcs"] if "generated" in src]
+check(len(generated_docs) == 1 and generated_docs[0].endswith("/bin/docs/features/structure/generated/catalog.rst"),
       "the generated document is not located")
-check(manifest["site"]["entity_schema"] == {"source": "examples/entities/entities.toml"},
+check(manifest["site"]["entity_schema"] == {"source": "docs/entities/entities.toml"},
       "the site's schema is not recorded")
 check([inv["name"] for inv in manifest["inventories"]] == ["python"], "the inventories are not recorded")
 check(list(libraries) == sorted(libraries), "the libraries are not sorted by label")
@@ -79,6 +78,20 @@ for file in files(manifest):
 print("SUCCESS: the manifest describes each library, and every file it names exists.")
 PY
 
+echo "=== Testing the manifest describes a library's default domain ==="
+$BAZEL build --output_groups=lsp_manifest //examples:site > /dev/null 2>&1
+EXAMPLES=$($BAZEL cquery --output=files --output_groups=lsp_manifest //examples:site 2>/dev/null | grep 'lsp_manifest.json$')
+python3 - "$EXAMPLES" <<'PY'
+import json
+import sys
+
+libraries = {library["label"]: library for library in json.load(open(sys.argv[1]))["libraries"]}
+if libraries["//examples/team_a:docs"]["default_domain"] != "c":
+    print("ERROR: team_a's domain is not 'c'")
+    sys.exit(1)
+print("SUCCESS: the manifest records a library's default domain.")
+PY
+
 echo "=== Testing a generated inventory is materialized with the manifest ==="
 $BAZEL build --output_groups=lsp_manifest //examples/intersphinx:sibling_site > /dev/null 2>&1
 SIBLING=$($BAZEL cquery --output=files --output_groups=lsp_manifest //examples/intersphinx:sibling_site 2>/dev/null | grep 'lsp_manifest.json$')
@@ -90,7 +103,7 @@ import sys
 manifest = json.load(open(sys.argv[1]))
 generated = [inv["file"]["generated"] for inv in manifest["inventories"] if "generated" in inv["file"]]
 if not generated:
-    print("ERROR: the sibling site's inventory of //examples:site is not recorded as generated.")
+    print("ERROR: the sibling site's inventory of //docs:site is not recorded as generated.")
     sys.exit(1)
 for path in generated:
     if not os.path.isfile(os.path.join(sys.argv[2], path)):

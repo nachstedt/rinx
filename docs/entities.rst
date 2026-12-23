@@ -16,7 +16,7 @@ project-wide, cross-referenceable, and rendered.
 Sphinx-needs, in this model, is *a schema*, not a feature.
 
 There is a worked schema and a set of documents using it under
-``examples/entities/``; every example in this guide is taken from there, so the
+``docs/entities/``; every example in this guide is taken from there, so the
 two cannot drift apart.
 
 The four kinds of declaration
@@ -405,7 +405,7 @@ The schema names the file; the site supplies it:
 .. code-block:: python
 
    rinx_site(
-       entity_templates = ["//examples/entities:entity_audit_event.html"],
+       entity_templates = ["//docs/entities:entity_audit_event.html"],
    )
 
 The split is ADR-001's rule — a sandboxed build relocates files, so a path in
@@ -475,7 +475,7 @@ use it, *and* on the site that assembles them.
 
    rinx_site(
        name = "site",
-       entity_schema = "//examples/entities:entities.toml",
+       entity_schema = "//docs/entities:entities.toml",
        deps = [":docs"],
    )
 
@@ -535,7 +535,7 @@ checked in. After changing them:
    cargo run -p rinx -- entity_json_schema > schemas/entities.schema.json
 
 A test regenerates and compares, so a stale file fails the build; another
-validates ``examples/entities/entities.toml`` against it, so the schema, the
+validates ``docs/entities/entities.toml`` against it, so the schema, the
 example and the loader cannot drift apart.
 
 Listing entities
@@ -913,7 +913,7 @@ alone never reads the index.
 **A chart needs no ``diagrams = True``.** It is the one picture here that is not
 compiled: its SVG is drawn while the page is rendered, so it creates no build
 action, writes no ``.puml``, and starts no JVM. Keep charts in an ordinary
-library — ``examples/entities/charts.rst`` does, beside the tables rather than in
+library — ``docs/entities/charts.rst`` does, beside the tables rather than in
 ``diagram_docs``.
 
 Three things are reported rather than passed over:
@@ -1150,7 +1150,7 @@ need to be installed, and a diagram looks the same on every machine. See
 Migrating from sphinx-needs
 ---------------------------
 
-``examples/entities/entities.toml`` reproduces the built-in vocabulary — ``req``,
+``docs/entities/entities.toml`` reproduces the built-in vocabulary — ``req``,
 ``spec``, ``impl``, ``test``, their statuses and tags, ``links`` and its back-link, and
 the ``:need:`` role — closely enough that documents using those constructs work
 unchanged.

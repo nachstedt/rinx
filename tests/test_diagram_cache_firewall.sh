@@ -25,7 +25,7 @@ BAZEL=${BAZEL:-bazel}
 DIAGRAM_DOC=examples/team_a/index.rst
 OTHER_DOC=examples/team_b/index.rst
 # A document declaring entities a flowchart draws, in yet another library.
-ENTITY_DOC=examples/entities/requirements.rst
+ENTITY_DOC=docs/entities/requirements.rst
 TARGET=//examples:site
 
 cp "$DIAGRAM_DOC" "$DIAGRAM_DOC.bak"
@@ -90,6 +90,8 @@ fi
 
 echo "=== Testing that editing an entity a flowchart draws DOES recompile it ==="
 restore
+TARGET=//docs:site
+$BAZEL build "$TARGET" > /dev/null 2>&1
 cp "$DIAGRAM_DOC" "$DIAGRAM_DOC.bak"
 cp "$OTHER_DOC" "$OTHER_DOC.bak"
 cp "$ENTITY_DOC" "$ENTITY_DOC.bak"
@@ -98,7 +100,7 @@ restore() {
     mv "$OTHER_DOC.bak" "$OTHER_DOC"
     mv "$ENTITY_DOC.bak" "$ENTITY_DOC"
 }
-# The flowchart in examples/entities/diagrams.rst draws this requirement's
+# The flowchart in docs/entities/diagrams.rst draws this requirement's
 # title, and that document does not mention this one at all — the picture is
 # derived from the project index, which is exactly what has to be caught here.
 sed -i 's/^.. req:: The system shall boot within two seconds$/.. req:: The system shall boot within one second/' "$ENTITY_DOC"

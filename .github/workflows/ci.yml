@@ -268,7 +268,7 @@ jobs:
     - name: Build team_b in isolation (partial build)
       run: bazel build //examples/team_b:docs
 
-    # The scripts below edit files under examples/ and restore them, so they
+    # The scripts below edit files under docs/ and examples/ and restore them, so they
     # must run one after another in this one checkout.
     - name: Run strict dependencies test
       run: ./tests/test_strict_deps.sh

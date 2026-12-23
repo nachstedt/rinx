@@ -13,8 +13,8 @@
 set -euo pipefail
 
 BAZEL=${BAZEL:-bazel}
-DOC=examples/doctests.rst
-TARGET=//examples:doctest_docs_doctests
+DOC=docs/features/code/doctests.rst
+TARGET=//docs/features:doctests_test
 
 cp "$DOC" "$DOC.bak"
 restore() { mv "$DOC.bak" "$DOC"; }

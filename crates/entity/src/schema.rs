@@ -571,13 +571,13 @@ mod tests {
         let schema = keyed_schema(&[("upstream", "needs.json")]);
 
         // When its keys are resolved
-        let resolved = schema.resolved_import_keys("examples/entities/entities.toml");
+        let resolved = schema.resolved_import_keys("docs/entities/entities.toml");
 
         // Then the file is found beside the schema, which is what lets a
         // schema and its data files move through the tree together
         assert_eq!(
             resolved.get("upstream").map(String::as_str),
-            Some("/examples/entities/needs.json")
+            Some("/docs/entities/needs.json")
         );
     }
 

@@ -1,0 +1,26 @@
+"""Linking into another documentation site through its inventory.
+
+`python` is a subset of Python's real `objects.inv`, vendored in this package
+(see README.md), which `//docs:site` links into. The other direction, a site
+linking into this one, is `//examples/intersphinx:sibling_site`.
+"""
+
+load("//:defs.bzl", "rinx_inventory", "rinx_library")
+
+# A pinned third-party inventory. A real project would more likely fetch it
+# with `http_file(..., sha256 = ...)` in MODULE.bazel and name that label here;
+# a vendored file keeps the site buildable offline. The base URL names the
+# same version the file was cut from, so every link lands on a page that has
+# the anchor.
+rinx_inventory(
+    name = "python",
+    src = "python.inv",
+    base_url = "https://docs.python.org/3.13/",
+    visibility = ["//docs:__pkg__"],
+)
+
+rinx_library(
+    name = "docs",
+    srcs = ["index.rst"],
+    visibility = ["//docs/features:__pkg__"],
+)

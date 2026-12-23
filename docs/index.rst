@@ -48,7 +48,9 @@ Contents
    rules
    syntax
    compatibility
+   features/index
    entities
+   entities/index
    intersphinx
    vscode
    editors
@@ -65,8 +67,8 @@ Reference
 More
 ====
 
-- The `example site <../example-site/examples/index.html>`__ is a multi-team project using
-  every feature rinx supports, built from ``examples/`` in the repository.
+- The `example project <../example-site/examples/index.html>`__ is a small
+  multi-team project, built from ``examples/`` in the repository.
 - The `architecture decision records
   <https://github.com/nachstedt/rinx/tree/main/docs/decisions>`__ explain why
   rinx is built the way it is.

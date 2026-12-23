@@ -14,13 +14,13 @@ BAZEL=${BAZEL:-$(command -v bazel)}
 # The site's declared outputs. Asked of Bazel rather than read from bazel-bin,
 # where a file a previous build wrote outlives the output that declared it.
 site_outputs() {
-    $BAZEL cquery --output=files //examples:site 2>/dev/null
+    $BAZEL cquery --output=files //docs:site 2>/dev/null
 }
 
-PAGE=bazel-bin/examples/site_site_out/examples/domains.html
+PAGE=bazel-bin/docs/site_site_out/docs/features/domains/domains.html
 
 echo "=== Testing an enabled module index is written and linked ==="
-$BAZEL build //examples:site > /dev/null 2>&1
+$BAZEL build //docs:site > /dev/null 2>&1
 if ! site_outputs | grep -q '_site_out/py-modindex.html$'; then
     echo "ERROR: domain_indices = [\"py-modindex\"] but py-modindex.html is not an output."
     exit 1
@@ -31,18 +31,18 @@ if ! grep -q 'py-modindex.html">Module Index</a>' "$PAGE"; then
 fi
 echo "SUCCESS: py-modindex.html is written and linked."
 
-cp examples/BUILD.bazel examples/BUILD.bazel.bak
+cp docs/BUILD.bazel docs/BUILD.bazel.bak
 restore() {
-    mv examples/BUILD.bazel.bak examples/BUILD.bazel
+    mv docs/BUILD.bazel.bak docs/BUILD.bazel
 }
 trap restore EXIT
 
 echo "=== Testing a site without domain_indices writes and links no module index ==="
 # Without the index, the example's `:ref:`py-modindex`` is a broken link, which
 # strict_links would turn into a failed build; drop both to observe the rest.
-sed -i.tmp -e '/domain_indices = \["py-modindex"\],/d' -e '/strict_links = True,/d' examples/BUILD.bazel
-rm -f examples/BUILD.bazel.tmp
-OUTPUT=$($BAZEL build //examples:site 2>&1)
+sed -i.tmp -e '/domain_indices = \["py-modindex"\],/d' -e '/strict_links = True,/d' docs/BUILD.bazel
+rm -f docs/BUILD.bazel.tmp
+OUTPUT=$($BAZEL build //docs:site 2>&1)
 if ! grep -q "broken ref 'py-modindex'" <<< "$OUTPUT"; then
     echo "ERROR: :ref:\`py-modindex\` resolved although the site writes no module index."
     exit 1
@@ -58,10 +58,10 @@ fi
 echo "SUCCESS: no module index is written or linked."
 
 echo "=== Testing an unknown domain index fails the build ==="
-cp examples/BUILD.bazel.bak examples/BUILD.bazel
-sed -i.tmp 's/domain_indices = \["py-modindex"\],/domain_indices = ["c-modindex"],/' examples/BUILD.bazel
-rm -f examples/BUILD.bazel.tmp
-if OUTPUT=$($BAZEL build //examples:site 2>&1); then
+cp docs/BUILD.bazel.bak docs/BUILD.bazel
+sed -i.tmp 's/domain_indices = \["py-modindex"\],/domain_indices = ["c-modindex"],/' docs/BUILD.bazel
+rm -f docs/BUILD.bazel.tmp
+if OUTPUT=$($BAZEL build //docs:site 2>&1); then
     echo "ERROR: Build succeeded but should have FAILED on an unknown domain index."
     exit 1
 fi

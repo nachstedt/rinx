@@ -24,12 +24,12 @@ fuzz/run.sh parse 60              # fuzz a target (also lsp_session, pyconf); fu
 
 bazel build //:rinx
 bazel build //examples:site       # the example multi-team site end-to-end
-bazel build //docs:site           # rinx's own documentation, built by rinx (strict_links = True)
+bazel build //docs:site           # rinx's own documentation with a page per feature, built by rinx (strict_links = True)
 bash tests/test_<mechanism>.sh    # one shell test per Bazel mechanism (strict deps, parse_data, images, diagrams, ...); run the one for what you touch
 (cd e2e/smoke && bazel test //...)   # rinx consumed as a dependency — what the BCR presubmit runs
 bazel run //scripts:benchmark     # CPython docs benchmark (see docs/benchmark.rst); also :benchmark_entities
 
-# Python scripts (scripts/, examples/shared/) — see docs/dev/python.md
+# Python scripts (scripts/, docs/features/shared/) — see docs/dev/python.md
 uv run ruff format && uv run ruff check && uv run ty check && uv run pytest --cov
 bazel test //scripts:all //tests/js:all   # the scripts' pytest files, and the theme's browser scripts (Bazel only)
 bazel test //rules/plantuml:all   # the Java class giving PlantUML its fonts (Bazel only)
@@ -42,7 +42,7 @@ editors/run-tests.sh neovim       # also emacs, helix: run the snippets docs/edi
 
 There are no `rust_test` Bazel targets — Rust tests run through Cargo only.
 
-After any code change: run `cargo clippy --workspace --tests` (fix warnings, don't `#[allow(...)]` them — treat them as refactor signals) and `cargo fmt`, then verify `bazel build //examples:site`. After a Python change, run ruff, ty and pytest likewise (fix findings, don't `# noqa` them). `doctest_runner.py`, `publish_crates.py` and `publish_pages.py` must stay stdlib-only, and the former Python 3.9-compatible, since it runs in users' `py_test`s.
+After any code change: run `cargo clippy --workspace --tests` (fix warnings, don't `#[allow(...)]` them — treat them as refactor signals) and `cargo fmt`, then verify `bazel build //docs:site //examples:site`. After a Python change, run ruff, ty and pytest likewise (fix findings, don't `# noqa` them). `doctest_runner.py`, `publish_crates.py` and `publish_pages.py` must stay stdlib-only, and the former Python 3.9-compatible, since it runs in users' `py_test`s.
 
 Bazel builds the Cargo workspace with rules_rs, which resolves crates from `Cargo.lock` itself: a Cargo dependency change needs no extra step, only the `MODULE.bazel.lock` the next Bazel build updates. `MODULE.bazel` declares a Rust *version* and the `rinx_crates` hub but registers no toolchain, and its `all_crate_deps(cargo_only = True)` keeps the workspace's own crates out of a target's generated deps, which `crates/*/BUILD.bazel` list explicitly (`docs/decisions/050-rules-rs.md`).
 
@@ -79,7 +79,7 @@ The recurring design is the **cache firewall**: a cheap per-document action extr
 
 ### Documentation, compatibility, changelog
 
-- `docs/` is built by rinx itself; only the guides are pages, while `docs/decisions/` and `docs/dev/` stay Markdown. A page uses only constructs rinx supports (no footnotes). A new user-facing feature belongs on `docs/syntax.rst` or the guide it extends, and in `examples/`.
+- `docs/` is built by rinx itself; only the guides are pages, while `docs/decisions/` and `docs/dev/` stay Markdown. A page uses only constructs rinx supports (no footnotes). A new user-facing feature gets a page under `docs/features/` covering all its variants (entities: `docs/entities/`); `examples/` is only the small multi-team project showing libraries and a site.
 - `docs/compatibility.rst` lists every construct as ✅, ✅ ℹ️ (deliberate deviations), 🔶 partial or ❌; update it when coverage changes, and don't trust it blindly if it looks stale.
 - `CHANGELOG.md` follows Keep a Changelog: every user-noticeable pull request adds a short bullet to `[Unreleased]` (Added/Changed/Removed/Fixed), extending an existing bullet where it fits, with no PR numbers; refactors, CI, tests and dependency bumps add none. Breaking the Bazel rules or the CLI goes under Changed or Removed.
 
@@ -90,7 +90,7 @@ These come from `guidelines.md`, which is actively maintained — check it for t
 - Enforce invariants at the type level with opaque types + smart constructors rather than validating at call sites.
 - All functions, including private helpers, have unit tests, written Given-When-Then like the existing `#[cfg(test)]` modules.
 - Name functions after what they concretely do (`build_project_index()`, not `analyze_many()`).
-- New `.rst` files under `examples/` must be added to their `BUILD.bazel` `srcs`, and new features get an example covering all variants.
+- New features get a page under `docs/features/` covering all variants, listed in its group's `index.rst` and the `srcs` of `docs/features/BUILD.bazel`.
 - Don't commit unless explicitly asked.
 
 ### Shared rules from `.agents/rules/`

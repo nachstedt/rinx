@@ -18,16 +18,16 @@ fi
 
 # Temporarily introduce a broken :ref: into an example doc and back up the
 # files we're about to mutate, mirroring test_strict_deps.sh.
-cp examples/comments.rst examples/comments.rst.bak
+cp examples/team_b/index.rst examples/team_b/index.rst.bak
 cp examples/BUILD.bazel examples/BUILD.bazel.bak
 
 restore() {
-    mv examples/comments.rst.bak examples/comments.rst
+    mv examples/team_b/index.rst.bak examples/team_b/index.rst
     mv examples/BUILD.bazel.bak examples/BUILD.bazel
 }
 trap restore EXIT
 
-echo ':ref:`this-target-does-not-exist`' >> examples/comments.rst
+echo ':ref:`this-target-does-not-exist`' >> examples/team_b/index.rst
 
 # examples/BUILD.bazel already sets strict_links = True on //examples:site.
 echo "=== Testing strict_links = True fails the build on a broken link ==="

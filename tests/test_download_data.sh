@@ -15,7 +15,7 @@ set -euo pipefail
 # is installed; override with BAZEL=... to pin a specific one.
 BAZEL=${BAZEL:-bazel}
 
-BUILD_FILE=examples/BUILD.bazel
+BUILD_FILE=docs/features/BUILD.bazel
 
 restore() {
     [ -f "$BUILD_FILE.bak" ] && mv "$BUILD_FILE.bak" "$BUILD_FILE"
@@ -24,14 +24,14 @@ restore() {
 trap restore EXIT
 
 echo "=== Testing correctly declared downloads ==="
-if $BAZEL build //examples:site > /dev/null 2>&1; then
+if $BAZEL build //docs:site > /dev/null 2>&1; then
     echo "SUCCESS: Valid build succeeded."
 else
     echo "ERROR: Valid build failed unexpectedly."
     exit 1
 fi
 
-BUNDLED="$($BAZEL info bazel-bin 2>/dev/null)/examples/site_site_out/_downloads/examples/data/fruits.csv"
+BUNDLED="$($BAZEL info bazel-bin 2>/dev/null)/docs/site_site_out/_downloads/docs/features/data/fruits.csv"
 if [ -f "$BUNDLED" ]; then
     echo "SUCCESS: The file landed at its source-root-relative path under _downloads/."
 else
@@ -42,7 +42,7 @@ fi
 echo "=== Testing undeclared downloads ==="
 cp "$BUILD_FILE" "$BUILD_FILE.bak"
 
-# Drop the whole declaration. `examples/downloads.rst` still links the files,
+# Drop the whole declaration. `docs/features/media/downloads.rst` still links the files,
 # so the build must fail with them missing from the bundle. No document edit
 # is needed to force a re-run, unlike tests/test_image_data.sh: the
 # validation action loses its `_downloads/` input, which changes its key.
@@ -52,7 +52,7 @@ if grep -q "downloads = \[" "$BUILD_FILE"; then
     exit 1
 fi
 
-if OUTPUT=$($BAZEL build //examples:site 2>&1); then
+if OUTPUT=$($BAZEL build //docs:site 2>&1); then
     echo "ERROR: Build succeeded but it should have FAILED with the downloads undeclared."
     exit 1
 elif echo "$OUTPUT" | grep -q "download.undeclared"; then

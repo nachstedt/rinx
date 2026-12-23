@@ -92,4 +92,4 @@ modules" rule is deliberately not reproduced here.
   the rendered body as a stray paragraph. An empty `:module:` value clears
   the module instead of setting it, matching real Sphinx's falsy-`modname`
   check in `add_target_and_index`. See the "The `:module:` Option Override"
-  section of `examples/domains.rst` and `compatibility.rst` for details.
+  section of `docs/features/domains/domains.rst` and `compatibility.rst` for details.

@@ -20,8 +20,8 @@ set -euo pipefail
 # is installed; override with BAZEL=... to pin a specific one.
 BAZEL=${BAZEL:-bazel}
 
-BUILD_FILE=examples/BUILD.bazel
-DOC_FILE=examples/images.rst
+BUILD_FILE=docs/features/BUILD.bazel
+DOC_FILE=docs/features/media/images.rst
 
 restore() {
     [ -f "$BUILD_FILE.bak" ] && mv "$BUILD_FILE.bak" "$BUILD_FILE"
@@ -31,7 +31,7 @@ restore() {
 trap restore EXIT
 
 echo "=== Testing correctly declared images ==="
-if $BAZEL build //examples:site > /dev/null 2>&1; then
+if $BAZEL build //docs:site > /dev/null 2>&1; then
     echo "SUCCESS: Valid build succeeded."
 else
     echo "ERROR: Valid build failed unexpectedly."
@@ -39,9 +39,9 @@ else
 fi
 
 echo "=== Testing a generated image is embedded ==="
-PAGE=$($BAZEL cquery --output=files //examples:site 2>/dev/null | grep '/examples/images\.html$')
+PAGE=$($BAZEL cquery --output=files //docs:site 2>/dev/null | grep '/docs/features/media/images\.html$')
 # The genrule copies `data/logo.svg`, so its bytes are the expected ones.
-EXPECTED="data:image/svg+xml;base64,$(base64 < examples/data/logo.svg | tr -d '\n')"
+EXPECTED="data:image/svg+xml;base64,$(base64 < docs/features/data/logo.svg | tr -d '\n')"
 img=$(grep -o '<img [^>]*alt="The logo, copied by a genrule and embedded"[^>]*>' "$PAGE" || true)
 if ! grep -qF "src=\"$EXPECTED\"" <<< "$img"; then
     echo "ERROR: $PAGE does not embed data/generated_logo.svg:"
@@ -54,7 +54,7 @@ echo "=== Testing undeclared images ==="
 cp "$BUILD_FILE" "$BUILD_FILE.bak"
 cp "$DOC_FILE" "$DOC_FILE.bak"
 
-# Drop the declaration. `examples/images.rst` and `examples/figures.rst` still
+# Drop the declaration. `docs/features/media/images.rst` and `docs/features/media/figures.rst` still
 # show the file, so the build must fail with it missing from the sandbox. Only
 # the entry inside `images = [...]` goes: `downloads` names the file as well.
 sed -i.tmp '/^    images = \[/,/^    \],/{/^        "data\/logo.svg",$/d}' "$BUILD_FILE"
@@ -74,7 +74,7 @@ fi
 echo "" >> "$DOC_FILE"
 echo ".. This comment exists only to force a re-parse; see tests/test_image_data.sh" >> "$DOC_FILE"
 
-if output=$($BAZEL build //examples:site 2>&1); then
+if output=$($BAZEL build //docs:site 2>&1); then
     echo "ERROR: Build succeeded but it should have FAILED with data/logo.svg undeclared."
     exit 1
 elif ! grep -q 'image.undeclared' <<< "$output"; then

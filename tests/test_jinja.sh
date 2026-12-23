@@ -16,9 +16,9 @@ set -euo pipefail
 # is installed; override with BAZEL=... to pin a specific one.
 BAZEL=${BAZEL:-bazel}
 
-BUILD_FILE=examples/jinja/BUILD.bazel
-DOC=examples/jinja/loops.rst
-PAGE=bazel-bin/examples/site_site_out/examples/jinja/loops.html
+BUILD_FILE=docs/features/structure/jinja/BUILD.bazel
+DOC=docs/features/structure/jinja/loops.rst
+PAGE=bazel-bin/docs/site_site_out/docs/features/structure/jinja/loops.html
 
 restore() {
     for f in "$BUILD_FILE" "$DOC"; do
@@ -37,7 +37,7 @@ force_reparse() {
 }
 
 echo "=== Testing a correctly declared template ==="
-if $BAZEL build //examples:site > /dev/null 2>&1; then
+if $BAZEL build //docs:site > /dev/null 2>&1; then
     echo "SUCCESS: Valid build succeeded."
 else
     echo "ERROR: Valid build failed unexpectedly."
@@ -60,7 +60,7 @@ if grep -q "parse_data = " "$BUILD_FILE"; then
 fi
 force_reparse "$DOC"
 
-if $BAZEL build //examples:site > /dev/null 2>&1; then
+if $BAZEL build //docs:site > /dev/null 2>&1; then
     echo "ERROR: Build succeeded but should have FAILED with the template undeclared."
     exit 1
 fi
@@ -73,7 +73,7 @@ cp "$DOC" "$DOC.bak"
 sed -i.tmp '/jinja = True,/d' "$BUILD_FILE"
 force_reparse "$DOC"
 
-if ! $BAZEL build //examples:site > /dev/null 2>&1; then
+if ! $BAZEL build //docs:site > /dev/null 2>&1; then
     echo "ERROR: Build failed; without the opt-in the markup is ordinary text and must still build."
     exit 1
 fi
@@ -85,7 +85,7 @@ echo "SUCCESS: without the opt-in the sources are parsed exactly as written."
 restore
 
 # Leave the tree building again, so a later `bazel build` is not surprised.
-$BAZEL build //examples:site > /dev/null 2>&1
+$BAZEL build //docs:site > /dev/null 2>&1
 
 echo "=== All Jinja cases behaved correctly ==="
 exit 0

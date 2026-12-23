@@ -87,8 +87,8 @@ rinx_site(
 `config` (a `rinx.toml` with the project name and version), `template` and
 `css` are optional and default to the bundled ones.
 
-The [`examples/`](examples/) directory is a complete multi-team project that
-uses every feature. Build it with `bazel build //examples:site`.
+The [`examples/`](examples/) directory is a small multi-team project: a
+library per team and one site over them. Build it with `bazel build //examples:site`.
 
 ## Documentation
 
@@ -98,12 +98,13 @@ rinx itself from [`docs/`](docs/):
 [getting started](https://nachstedt.github.io/rinx/latest/docs/getting_started.html),
 [the Bazel rules](https://nachstedt.github.io/rinx/latest/docs/rules.html),
 [supported syntax](https://nachstedt.github.io/rinx/latest/docs/syntax.html),
+[a page per feature](https://nachstedt.github.io/rinx/latest/docs/features/index.html),
 [entities](https://nachstedt.github.io/rinx/latest/docs/entities.html),
 [intersphinx](https://nachstedt.github.io/rinx/latest/docs/intersphinx.html),
 [the VS Code preview](https://nachstedt.github.io/rinx/latest/docs/vscode.html) and
 [benchmarking](https://nachstedt.github.io/rinx/latest/docs/benchmark.html).
 The [example site](https://nachstedt.github.io/rinx/latest/example-site/examples/index.html)
-shows every supported construct rendered, and the
+shows a small multi-team project, and the
 [benchmarks](https://nachstedt.github.io/rinx/main/benchmarks/index.html) show
 two real projects — CPython's documentation and a sphinx-needs project —
 rendered by `main`, rebuilt by every CI run.

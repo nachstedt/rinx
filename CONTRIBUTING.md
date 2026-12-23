@@ -31,6 +31,7 @@ cargo test --workspace
 cargo clippy --workspace --tests   # must be warning-free
 cargo fmt
 
+bazel build //docs:site            # the documentation, a page per feature
 bazel build //examples:site        # the example project, end to end
 bash tests/test_strict_deps.sh     # build-level tests live in tests/
 ```
@@ -43,11 +44,11 @@ changed dependency needs nothing beyond `cargo build`; commit the updated
 
 - `cargo fmt`, `cargo clippy --workspace --tests` without warnings (fix them
   rather than adding `#[allow(...)]`), and `cargo test --workspace` pass.
-- `bazel build //examples:site` still succeeds.
+- `bazel build //docs:site //examples:site` still succeeds.
 - New behaviour comes with tests. Tests are written Given-When-Then, next to
   the code they test.
-- A new feature gets an example under [`examples/`](examples/) covering its
-  variants, and new `.rst` files are listed in that directory's `BUILD.bazel`.
+- A new feature gets a page under [`docs/features/`](docs/features/) covering
+  its variants, listed in its group's `index.rst` and in `BUILD.bazel`.
 - If the change adds or fixes coverage of a reStructuredText or Sphinx
   construct, update [`docs/compatibility.rst`](docs/compatibility.rst).
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)

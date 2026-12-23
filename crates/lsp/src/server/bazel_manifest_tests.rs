@@ -1089,7 +1089,7 @@ fn completed_labels(
 #[test]
 fn test_a_document_completes_the_entity_types_of_its_own_library_only() {
     // Given — the site and one library name the schema, the other library
-    // does not, as `examples/` has it
+    // does not, as `docs/features/` has it
     let schema = serde_json::json!({"source": "reqs/entities.toml"});
     let mut site = serde_json::from_str::<serde_json::Value>(&manifest(
         "//:site",

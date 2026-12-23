@@ -14,7 +14,7 @@ library, the macro just consumes the library's aggregate `doctest_plans` output
 group and neither duplication exists.
 
 Someone who wants finer granularity splits the library, which is the same thing
-they would do for any other reason — `examples/BUILD.bazel` keeps the one
+they would do for any other reason — `docs/features/BUILD.bazel` keeps the one
 document with executable content in its own `doctest_docs` library for exactly
 this reason.
 
