@@ -1,59 +1,69 @@
 .. _default-role-index:
 
-####################
-Interpreted Text
-####################
+Single backquotes
+=================
 
-Text between single backquotes, with no role written, is *interpreted text*:
-it is read as the *default role*. Unless a library or a document chooses
-another, that is ``title-reference``, which marks the title of a work.
+Text in single backquotes, with no role, gets the *default role*. That is the
+title of a book or another work, unless you choose another one.
 
-Titles
-======
+.. rst-example::
 
-* Bare: `The Left Hand of Darkness` and `Dune` are novels.
-* The same role written out, under all three of its names:
-  :title-reference:`Solaris`, :title:`Neuromancer` and :t:`Foundation`.
-* The text is plain, so markup inside it stays text: `*not* emphasis`.
-* Other backquoted constructs are unaffected: a ``literal``, a
-  `hyperlink <https://docutils.sourceforge.io/>`_ and a role such as
-  :ref:`home`.
+   `The Apple Grower` is on the shelf.
 
-A Role After the Text
-=====================
+``:title-reference:``, ``:title:`` and ``:t:`` are names for the same role.
 
-A role may be written after the text instead of before it, which reads the
-same: water is H\ `2`:sub:\ O, and E = mc\ `2`:sup:.
+The role may also stand after the text:
 
-Choosing the Default Role
-=========================
+.. rst-example::
 
-``.. default-role::`` changes the default for the rest of the document.
+   The sum is x\ `2`:sup:.
 
-.. default-role:: sup
+Another default for a page
+--------------------------
 
-Now bare text is raised: x\ `2` + y\ `2`.
+``.. default-role::`` takes the name of any role, even one :ref:`of your own
+<roles>`. It holds for the rest of the page. Without a name, it goes back to the
+title of a work. A name that no role has is reported, and changes nothing:
 
-Any role works, including one the document defines:
+.. rst-example::
 
-.. role:: chem(sub)
+   .. default-role:: code
 
-.. default-role:: chem
+   Call `press(2)`.
 
-C\ `6`\ H\ `12`\ O\ `6`.
+   .. default-role::
 
-Without an argument, the directive restores ``title-reference``:
+   Read `The Apple Grower`.
 
-.. default-role::
+Another default for a library
+-----------------------------
 
-`Dune` is a title again.
+**Bazel setup:** set ``default_role`` on the library, as in Sphinx's
+``conf.py``:
 
-A Library's Default Role
-========================
+.. code-block:: python
 
-A library may set ``default_role`` in its ``BUILD.bazel``, as a Sphinx project
-sets it in ``conf.py``:
+   rinx_library(
+       name = "docs",
+       srcs = glob(["*.rst"]),
+       default_role = "any",
+   )
+
+``any`` is a popular choice: it makes `text` in backquotes a link. The library of
+the page :doc:`configured` is set up like this.
+
+Differences from Sphinx
+-----------------------
+
+- An unknown ``default_role`` fails the build. Sphinx only warns.
+- The sidebar and the page title show a role in a heading as plain text.
+
+See also
+--------
+
+:doc:`../../links/any_role`, for the role ``any``.
 
 .. toctree::
+   :hidden:
 
    configured

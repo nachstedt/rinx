@@ -33,25 +33,16 @@ Heading adornments
    * - Feature
      - Status
      - Notes
-   * - Underline-only headings
+   * - :doc:`Headings <features/text/headings>`, underlined
      - ✅ ℹ️
-     - - An underline shorter than four characters silently degrades to
-         text; docutils reports it at info level.
-       - A title directly below paragraph text is text, as in docutils, but
-         reported.
-   * - Overlined headings (``===`` above **and** below the text)
+     - - A line shorter than four characters below a longer title is text.
+   * - :doc:`Headings <features/text/headings>`, with a line above **and** below
      - ✅ ℹ️
-     - - An underline that differs from its overline is reported and still
-         makes a heading; docutils drops the block with an error.
-       - An overline with no underline, or two adornments with no title
-         between them, are reported and stay text; docutils drops the block.
+     - - A title whose lines differ is reported, and still a heading.
    * - Section titles inside nested content (block quotes, lists, tables,
        directive content)
      - ✅ ℹ️
-     - - Reported, as docutils does, but kept as a heading that sets no level
-         for the document; docutils drops it.
-       - Allowed in Python and C object descriptions, as in Sphinx, and in
-         ``.. include::`` and ``.. if-builder::`` content.
+     - - Reported, as in docutils, but kept as headings.
    * - Per-document level reset vs. project-wide level tracking
      - 🔶
      - - Heading levels are assigned per document.
@@ -71,10 +62,12 @@ Inline markup
    * - Feature
      - Status
      - Notes
-   * - Bold (``**text**``) and italic (``*text*``)
+   * - :doc:`Emphasis <features/text/inline_markup>` (``*text*``) and strong
+       emphasis (``**text**``)
      - ✅
      -
-   * - Inline literals (double-backquoted text)
+   * - :doc:`Inline literals <features/text/inline_markup>` (double-backquoted
+       text)
      - ✅
      -
    * - ``:ref:`` role
@@ -84,7 +77,7 @@ Inline markup
    * - ``:term:`` role
      - ✅
      -
-   * - ``:program:`` role
+   * - :doc:`features/text/roles`: ``:program:``
      - ✅
      -
    * - Domain-object role target modifiers: ``!target``, ``~target``,
@@ -129,16 +122,15 @@ Inline markup
      - ✅ ℹ️
      - - ``:ref:`` and ``:any:`` without a title show the target's name; Sphinx
          warns, as an inline target has no title.
-   * - Smart typography (``"``, ``'``, ``---``, ``--``, ``...``)
+   * - :doc:`Smart typography <features/text/typography>` (``"``, ``'``,
+       ``---``, ``--``, ``...``)
      - 🔶
-     - - The quotes are always English; there is no ``language`` setting.
-       - ``smartquotes`` is set per library, in its ``rinx_parser.toml``.
-         ``smartquotes_action`` and ``smartquotes_excludes`` are missing.
-       - A link showing nothing but its URL shows it unchanged.
+     - - The quotes are always English.
+       - ``smartquotes_action`` and ``smartquotes_excludes`` are missing.
    * - Inline-markup recognition rules (start/end-string context)
      - ✅
      -
-   * - Backslash escapes
+   * - :ref:`Backslash escapes <backslash-escapes>`
      - ✅
      -
    * - ``:math:`` role
@@ -194,15 +186,9 @@ Inline markup
          loads.
        - ``:external:numref:`` is refused as ``numref.external``, since an
          ``objects.inv`` holds no numbers.
-   * - ``:code:`` role
+   * - :doc:`features/text/roles`: ``:code:``
      - ✅ ℹ️
-     - - Rendered as ``<code class="code">``, without docutils'
-         ``docutils literal notranslate`` classes or the
-         ``<span class="pre">`` around each word, as an inline literal is.
-       - Highlighted by syntect's grammars rather than Pygments, as a code
-         block is. A language no grammar highlights is reported as
-         ``code-role.unknown-language``; Sphinx warns as
-         ``misc.highlighting_failure``.
+     - - Simpler HTML, and other grammars than Pygments'.
    * - ``:pep:`` role
      - ✅ ℹ️
      - - Only ASCII digits are a number: ``+8``, ``8_0`` and non-ASCII
@@ -265,19 +251,18 @@ Inline markup
          ``index-role.invalid-seealso`` while parsing, and makes no entry;
          Sphinx warns only while building the index. The text is shown in
          both.
-   * - ``:sub:``/``:subscript:`` and ``:sup:``/``:superscript:`` roles
+   * - :doc:`features/text/roles`: ``:sub:``/``:subscript:`` and
+       ``:sup:``/``:superscript:``
      - ✅ ℹ️
-     - - A section title holding one shows it as plain text in the
-         navigation and the page title, as for emphasis; Sphinx keeps the
-         markup in its toctree.
-   * - Default role (single-backquoted text without a role), and a role
-       written after the text (```text`:role:``)
+     - - Plain text in the navigation and the page title.
+   * - :doc:`Default role <features/text/default_role/index>` (single-backquoted
+       text without a role), and a role written after the text
+       (```text`:role:``)
      - ✅ ℹ️
-     - - An unknown library ``default_role`` fails the build; Sphinx warns.
-   * - ``:title-reference:``/``:title:``/``:t:`` role
+     - - An unknown library ``default_role`` fails the build.
+   * - :doc:`features/text/roles`: ``:title-reference:``/``:title:``/``:t:``
      - ✅ ℹ️
-     - - A section title holding one shows it as plain text in the
-         navigation and the page title, as for emphasis.
+     - - Plain text in the navigation and the page title.
    * - .. _compatibility-semantic-roles:
 
        Semantic markup roles (``:abbr:``, ``:command:``, ``:dfn:``,
@@ -307,14 +292,13 @@ Block-level elements
    * - Feature
      - Status
      - Notes
-   * - Bullet lists
+   * - :doc:`Bullet lists <features/text/lists>`
      - ✅
      -
-   * - Enumerated lists
+   * - :doc:`Enumerated lists <features/text/lists>`
      - ✅ ℹ️
-     - - The prefix and suffix are rendered, so ``(a)`` and ``a.`` differ in
-         the HTML; Sphinx drops them.
-   * - Definition lists
+     - - Shown with the punctuation as written: ``(a)`` or ``a.``.
+   * - :doc:`Definition lists <features/text/lists>`
      - 🔶
      - - Term classifiers (``term : classifier``) are not supported.
    * - Field lists
@@ -323,7 +307,7 @@ Block-level elements
          and targets, is read, and only ``:orphan:`` is interpreted.
        - Field lists are shown as text, and so are a leading ``:abstract:`` and
          ``:dedication:``, which docutils makes topics of.
-   * - Option lists
+   * - :ref:`Option lists <option-lists>`
      - ✅
      -
    * - :doc:`Literal blocks <features/code/literal_blocks>`
@@ -333,10 +317,10 @@ Block-level elements
      - ✅ ℹ️
      - - At most 32 deep, an ``.. include::`` counting as one level; deeper
          blocks are reported and shown as written.
-   * - Block quotes and attributions
+   * - :ref:`Block quotes and attributions <block-quotes>`
      - ✅ ℹ️
-     - - An indented comment does not nest into a block quote.
-   * - Line blocks
+     - - An indented comment does not start one.
+   * - :ref:`Line blocks <line-blocks>`
      - ✅
      -
 
@@ -551,21 +535,11 @@ Directives
        - A library's ``rinx_parser.toml`` may list them as ``ignored_roles``,
          which are then shown as their text, as docutils' generic role shows
          it, and not reported.
-   * - ``.. role::``
+   * - :doc:`Roles of your own <features/text/roles>` (``.. role::``)
      - 🔶
-     - - Only a role derived from ``code`` (``.. role:: python(code)``), with
-         ``:language:`` and ``:class:``, or from ``sub``, ``subscript``,
-         ``sup`` or ``superscript`` (``.. role:: chem(sub)``), with
-         ``:class:``. Any other base, or none, is reported as
-         ``role.unsupported-base`` and the role is not defined.
-       - A name rinx already gives a role (``:ref:``, ``:code:``, an entity
-         role, …) is refused as ``role.builtin-name``; docutils lets a
-         document replace it.
-       - ``:class:`` names are normalized as docutils does, except that a
-         non-ASCII letter is not reduced to its ASCII base first.
-       - ``:language: none`` highlights nothing and adds no ``highlight``
-         class; Sphinx adds ``highlight none``.
-   * - ``.. default-role::``
+     - - Only based on ``code``, ``sub`` or ``sup``.
+       - Cannot replace a role that rinx has.
+   * - :doc:`features/text/default_role/index` (``.. default-role::``)
      - ✅
      -
    * - .. _compatibility-meta:
@@ -1071,35 +1045,16 @@ Document structure
    * - Nested sections
      - 🔶
      - - Sections are not nested in the document tree.
-   * - Transitions
+   * - :doc:`Transitions <features/text/headings>`
      - ✅ ℹ️
      - - Not validated against section boundaries.
-   * - Comments
+   * - :doc:`features/text/comments`
      - ✅ ℹ️
-     - - ``.. image::logo.png`` and ``.. note  ::``, a directive rinx knows
-         without the blank after its ``::`` or with too many before it, are
-         read as that directive; docutils silently reads them as comments.
-       - A name that differs from a directive's only in blanks or punctuation,
-         as in ``.. code block:: python``, is reported as
-         ``directive.unknown`` and shown rather than read as a comment.
-   * - Substitutions
+     - - A mistyped directive is reported, not hidden as a comment.
+   * - :doc:`features/text/substitutions`
      - 🔶
-     - - ``raw`` substitutions are not supported.
-       - ``replace`` definitions refer to each other at most 32 deep, and the
-         content put in place of references adds up to at most 16 MiB a
-         document, where docutils limits the text of one definition.
-       - ``date`` is refused: it would make the build depend on the clock.
-       - A definition with only a blank out of place (``.. |a|replace:: x``) or
-         with several paragraphs is reported as ``substitution.malformed``, as
-         in docutils, but still defines the name.
-       - An inline target in a ``replace`` definition is reported as
-         ``substitution.malformed`` and shown as its text; docutils refuses
-         the whole definition.
-       - A ``unicode`` code naming no character and an image's horizontal
-         ``:align:`` are reported, as in docutils, but the name is still
-         defined.
-       - A substitution reference that is also a hyperlink reference
-         (``|name|_``, ``|name|__``) is shown as text.
+     - - ``raw`` and ``date`` are not supported.
+       - A substitution that is also a link (``|name|_``) is shown as text.
    * - Footnotes and citations
      - ❌
      -

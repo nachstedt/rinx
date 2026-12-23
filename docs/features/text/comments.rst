@@ -1,31 +1,52 @@
+.. _comments:
+
 Comments
 ========
 
-RST comments are introduced with ``..`` and produce no output.
+Two dots and a space start a comment. No reader sees it.
 
-.. This is a single-line comment. It will not appear in the rendered HTML.
+.. rst-example::
 
-The paragraph above the comment and the paragraph below it are both rendered
-normally; the comment itself is invisible.
+   Apples keep until March.
 
-..
-   This is a multi-line comment.
-   All indented lines belong to the comment body and are discarded.
-   Nothing from this block appears in the output.
+   .. Is that so? Ask the cellar.
 
-.. Another comment with inline text
-   and a continuation body on the following indented lines.
-   Still entirely invisible in the rendered output.
+   Pears do not.
 
-..
+For a longer comment, indent the other lines:
 
-That last bare ``..`` with no body at all is also a valid comment.
+.. rst-example::
 
-An empty comment takes no text after a blank line, which starts a block quote
-where the indentation alone would continue the list above it:
+   ..
+      Still to write:
 
-- A list item.
+      - quinces
+      - medlars
 
-..
+   Quinces come next year.
 
-  A block quote, not part of the item.
+To end a list
+-------------
+
+Two dots alone, with a blank line below, are an empty comment. It separates a
+list from a quotation, which would otherwise belong to the last item:
+
+.. rst-example::
+
+   - Apples
+
+   ..
+
+      Never trust an apple without a worm.
+
+Differences from Sphinx
+-----------------------
+
+A mistyped directive is not taken for a comment. ``.. image::apple.png``,
+without the space, is read as the directive, and ``.. code block::`` is
+reported. docutils silently hides both.
+
+See also
+--------
+
+:doc:`../problems/noqa`, for the comment that silences a warning.

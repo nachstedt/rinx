@@ -1,61 +1,62 @@
-Smart Typography
-=================
+.. _typography:
 
-Rinx automatically converts a few plain-text punctuation patterns
-into their typographic equivalents, mirroring Sphinx's default
-``smartquotes`` behavior.
+Quotes, dashes and dots
+=======================
 
-Em Dash
--------
+Type quotes, dashes and dots as your keyboard has them. The page shows the
+typographic ones.
 
-Three consecutive hyphens become an em dash: wait---that's the point.
+.. rst-example::
 
-En Dash
--------
+   "It's a 'good' year," she said -- pages 10--20 prove it---and then...
 
-Two consecutive hyphens become an en dash, e.g. for ranges: see pages 10--20.
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
 
-Ellipsis
---------
+   * - You type
+     - The page shows
+   * - ``"…"`` and ``'…'``
+     - Curly quotes, also around markup and inside each other
+   * - ``it's``, ``the '80s``
+     - An apostrophe
+   * - ``--``
+     - An en dash, as in 10--20
+   * - ``---``
+     - An em dash, as in wait---there is more
+   * - ``...``
+     - An ellipsis
 
-Three consecutive dots become an ellipsis: to be continued...
+This applies to titles, emphasis and link texts too. Code stays as it is, and
+so do names: you link to a title as you typed it.
 
-Quotes
-------
+.. rst-example::
 
-Straight double quotes become curly ones: "quoted", ("in brackets") and
-"'nested' in another quotation". So do 'single quotes', and an apostrophe, as
-in it's, the dogs' or the '80s.
+   Run ``press --all "Braeburn"``, *then wait...*
 
-A quotation may hold markup: "*emphasis*", "``a literal``" and
-"`a link <https://example.com>`_".
+Keeping what you typed
+----------------------
 
-Across Names
-------------
+A backslash keeps a single character:
 
-What's in a name? A title keeps the name it was written with, so
-`What's in a Name -- or a Title`_ is linked as it is typed.
+.. rst-example::
 
-What's in a Name -- or a Title
-------------------------------
+   A board 6\' by 2\", and the option \-\-all.
 
-It shows a curly apostrophe and a dash.
+To keep them all, set ``smartquotes`` in the ``rinx_parser.toml`` of a library:
 
-Inside Emphasis
-----------------
+.. code-block:: toml
 
-The conversion also applies inside emphasis and strong emphasis: this is
-**really---important**, or *wait... really?*
+   smartquotes = false
 
-Not Inside Literals
---------------------
+**Bazel setup:** name that file as the library's ``parse_config``. See
+:ref:`parser-config`.
 
-Literal text is left untouched: ``git log a---b``, ``10--20`` and
-``print("it's")`` stay verbatim inside ``double backtick`` spans.
+Differences from Sphinx
+-----------------------
 
-As Written
-----------
-
-A backslash keeps a single character as it is: \"straight\" and it\'s. A
-library turns the conversion off for all its documents with
-``smartquotes = false``; see :ref:`smartquotes-off-index`.
+- The quotes are always English. Turn them off for a language that quotes
+  differently.
+- ``smartquotes`` is set for a library, not for the whole project.
+  ``smartquotes_action`` and ``smartquotes_excludes`` are not supported.
+- A link that shows nothing but its address shows it unchanged.

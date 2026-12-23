@@ -1,19 +1,20 @@
 .. _default-role-configured:
 
-########################
-A Configured Default
-########################
+Single backquotes as links
+==========================
 
-This document's library sets ``default_role = "any"``, so bare text is a
-cross-reference, as if written with ``:any:``:
+The library of this page has ``default_role = "any"``, so text in backquotes is a
+link, to whatever has that name:
 
-* A label: `home`.
-* With an explicit title: `the interpreted text page <default-role-index>`.
+.. rst-example::
 
-``.. default-role::`` still overrides the library's choice for the rest of
-the document, and without an argument restores ``title-reference`` rather
-than the library's default:
+   See `lists`, or `how to quote someone <block-quotes>`.
 
-.. default-role::
+``.. default-role::`` still changes the default for the rest of the page. Without
+a name, it does not go back to the library's choice but to the title of a work:
 
-`Dune` is a title here.
+.. rst-example::
+
+   .. default-role::
+
+   `The Apple Grower` is a title again.

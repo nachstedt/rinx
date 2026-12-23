@@ -1399,6 +1399,8 @@ blockquote p.attribution {
 
 .line-block {
   margin: 1em 0;
+  color: #334155;
+  font-size: 1.05rem;
 }
 
 .line-block .line-block {

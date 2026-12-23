@@ -132,7 +132,7 @@ one Sphinx defines). A role a ``.. role::`` defines
 or the entity schema declares is never ignored, and listing a role rinx
 implements whatever the default domain, an unknown key or a name no role is written with fails the build.
 
-``smartquotes`` is Sphinx's setting of the same name (see :ref:`syntax`). The
+``smartquotes`` is Sphinx's setting of the same name (see :ref:`typography`). The
 quotes are English ones, so turn it off for documents in a language quoting
 differently.
 
