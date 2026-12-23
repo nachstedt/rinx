@@ -9,6 +9,7 @@ use std::fmt::Write as _;
 
 use rinx_ast::{Registry, RegistryTarget};
 
+use super::index_reference::write_index_target;
 use crate::config::{PepBaseUrl, RfcBaseUrl};
 
 /// Sphinx's fixed address of the CVE record lookup, below which a `:cve:`
@@ -26,8 +27,8 @@ pub(super) struct RegistryRef<'a> {
     /// The explicit title of the `Title <8>` form, if one was written.
     pub title: Option<&'a str>,
     pub target: &'a RegistryTarget,
-    /// The `id` the general index links back to.
-    pub index_id: &'a str,
+    /// The `id` the general index links back to, `None` in a copy.
+    pub index_id: Option<&'a str>,
 }
 
 impl<'a> RegistryRef<'a> {
@@ -36,7 +37,7 @@ impl<'a> RegistryRef<'a> {
     pub(super) const fn new(
         title: Option<&'a str>,
         target: &'a RegistryTarget,
-        index_id: &'a str,
+        index_id: Option<&'a str>,
     ) -> Self {
         Self {
             title,
@@ -78,11 +79,10 @@ pub(super) fn render_inline_registry_reference(
     } = reference;
     let href = format!("{base_url}{}", target.page_path());
     let text = title.map_or_else(|| target.display_text(), str::to_string);
+    write_index_target(html, index_id);
     let _ = write!(
         html,
-        "<span class=\"target\" id=\"{}\"></span>\
-         <a class=\"{} reference external\" href=\"{}\"><strong>{}</strong></a>",
-        html_escape::encode_double_quoted_attribute(index_id),
+        "<a class=\"{} reference external\" href=\"{}\"><strong>{}</strong></a>",
         target.registry().role_name(),
         html_escape::encode_double_quoted_attribute(&href),
         html_escape::encode_text(&text),
@@ -114,7 +114,7 @@ mod tests {
         let mut html = String::new();
         render_inline_registry_reference(
             &mut html,
-            RegistryRef::new(title, &target, "index-0"),
+            RegistryRef::new(title, &target, Some("index-0")),
             registry_base_url(registry, pep, rfc),
         );
         html

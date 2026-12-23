@@ -14,5 +14,6 @@ rust_library(
         "//crates/entity:rinx_entity",
         "//crates/filter:rinx_filter",
         "//crates/inventory:rinx_inventory",
+        "//crates/scope:rinx_scope",
     ],
 )

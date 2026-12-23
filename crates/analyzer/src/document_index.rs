@@ -5,14 +5,15 @@ use rinx_ast::{
     TargetName, duplicate_explicit_targets, explicit_targets, for_each_child, for_each_inline_list,
 };
 use rinx_index::{
-    DefinitionKey, DefinitionSites, EntityUpdateRecord, EquationLocation, GenIndexEntry,
-    GenIndexRedirect, GenIndexRedirectKind, ProjectIndex,
+    DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry, GenIndexRedirect,
+    GenIndexRedirectKind, ProjectIndex,
 };
 use rinx_scope::DocumentScopes;
 
 use super::definition_spans::DefinitionSpans;
 use super::document_duplicates::contest_duplicates;
 use super::domain_object_index::index_domain_object;
+use super::entity_update_index::index_entity_updates;
 use super::equation_numbering::number_equations;
 use super::label_aliases::index_label_aliases;
 use super::numbering_steps::collect_numbering;
@@ -100,13 +101,8 @@ pub(crate) fn analyze_with_definitions<'m>(
     index_internal_targets(
         &doc.nodes, &anchors, &doc.path, &mut index, &mut spans, source_map,
     );
-    index_nodes(
-        &doc.nodes,
-        &doc.path,
-        &mut index,
-        &mut spans,
-        &DocumentScopes::of(&doc.nodes),
-    );
+    let scopes = DocumentScopes::of(&doc.nodes);
+    index_nodes(&doc.nodes, &doc.path, &mut index, &mut spans, &scopes);
     index_inline_index_entries(&doc.nodes, &doc.path, &mut index);
     let numbering = collect_numbering(doc, &anchors);
     if !numbering.steps.is_empty() {
@@ -123,6 +119,8 @@ pub(crate) fn analyze_with_definitions<'m>(
             .insert(label, EquationLocation::new(doc.path.clone(), number));
     }
     contest_duplicates(&spans.duplicates(), &doc.path, &mut index);
+    // Last, once everything a justification may name is recorded.
+    index_entity_updates(doc, &anchors, &scopes, &mut index);
     (index, spans)
 }
 
@@ -342,12 +340,6 @@ fn index_node(
     };
     match directive {
         Directive::Entity(entity) => index_entity(entity, doc_path, index, spans),
-        // Recorded so `apply_entity_updates` can act on it once every
-        // document is merged; its body is this document's own content.
-        Directive::EntityUpdate(update) => index.entity_updates.push(EntityUpdateRecord {
-            doc_path: doc_path.to_string(),
-            update: (**update).clone(),
-        }),
         Directive::Glossary { entries, .. } => index_glossary(entries, doc_path, index, spans),
         Directive::Index { entries, id } => index_genindex_entries(entries, id, doc_path, index),
         Directive::DomainObject { object } => {
@@ -365,7 +357,9 @@ fn index_node(
         } => spans.record_named(DefinitionKey::Equation(label.value().clone()), *span, label),
         // A `:name:` (a figure's, a table's, a dropdown's, …) is recorded
         // with every other target, by `index_internal_targets`, and a body by
-        // `index_nodes`; nothing else here defines anything of its own.
+        // `index_nodes`. An entity update waits for all of these, which its
+        // body may refer to (`index_entity_updates`). Nothing else here
+        // defines anything of its own.
         _ => {}
     }
 }

@@ -17,10 +17,9 @@ use rinx_ast::{
     explicit_targets, for_each_child, walk_nodes,
 };
 use rinx_entity::EntitySchema;
-use rinx_index::ProjectIndex;
+use rinx_index::{AnonymousLinks, ProjectIndex};
 use rinx_scope::{DocumentScopes, Scope};
 
-use crate::anonymous_links::AnonymousLinks;
 use crate::config::SiteConfig;
 use crate::numbering::Numbering;
 use crate::resolution::{DomainObjectResolver, EntityResolver, OptionResolver};

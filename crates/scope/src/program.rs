@@ -1,3 +1,5 @@
+use serde::{Deserialize, Serialize};
+
 /// The `std`-domain "current program" context set by `.. program::` —
 /// analogous to [`crate::PythonScope`]'s module concept, but with none of its
 /// nesting/absorb-dedup machinery: options never nest, so there is nothing
@@ -6,8 +8,9 @@
 ///
 /// Transient: built fresh by each of the analyzer's and renderer's document
 /// walks, never stored in the AST.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ProgramScope {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     current: Option<String>,
 }
 

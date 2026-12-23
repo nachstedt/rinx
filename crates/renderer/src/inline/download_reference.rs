@@ -22,6 +22,9 @@ pub(super) struct DownloadRef<'a> {
     pub target: &'a AssetUri,
     /// `false` for the `!` form, which is neither linked nor copied.
     pub link: bool,
+    /// The document the role is written in, which a relative path is resolved
+    /// from — another one than the page's in copied content.
+    pub written_in: &'a str,
 }
 
 /// Renders a `:download:` reference as Sphinx 9.1's HTML builder does: an
@@ -40,6 +43,7 @@ pub(super) fn render_inline_download_reference(
         title,
         target,
         link,
+        written_in,
     } = reference;
     let text = title.unwrap_or_else(|| target.as_written());
     if !link {
@@ -50,7 +54,7 @@ pub(super) fn render_inline_download_reference(
         AssetUri::External(uri) => ("external", uri.clone()),
         AssetUri::Document(_) => {
             // `resolve` answers `None` only for an external URI.
-            let resolved = target.resolve(doc_path).unwrap_or_default();
+            let resolved = target.resolve(written_in).unwrap_or_default();
             (
                 "internal",
                 relative_asset_href(AssetDir::Downloads, &resolved, doc_path),
@@ -109,6 +113,7 @@ mod tests {
                 title,
                 target: &target,
                 link,
+                written_in: doc_path,
             },
             doc_path,
         );

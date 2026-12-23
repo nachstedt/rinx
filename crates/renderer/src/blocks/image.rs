@@ -11,9 +11,9 @@ use std::fmt::Write as _;
 
 use rinx_ast::{AssetUri, ImageAlign, ImageLoading, ImageOptions, ImageTarget};
 
-use crate::BrokenLink;
 use crate::RenderCtx;
 use crate::image_error::ImageError;
+use crate::{BrokenLink, BrokenLinkKind};
 
 use crate::asset_href::{AssetDir, relative_asset_href};
 
@@ -143,14 +143,14 @@ fn target_href(
     ctx: &mut RenderCtx,
 ) -> Result<String, String> {
     match target {
-        ImageTarget::Uri(uri) => Ok(uri.clone()),
+        ImageTarget::Uri(uri) => Ok(ctx.page_uri(uri).into_owned()),
         ImageTarget::Reference(name) => ctx
             .hyperlink_targets
             .href(name)
             .map(str::to_string)
             .ok_or_else(|| {
                 ctx.broken_links.push(BrokenLink {
-                    kind: ctx.hyperlink_targets.missed(name),
+                    kind: BrokenLinkKind::missed_hyperlink(ctx.hyperlink_targets, name),
                     target: name.as_str().to_string(),
                     span: options.span,
                 });

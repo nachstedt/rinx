@@ -17,7 +17,7 @@ use rinx_ast::{EntityBody, EntityId, FieldMutationMode};
 use rinx_index::{AppliedFieldUpdate, AppliedRelationUpdate};
 
 use crate::RenderCtx;
-use crate::anonymous_links::AnonymousLinks;
+use crate::copied_content::render_justification;
 
 /// Template sources the site supplied, keyed by the name a type refers to.
 pub type EntityTemplates = BTreeMap<String, String>;
@@ -270,7 +270,7 @@ fn applied_attribute_value(entry: &AppliedFieldUpdate, ctx: &mut RenderCtx<'_>) 
         mode => mode_label(&entry.mode),
         value => entry.resulting_value.as_ref().map(ToString::to_string),
         conflict => entry.conflicts_with.is_some(),
-        justification => Value::from_safe_string(justification_html(entry.update_index, ctx)),
+        justification => Value::from_safe_string(render_justification(entry.update_index, ctx)),
     }
 }
 
@@ -282,7 +282,7 @@ fn applied_relation_value(entry: &AppliedRelationUpdate, ctx: &mut RenderCtx<'_>
         mode => mode_label(&entry.mode),
         targets => entry.resulting_targets.iter().map(EntityId::to_string).collect::<Vec<_>>(),
         conflict => entry.conflicts_with.is_some(),
-        justification => Value::from_safe_string(justification_html(entry.update_index, ctx)),
+        justification => Value::from_safe_string(render_justification(entry.update_index, ctx)),
     }
 }
 
@@ -295,35 +295,6 @@ fn mode_label(mode: &FieldMutationMode) -> &'static str {
         FieldMutationMode::Remove(_) => "remove",
         FieldMutationMode::Clear => "clear",
     }
-}
-
-/// The `.. entity-update::`/`.. needextend::` directive's own justification
-/// prose, rendered to HTML — empty when the index carries no directive at
-/// that position (should not happen: `update_index` always names a position
-/// in `ctx.index.entity_updates`, the same vector every history entry's
-/// index was taken from).
-///
-/// The body is cloned out of the index before rendering, rather than
-/// borrowed: rendering needs `&mut RenderCtx`, which cannot coexist with a
-/// borrow of `ctx.index` itself.
-///
-/// Its anonymous references are paired within the body alone. The body may be
-/// another document's, whose other anonymous targets are not at hand, and
-/// this document's belong to its own references.
-fn justification_html(update_index: usize, ctx: &mut RenderCtx<'_>) -> String {
-    let Some(body) = ctx
-        .index
-        .entity_updates
-        .get(update_index)
-        .map(|record| record.update.body.clone())
-    else {
-        return String::new();
-    };
-    let body_links = AnonymousLinks::of(&body, ctx.id_allocator);
-    let document_links = std::mem::replace(&mut ctx.anonymous_links, body_links);
-    let html = render_nodes_to_html(&body, ctx);
-    ctx.anonymous_links = document_links;
-    html
 }
 
 /// The labels the type declares, so a template renders an attribute, a section

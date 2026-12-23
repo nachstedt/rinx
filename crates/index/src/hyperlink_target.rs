@@ -34,14 +34,13 @@ use std::collections::{BTreeMap, BTreeSet};
 use rinx_ast::{
     Document, DocumentAnchors, LinkDestination, TargetName, WrittenDestinations, explicit_targets,
 };
-use rinx_index::ProjectIndex;
 
-use crate::BrokenLinkKind;
+use crate::ProjectIndex;
 
 /// The targets a named reference written in one document may reach, each
 /// mapped to where it leads.
 #[derive(Debug, Default)]
-pub(crate) struct DocumentHyperlinkTargets {
+pub struct DocumentHyperlinkTargets {
     /// External targets, internal targets (as a `#anchor` URI) and aliases,
     /// together: docutils keeps them in one namespace, so a name that is two
     /// of them is a duplicate.
@@ -60,7 +59,8 @@ impl DocumentHyperlinkTargets {
     /// The targets of `doc`: its hyperlink targets and embedded references
     /// wherever they are nested, the internal targets `index` records for it,
     /// and its top-level section titles, each at the id `anchors` gives it.
-    pub(crate) fn collect(doc: &Document, index: &ProjectIndex, anchors: &DocumentAnchors) -> Self {
+    #[must_use]
+    pub fn collect(doc: &Document, index: &ProjectIndex, anchors: &DocumentAnchors) -> Self {
         let written = WrittenDestinations::of(&explicit_targets(&doc.nodes));
         let mut explicit: BTreeMap<TargetName, BTreeSet<LinkDestination>> = written
             .iter()
@@ -107,32 +107,30 @@ impl DocumentHyperlinkTargets {
         }
     }
 
-    /// Why a reference to `name` in this document links nothing: an
-    /// [`BrokenLinkKind::AmbiguousTarget`] when it, or a name it is an alias
-    /// of, is defined twice here — so the author is told the name is
-    /// defined twice, not that it is missing — else a plain broken
-    /// [`BrokenLinkKind::Hyperlink`].
-    pub(crate) fn missed(&self, name: &TargetName) -> BrokenLinkKind {
+    /// The document defining `name`, or a name it is an alias of, twice — this
+    /// one — which is why a reference to it links nothing. `None` when nothing
+    /// is defined twice, so a reference that links nothing misses its target.
+    #[must_use]
+    pub fn defined_twice_in(&self, name: &TargetName) -> Option<&str> {
         let mut visited = BTreeSet::new();
         let mut current = name;
         while visited.insert(current) {
             if self.duplicated.contains(current) {
-                return BrokenLinkKind::AmbiguousTarget {
-                    documents: vec![self.doc_path.clone()],
-                };
+                return Some(&self.doc_path);
             }
             match self.explicit.get(current).and_then(only) {
                 Some(LinkDestination::Name(next)) => current = next,
                 _ => break,
             }
         }
-        BrokenLinkKind::Hyperlink
+        None
     }
 
     /// The href a reference to `name` in this document links, following
     /// aliases, or `None` when the document defines no single target of that
     /// name — or an alias chain leads back on itself.
-    pub(crate) fn href(&self, name: &TargetName) -> Option<&str> {
+    #[must_use]
+    pub fn href(&self, name: &TargetName) -> Option<&str> {
         let mut visited = BTreeSet::new();
         let mut current = name;
         loop {
@@ -148,10 +146,8 @@ impl DocumentHyperlinkTargets {
 
     /// The href `destination` — written in a reference or a target of this
     /// document — links.
-    pub(crate) fn destination_href<'a>(
-        &'a self,
-        destination: &'a LinkDestination,
-    ) -> Option<&'a str> {
+    #[must_use]
+    pub fn destination_href<'a>(&'a self, destination: &'a LinkDestination) -> Option<&'a str> {
         match destination {
             LinkDestination::Uri(uri) => Some(uri),
             LinkDestination::Name(name) => self.href(name),
@@ -273,10 +269,8 @@ mod tests {
         // Then
         assert_eq!(href(&targets, "intro"), None);
         assert_eq!(
-            targets.missed(&TargetName::new("intro")),
-            BrokenLinkKind::AmbiguousTarget {
-                documents: vec!["page.rst".to_string()]
-            }
+            targets.defined_twice_in(&TargetName::new("intro")),
+            Some("page.rst")
         );
     }
 
@@ -298,7 +292,7 @@ mod tests {
     }
 
     #[test]
-    fn test_missed_names_the_duplicate_an_alias_leads_to() {
+    fn test_defined_twice_in_follows_an_alias_to_the_duplicate() {
         // Given
         let nodes = vec![
             external("ext", "https://a.example"),
@@ -311,14 +305,11 @@ mod tests {
 
         // Then
         assert_eq!(href(&targets, "docs"), None);
-        assert!(matches!(
-            targets.missed(&TargetName::new("docs")),
-            BrokenLinkKind::AmbiguousTarget { .. }
-        ));
         assert_eq!(
-            targets.missed(&TargetName::new("nowhere")),
-            BrokenLinkKind::Hyperlink
+            targets.defined_twice_in(&TargetName::new("docs")),
+            Some("page.rst")
         );
+        assert_eq!(targets.defined_twice_in(&TargetName::new("nowhere")), None);
     }
 
     #[test]

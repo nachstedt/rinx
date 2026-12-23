@@ -51,7 +51,7 @@ mod line_block;
 mod math;
 mod option_list;
 #[cfg(test)]
-mod render_test_support;
+pub(crate) mod render_test_support;
 mod source_line;
 mod table_directive;
 mod table_shell;

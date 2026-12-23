@@ -1,4 +1,5 @@
 use rinx_ast::TargetSearchOrder;
+use serde::{Deserialize, Serialize};
 
 /// The `c`-domain's current scope while indexing/rendering, modeled as a
 /// stack of scopes whose **last entry is the one currently in effect**.
@@ -50,7 +51,8 @@ use rinx_ast::TargetSearchOrder;
 ///
 /// Transient: built fresh by each of the analyzer's and renderer's document
 /// walks, never stored in the AST.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "Vec<Vec<String>>", into = "Vec<Vec<String>>")]
 pub struct CScope {
     /// Invariant: never empty — the last entry is the current scope. Every
     /// mutator below preserves this, which is why the field is private and
@@ -64,6 +66,25 @@ impl Default for CScope {
         Self {
             scopes: vec![Vec::new()],
         }
+    }
+}
+
+impl TryFrom<Vec<Vec<String>>> for CScope {
+    type Error = &'static str;
+
+    /// The scope with the stack `scopes`, which holds at least the current
+    /// one.
+    fn try_from(scopes: Vec<Vec<String>>) -> Result<Self, Self::Error> {
+        if scopes.is_empty() {
+            return Err("a C scope stack holds at least the current scope");
+        }
+        Ok(Self { scopes })
+    }
+}
+
+impl From<CScope> for Vec<Vec<String>> {
+    fn from(scope: CScope) -> Self {
+        scope.scopes
     }
 }
 
@@ -233,6 +254,29 @@ mod tests {
 
     fn segments(strs: &[&str]) -> Vec<String> {
         strs.iter().map(|s| (*s).to_string()).collect()
+    }
+
+    #[test]
+    fn test_a_scope_survives_a_serialization_round_trip() {
+        // Given
+        let mut scope = CScope::default();
+        scope.push_namespace("geometry");
+
+        // When
+        let json = serde_json::to_string(&scope).unwrap();
+        let restored: CScope = serde_json::from_str(&json).unwrap();
+
+        // Then
+        assert_eq!(restored, scope);
+    }
+
+    #[test]
+    fn test_deserializing_rejects_a_stack_without_a_current_scope() {
+        // Given / When
+        let restored = serde_json::from_str::<CScope>("[]");
+
+        // Then
+        assert!(restored.is_err());
     }
 
     #[test]

@@ -3,10 +3,9 @@
 use std::fmt::Write as _;
 
 use rinx_ast::{HyperlinkTarget, LinkDestination, NonEmptyVector, Span, TargetName};
-use rinx_index::ProjectIndex;
+use rinx_index::{DocumentHyperlinkTargets, ProjectIndex};
 
 use super::reference::label_reference_target;
-use crate::hyperlink_target::DocumentHyperlinkTargets;
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
 
 /// Renders a named hyperlink: to the destination written in it
@@ -37,9 +36,10 @@ pub(super) fn render_inline_hyperlink(
     );
     let (kind, missing) = match target {
         HyperlinkTarget::Reference(name)
-        | HyperlinkTarget::Embedded(LinkDestination::Name(name)) => {
-            (document_targets.missed(name), name.as_str().to_string())
-        }
+        | HyperlinkTarget::Embedded(LinkDestination::Name(name)) => (
+            BrokenLinkKind::missed_hyperlink(document_targets, name),
+            name.as_str().to_string(),
+        ),
         HyperlinkTarget::Embedded(LinkDestination::Uri(uri)) => {
             (BrokenLinkKind::Hyperlink, uri.clone())
         }

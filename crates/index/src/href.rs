@@ -33,9 +33,59 @@ pub fn relative_doc_href(target_doc: &str, doc_path: &str) -> String {
     relative_path.display().to_string()
 }
 
+/// `uri`, as written in the document `written_in`, for content of it shown on
+/// the page of `doc_path`: a relative one is led back to where it was
+/// written, a `#fragment` to the page it is written on, and one that is not
+/// relative stays as it is.
+#[must_use]
+pub fn relocated_uri(uri: &str, written_in: &str, doc_path: &str) -> String {
+    if uri.starts_with('#') {
+        return format!("{}{uri}", relative_doc_href(written_in, doc_path));
+    }
+    let first_segment = uri.split(['/', '?', '#']).next().unwrap_or_default();
+    if uri.is_empty() || uri.starts_with('/') || first_segment.contains(':') {
+        return uri.to_string();
+    }
+    let directory = |path: &str| {
+        std::path::Path::new(path)
+            .parent()
+            .map(std::path::Path::to_path_buf)
+            .unwrap_or_default()
+    };
+    match pathdiff::diff_paths(directory(written_in), directory(doc_path)) {
+        Some(route) if !route.as_os_str().is_empty() => format!("{}/{uri}", route.display()),
+        _ => uri.to_string(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_relocated_uri_leads_back_to_where_it_was_written() {
+        for (uri, written_in, doc_path, expected) in [
+            ("#sec", "specs/a.rst", "reqs.rst", "specs/a.html#sec"),
+            ("#sec", "a.rst", "specs/reqs.rst", "../a.html#sec"),
+            ("b.html", "specs/a.rst", "reqs.rst", "specs/b.html"),
+            ("../b.html?q#f", "x/a.rst", "y/r.rst", "../x/../b.html?q#f"),
+            ("b.html", "a.rst", "reqs.rst", "b.html"),
+            ("/b.html", "specs/a.rst", "reqs.rst", "/b.html"),
+            (
+                "https://e.org/x",
+                "specs/a.rst",
+                "reqs.rst",
+                "https://e.org/x",
+            ),
+            ("mailto:a@b.c", "specs/a.rst", "reqs.rst", "mailto:a@b.c"),
+        ] {
+            // Given / When
+            let relocated = relocated_uri(uri, written_in, doc_path);
+
+            // Then
+            assert_eq!(relocated, expected, "{uri} from {written_in}");
+        }
+    }
 
     #[test]
     fn test_relative_doc_href_within_the_same_directory() {

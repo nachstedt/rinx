@@ -20,6 +20,7 @@ mod duplicate_definitions;
 mod element_numbering;
 mod entity_index;
 mod entity_update_apply;
+mod entity_update_index;
 mod equation_numbering;
 mod label_aliases;
 mod nav_diagnostics;

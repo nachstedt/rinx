@@ -3,7 +3,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::ImageAlign;
+use rinx_ast::{HyperlinkTarget, ImageAlign, LinkDestination};
 
 use super::anonymous_reference::{
     render_inline_anonymous_hyperlink, render_inline_anonymous_reference,
@@ -120,6 +120,7 @@ pub(crate) fn render_inline(
                     title: display.as_deref(),
                     target,
                     link: *link,
+                    written_in: ctx.written_in(),
                 },
                 ctx.doc_path,
             );
@@ -149,7 +150,7 @@ pub(crate) fn render_inline(
         // Links nowhere: the general index links here.
         rinx_ast::InlineNode::IndexReference {
             title, index_id, ..
-        } => render_inline_index_reference(html, title, index_id),
+        } => render_inline_index_reference(html, title, ctx.index_anchor(index_id)),
         // Listed rather than caught by a `_`, so a variant added later is a
         // compile error here and in `render_cross_reference` instead of
         // silently rendering as nothing.
@@ -183,7 +184,7 @@ fn render_registry_role(html: &mut String, inline: &rinx_ast::InlineNode, ctx: &
             ..
         } => render_inline_registry_reference(
             html,
-            RegistryRef::new(display.as_deref(), target, index_id),
+            RegistryRef::new(display.as_deref(), target, ctx.index_anchor(index_id)),
             registry_base_url(target.registry(), ctx.pep_base_url, ctx.rfc_base_url),
         ),
         // The same, without the anchor: docutils' roles make no index entry.
@@ -255,7 +256,12 @@ fn render_hyperlink_reference(
             render_inline_hyperlink(
                 html,
                 text,
-                target,
+                &match target {
+                    HyperlinkTarget::Reference(_) => target.clone(),
+                    HyperlinkTarget::Embedded(destination) => {
+                        HyperlinkTarget::Embedded(page_destination(destination, ctx))
+                    }
+                },
                 *span,
                 ctx.hyperlink_targets,
                 ctx.broken_links,
@@ -275,13 +281,22 @@ fn render_hyperlink_reference(
             render_inline_anonymous_hyperlink(
                 html,
                 text,
-                target,
+                &page_destination(target, ctx),
                 *span,
                 ctx.hyperlink_targets,
                 ctx.broken_links,
             );
         }
         _ => unreachable!("render_cross_reference routes only hyperlink references here"),
+    }
+}
+
+/// `destination`, as the content being rendered writes it, as this page
+/// links it — see [`RenderCtx::page_uri`].
+fn page_destination(destination: &LinkDestination, ctx: &RenderCtx<'_>) -> LinkDestination {
+    match destination {
+        LinkDestination::Uri(uri) => LinkDestination::Uri(ctx.page_uri(uri).into_owned()),
+        LinkDestination::Name(_) => destination.clone(),
     }
 }
 
@@ -335,6 +350,7 @@ fn render_cross_reference(
                     link: *link,
                     span: *span,
                     inventory,
+                    written_in: ctx.written_in(),
                 },
                 &AnyResolver {
                     index: ctx.index,
@@ -404,6 +420,7 @@ fn render_indexed_cross_reference(
                     link: *link,
                     span: *span,
                     inventory,
+                    written_in: ctx.written_in(),
                 },
                 ctx.index,
                 ctx.doc_path,
