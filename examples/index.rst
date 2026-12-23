@@ -45,6 +45,7 @@ Welcome to the Rinx example.
    substitutions
    includes
    index_entries
+   rst_example
    noqa
    unknown_directives
    if_builder

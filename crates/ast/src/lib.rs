@@ -96,6 +96,7 @@ mod option_list_item;
 mod path_normalization;
 mod py_version_spec;
 mod registry_target;
+mod rst_example;
 mod script_position;
 mod section_id;
 mod sectnum;
@@ -203,6 +204,7 @@ pub use registry_target::{
     RegistryTarget, RfcTarget,
 };
 pub use rinx_inventory::InventoryName;
+pub use rst_example::{RstExample, RstExampleSource, UnknownRstExampleSource};
 pub use script_position::ScriptPosition;
 pub use section_id::{AnchorIdAllocator, SectionId, section_slug};
 pub use sectnum::SectnumOptions;

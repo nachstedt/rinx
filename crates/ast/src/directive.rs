@@ -22,6 +22,7 @@ use crate::index_entry::IndexEntry;
 use crate::inline_node::InlineNode;
 use crate::named::Named;
 use crate::node::Node;
+use crate::rst_example::RstExample;
 use crate::sectnum::SectnumOptions;
 use crate::span::Span;
 use crate::substitution::SubstitutionDefinition;
@@ -103,6 +104,11 @@ pub enum Directive {
     /// missing `dropdown` silently swallows every construct written inside
     /// one — targets, sections and entities alike.
     Dropdown(Box<Dropdown>),
+    /// `.. rst-example::`, and sphinx-toolbox's `.. rest-example::` — a piece
+    /// of reStructuredText, shown as written and as rendered.
+    ///
+    /// Boxed like [`Self::Dropdown`], for the same reason.
+    RstExample(Box<RstExample>),
     /// `.. grid::` — sphinx-design's responsive row of cells.
     ///
     /// Boxed like [`Self::Dropdown`], for the same reason, and here for the

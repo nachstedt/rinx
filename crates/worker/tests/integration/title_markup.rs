@@ -12,7 +12,7 @@ use rinx_renderer::config::SiteConfig;
 
 /// Every construct whose title is inline text, titled `title`, with the name
 /// of the construct.
-fn titled(title: &str) -> [(&'static str, String); 9] {
+fn titled(title: &str) -> [(&'static str, String); 10] {
     [
         (
             "admonition",
@@ -23,6 +23,10 @@ fn titled(title: &str) -> [(&'static str, String); 9] {
             format!(".. admonition:: {title}\n   :collapsible:\n\n   Body.\n"),
         ),
         ("dropdown", format!(".. dropdown:: {title}\n\n   Body.\n")),
+        (
+            "rst-example",
+            format!(".. rst-example:: {title}\n\n   Body.\n"),
+        ),
         (
             "table",
             format!(".. table:: {title}\n\n   == ==\n   a  b\n   == ==\n"),

@@ -149,6 +149,13 @@ fn captioned(directive: &Directive) -> Option<(EnumerableKind, Option<&TargetNam
                 inline_plain_text(caption),
             )
         }),
+        // Its source block, whose caption is the directive's argument. The
+        // name is the whole example's, which is no numbered element.
+        Directive::RstExample(example) => example
+            .code
+            .caption
+            .as_ref()
+            .map(|caption| (EnumerableKind::CodeBlock, None, inline_plain_text(caption))),
         _ => None,
     }
 }

@@ -47,7 +47,7 @@ pub enum ChildMut<'a> {
 macro_rules! child_walker {
     (
         $(#[$meta:meta])*
-        $walk:ident, $line_block:ident, $rows:ident, $directive:ident, $child:ident, $body:ident
+        $walk:ident, $line_block:ident, $rows:ident, $directive:ident, $optional:ident, $child:ident, $body:ident
         $(, $m:tt)?
     ) => {
         $(#[$meta])*
@@ -88,9 +88,7 @@ macro_rules! child_walker {
                     ..
                 } => {
                     visit($child::Nodes(content));
-                    if let Some(attribution) = attribution {
-                        visit($child::Inline(attribution));
-                    }
+                    $optional(attribution, visit);
                 }
                 // A line block's nesting is expressed through `LineBlockItem`,
                 // not `Node`: each line is one inline list.
@@ -119,6 +117,16 @@ macro_rules! child_walker {
             }
         }
 
+        /// Passes a caption, title or attribution to `visit`, if there is one.
+        fn $optional<'a>(
+            text: impl IntoIterator<Item = &'a $($m)? Vec<InlineNode>>,
+            visit: &mut impl FnMut($child<'a>),
+        ) {
+            for text in text {
+                visit($child::Inline(text));
+            }
+        }
+
         /// Passes the content of every cell of `rows` to `visit`.
         fn $rows<'a>(rows: &'a $($m)? [TableRow], visit: &mut impl FnMut($child<'a>)) {
             for row in rows {
@@ -136,9 +144,7 @@ macro_rules! child_walker {
         fn $directive<'a>(directive: &'a $($m)? Directive, visit: &mut impl FnMut($child<'a>)) {
             match directive {
                 Directive::Admonition { title, body, .. } => {
-                    if let Some(title) = title {
-                        visit($child::Inline(title));
-                    }
+                    $optional(title, visit);
                     visit($child::Nodes(body));
                 }
                 Directive::VersionChange { body, .. }
@@ -153,6 +159,13 @@ macro_rules! child_walker {
                     visit($child::Inline(& $($m)? dropdown.title));
                     visit($child::Nodes(& $($m)? dropdown.body));
                 }
+                // The source shown is verbatim text; the content it was read
+                // from is parsed into the body.
+                Directive::RstExample(example) => {
+                    $optional(& $($m)? example.code.caption, visit);
+                    $optional(& $($m)? example.output_prefix, visit);
+                    visit($child::Nodes(& $($m)? example.body));
+                }
                 // Its body is ordinary content, exactly as a dropdown's is — a
                 // target or entity written in the justification belongs to
                 // this document.
@@ -162,19 +175,13 @@ macro_rules! child_walker {
                 // Verbatim text or generated content below a caption or title
                 // that is inline markup.
                 Directive::CodeBlock(block) => {
-                    if let Some(caption) = & $($m)? block.caption {
-                        visit($child::Inline(caption));
-                    }
+                    $optional(& $($m)? block.caption, visit);
                 }
                 Directive::Uml(uml) => {
-                    if let Some(caption) = & $($m)? uml.caption {
-                        visit($child::Inline(caption));
-                    }
+                    $optional(& $($m)? uml.caption, visit);
                 }
                 Directive::Contents(contents) => {
-                    if let Some(title) = & $($m)? contents.title {
-                        visit($child::Inline(title));
-                    }
+                    $optional(& $($m)? contents.title, visit);
                 }
                 // Inline markup only: a button's content is its label, not a
                 // body.
@@ -188,9 +195,7 @@ macro_rules! child_walker {
                     }
                 }
                 Directive::DataTable { title, rows, .. } => {
-                    if let Some(title) = title {
-                        visit($child::Inline(title));
-                    }
+                    $optional(title, visit);
                     $rows(rows, visit);
                 }
                 Directive::Table {
@@ -199,9 +204,7 @@ macro_rules! child_walker {
                     body_rows,
                     ..
                 } => {
-                    if let Some(title) = title {
-                        visit($child::Inline(title));
-                    }
+                    $optional(title, visit);
                     $rows(header_rows, visit);
                     $rows(body_rows, visit);
                 }
@@ -223,9 +226,7 @@ macro_rules! child_walker {
                 // ordinary body content that may hold anything, including
                 // another image.
                 Directive::Figure(figure) => {
-                    if let Some(caption) = & $($m)? figure.caption {
-                        visit($child::Inline(caption));
-                    }
+                    $optional(& $($m)? figure.caption, visit);
                     visit($child::Nodes(& $($m)? figure.legend));
                 }
                 // Directives holding no list. A doctest block's body is
@@ -279,6 +280,7 @@ child_walker!(
     for_each_line,
     for_each_cell,
     for_each_directive_child,
+    for_optional_text,
     Child,
     body
 );
@@ -290,6 +292,7 @@ child_walker!(
     for_each_line_mut,
     for_each_cell_mut,
     for_each_directive_child_mut,
+    for_optional_text_mut,
     ChildMut,
     body_mut,
     mut

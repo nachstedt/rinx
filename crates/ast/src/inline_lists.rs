@@ -114,9 +114,7 @@ macro_rules! inline_list_walker {
         ) {
             match directive {
                 Directive::Admonition { title, body, .. } => {
-                    if let Some(title) = title {
-                        visit(title);
-                    }
+                    title.$iter().for_each(&mut *visit);
                     $walk(body, visit);
                 }
                 Directive::VersionChange { body, .. }
@@ -141,9 +139,7 @@ macro_rules! inline_list_walker {
                     }
                 }
                 Directive::DataTable { title, rows, .. } => {
-                    if let Some(title) = title {
-                        visit(title);
-                    }
+                    title.$iter().for_each(&mut *visit);
                     for row in rows {
                         for cell in & $($m)? row.cells {
                             $walk(& $($m)? cell.content, visit);
@@ -156,9 +152,7 @@ macro_rules! inline_list_walker {
                     body_rows,
                     ..
                 } => {
-                    if let Some(title) = title {
-                        visit(title);
-                    }
+                    title.$iter().for_each(&mut *visit);
                     for row in header_rows.$iter().chain(body_rows.$iter()) {
                         for cell in & $($m)? row.cells {
                             $walk(& $($m)? cell.content, visit);
@@ -171,34 +165,33 @@ macro_rules! inline_list_walker {
                     visit(& $($m)? dropdown.title);
                     $walk(& $($m)? dropdown.body, visit);
                 }
+                // The source shown is verbatim text; the content it was read
+                // from is parsed into the body.
+                Directive::RstExample(example) => {
+                    example.code.caption.$iter().for_each(&mut *visit);
+                    example.output_prefix.$iter().for_each(&mut *visit);
+                    $walk(& $($m)? example.body, visit);
+                }
                 // Its body is ordinary block content, with no inline-markup
                 // title of its own.
                 Directive::EntityUpdate(update) => $walk(& $($m)? update.body, visit),
                 // Verbatim text or generated content below a caption or title
                 // that is inline markup.
                 Directive::CodeBlock(block) => {
-                    if let Some(caption) = & $($m)? block.caption {
-                        visit(caption);
-                    }
+                    block.caption.$iter().for_each(&mut *visit);
                 }
                 Directive::Uml(uml) => {
-                    if let Some(caption) = & $($m)? uml.caption {
-                        visit(caption);
-                    }
+                    uml.caption.$iter().for_each(&mut *visit);
                 }
                 Directive::Contents(contents) => {
-                    if let Some(title) = & $($m)? contents.title {
-                        visit(title);
-                    }
+                    contents.title.$iter().for_each(&mut *visit);
                 }
                 // Inline markup only: a button's content is its label, not a
                 // body.
                 Directive::ButtonLink(button) => visit(& $($m)? button.label),
                 Directive::DomainObject { object: body, .. } => $walk(body.$body(), visit),
                 Directive::Figure(figure) => {
-                    if let Some(caption) = & $($m)? figure.caption {
-                        visit(caption);
-                    }
+                    figure.caption.$iter().for_each(&mut *visit);
                     $walk(& $($m)? figure.legend, visit);
                 }
                 // No `InlineNode`/`Node` content: an image's `:alt:` and a

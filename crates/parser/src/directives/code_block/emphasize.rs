@@ -18,7 +18,7 @@ use super::line_range::parse_line_range;
 
 /// Expands an `:emphasize-lines:` value into sorted, deduplicated line
 /// numbers, dropping and reporting any that the block does not have.
-pub(super) fn resolve_emphasize_lines(
+pub(in crate::directives) fn resolve_emphasize_lines(
     raw: Option<&Located<String>>,
     line_count: usize,
     directive: &str,

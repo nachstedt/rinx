@@ -51,6 +51,7 @@ rinx_library(
         "index_entries.rst",
         "noqa.rst",
         "if_builder.rst",
+        "rst_example.rst",
         "unknown_directives.rst",
         "includes.rst",
         "substitutions.rst",

@@ -17,7 +17,7 @@ use crate::indent::{indent_width, strip_common_indent, strip_indent};
 /// "dedent by zero columns" are different instructions that an `Option` would
 /// have to spell the same way.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum Dedent {
+pub(in crate::directives) enum Dedent {
     /// `:dedent:` with no value — strip whatever indent the lines share.
     Full,
     /// `:dedent: N` — remove exactly `N` columns from every line.
@@ -47,7 +47,7 @@ impl OptionValueType for Dedent {
 /// is what every literal block does. `Columns(n)` removes exactly `n` columns,
 /// leaving a shorter line untouched rather than erroring — docutils' own
 /// behaviour, and the only choice that keeps a blank line blank.
-pub(super) fn apply_dedent(body: &[&str], dedent: Option<Dedent>) -> String {
+pub(in crate::directives) fn apply_dedent(body: &[&str], dedent: Option<Dedent>) -> String {
     match dedent {
         None | Some(Dedent::Full) => strip_common_indent(body),
         Some(Dedent::Columns(columns)) => {

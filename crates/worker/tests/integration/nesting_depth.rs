@@ -94,6 +94,7 @@ const CONSTRUCTS: &[(&str, Nest)] = &[
     }),
     ("seealso", |text| directive("seealso::", text)),
     ("dropdown", |text| directive("dropdown:: Title", text)),
+    ("rst-example", |text| directive("rst-example::", text)),
     ("grid", |text| {
         directive("grid::", &directive("grid-item::", text))
     }),
