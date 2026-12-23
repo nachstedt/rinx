@@ -424,29 +424,164 @@ fn test_e2e_a_copied_justification_is_reported_once_where_it_is_written() {
     assert_eq!(pages[1].math_errors.len(), 1);
 }
 
-#[test]
-fn test_e2e_a_justification_shown_only_in_the_copy_is_reported_without_a_wrong_position() {
-    // Given — a site that hides the update's own box
-    let updates = updates_with(":ref:`nope`");
-    let hidden = SiteConfig {
+/// A site that hides the updates' own boxes.
+fn hiding_updates() -> SiteConfig {
+    SiteConfig {
         show_entity_updates: false,
         ..SiteConfig::default()
-    };
+    }
+}
+
+/// One mistake of every kind a justification can hold.
+const MISTAKEN: &str = "\
+:ref:`nope`, :math:`\\bogus`, nowhere_, `none`__ and :py:exc:`foo`.
+
+.. code-block:: nolanguage
+
+   x
+
+.. image:: missing.png
+   :loading: embed
+
+.. entity-table::
+   :types: req
+   :filter: status == \"never\"
+
+.. uml::
+   :config: nopreamble
+
+   a -> b
+";
+
+/// What `page` reports, as code and line.
+fn findings(page: &RenderOutput) -> Vec<(&'static str, Option<usize>)> {
+    page.diagnostics()
+        .iter()
+        .map(|diagnostic| {
+            let line = diagnostic.span.map(|span| span.start.line as usize);
+            (diagnostic.code.as_str(), line)
+        })
+        .collect()
+}
+
+#[test]
+fn test_e2e_a_hidden_justification_is_reported_where_it_is_written_like_a_shown_one() {
+    // Given
+    let updates = updates_with(MISTAKEN);
+    let documents = [("reqs.rst", REQS), ("specs/updates.rst", &*updates)];
+    let shown = findings(&render_site(&documents, &SiteConfig::default(), true)[1]);
+    assert!(shown.len() >= 8, "{shown:?}");
+    assert!(shown.iter().all(|(_, line)| line.is_some()), "{shown:?}");
+
+    // Whether a template shows a copy or nothing shows the justification
+    for shows_history in [true, false] {
+        // When
+        let pages = render_site(&documents, &hiding_updates(), shows_history);
+
+        // Then
+        assert_eq!(findings(&pages[0]), [], "{shows_history}");
+        assert_eq!(findings(&pages[1]), shown, "{shows_history}");
+    }
+}
+
+#[test]
+fn test_e2e_a_hidden_justification_is_reported_once_on_the_page_of_its_entity() {
+    // Given — one update nested in another, both hidden
+    let updates = format!(
+        ".. req::\n   :id: REQ_001\n\n{}",
+        updates_with(
+            ":ref:`nope`\n\n.. entity-update:: REQ_001\n   :status: draft\n\n   :ref:`inner`"
+        )
+    );
+
+    // When
+    let pages = render_site(&[("specs/updates.rst", &updates)], &hiding_updates(), true);
+
+    // Then
+    let targets: Vec<&str> = pages[0]
+        .broken_links
+        .iter()
+        .map(|link| link.target.as_str())
+        .collect();
+    assert_eq!(targets, ["nope", "inner"]);
+}
+
+#[test]
+fn test_e2e_a_noqa_in_a_hidden_justification_covers_it() {
+    // Given
+    let updates = updates_with(".. noqa: link.broken-ref\n\nSee :ref:`nope`.");
+    let document = parser::parse("specs/updates.rst", &updates, &parser::ParseCtx::default());
 
     // When
     let pages = render_site(
         &[("reqs.rst", REQS), ("specs/updates.rst", &updates)],
-        &hidden,
+        &hiding_updates(),
         true,
     );
 
     // Then
-    assert!(pages[1].broken_links.is_empty());
-    let [broken] = &pages[0].broken_links[..] else {
-        panic!("{:?}", pages[0].broken_links);
+    assert!(pages[0].broken_links.is_empty());
+    assert_eq!(pages[1].broken_links.len(), 1);
+    let reported =
+        rinx_ast::retain_reportable(&pages[1].broken_links, &document.document.suppressions);
+    assert_eq!(reported.count(), 0);
+}
+
+#[test]
+fn test_e2e_a_hidden_justification_leaves_nothing_on_its_page() {
+    // Given — a page whose later content depends on what came before, with
+    // and without a justification changing all of that
+    let page = |justification: &str| {
+        format!(
+            "\
+Page
+====
+
+.. entity-update:: REQ_001
+   :status: closed
+
+   {}
+
+.. contents::
+
+Section
+-------
+
+.. code-block::
+
+   x = 1
+
+.. index:: thing
+",
+            justification.replace('\n', "\n   ")
+        )
     };
-    assert_eq!(broken.target, "nope");
-    assert_eq!(broken.span, None);
+    let everything = format!(
+        "{DEFINING}\n.. highlight:: c\n   :linenothreshold: 1\n\n.. contents::\n\n.. uml::\n\n   a -> b\n"
+    );
+
+    // When
+    let render = |source: &str| {
+        render_site(
+            &[("page.rst", source), ("reqs.rst", REQS)],
+            &hiding_updates(),
+            true,
+        )
+        .swap_remove(0)
+    };
+    let with = render(&page(&everything));
+    let without = render(&page("Plain."));
+
+    // Then — but for the number of the index entry, counted where it is written
+    let first_index_entry = "index-0";
+    let later_index_entry = "index-1";
+    assert!(with.html.contains(later_index_entry), "{}", with.html);
+    assert_eq!(
+        with.html.replace(later_index_entry, first_index_entry),
+        without.html
+    );
+    assert_eq!(with.diagram_sources, []);
+    assert_eq!(findings(&with), []);
 }
 
 #[test]
@@ -456,13 +591,9 @@ fn test_e2e_a_justification_shown_only_in_the_copy_on_its_page_carries_its_ids()
         ".. req::\n   :id: REQ_001\n\n{}",
         updates_with(".. py:function:: bar()\n\n:py:func:`bar`")
     );
-    let hidden = SiteConfig {
-        show_entity_updates: false,
-        ..SiteConfig::default()
-    };
 
     // When
-    let pages = render_site(&[("specs/updates.rst", &updates)], &hidden, true);
+    let pages = render_site(&[("specs/updates.rst", &updates)], &hiding_updates(), true);
 
     // Then
     assert!(copy(&pages[0].html).contains("id=\"py:function:pkg.bar\""));
@@ -483,6 +614,25 @@ fn test_e2e_a_highlight_language_in_a_copied_justification_ends_with_it() {
 
     // Then
     assert!(!pages[0].html.contains("highlight-c "), "{}", pages[0].html);
+}
+
+#[test]
+fn test_e2e_a_hidden_justification_holding_the_updated_entity_ends() {
+    // Given — the entity again in an update nested in the one made to it
+    let updates = updates_with(
+        "Because:\n\n.. entity-update:: REQ_001\n   :status: draft\n\n   .. req::\n      :id: REQ_001",
+    );
+
+    // When
+    let pages = render_site(
+        &[("reqs.rst", "Other\n"), ("specs/updates.rst", &updates)],
+        &hiding_updates(),
+        true,
+    );
+
+    // Then
+    assert!(!pages[1].html.contains("Because:"), "{}", pages[1].html);
+    assert!(pages[1].broken_links.is_empty());
 }
 
 #[test]

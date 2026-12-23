@@ -223,10 +223,13 @@ string is a *copy*, often on another document's page, and says what the
 original does (`crates/renderer/src/copied_content.rs`): `EntityUpdateRecord`
 carries the scope the body is written in, its hyperlink references with the
 URIs they lead to and the count of captions before it, since only the writing
-document knows them. The ids, index
-entries and diagnostics stay the original's, unless the site hides it. Empty
-namespaces stand in for an entity nothing ever touched, rather than an absent
-`history` variable, so `history.attributes.status.current` reads
+document knows them. The ids and index entries stay the original's, unless
+the site hides it. The diagnostics always do: a hidden box is still rendered
+for them, and nothing else of it reaches the page, so a mistake is reported
+once, at the line it is written on and where its `.. noqa:` applies — also in
+a justification no template shows, which would otherwise be wrong unnoticed.
+Empty namespaces stand in for an entity nothing ever touched, rather than an
+absent `history` variable, so `history.attributes.status.current` reads
 unconditionally.
 
 ### 7. Conflicting updates: detected, but never blamed on one side

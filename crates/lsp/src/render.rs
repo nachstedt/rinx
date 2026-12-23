@@ -368,4 +368,31 @@ mod tests {
             RenderFindings::default()
         );
     }
+
+    #[test]
+    fn test_render_diagnostics_reports_a_hidden_justification_where_it_is_written() {
+        // Given — a site that hides the boxes of its entity updates
+        let text = ".. entity-update:: REQ_001\n   :status: closed\n\n   See :ref:`nowhere`.\n";
+        let document =
+            rinx_parser::parse("index.rst", text, &rinx_parser::ParseCtx::default()).document;
+        let index = index_of(&[("index.rst", text)]);
+        let config = SiteConfig {
+            show_entity_updates: false,
+            ..SiteConfig::default()
+        };
+        let settings = RenderSettings {
+            config: &config,
+            ..defaults()
+        };
+
+        // When
+        let found = render_diagnostics(&document, &index, &settings).reported;
+
+        // Then
+        let places: Vec<_> = found
+            .iter()
+            .map(|diagnostic| (diagnostic.code, diagnostic.span.map(|span| span.start.line)))
+            .collect();
+        assert_eq!(places, [(DiagnosticCode::LinkBrokenRef, Some(4))]);
+    }
 }

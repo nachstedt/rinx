@@ -6,11 +6,13 @@
 //! directory and other hyperlink targets than this page's. The rest is the
 //! original's alone: a page holds an `id` once, the general index links the
 //! original, and what is wrong with the content is reported where it can be
-//! mended.
+//! mended — on the page of its document, even when the site hides it there
+//! ([`report_unshown`]).
 
 use std::rc::Rc;
 use std::sync::LazyLock;
 
+use rinx_ast::Node;
 use rinx_index::{DocumentHyperlinkTargets, EntityUpdateRecord};
 use rinx_scope::DocumentScopes;
 
@@ -22,13 +24,14 @@ use crate::blocks::render_nodes;
 static NO_TARGETS: LazyLock<DocumentHyperlinkTargets> =
     LazyLock::new(DocumentHyperlinkTargets::default);
 
-/// What sets the copy being rendered apart from the page's own content.
+/// What sets content being rendered apart from what the page shows as its own:
+/// a copy, or content rendered for its errors only.
 #[derive(Debug, Clone)]
 pub(crate) struct CopiedContent<'a> {
     /// The document of the page the copy is on.
     page_source: &'a str,
-    /// Whether the original is what carries the ids and reports the errors.
-    /// It does not when the site hides it, and this page is its own.
+    /// Whether the ids are left to the original. It carries none when the
+    /// site hides it, and this page is its own.
     withholds_ids: bool,
     /// The positions in `ProjectIndex::entity_updates` of the updates whose
     /// justification is being shown, outermost first.
@@ -41,10 +44,54 @@ impl<'a> CopiedContent<'a> {
         self.page_source
     }
 
-    /// Whether the copy leaves its ids to the original.
+    /// Whether the content leaves its ids unwritten.
     pub(crate) fn withholds_ids(&self) -> bool {
         self.withholds_ids
     }
+}
+
+/// Reports what is wrong with `nodes`, content of the page the site hides,
+/// where it is written. The page gets nothing else of it: no HTML, no `id`,
+/// no diagram to compile and no change to what follows.
+pub(crate) fn report_unshown(nodes: &[Node], ctx: &mut RenderCtx<'_>) {
+    let outer = ctx.copied.take();
+    ctx.copied = Some(CopiedContent {
+        page_source: outer
+            .as_ref()
+            .map_or(ctx.original_doc_path, CopiedContent::page_source),
+        withholds_ids: true,
+        // An entity in `nodes` may show one of them again.
+        updates: outer
+            .as_ref()
+            .map_or_else(Vec::new, |copied| copied.updates.clone()),
+    });
+    let page_ids = std::mem::take(ctx.id_allocator);
+    let page_diagrams = ctx.diagram_sources.len();
+    // A template is missed where an entity is shown through it.
+    let page_template_errors = ctx.entity_template_errors.len();
+
+    keeping_page_settings(ctx, |ctx| render_nodes(&mut String::new(), nodes, ctx));
+
+    ctx.entity_template_errors.truncate(page_template_errors);
+    ctx.diagram_sources.truncate(page_diagrams);
+    *ctx.id_allocator = page_ids;
+    ctx.copied = outer;
+}
+
+/// Runs `render`, and undoes what a `.. highlight::` or `.. contents::` in
+/// the content it renders changes for the rest of the page.
+fn keeping_page_settings<'a>(ctx: &mut RenderCtx<'a>, render: impl FnOnce(&mut RenderCtx<'a>)) {
+    let backlinks = std::mem::take(ctx.contents_backlinks);
+    let language = ctx.highlight_language.clone();
+    let threshold = ctx.linenothreshold;
+    let force = ctx.highlight_force;
+
+    render(ctx);
+
+    *ctx.contents_backlinks = backlinks;
+    ctx.highlight_language = language;
+    ctx.linenothreshold = threshold;
+    ctx.highlight_force = force;
 }
 
 /// The justification of the update at `update_index` in the project index,
@@ -68,12 +115,10 @@ pub(crate) fn render_justification(update_index: usize, ctx: &mut RenderCtx<'_>)
     let page_source = outer
         .as_ref()
         .map_or(ctx.original_doc_path, CopiedContent::page_source);
-    let is_shown_in_place = ctx.show_entity_updates.is_visible();
-    let is_from_page = record.doc_path == page_source;
     let copied = CopiedContent {
         page_source,
-        withholds_ids: is_shown_in_place
-            || !is_from_page
+        withholds_ids: ctx.show_entity_updates.is_visible()
+            || record.doc_path != page_source
             || outer.as_ref().is_some_and(CopiedContent::withholds_ids),
         updates,
     };
@@ -82,11 +127,7 @@ pub(crate) fn render_justification(update_index: usize, ctx: &mut RenderCtx<'_>)
     let mut html = String::new();
     render_copy(&mut html, record, copied, ctx);
     ctx.copied = outer;
-    if is_shown_in_place {
-        reported.discard_later(ctx);
-    } else if !is_from_page {
-        reported.unplace_later(ctx);
-    }
+    reported.discard_later(ctx);
     html
 }
 
@@ -112,23 +153,14 @@ fn render_copy<'a>(
     // The blocks' positions are the other document's, and the original is
     // what an editor scrolls to.
     let page_source_map = ctx.source_lines.take();
-    // A `.. highlight::` or `.. contents::` in the copy is not the page's.
-    let page_backlinks = std::mem::take(ctx.contents_backlinks);
-    let page_language = ctx.highlight_language.clone();
-    let page_threshold = ctx.linenothreshold;
-    let page_force = ctx.highlight_force;
 
-    render_nodes(html, body, ctx);
+    keeping_page_settings(ctx, |ctx| render_nodes(html, body, ctx));
 
     ctx.original_doc_path = page_doc_path;
     ctx.scopes = page_scopes;
     ctx.hyperlink_targets = page_targets;
     ctx.anonymous_links = page_links;
     ctx.source_lines = page_source_map;
-    *ctx.contents_backlinks = page_backlinks;
-    ctx.highlight_language = page_language;
-    ctx.linenothreshold = page_threshold;
-    ctx.highlight_force = page_force;
 }
 
 /// Declares [`Reported`] over the lists of errors a [`RenderCtx`] collects
@@ -148,18 +180,10 @@ macro_rules! reported {
                 }
             }
 
-            /// Drops every error reported since: the original reports it, at
-            /// its own place.
+            /// Drops every error reported since: the page of the original
+            /// reports it, at its own place.
             fn discard_later(&self, ctx: &mut RenderCtx<'_>) {
                 $(ctx.$errors.truncate(self.$errors);)+
-            }
-
-            /// Takes the position from every error reported since: it counts
-            /// lines in a file that is not this page's.
-            fn unplace_later(&self, ctx: &mut RenderCtx<'_>) {
-                $(for error in &mut ctx.$errors[self.$errors..] {
-                    error.span = None;
-                })+
             }
         }
     };
@@ -179,7 +203,7 @@ reported!(
 mod tests {
     use rinx_ast::{
         Directive, EntityUpdate, EntityUpdateSource, HyperlinkTarget, InlineNode,
-        InventorySelector, LinkDestination, Node, ResolvedLanguage, TargetName, UpdateTarget,
+        InventorySelector, LinkDestination, ResolvedLanguage, TargetName, UpdateTarget,
     };
     use rinx_index::ProjectIndex;
 
@@ -307,35 +331,101 @@ mod tests {
     }
 
     #[test]
-    fn test_render_justification_reports_only_what_the_original_does_not() {
-        for (visibility, written_in, reported) in [
-            (EntityUpdateVisibility::Show, "specs/updates.rst", None),
-            (EntityUpdateVisibility::Show, "reqs.rst", None),
-            (
-                EntityUpdateVisibility::Hide,
-                "specs/updates.rst",
-                Some(false),
-            ),
-            (EntityUpdateVisibility::Hide, "reqs.rst", Some(true)),
-        ] {
-            // Given
-            let index = index_with(written_in, vec![broken_reference()]);
+    fn test_render_justification_leaves_its_errors_to_the_page_of_the_original() {
+        for visibility in [EntityUpdateVisibility::Show, EntityUpdateVisibility::Hide] {
+            for written_in in ["specs/updates.rst", "reqs.rst"] {
+                // Given
+                let index = index_with(written_in, vec![broken_reference()]);
 
-            on_page(&index, |ctx| {
-                ctx.show_entity_updates = visibility;
+                on_page(&index, |ctx| {
+                    ctx.show_entity_updates = visibility;
 
-                // When
-                render_justification(0, ctx);
+                    // When
+                    let html = render_justification(0, ctx);
 
-                // Then — as whether the error keeps its position
-                let positions: Vec<bool> = ctx
-                    .broken_links
-                    .iter()
-                    .map(|link| link.span.is_some())
-                    .collect();
-                assert_eq!(positions, Vec::from_iter(reported), "{written_in}");
-            });
+                    // Then
+                    assert!(html.contains("broken-link"), "{html}");
+                    assert_eq!(*ctx.broken_links, [], "{visibility:?} {written_in}");
+                });
+            }
         }
+    }
+
+    #[test]
+    fn test_report_unshown_reports_an_error_at_its_place() {
+        // Given
+        let index = ProjectIndex::default();
+
+        on_page(&index, |ctx| {
+            // When
+            report_unshown(&[broken_reference()], ctx);
+
+            // Then
+            let lines: Vec<_> = ctx
+                .broken_links
+                .iter()
+                .map(|link| link.span.map(|span| span.start.line))
+                .collect();
+            assert_eq!(lines, [Some(9)]);
+        });
+    }
+
+    #[test]
+    fn test_report_unshown_leaves_the_page_as_it_was() {
+        // Given
+        let source = "\
+.. highlight:: c
+   :force:
+
+.. contents:: Own
+
+.. uml::
+
+   a -> b
+";
+        let nodes = rinx_parser::parse("reqs.rst", source, &rinx_parser::ParseCtx::default())
+            .document
+            .nodes;
+        let index = ProjectIndex::default();
+
+        on_page(&index, |ctx| {
+            // When
+            report_unshown(&nodes, ctx);
+
+            // Then
+            assert!(ctx.copied.is_none());
+            assert_eq!(ctx.highlight_language, ResolvedLanguage::default());
+            assert!(!ctx.highlight_force);
+            assert!(ctx.diagram_sources.is_empty());
+            assert_eq!(ctx.id_allocator.allocate("own"), "own");
+        });
+    }
+
+    #[test]
+    fn test_keeping_page_settings_undoes_what_the_content_changes() {
+        // Given
+        let index = ProjectIndex::default();
+        let section = rinx_ast::SectionId::from_title("Section");
+
+        on_page(&index, |ctx| {
+            ctx.contents_backlinks
+                .insert(section.clone(), "#toc-entry-1".to_string());
+
+            // When
+            keeping_page_settings(ctx, |ctx| {
+                ctx.contents_backlinks
+                    .insert(section.clone(), "#other".to_string());
+                ctx.highlight_language = ResolvedLanguage::None;
+                ctx.linenothreshold = std::num::NonZeroU32::new(3);
+                ctx.highlight_force = true;
+            });
+
+            // Then
+            assert_eq!(ctx.contents_backlinks[&section], "#toc-entry-1");
+            assert_eq!(ctx.highlight_language, ResolvedLanguage::default());
+            assert_eq!(ctx.linenothreshold, None);
+            assert!(!ctx.highlight_force);
+        });
     }
 
     #[test]

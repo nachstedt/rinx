@@ -138,7 +138,8 @@ pub(crate) struct RenderCtx<'a> {
     /// The document the content being rendered is written in, which is another
     /// one than the page's inside [`Self::copied`] content.
     pub original_doc_path: &'a str,
-    /// Set while rendering a copy of content shown where it is not written.
+    /// Set while rendering a copy of content shown where it is not written, or
+    /// content the page does not show.
     pub copied: Option<CopiedContent<'a>>,
     pub broken_links: &'a mut Vec<BrokenLink>,
     pub object_type_mismatches: &'a mut Vec<ObjectTypeMismatch>,
@@ -281,8 +282,8 @@ impl<'a> RenderCtx<'a> {
         (!self.withholds_ids()).then_some(id)
     }
 
-    /// Whether the content being rendered is a copy, the ids it names being
-    /// carried where it is written.
+    /// Whether the content being rendered writes no ids: a copy, the ids it
+    /// names being carried where it is written, or content not shown.
     fn withholds_ids(&self) -> bool {
         self.copied
             .as_ref()

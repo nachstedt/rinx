@@ -484,6 +484,8 @@ fn render_directive(
         Directive::EntityUpdate(update) => {
             if ctx.show_entity_updates.is_visible() {
                 super::entity_update::render_entity_update(html, update, ctx);
+            } else {
+                crate::copied_content::report_unshown(&update.body, ctx);
             }
         }
         Directive::Grid(grid) => super::grid::render_grid(html, grid, ctx),
