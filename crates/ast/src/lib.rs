@@ -209,7 +209,7 @@ pub use sectnum::SectnumOptions;
 pub use source_map::{IgnoredRoleUse, SourceMap};
 pub use spacing::{InvalidSpacing, Spacing, SpacingKind, SpacingValue};
 pub use span::{FileId, Position, Span};
-pub use spelling::find_spelling;
+pub use spelling::{NamesByLetters, find_spelling};
 pub use start_string::StartString;
 pub use substitution::{SubstitutionDefinition, SubstitutionKind, TrimSides};
 pub use suggestion::did_you_mean;

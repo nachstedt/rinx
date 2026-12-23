@@ -3,6 +3,8 @@ use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
 
 use crate::context::ParseCtx;
 
+use super::declared_spelling;
+
 /// The schema every test below parses against.
 fn schema() -> EntitySchema {
     load_schema(
@@ -409,4 +411,42 @@ fn test_the_directives_own_span_is_kept() {
             .line,
         3
     );
+}
+
+#[test]
+fn test_declared_spelling_answers_as_the_schema_spells_the_name() {
+    // Given names declared in two letter cases, and a section
+    let schema = load_schema(
+        r#"
+        [[entity_type]]
+        name = "req"
+
+          [[entity_type.attribute]]
+          name = "status"
+          type = "string"
+
+          [[entity_type.attribute]]
+          name = "Owner"
+          type = "string"
+
+          [[entity_type.section]]
+          name = "Rationale"
+        "#,
+        &NoReservedNames,
+    )
+    .unwrap();
+    let ctx = ParseCtx::default().with_schema(&schema);
+
+    // When / Then
+    for (written, declared) in [
+        ("status", "status"),
+        ("STATUS", "status"),
+        ("Owner", "Owner"),
+        ("owner", "Owner"),
+        ("rationale", "Rationale"),
+        ("ID", "id"),
+        ("Nope", "Nope"),
+    ] {
+        assert_eq!(declared_spelling(written, &ctx), declared, "{written}");
+    }
 }
