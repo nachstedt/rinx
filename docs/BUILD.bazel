@@ -11,7 +11,6 @@ load("//:defs.bzl", "rinx_library", "rinx_site")
 rinx_library(
     name = "docs",
     srcs = [
-        "benchmark.rst",
         "compatibility.rst",
         "diagnostics.rst",
         "editors.rst",
@@ -19,14 +18,17 @@ rinx_library(
         "index.rst",
         "intersphinx.rst",
         "rules.rst",
-        "syntax.rst",
+        "showcase.rst",
         "vscode.rst",
     ],
-    # The editor configurations `editors.rst` shows, which CI runs as written.
+    # The editor configurations `editors.rst` shows, which CI runs as written,
+    # and the build files `rules.rst` explains.
     parse_data = [
         "//editors/emacs:rinx-eglot.el",
         "//editors/helix:languages.toml",
         "//editors/neovim:rinx.lua",
+        "//examples:BUILD.bazel",
+        "//examples/team_a:BUILD.bazel",
     ],
     deps = [
         "//docs/entities:docs",

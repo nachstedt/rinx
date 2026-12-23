@@ -63,6 +63,9 @@ incompatible ways.
   `glossary.definition-without-term` warn about a misformatted
   `.. glossary::`, as Sphinx does, and `glossary.dropped-markup` about a
   directive or target between its entries, which Sphinx drops without a word.
+- The sidebar shows the `:caption:` of each toctree of the front page, as
+  Sphinx's themes do. A template of your own gets the captions in `nav_groups`;
+  `nav_tree` still holds all entries.
 
 ### Changed
 

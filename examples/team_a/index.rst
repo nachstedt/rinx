@@ -1,64 +1,32 @@
 .. _team-a-index:
 
-Team A: Getting Started
-=======================
+Team A: Logging in
+==================
 
-Welcome to the Team A documentation.
+We look after everything that happens before you see your data.
 
-This guide covers the public API owned by Team A.
-
-Installation
-------------
-
-Download the latest package and follow the setup steps below.
-
-.. plantuml::
-
-    @startuml
-    Alice -> Bob: Auth Request
-    Bob --> Alice: Auth Response
-    @enduml
-
-.. note::
-
-   Diagrams also work when nested inside another directive's body — the
-   extraction and validation phases walk the whole document tree, not just
-   its top level.
-
-   .. plantuml::
-
-       @startuml
-       Client -> Gateway: Nested Request
-       Gateway --> Client: Nested Response
-       @enduml
+What happens when you log in
+----------------------------
 
 .. uml::
-   :caption: The same directive under ``sphinxcontrib-plantuml``'s *shorter* name
-   :align: center
-   :width: 400px
-   :scale: 75
-   :class: bordered
-   :name: retry-flow
+   :caption: Every session starts like this
+   :name: login-flow
 
-    @startuml
-    Client -> Server: Request
-    Server --> Client: 503
-    Client -> Server: Retry
-    @enduml
+   Alice -> Bob: Auth Request
+   Bob --> Alice: Auth Response
 
-``.. uml::`` is the same construct as ``.. plantuml::`` above — one node, one
-compiled picture — so a diagnostic about either names ``uml.*``. The options
-here decide only how the finished picture sits on the page, which is why they
-never reach the hash the SVG is named by. See :ref:`retry-flow`.
+If the second arrow of :ref:`login-flow` takes longer than a second, ask
+:ref:`Team B <team-b-index>`.
 
-.. function:: int subtract(int a, int b)
+The C library
+-------------
 
-   Subtracts ``b`` from ``a``. Written without an explicit domain prefix —
-   Team A's library sets its ``default_domain`` Bazel attribute to ``c``,
-   so this bare directive resolves to ``c:function`` rather than the global
-   default of ``py``.
+.. function:: int login(const char *name)
 
-See :func:`subtract` for the implementation above.
+   Logs ``name`` in. Returns 0, or an error code.
 
-See also :ref:`home-index`, :ref:`team-a-index`, and :ref:`team-b-index`.
- 
+.. function:: void logout(void)
+
+   Ends the session. Does nothing if there is none.
+
+Call :func:`logout` once for every :func:`login`.

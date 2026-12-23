@@ -18,9 +18,11 @@
         {% if modindex_href %}<p class="sidebar-index-link"><a href="{{ modindex_href }}">Module Index</a></p>{% endif %}
       </div>
       <nav class="sidebar-nav">
-        {% if nav_tree %}
+        {% if nav_groups %}
+        {% for group in nav_groups %}{% if group.caption %}
+        <p class="caption"><span class="caption-text">{{ group.caption }}</span></p>{% endif %}
         <ul class="nav-tree">
-        {% for entry in nav_tree recursive %}
+        {% for entry in group.entries recursive %}
           <li class="toctree-l{{ loop.depth }}{% if entry.is_current %} current{% elif entry.is_ancestor %} ancestor{% endif %}{% if entry.children %} has-children{% endif %}">
             <a href="{{ entry.href }}">{% if entry.secnumber %}<span class="section-number">{{ entry.secnumber | join(".") }}. </span>{% endif %}{{ entry.title }}</a>
             {% if entry.children %}
@@ -34,6 +36,7 @@
           </li>
         {% endfor %}
         </ul>
+        {% endfor %}
         {% else %}
         <p class="sidebar-placeholder">Navigation</p>
         {% endif %}

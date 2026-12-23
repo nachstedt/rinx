@@ -19,7 +19,7 @@ use rinx_ast::{SectionId, TocEntry, Toctree, ToctreeFlag};
 use rinx_index::{OutlineSection, ProjectIndex};
 
 use super::collapse::SidebarTree;
-use super::entry::ResolvedNavEntry;
+use super::entry::{ResolvedNavEntry, SidebarGroup};
 use super::resolve::{document_href, document_title};
 use crate::nav::secnumber::secnumber_for;
 
@@ -268,21 +268,21 @@ fn section_entry(
     }
 }
 
-/// The sidebar's entries: every root document's toctrees, expanded, then
-/// shaped as `tree` asks.
+/// The sidebar's entries, a group for each toctree of the root documents that
+/// has any: expanded, then shaped as `tree` asks.
 ///
 /// The sidebar expands the same tree on every page — only `is_current` and
 /// `is_ancestor` differ — so it always expands with `:includehidden:` in
 /// effect. A `:hidden:` toctree exists precisely to contribute structure the
 /// sidebar shows while the page body does not.
 #[must_use]
-pub(crate) fn sidebar_entries(
+pub(crate) fn sidebar_groups(
     index: &ProjectIndex,
     from_doc: &str,
     current_doc: &str,
     tree: SidebarTree,
-) -> Vec<ResolvedNavEntry> {
-    let mut entries = Vec::new();
+) -> Vec<SidebarGroup> {
+    let mut groups = Vec::new();
     for root in &index.root_documents {
         let Some(toctrees) = index.toctrees.get(root) else {
             continue;
@@ -292,16 +292,16 @@ pub(crate) fn sidebar_entries(
             // `:titlesonly:`, but never its `:hidden:` — see above.
             let mut toctree = placed.toctree.clone();
             toctree.options.set(ToctreeFlag::IncludeHidden);
-            entries.extend(expand_toctree_entries(
-                &toctree,
-                root,
-                index,
-                from_doc,
-                current_doc,
-            ));
+            let entries = expand_toctree_entries(&toctree, root, index, from_doc, current_doc);
+            if !entries.is_empty() {
+                groups.push(SidebarGroup {
+                    caption: toctree.options.caption,
+                    entries: tree.shape(entries),
+                });
+            }
         }
     }
-    tree.shape(entries)
+    groups
 }
 
 #[cfg(test)]
@@ -846,5 +846,46 @@ mod tests {
         // Then — and no infinite recursion, since the owner starts as an
         // ancestor.
         assert_eq!(shape(&entries), "Home");
+    }
+
+    #[test]
+    fn test_sidebar_groups_keep_the_caption_of_each_toctree() {
+        // Given — a root with a captioned toctree, one without a caption, and
+        // one that leads nowhere
+        let captioned = |docname: &str, caption: Option<&str>| {
+            let mut toctree = toctree(&[docname]);
+            toctree.options.caption = caption.map(str::to_string);
+            DocumentToctree {
+                toctree,
+                section: None,
+            }
+        };
+        let mut index = ProjectIndex {
+            root_documents: vec!["index.rst".to_string()],
+            ..ProjectIndex::default()
+        };
+        for docname in ["index.rst", "a.rst", "b.rst"] {
+            index
+                .document_titles
+                .insert(docname.to_string(), docname.to_string());
+        }
+        index.toctrees.insert(
+            "index.rst".to_string(),
+            vec![
+                captioned("a", Some("Start")),
+                captioned("missing", Some("Nothing")),
+                captioned("b", None),
+            ],
+        );
+
+        // When
+        let groups = sidebar_groups(&index, "index", "index.rst", SidebarTree::Full);
+
+        // Then
+        let shown: Vec<(Option<&str>, &str)> = groups
+            .iter()
+            .map(|group| (group.caption.as_deref(), group.entries[0].title()))
+            .collect();
+        assert_eq!(shown, [(Some("Start"), "a.rst"), (None, "b.rst")]);
     }
 }

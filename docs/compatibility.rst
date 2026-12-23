@@ -1,13 +1,15 @@
 .. _compatibility:
 
-Compatibility status
-====================
+Supported features
+==================
 
-How rinx relates to `reStructuredText
-<https://docutils.sourceforge.io/rst.html>`__, `Sphinx
-<https://www.sphinx-doc.org/>`__ and the Sphinx extensions it supports,
-construct by construct. :ref:`syntax` is the overview; this page is the full
-list. Notes only name what is missing or behaves differently.
+Everything in `reStructuredText <https://docutils.sourceforge.io/rst.html>`__,
+`Sphinx <https://www.sphinx-doc.org/>`__ and popular Sphinx extensions, and how
+much of it rinx supports. Each feature links to its page, which shows how to use
+it and what is different. The notes here are the short version.
+
+If you use something that rinx does not know, you get a warning, and your page
+shows :doc:`what you wrote <features/problems/unknown_directives>`.
 
 .. list-table::
    :header-rows: 1
@@ -287,7 +289,9 @@ Directives
      - 🔶
      - - ``:name:`` is not supported.
    * - :doc:`Admonitions <features/boxes/admonitions>` (``.. note::``,
-       ``.. warning::``, …, ``.. admonition::``)
+       ``.. attention::``, ``.. caution::``, ``.. danger::``, ``.. error::``,
+       ``.. hint::``, ``.. important::``, ``.. tip::``, ``.. warning::``,
+       ``.. admonition::``)
      - 🔶
      - - ``:class:`` and ``:name:`` are not supported.
    * - :doc:`features/boxes/seealso` (``.. seealso::``)
@@ -717,7 +721,8 @@ C (``c``)
      -
    * - :doc:`Structures and variables <features/domains/c>`
        (``.. c:struct::``, ``.. c:union::``, ``.. c:member::``,
-       ``.. c:var::`` and their roles, ``:c:data:``)
+       ``.. c:var::``, ``:c:struct:``, ``:c:union:``, ``:c:member:``,
+       ``:c:var:``, ``:c:data:``)
      - ✅
      -
    * - :doc:`Types <features/domains/c>` (``.. c:type::``, ``:c:type:``)

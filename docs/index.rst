@@ -4,75 +4,145 @@
 rinx
 ####
 
-**rinx** is a Rust re-implementation of (a subset of) the `Sphinx
-<https://www.sphinx-doc.org/>`__ documentation generator, built to be a
-first-class `Bazel <https://bazel.build/>`__ build step rather than an external
-tool wrapped by one. It turns reStructuredText into an HTML site with
-cross-references, toctree navigation, syntax highlighting, math and diagrams,
-and it models requirements and other project-specific constructs the way
-`sphinx-needs <https://sphinx-needs.com/>`__ does.
+**rinx** turns reStructuredText into a website, as `Sphinx
+<https://www.sphinx-doc.org/>`__ does, and is built for `Bazel
+<https://bazel.build/>`__. You write the upper half, your readers see the lower
+one:
 
-This site is itself built by rinx, from the ``docs/`` directory of its
-repository.
+.. rst-example::
 
-.. note::
+   .. tip:: Pick your apples before the :ref:`wasps <problems-demo>` do.
 
-   rinx is early and pre-1.0. The rule and CLI interfaces may still change
-   between minor versions. :ref:`syntax` lists what is supported today, and
-   :ref:`compatibility` has the details.
+   .. list-table::
+      :header-rows: 1
 
-Why
-===
+      * - Variety
+        - Good for
+      * - Bramley
+        - Pies
+      * - Discovery
+        - Eating under the tree
 
-A Sphinx build is a single process: it re-reads the whole project and decides
-for itself what is out of date. rinx splits the work into small, deterministic
-steps (parse, index, render), each of them a separate Bazel action. So:
+   .. _problems-demo:
 
-- **Only what changed is rebuilt.** Editing one page re-parses that page only.
-  Results are cached like any other Bazel output, including remote caches.
-- **Documentation composes like code.** A ``rinx_library`` per team or
-  component, a ``rinx_site`` that assembles them, and dependency checking that
-  fails the build when a toctree points at a library that isn't declared.
-- **Fast.** CPython's documentation (about 500 documents) builds as a Bazel
-  target; see :ref:`benchmark`.
-- **Resilient parsing.** A half-written document still produces a page, which
-  is what makes the :ref:`VS Code live preview <vscode>` possible.
+   A tree of height :math:`h` needs a ladder of
+   :math:`\sqrt{h^2 + 1}` metres.
+
+This site is built by rinx, too.
 
 Where to go
 ===========
 
-- :ref:`getting-started` sets up a first site.
-- :ref:`features` has a page for everything you can write, each with its
-  source beside the result.
-- :ref:`compatibility` lists what is supported and what is not.
-- :ref:`entities` are for requirements and other things of your own.
-- :ref:`rules` describes the rules and their attributes.
-- :ref:`vscode` and :ref:`editors` show the live preview.
+.. grid:: 1 1 2 2
+   :gutter: 3
+
+   .. grid-item::
+
+      .. rubric:: :ref:`getting-started`
+
+      Your first site in a few minutes, or your Sphinx project with one command.
+
+   .. grid-item::
+
+      .. rubric:: :ref:`features`
+
+      A page for everything you can write, each with its source beside the
+      result.
+
+   .. grid-item::
+
+      .. rubric:: :ref:`compatibility`
+
+      What works, what is different from Sphinx and what is missing, in one
+      table.
+
+   .. grid-item::
+
+      .. rubric:: :ref:`entities`
+
+      Requirements, tests and other things of your own: listed, counted and
+      drawn. For everyone who knows sphinx-needs.
+
+   .. grid-item::
+
+      .. rubric:: :ref:`rules`
+
+      The rules for your build files, and how several teams share a site.
+
+   .. grid-item::
+
+      .. rubric:: :ref:`vscode`
+
+      A preview while you type, and warnings before you build. There is support
+      for :ref:`other editors <editors>`, too.
+
+   .. grid-item::
+
+      .. rubric:: :ref:`showcase`
+
+      The documentation of Python and of a sphinx-needs project, built by rinx.
+
+   .. grid-item::
+
+      .. rubric:: `GitHub <https://github.com/nachstedt/rinx>`__
+
+      The source, the issues, and the `decisions
+      <https://github.com/nachstedt/rinx/tree/main/docs/decisions>`__ that made
+      rinx what it is.
 
 .. toctree::
    :hidden:
-   :maxdepth: 3
+   :caption: Start
 
    getting_started
-   rules
-   syntax
-   compatibility
+   showcase
+
+.. toctree::
+   :hidden:
+   :caption: Writing
+
    features/index
    entities/index
+
+.. toctree::
+   :hidden:
+   :caption: Building with Bazel
+
+   rules
    intersphinx
+
+.. toctree::
+   :hidden:
+   :caption: Editors
+
    vscode
    editors
-   benchmark
+
+.. toctree::
+   :hidden:
+   :caption: Reference
+
+   compatibility
    diagnostics
 
+Why rinx
+========
 
-More
-====
+A Sphinx build is a single process that reads the whole project and decides for
+itself what is out of date. rinx splits the work into small steps, each of them a
+Bazel action of its own.
 
-- The `example project <../example-site/examples/index.html>`__ is a small
-  multi-team project, built from ``examples/`` in the repository.
-- The `architecture decision records
-  <https://github.com/nachstedt/rinx/tree/main/docs/decisions>`__ explain why
-  rinx is built the way it is.
-- The source, issues and discussions are on `GitHub
-  <https://github.com/nachstedt/rinx>`__.
+- **Only what changed is rebuilt.** Edit one page, and only that page is read
+  again. Results come from Bazel's cache, also from a shared one.
+- **Documentation is built like code.** Each team has a ``rinx_library``, and a
+  ``rinx_site`` puts them together. A toctree that leads into a library you do
+  not depend on fails the build.
+- **It is fast.** The 524 documents of Python take :ref:`half a minute
+  <showcase>`, all from scratch.
+- **It never gives up.** A page with a mistake is still a page. It shows the
+  mistake, and you get a warning with its line.
+
+.. note::
+
+   rinx is young. The rules and the command line may still change between minor
+   versions.

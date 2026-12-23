@@ -35,6 +35,14 @@ pub enum ResolvedNavEntry {
     },
 }
 
+/// What one toctree of a root document contributes to the sidebar.
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
+pub struct SidebarGroup {
+    /// The toctree's `:caption:`, shown above the entries.
+    pub caption: Option<String>,
+    pub entries: Vec<ResolvedNavEntry>,
+}
+
 impl ResolvedNavEntry {
     /// The entry's display text.
     #[must_use]

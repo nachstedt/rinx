@@ -360,7 +360,8 @@ def benchmarks_page(benchmarks: Sequence[BenchmarkSite]) -> str:
         "<title>Benchmarks</title>\n"
         "<h1>Benchmarks</h1>\n"
         "<p>Real-world documentation projects rendered by this version of rinx. "
-        "See the benchmarking guide in the documentation for what each measures.</p>\n"
+        'What they show is explained in <a href="../docs/showcase.html">the documentation</a>.'
+        "</p>\n"
         f"<ul>\n{''.join(items)}</ul>\n"
     )
 

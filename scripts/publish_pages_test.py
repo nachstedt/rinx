@@ -365,6 +365,7 @@ class TestPlaceBenchmarks:
         landing = (root / "main/benchmarks/index.html").read_text(encoding="utf-8")
         assert 'href="cpython/Doc/index.html"' in landing
         assert 'href="cpython/report.txt"' in landing
+        assert 'href="../docs/showcase.html"' in landing
         assert 'href="sphinx-needs-demo/index.html"' in landing
         assert 'href="sphinx-needs-demo/report.txt"' not in landing
 

@@ -14,7 +14,7 @@ and it models requirements and other project-specific constructs the way
 [sphinx-needs](https://sphinx-needs.com/) does.
 
 > **Status:** early and pre-1.0. The rule and CLI interfaces may still change.
-> The [compatibility status](https://nachstedt.github.io/rinx/latest/docs/compatibility.html)
+> The [supported features](https://nachstedt.github.io/rinx/latest/docs/compatibility.html)
 > page lists which reStructuredText and Sphinx features are supported, and
 > where rinx deliberately deviates.
 
@@ -32,8 +32,7 @@ action. So:
   component, a `rinx_site` that assembles them, and dependency checking that
   fails the build when a toctree points at a library that isn't declared.
 - **Fast.** CPython's documentation (about 500 documents) builds as a Bazel
-  target; see [benchmarking](https://nachstedt.github.io/rinx/latest/docs/benchmark.html),
-  and [the result](https://nachstedt.github.io/rinx/main/benchmarks/cpython/Doc/contents.html)
+  target; see [the result](https://nachstedt.github.io/rinx/main/benchmarks/cpython/Doc/contents.html)
   as rinx renders it today.
 - **Resilient parsing.** A half-written document still produces a page, which
   is what makes the VS Code live preview possible.
@@ -97,12 +96,12 @@ release and for `main`, with a menu to switch between them. It is built by
 rinx itself from [`docs/`](docs/):
 [getting started](https://nachstedt.github.io/rinx/latest/docs/getting_started.html),
 [the Bazel rules](https://nachstedt.github.io/rinx/latest/docs/rules.html),
-[supported syntax](https://nachstedt.github.io/rinx/latest/docs/syntax.html),
+[everything that is supported](https://nachstedt.github.io/rinx/latest/docs/compatibility.html),
 [a page per feature](https://nachstedt.github.io/rinx/latest/docs/features/index.html),
 [entities](https://nachstedt.github.io/rinx/latest/docs/entities/index.html),
 [intersphinx](https://nachstedt.github.io/rinx/latest/docs/intersphinx.html),
 [the VS Code preview](https://nachstedt.github.io/rinx/latest/docs/vscode.html) and
-[benchmarking](https://nachstedt.github.io/rinx/latest/docs/benchmark.html).
+[real projects built by rinx](https://nachstedt.github.io/rinx/latest/docs/showcase.html).
 The [example site](https://nachstedt.github.io/rinx/latest/example-site/examples/index.html)
 shows a small multi-team project, and the
 [benchmarks](https://nachstedt.github.io/rinx/main/benchmarks/index.html) show

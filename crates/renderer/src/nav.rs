@@ -27,11 +27,11 @@ mod resolve;
 mod secnumber;
 
 pub use collapse::SidebarTree;
-pub use entry::ResolvedNavEntry;
+pub use entry::{ResolvedNavEntry, SidebarGroup};
 
 pub(crate) use entry::format_secnumber;
 pub use relations::{PageLink, page_neighbors};
 
-pub(crate) use expand::{entry_documents, expand_toctree_entries, sidebar_entries};
+pub(crate) use expand::{entry_documents, expand_toctree_entries, sidebar_groups};
 pub(crate) use html::write_nav_list;
 pub(crate) use resolve::document_title;

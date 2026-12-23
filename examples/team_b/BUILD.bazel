@@ -1,5 +1,3 @@
-"""Team B documentation library."""
-
 load("@rinx//:defs.bzl", "rinx_library")
 
 rinx_library(

@@ -1,5 +1,5 @@
 project = "rinx"
-root_doc = "index"
+root_doc = "docs/index"
 
 # Number every captioned figure, table and code block, and let `:numref:`
 # show those numbers: Sphinx's `numfig`, off by default. See

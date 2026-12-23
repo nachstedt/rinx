@@ -7,12 +7,66 @@ The rules are loaded from ``@rinx//:defs.bzl``:
 
 .. code-block:: python
 
-   load("@rinx//:defs.bzl", "rinx_doctest_tests", "rinx_inventory", "rinx_library", "rinx_site")
+   load(
+       "@rinx//:defs.bzl",
+       "rinx_doctest_tests",
+       "rinx_inventory",
+       "rinx_library",
+       "rinx_site",
+   )
 
 They work like ``cc_library`` and ``cc_binary``. A ``rinx_library`` parses a
 set of documents, and a ``rinx_site`` assembles libraries into one HTML site.
 Each document is parsed and rendered by an action of its own, so Bazel rebuilds
 only what an edit affects.
+
+.. _several-teams:
+
+Several teams, one site
+-----------------------
+
+A small project needs one library and one site, in one ``BUILD.bazel``: see
+:ref:`getting-started`. In a larger one, everyone keeps their documents beside
+their code. The project in `examples/
+<https://github.com/nachstedt/rinx/tree/main/examples>`__ shows how. It is
+`published, too <../example-site/examples/index.html>`__.
+
+.. code-block:: text
+
+   examples/
+     BUILD.bazel          the site
+     index.rst            its front page
+     rinx.toml            its name and version
+     team_a/
+       BUILD.bazel        the library of team A
+       index.rst
+     team_b/
+       BUILD.bazel        the library of team B
+       index.rst
+
+Each team has a library, with the settings that it likes:
+
+.. literalinclude:: /examples/team_a/BUILD.bazel
+   :language: python
+   :caption: examples/team_a/BUILD.bazel
+   :end-before: # Shown in the documentation
+
+The front page belongs to a library as well. Its toctree lists the pages of the
+teams, so it depends on their libraries. The site needs only this one:
+
+.. literalinclude:: /examples/BUILD.bazel
+   :language: python
+   :caption: examples/BUILD.bazel
+   :end-before: # Shown in the documentation
+
+``bazel build //examples:site`` builds everything, and ``bazel build
+//examples/team_a:docs`` checks the documents of team A alone.
+
+- **A toctree needs a dependency.** If you list a page of another library, add
+  the library to ``deps``. If you forget it, the build fails and names the
+  library. The editor can :ref:`add it for you <vscode>`.
+- **A link does not.** The teams link to each other's pages as they like, without
+  depending on each other.
 
 rinx_library
 ------------

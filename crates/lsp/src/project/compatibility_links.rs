@@ -181,6 +181,8 @@ pub fn load_compatibility_links(text: &str) -> Result<CompatibilityLinks, Vec<St
 mod tests {
     use std::path::Path;
 
+    use rinx_ast::Domain;
+
     use super::*;
 
     /// `docs/compatibility.rst` as the repository holds it.
@@ -281,6 +283,95 @@ mod tests {
 
         // Then
         assert_eq!(unlisted, Vec::<String>::new());
+    }
+
+    /// Every page of the documentation that explains a construct: those under
+    /// `docs/features/` and `docs/entities/`, as one text.
+    fn explaining_pages() -> String {
+        fn read_pages(directory: &Path, pages: &mut String) {
+            for entry in std::fs::read_dir(directory).expect("a directory of pages") {
+                let path = entry.expect("an entry").path();
+                if path.is_dir() {
+                    read_pages(&path, pages);
+                } else if path.extension().is_some_and(|extension| extension == "rst") {
+                    pages.push_str(&std::fs::read_to_string(path).expect("a page"));
+                }
+            }
+        }
+        let docs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs");
+        let mut pages = String::new();
+        for group in ["features", "entities"] {
+            read_pages(&docs.join(group), &mut pages);
+        }
+        pages
+    }
+
+    /// `name` as a document writes it, qualified unless it is of the standard
+    /// domain, which is never written.
+    fn written_name(domain: Domain, name: &str) -> String {
+        match domain {
+            Domain::Std => name.to_string(),
+            Domain::Py | Domain::C => format!("{}:{name}", domain.as_str()),
+        }
+    }
+
+    /// How a document writes each directive and role rinx implements, under
+    /// every name it has.
+    fn implemented_constructs() -> Vec<String> {
+        let directives = rinx_parser::directive_specs()
+            .map(|spec| (Domain::Std, spec))
+            .chain(rinx_parser::domain_directive_specs())
+            .flat_map(|(domain, spec)| spec.names.iter().map(move |name| (domain, name)))
+            .map(|(domain, name)| format!(".. {}::", written_name(domain, name)));
+        let roles = rinx_parser::role_specs().flat_map(|spec| {
+            let domains = if spec.domains.is_empty() {
+                &[Domain::Std]
+            } else {
+                spec.domains
+            };
+            spec.names.iter().flat_map(move |name| {
+                domains
+                    .iter()
+                    .map(move |domain| format!(":{}:", written_name(*domain, name)))
+            })
+        });
+        directives.chain(roles).collect()
+    }
+
+    /// `text` with every run of spaces and line breaks as one space, since a
+    /// literal may be wrapped.
+    fn unwrapped(text: &str) -> String {
+        text.split_whitespace().collect::<Vec<_>>().join(" ")
+    }
+
+    #[test]
+    fn test_every_implemented_construct_is_in_the_overview() {
+        // Given
+        let page = unwrapped(&compatibility_page());
+
+        // When
+        let missing: Vec<String> = implemented_constructs()
+            .into_iter()
+            .filter(|construct| !page.contains(construct))
+            .collect();
+
+        // Then
+        assert_eq!(missing, Vec::<String>::new());
+    }
+
+    #[test]
+    fn test_every_implemented_construct_is_explained_on_a_page() {
+        // Given
+        let pages = unwrapped(&explaining_pages());
+
+        // When
+        let missing: Vec<String> = implemented_constructs()
+            .into_iter()
+            .filter(|construct| !pages.contains(construct))
+            .collect();
+
+        // Then
+        assert_eq!(missing, Vec::<String>::new());
     }
 
     #[test]
