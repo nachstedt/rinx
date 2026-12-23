@@ -114,7 +114,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="stat.html">stat — Interpreting stat results</a>
+            <a href="stat.html">stat — Interpreting stat() results</a>
             
           </li>
         
@@ -392,8 +392,8 @@
 supported platforms. <a href="#" class="broken-link"><code class="xref py class docutils literal">TemporaryFile</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">NamedTemporaryFile</code></a>,
 <a class="reference internal" href="tempfile.html#py:class:tempfile.TemporaryDirectory"><code class="xref py class docutils literal">TemporaryDirectory</code></a>, and <a class="reference internal" href="tempfile.html#py:class:tempfile.SpooledTemporaryFile"><code class="xref py class docutils literal">SpooledTemporaryFile</code></a> are high-level
 interfaces which provide automatic cleanup and can be used as
-<a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context managers</span></a>. <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> and
-<a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a> are lower-level functions which require manual cleanup.</p>
+<a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context managers</span></a>. <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> and
+<a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp()</code></a> are lower-level functions which require manual cleanup.</p>
 <p>All the user-callable functions and constructors take additional arguments which
 allow direct control over the location and name of temporary files and
 directories. Files names used by this module include a string of
@@ -405,7 +405,7 @@ is recommended to use keyword arguments for clarity.</p>
 <dl class="py function">
   <dt id="py:function:tempfile.TemporaryFile"><code class="sig-name">TemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> that can be used as a temporary storage area.
-The file is created securely, using the same rules as <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a>. It will be destroyed as soon
+The file is created securely, using the same rules as <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a>. It will be destroyed as soon
 as it is closed (including an implicit close when the object is garbage
 collected).  Under Unix, the directory entry for the file is either not created at all or is removed
 immediately after the file is created.  Other platforms do not support
@@ -419,9 +419,9 @@ from the filesystem.</p>
 be read and written without being closed.  Binary mode is used so that it
 behaves consistently on all platforms without regard for the data that is
 stored.  <em>buffering</em>, <em>encoding</em>, <em>errors</em> and <em>newline</em> are interpreted as for
-<a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>.</p>
+<a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>.</p>
 <p>The <em>dir</em>, <em>prefix</em> and <em>suffix</em> parameters have the same meaning and
-defaults as with <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a>.</p>
+defaults as with <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a>.</p>
 <p>The returned object is a true file object on POSIX platforms.  On other
 platforms, it is a file-like object whose <code class="xref py attribute docutils literal">file</code> attribute is the
 underlying true file object.</p>
@@ -445,14 +445,14 @@ for NamedTemporaryFile.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:tempfile.NamedTemporaryFile"><code class="sig-name">NamedTemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, delete=True, *, errors=None, delete_on_close=True)</code></dt>
-  <dd><p>This function operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a> does, except the
+  <dd><p>This function operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a> does, except the
 following differences:</p>
 <ul>
 <li><p>This function returns a file that is guaranteed to have a visible name in
 the file system.</p>
 </li>
 <li><p>To manage the named file, it extends the parameters of
-<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a> with <em>delete</em> and <em>delete_on_close</em> parameters that
+<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a> with <em>delete</em> and <em>delete_on_close</em> parameters that
 determine whether and how the named file should be automatically deleted.</p>
 </li>
 </ul>
@@ -461,13 +461,13 @@ attribute is the underlying true file object. This file-like object
 can be used in a :keyword:`with` statement, just like a normal file.  The
 name of the temporary file can be retrieved from the <code class="xref py attribute docutils literal">name</code> attribute
 of the returned file-like object. On Unix, unlike with the
-<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a>, the directory entry does not get unlinked immediately
+<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a>, the directory entry does not get unlinked immediately
 after the file creation.</p>
 <p>If <em>delete</em> is true (the default) and <em>delete_on_close</em> is true (the
 default), the file is deleted as soon as it is closed. If <em>delete</em> is true
 and <em>delete_on_close</em> is false, the file is deleted on context manager exit
 only, or else when the <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> is finalized. Deletion is not
-always guaranteed in this case (see <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">object.__del__</code></a>). If <em>delete</em> is
+always guaranteed in this case (see <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">object.__del__()</code></a>). If <em>delete</em> is
 false, the value of <em>delete_on_close</em> is ignored.</p>
 <p>Therefore to use the name of the temporary file to reopen the file after
 closing it, either make sure not to delete the file upon closure (set the
@@ -485,20 +485,20 @@ fulfilled:</p>
 <ul>
 <li><p><em>delete</em> is false</p>
 </li>
-<li><p>additional open shares delete access (e.g. by calling <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a>
+<li><p>additional open shares delete access (e.g. by calling <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open()</code></a>
 with the flag <code>O_TEMPORARY</code>)</p>
 </li>
 <li><p><em>delete</em> is true but <em>delete_on_close</em> is false. Note, that in this
 case the additional opens that do not share delete access (e.g.
-created via builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>) must be closed before exiting the
-context manager, else the <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink</code></a> call on context manager
+created via builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>) must be closed before exiting the
+context manager, else the <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink()</code></a> call on context manager
 exit will fail with a <a class="reference internal" href="exceptions.html#py:exception:PermissionError"><code class="xref py exception docutils literal">PermissionError</code></a>.</p>
 </li>
 </ul>
 </li>
 </ul>
 <p>On Windows, if <em>delete_on_close</em> is false, and the file is created in a
-directory for which the user lacks delete access, then the <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink</code></a>
+directory for which the user lacks delete access, then the <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink()</code></a>
 call on exit of the context manager will fail with a <a class="reference internal" href="exceptions.html#py:exception:PermissionError"><code class="xref py exception docutils literal">PermissionError</code></a>.
 This cannot happen when <em>delete_on_close</em> is true because delete access is
 requested by the open, which fails immediately if the requested access is not
@@ -521,21 +521,21 @@ cannot automatically delete any NamedTemporaryFiles it created.</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:tempfile.SpooledTemporaryFile"><em class="property">class</em> <code class="sig-name">SpooledTemporaryFile(max_size=0, mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
-  <dd><p>This class operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a> does, except that
+  <dd><p>This class operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a> does, except that
 data is spooled in memory until the file size exceeds <em>max_size</em>, or
-until the file’s <a href="#" class="broken-link"><code class="xref py function docutils literal">fileno</code></a> method is called, at which point the
+until the file’s <a href="#" class="broken-link"><code class="xref py function docutils literal">fileno()</code></a> method is called, at which point the
 contents are written to disk and operation proceeds as with
-<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a>.</p>
+<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a>.</p>
 <dl class="py method">
   <dt id="py:method:tempfile.SpooledTemporaryFile.rollover"><code class="sig-name">SpooledTemporaryFile.rollover</code></dt>
-  <dd><p>The resulting file has one additional method, <code class="xref py method docutils literal">rollover</code>, which
+  <dd><p>The resulting file has one additional method, <code class="xref py method docutils literal">rollover()</code>, which
 causes the file to roll over to an on-disk file regardless of its size.</p>
 </dd>
 </dl>
 <p>The returned object is a file-like object whose <code class="xref py attribute docutils literal">_file</code> attribute
 is either an <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> or <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a> object
 (depending on whether binary or text <em>mode</em> was specified) or a true file
-object, depending on whether <a class="reference internal" href="tempfile.html#py:method:tempfile.SpooledTemporaryFile.rollover"><code class="xref py method docutils literal">rollover</code></a> has been called.  This
+object, depending on whether <a class="reference internal" href="tempfile.html#py:method:tempfile.SpooledTemporaryFile.rollover"><code class="xref py method docutils literal">rollover()</code></a> has been called.  This
 file-like object can be used in a :keyword:`with` statement, just like
 a normal file.</p>
 <div class="versionchanged">
@@ -556,7 +556,7 @@ or text <em>mode</em> was specified).</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:tempfile.TemporaryDirectory"><em class="property">class</em> <code class="sig-name">TemporaryDirectory(suffix=None, prefix=None, dir=None, ignore_cleanup_errors=False, *, delete=True)</code></dt>
-  <dd><p>This class securely creates a temporary directory using the same rules as <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a>.
+  <dd><p>This class securely creates a temporary directory using the same rules as <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp()</code></a>.
 The resulting object can be used as a <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> (see
 <a href="tempfile.html#tempfile-examples">Examples</a>).  On completion of the context or destruction
 of the temporary directory object, the newly created temporary directory
@@ -572,12 +572,12 @@ the :keyword:`with` statement, if there is one.</p>
 <dl class="py method">
   <dt id="py:method:tempfile.TemporaryDirectory.cleanup"><code class="sig-name">TemporaryDirectory.cleanup</code></dt>
   <dd><p>The directory can be explicitly cleaned up by calling the
-<code class="xref py method docutils literal">cleanup</code> method. If <em>ignore_cleanup_errors</em> is true, any unhandled
+<code class="xref py method docutils literal">cleanup()</code> method. If <em>ignore_cleanup_errors</em> is true, any unhandled
 exceptions during explicit or implicit cleanup (such as a
 <a class="reference internal" href="exceptions.html#py:exception:PermissionError"><code class="xref py exception docutils literal">PermissionError</code></a> removing open files on Windows) will be ignored,
 and the remaining removable items deleted on a “best-effort” basis.
 Otherwise, errors will be raised in whatever context cleanup occurs
-(the <code class="xref py method docutils literal">cleanup</code> call, exiting the context manager, when the object
+(the <code class="xref py method docutils literal">cleanup()</code> call, exiting the context manager, when the object
 is garbage-collected or during interpreter shutdown).</p>
 </dd>
 </dl>
@@ -607,20 +607,20 @@ other logic.</p>
   <dt id="py:function:tempfile.mkstemp"><code class="sig-name">mkstemp(suffix=None, prefix=None, dir=None, text=False)</code></dt>
   <dd><p>Creates a temporary file in the most secure manner possible.  There are
 no race conditions in the file’s creation, assuming that the platform
-properly implements the <a class="reference internal" href="os.html#py:data:os.O_EXCL"><code class="xref py data docutils literal">os.O_EXCL</code></a> flag for <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a>.  The
+properly implements the <a class="reference internal" href="os.html#py:data:os.O_EXCL"><code class="xref py data docutils literal">os.O_EXCL</code></a> flag for <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open()</code></a>.  The
 file is readable and writable only by the creating user ID.  If the
 platform uses permission bits to indicate whether a file is executable,
 the file is executable by no one.  The file descriptor is not inherited
 by child processes.</p>
-<p>Unlike <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a>, the user of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> is responsible
+<p>Unlike <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile()</code></a>, the user of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> is responsible
 for deleting the temporary file when done with it.</p>
 <p>If <em>suffix</em> is not <code>None</code>, the file name will end with that suffix,
-otherwise there will be no suffix.  <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> does not put a dot
+otherwise there will be no suffix.  <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> does not put a dot
 between the file name and the suffix; if you need one, put it at the
 beginning of <em>suffix</em>.</p>
 <p>If <em>prefix</em> is not <code>None</code>, the file name will begin with that prefix;
 otherwise, a default prefix is used.  The default is the return value of
-<a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefix"><code class="xref py function docutils literal">gettempprefix</code></a> or <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefixb"><code class="xref py function docutils literal">gettempprefixb</code></a>, as appropriate.</p>
+<a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefix"><code class="xref py function docutils literal">gettempprefix()</code></a> or <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefixb"><code class="xref py function docutils literal">gettempprefixb()</code></a>, as appropriate.</p>
 <p>If <em>dir</em> is not <code>None</code>, the file will be created in that directory;
 otherwise, a default directory is used.  The default directory is chosen
 from a platform-dependent list, but the user of the application can
@@ -635,8 +635,8 @@ If you want to force a bytes return value with otherwise default behavior,
 pass <code>suffix=b''</code>.</p>
 <p>If <em>text</em> is specified and true, the file is opened in text mode.
 Otherwise, (the default) the file is opened in binary mode.</p>
-<p><a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> returns a tuple containing an OS-level handle to an open
-file (as would be returned by <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a>) and the absolute pathname
+<p><a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> returns a tuple containing an OS-level handle to an open
+file (as would be returned by <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open()</code></a>) and the absolute pathname
 of that file, in that order.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -660,11 +660,11 @@ an appropriate default value to be used.</p>
   <dd><p>Creates a temporary directory in the most secure manner possible. There
 are no race conditions in the directory’s creation.  The directory is
 readable, writable, and searchable only by the creating user ID.</p>
-<p>The user of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a> is responsible for deleting the temporary
+<p>The user of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp()</code></a> is responsible for deleting the temporary
 directory and its contents when done with it.</p>
 <p>The <em>prefix</em>, <em>suffix</em>, and <em>dir</em> arguments are the same as for
-<a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a>.</p>
-<p><a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a> returns the absolute pathname of the new directory.</p>
+<a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a>.</p>
+<p><a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp()</code></a> returns the absolute pathname of the new directory.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: tempfile.mkdtemp fullpath tempfile.mkdtemp</pre>
@@ -682,7 +682,7 @@ an appropriate default value to be used.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p><a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a> now always returns an absolute path, even if <em>dir</em> is relative.</p>
+<p><a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp()</code></a> now always returns an absolute path, even if <em>dir</em> is relative.</p>
 </div>
 </dd>
 </dl>
@@ -724,7 +724,7 @@ value regardless of type so long as it was not <code>None</code>.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:tempfile.gettempdirb"><code class="sig-name">gettempdirb()</code></dt>
-  <dd><p>Same as <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempdir"><code class="xref py function docutils literal">gettempdir</code></a> but the return value is in bytes.</p>
+  <dd><p>Same as <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempdir"><code class="xref py function docutils literal">gettempdir()</code></a> but the return value is in bytes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -738,14 +738,14 @@ contain the directory component.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:tempfile.gettempprefixb"><code class="sig-name">gettempprefixb()</code></dt>
-  <dd><p>Same as <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefix"><code class="xref py function docutils literal">gettempprefix</code></a> but the return value is in bytes.</p>
+  <dd><p>Same as <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefix"><code class="xref py function docutils literal">gettempprefix()</code></a> but the return value is in bytes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
 </dd>
 </dl>
 <p>The module uses a global variable to store the name of the directory
-used for temporary files returned by <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempdir"><code class="xref py function docutils literal">gettempdir</code></a>.  It can be
+used for temporary files returned by <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempdir"><code class="xref py function docutils literal">gettempdir()</code></a>.  It can be
 set directly to override the selection process, but this is discouraged.
 All functions in this module take a <em>dir</em> argument which can be used
 to specify the directory. This is the recommended approach that does
@@ -757,13 +757,13 @@ default value for the <em>dir</em> argument to the functions defined in this
 module, including its type, bytes or str.  It cannot be a
 <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
 <p>If <code>tempdir</code> is <code>None</code> (the default) at any call to any of the above
-functions except <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefix"><code class="xref py function docutils literal">gettempprefix</code></a> it is initialized following the
-algorithm described in <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempdir"><code class="xref py function docutils literal">gettempdir</code></a>.</p>
+functions except <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempprefix"><code class="xref py function docutils literal">gettempprefix()</code></a> it is initialized following the
+algorithm described in <a class="reference internal" href="tempfile.html#py:function:tempfile.gettempdir"><code class="xref py function docutils literal">gettempdir()</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Beware that if you set <code>tempdir</code> to a bytes value, there is a
 nasty side effect: The global default return type of
-<a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> and <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a> changes to bytes when no
+<a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> and <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp()</code></a> changes to bytes when no
 explicit <code>prefix</code>, <code>suffix</code>, or <code>dir</code> arguments of type
 str are supplied. Please do not write code expecting or
 depending on this. This awkward behavior is maintained for
@@ -777,50 +777,39 @@ compatibility with the historical implementation.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tempfile</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a temporary file and write some data to it
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a temporary file and write some data to it</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tempfile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">TemporaryFile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">write</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Hello world!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> read data from file
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> read data from file</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">seek</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Hello world!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> close the file, it will be removed
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> close the file, it will be removed</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a temporary file using a context manager
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a temporary file using a context manager</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tempfile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">TemporaryFile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">fp</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">write</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Hello world!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">seek</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Hello world!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> file is now closed and removed
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> file is now closed and removed</span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a temporary file using a context manager
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> close the file, use the name to open the file again
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a temporary file using a context manager</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> close the file, use the name to open the file again</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tempfile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">NamedTemporaryFile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">delete_on_close</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">fp</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">write</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Hello world!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> the file is closed, but not removed
-</span></span>
-<span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> open the file again by using its name
-</span></span>
+<span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> the file is closed, but not removed</span></span>
+<span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> open the file again by using its name</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fp</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">mode</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">rb<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">f</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>         <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Hello world!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> file is now removed
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> file is now removed</span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a temporary directory using the context manager
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create a temporary directory using the context manager</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tempfile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">TemporaryDirectory</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">tmpdirname</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">created temporary directory<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tmpdirname</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
@@ -828,29 +817,29 @@ compatibility with the historical implementation.</p>
 <a id="tempfile-mktemp-deprecated"></a>
 <h2 id="deprecated-functions-and-variables">Deprecated functions and variables</h2>
 <p>A historical way to create temporary files was to first generate a
-file name with the <a class="reference internal" href="tempfile.html#py:function:tempfile.mktemp"><code class="xref py function docutils literal">mktemp</code></a> function and then create a file
+file name with the <a class="reference internal" href="tempfile.html#py:function:tempfile.mktemp"><code class="xref py function docutils literal">mktemp()</code></a> function and then create a file
 using this name. Unfortunately this is not secure, because a different
 process may create a file with this name in the time between the call
-to <a class="reference internal" href="tempfile.html#py:function:tempfile.mktemp"><code class="xref py function docutils literal">mktemp</code></a> and the subsequent attempt to create the file by the
+to <a class="reference internal" href="tempfile.html#py:function:tempfile.mktemp"><code class="xref py function docutils literal">mktemp()</code></a> and the subsequent attempt to create the file by the
 first process. The solution is to combine the two steps and create the
-file immediately. This approach is used by <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> and the
+file immediately. This approach is used by <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> and the
 other functions described above.</p>
 <dl class="py function">
   <dt id="py:function:tempfile.mktemp"><code class="sig-name">mktemp(suffix='', prefix='tmp', dir=None)</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 2.3:</span></p>
-<p>Use <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> instead.</p>
+<p>Use <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a> instead.</p>
 </div>
 <p>Return an absolute pathname of a file that did not exist at the time the
 call is made.  The <em>prefix</em>, <em>suffix</em>, and <em>dir</em> arguments are similar
-to those of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a>, except that bytes file names, <code>suffix=None</code>
+to those of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp()</code></a>, except that bytes file names, <code>suffix=None</code>
 and <code>prefix=None</code> are not supported.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>Use of this function may introduce a security hole in your program.  By
 the time you get around to doing anything with the file name it returns,
-someone else may have beaten you to the punch.  <a class="reference internal" href="tempfile.html#py:function:tempfile.mktemp"><code class="xref py function docutils literal">mktemp</code></a> usage can
-be replaced easily with <a class="reference internal" href="tempfile.html#py:function:tempfile.NamedTemporaryFile"><code class="xref py function docutils literal">NamedTemporaryFile</code></a>, passing it the
+someone else may have beaten you to the punch.  <a class="reference internal" href="tempfile.html#py:function:tempfile.mktemp"><code class="xref py function docutils literal">mktemp()</code></a> usage can
+be replaced easily with <a class="reference internal" href="tempfile.html#py:function:tempfile.NamedTemporaryFile"><code class="xref py function docutils literal">NamedTemporaryFile()</code></a>, passing it the
 <code>delete=False</code> parameter:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">NamedTemporaryFile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">delete</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

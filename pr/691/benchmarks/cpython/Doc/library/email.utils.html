@@ -504,7 +504,7 @@ fails, in which case a 2-tuple of <code>('', '')</code> is returned.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:email.utils.formataddr"><code class="sig-name">formataddr(pair, charset='utf-8')</code></dt>
-  <dd><p>The inverse of <a href="#" class="broken-link"><code class="xref py method docutils literal">parseaddr</code></a>, this takes a 2-tuple of the form <code>(realname,
+  <dd><p>The inverse of <a href="#" class="broken-link"><code class="xref py method docutils literal">parseaddr()</code></a>, this takes a 2-tuple of the form <code>(realname,
 email_address)</code> and returns the string value suitable for a :mailheader:`To` or
 :mailheader:`Cc` header.  If the first element of <em>pair</em> is false, then the
 second element is returned unmodified.</p>
@@ -542,19 +542,19 @@ characters.  Can be an instance of <a class="reference internal" href="stdtypes.
 <dl class="py function">
   <dt id="py:function:email.utils.parsedate"><code class="sig-name">parsedate(date)</code></dt>
   <dd><p>Attempts to parse a date according to the rules in <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2822.html"><strong>RFC 2822</strong></a>. however, some
-mailers don’t follow that format as specified, so <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate</code></a> tries to
+mailers don’t follow that format as specified, so <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate()</code></a> tries to
 guess correctly in such cases.  <em>date</em> is a string containing an <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2822.html"><strong>RFC 2822</strong></a>
 date, such as  <code>"Mon, 20 Nov 1995 19:12:08 -0500"</code>.  If it succeeds in parsing
-the date, <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate</code></a> returns a 9-tuple that can be passed directly to
-<a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">time.mktime</code></a>; otherwise <code>None</code> will be returned.  Note that indexes 6,
+the date, <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate()</code></a> returns a 9-tuple that can be passed directly to
+<a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">time.mktime()</code></a>; otherwise <code>None</code> will be returned.  Note that indexes 6,
 7, and 8 of the result tuple are not usable.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:email.utils.parsedate_tz"><code class="sig-name">parsedate_tz(date)</code></dt>
-  <dd><p>Performs the same function as <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate</code></a>, but returns either <code>None</code> or
+  <dd><p>Performs the same function as <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate()</code></a>, but returns either <code>None</code> or
 a 10-tuple; the first 9 elements make up a tuple that can be passed directly to
-<a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">time.mktime</code></a>, and the tenth is the offset of the date’s timezone from UTC
+<a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">time.mktime()</code></a>, and the tenth is the offset of the date’s timezone from UTC
 (which is the official term for Greenwich Mean Time) [#]_.  If the input string
 has no timezone, the last element of the tuple returned is <code>0</code>, which represents
 UTC. Note that indexes 6, 7, and 8 of the result tuple are not usable.</p>
@@ -562,8 +562,8 @@ UTC. Note that indexes 6, 7, and 8 of the result tuple are not usable.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:email.utils.parsedate_to_datetime"><code class="sig-name">parsedate_to_datetime(date)</code></dt>
-  <dd><p>The inverse of <a class="reference internal" href="email.utils.html#py:function:email.utils.format_datetime"><code class="xref py function docutils literal">format_datetime</code></a>.  Performs the same function as
-<a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate</code></a>, but on success returns a <a href="#" class="broken-link"><code class="xref py module docutils literal">datetime</code></a>;
+  <dd><p>The inverse of <a class="reference internal" href="email.utils.html#py:function:email.utils.format_datetime"><code class="xref py function docutils literal">format_datetime()</code></a>.  Performs the same function as
+<a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate"><code class="xref py function docutils literal">parsedate()</code></a>, but on success returns a <a href="#" class="broken-link"><code class="xref py module docutils literal">datetime</code></a>;
 otherwise <code>ValueError</code> is raised if <em>date</em> contains an invalid value such
 as an hour greater than 23 or a timezone offset not between -24 and 24 hours.
 If the input date has a timezone of <code>-0000</code>, the <code>datetime</code> will be a naive
@@ -579,7 +579,7 @@ corresponding a <a class="reference internal" href="datetime.html#py:class:datet
 </dl>
 <dl class="py function">
   <dt id="py:function:email.utils.mktime_tz"><code class="sig-name">mktime_tz(tuple)</code></dt>
-  <dd><p>Turn a 10-tuple as returned by <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate_tz"><code class="xref py function docutils literal">parsedate_tz</code></a> into a UTC
+  <dd><p>Turn a 10-tuple as returned by <a class="reference internal" href="email.utils.html#py:function:email.utils.parsedate_tz"><code class="xref py function docutils literal">parsedate_tz()</code></a> into a UTC
 timestamp (seconds since the Epoch).  If the timezone item in the
 tuple is <code>None</code>, assume local time.</p>
 </dd>
@@ -590,7 +590,7 @@ tuple is <code>None</code>, assume local time.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Fri</span></span>, 09 <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Nov</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2001</span> <span class="hl-constant hl-numeric hl-integer hl-octal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0</span>1</span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span>08<span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">47</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-octal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0</span>000</span></span></pre></div>
 <p>Optional <em>timeval</em> if given is a floating-point time value as accepted by
-<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">time.gmtime</code></a> and <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">time.localtime</code></a>, otherwise the current time is
+<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">time.gmtime()</code></a> and <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">time.localtime()</code></a>, otherwise the current time is
 used.</p>
 <p>Optional <em>localtime</em> is a flag that when <code>True</code>, interprets <em>timeval</em>, and
 returns a date relative to the local timezone instead of UTC, properly taking
@@ -635,12 +635,12 @@ is not, the string is encoded using the empty string for <em>language</em>.</p>
   <dd><p>When a header parameter is encoded in <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2231.html"><strong>RFC 2231</strong></a> format,
 <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_param"><code class="xref py method docutils literal">Message.get_param</code></a> may return a
 3-tuple containing the character set,
-language, and value.  <a class="reference internal" href="email.utils.html#py:function:email.utils.collapse_rfc2231_value"><code class="xref py function docutils literal">collapse_rfc2231_value</code></a> turns this into a unicode
+language, and value.  <a class="reference internal" href="email.utils.html#py:function:email.utils.collapse_rfc2231_value"><code class="xref py function docutils literal">collapse_rfc2231_value()</code></a> turns this into a unicode
 string.  Optional <em>errors</em> is passed to the <em>errors</em> argument of <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>’s
-<a href="#" class="broken-link"><code class="xref py function docutils literal">encode</code></a> method; it defaults to <code>'replace'</code>.  Optional
+<a href="#" class="broken-link"><code class="xref py function docutils literal">encode()</code></a> method; it defaults to <code>'replace'</code>.  Optional
 <em>fallback_charset</em> specifies the character set to use if the one in the
 <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2231.html"><strong>RFC 2231</strong></a> header is not known by Python; it defaults to <code>'us-ascii'</code>.</p>
-<p>For convenience, if the <em>value</em> passed to <a class="reference internal" href="email.utils.html#py:function:email.utils.collapse_rfc2231_value"><code class="xref py function docutils literal">collapse_rfc2231_value</code></a> is not
+<p>For convenience, if the <em>value</em> passed to <a class="reference internal" href="email.utils.html#py:function:email.utils.collapse_rfc2231_value"><code class="xref py function docutils literal">collapse_rfc2231_value()</code></a> is not
 a tuple, it should be a string and it is returned unquoted.</p>
 </dd>
 </dl>

@@ -427,7 +427,7 @@ returns the value of the first one which is set to a non-empty string.  If
 none are set, the login name from the password database is returned on
 systems which support the <a class="reference internal" href="pwd.html#py:module:pwd" title="pwd: The password database (getpwnam() and friends). (Unix)"><code class="xref py module docutils literal">pwd</code></a> module, otherwise, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>
 is raised.</p>
-<p>In general, this function should be preferred over <a class="reference internal" href="os.html#py:function:os.getlogin"><code class="xref py function docutils literal">os.getlogin</code></a>.</p>
+<p>In general, this function should be preferred over <a class="reference internal" href="os.html#py:function:os.getlogin"><code class="xref py function docutils literal">os.getlogin()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
 <p>Previously, various exceptions beyond just <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> were raised.</p>

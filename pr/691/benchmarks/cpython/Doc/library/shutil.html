@@ -114,7 +114,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="stat.html">stat — Interpreting stat results</a>
+            <a href="stat.html">stat — Interpreting stat() results</a>
             
           </li>
         
@@ -399,8 +399,8 @@ copying and removal. For operations on individual files, see also the
 <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
-<p>Even the higher-level file copying functions (<a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">shutil.copy</code></a>,
-<a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">shutil.copy2</code></a>) cannot copy all file metadata.</p>
+<p>Even the higher-level file copying functions (<a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">shutil.copy()</code></a>,
+<a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">shutil.copy2()</code></a>) cannot copy all file metadata.</p>
 <p>On POSIX platforms, this means that file owner and group are lost as well
 as ACLs.  On Mac OS, the resource fork and other metadata are not used.
 This means that resources will be lost and file type and creator codes will
@@ -418,12 +418,12 @@ chunks; by default the data is read in chunks to avoid uncontrolled memory
 consumption. Note that if the current file position of the <em>fsrc</em> object is not
 0, only the contents from the current file position to the end of the file will
 be copied.</p>
-<p><a class="reference internal" href="shutil.html#py:function:shutil.copyfileobj"><code class="xref py function docutils literal">copyfileobj</code></a> will <em>not</em> guarantee that the destination stream has
+<p><a class="reference internal" href="shutil.html#py:function:shutil.copyfileobj"><code class="xref py function docutils literal">copyfileobj()</code></a> will <em>not</em> guarantee that the destination stream has
 been flushed on completion of the copy. If you want to read from the
 destination at the completion of the copy operation (for example, reading
 the contents of a temporary file that has been copied from a HTTP stream),
-you must ensure that you have called <a href="#" class="broken-link"><code class="xref py function docutils literal">flush</code></a> or
-<a href="#" class="broken-link"><code class="xref py function docutils literal">close</code></a> on the file-like object before attempting to read
+you must ensure that you have called <a href="#" class="broken-link"><code class="xref py function docutils literal">flush()</code></a> or
+<a href="#" class="broken-link"><code class="xref py function docutils literal">close()</code></a> on the file-like object before attempting to read
 the destination file.</p>
 </dd>
 </dl>
@@ -432,7 +432,7 @@ the destination file.</p>
   <dd><p>Copy the contents (no metadata) of the file named <em>src</em> to a file named
 <em>dst</em> and return <em>dst</em> in the most efficient way possible.
 <em>src</em> and <em>dst</em> are <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like objects</span></a> or path names given as strings.</p>
-<p><em>dst</em> must be the complete target file name; look at <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a>
+<p><em>dst</em> must be the complete target file name; look at <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy()</code></a>
 for a copy that accepts a target directory path.  If <em>src</em> and <em>dst</em>
 specify the same file, <a class="reference internal" href="shutil.html#py:exception:shutil.SameFileError"><code class="xref py exception docutils literal">SameFileError</code></a> is raised.</p>
 <p>The destination location must be writable; otherwise, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>
@@ -467,7 +467,7 @@ copy the file more efficiently. See
 </dl>
 <dl class="py exception">
   <dt id="py:exception:shutil.SpecialFileError"><em class="property">exception</em> <code class="sig-name">SpecialFileError</code></dt>
-  <dd><p>This exception is raised when <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile</code></a> or <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a> attempt
+  <dd><p>This exception is raised when <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile()</code></a> or <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a> attempt
 to copy a named pipe.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 2.7:</span></p>
@@ -476,7 +476,7 @@ to copy a named pipe.</p>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:shutil.SameFileError"><em class="property">exception</em> <code class="sig-name">SameFileError</code></dt>
-  <dd><p>This exception is raised if source and destination in <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile</code></a>
+  <dd><p>This exception is raised if source and destination in <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile()</code></a>
 are the same file.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -489,10 +489,10 @@ are the same file.</p>
 group are unaffected.  <em>src</em> and <em>dst</em> are <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like objects</span></a> or path names
 given as strings.
 If <em>follow_symlinks</em> is false, and both <em>src</em> and <em>dst</em> are symbolic links,
-<a class="reference internal" href="shutil.html#py:function:shutil.copymode"><code class="xref py function docutils literal">copymode</code></a> will attempt to modify the mode of <em>dst</em> itself (rather
+<a class="reference internal" href="shutil.html#py:function:shutil.copymode"><code class="xref py function docutils literal">copymode()</code></a> will attempt to modify the mode of <em>dst</em> itself (rather
 than the file it points to).  This functionality is not available on every
-platform; please see <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> for more information.  If
-<a class="reference internal" href="shutil.html#py:function:shutil.copymode"><code class="xref py function docutils literal">copymode</code></a> cannot modify symbolic links on the local platform, and it
+platform; please see <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> for more information.  If
+<a class="reference internal" href="shutil.html#py:function:shutil.copymode"><code class="xref py function docutils literal">copymode()</code></a> cannot modify symbolic links on the local platform, and it
 is asked to do so, it will do nothing and return.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -507,12 +507,12 @@ is asked to do so, it will do nothing and return.</p>
 <dl class="py function">
   <dt id="py:function:shutil.copystat"><code class="sig-name">copystat(src, dst, *, follow_symlinks=True)</code></dt>
   <dd><p>Copy the permission bits, last access time, last modification time, and
-flags from <em>src</em> to <em>dst</em>.  On Linux, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> also copies the
+flags from <em>src</em> to <em>dst</em>.  On Linux, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> also copies the
 “extended attributes” where possible.  The file contents, owner, and
 group are unaffected.  <em>src</em> and <em>dst</em> are <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like objects</span></a> or path
 names given as strings.</p>
 <p>If <em>follow_symlinks</em> is false, and <em>src</em> and <em>dst</em> both
-refer to symbolic links, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> will operate on
+refer to symbolic links, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> will operate on
 the symbolic links themselves rather than the files the
 symbolic links refer to—reading the information from the
 <em>src</em> symbolic link, and writing the information to the
@@ -524,23 +524,23 @@ modify symbolic links.  Python itself can tell you what
 functionality is locally available.</p>
 <ul>
 <li><p>If <code>os.chmod in os.supports_follow_symlinks</code> is
-<code>True</code>, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> can modify the permission
+<code>True</code>, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> can modify the permission
 bits of a symbolic link.</p>
 </li>
 <li><p>If <code>os.utime in os.supports_follow_symlinks</code> is
-<code>True</code>, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> can modify the last access
+<code>True</code>, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> can modify the last access
 and modification times of a symbolic link.</p>
 </li>
 <li><p>If <code>os.chflags in os.supports_follow_symlinks</code> is
-<code>True</code>, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> can modify the flags of
+<code>True</code>, <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> can modify the flags of
 a symbolic link.  (<code>os.chflags</code> is not available on
 all platforms.)</p>
 </li>
 </ul>
 <p>On platforms where some or all of this functionality
 is unavailable, when asked to modify a symbolic link,
-<a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> will copy everything it can.
-<a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> never returns failure.</p>
+<a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> will copy everything it can.
+<a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> never returns failure.</p>
 <p>Please see <a class="reference internal" href="os.html#py:data:os.supports_follow_symlinks"><code class="xref py data docutils literal">os.supports_follow_symlinks</code></a>
 for more information.</p>
 </div>
@@ -565,11 +565,11 @@ it will be replaced. Returns the path to the newly created file.</p>
 <em>dst</em> will be created as a symbolic link.  If <em>follow_symlinks</em>
 is true and <em>src</em> is a symbolic link, <em>dst</em> will be a copy of
 the file <em>src</em> refers to.</p>
-<p><a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a> copies the file data and the file’s permission
-mode (see <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>).  Other metadata, like the
+<p><a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy()</code></a> copies the file data and the file’s permission
+mode (see <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod()</code></a>).  Other metadata, like the
 file’s creation and modification times, is not preserved.
 To preserve all file metadata from the original, use
-<a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> instead.</p>
+<a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a> instead.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: shutil.copyfile src,dst shutil.copy</pre>
@@ -593,18 +593,18 @@ copy the file more efficiently. See
 </dl>
 <dl class="py function">
   <dt id="py:function:shutil.copy2"><code class="sig-name">copy2(src, dst, *, follow_symlinks=True)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a> except that <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a>
+  <dd><p>Identical to <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy()</code></a> except that <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a>
 also attempts to preserve file metadata.</p>
 <p>When <em>follow_symlinks</em> is false, and <em>src</em> is a symbolic
-link, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> attempts to copy all metadata from the
+link, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a> attempts to copy all metadata from the
 <em>src</em> symbolic link to the newly created <em>dst</em> symbolic link.
 However, this functionality is not available on all platforms.
 On platforms where some or all of this functionality is
-unavailable, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> will preserve all the metadata
-it can; <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> never raises an exception because it
+unavailable, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a> will preserve all the metadata
+it can; <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a> never raises an exception because it
 cannot preserve file metadata.</p>
-<p><a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> uses <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> to copy the file metadata.
-Please see <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> for more information
+<p><a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a> uses <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> to copy the file metadata.
+Please see <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> for more information
 about platform support for modifying symbolic link metadata.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -631,7 +631,7 @@ copy the file more efficiently. See
 <dl class="py function">
   <dt id="py:function:shutil.ignore_patterns"><code class="sig-name">ignore_patterns(*patterns)</code></dt>
   <dd><p>This factory function creates a function that can be used as a callable for
-<a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a>'s <em>ignore</em> argument, ignoring files and directories that
+<a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a>'s <em>ignore</em> argument, ignoring files and directories that
 match one of the glob-style <em>patterns</em> provided.  See the example below.</p>
 </dd>
 </dl>
@@ -640,8 +640,8 @@ match one of the glob-style <em>patterns</em> provided.  See the example below.<
   <dd><p>Recursively copy an entire directory tree rooted at <em>src</em> to a directory
 named <em>dst</em> and return the destination directory.  All intermediate
 directories needed to contain <em>dst</em> will also be created by default.</p>
-<p>Permissions and times of directories are copied with <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a>,
-individual files are copied using <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a>.</p>
+<p>Permissions and times of directories are copied with <a class="reference internal" href="shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a>,
+individual files are copied using <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a>.</p>
 <p>If <em>symlinks</em> is true, symbolic links in the source tree are represented as
 symbolic links in the new tree and the metadata of the original links will
 be copied as far as the platform allows; if false or omitted, the contents
@@ -651,21 +651,21 @@ exist, an exception will be added in the list of errors raised in
 an <a class="reference internal" href="shutil.html#py:exception:shutil.Error"><code class="xref py exception docutils literal">Error</code></a> exception at the end of the copy process.
 You can set the optional <em>ignore_dangling_symlinks</em> flag to true if you
 want to silence this exception. Notice that this option has no effect
-on platforms that don’t support <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink</code></a>.</p>
+on platforms that don’t support <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink()</code></a>.</p>
 <p>If <em>ignore</em> is given, it must be a callable that will receive as its
-arguments the directory being visited by <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a>, and a list of its
-contents, as returned by <a class="reference internal" href="os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir</code></a>.  Since <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a> is
+arguments the directory being visited by <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a>, and a list of its
+contents, as returned by <a class="reference internal" href="os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir()</code></a>.  Since <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a> is
 called recursively, the <em>ignore</em> callable will be called once for each
 directory that is copied.  The callable must return a sequence of directory
 and file names relative to the current directory (i.e. a subset of the items
 in its second argument); these names will then be ignored in the copy
-process.  <a class="reference internal" href="shutil.html#py:function:shutil.ignore_patterns"><code class="xref py function docutils literal">ignore_patterns</code></a> can be used to create such a callable that
+process.  <a class="reference internal" href="shutil.html#py:function:shutil.ignore_patterns"><code class="xref py function docutils literal">ignore_patterns()</code></a> can be used to create such a callable that
 ignores names based on glob-style patterns.</p>
 <p>If exception(s) occur, an <a class="reference internal" href="shutil.html#py:exception:shutil.Error"><code class="xref py exception docutils literal">Error</code></a> is raised with a list of reasons.</p>
 <p>If <em>copy_function</em> is given, it must be a callable that will be used to copy
 each file. It will be called with the source path and the destination path
-as arguments. By default, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> is used, but any function
-that supports the same signature (like <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a>) can be used.</p>
+as arguments. By default, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a> is used, but any function
+that supports the same signature (like <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy()</code></a>) can be used.</p>
 <p>If <em>dirs_exist_ok</em> is false (the default) and <em>dst</em> already exists, a
 <a class="reference internal" href="exceptions.html#py:exception:FileExistsError"><code class="xref py exception docutils literal">FileExistsError</code></a> is raised. If <em>dirs_exist_ok</em> is true, the copying
 operation will continue if it encounters existing directories, and files
@@ -711,8 +711,8 @@ are omitted, exceptions are propagated to the caller.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>On platforms that support the necessary fd-based functions a symlink
-attack resistant version of <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree</code></a> is used by default.  On other
-platforms, the <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree</code></a> implementation is susceptible to a symlink
+attack resistant version of <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree()</code></a> is used by default.  On other
+platforms, the <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree()</code></a> implementation is susceptible to a symlink
 attack: given proper timing and circumstances, attackers can manipulate
 symlinks on the filesystem to delete files they wouldn’t be able to access
 otherwise.  Applications can use the <a href="#" class="broken-link"><code class="xref py data docutils literal">rmtree.avoids_symlink_attacks</code></a>
@@ -726,7 +726,7 @@ it depends on the platform and implementation.  The second parameter,
 <em>excinfo</em>, is the exception that was raised. Exceptions raised by <em>onexc</em>
 will not be caught.</p>
 <p>The deprecated <em>onerror</em> is similar to <em>onexc</em>, except that the third
-parameter it receives is the tuple returned from <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a>.</p>
+parameter it receives is the tuple returned from <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <p><a href="shutil.html#shutil-rmtree-example">rmtree example</a> for an example of handling the removal
@@ -756,7 +756,7 @@ before removing the junction.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p><code class="xref py function docutils literal">rmtree</code> now ignores <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> exceptions for all
+<p><code class="xref py function docutils literal">rmtree()</code> now ignores <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> exceptions for all
 but the top-level path.
 Exceptions other than <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> and subclasses of <code class="xref py exception docutils literal">OSError</code>
 are now always propagated to the caller.</p>
@@ -764,7 +764,7 @@ are now always propagated to the caller.</p>
 <dl class="py attribute">
   <dt id="py:attribute:shutil.rmtree.avoids_symlink_attacks"><code class="sig-name">rmtree.avoids_symlink_attacks</code></dt>
   <dd><p>Indicates whether the current platform and implementation provides a
-symlink attack resistant version of <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree</code></a>.  Currently this is
+symlink attack resistant version of <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree()</code></a>.  Currently this is
 only true for platforms supporting fd-based directory access functions.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -781,16 +781,16 @@ the destination.</p>
 is moved inside that directory. The destination path in that directory must
 not already exist.</p>
 <p>If <em>dst</em> already exists but is not a directory, it may be overwritten
-depending on <a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename</code></a> semantics.</p>
-<p>If the destination is on the current filesystem, then <a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename</code></a> is
+depending on <a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename()</code></a> semantics.</p>
+<p>If the destination is on the current filesystem, then <a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename()</code></a> is
 used. Otherwise, <em>src</em> is copied to the destination using <em>copy_function</em>
 and then removed.  In case of symlinks, a new symlink pointing to the target
 of <em>src</em> will be created as the destination and <em>src</em> will be removed.</p>
 <p>If <em>copy_function</em> is given, it must be a callable that takes two arguments,
 <em>src</em> and the destination, and will be used to copy <em>src</em> to the destination
-if <a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename</code></a> cannot be used.  If the source is a directory,
-<a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a> is called, passing it the <em>copy_function</em>. The
-default <em>copy_function</em> is <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a>.  Using <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a> as the
+if <a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename()</code></a> cannot be used.  If the source is a directory,
+<a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a> is called, passing it the <em>copy_function</em>. The
+default <em>copy_function</em> is <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a>.  Using <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy()</code></a> as the
 <em>copy_function</em> allows the move to succeed when it is not possible to also
 copy the metadata, at the expense of not copying any of the metadata.</p>
 <div class="directive-error">
@@ -849,7 +849,7 @@ retrieve disk usage information from non-mounted filesystems.</p>
   <dd><p>Change owner <em>user</em> and/or <em>group</em> of the given <em>path</em>.</p>
 <p><em>user</em> can be a system user name or a uid; the same applies to <em>group</em>. At
 least one argument is required.</p>
-<p>See also <a class="reference internal" href="os.html#py:function:os.chown"><code class="xref py function docutils literal">os.chown</code></a>, the underlying function.</p>
+<p>See also <a class="reference internal" href="os.html#py:function:os.chown"><code class="xref py function docutils literal">os.chown()</code></a>, the underlying function.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: shutil.chown path,user,group shutil.chown</pre>
@@ -871,13 +871,13 @@ least one argument is required.</p>
   <dt id="py:function:shutil.which"><code class="sig-name">which(cmd, mode=os.F_OK | os.X_OK, path=None)</code></dt>
   <dd><p>Return the path to an executable which would be run if the given <em>cmd</em> was
 called.  If no <em>cmd</em> would be called, return <code>None</code>.</p>
-<p><em>mode</em> is a permission mask passed to <a class="reference internal" href="os.html#py:function:os.access"><code class="xref py function docutils literal">os.access</code></a>, by default
+<p><em>mode</em> is a permission mask passed to <a class="reference internal" href="os.html#py:function:os.access"><code class="xref py function docutils literal">os.access()</code></a>, by default
 determining if the file exists and is executable.</p>
 <p><em>path</em> is a “<code>PATH</code> string” specifying the directories to look in,
 delimited by <a class="reference internal" href="os.html#py:data:os.pathsep"><code class="xref py data docutils literal">os.pathsep</code></a>. When no <em>path</em> is specified, the
 :envvar:`PATH` environment variable is read from <a class="reference internal" href="os.html#py:data:os.environ"><code class="xref py data docutils literal">os.environ</code></a>,
 falling back to <a class="reference internal" href="os.html#py:data:os.defpath"><code class="xref py data docutils literal">os.defpath</code></a> if it is not set.</p>
-<p>If <em>cmd</em> contains a directory component, <code class="xref py function docutils literal">which</code> only checks the
+<p>If <em>cmd</em> contains a directory component, <code class="xref py function docutils literal">which()</code> only checks the
 specified path directly and does not search the directories listed in
 <em>path</em> or in the system’s :envvar:`PATH` environment variable.</p>
 <p>On Windows, the current directory is prepended to the <em>path</em> if <em>mode</em> does
@@ -888,7 +888,7 @@ consulting the current working directory for executables: set the environment
 variable <code>NoDefaultCurrentDirectoryInExePath</code>.</p>
 <p>Also on Windows, the :envvar:`PATHEXT` environment variable is used to
 resolve commands that may not already include an extension. For example,
-if you call <code>shutil.which("python")</code>, <a class="reference internal" href="shutil.html#py:function:shutil.which"><code class="xref py function docutils literal">which</code></a> will search <code>PATHEXT</code>
+if you call <code>shutil.which("python")</code>, <a class="reference internal" href="shutil.html#py:function:shutil.which"><code class="xref py function docutils literal">which()</code></a> will search <code>PATHEXT</code>
 to know that it should look for <code>python.exe</code> within the <em>path</em>
 directories. For example, on Windows:</p>
 <div class="highlight hl-code"><pre>
@@ -922,43 +922,43 @@ have no extension can now be found.</p>
 <dl class="py exception">
   <dt id="py:exception:shutil.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>This exception collects exceptions that are raised during a multi-file
-operation. For <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a>, the exception argument is a list of 3-tuples
+operation. For <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a>, the exception argument is a list of 3-tuples
 (<em>srcname</em>, <em>dstname</em>, <em>exception</em>).</p>
 </dd>
 </dl>
 <a id="shutil-platform-dependent-efficient-copy-operations"></a>
 <h3 id="platform-dependent-efficient-copy-operations">Platform-dependent efficient copy operations</h3>
 <p>Starting from Python 3.8, all functions involving a file copy
-(<a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile</code></a>, <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a>, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a>,
-<a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a>, and <a class="reference internal" href="shutil.html#py:function:shutil.move"><code class="xref py function docutils literal">move</code></a>) may use
+(<a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile()</code></a>, <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy()</code></a>, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a>,
+<a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree()</code></a>, and <a class="reference internal" href="shutil.html#py:function:shutil.move"><code class="xref py function docutils literal">move()</code></a>) may use
 platform-specific “fast-copy” syscalls in order to copy the file more
 efficiently (see 33671).
 “fast-copy” means that the copying operation occurs within the kernel, avoiding
 the use of userspace buffers in Python as in “<code>outfd.write(infd.read())</code>”.</p>
 <p>On macOS <a href="http://www.manpagez.com/man/3/copyfile/">fcopyfile</a> is used to copy the file content (not metadata).</p>
-<p>On Linux <a class="reference internal" href="os.html#py:function:os.copy_file_range"><code class="xref py function docutils literal">os.copy_file_range</code></a> or <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile</code></a> is used.</p>
-<p>On Solaris <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile</code></a> is used.</p>
-<p>On Windows <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">shutil.copyfile</code></a> uses a bigger default buffer size (1 MiB
-instead of 64 KiB) and a <a href="#" class="broken-link"><code class="xref py function docutils literal">memoryview</code></a>-based variant of
-<a class="reference internal" href="shutil.html#py:function:shutil.copyfileobj"><code class="xref py function docutils literal">shutil.copyfileobj</code></a> is used.</p>
+<p>On Linux <a class="reference internal" href="os.html#py:function:os.copy_file_range"><code class="xref py function docutils literal">os.copy_file_range()</code></a> or <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile()</code></a> is used.</p>
+<p>On Solaris <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile()</code></a> is used.</p>
+<p>On Windows <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">shutil.copyfile()</code></a> uses a bigger default buffer size (1 MiB
+instead of 64 KiB) and a <a href="#" class="broken-link"><code class="xref py function docutils literal">memoryview()</code></a>-based variant of
+<a class="reference internal" href="shutil.html#py:function:shutil.copyfileobj"><code class="xref py function docutils literal">shutil.copyfileobj()</code></a> is used.</p>
 <p>If the fast-copy operation fails and no data was written in the destination
 file then shutil will silently fallback on using less efficient
-<a class="reference internal" href="shutil.html#py:function:shutil.copyfileobj"><code class="xref py function docutils literal">copyfileobj</code></a> function internally.</p>
+<a class="reference internal" href="shutil.html#py:function:shutil.copyfileobj"><code class="xref py function docutils literal">copyfileobj()</code></a> function internally.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Solaris now uses <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile</code></a>.</p>
+<p>Solaris now uses <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile()</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>Copy-on-write or server-side copy may be used internally via
-<a class="reference internal" href="os.html#py:function:os.copy_file_range"><code class="xref py function docutils literal">os.copy_file_range</code></a> on supported Linux filesystems.</p>
+<a class="reference internal" href="os.html#py:function:os.copy_file_range"><code class="xref py function docutils literal">os.copy_file_range()</code></a> on supported Linux filesystems.</p>
 </div>
 <a id="shutil-copytree-example"></a>
 <h3 id="copytree-example">copytree example</h3>
-<p>An example that uses the <a class="reference internal" href="shutil.html#py:function:shutil.ignore_patterns"><code class="xref py function docutils literal">ignore_patterns</code></a> helper:</p>
+<p>An example that uses the <a class="reference internal" href="shutil.html#py:function:shutil.ignore_patterns"><code class="xref py function docutils literal">ignore_patterns()</code></a> helper:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">shutil</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">copytree</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">ignore_patterns</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -972,8 +972,7 @@ name starts with <code>tmp</code>.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">_logpath</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">path</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">names</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">info</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Working in <span class="hl-constant hl-other hl-placeholder hl-python">%s</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> nothing will be ignored
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> nothing will be ignored</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">copytree</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">source</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">destination</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">ignore</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">_logpath</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <a id="shutil-rmtree-example"></a>
@@ -1035,7 +1034,7 @@ uses the current owner and group.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function is not thread-safe when custom archivers registered
-with <a class="reference internal" href="shutil.html#py:function:shutil.register_archive_format"><code class="xref py function docutils literal">register_archive_format</code></a> do not support the <em>root_dir</em>
+with <a class="reference internal" href="shutil.html#py:function:shutil.register_archive_format"><code class="xref py function docutils literal">register_archive_format()</code></a> do not support the <em>root_dir</em>
 argument.  In this case it
 temporarily changes the current working directory of the process
 to <em>root_dir</em> to perform archiving.</p>
@@ -1073,7 +1072,7 @@ module is available).</p>
 </li>
 </ul>
 <p>You can register new formats or provide your own archiver for any existing
-formats, by using <a class="reference internal" href="shutil.html#py:function:shutil.register_archive_format"><code class="xref py function docutils literal">register_archive_format</code></a>.</p>
+formats, by using <a class="reference internal" href="shutil.html#py:function:shutil.register_archive_format"><code class="xref py function docutils literal">register_archive_format()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1083,15 +1082,15 @@ formats, by using <a class="reference internal" href="shutil.html#py:function:sh
 will receive the <em>base_name</em> of the file to create, followed by the
 <em>base_dir</em> (which defaults to <a class="reference internal" href="os.html#py:data:os.curdir"><code class="xref py data docutils literal">os.curdir</code></a>) to start archiving from.
 Further arguments are passed as keyword arguments: <em>owner</em>, <em>group</em>,
-<em>dry_run</em> and <em>logger</em> (as passed in <a class="reference internal" href="shutil.html#py:function:shutil.make_archive"><code class="xref py function docutils literal">make_archive</code></a>).</p>
+<em>dry_run</em> and <em>logger</em> (as passed in <a class="reference internal" href="shutil.html#py:function:shutil.make_archive"><code class="xref py function docutils literal">make_archive()</code></a>).</p>
 <p>If <em>function</em> has the custom attribute <code>function.supports_root_dir</code> set to <code>True</code>,
 the <em>root_dir</em> argument is passed as a keyword argument.
 Otherwise the current working directory of the process is temporarily
 changed to <em>root_dir</em> before calling <em>function</em>.
-In this case <a class="reference internal" href="shutil.html#py:function:shutil.make_archive"><code class="xref py function docutils literal">make_archive</code></a> is not thread-safe.</p>
+In this case <a class="reference internal" href="shutil.html#py:function:shutil.make_archive"><code class="xref py function docutils literal">make_archive()</code></a> is not thread-safe.</p>
 <p>If given, <em>extra_args</em> is a sequence of <code>(name, value)</code> pairs that will be
 used as extra keywords arguments when the archiver callable is used.</p>
-<p><em>description</em> is used by <a class="reference internal" href="shutil.html#py:function:shutil.get_archive_formats"><code class="xref py function docutils literal">get_archive_formats</code></a> which returns the
+<p><em>description</em> is used by <a class="reference internal" href="shutil.html#py:function:shutil.get_archive_formats"><code class="xref py function docutils literal">get_archive_formats()</code></a> which returns the
 list of archivers.  Defaults to an empty string.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
@@ -1111,7 +1110,7 @@ list of archivers.  Defaults to an empty string.</p>
 unpacked. If not provided, the current working directory is used.</p>
 <p><em>format</em> is the archive format: one of “zip”, “tar”, “gztar”, “bztar”,
 “xztar”, or “zstdtar”.  Or any other format registered with
-<a class="reference internal" href="shutil.html#py:function:shutil.register_unpack_format"><code class="xref py function docutils literal">register_unpack_format</code></a>.  If not provided, <a class="reference internal" href="shutil.html#py:function:shutil.unpack_archive"><code class="xref py function docutils literal">unpack_archive</code></a>
+<a class="reference internal" href="shutil.html#py:function:shutil.register_unpack_format"><code class="xref py function docutils literal">register_unpack_format()</code></a>.  If not provided, <a class="reference internal" href="shutil.html#py:function:shutil.unpack_archive"><code class="xref py function docutils literal">unpack_archive()</code></a>
 will use the archive file name extension and see if an unpacker was
 registered for that extension.  In case none is found,
 a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
@@ -1159,14 +1158,14 @@ callable will receive:</p>
 <li><p>the directory the archive must be extracted to, as a positional argument;</p>
 </li>
 <li><p>possibly a <em>filter</em> keyword argument, if it was given to
-<a class="reference internal" href="shutil.html#py:function:shutil.unpack_archive"><code class="xref py function docutils literal">unpack_archive</code></a>;</p>
+<a class="reference internal" href="shutil.html#py:function:shutil.unpack_archive"><code class="xref py function docutils literal">unpack_archive()</code></a>;</p>
 </li>
 <li><p>additional keyword arguments, specified by <em>extra_args</em> as a sequence
 of <code>(name, value)</code> tuples.</p>
 </li>
 </ul>
 <p><em>description</em> can be provided to describe the format, and will be returned
-by the <a class="reference internal" href="shutil.html#py:function:shutil.get_unpack_formats"><code class="xref py function docutils literal">get_unpack_formats</code></a> function.</p>
+by the <a class="reference internal" href="shutil.html#py:function:shutil.get_unpack_formats"><code class="xref py function docutils literal">get_unpack_formats()</code></a> function.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1197,7 +1196,7 @@ module is available).</p>
 </li>
 </ul>
 <p>You can register new formats or provide your own unpacker for any existing
-formats, by using <a class="reference internal" href="shutil.html#py:function:shutil.register_unpack_format"><code class="xref py function docutils literal">register_unpack_format</code></a>.</p>
+formats, by using <a class="reference internal" href="shutil.html#py:function:shutil.register_unpack_format"><code class="xref py function docutils literal">register_unpack_format()</code></a>.</p>
 </dd>
 </dl>
 <a id="shutil-archiving-example"></a>
@@ -1227,7 +1226,7 @@ drwx------ tarek/staff       0 2010-02-01 16:23:40 ./
 <a id="shutil-archiving-example-with-basedir"></a>
 <h3 id="archiving-example-with-base-dir">Archiving example with <em>base_dir</em></h3>
 <p>In this example, similar to the <a href="#shutil-archiving-example">one above</a>,
-we show how to use <a class="reference internal" href="shutil.html#py:function:shutil.make_archive"><code class="xref py function docutils literal">make_archive</code></a>, but this time with the usage of
+we show how to use <a class="reference internal" href="shutil.html#py:function:shutil.make_archive"><code class="xref py function docutils literal">make_archive()</code></a>, but this time with the usage of
 <em>base_dir</em>.  We now have the following directory structure:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
@@ -1268,7 +1267,7 @@ and <code>LINES</code> respectively, is checked. If the variable is defined and
 the value is a positive integer, it is used.</p>
 <p>When <code>COLUMNS</code> or <code>LINES</code> is not defined, which is the common case,
 the terminal connected to <a class="reference internal" href="sys.html#py:data:sys.__stdout__"><code class="xref py data docutils literal">sys.__stdout__</code></a> is queried
-by invoking <a class="reference internal" href="os.html#py:function:os.get_terminal_size"><code class="xref py function docutils literal">os.get_terminal_size</code></a>.</p>
+by invoking <a class="reference internal" href="os.html#py:function:os.get_terminal_size"><code class="xref py function docutils literal">os.get_terminal_size()</code></a>.</p>
 <p>If the terminal size cannot be successfully queried, either because
 the system doesn’t support querying, or because we are not
 connected to a terminal, the value given in <code>fallback</code> parameter
@@ -1282,7 +1281,7 @@ size used by many terminal emulators.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p>The <code>fallback</code> values are also used if <a class="reference internal" href="os.html#py:function:os.get_terminal_size"><code class="xref py function docutils literal">os.get_terminal_size</code></a>
+<p>The <code>fallback</code> values are also used if <a class="reference internal" href="os.html#py:function:os.get_terminal_size"><code class="xref py function docutils literal">os.get_terminal_size()</code></a>
 returns zeroes.</p>
 </div>
 </dd>

@@ -447,7 +447,7 @@ on an existing application.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cProfile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">re.compile(&quot;foo|bar&quot;)<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>(Use <a class="reference internal" href="profile.html#py:module:profile" title="profile: Python source profiler."><code class="xref py module docutils literal">profile</code></a> instead of <a class="reference internal" href="profile.html#py:module:cProfile" title="cProfile"><code class="xref py module docutils literal">cProfile</code></a> if the latter is not available on
 your system.)</p>
-<p>The above action would run <a class="reference internal" href="re.html#py:function:re.compile"><code class="xref py function docutils literal">re.compile</code></a> and print profile results like
+<p>The above action would run <a class="reference internal" href="re.html#py:function:re.compile"><code class="xref py function docutils literal">re.compile()</code></a> and print profile results like
 the following:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python">      <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">214</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">function</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">calls</span></span></span> </span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">207</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">primitive</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">calls</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>002</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">seconds</span></span></span>
@@ -495,7 +495,7 @@ and the former is the total number of calls.  Note that when the function does
 not recurse, these two values are the same, and only the single figure is
 printed.</p>
 <p>Instead of printing the output at the end of the profile run, you can save the
-results to a file by specifying a filename to the <a href="#" class="broken-link"><code class="xref py function docutils literal">run</code></a> function:</p>
+results to a file by specifying a filename to the <a href="#" class="broken-link"><code class="xref py function docutils literal">run()</code></a> function:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cProfile</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span></span></span></span>
@@ -514,7 +514,7 @@ profile another script.  For example:</p>
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:cProfile.-s"><code class="sig-name">-s &lt;sort_order&gt;</code></dt>
-  <dd><p>Specifies one of the <a href="#" class="broken-link"><code class="xref py function docutils literal">sort_stats</code></a> sort values
+  <dd><p>Specifies one of the <a href="#" class="broken-link"><code class="xref py function docutils literal">sort_stats()</code></a> sort values
 to sort the output by.
 This only applies when <a class="reference internal" href="profile.html#std:cmdoption:cProfile.-o"><code class="xref std cmdoption docutils literal">-o</code></a> is not supplied.</p>
 </dd>
@@ -539,10 +539,10 @@ for manipulating and printing the data saved into a profile results file:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">pstats</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">SortKey</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pstats</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Stats</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">restats<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">strip_dirs</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sort_stats</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">print_stats</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The <a class="reference internal" href="profile.html#py:method:pstats.Stats.strip_dirs"><code class="xref py method docutils literal">strip_dirs</code></a> method removed the extraneous path from all
-the module names. The <a class="reference internal" href="profile.html#py:method:pstats.Stats.sort_stats"><code class="xref py method docutils literal">sort_stats</code></a> method sorted all the
+<p>The <a class="reference internal" href="profile.html#py:method:pstats.Stats.strip_dirs"><code class="xref py method docutils literal">strip_dirs()</code></a> method removed the extraneous path from all
+the module names. The <a class="reference internal" href="profile.html#py:method:pstats.Stats.sort_stats"><code class="xref py method docutils literal">sort_stats()</code></a> method sorted all the
 entries according to the standard module/line/name string that is printed. The
-<a class="reference internal" href="profile.html#py:method:pstats.Stats.print_stats"><code class="xref py method docutils literal">print_stats</code></a> method printed out all the statistics.  You
+<a class="reference internal" href="profile.html#py:method:pstats.Stats.print_stats"><code class="xref py method docutils literal">print_stats()</code></a> method printed out all the statistics.  You
 might try the following sort calls:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sort_stats</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SortKey</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">NAME</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -599,7 +599,7 @@ reading and examining profile dumps.  It has a simple line-oriented interface
 functions:</p>
 <dl class="py function">
   <dt id="py:function:profile.run"><code class="sig-name">run(command, filename=None, sort=-1)</code></dt>
-  <dd><p>This function takes a single argument that can be passed to the <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a>
+  <dd><p>This function takes a single argument that can be passed to the <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a>
 function, and an optional file name.  In all cases this routine executes:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">exec</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">command</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">__main__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__dict__</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">__main__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__dict__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -612,18 +612,18 @@ results are sorted.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:profile.runctx"><code class="sig-name">runctx(command, globals, locals, filename=None, sort=-1)</code></dt>
-  <dd><p>This function is similar to <a class="reference internal" href="profile.html#py:function:profile.run"><code class="xref py function docutils literal">run</code></a>, with added arguments to supply the
+  <dd><p>This function is similar to <a class="reference internal" href="profile.html#py:function:profile.run"><code class="xref py function docutils literal">run()</code></a>, with added arguments to supply the
 globals and locals mappings for the <em>command</em> string. This routine
 executes:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">exec</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">command</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">globals</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">locals</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>and gathers profiling statistics as in the <a class="reference internal" href="profile.html#py:function:profile.run"><code class="xref py function docutils literal">run</code></a> function above.</p>
+<p>and gathers profiling statistics as in the <a class="reference internal" href="profile.html#py:function:profile.run"><code class="xref py function docutils literal">run()</code></a> function above.</p>
 </dd>
 </dl>
 <dl class="py class">
   <dt id="py:class:profile.Profile"><em class="property">class</em> <code class="sig-name">Profile(timer=None, timeunit=0.0, subcalls=True, builtins=True)</code></dt>
   <dd><p>This class is normally only used if more precise control over profiling is
-needed than what the <a href="#" class="broken-link"><code class="xref py function docutils literal">cProfile.run</code></a> function provides.</p>
+needed than what the <a href="#" class="broken-link"><code class="xref py function docutils literal">cProfile.run()</code></a> function provides.</p>
 <p>A custom timer can be supplied for measuring how long code takes to run via
 the <em>timer</em> argument. This must be a function that returns a single number
 representing the current time. If the number is an integer, the <em>timeunit</em>
@@ -637,8 +637,7 @@ without writing the profile data to a file:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">pstats</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">SortKey</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cProfile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Profile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">enable</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ... do something ...
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ... do something ...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">disable</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">io</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">StringIO</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sortby</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SortKey</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">CUMULATIVE</span></span></span>
@@ -651,8 +650,7 @@ only in <a class="reference internal" href="profile.html#py:module:cProfile" tit
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cProfile</span></span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cProfile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Profile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">pr</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ... do something ...
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ... do something ...</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">print_stats</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="versionchanged">
@@ -684,7 +682,7 @@ statistics. It accepts a single key or a tuple of keys to enable
 multi-level sorting, as in <a href="#" class="broken-link"><code class="xref py function docutils literal">Stats.sort_stats</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
-<p><a class="reference internal" href="profile.html#py:method:profile.Profile.print_stats"><code class="xref py method docutils literal">print_stats</code></a> now accepts a tuple of keys.</p>
+<p><a class="reference internal" href="profile.html#py:method:profile.Profile.print_stats"><code class="xref py method docutils literal">print_stats()</code></a> now accepts a tuple of keys.</p>
 </div>
 </dd>
 </dl>
@@ -695,12 +693,12 @@ multi-level sorting, as in <a href="#" class="broken-link"><code class="xref py 
 </dl>
 <dl class="py method">
   <dt id="py:method:profile.Profile.run"><code class="sig-name">run(cmd)</code></dt>
-  <dd><p>Profile the cmd via <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a>.</p>
+  <dd><p>Profile the cmd via <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:profile.Profile.runctx"><code class="sig-name">runctx(cmd, globals, locals)</code></dt>
-  <dd><p>Profile the cmd via <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> with the specified global and
+  <dd><p>Profile the cmd via <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> with the specified global and
 local environment.</p>
 </dd>
 </dl>
@@ -712,7 +710,7 @@ local environment.</p>
 </dd>
 </dl>
 <p>Note that profiling will only work if the called command/function actually
-returns.  If the interpreter is terminated (e.g. via a <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a> call
+returns.  If the interpreter is terminated (e.g. via a <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a> call
 during the called command/function execution) no profiling results will be
 printed.</p>
 <a id="profile-stats"></a>
@@ -735,7 +733,7 @@ profilers, or the same profiler run on a different operating system.  If
 several files are provided, all the statistics for identical functions will
 be coalesced, so that an overall view of several processes can be considered
 in a single report.  If additional files need to be combined with data in an
-existing <a class="reference internal" href="profile.html#py:class:pstats.Stats"><code class="xref py class docutils literal">Stats</code></a> object, the <a class="reference internal" href="profile.html#py:method:pstats.Stats.add"><code class="xref py method docutils literal">add</code></a> method
+existing <a class="reference internal" href="profile.html#py:class:pstats.Stats"><code class="xref py class docutils literal">Stats</code></a> object, the <a class="reference internal" href="profile.html#py:method:pstats.Stats.add"><code class="xref py method docutils literal">add()</code></a> method
 can be used.</p>
 <p>Instead of reading the profile data from a file, a <a href="#" class="broken-link"><code class="xref py class docutils literal">cProfile.Profile</code></a>
 or <a class="reference internal" href="profile.html#py:class:profile.Profile"><code class="xref py class docutils literal">profile.Profile</code></a> object can be used as the profile data source.</p>
@@ -748,7 +746,7 @@ the printout to fit within (close to) 80 columns.  This method modifies
 the object, and the stripped information is lost.  After performing a
 strip operation, the object is considered to have its entries in a
 “random” order, as it was just after object initialization and loading.
-If <a class="reference internal" href="profile.html#py:method:pstats.Stats.strip_dirs"><code class="xref py method docutils literal">strip_dirs</code></a> causes two function names to be
+If <a class="reference internal" href="profile.html#py:method:pstats.Stats.strip_dirs"><code class="xref py method docutils literal">strip_dirs()</code></a> causes two function names to be
 indistinguishable (they are on the same line of the same filename, and
 have the same function name), then the statistics for these two entries
 are accumulated into a single entry.</p>
@@ -758,8 +756,8 @@ are accumulated into a single entry.</p>
   <dt id="py:method:pstats.Stats.add"><code class="sig-name">add(*filenames)</code></dt>
   <dd><p>This method of the <a class="reference internal" href="profile.html#py:class:pstats.Stats"><code class="xref py class docutils literal">Stats</code></a> class accumulates additional profiling
 information into the current profiling object.  Its arguments should refer
-to filenames created by the corresponding version of <a class="reference internal" href="profile.html#py:function:profile.run"><code class="xref py function docutils literal">profile.run</code></a>
-or <a href="#" class="broken-link"><code class="xref py function docutils literal">cProfile.run</code></a>. Statistics for identically named (re: file, line,
+to filenames created by the corresponding version of <a class="reference internal" href="profile.html#py:function:profile.run"><code class="xref py function docutils literal">profile.run()</code></a>
+or <a href="#" class="broken-link"><code class="xref py function docutils literal">cProfile.run()</code></a>. Statistics for identically named (re: file, line,
 name) functions are automatically accumulated into single function
 statistics.</p>
 </dd>
@@ -945,11 +943,11 @@ descending order is properly selected based on the sort key of choice.</p>
 <dl class="py method">
   <dt id="py:method:pstats.Stats.print_stats"><code class="sig-name">print_stats(*restrictions)</code></dt>
   <dd><p>This method for the <a class="reference internal" href="profile.html#py:class:pstats.Stats"><code class="xref py class docutils literal">Stats</code></a> class prints out a report as described
-in the <a class="reference internal" href="profile.html#py:function:profile.run"><code class="xref py function docutils literal">profile.run</code></a> definition.</p>
+in the <a class="reference internal" href="profile.html#py:function:profile.run"><code class="xref py function docutils literal">profile.run()</code></a> definition.</p>
 <p>The order of the printing is based on the last
-<a class="reference internal" href="profile.html#py:method:pstats.Stats.sort_stats"><code class="xref py method docutils literal">sort_stats</code></a> operation done on the object (subject to
-caveats in <a class="reference internal" href="profile.html#py:method:pstats.Stats.add"><code class="xref py method docutils literal">add</code></a> and
-<a class="reference internal" href="profile.html#py:method:pstats.Stats.strip_dirs"><code class="xref py method docutils literal">strip_dirs</code></a>).</p>
+<a class="reference internal" href="profile.html#py:method:pstats.Stats.sort_stats"><code class="xref py method docutils literal">sort_stats()</code></a> operation done on the object (subject to
+caveats in <a class="reference internal" href="profile.html#py:method:pstats.Stats.add"><code class="xref py method docutils literal">add()</code></a> and
+<a class="reference internal" href="profile.html#py:method:pstats.Stats.strip_dirs"><code class="xref py method docutils literal">strip_dirs()</code></a>).</p>
 <p>The arguments provided (if any) can be used to limit the list down to the
 significant entries.  Initially, the list is taken to be the complete set
 of profiled functions.  Each restriction is either an integer (to select a
@@ -973,7 +971,7 @@ and then proceed to only print the first 10% of them.</p>
   <dt id="py:method:pstats.Stats.print_callers"><code class="sig-name">print_callers(*restrictions)</code></dt>
   <dd><p>This method for the <a class="reference internal" href="profile.html#py:class:pstats.Stats"><code class="xref py class docutils literal">Stats</code></a> class prints a list of all functions
 that called each function in the profiled database.  The ordering is
-identical to that provided by <a class="reference internal" href="profile.html#py:method:pstats.Stats.print_stats"><code class="xref py method docutils literal">print_stats</code></a>, and the
+identical to that provided by <a class="reference internal" href="profile.html#py:method:pstats.Stats.print_stats"><code class="xref py method docutils literal">print_stats()</code></a>, and the
 definition of the restricting argument is also identical.  Each caller is
 reported on its own line.  The format differs slightly depending on the
 profiler that produced the stats:</p>
@@ -996,7 +994,7 @@ this specific caller.</p>
   <dd><p>This method for the <a class="reference internal" href="profile.html#py:class:pstats.Stats"><code class="xref py class docutils literal">Stats</code></a> class prints a list of all function
 that were called by the indicated function.  Aside from this reversal of
 direction of calls (re: called vs was called by), the arguments and
-ordering are identical to the <a class="reference internal" href="profile.html#py:method:pstats.Stats.print_callers"><code class="xref py method docutils literal">print_callers</code></a> method.</p>
+ordering are identical to the <a class="reference internal" href="profile.html#py:method:pstats.Stats.print_callers"><code class="xref py method docutils literal">print_callers()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1091,17 +1089,14 @@ have to pass 100000, or even 1000000, to get consistent results.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">profile</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 1. Apply computed bias to all Profile instances created hereafter.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 1. Apply computed bias to all Profile instances created hereafter.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">profile</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">Profile</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">bias</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">your_computed_bias</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 2. Apply computed bias to a specific Profile instance.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 2. Apply computed bias to a specific Profile instance.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">profile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Profile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">bias</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">your_computed_bias</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 3. Specify computed bias in instance constructor.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 3. Specify computed bias in instance constructor.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pr</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">profile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Profile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">bias</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">your_computed_bias</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If you have a choice, you are better off choosing a smaller constant, and then
 your results will “less often” show up as negative in profile statistics.</p>
@@ -1118,14 +1113,14 @@ you are using <a class="reference internal" href="profile.html#py:class:profile.
 <dl>
 <dt><a class="reference internal" href="profile.html#py:class:profile.Profile"><code class="xref py class docutils literal">profile.Profile</code></a></dt>
 <dd><p><code>your_time_func</code> should return a single number, or a list of numbers whose
-sum is the current time (like what <a class="reference internal" href="os.html#py:function:os.times"><code class="xref py function docutils literal">os.times</code></a> returns).  If the
+sum is the current time (like what <a class="reference internal" href="os.html#py:function:os.times"><code class="xref py function docutils literal">os.times()</code></a> returns).  If the
 function returns a single time number, or the list of returned numbers has
 length 2, then you will get an especially fast version of the dispatch
 routine.</p>
 <p>Be warned that you should calibrate the profiler class for the timer function
 that you choose (see <a href="profile.html#profile-calibration">Calibration</a>).  For most machines, a timer
 that returns a lone integer value will provide the best results in terms of
-low overhead during profiling.  (<a class="reference internal" href="os.html#py:function:os.times"><code class="xref py function docutils literal">os.times</code></a> is <em>pretty</em> bad, as it
+low overhead during profiling.  (<a class="reference internal" href="os.html#py:function:os.times"><code class="xref py function docutils literal">os.times()</code></a> is <em>pretty</em> bad, as it
 returns a tuple of floating-point values).  If you want to substitute a
 better timer in the cleanest fashion, derive a class and hardwire a
 replacement dispatch method that best handles your timer call, along with the
@@ -1147,7 +1142,7 @@ in the C source of the internal <code class="xref py module docutils literal">_l
 </dl>
 <p>Python 3.3 adds several new functions in <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> that can be used to make
 precise measurements of process or wall-clock time. For example, see
-<a class="reference internal" href="time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">time.perf_counter</code></a>.</p>
+<a class="reference internal" href="time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">time.perf_counter()</code></a>.</p>
 
       
       <nav class="page-relations">

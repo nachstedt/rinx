@@ -282,7 +282,7 @@ macros.</p>
   <dd><p>Import the datetime C API.</p>
 <p>On success, populate the <a class="reference internal" href="datetime.html#c:member:PyDateTimeAPI"><code class="xref c member docutils literal">PyDateTimeAPI</code></a> pointer.
 On failure, set <a class="reference internal" href="datetime.html#c:member:PyDateTimeAPI"><code class="xref c member docutils literal">PyDateTimeAPI</code></a> to <code>NULL</code> and set an exception.
-The caller must check if an error occurred via <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a>:</p>
+The caller must check if an error occurred via <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a>:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyDateTime_IMPORT<span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -624,13 +624,13 @@ not be <code>NULL</code>, and the type is not checked:</p>
 <dl class="c function">
   <dt id="c:function:PyDateTime_FromTimestamp"><code class="sig-name">PyObject* PyDateTime_FromTimestamp(PyObject *args)</code></dt>
   <dd><p>Create and return a new <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> object given an argument
-tuple suitable for passing to <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.fromtimestamp"><code class="xref py method docutils literal">datetime.datetime.fromtimestamp</code></a>.</p>
+tuple suitable for passing to <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.fromtimestamp"><code class="xref py method docutils literal">datetime.datetime.fromtimestamp()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDate_FromTimestamp"><code class="sig-name">PyObject* PyDate_FromTimestamp(PyObject *args)</code></dt>
   <dd><p>Create and return a new <a class="reference internal" href="../library/datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a> object given an argument
-tuple suitable for passing to <a class="reference internal" href="../library/datetime.html#py:method:datetime.date.fromtimestamp"><code class="xref py method docutils literal">datetime.date.fromtimestamp</code></a>.</p>
+tuple suitable for passing to <a class="reference internal" href="../library/datetime.html#py:method:datetime.date.fromtimestamp"><code class="xref py method docutils literal">datetime.date.fromtimestamp()</code></a>.</p>
 </dd>
 </dl>
 <h1 id="internal-data">Internal data</h1>
@@ -638,7 +638,7 @@ tuple suitable for passing to <a class="reference internal" href="../library/dat
 internal-only.</p>
 <dl class="c macro">
   <dt id="c:macro:PyDateTime_CAPSULE_NAME"><code class="sig-name">PyDateTime_CAPSULE_NAME</code></dt>
-  <dd><p>Name of the datetime capsule to pass to <a class="reference internal" href="capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import</code></a>.</p>
+  <dd><p>Name of the datetime capsule to pass to <a class="reference internal" href="capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import()</code></a>.</p>
 <p>Internal usage only. Use <a class="reference internal" href="datetime.html#c:macro:PyDateTime_IMPORT"><code class="xref c macro docutils literal">PyDateTime_IMPORT</code></a> instead.</p>
 </dd>
 </dl>

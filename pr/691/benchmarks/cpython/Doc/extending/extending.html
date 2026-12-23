@@ -259,7 +259,7 @@ extension module.</p>
 <h2 id="a-simple-example"><span class="section-number">1.1. </span>A Simple Example</h2>
 <p>Let’s create an extension module called <code>spam</code> (the favorite food of Monty
 Python fans…) and let’s say we want to create a Python interface to the C
-library function <a href="#" class="broken-link"><code class="xref c function docutils literal">system</code></a> [#]_. This function takes a null-terminated
+library function <a href="#" class="broken-link"><code class="xref c function docutils literal">system()</code></a> [#]_. This function takes a null-terminated
 character string as argument and returns an integer.  We want this function to
 be callable from Python as follows:</p>
 <div class="highlight-pycon notranslate">
@@ -359,11 +359,11 @@ for a method it would point to the object instance.</p>
 arguments.  Each item of the tuple corresponds to an argument in the call’s
 argument list.  The arguments are Python objects — in order to do anything
 with them in our C function we have to convert them to C values.  The function
-<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> in the Python API checks the argument types and
+<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> in the Python API checks the argument types and
 converts them to C values.  It uses a template string to determine the required
 types of the arguments as well as the types of the C variables into which to
 store the converted values.  More about this later.</p>
-<p><a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> returns true (nonzero) if all arguments have the right
+<p><a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> returns true (nonzero) if all arguments have the right
 type and its components have been stored in the variables whose addresses are
 passed.  It returns false (zero) if an invalid argument list was passed.  In the
 latter case it also raises an appropriate exception so the calling function can
@@ -375,25 +375,25 @@ a function fails, it should set an exception condition and return an error value
 (usually <code>-1</code> or a <code>NULL</code> pointer).  Exception information is stored in
 three members of the interpreter’s thread state.  These are <code>NULL</code> if
 there is no exception.  Otherwise they are the C equivalents of the members
-of the Python tuple returned by <a href="#" class="broken-link"><code class="xref py method docutils literal">sys.exc_info</code></a>.  These are the
+of the Python tuple returned by <a href="#" class="broken-link"><code class="xref py method docutils literal">sys.exc_info()</code></a>.  These are the
 exception type, exception instance, and a traceback object.  It is important
 to know about them to understand how errors are passed around.</p>
 <p>The Python API defines a number of functions to set various types of exceptions.</p>
-<p>The most common one is <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetString"><code class="xref c function docutils literal">PyErr_SetString</code></a>.  Its arguments are an exception
+<p>The most common one is <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetString"><code class="xref c function docutils literal">PyErr_SetString()</code></a>.  Its arguments are an exception
 object and a C string.  The exception object is usually a predefined object like
 <a class="reference internal" href="../c-api/exceptions.html#c:member:PyExc_ZeroDivisionError"><code class="xref c member docutils literal">PyExc_ZeroDivisionError</code></a>.  The C string indicates the cause of the error
 and is converted to a Python string object and stored as the “associated value”
 of the exception.</p>
-<p>Another useful function is <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetFromErrno"><code class="xref c function docutils literal">PyErr_SetFromErrno</code></a>, which only takes an
+<p>Another useful function is <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetFromErrno"><code class="xref c function docutils literal">PyErr_SetFromErrno()</code></a>, which only takes an
 exception argument and constructs the associated value by inspection of the
 global variable <a href="#" class="broken-link"><code class="xref c member docutils literal">errno</code></a>.  The most general function is
-<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetObject"><code class="xref c function docutils literal">PyErr_SetObject</code></a>, which takes two object arguments, the exception and
-its associated value.  You don’t need to <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> the objects passed
+<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetObject"><code class="xref c function docutils literal">PyErr_SetObject()</code></a>, which takes two object arguments, the exception and
+its associated value.  You don’t need to <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a> the objects passed
 to any of these functions.</p>
 <p>You can test non-destructively whether an exception has been set with
-<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a>.  This returns the current exception object, or <code>NULL</code>
+<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a>.  This returns the current exception object, or <code>NULL</code>
 if no exception has occurred.  You normally don’t need to call
-<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to see whether an error occurred in a function call,
+<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> to see whether an error occurred in a function call,
 since you should be able to tell from the return value.</p>
 <p>When a function <em>f</em> that calls another function <em>g</em> detects that the latter
 fails, <em>f</em> should itself return an error value (usually <code>NULL</code> or <code>-1</code>).  It
@@ -410,27 +410,27 @@ fine to do so.  As a general rule, however, this is not necessary, and can cause
 information about the cause of the error to be lost: most operations can fail
 for a variety of reasons.)</p>
 <p>To ignore an exception set by a function call that failed, the exception
-condition must be cleared explicitly by calling <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Clear"><code class="xref c function docutils literal">PyErr_Clear</code></a>.  The only
-time C code should call <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Clear"><code class="xref c function docutils literal">PyErr_Clear</code></a> is if it doesn’t want to pass the
+condition must be cleared explicitly by calling <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Clear"><code class="xref c function docutils literal">PyErr_Clear()</code></a>.  The only
+time C code should call <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Clear"><code class="xref c function docutils literal">PyErr_Clear()</code></a> is if it doesn’t want to pass the
 error on to the interpreter but wants to handle it completely by itself
 (possibly by trying something else, or pretending nothing went wrong).</p>
-<p>Every failing <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> call must be turned into an exception — the
-direct caller of <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> (or <a href="#" class="broken-link"><code class="xref c function docutils literal">realloc</code></a>) must call
-<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_NoMemory"><code class="xref c function docutils literal">PyErr_NoMemory</code></a> and return a failure indicator itself.  All the
-object-creating functions (for example, <a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong</code></a>) already do
-this, so this note is only relevant to those who call <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> directly.</p>
-<p>Also note that, with the important exception of <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> and
+<p>Every failing <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> call must be turned into an exception — the
+direct caller of <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> (or <a href="#" class="broken-link"><code class="xref c function docutils literal">realloc()</code></a>) must call
+<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_NoMemory"><code class="xref c function docutils literal">PyErr_NoMemory()</code></a> and return a failure indicator itself.  All the
+object-creating functions (for example, <a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong()</code></a>) already do
+this, so this note is only relevant to those who call <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> directly.</p>
+<p>Also note that, with the important exception of <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> and
 friends, functions that return an integer status usually return a positive value
 or zero for success and <code>-1</code> for failure, like Unix system calls.</p>
-<p>Finally, be careful to clean up garbage (by making <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a> or
-<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> calls for objects you have already created) when you return
+<p>Finally, be careful to clean up garbage (by making <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF()</code></a> or
+<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> calls for objects you have already created) when you return
 an error indicator!</p>
 <p>The choice of which exception to raise is entirely yours.  There are predeclared
 C objects corresponding to all built-in Python exceptions, such as
 <a class="reference internal" href="../c-api/exceptions.html#c:member:PyExc_ZeroDivisionError"><code class="xref c member docutils literal">PyExc_ZeroDivisionError</code></a>, which you can use directly. Of course, you
 should choose exceptions wisely — don’t use <a class="reference internal" href="../c-api/exceptions.html#c:member:PyExc_TypeError"><code class="xref c member docutils literal">PyExc_TypeError</code></a> to mean
 that a file couldn’t be opened (that should probably be <a class="reference internal" href="../c-api/exceptions.html#c:member:PyExc_OSError"><code class="xref c member docutils literal">PyExc_OSError</code></a>).
-If something’s wrong with the argument list, the <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>
+If something’s wrong with the argument list, the <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>
 function usually raises <a class="reference internal" href="../c-api/exceptions.html#c:member:PyExc_TypeError"><code class="xref c member docutils literal">PyExc_TypeError</code></a>.  If you have an argument whose
 value must be in a particular range or must satisfy other conditions,
 <a class="reference internal" href="../c-api/exceptions.html#c:member:PyExc_ValueError"><code class="xref c member docutils literal">PyExc_ValueError</code></a> is appropriate.</p>
@@ -439,8 +439,8 @@ The simplest way to do this is to declare a static global object variable at
 the beginning of the file:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span>SpamError <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>and initialize it by calling <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_NewException"><code class="xref c function docutils literal">PyErr_NewException</code></a> in the module’s
-<a class="reference internal" href="../c-api/module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">Py_mod_exec</code></a> function (<code class="xref c function docutils literal">spam_module_exec</code>):</p>
+<p>and initialize it by calling <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_NewException"><code class="xref c function docutils literal">PyErr_NewException()</code></a> in the module’s
+<a class="reference internal" href="../c-api/module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">Py_mod_exec</code></a> function (<code class="xref c function docutils literal">spam_module_exec()</code>):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">SpamError <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyErr_NewException</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>spam.error<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-constant hl-language hl-c">NULL</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>Since <code class="xref c member docutils literal">SpamError</code> is a global variable, it will be overwritten every time
@@ -474,8 +474,7 @@ the module is reinitialized, when the <a class="reference internal" href="../c-a
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">struct</span> PyModuleDef spam_module <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">m_base</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> PyModuleDef_HEAD_INIT<span class="hl-punctuation hl-separator hl-c">,</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">m_name</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>spam<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">m_size</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-separator hl-c">,</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> non-negative
-</span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">m_size</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-separator hl-c">,</span>  <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> non-negative</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">m_slots</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> spam_module_slots<span class="hl-punctuation hl-separator hl-c">,</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"></span>
@@ -485,7 +484,7 @@ the module is reinitialized, when the <a class="reference internal" href="../c-a
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyModuleDef_Init</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-keyword hl-operator hl-c">&amp;</span>spam_module</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>Note that the Python name for the exception object is <code class="xref py exception docutils literal">spam.error</code>.  The
-<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_NewException"><code class="xref c function docutils literal">PyErr_NewException</code></a> function may create a class with the base class
+<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_NewException"><code class="xref c function docutils literal">PyErr_NewException()</code></a> function may create a class with the base class
 being <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> (unless another class is passed in instead of <code>NULL</code>),
 described in <a href="../library/exceptions.html#bltin-exceptions">Built-in Exceptions</a>.</p>
 <p>Note also that the <code class="xref c member docutils literal">SpamError</code> variable retains a reference to the newly
@@ -494,14 +493,14 @@ removed from the module by external code, an owned reference to the class is
 needed to ensure that it will not be discarded, causing <code class="xref c member docutils literal">SpamError</code> to
 become a dangling pointer. Should it become a dangling pointer, C code which
 raises the exception could cause a core dump or other unintended side effects.</p>
-<p>For now, the <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> call to remove this reference is missing.
+<p>For now, the <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> call to remove this reference is missing.
 Even when the Python interpreter shuts down, the global <code class="xref c member docutils literal">SpamError</code>
 variable will not be garbage-collected. It will “leak”.
 We did, however, ensure that this will happen at most once per process.</p>
 <p>We discuss the use of <a class="reference internal" href="../c-api/extension-modules.html#c:macro:PyMODINIT_FUNC"><code class="xref c macro docutils literal">PyMODINIT_FUNC</code></a> as a function return type later in this
 sample.</p>
 <p>The <code class="xref py exception docutils literal">spam.error</code> exception can be raised in your extension module using a
-call to <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetString"><code class="xref c function docutils literal">PyErr_SetString</code></a> as shown below:</p>
+call to <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetString"><code class="xref c function docutils literal">PyErr_SetString()</code></a> as shown below:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">spam_system</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">args</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>
@@ -527,17 +526,17 @@ statement:</p>
 <span class="hl-source hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>It returns <code>NULL</code> (the error indicator for functions returning object pointers)
 if an error is detected in the argument list, relying on the exception set by
-<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>.  Otherwise the string value of the argument has been
+<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>.  Otherwise the string value of the argument has been
 copied to the local variable <code class="xref c member docutils literal">command</code>.  This is a pointer assignment and
 you are not supposed to modify the string to which it points (so in Standard C,
 the variable <code class="xref c member docutils literal">command</code> should properly be declared as <code>const char
 *command</code>).</p>
-<p>The next statement is a call to the Unix function <a href="#" class="broken-link"><code class="xref c function docutils literal">system</code></a>, passing it
-the string we just got from <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>:</p>
+<p>The next statement is a call to the Unix function <a href="#" class="broken-link"><code class="xref c function docutils literal">system()</code></a>, passing it
+the string we just got from <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">sts <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-support hl-function hl-C99 hl-c">system</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">command</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>Our <code class="xref py function docutils literal">spam.system</code> function must return the value of <code class="xref c member docutils literal">sts</code> as a
-Python object.  This is done using the function <a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong</code></a>.</p>
+<p>Our <code class="xref py function docutils literal">spam.system()</code> function must return the value of <code class="xref c member docutils literal">sts</code> as a
+Python object.  This is done using the function <a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyLong_FromLong</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">sts</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>In this case, it will return an integer object.  (Yes, even integers are objects
@@ -554,7 +553,7 @@ genuine Python object rather than a <code>NULL</code> pointer, which means “er
 contexts, as we have seen.</p>
 <a id="methodtable"></a>
 <h2 id="the-module-s-method-table-and-initialization-function"><span class="section-number">1.4. </span>The Module’s Method Table and Initialization Function</h2>
-<p>I promised to show how <code class="xref c function docutils literal">spam_system</code> is called from Python programs.
+<p>I promised to show how <code class="xref c function docutils literal">spam_system()</code> is called from Python programs.
 First, we need to list its name and address in a “method table”:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyMethodDef spam_methods<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
@@ -567,14 +566,14 @@ First, we need to list its name and address in a “method table”:</p>
 <p>Note the third entry (<code>METH_VARARGS</code>).  This is a flag telling the interpreter
 the calling convention to be used for the C function.  It should normally always
 be <code>METH_VARARGS</code> or <code>METH_VARARGS | METH_KEYWORDS</code>; a value of <code>0</code> means
-that an obsolete variant of <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> is used.</p>
+that an obsolete variant of <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> is used.</p>
 <p>When using only <code>METH_VARARGS</code>, the function should expect the Python-level
 parameters to be passed in as a tuple acceptable for parsing via
-<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>; more information on this function is provided below.</p>
+<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>; more information on this function is provided below.</p>
 <p>The <a class="reference internal" href="../c-api/structures.html#c:macro:METH_KEYWORDS"><code class="xref c macro docutils literal">METH_KEYWORDS</code></a> bit may be set in the third field if keyword
 arguments should be passed to the function.  In this case, the C function should
 accept a third <code>PyObject *</code> parameter which will be a dictionary of keywords.
-Use <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> to parse the arguments to such a
+Use <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a> to parse the arguments to such a
 function.</p>
 <p>The method table must be referenced in the module definition structure:</p>
 <div class="highlight hl-code"><pre>
@@ -585,7 +584,7 @@ function.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>This structure, in turn, must be passed to the interpreter in the module’s
 initialization function.  The initialization function must be named
-<code class="xref c function docutils literal">PyInit_name</code>, where <em>name</em> is the name of the module, and should be the
+<code class="xref c function docutils literal">PyInit_name()</code>, where <em>name</em> is the name of the module, and should be the
 only non-<code>static</code> item defined in the module file:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyMODINIT_FUNC</span>
@@ -596,18 +595,17 @@ only non-<code>static</code> item defined in the module file:</p>
 <p>Note that <a class="reference internal" href="../c-api/extension-modules.html#c:macro:PyMODINIT_FUNC"><code class="xref c macro docutils literal">PyMODINIT_FUNC</code></a> declares the function as <code>PyObject *</code> return type,
 declares any special linkage declarations required by the platform, and for C++
 declares the function as <code>extern "C"</code>.</p>
-<p><code class="xref c function docutils literal">PyInit_spam</code> is called when each interpreter imports its module
+<p><code class="xref c function docutils literal">PyInit_spam()</code> is called when each interpreter imports its module
 <code class="xref py module docutils literal">spam</code> for the first time.  (See below for comments about embedding Python.)
-A pointer to the module definition must be returned via <a class="reference internal" href="../c-api/extension-modules.html#c:function:PyModuleDef_Init"><code class="xref c function docutils literal">PyModuleDef_Init</code></a>,
+A pointer to the module definition must be returned via <a class="reference internal" href="../c-api/extension-modules.html#c:function:PyModuleDef_Init"><code class="xref c function docutils literal">PyModuleDef_Init()</code></a>,
 so that the import machinery can create the module and store it in <code>sys.modules</code>.</p>
-<p>When embedding Python, the <code class="xref c function docutils literal">PyInit_spam</code> function is not called
+<p>When embedding Python, the <code class="xref c function docutils literal">PyInit_spam()</code> function is not called
 automatically unless there’s an entry in the <a class="reference internal" href="../c-api/import.html#c:member:PyImport_Inittab"><code class="xref c member docutils literal">PyImport_Inittab</code></a> table.
-To add the module to the initialization table, use <a class="reference internal" href="../c-api/import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab</code></a>,
+To add the module to the initialization table, use <a class="reference internal" href="../c-api/import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab()</code></a>,
 optionally followed by an import of the module:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">PY_SSIZE_T_CLEAN</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">int</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">main</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-storage hl-type hl-c">int</span> <span class="hl-variable hl-parameter hl-c">argc</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">argv</span><span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>
@@ -645,8 +643,7 @@ optionally followed by an import of the module:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-meta hl-function-call hl-c"><span class="hl-support hl-function hl-C99 hl-c">fprintf</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">stderr<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>Error: could not import module &#39;spam&#39;<span class="hl-constant hl-character hl-escape hl-c">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> ... use Python C API here ...
-</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> ... use Python C API here ...</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
@@ -660,7 +657,7 @@ optionally followed by an import of the module:</p>
 experience unintended side-effects on re-initialisation, for example when
 removing entries from <code>sys.modules</code> or importing compiled modules into
 multiple interpreters within a process
-(or following a <a href="#" class="broken-link"><code class="xref c function docutils literal">fork</code></a> without an intervening <a href="#" class="broken-link"><code class="xref c function docutils literal">exec</code></a>).
+(or following a <a href="#" class="broken-link"><code class="xref c function docutils literal">fork()</code></a> without an intervening <a href="#" class="broken-link"><code class="xref c function docutils literal">exec()</code></a>).
 If module state is not yet fully <a href="../howto/isolating-extensions.html#isolating-extensions-howto">isolated</a>,
 authors should consider marking the module as having no support for subinterpreters
 (via <a class="reference internal" href="../c-api/module.html#c:macro:Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED"><code class="xref c macro docutils literal">Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED</code></a>).</p>
@@ -714,7 +711,7 @@ look at the implementation of the <a class="reference internal" href="../using/c
 <p>Calling a Python function is easy.  First, the Python program must somehow pass
 you the Python function object.  You should provide a function (or some other
 interface) to do this.  When this function is called, save a pointer to the
-Python function object (be careful to <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> it!) in a global
+Python function object (be careful to <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a> it!) in a global
 variable — or wherever you see fit. For example, the following function might
 be part of a module definition:</p>
 <div class="highlight hl-code"><pre>
@@ -742,20 +739,20 @@ be part of a module definition:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>This function must be registered with the interpreter using the
 <a class="reference internal" href="../c-api/structures.html#c:macro:METH_VARARGS"><code class="xref c macro docutils literal">METH_VARARGS</code></a> flag; this is described in section <a href="extending.html#methodtable">The Module’s Method Table and Initialization Function</a>.  The
-<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> function and its arguments are documented in section
+<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> function and its arguments are documented in section
 <a href="extending.html#parsetuple">Extracting Parameters in Extension Functions</a>.</p>
-<p>The macros <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XINCREF"><code class="xref c function docutils literal">Py_XINCREF</code></a> and <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a> increment/decrement the
+<p>The macros <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XINCREF"><code class="xref c function docutils literal">Py_XINCREF()</code></a> and <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF()</code></a> increment/decrement the
 reference count of an object and are safe in the presence of <code>NULL</code> pointers
 (but note that <em>temp</em> will not be  <code>NULL</code> in this context).  More info on them
 in section <a href="extending.html#refcounts">Reference Counts</a>.</p>
 <span id="index-0"></span>
 <p>Later, when it is time to call the function, you call the C function
-<a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a>.  This function has two arguments, both pointers to
+<a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject()</code></a>.  This function has two arguments, both pointers to
 arbitrary Python objects: the Python function, and the argument list.  The
 argument list must always be a tuple object, whose length is the number of
 arguments.  To call the Python function with no arguments, pass in <code>NULL</code>, or
 an empty tuple; to call it with one argument, pass a singleton tuple.
-<a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> returns a tuple when its format string consists of zero
+<a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> returns a tuple when its format string consists of zero
 or more format codes between parentheses.  For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">int</span> arg<span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -768,36 +765,36 @@ or more format codes between parentheses.  For example:</p>
 <span class="hl-source hl-c">arglist <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_BuildValue</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>(i)<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> arg</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c">result <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyObject_CallObject</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">my_callback<span class="hl-punctuation hl-separator hl-c">,</span> arglist</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_DECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">arglist</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p><a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a> returns a Python object pointer: this is the return
-value of the Python function.  <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a> is
+<p><a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject()</code></a> returns a Python object pointer: this is the return
+value of the Python function.  <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject()</code></a> is
 “reference-count-neutral” with respect to its arguments.  In the example a new
 tuple was created to serve as the argument list, which is
-<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a>-ed immediately after the <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a>
+<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a>-ed immediately after the <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject()</code></a>
 call.</p>
-<p>The return value of <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a> is “new”: either it is a brand
+<p>The return value of <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject()</code></a> is “new”: either it is a brand
 new object, or it is an existing object whose reference count has been
 incremented.  So, unless you want to save it in a global variable, you should
-somehow <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> the result, even (especially!) if you are not
+somehow <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> the result, even (especially!) if you are not
 interested in its value.</p>
 <p>Before you do this, however, it is important to check that the return value
 isn’t <code>NULL</code>.  If it is, the Python function terminated by raising an exception.
-If the C code that called <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a> is called from Python, it
+If the C code that called <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject()</code></a> is called from Python, it
 should now return an error indication to its Python caller, so the interpreter
 can print a stack trace, or the calling Python code can handle the exception.
 If this is not possible or desirable, the exception should be cleared by calling
-<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Clear"><code class="xref c function docutils literal">PyErr_Clear</code></a>.  For example:</p>
+<a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Clear"><code class="xref c function docutils literal">PyErr_Clear()</code></a>.  For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span>result <span class="hl-keyword hl-operator hl-comparison hl-c">==</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span>
 <span class="hl-source hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-terminator hl-c">;</span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> Pass error back <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span>
 <span class="hl-source hl-c"><span class="hl-keyword hl-operator hl-variadic hl-c">...</span>use result<span class="hl-keyword hl-operator hl-variadic hl-c">...</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_DECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">result</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>Depending on the desired interface to the Python callback function, you may also
-have to provide an argument list to <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a>.  In some cases
+have to provide an argument list to <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject()</code></a>.  In some cases
 the argument list is also provided by the Python program, through the same
 interface that specified the callback function.  It can then be saved and used
 in the same manner as the function object.  In other cases, you may have to
 construct a new tuple to pass as the argument list.  The simplest way to do this
-is to call <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>.  For example, if you want to pass an integral
+is to call <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a>.  For example, if you want to pass an integral
 event code, you might use the following code:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span>arglist<span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -811,10 +808,10 @@ event code, you might use the following code:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_DECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">result</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>Note the placement of <code>Py_DECREF(arglist)</code> immediately after the call, before
 the error check!  Also note that strictly speaking this code is not complete:
-<a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> may run out of memory, and this should be checked.</p>
+<a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> may run out of memory, and this should be checked.</p>
 <p>You may also call a function with keyword arguments by using
-<a class="reference internal" href="../c-api/call.html#c:function:PyObject_Call"><code class="xref c function docutils literal">PyObject_Call</code></a>, which supports arguments and keyword arguments.  As in
-the above example, we use <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> to construct the dictionary.</p>
+<a class="reference internal" href="../c-api/call.html#c:function:PyObject_Call"><code class="xref c function docutils literal">PyObject_Call()</code></a>, which supports arguments and keyword arguments.  As in
+the above example, we use <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> to construct the dictionary.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span>dict<span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"><span class="hl-keyword hl-operator hl-variadic hl-c">...</span></span>
@@ -828,7 +825,7 @@ the above example, we use <a class="reference internal" href="../c-api/arg.html#
 <a id="parsetuple"></a>
 <h2 id="extracting-parameters-in-extension-functions"><span class="section-number">1.7. </span>Extracting Parameters in Extension Functions</h2>
 <span id="index-1"></span>
-<p>The <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> function is declared as follows:</p>
+<p>The <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> function is declared as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">int</span> <span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">PyArg_ParseTuple</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">arg</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">format</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-variadic hl-c">...</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>The <em>arg</em> argument must be a tuple object containing an argument list passed
@@ -836,7 +833,7 @@ from Python to a C function.  The <em>format</em> argument must be a format stri
 whose syntax is explained in <a href="../c-api/arg.html#arg-parsing">Parsing arguments and building values</a> in the Python/C API Reference
 Manual.  The remaining arguments must be addresses of variables whose type is
 determined by the format string.</p>
-<p>Note that while <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> checks that the Python arguments have
+<p>Note that while <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> checks that the Python arguments have
 the required types, it cannot check the validity of the addresses of C variables
 passed to the call: if you make mistakes there, your code will probably crash or
 at least overwrite random bits in memory.  So be careful!</p>
@@ -896,16 +893,16 @@ at least overwrite random bits in memory.  So be careful!</p>
 <a id="parsetupleandkeywords"></a>
 <h2 id="keyword-parameters-for-extension-functions"><span class="section-number">1.8. </span>Keyword Parameters for Extension Functions</h2>
 <span id="index-2"></span>
-<p>The <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> function is declared as follows:</p>
+<p>The <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a> function is declared as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">int</span> <span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">PyArg_ParseTupleAndKeywords</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">arg</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">kwdict</span><span class="hl-punctuation hl-separator hl-c">,</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">                                <span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">format</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span> <span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">kwlist</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-variadic hl-c">...</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>The <em>arg</em> and <em>format</em> parameters are identical to those of the
-<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> function.  The <em>kwdict</em> parameter is the dictionary of
+<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> function.  The <em>kwdict</em> parameter is the dictionary of
 keywords received as the third parameter from the Python runtime.  The <em>kwlist</em>
 parameter is a <code>NULL</code>-terminated list of strings which identify the parameters;
 the names are matched with the type information from <em>format</em> from left to
-right.  On success, <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> returns true, otherwise
+right.  On success, <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a> returns true, otherwise
 it returns false and raises an appropriate exception.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -918,8 +915,7 @@ be raised.</p>
 Philbrick (philbrick@hks.com):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">PY_SSIZE_T_CLEAN</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">keywdarg_parrot</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">args</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">keywds</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>
@@ -966,17 +962,17 @@ Philbrick (philbrick@hks.com):</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <a id="buildvalue"></a>
 <h2 id="building-arbitrary-values"><span class="section-number">1.9. </span>Building Arbitrary Values</h2>
-<p>This function is the counterpart to <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>.  It is declared
+<p>This function is the counterpart to <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>.  It is declared
 as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">Py_BuildValue</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">format</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-variadic hl-c">...</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>It recognizes a set of format units similar to the ones recognized by
-<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>, but the arguments (which are input to the function,
+<a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>, but the arguments (which are input to the function,
 not output) must not be pointers, just values.  It returns a new Python object,
 suitable for returning from a C function called from Python.</p>
-<p>One difference with <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>: while the latter requires its
+<p>One difference with <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>: while the latter requires its
 first argument to be a tuple (since Python argument lists are always represented
-as tuples internally), <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> does not always build a tuple.  It
+as tuples internally), <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> does not always build a tuple.  It
 builds a tuple only if its format string contains two or more format units. If
 the format string is empty, it returns <code>None</code>; if it contains exactly one
 format unit, it returns whatever object is described by that format unit.  To
@@ -1006,17 +1002,17 @@ Py_BuildValue("((ii)(ii)) (ii)",
 <h2 id="reference-counts"><span class="section-number">1.10. </span>Reference Counts</h2>
 <p>In languages like C or C++, the programmer is responsible for dynamic allocation
 and deallocation of memory on the heap.  In C, this is done using the functions
-<a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a>.  In C++, the operators <code>new</code> and
+<a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a>.  In C++, the operators <code>new</code> and
 <code>delete</code> are used with essentially the same meaning and we’ll restrict
 the following discussion to the C case.</p>
-<p>Every block of memory allocated with <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> should eventually be
-returned to the pool of available memory by exactly one call to <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a>.
-It is important to call <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> at the right time.  If a block’s address
-is forgotten but <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> is not called for it, the memory it occupies
+<p>Every block of memory allocated with <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> should eventually be
+returned to the pool of available memory by exactly one call to <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a>.
+It is important to call <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a> at the right time.  If a block’s address
+is forgotten but <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a> is not called for it, the memory it occupies
 cannot be reused until the program terminates.  This is called a :dfn:`memory
-leak`.  On the other hand, if a program calls <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> for a block and then
+leak`.  On the other hand, if a program calls <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a> for a block and then
 continues to use the block, it creates a conflict with reuse of the block
-through another <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> call.  This is called :dfn:`using freed memory`.
+through another <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> call.  This is called :dfn:`using freed memory`.
 It has the same bad consequences as referencing uninitialized data — core
 dumps, wrong results, mysterious crashes.</p>
 <p>Common causes of memory leaks are unusual paths through the code.  For instance,
@@ -1031,7 +1027,7 @@ machines have plenty of virtual memory, so the leak only becomes apparent in a
 long-running process that uses the leaking function frequently.  Therefore, it’s
 important to prevent leaks from happening by having a coding convention or
 strategy that minimizes this kind of errors.</p>
-<p>Since Python makes heavy use of <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a>, it needs a
+<p>Since Python makes heavy use of <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a>, it needs a
 strategy to avoid memory leaks as well as the use of freed memory.  The chosen
 method is called :dfn:`reference counting`.  The principle is simple: every
 object contains a counter, which is incremented when a reference to the object
@@ -1042,11 +1038,11 @@ and the object is freed.</p>
 (Sometimes, reference counting is also referred to as a garbage collection
 strategy, hence my use of “automatic” to distinguish the two.)  The big
 advantage of automatic garbage collection is that the user doesn’t need to call
-<a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> explicitly.  (Another claimed advantage is an improvement in speed
+<a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a> explicitly.  (Another claimed advantage is an improvement in speed
 or memory usage — this is no hard fact however.)  The disadvantage is that for
 C, there is no truly portable automatic garbage collector, while reference
-counting can be implemented portably (as long as the functions <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>
-and <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> are available — which the C Standard guarantees). Maybe some
+counting can be implemented portably (as long as the functions <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>
+and <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a> are available — which the C Standard guarantees). Maybe some
 day a sufficiently portable automatic garbage collector will be available for C.
 Until then, we’ll have to live with reference counts.</p>
 <p>While Python uses the traditional reference counting implementation, it also
@@ -1061,26 +1057,26 @@ from the objects in the cycle, even though there are no further references to
 the cycle itself.</p>
 <p>The cycle detector is able to detect garbage cycles and can reclaim them.
 The <a class="reference internal" href="../library/gc.html#py:module:gc" title="gc: Interface to the cycle-detecting garbage collector."><code class="xref py module docutils literal">gc</code></a> module exposes a way to run the detector (the
-<a class="reference internal" href="../library/gc.html#py:function:gc.collect"><code class="xref py function docutils literal">collect</code></a> function), as well as configuration
+<a class="reference internal" href="../library/gc.html#py:function:gc.collect"><code class="xref py function docutils literal">collect()</code></a> function), as well as configuration
 interfaces and the ability to disable the detector at runtime.</p>
 <a id="refcountsinpython"></a>
 <h3 id="reference-counting-in-python"><span class="section-number">1.10.1. </span>Reference Counting in Python</h3>
 <p>There are two macros, <code>Py_INCREF(x)</code> and <code>Py_DECREF(x)</code>, which handle the
-incrementing and decrementing of the reference count. <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> also
+incrementing and decrementing of the reference count. <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> also
 frees the object when the count reaches zero. For flexibility, it doesn’t call
-<a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> directly — rather, it makes a call through a function pointer in
+<a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a> directly — rather, it makes a call through a function pointer in
 the object’s :dfn:`type object`.  For this purpose (and others), every object
 also contains a pointer to its type object.</p>
 <p>The big question now remains: when to use <code>Py_INCREF(x)</code> and <code>Py_DECREF(x)</code>?
 Let’s first introduce some terms.  Nobody “owns” an object; however, you can
 :dfn:`own a reference` to an object.  An object’s reference count is now defined
 as the number of owned references to it.  The owner of a reference is
-responsible for calling <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> when the reference is no longer
+responsible for calling <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> when the reference is no longer
 needed.  Ownership of a reference can be transferred.  There are three ways to
-dispose of an owned reference: pass it on, store it, or call <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a>.
+dispose of an owned reference: pass it on, store it, or call <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a>.
 Forgetting to dispose of an owned reference creates a memory leak.</p>
 <p>It is also possible to :dfn:`borrow` [#]_ a reference to an object.  The
-borrower of a reference should not call <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a>.  The borrower must
+borrower of a reference should not call <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a>.  The borrower must
 not hold on to the object longer than the owner from which it was borrowed.
 Using a borrowed reference after the owner has disposed of it risks using freed
 memory and should be avoided completely [#]_.</p>
@@ -1092,7 +1088,7 @@ that there are some subtle situations where in seemingly correct code a borrowed
 reference can be used after the owner from which it was borrowed has in fact
 disposed of it.</p>
 <p>A borrowed reference can be changed into an owned reference by calling
-<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a>.  This does not affect the status of the owner from which the
+<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a>.  This does not affect the status of the owner from which the
 reference was borrowed — it creates a new owned reference, and gives full
 owner responsibilities (the new owner must dispose of the reference properly, as
 well as the previous owner).</p>
@@ -1103,32 +1099,32 @@ the function’s interface specification whether ownership is transferred with t
 reference or not.</p>
 <p>Most functions that return a reference to an object pass on ownership with the
 reference.  In particular, all functions whose function it is to create a new
-object, such as <a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong</code></a> and <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, pass
+object, such as <a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong()</code></a> and <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a>, pass
 ownership to the receiver.  Even if the object is not actually new, you still
 receive ownership of a new reference to that object.  For instance,
-<a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong</code></a> maintains a cache of popular values and can return a
+<a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong()</code></a> maintains a cache of popular values and can return a
 reference to a cached item.</p>
 <p>Many functions that extract objects from other objects also transfer ownership
-with the reference, for instance <a class="reference internal" href="../c-api/object.html#c:function:PyObject_GetAttrString"><code class="xref c function docutils literal">PyObject_GetAttrString</code></a>.  The picture
+with the reference, for instance <a class="reference internal" href="../c-api/object.html#c:function:PyObject_GetAttrString"><code class="xref c function docutils literal">PyObject_GetAttrString()</code></a>.  The picture
 is less clear, here, however, since a few common routines are exceptions:
-<a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_GetItem"><code class="xref c function docutils literal">PyTuple_GetItem</code></a>, <a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a>, <a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem</code></a>, and
-<a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItemString"><code class="xref c function docutils literal">PyDict_GetItemString</code></a> all return references that you borrow from the
+<a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_GetItem"><code class="xref c function docutils literal">PyTuple_GetItem()</code></a>, <a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem()</code></a>, <a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem()</code></a>, and
+<a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItemString"><code class="xref c function docutils literal">PyDict_GetItemString()</code></a> all return references that you borrow from the
 tuple, list or dictionary.</p>
-<p>The function <a class="reference internal" href="../c-api/import.html#c:function:PyImport_AddModule"><code class="xref c function docutils literal">PyImport_AddModule</code></a> also returns a borrowed reference, even
+<p>The function <a class="reference internal" href="../c-api/import.html#c:function:PyImport_AddModule"><code class="xref c function docutils literal">PyImport_AddModule()</code></a> also returns a borrowed reference, even
 though it may actually create the object it returns: this is possible because an
 owned reference to the object is stored in <code>sys.modules</code>.</p>
 <p>When you pass an object reference into another function, in general, the
 function borrows the reference from you — if it needs to store it, it will use
-<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> to become an independent owner.  There are exactly two
-important exceptions to this rule: <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_SetItem"><code class="xref c function docutils literal">PyTuple_SetItem</code></a> and
-<a class="reference internal" href="../c-api/list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a>.  These functions take over ownership of the item passed
-to them — even if they fail!  (Note that <a class="reference internal" href="../c-api/dict.html#c:function:PyDict_SetItem"><code class="xref c function docutils literal">PyDict_SetItem</code></a> and friends
+<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a> to become an independent owner.  There are exactly two
+important exceptions to this rule: <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_SetItem"><code class="xref c function docutils literal">PyTuple_SetItem()</code></a> and
+<a class="reference internal" href="../c-api/list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a>.  These functions take over ownership of the item passed
+to them — even if they fail!  (Note that <a class="reference internal" href="../c-api/dict.html#c:function:PyDict_SetItem"><code class="xref c function docutils literal">PyDict_SetItem()</code></a> and friends
 don’t take over ownership — they are “normal.”)</p>
 <p>When a C function is called from Python, it borrows references to its arguments
 from the caller.  The caller owns a reference to the object, so the borrowed
 reference’s lifetime is guaranteed until the function returns.  Only when such a
 borrowed reference must be stored or passed on, it must be turned into an owned
-reference by calling <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a>.</p>
+reference by calling <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a>.</p>
 <p>The object reference returned from a C function that is called from Python must
 be an owned reference — ownership is transferred from the function to its
 caller.</p>
@@ -1137,7 +1133,7 @@ caller.</p>
 <p>There are a few situations where seemingly harmless use of a borrowed reference
 can lead to problems.  These all have to do with implicit invocations of the
 interpreter, which can cause the owner of a reference to dispose of it.</p>
-<p>The first and most important case to know about is using <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> on
+<p>The first and most important case to know about is using <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> on
 an unrelated object while borrowing a reference to a list item.  For instance:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">void</span></span>
@@ -1151,23 +1147,23 @@ an unrelated object while borrowing a reference to a list item.  For instance:</
 <p>This function first borrows a reference to <code>list[0]</code>, then replaces
 <code>list[1]</code> with the value <code>0</code>, and finally prints the borrowed reference.
 Looks harmless, right?  But it’s not!</p>
-<p>Let’s follow the control flow into <a class="reference internal" href="../c-api/list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a>.  The list owns
+<p>Let’s follow the control flow into <a class="reference internal" href="../c-api/list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a>.  The list owns
 references to all its items, so when item 1 is replaced, it has to dispose of
 the original item 1.  Now let’s suppose the original item 1 was an instance of a
 user-defined class, and let’s further suppose that the class defined a
-<code class="xref py method docutils literal">__del__</code> method.  If this class instance has a reference count of 1,
-disposing of it will call its <code class="xref py method docutils literal">__del__</code> method. Internally,
-<a class="reference internal" href="../c-api/list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a> calls <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> on the replaced item,
+<code class="xref py method docutils literal">__del__()</code> method.  If this class instance has a reference count of 1,
+disposing of it will call its <code class="xref py method docutils literal">__del__()</code> method. Internally,
+<a class="reference internal" href="../c-api/list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a> calls <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> on the replaced item,
 which invokes replaced item’s corresponding
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> function. During
 deallocation, <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> calls
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a>, which is mapped to the
-<code class="xref py method docutils literal">__del__</code> method for class instances (see <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0442/"><strong>PEP 442</strong></a>). This entire
-sequence happens synchronously within the <a class="reference internal" href="../c-api/list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a> call.</p>
-<p>Since it is written in Python, the <code class="xref py method docutils literal">__del__</code> method can execute arbitrary
+<code class="xref py method docutils literal">__del__()</code> method for class instances (see <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0442/"><strong>PEP 442</strong></a>). This entire
+sequence happens synchronously within the <a class="reference internal" href="../c-api/list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a> call.</p>
+<p>Since it is written in Python, the <code class="xref py method docutils literal">__del__()</code> method can execute arbitrary
 Python code.  Could it perhaps do something to invalidate the reference to
-<code>item</code> in <code class="xref c function docutils literal">bug</code>?  You bet!  Assuming that the list passed into
-<code class="xref c function docutils literal">bug</code> is accessible to the <code class="xref py method docutils literal">__del__</code> method, it could execute a
+<code>item</code> in <code class="xref c function docutils literal">bug()</code>?  You bet!  Assuming that the list passed into
+<code class="xref c function docutils literal">bug()</code> is accessible to the <code class="xref py method docutils literal">__del__()</code> method, it could execute a
 statement to the effect of <code>del list[0]</code>, and assuming this was the last
 reference to that object, it would free the memory associated with it, thereby
 invalidating <code>item</code>.</p>
@@ -1186,7 +1182,7 @@ increment the reference count.  The correct version of the function reads:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>This is a true story.  An older version of Python contained variants of this bug
 and someone spent a considerable amount of time in a C debugger to figure out
-why his <code class="xref py method docutils literal">__del__</code> methods would fail…</p>
+why his <code class="xref py method docutils literal">__del__()</code> methods would fail…</p>
 <p>The second case of problems with a borrowed reference is a variant involving
 threads.  Normally, multiple threads in the Python interpreter can’t get in each
 other’s way, because there is a <a class="reference internal" href="../glossary.html#term-global-interpreter-lock"><span class="xref std std-term">global lock</span></a>
@@ -1216,10 +1212,10 @@ arguments is that functions often pass the objects they receive on to other
 function — if each function were to test for <code>NULL</code>, there would be a lot of
 redundant tests and the code would run more slowly.</p>
 <p>It is better to test for <code>NULL</code> only at the “source:” when a pointer that may be
-<code>NULL</code> is received, for example, from <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> or from a function that
+<code>NULL</code> is received, for example, from <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> or from a function that
 may raise an exception.</p>
-<p>The macros <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> and <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> do not check for <code>NULL</code>
-pointers — however, their variants <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XINCREF"><code class="xref c function docutils literal">Py_XINCREF</code></a> and <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a>
+<p>The macros <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a> and <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> do not check for <code>NULL</code>
+pointers — however, their variants <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XINCREF"><code class="xref c function docutils literal">Py_XINCREF()</code></a> and <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF()</code></a>
 do.</p>
 <p>The macros for checking for a particular object type (<code>Pytype_Check()</code>) don’t
 check for <code>NULL</code> pointers — again, there is much code that calls several of
@@ -1284,7 +1280,7 @@ could be stored in an array whose address is published in a Capsule. And the
 various tasks of storing and retrieving the pointers can be distributed in
 different ways between the module providing the code and the client modules.</p>
 <p>Whichever method you choose, it’s important to name your Capsules properly.
-The function <a class="reference internal" href="../c-api/capsule.html#c:function:PyCapsule_New"><code class="xref c function docutils literal">PyCapsule_New</code></a> takes a name parameter
+The function <a class="reference internal" href="../c-api/capsule.html#c:function:PyCapsule_New"><code class="xref c function docutils literal">PyCapsule_New()</code></a> takes a name parameter
 (:c:expr:`const char \*`); you’re permitted to pass in a <code>NULL</code> name, but
 we strongly encourage you to specify a name.  Properly named Capsules provide
 a degree of runtime type-safety; there is no feasible way to tell one unnamed
@@ -1293,7 +1289,7 @@ Capsule from another.</p>
 this convention:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">modulename<span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">attributename</span></span></pre></div>
-<p>The convenience function <a class="reference internal" href="../c-api/capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import</code></a> makes it easy to
+<p>The convenience function <a class="reference internal" href="../c-api/capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import()</code></a> makes it easy to
 load a C API provided via a Capsule, but only if the Capsule’s name
 matches this convention.  This behavior gives C API users a high degree
 of certainty that the Capsule they load contains the correct C API.</p>
@@ -1305,12 +1301,12 @@ file corresponding to the module provides a macro that takes care of importing
 the module and retrieving its C API pointers; client modules only have to call
 this macro before accessing the C API.</p>
 <p>The exporting module is a modification of the <code class="xref py module docutils literal">spam</code> module from section
-<a href="extending.html#extending-simpleexample">A Simple Example</a>. The function <code class="xref py function docutils literal">spam.system</code> does not call
-the C library function <a href="#" class="broken-link"><code class="xref c function docutils literal">system</code></a> directly, but a function
-<code class="xref c function docutils literal">PySpam_System</code>, which would of course do something more complicated in
+<a href="extending.html#extending-simpleexample">A Simple Example</a>. The function <code class="xref py function docutils literal">spam.system()</code> does not call
+the C library function <a href="#" class="broken-link"><code class="xref c function docutils literal">system()</code></a> directly, but a function
+<code class="xref c function docutils literal">PySpam_System()</code>, which would of course do something more complicated in
 reality (such as adding “spam” to every command). This function
-<code class="xref c function docutils literal">PySpam_System</code> is also exported to other extension modules.</p>
-<p>The function <code class="xref c function docutils literal">PySpam_System</code> is a plain C function, declared
+<code class="xref c function docutils literal">PySpam_System()</code> is also exported to other extension modules.</p>
+<p>The function <code class="xref c function docutils literal">PySpam_System()</code> is a plain C function, declared
 <code>static</code> like everything else:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">int</span></span>
@@ -1318,7 +1314,7 @@ reality (such as adding “spam” to every command). This function
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-support hl-function hl-C99 hl-c">system</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">command</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
-<p>The function <code class="xref c function docutils literal">spam_system</code> is modified in a trivial way:</p>
+<p>The function <code class="xref c function docutils literal">spam_system()</code> is modified in a trivial way:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">spam_system</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">self</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">args</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>
@@ -1360,15 +1356,13 @@ exporting module, not a client module. Finally, the module’s <a class="referen
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>Note that <code>PySpam_API</code> is declared <code>static</code>; otherwise the pointer
-array would disappear when <code class="xref c function docutils literal">PyInit_spam</code> terminates!</p>
+array would disappear when <code class="xref c function docutils literal">PyInit_spam()</code> terminates!</p>
 <p>The bulk of the work is in the header file :file:`spammodule.h`, which looks
 like this:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#ifndef</span> Py_SPAMMODULE_H
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#ifndef</span> Py_SPAMMODULE_H</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">Py_SPAMMODULE_H</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#ifdef</span> __cplusplus
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#ifdef</span> __cplusplus</span></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">extern</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>C<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#endif</span></span></span></span><span class="hl-meta hl-block hl-c"></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"></span></span>
@@ -1388,8 +1382,7 @@ like this:</p>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PySpam_System_RETURN PySpam_System PySpam_System_PROTO<span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#else</span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#else</span></span></span>
 <span class="hl-source hl-c"><span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> This section is used in modules that use spammodule&#39;s API <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">void</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-keyword hl-operator hl-c">*</span>PySpam_API<span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -1409,15 +1402,14 @@ like this:</p>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#endif</span></span></span>
 <span class="hl-source hl-c"></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#ifdef</span> __cplusplus
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#ifdef</span> __cplusplus</span></span>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#endif</span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-c"><span class="hl-keyword hl-control hl-import hl-c">#endif</span></span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> !defined(Py_SPAMMODULE_H) <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span></pre></div>
 <p>All that a client module must do in order to have access to the function
-<code class="xref c function docutils literal">PySpam_System</code> is to call the function (or rather macro)
-<code class="xref c function docutils literal">import_spam</code> in its <a class="reference internal" href="../c-api/module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">mod_exec</code></a> function:</p>
+<code class="xref c function docutils literal">PySpam_System()</code> is to call the function (or rather macro)
+<code class="xref c function docutils literal">import_spam()</code> in its <a class="reference internal" href="../c-api/module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">mod_exec</code></a> function:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">int</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">client_module_exec</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">m</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>

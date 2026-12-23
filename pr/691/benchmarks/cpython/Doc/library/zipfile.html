@@ -469,7 +469,7 @@ not been enabled.</p>
 <dl class="py class">
   <dt id="py:class:zipfile.ZipInfo"><em class="property">class</em> <code class="sig-name">ZipInfo(filename='NoName', date_time=(1980,1,1,0,0,0))</code></dt>
   <dd><p>Class used to represent information about a member of an archive. Instances
-of this class are returned by the <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.getinfo"><code class="xref py method docutils literal">getinfo</code></a> and <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.infolist"><code class="xref py method docutils literal">infolist</code></a>
+of this class are returned by the <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.getinfo"><code class="xref py method docutils literal">getinfo()</code></a> and <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.infolist"><code class="xref py method docutils literal">infolist()</code></a>
 methods of <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipFile"><code class="xref py class docutils literal">ZipFile</code></a> objects.  Most users of the <a class="reference internal" href="zipfile.html#py:module:zipfile" title="zipfile: Read and write ZIP-format archive files."><code class="xref py module docutils literal">zipfile</code></a> module
 will not need to create these, but only use those created by this
 module. <em>filename</em> should be the full name of the archive member, and
@@ -485,7 +485,7 @@ continues to work as a property for backwards compatibility.</p>
 <dl class="py method">
   <dt id="py:method:zipfile.ZipInfo._for_archive"><code class="sig-name">_for_archive(archive)</code></dt>
   <dd><p>Resolve the date_time, compression attributes, and external attributes
-to suitable defaults as used by <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.writestr"><code class="xref py method docutils literal">ZipFile.writestr</code></a>.</p>
+to suitable defaults as used by <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.writestr"><code class="xref py method docutils literal">ZipFile.writestr()</code></a>.</p>
 <p>Returns self for chaining.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -682,14 +682,14 @@ metadata in the zipfile’s directory and file headers.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:zipfile.ZipFile.close"><code class="sig-name">ZipFile.close()</code></dt>
-  <dd><p>Close the archive file.  You must call <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.close"><code class="xref py method docutils literal">close</code></a> before exiting your program
+  <dd><p>Close the archive file.  You must call <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.close"><code class="xref py method docutils literal">close()</code></a> before exiting your program
 or essential records will not be written.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:zipfile.ZipFile.getinfo"><code class="sig-name">ZipFile.getinfo(name)</code></dt>
   <dd><p>Return a <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> object with information about the archive member
-<em>name</em>.  Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.getinfo"><code class="xref py method docutils literal">getinfo</code></a> for a name not currently contained in the
+<em>name</em>.  Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.getinfo"><code class="xref py method docutils literal">getinfo()</code></a> for a name not currently contained in the
 archive will raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
 </dd>
 </dl>
@@ -712,7 +712,7 @@ can be either the name of a file within the archive or a <a class="reference int
 object.  The <em>mode</em> parameter, if included, must be <code>'r'</code> (the default)
 or <code>'w'</code>.  <em>pwd</em> is the password used to decrypt encrypted ZIP files as a
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
-<p><a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">open</code></a> is also a context manager and therefore supports the
+<p><a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">open()</code></a> is also a context manager and therefore supports the
 :keyword:`with` statement:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ZipFile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">spam.zip<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">myzip</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
@@ -720,12 +720,12 @@ or <code>'w'</code>.  <em>pwd</em> is the password used to decrypt encrypted ZIP
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myfile</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>With <em>mode</em> <code>'r'</code> the file-like object
 (<code>ZipExtFile</code>) is read-only and provides the following methods:
-<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a>, <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline</code></a>,
-<a class="reference internal" href="io.html#py:method:io.IOBase.readlines"><code class="xref py method docutils literal">readlines</code></a>, <a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek</code></a>,
-<a class="reference internal" href="io.html#py:method:io.IOBase.tell"><code class="xref py method docutils literal">tell</code></a>, <a class="reference internal" href="stdtypes.html#py:method:container.__iter__"><code class="xref py method docutils literal">__iter__</code></a>, <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a>.
+<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a>, <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline()</code></a>,
+<a class="reference internal" href="io.html#py:method:io.IOBase.readlines"><code class="xref py method docutils literal">readlines()</code></a>, <a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek()</code></a>,
+<a class="reference internal" href="io.html#py:method:io.IOBase.tell"><code class="xref py method docutils literal">tell()</code></a>, <a class="reference internal" href="stdtypes.html#py:method:container.__iter__"><code class="xref py method docutils literal">__iter__()</code></a>, <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__()</code></a>.
 These objects can operate independently of the ZipFile.</p>
 <p>With <code>mode='w'</code>, a writable file handle is returned, which supports the
-<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write</code></a> method.  While a writable file handle is open,
+<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write()</code></a> method.  While a writable file handle is open,
 attempting to read or write other files in the ZIP file will raise a
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <p>In both cases the file-like object has also attributes <code class="xref py attribute docutils literal">name</code>,
@@ -738,7 +738,7 @@ construct a <a class="reference internal" href="zipfile.html#py:class:zipfile.Zi
 use that as the <em>name</em> parameter.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">open</code></a>, <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.read"><code class="xref py method docutils literal">read</code></a> and <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">extract</code></a> methods can take a filename
+<p>The <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">open()</code></a>, <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.read"><code class="xref py method docutils literal">read()</code></a> and <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">extract()</code></a> methods can take a filename
 or a <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> object.  You will appreciate this when trying to read a
 ZIP file that contains members with duplicate names.</p>
 </div>
@@ -749,12 +749,12 @@ compressed text files in <a class="reference internal" href="../glossary.html#te
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p><a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">ZipFile.open</code></a> can now be used to write files into the archive with the
+<p><a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">ZipFile.open()</code></a> can now be used to write files into the archive with the
 <code>mode='w'</code> option.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">open</code></a> on a closed ZipFile will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.
+<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">open()</code></a> on a closed ZipFile will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.
 Previously, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
 </div>
 <div class="versionchanged">
@@ -786,7 +786,7 @@ replaced by underscore (<code>_</code>).</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">extract</code></a> on a closed ZipFile will raise a
+<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">extract()</code></a> on a closed ZipFile will raise a
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.  Previously, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
 </div>
 <div class="versionchanged">
@@ -799,7 +799,7 @@ replaced by underscore (<code>_</code>).</p>
   <dt id="py:method:zipfile.ZipFile.extractall"><code class="sig-name">ZipFile.extractall(path=None, members=None, pwd=None)</code></dt>
   <dd><p>Extract all members from the archive to the current working directory.  <em>path</em>
 specifies a different directory to extract to.  <em>members</em> is optional and must
-be a subset of the list returned by <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.namelist"><code class="xref py method docutils literal">namelist</code></a>.  <em>pwd</em> is the password
+be a subset of the list returned by <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.namelist"><code class="xref py method docutils literal">namelist()</code></a>.  <em>pwd</em> is the password
 used for encrypted files as a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
@@ -807,11 +807,11 @@ used for encrypted files as a <a class="reference internal" href="stdtypes.html#
 It is possible that files are created outside of <em>path</em>, e.g. members
 that have absolute filenames starting with <code>"/"</code> or filenames with two
 dots <code>".."</code>.  This module attempts to prevent that.
-See <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">extract</code></a> note.</p>
+See <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">extract()</code></a> note.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extractall"><code class="xref py method docutils literal">extractall</code></a> on a closed ZipFile will raise a
+<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extractall"><code class="xref py method docutils literal">extractall()</code></a> on a closed ZipFile will raise a
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.  Previously, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
 </div>
 <div class="versionchanged">
@@ -835,15 +835,15 @@ See <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.e
   <dd><p>Return the bytes of the file <em>name</em> in the archive.  <em>name</em> is the name of the
 file in the archive, or a <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> object.  The archive must be open for
 read or append. <em>pwd</em> is the password used for encrypted files as a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
-object and, if specified, overrides the default password set with <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.setpassword"><code class="xref py method docutils literal">setpassword</code></a>.
-Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.read"><code class="xref py method docutils literal">read</code></a> on a ZipFile that uses a compression method other than
+object and, if specified, overrides the default password set with <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.setpassword"><code class="xref py method docutils literal">setpassword()</code></a>.
+Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.read"><code class="xref py method docutils literal">read()</code></a> on a ZipFile that uses a compression method other than
 <a class="reference internal" href="zipfile.html#py:data:zipfile.ZIP_STORED"><code class="xref py data docutils literal">ZIP_STORED</code></a>, <a class="reference internal" href="zipfile.html#py:data:zipfile.ZIP_DEFLATED"><code class="xref py data docutils literal">ZIP_DEFLATED</code></a>, <a class="reference internal" href="zipfile.html#py:data:zipfile.ZIP_BZIP2"><code class="xref py data docutils literal">ZIP_BZIP2</code></a>,
 <a class="reference internal" href="zipfile.html#py:data:zipfile.ZIP_LZMA"><code class="xref py data docutils literal">ZIP_LZMA</code></a>, or <a class="reference internal" href="zipfile.html#py:data:zipfile.ZIP_ZSTANDARD"><code class="xref py data docutils literal">ZIP_ZSTANDARD</code></a> will raise a
 <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a>. An error will also be raised if the
 corresponding compression module is not available.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.read"><code class="xref py method docutils literal">read</code></a> on a closed ZipFile will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.
+<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.read"><code class="xref py method docutils literal">read()</code></a> on a closed ZipFile will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.
 Previously, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
 </div>
 </dd>
@@ -854,7 +854,7 @@ Previously, a <a class="reference internal" href="exceptions.html#py:exception:R
 Return the name of the first bad file, or else return <code>None</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.testzip"><code class="xref py method docutils literal">testzip</code></a> on a closed ZipFile will raise a
+<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.testzip"><code class="xref py method docutils literal">testzip()</code></a> on a closed ZipFile will raise a
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.  Previously, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
 </div>
 </dd>
@@ -894,7 +894,7 @@ open in some zip programs on Windows systems.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.write"><code class="xref py method docutils literal">write</code></a> on a ZipFile created with mode <code>'r'</code> or
+<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.write"><code class="xref py method docutils literal">write()</code></a> on a ZipFile created with mode <code>'r'</code> or
 a closed ZipFile will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.  Previously,
 a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
 </div>
@@ -926,7 +926,7 @@ member of the given <a class="reference internal" href="zipfile.html#py:class:zi
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.writestr"><code class="xref py method docutils literal">writestr</code></a> on a ZipFile created with mode <code>'r'</code> or
+<p>Calling <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.writestr"><code class="xref py method docutils literal">writestr()</code></a> on a ZipFile created with mode <code>'r'</code> or
 a closed ZipFile will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.  Previously,
 a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> was raised.</p>
 </div>
@@ -978,11 +978,11 @@ indicating the root.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <a class="reference internal" href="zipfile.html#py:class:zipfile.Path"><code class="xref py class docutils literal">Path</code></a> class does not sanitize filenames within the ZIP archive. Unlike
-the <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">ZipFile.extract</code></a> and <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extractall"><code class="xref py method docutils literal">ZipFile.extractall</code></a> methods, it is the
+the <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extract"><code class="xref py method docutils literal">ZipFile.extract()</code></a> and <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.extractall"><code class="xref py method docutils literal">ZipFile.extractall()</code></a> methods, it is the
 caller’s responsibility to validate or sanitize filenames to prevent path traversal
 vulnerabilities (e.g., filenames containing “..” or absolute paths). When handling
-untrusted archives, consider resolving filenames using <a class="reference internal" href="os.path.html#py:function:os.path.abspath"><code class="xref py function docutils literal">os.path.abspath</code></a>
-and checking against the target directory with <a class="reference internal" href="os.path.html#py:function:os.path.commonpath"><code class="xref py function docutils literal">os.path.commonpath</code></a>.</p>
+untrusted archives, consider resolving filenames using <a class="reference internal" href="os.path.html#py:function:os.path.abspath"><code class="xref py function docutils literal">os.path.abspath()</code></a>
+and checking against the target directory with <a class="reference internal" href="os.path.html#py:function:os.path.commonpath"><code class="xref py function docutils literal">os.path.commonpath()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -996,14 +996,14 @@ objects:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:zipfile.Path.open"><code class="sig-name">Path.open(mode='r', *, pwd, **)</code></dt>
-  <dd><p>Invoke <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">ZipFile.open</code></a> on the current path.
+  <dd><p>Invoke <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">ZipFile.open()</code></a> on the current path.
 Allows opening for read or write, text or binary
 through supported modes: ‘r’, ‘w’, ‘rb’, ‘wb’.
 Positional and keyword arguments are passed through to
 <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a> when opened as text and
 ignored otherwise.
 <code>pwd</code> is the <code>pwd</code> parameter to
-<a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">ZipFile.open</code></a>.</p>
+<a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.open"><code class="xref py method docutils literal">ZipFile.open()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
 <p>Added support for text and binary modes for open. Default
@@ -1139,7 +1139,7 @@ archive.</p>
 <p>If the <em>optimize</em> parameter to <a class="reference internal" href="zipfile.html#py:class:zipfile.PyZipFile"><code class="xref py class docutils literal">PyZipFile</code></a> was not given or <code>-1</code>,
 the corresponding file is a :file:`\*.pyc` file, compiling if necessary.</p>
 <p>If the <em>optimize</em> parameter to <a class="reference internal" href="zipfile.html#py:class:zipfile.PyZipFile"><code class="xref py class docutils literal">PyZipFile</code></a> was <code>0</code>, <code>1</code> or
-<code>2</code>, only files with that optimization level (see <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>) are
+<code>2</code>, only files with that optimization level (see <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a>) are
 added to the archive, compiling if necessary.</p>
 <p>If <em>pathname</em> is a file, the filename must end with :file:`.py`, and
 just the (corresponding :file:`\*.pyc`) file is added at the top level
@@ -1165,17 +1165,13 @@ in <code>test</code> directories or start with the string <code>test_</code>, we
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fn</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">test<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">or</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fn</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">startswith</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">test_<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">zf</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">writepy</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">myprog<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">filterfunc</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">notests</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The <a class="reference internal" href="zipfile.html#py:method:zipfile.PyZipFile.writepy"><code class="xref py method docutils literal">writepy</code></a> method makes archives with file names like
+<p>The <a class="reference internal" href="zipfile.html#py:method:zipfile.PyZipFile.writepy"><code class="xref py method docutils literal">writepy()</code></a> method makes archives with file names like
 this:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">string</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>                   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Top level name
-</span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-magic hl-python">__init__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Package directory
-</span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">testall</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>             <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Module test.testall
-</span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bogus</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-magic hl-python">__init__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Subpackage directory
-</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">string</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>                   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Top level name</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-magic hl-python">__init__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Package directory</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">testall</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>             <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Module test.testall</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bogus</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-magic hl-python">__init__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Subpackage directory</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bogus</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myfile</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">pyc</span></span>        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Submodule test.bogus.myfile</span></span></pre></div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -1194,8 +1190,8 @@ this:</p>
 </dd>
 </dl>
 <h2 id="zipinfo-objects">ZipInfo objects</h2>
-<p>Instances of the <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> class are returned by the <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.getinfo"><code class="xref py method docutils literal">getinfo</code></a> and
-<a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.infolist"><code class="xref py method docutils literal">infolist</code></a> methods of <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipFile"><code class="xref py class docutils literal">ZipFile</code></a> objects.  Each object stores
+<p>Instances of the <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> class are returned by the <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.getinfo"><code class="xref py method docutils literal">getinfo()</code></a> and
+<a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.infolist"><code class="xref py method docutils literal">infolist()</code></a> methods of <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipFile"><code class="xref py class docutils literal">ZipFile</code></a> objects.  Each object stores
 information about a single member of the ZIP archive.</p>
 <p>There is one classmethod to make a <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> instance for a filesystem
 file:</p>

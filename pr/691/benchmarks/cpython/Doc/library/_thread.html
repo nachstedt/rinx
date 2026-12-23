@@ -409,7 +409,7 @@ function <em>function</em> with the argument list <em>args</em> (which must be a
 The optional <em>kwargs</em> argument specifies a dictionary of keyword arguments.</p>
 <p>When the function returns, the thread silently exits.</p>
 <p>When the function terminates with an unhandled exception,
-<a class="reference internal" href="sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook</code></a> is called to handle the exception. The <em>object</em>
+<a class="reference internal" href="sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook()</code></a> is called to handle the exception. The <em>object</em>
 attribute of the hook argument is <em>function</em>. By default, a stack trace is
 printed and then the thread exits (but other threads continue to run).</p>
 <p>When the function raises a <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception, it is silently
@@ -420,7 +420,7 @@ ignored.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p><a class="reference internal" href="sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook</code></a> is now used to handle unhandled exceptions.</p>
+<p><a class="reference internal" href="sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook()</code></a> is now used to handle unhandled exceptions.</p>
 </div>
 </dd>
 </dl>
@@ -442,7 +442,7 @@ nothing.</p>
   <p class="admonition-title">Note</p>
 <p>This does not emit the corresponding signal but schedules a call to
 the associated handler (if it exists).
-If you want to truly emit the signal, use <a class="reference internal" href="signal.html#py:function:signal.raise_signal"><code class="xref py function docutils literal">signal.raise_signal</code></a>.</p>
+If you want to truly emit the signal, use <a class="reference internal" href="signal.html#py:function:signal.raise_signal"><code class="xref py function docutils literal">signal.raise_signal()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -576,8 +576,8 @@ necessarily by the same thread.</p>
 <li><p>Interrupts always go to the main thread (the <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>
 exception will be received by that thread.)</p>
 </li>
-<li><p>Calling <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a> or raising the <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception is
-equivalent to calling <a class="reference internal" href="_thread.html#py:function:_thread.exit"><code class="xref py function docutils literal">_thread.exit</code></a>.</p>
+<li><p>Calling <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a> or raising the <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception is
+equivalent to calling <a class="reference internal" href="_thread.html#py:function:_thread.exit"><code class="xref py function docutils literal">_thread.exit()</code></a>.</p>
 </li>
 <li><p>When the main thread exits, it is system defined whether the other threads
 survive.  On most systems, they are killed without executing

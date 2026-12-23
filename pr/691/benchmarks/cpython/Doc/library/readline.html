@@ -416,7 +416,7 @@ completion and reading/writing of history files from the Python interpreter.
 This module can be used directly, or via the <a class="reference internal" href="rlcompleter.html#py:module:rlcompleter" title="rlcompleter: Python identifier completion, suitable for the GNU readline library."><code class="xref py module docutils literal">rlcompleter</code></a> module, which
 supports completion of Python identifiers at the interactive prompt.  Settings
 made using  this module affect the behaviour of both the interpreter’s
-interactive prompt  and the prompts offered by the built-in <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input</code></a>
+interactive prompt  and the prompts offered by the built-in <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input()</code></a>
 function.</p>
 <p>Readline keybindings may be configured via an initialization file, typically
 <code>.inputrc</code> in your home directory.  See <a href="https://tiswww.cwru.edu/php/chet/readline/rluserman.html#Readline-Init-File">Readline Init File</a>
@@ -469,13 +469,13 @@ unusable.</p>
 <dl class="py function">
   <dt id="py:function:readline.parse_and_bind"><code class="sig-name">parse_and_bind(string)</code></dt>
   <dd><p>Execute the init line provided in the <em>string</em> argument. This calls
-<code class="xref c function docutils literal">rl_parse_and_bind</code> in the underlying library.</p>
+<code class="xref c function docutils literal">rl_parse_and_bind()</code> in the underlying library.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:readline.read_init_file"><code class="sig-name">read_init_file([filename])</code></dt>
   <dd><p>Execute a readline initialization file. The default filename is the last filename
-used. This calls <code class="xref c function docutils literal">rl_read_init_file</code> in the underlying library.
+used. This calls <code class="xref c function docutils literal">rl_read_init_file()</code> in the underlying library.
 It raises an <a href="sys.html#auditing">auditing event</a> <code>open</code> with the file name
 if given, and <code class="code">"&lt;readline_init_file&gt;"</code> otherwise, regardless of
 which file the library resolves.</p>
@@ -496,14 +496,14 @@ in the underlying library).</p>
 <dl class="py function">
   <dt id="py:function:readline.insert_text"><code class="sig-name">insert_text(string)</code></dt>
   <dd><p>Insert text into the line buffer at the cursor position.  This calls
-<code class="xref c function docutils literal">rl_insert_text</code> in the underlying library, but ignores
+<code class="xref c function docutils literal">rl_insert_text()</code> in the underlying library, but ignores
 the return value.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:readline.redisplay"><code class="sig-name">redisplay()</code></dt>
   <dd><p>Change what’s displayed on the screen to reflect the current contents of the
-line buffer.  This calls <code class="xref c function docutils literal">rl_redisplay</code> in the underlying library.</p>
+line buffer.  This calls <code class="xref c function docutils literal">rl_redisplay()</code> in the underlying library.</p>
 </dd>
 </dl>
 <h2 id="history-file">History file</h2>
@@ -512,7 +512,7 @@ line buffer.  This calls <code class="xref c function docutils literal">rl_redis
   <dt id="py:function:readline.read_history_file"><code class="sig-name">read_history_file([filename])</code></dt>
   <dd><p>Load a readline history file, and append it to the history list.
 The default filename is :file:`~/.history`.  This calls
-<code class="xref c function docutils literal">read_history</code> in the underlying library
+<code class="xref c function docutils literal">read_history()</code> in the underlying library
 and raises an <a href="sys.html#auditing">auditing event</a> <code>open</code> with the file
 name if given and <code class="code">"~/.history"</code> otherwise.</p>
 <div class="versionchanged">
@@ -525,7 +525,7 @@ name if given and <code class="code">"~/.history"</code> otherwise.</p>
   <dt id="py:function:readline.write_history_file"><code class="sig-name">write_history_file([filename])</code></dt>
   <dd><p>Save the history list to a readline history file, overwriting any
 existing file.  The default filename is :file:`~/.history`.  This calls
-<code class="xref c function docutils literal">write_history</code> in the underlying library and raises an
+<code class="xref c function docutils literal">write_history()</code> in the underlying library and raises an
 <a href="sys.html#auditing">auditing event</a> <code>open</code> with the file name if given and
 <code class="code">"~/.history"</code> otherwise.</p>
 <div class="versionchanged">
@@ -538,7 +538,7 @@ existing file.  The default filename is :file:`~/.history`.  This calls
   <dt id="py:function:readline.append_history_file"><code class="sig-name">append_history_file(nelements[, filename])</code></dt>
   <dd><p>Append the last <em>nelements</em> items of history to a file.  The default filename is
 :file:`~/.history`.  The file must already exist.  This calls
-<code class="xref c function docutils literal">append_history</code> in the underlying library.  This function
+<code class="xref c function docutils literal">append_history()</code> in the underlying library.  This function
 only exists if Python was compiled for a version of the library
 that supports it. It raises an <a href="sys.html#auditing">auditing event</a> <code>open</code>
 with the file name if given and <code class="code">"~/.history"</code> otherwise.</p>
@@ -555,8 +555,8 @@ with the file name if given and <code class="code">"~/.history"</code> otherwise
   <dt id="py:function:readline.get_history_length"><code class="sig-name">get_history_length()</code></dt>
   <dt id="py:function:readline.set_history_length"><code class="sig-name">set_history_length(length)</code></dt>
   <dd><p>Set or return the desired number of lines to save in the history file.
-The <a class="reference internal" href="readline.html#py:function:readline.write_history_file"><code class="xref py function docutils literal">write_history_file</code></a> function uses this value to truncate
-the history file, by calling <code class="xref c function docutils literal">history_truncate_file</code> in
+The <a class="reference internal" href="readline.html#py:function:readline.write_history_file"><code class="xref py function docutils literal">write_history_file()</code></a> function uses this value to truncate
+the history file, by calling <code class="xref c function docutils literal">history_truncate_file()</code> in
 the underlying library.  Negative values imply
 unlimited history file size.</p>
 </dd>
@@ -565,7 +565,7 @@ unlimited history file size.</p>
 <p>The following functions operate on a global history list:</p>
 <dl class="py function">
   <dt id="py:function:readline.clear_history"><code class="sig-name">clear_history()</code></dt>
-  <dd><p>Clear the current history.  This calls <code class="xref c function docutils literal">clear_history</code> in the
+  <dd><p>Clear the current history.  This calls <code class="xref c function docutils literal">clear_history()</code> in the
 underlying library.  The Python function only exists if Python was
 compiled for a version of the library that supports it.</p>
 </dd>
@@ -573,39 +573,39 @@ compiled for a version of the library that supports it.</p>
 <dl class="py function">
   <dt id="py:function:readline.get_current_history_length"><code class="sig-name">get_current_history_length()</code></dt>
   <dd><p>Return the number of items currently in the history.  (This is different from
-<a class="reference internal" href="readline.html#py:function:readline.get_history_length"><code class="xref py function docutils literal">get_history_length</code></a>, which returns the maximum number of lines that will
+<a class="reference internal" href="readline.html#py:function:readline.get_history_length"><code class="xref py function docutils literal">get_history_length()</code></a>, which returns the maximum number of lines that will
 be written to a history file.)</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:readline.get_history_item"><code class="sig-name">get_history_item(index)</code></dt>
   <dd><p>Return the current contents of history item at <em>index</em>.  The item index
-is one-based.  This calls <code class="xref c function docutils literal">history_get</code> in the underlying library.</p>
+is one-based.  This calls <code class="xref c function docutils literal">history_get()</code> in the underlying library.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:readline.remove_history_item"><code class="sig-name">remove_history_item(pos)</code></dt>
   <dd><p>Remove history item specified by its position from the history.
-The position is zero-based.  This calls <code class="xref c function docutils literal">remove_history</code> in
+The position is zero-based.  This calls <code class="xref c function docutils literal">remove_history()</code> in
 the underlying library.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:readline.replace_history_item"><code class="sig-name">replace_history_item(pos, line)</code></dt>
   <dd><p>Replace history item specified by its position with <em>line</em>.
-The position is zero-based.  This calls <code class="xref c function docutils literal">replace_history_entry</code>
+The position is zero-based.  This calls <code class="xref c function docutils literal">replace_history_entry()</code>
 in the underlying library.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:readline.add_history"><code class="sig-name">add_history(line)</code></dt>
   <dd><p>Append <em>line</em> to the history buffer, as if it was the last line typed.
-This calls <code class="xref c function docutils literal">add_history</code> in the underlying library.</p>
+This calls <code class="xref c function docutils literal">add_history()</code> in the underlying library.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:readline.set_auto_history"><code class="sig-name">set_auto_history(enabled)</code></dt>
-  <dd><p>Enable or disable automatic calls to <code class="xref c function docutils literal">add_history</code> when reading
+  <dd><p>Enable or disable automatic calls to <code class="xref c function docutils literal">add_history()</code> when reading
 input via readline.  The <em>enabled</em> argument should be a Boolean value
 that when true, enables auto history, and that when false, disables
 auto history.</p>
@@ -658,7 +658,7 @@ function already installed is removed.  The completer function is called as
 returns a non-string value.  It should return the next possible completion
 starting with <em>text</em>.</p>
 <p>The installed completer function is invoked by the <em>entry_func</em> callback
-passed to <code class="xref c function docutils literal">rl_completion_matches</code> in the underlying library.
+passed to <code class="xref c function docutils literal">rl_completion_matches()</code> in the underlying library.
 The <em>text</em> string comes from the first parameter to the
 <code class="xref c member docutils literal">rl_attempted_completion_function</code> callback of the
 underlying library.</p>
@@ -723,8 +723,7 @@ from the user’s :envvar:`PYTHONSTARTUP` file.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">histfile</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">expanduser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">~<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">.python_history<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">readline</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read_history_file</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">histfile</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> default history len is -1 (infinite), which may grow unruly
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> default history len is -1 (infinite), which may grow unruly</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">readline</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_history_length</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-keyword hl-control hl-exception hl-catch hl-python">except</span> <span class="hl-support hl-type hl-exception hl-python">FileNotFoundError</span><span class="hl-punctuation hl-section hl-block hl-exception hl-catch hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span>

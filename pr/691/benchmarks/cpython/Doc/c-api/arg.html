@@ -271,8 +271,8 @@
 <p>These functions are useful when creating your own extension functions and
 methods.  Additional information and examples are available in
 <a href="../extending/index.html#extending-index">Extending and Embedding the Python Interpreter</a>.</p>
-<p>The first three of these functions described, <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>,
-<a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a>, and <a class="reference internal" href="arg.html#c:function:PyArg_Parse"><code class="xref c function docutils literal">PyArg_Parse</code></a>, all use <em>format
+<p>The first three of these functions described, <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>,
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a>, and <a class="reference internal" href="arg.html#c:function:PyArg_Parse"><code class="xref c function docutils literal">PyArg_Parse()</code></a>, all use <em>format
 strings</em> which are used to tell the function about the expected arguments.  The
 format strings use the same syntax for each of these functions.</p>
 <h2 id="parsing-arguments">Parsing arguments</h2>
@@ -303,11 +303,11 @@ area.</p>
 This locks the underlying buffer so that the caller can subsequently use
 the buffer even inside a <a href="#" class="broken-link"><code class="xref c type docutils literal">Py_BEGIN_ALLOW_THREADS</code></a>
 block without the risk of mutable data being resized or destroyed.
-As a result, <strong>you have to call</strong> <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a> after you have
+As a result, <strong>you have to call</strong> <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release()</code></a> after you have
 finished processing the data (or in any early abort case).</p>
 </li>
 <li><p>The <code>es</code>, <code>es#</code>, <code>et</code> and <code>et#</code> formats allocate the result buffer.
-<strong>You have to call</strong> <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a> after you have finished
+<strong>You have to call</strong> <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free()</code></a> after you have finished
 processing the data (or in any early abort case).</p>
 </li>
 <li><a id="c-arg-borrowed-buffer"></a>
@@ -340,7 +340,7 @@ to C strings using <code>'utf-8'</code> encoding. If this conversion fails, a
   <p class="admonition-title">Note</p>
 <p>This format does not accept <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a>.  If you want to accept
 filesystem paths and convert them to C character strings, it is
-preferable to use the <code>O&amp;</code> format with <a class="reference internal" href="unicode.html#c:function:PyUnicode_FSConverter"><code class="xref c function docutils literal">PyUnicode_FSConverter</code></a>
+preferable to use the <code>O&amp;</code> format with <a class="reference internal" href="unicode.html#c:function:PyUnicode_FSConverter"><code class="xref c function docutils literal">PyUnicode_FSConverter()</code></a>
 as <em>converter</em>.</p>
 </div>
 <div class="versionchanged">
@@ -414,7 +414,7 @@ object.  The C variable may also be declared as :c:expr:`PyObject*`.</p>
 <dd><p>This format accepts any object which implements the read-write buffer
 interface. It fills a <a class="reference internal" href="buffer.html#c:type:Py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure provided by the caller.
 The buffer may contain embedded null bytes. The caller has to call
-<a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a> when it is done with the buffer.</p>
+<a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release()</code></a> when it is done with the buffer.</p>
 </dd>
 <dt><code>es</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) [const char *encoding, char **buffer]</dt>
 <dd><p>This variant on <code>s</code> is used for encoding Unicode into a character buffer.
@@ -426,9 +426,9 @@ An exception is raised if the named encoding is not known to Python.  The
 second argument must be a :c:expr:`char**`; the value of the pointer it
 references will be set to a buffer with the contents of the argument text.
 The text will be encoded in the encoding specified by the first argument.</p>
-<p><a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> will allocate a buffer of the needed size, copy the
+<p><a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> will allocate a buffer of the needed size, copy the
 encoded data into this buffer and adjust <em>*buffer</em> to reference the newly
-allocated storage.  The caller is responsible for calling <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a> to
+allocated storage.  The caller is responsible for calling <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free()</code></a> to
 free the allocated buffer after use.</p>
 </dd>
 <dt><code>et</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>) [const char *encoding, char **buffer]</dt>
@@ -453,9 +453,9 @@ will be set to the number of bytes in the output buffer.</p>
 <p>If <em>*buffer</em> points a <code>NULL</code> pointer, the function will allocate a buffer of
 the needed size, copy the encoded data into this buffer and set <em>*buffer</em> to
 reference the newly allocated storage.  The caller is responsible for calling
-<a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a> to free the allocated buffer after usage.</p>
+<a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free()</code></a> to free the allocated buffer after usage.</p>
 <p>If <em>*buffer</em> points to a non-<code>NULL</code> pointer (an already allocated buffer),
-<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> will use this location as the buffer and interpret the
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> will use this location as the buffer and interpret the
 initial value of <em>*buffer_length</em> as the buffer size.  It will then copy the
 encoded data into the buffer and NUL-terminate it.  If the buffer is not large
 enough, a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be set.</p>
@@ -476,8 +476,8 @@ encoding passed in as parameter.</p>
 <h3 id="numbers">Numbers</h3>
 <p>These formats allow representing Python numbers or single characters as C numbers.
 Formats that require <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>, <a class="reference internal" href="../library/functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> or <a class="reference internal" href="../library/functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> can
-also use the corresponding special methods <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>,
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__</code></a> to convert
+also use the corresponding special methods <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a>,
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__()</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a> to convert
 the Python object to the required type.</p>
 <p>For signed integer formats, <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> is raised if the value
 is out of range for the C type.
@@ -515,7 +515,7 @@ checking.</p>
 overflow checking.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> if available.</p>
+<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> if available.</p>
 </div>
 </dd>
 <dt><code>L</code> (<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) [long long]</dt>
@@ -526,7 +526,7 @@ overflow checking.</p>
 without overflow checking.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> if available.</p>
+<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> if available.</p>
 </div>
 </dd>
 <dt><code>n</code> (<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) [<a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
@@ -594,8 +594,8 @@ second time if the argument parsing eventually fails, giving the converter a
 chance to release any memory that it had already allocated. In this second
 call, the <em>object</em> parameter will be <code>NULL</code>; <em>address</em> will have the same value
 as in the original call.</p>
-<p>Examples of converters: <a class="reference internal" href="unicode.html#c:function:PyUnicode_FSConverter"><code class="xref c function docutils literal">PyUnicode_FSConverter</code></a> and
-<a class="reference internal" href="unicode.html#c:function:PyUnicode_FSDecoder"><code class="xref c function docutils literal">PyUnicode_FSDecoder</code></a>.</p>
+<p>Examples of converters: <a class="reference internal" href="unicode.html#c:function:PyUnicode_FSConverter"><code class="xref c function docutils literal">PyUnicode_FSConverter()</code></a> and
+<a class="reference internal" href="unicode.html#c:function:PyUnicode_FSDecoder"><code class="xref c function docutils literal">PyUnicode_FSDecoder()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.1:</span></p>
 <p><code class="xref c macro docutils literal">Py_CLEANUP_SUPPORTED</code> was added.</p>
@@ -639,11 +639,11 @@ inside nested parentheses.  They are:</p>
 <dd><p>Indicates that the remaining arguments in the Python argument list are optional.
 The C variables corresponding to optional arguments should be initialized to
 their default value — when an optional argument is not specified,
-<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> does not touch the contents of the corresponding C
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> does not touch the contents of the corresponding C
 variable(s).</p>
 </dd>
 <dt><code>$</code></dt>
-<dd><p><a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> only:
+<dd><p><a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a> only:
 Indicates that the remaining arguments in the Python argument list are
 keyword-only.  Currently, all keyword-only arguments must also be optional
 arguments, so <code>|</code> must always be specified before <code>$</code> in the format
@@ -655,7 +655,7 @@ string.</p>
 <dt><code>:</code></dt>
 <dd><p>The list of format units ends here; the string after the colon is used as the
 function name in error messages (the “associated value” of the exception that
-<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> raises).</p>
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> raises).</p>
 </dd>
 <dt><code>;</code></dt>
 <dd><p>The list of format units ends here; the string after the semicolon is used as
@@ -688,7 +688,7 @@ raises the appropriate exception.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyArg_VaParse"><code class="sig-name">int PyArg_VaParse(PyObject *args, const char *format, va_list vargs)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>, except that it accepts a va_list rather
+  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>, except that it accepts a va_list rather
 than a variable number of arguments.</p>
 </dd>
 </dl>
@@ -722,14 +722,14 @@ Added support for non-ASCII keyword parameter names.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyArg_VaParseTupleAndKeywords"><code class="sig-name">int PyArg_VaParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, va_list vargs)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a>, except that it accepts a
+  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a>, except that it accepts a
 va_list rather than a variable number of arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyArg_ValidateKeywordArguments"><code class="sig-name">int PyArg_ValidateKeywordArguments(PyObject *)</code></dt>
   <dd><p>Ensure that the keys in the keywords argument dictionary are strings.  This
-is only needed if <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> is not used, since the
+is only needed if <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a> is not used, since the
 latter already does this check.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -743,8 +743,7 @@ into a local variable.  Returns true on success; on failure, it returns
 false and raises the appropriate exception.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-c"><span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Function using METH_O calling convention
-</span></span>
+<span class="hl-source hl-c"><span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Function using METH_O calling convention</span></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyObject<span class="hl-keyword hl-operator hl-c">*</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">my_function</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">module</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">arg</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
@@ -752,8 +751,7 @@ false and raises the appropriate exception.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-c">!</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyArg_Parse</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">arg<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>i:my_function<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>value</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> ... use value ...
-</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> ... use value ...</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 </dd>
 </dl>
@@ -788,8 +786,8 @@ will be set if there was a failure.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> result<span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
-<p>The call to <a class="reference internal" href="arg.html#c:function:PyArg_UnpackTuple"><code class="xref c function docutils literal">PyArg_UnpackTuple</code></a> in this example is entirely equivalent to
-this call to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>:</p>
+<p>The call to <a class="reference internal" href="arg.html#c:function:PyArg_UnpackTuple"><code class="xref c function docutils literal">PyArg_UnpackTuple()</code></a> in this example is entirely equivalent to
+this call to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyArg_ParseTuple</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">args<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>O|O:ref<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>object<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>callback</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span></span></pre></div>
 </dd>
@@ -798,8 +796,8 @@ this call to <a class="reference internal" href="arg.html#c:function:PyArg_Parse
   <dt id="c:macro:PY_CXX_CONST"><code class="sig-name">PY_CXX_CONST</code></dt>
   <dd><p>The value to be inserted, if any, before :c:expr:`char * const *`
 in the <em>keywords</em> parameter declaration of
-<a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> and
-<a class="reference internal" href="arg.html#c:function:PyArg_VaParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_VaParseTupleAndKeywords</code></a>.
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a> and
+<a class="reference internal" href="arg.html#c:function:PyArg_VaParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_VaParseTupleAndKeywords()</code></a>.
 Default empty for C and <code>const</code> for C++
 (:c:expr:`const char * const *`).
 To override, define it to the desired value before including
@@ -816,7 +814,7 @@ To override, define it to the desired value before including
 <code>PyArg_Parse*</code> family of functions and a sequence of values.  Returns
 the value or <code>NULL</code> in the case of an error; an exception will be raised if
 <code>NULL</code> is returned.</p>
-<p><a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> does not always build a tuple.  It builds a tuple only if
+<p><a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> does not always build a tuple.  It builds a tuple only if
 its format string contains two or more format units.  If the format string is
 empty, it returns <code>None</code>; if it contains exactly one format unit, it returns
 whatever object is described by that format unit.  To force it to return a tuple
@@ -824,10 +822,10 @@ of size 0 or one, parenthesize the format string.</p>
 <p>When memory buffers are passed as parameters to supply data to build objects, as
 for the <code>s</code> and <code>s#</code> formats, the required data is copied.  Buffers provided
 by the caller are never referenced by the objects created by
-<a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>.  In other words, if your code invokes <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>
-and passes the allocated memory to <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, your code is
-responsible for calling <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> for that memory once
-<a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> returns.</p>
+<a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a>.  In other words, if your code invokes <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>
+and passes the allocated memory to <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a>, your code is
+responsible for calling <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a> for that memory once
+<a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> returns.</p>
 <p>In the following description, the quoted form is the format unit; the entry in
 (round) parentheses is the Python object type that the format unit will return;
 and the entry in [square] brackets is the type of the C value(s) to be passed.</p>
@@ -944,7 +942,7 @@ object of length 1.</p>
 (i.e. its reference count is incremented by one).
 If the object passed in is a <code>NULL</code> pointer, it is assumed
 that this was caused because the call producing the argument found an error and
-set an exception. Therefore, <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> will return <code>NULL</code> but won’t
+set an exception. Therefore, <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a> will return <code>NULL</code> but won’t
 raise an exception.  If no exception has been raised yet, <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> is
 set.</p>
 </dd>
@@ -980,7 +978,7 @@ set and <code>NULL</code> returned.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_VaBuildValue"><code class="sig-name">PyObject* Py_VaBuildValue(const char *format, va_list vargs)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, except that it accepts a va_list
+  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a>, except that it accepts a va_list
 rather than a variable number of arguments.</p>
 </dd>
 </dl>

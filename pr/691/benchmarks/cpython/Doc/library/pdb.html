@@ -412,7 +412,7 @@ You can then step through the code following this statement, and continue
 running without the debugger using the continue command.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>The built-in <a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint</code></a>, when called with defaults, can be used
+<p>The built-in <a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint()</code></a>, when called with defaults, can be used
 instead of <code>import pdb; pdb.set_trace()</code>.</p>
 </div>
 <div class="highlight hl-code"><pre>
@@ -527,20 +527,20 @@ statement using step or next (all these commands are
 explained below).  The optional <em>globals</em> and <em>locals</em> arguments specify the
 environment in which the code is executed; by default the dictionary of the
 module <a class="reference internal" href="__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> is used.  (See the explanation of the built-in
-<a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> or <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> functions.)</p>
+<a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> or <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a> functions.)</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:pdb.runeval"><code class="sig-name">runeval(expression, globals=None, locals=None)</code></dt>
   <dd><p>Evaluate the <em>expression</em> (given as a string or a code object) under debugger
-control.  When <a class="reference internal" href="pdb.html#py:function:pdb.runeval"><code class="xref py function docutils literal">runeval</code></a> returns, it returns the value of the
-<em>expression</em>.  Otherwise this function is similar to <a class="reference internal" href="pdb.html#py:function:pdb.run"><code class="xref py function docutils literal">run</code></a>.</p>
+control.  When <a class="reference internal" href="pdb.html#py:function:pdb.runeval"><code class="xref py function docutils literal">runeval()</code></a> returns, it returns the value of the
+<em>expression</em>.  Otherwise this function is similar to <a class="reference internal" href="pdb.html#py:function:pdb.run"><code class="xref py function docutils literal">run()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:pdb.runcall"><code class="sig-name">runcall(function, *args, **kwds)</code></dt>
   <dd><p>Call the <em>function</em> (a function or method object, not a string) with the
-given arguments.  When <a class="reference internal" href="pdb.html#py:function:pdb.runcall"><code class="xref py function docutils literal">runcall</code></a> returns, it returns whatever the
+given arguments.  When <a class="reference internal" href="pdb.html#py:function:pdb.runcall"><code class="xref py function docutils literal">runcall()</code></a> returns, it returns whatever the
 function call returned.  The debugger prompt appears as soon as the function
 is entered.</p>
 </dd>
@@ -559,7 +559,7 @@ when the debugger starts.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p><a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">set_trace</code></a> will enter the debugger immediately, rather than
+<p><a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">set_trace()</code></a> will enter the debugger immediately, rather than
 on the next line of code to be executed.</p>
 </div>
 <div class="versionadded">
@@ -610,7 +610,7 @@ use if none is specified when instantiating <a class="reference internal" href="
 specified, the default is <code>'settrace'</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint</code></a> and <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">set_trace</code></a> will not be affected by this
+<p><a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint()</code></a> and <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">set_trace()</code></a> will not be affected by this
 function. They always use <code>'monitoring'</code> backend.</p>
 </div>
 <div class="versionadded">
@@ -626,7 +626,7 @@ function. They always use <code>'monitoring'</code> backend.</p>
 </div>
 </dd>
 </dl>
-<p>The <code>run*</code> functions and <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">set_trace</code></a> are aliases for instantiating the
+<p>The <code>run*</code> functions and <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">set_trace()</code></a> are aliases for instantiating the
 <a class="reference internal" href="pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a> class and calling the method of the same name.  If you want to
 access further features, you have to do this yourself:</p>
 <dl class="py class">
@@ -650,7 +650,7 @@ Valid values are <code>'inline'</code> (used by the breakpoint() builtin),
 or <code>None</code> (for backwards compatible behaviour, as before the <em>mode</em>
 argument was added).</p>
 <p>The <em>backend</em> argument specifies the backend to use for the debugger. If <code>None</code>
-is passed, the default backend will be used. See <a class="reference internal" href="pdb.html#py:function:pdb.set_default_backend"><code class="xref py function docutils literal">set_default_backend</code></a>.
+is passed, the default backend will be used. See <a class="reference internal" href="pdb.html#py:function:pdb.set_default_backend"><code class="xref py function docutils literal">set_default_backend()</code></a>.
 Otherwise the supported backends are <code>'settrace'</code> and <code>'monitoring'</code>.</p>
 <p>The <em>colorize</em> argument, if set to <code>True</code>, will enable colorized output in the
 debugger, if color is supported. This will highlight source code displayed in pdb.</p>
@@ -688,7 +688,7 @@ Previously, a SIGINT handler was never set by Pdb.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Inline breakpoints like <a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint</code></a> or <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">pdb.set_trace</code></a> will
+<p>Inline breakpoints like <a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint()</code></a> or <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">pdb.set_trace()</code></a> will
 always stop the program at calling frame, ignoring the <em>skip</em> pattern (if any).</p>
 </div>
 <dl class="py method">

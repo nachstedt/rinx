@@ -302,23 +302,23 @@ Python see <a class="reference internal" href="../library/stdtypes.html#py:class
 <p>Simple objects such as <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> expose their
 underlying buffer in byte-oriented form.  Other forms are possible; for example,
 the elements exposed by an <a class="reference internal" href="../library/array.html#py:class:array.array"><code class="xref py class docutils literal">array.array</code></a> can be multi-byte values.</p>
-<p>An example consumer of the buffer interface is the <a class="reference internal" href="../library/io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write</code></a>
+<p>An example consumer of the buffer interface is the <a class="reference internal" href="../library/io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write()</code></a>
 method of file objects: any object that can export a series of bytes through
-the buffer interface can be written to a file.  While <code class="xref py method docutils literal">write</code> only
+the buffer interface can be written to a file.  While <code class="xref py method docutils literal">write()</code> only
 needs read-only access to the internal contents of the object passed to it,
-other methods such as <a class="reference internal" href="../library/io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto</code></a> need write access
+other methods such as <a class="reference internal" href="../library/io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a> need write access
 to the contents of their argument.  The buffer interface allows objects to
 selectively allow or reject exporting of read-write and read-only buffers.</p>
 <p>There are two ways for a consumer of the buffer interface to acquire a buffer
 over a target object:</p>
 <ul>
-<li><p>call <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a> with the right parameters;</p>
+<li><p>call <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer()</code></a> with the right parameters;</p>
 </li>
-<li><p>call <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> (or one of its siblings) with one of the
+<li><p>call <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a> (or one of its siblings) with one of the
 <code>y*</code>, <code>w*</code> or <code>s*</code> <a href="arg.html#arg-parsing">format codes</a>.</p>
 </li>
 </ul>
-<p>In both cases, <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a> must be called when the buffer
+<p>In both cases, <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release()</code></a> must be called when the buffer
 isn’t needed anymore.  Failure to do so could lead to various issues such as
 resource leaks.</p>
 <div class="versionadded">
@@ -342,7 +342,7 @@ around a buffer is needed, a <a href="memoryview.html#memoryview-objects">memory
 can be created.</p>
 <p>For short instructions how to write an exporting object, see
 <a href="typeobj.html#buffer-structs">Buffer Object Structures</a>. For obtaining
-a buffer, see <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a>.</p>
+a buffer, see <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer()</code></a>.</p>
 <dl class="c type">
   <dt id="c:type:Py_buffer"><code class="sig-name">Py_buffer</code></dt>
   <dd><dl class="c member">
@@ -361,10 +361,10 @@ the memory block.</p>
 the consumer and automatically released
 (i.e. reference count decremented)
 and set to <code>NULL</code> by
-<a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a>. The field is the equivalent of the return
+<a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release()</code></a>. The field is the equivalent of the return
 value of any standard C-API function.</p>
 <p>As a special case, for <em>temporary</em> buffers that are wrapped by
-<a class="reference internal" href="memoryview.html#c:function:PyMemoryView_FromBuffer"><code class="xref c function docutils literal">PyMemoryView_FromBuffer</code></a> or <a class="reference internal" href="buffer.html#c:function:PyBuffer_FillInfo"><code class="xref c function docutils literal">PyBuffer_FillInfo</code></a>
+<a class="reference internal" href="memoryview.html#c:function:PyMemoryView_FromBuffer"><code class="xref c function docutils literal">PyMemoryView_FromBuffer()</code></a> or <a class="reference internal" href="buffer.html#c:function:PyBuffer_FillInfo"><code class="xref c function docutils literal">PyBuffer_FillInfo()</code></a>
 this field is <code>NULL</code>. In general, exporting objects MUST NOT
 use this scheme.</p>
 </dd>
@@ -388,7 +388,7 @@ by the <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><
 </dl>
 <dl class="c member">
   <dt id="c:member:Py_buffer.itemsize"><code class="sig-name">Py_ssize_t itemsize</code></dt>
-  <dd><p>Item size in bytes of a single element. Same as the value of <a class="reference internal" href="../library/struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">struct.calcsize</code></a>
+  <dd><p>Item size in bytes of a single element. Same as the value of <a class="reference internal" href="../library/struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">struct.calcsize()</code></a>
 called on non-<code>NULL</code> <a class="reference internal" href="buffer.html#c:member:Py_buffer.format"><code class="xref c member docutils literal">format</code></a> values.</p>
 <p>Important exception: If a consumer requests a buffer without the
 <a class="reference internal" href="buffer.html#c:macro:PyBUF_FORMAT"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> flag, <a class="reference internal" href="buffer.html#c:member:Py_buffer.format"><code class="xref c member docutils literal">format</code></a> will
@@ -480,7 +480,7 @@ Currently set to 64.</p>
 </dl>
 <h2 id="buffer-request-types">Buffer request types</h2>
 <p>Buffers are usually obtained by sending a buffer request to an exporting
-object via <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a>. Since the complexity of the logical
+object via <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer()</code></a>. Since the complexity of the logical
 structure of the memory can vary drastically, the consumer uses the <em>flags</em>
 argument to specify the exact buffer type it can handle.</p>
 <p>All <a class="reference internal" href="buffer.html#c:type:Py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> fields are unambiguously defined by the request
@@ -683,7 +683,7 @@ must be C-contiguous.</p>
 the previous section. For convenience, the buffer protocol provides frequently
 used combinations as single flags.</p>
 <p>In the following table <em>U</em> stands for undefined contiguity. The consumer would
-have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer_IsContiguous"><code class="xref c function docutils literal">PyBuffer_IsContiguous</code></a> to determine contiguity.</p>
+have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer_IsContiguous"><code class="xref c function docutils literal">PyBuffer_IsContiguous()</code></a> to determine contiguity.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'tabularcolumns'</p>
 <pre class="directive-error-source">.. tabularcolumns:: |p{0.35\linewidth}|l|l|l|l|l|l|</pre>
@@ -936,7 +936,7 @@ and suboffsets:</p>
 <dl class="c function">
   <dt id="c:function:PyObject_CheckBuffer"><code class="sig-name">int PyObject_CheckBuffer(PyObject *obj)</code></dt>
   <dd><p>Return <code>1</code> if <em>obj</em> supports the buffer interface otherwise <code>0</code>.  When <code>1</code> is
-returned, it doesn’t guarantee that <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a> will
+returned, it doesn’t guarantee that <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer()</code></a> will
 succeed.  This function always succeeds.</p>
 </dd>
 </dl>
@@ -950,9 +950,9 @@ return <code>-1</code>.</p>
 to <em>exporter</em> and return 0. In the case of chained buffer providers
 that redirect requests to a single object, <code>view-&gt;obj</code> MAY
 refer to this object instead of <em>exporter</em> (See <a href="typeobj.html#buffer-structs">Buffer Object Structures</a>).</p>
-<p>Successful calls to <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a> must be paired with calls
-to <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a>, similar to <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a>.
-Thus, after the consumer is done with the buffer, <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a>
+<p>Successful calls to <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer()</code></a> must be paired with calls
+to <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release()</code></a>, similar to <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a>.
+Thus, after the consumer is done with the buffer, <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release()</code></a>
 must be called exactly once.</p>
 </dd>
 </dl>
@@ -963,7 +963,7 @@ must be called exactly once.</p>
 <code>view-&gt;obj</code>. This function MUST be called when the buffer
 is no longer being used, otherwise reference leaks may occur.</p>
 <p>It is an error to call this function on a buffer that was not obtained via
-<a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a>.</p>
+<a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">

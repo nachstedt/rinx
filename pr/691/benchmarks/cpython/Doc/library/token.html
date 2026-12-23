@@ -572,7 +572,7 @@ Used in <a href="../reference/toplevel_components.html#top-level">top-level gram
 <dl class="py data">
   <dt id="py:data:token.ENCODING"><code class="sig-name">ENCODING</code></dt>
   <dd><p>Token value that indicates the encoding used to decode the source bytes
-into text. The first token returned by <a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize.tokenize</code></a> will
+into text. The first token returned by <a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize.tokenize()</code></a> will
 always be an <code>ENCODING</code> token.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
@@ -604,7 +604,7 @@ with the <a class="reference internal" href="ast.html#py:data:ast.PyCF_TYPE_COMM
   <dd><p>Token value indicating a <a href="../reference/lexical_analysis.html#soft-keywords">soft keyword</a>.</p>
 <p>The tokenizer never produces this value.
 To check for a soft keyword, pass a <a class="reference internal" href="token.html#py:data:token.NAME"><code class="xref py data docutils literal">NAME</code></a> token’s string to
-<a class="reference internal" href="keyword.html#py:function:keyword.issoftkeyword"><code class="xref py function docutils literal">keyword.issoftkeyword</code></a>.</p>
+<a class="reference internal" href="keyword.html#py:function:keyword.issoftkeyword"><code class="xref py function docutils literal">keyword.issoftkeyword()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -1096,7 +1096,7 @@ now tokenized as <a class="reference internal" href="token.html#py:data:token.NA
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Added <a class="reference internal" href="token.html#py:data:token.TYPE_COMMENT"><code class="xref py data docutils literal">TYPE_COMMENT</code></a>, <a class="reference internal" href="token.html#py:data:token.TYPE_IGNORE"><code class="xref py data docutils literal">TYPE_IGNORE</code></a>, <a class="reference internal" href="token.html#py:data:token.COLONEQUAL"><code class="xref py data docutils literal">COLONEQUAL</code></a>.
 Added <code class="xref py data docutils literal">AWAIT</code> and <code class="xref py data docutils literal">ASYNC</code> tokens back (they’re needed
-to support parsing older Python versions for <a class="reference internal" href="ast.html#py:function:ast.parse"><code class="xref py function docutils literal">ast.parse</code></a> with
+to support parsing older Python versions for <a class="reference internal" href="ast.html#py:function:ast.parse"><code class="xref py function docutils literal">ast.parse()</code></a> with
 <code>feature_version</code> set to 6 or lower).</p>
 </div>
 <div class="versionchanged">

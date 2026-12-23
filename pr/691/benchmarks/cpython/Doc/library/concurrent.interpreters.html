@@ -498,8 +498,8 @@ operation.</p>
 <p>No other threads are automatically started for the operation.
 There is <a href="#interp-call-in-thread">a helper</a> for that though.
 There is another dedicated helper for calling the builtin
-<a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> in an interpreter.</p>
-<p>When <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> (or <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>) are called in an interpreter,
+<a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> in an interpreter.</p>
+<p>When <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> (or <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>) are called in an interpreter,
 they run using the interpreter’s <code class="xref py module docutils literal">__main__</code> module as the
 “globals” namespace.  The same is true for functions that aren’t
 associated with any module.  This is the same as how scripts invoked
@@ -538,7 +538,7 @@ message passing, but can even mean sharing data in some carefully
 managed way.</p>
 <p>With this in mind, the <code class="xref py module docutils literal">concurrent.interpreters</code> module provides
 a <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> implementation, available through
-<a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create_queue"><code class="xref py function docutils literal">create_queue</code></a>.</p>
+<a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create_queue"><code class="xref py function docutils literal">create_queue()</code></a>.</p>
 <a id="interp-object-sharing"></a>
 <h3 id="sharing-objects">“Sharing” Objects</h3>
 <p>Any data actually shared between interpreters loses the thread-safety
@@ -612,7 +612,7 @@ object for it.</p>
   <dt id="py:class:concurrent.interpreters.Interpreter"><em class="property">class</em> <code class="sig-name">Interpreter(id)</code></dt>
   <dd><p>A single interpreter in the current process.</p>
 <p>Generally, <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> shouldn’t be called directly.
-Instead, use <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create"><code class="xref py function docutils literal">create</code></a> or one of the other module functions.</p>
+Instead, use <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create"><code class="xref py function docutils literal">create()</code></a> or one of the other module functions.</p>
 <dl class="py attribute">
   <dt id="py:attribute:concurrent.interpreters.Interpreter.id"><code class="sig-name">id</code></dt>
   <dd><p>(read-only)</p>
@@ -697,7 +697,7 @@ an object cannot be sent to another interpreter.</p>
   <dt id="py:class:concurrent.interpreters.Queue"><em class="property">class</em> <code class="sig-name">Queue(id)</code></dt>
   <dd><p>A wrapper around a low-level, cross-interpreter queue, which
 implements the <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> interface.  The underlying queue
-can only be created through <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create_queue"><code class="xref py function docutils literal">create_queue</code></a>.</p>
+can only be created through <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create_queue"><code class="xref py function docutils literal">create_queue()</code></a>.</p>
 <p>Some objects are actually shared and some are copied efficiently,
 but most are copied via <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>.  See <a href="concurrent.interpreters.html#interp-object-sharing">“Sharing” Objects</a>.</p>
 <dl class="py attribute">
@@ -711,14 +711,14 @@ but most are copied via <a class="reference internal" href="pickle.html#py:modul
 <dl class="py exception">
   <dt id="py:exception:concurrent.interpreters.QueueEmptyError"><em class="property">exception</em> <code class="sig-name">QueueEmptyError</code></dt>
   <dd><p>This exception, a subclass of <a class="reference internal" href="queue.html#py:exception:queue.Empty"><code class="xref py exception docutils literal">queue.Empty</code></a>, is raised from
-<code class="xref py method docutils literal">Queue.get</code> and <code class="xref py method docutils literal">Queue.get_nowait</code> when the queue
+<code class="xref py method docutils literal">Queue.get()</code> and <code class="xref py method docutils literal">Queue.get_nowait()</code> when the queue
 is empty.</p>
 </dd>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:concurrent.interpreters.QueueFullError"><em class="property">exception</em> <code class="sig-name">QueueFullError</code></dt>
   <dd><p>This exception, a subclass of <a class="reference internal" href="queue.html#py:exception:queue.Full"><code class="xref py exception docutils literal">queue.Full</code></a>, is raised from
-<code class="xref py method docutils literal">Queue.put</code> and <code class="xref py method docutils literal">Queue.put_nowait</code> when the queue
+<code class="xref py method docutils literal">Queue.put()</code> and <code class="xref py method docutils literal">Queue.put_nowait()</code> when the queue
 is full.</p>
 </dd>
 </dl>
@@ -729,8 +729,7 @@ is full.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">interp</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">interpreters</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Run in the current OS thread.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Run in the current OS thread.</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">interp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exec</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">print(&quot;spam!&quot;)<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -754,8 +753,7 @@ is full.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">interp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">call</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Run in new OS thread.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Run in new OS thread.</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">interp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">call_in_thread</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>

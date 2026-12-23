@@ -427,7 +427,7 @@ raise <a class="reference internal" href="exceptions.html#py:exception:FileNotFo
   <dd><p>Returns an <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterable</span></a> of strings over the contents of
 the package. Do note that it is not required that all names
 returned by the iterator be actual resources, e.g. it is
-acceptable to return names for which <a class="reference internal" href="importlib.resources.abc.html#py:method:importlib.resources.abc.ResourceReader.is_resource"><code class="xref py method docutils literal">is_resource</code></a> would
+acceptable to return names for which <a class="reference internal" href="importlib.resources.abc.html#py:method:importlib.resources.abc.ResourceReader.is_resource"><code class="xref py method docutils literal">is_resource()</code></a> would
 be false.</p>
 <p>Allowing non-resource names to be returned is to allow for
 situations where how a package and its resources are stored
@@ -446,7 +446,7 @@ directly.</p>
   <dd><p>An object with a subset of <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> methods suitable for
 traversing directories and opening files.</p>
 <p>For a representation of the object on the file-system, use
-<a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.as_file</code></a>.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.as_file()</code></a>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:importlib.resources.abc.Traversable.name"><code class="sig-name">name</code></dt>
   <dd><p>Abstract. The base name of this object without any parent references.</p>
@@ -520,7 +520,7 @@ accepted by <a class="reference internal" href="io.html#py:class:io.TextIOWrappe
 <dl class="py class">
   <dt id="py:class:importlib.resources.abc.TraversableResources"><em class="property">class</em> <code class="sig-name">TraversableResources</code></dt>
   <dd><p>An abstract base class for resource readers capable of serving
-the <a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.files</code></a> interface. Subclasses
+the <a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.files()</code></a> interface. Subclasses
 <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">ResourceReader</code></a> and provides
 concrete implementations of the <code class="xref py class docutils literal">ResourceReader</code>’s
 abstract methods. Therefore, any loader supplying

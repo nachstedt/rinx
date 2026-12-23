@@ -149,7 +149,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="reprlib.html">reprlib — Alternate repr implementation</a>
+            <a href="reprlib.html">reprlib — Alternate repr() implementation</a>
             
           </li>
         
@@ -412,7 +412,7 @@
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="reprlib.html">&larr; reprlib — Alternate repr implementation</a>
+        <a class="prev" href="reprlib.html">&larr; reprlib — Alternate repr() implementation</a>
         <a class="next" href="graphlib.html">graphlib — Functionality to operate with graph-like structures &rarr;</a>
       </nav>
       
@@ -470,15 +470,13 @@ using function-call syntax:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">enum</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Enum</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> class syntax
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> class syntax</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Enum</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">RED</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">GREEN</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">BLUE</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> functional syntax
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> functional syntax</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Enum</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Color<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">RED<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">GREEN<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">BLUE<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Even though we can use :keyword:`class` syntax to create Enums, Enums
 are not normal Python classes.  See
@@ -538,7 +536,7 @@ to keep the <a class="reference internal" href="stdtypes.html#py:class:str"><cod
 <p><a class="reference internal" href="enum.html#py:class:enum.EnumCheck"><code class="xref py class docutils literal">EnumCheck</code></a></p>
 <blockquote>
 <p>An enumeration with the values <code>CONTINUOUS</code>, <code>NAMED_FLAGS</code>, and
-<code>UNIQUE</code>, for use with <a class="reference internal" href="enum.html#py:function:enum.verify"><code class="xref py function docutils literal">verify</code></a> to ensure various constraints
+<code>UNIQUE</code>, for use with <a class="reference internal" href="enum.html#py:function:enum.verify"><code class="xref py function docutils literal">verify()</code></a> to ensure various constraints
 are met by a given enumeration.</p>
 </blockquote>
 <p><a class="reference internal" href="enum.html#py:class:enum.FlagBoundary"><code class="xref py class docutils literal">FlagBoundary</code></a></p>
@@ -557,36 +555,36 @@ are dealt with in an enumeration.</p>
 <a class="reference internal" href="enum.html#py:class:enum.StrEnum"><code class="xref py class docutils literal">StrEnum</code></a> defaults to the lower-cased version of the member name,
 while other Enums default to 1 and increase from there.</p>
 </blockquote>
-<p><a class="reference internal" href="enum.html#py:function:enum.property"><code class="xref py function docutils literal">property</code></a></p>
+<p><a class="reference internal" href="enum.html#py:function:enum.property"><code class="xref py function docutils literal">property()</code></a></p>
 <blockquote>
 <p>Allows <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a> members to have attributes without conflicting with
 member names.  The <code>value</code> and <code>name</code> attributes are implemented this
 way.</p>
 </blockquote>
-<p><a class="reference internal" href="enum.html#py:function:enum.unique"><code class="xref py function docutils literal">unique</code></a></p>
+<p><a class="reference internal" href="enum.html#py:function:enum.unique"><code class="xref py function docutils literal">unique()</code></a></p>
 <blockquote>
 <p>Enum class decorator that ensures only one name is bound to any one value.</p>
 </blockquote>
-<p><a class="reference internal" href="enum.html#py:function:enum.verify"><code class="xref py function docutils literal">verify</code></a></p>
+<p><a class="reference internal" href="enum.html#py:function:enum.verify"><code class="xref py function docutils literal">verify()</code></a></p>
 <blockquote>
 <p>Enum class decorator that checks user-selectable constraints on an
 enumeration.</p>
 </blockquote>
-<p><a class="reference internal" href="enum.html#py:function:enum.member"><code class="xref py function docutils literal">member</code></a></p>
+<p><a class="reference internal" href="enum.html#py:function:enum.member"><code class="xref py function docutils literal">member()</code></a></p>
 <blockquote>
 <p>Make <code>obj</code> a member.  Can be used as a decorator.</p>
 </blockquote>
-<p><a class="reference internal" href="enum.html#py:function:enum.nonmember"><code class="xref py function docutils literal">nonmember</code></a></p>
+<p><a class="reference internal" href="enum.html#py:function:enum.nonmember"><code class="xref py function docutils literal">nonmember()</code></a></p>
 <blockquote>
 <p>Do not make <code>obj</code> a member.  Can be used as a decorator.</p>
 </blockquote>
-<p><a class="reference internal" href="enum.html#py:function:enum.global_enum"><code class="xref py function docutils literal">global_enum</code></a></p>
+<p><a class="reference internal" href="enum.html#py:function:enum.global_enum"><code class="xref py function docutils literal">global_enum()</code></a></p>
 <blockquote>
-<p>Modify the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> and <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> of an enum
+<p>Modify the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> and <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> of an enum
 to show its members as belonging to the module instead of its class,
 and export the enum members to the global namespace.</p>
 </blockquote>
-<p><a class="reference internal" href="enum.html#py:function:enum.show_flag_values"><code class="xref py function docutils literal">show_flag_values</code></a></p>
+<p><a class="reference internal" href="enum.html#py:function:enum.show_flag_values"><code class="xref py function docutils literal">show_flag_values()</code></a></p>
 <blockquote>
 <p>Return a list of all power-of-two integers contained in a flag.</p>
 </blockquote>
@@ -610,8 +608,8 @@ and export the enum members to the global namespace.</p>
   <dd><p><em>EnumType</em> is the <a class="reference internal" href="../glossary.html#term-metaclass"><span class="xref std std-term">metaclass</span></a> for <em>enum</em> enumerations.  It is possible
 to subclass <em>EnumType</em> – see <a href="../howto/enum.html#enumtype-examples">Subclassing EnumType</a>
 for details.</p>
-<p><code>EnumType</code> is responsible for setting the correct <code class="xref py method docutils literal">__repr__</code>,
-<code class="xref py method docutils literal">__str__</code>, <code class="xref py method docutils literal">__format__</code>, and <code class="xref py method docutils literal">__reduce__</code> methods on the
+<p><code>EnumType</code> is responsible for setting the correct <code class="xref py method docutils literal">__repr__()</code>,
+<code class="xref py method docutils literal">__str__()</code>, <code class="xref py method docutils literal">__format__()</code>, and <code class="xref py method docutils literal">__reduce__()</code> methods on the
 final <em>enum</em>, as well as creating the enum members, properly handling
 duplicates, providing iteration over the enum class, etc.</p>
 <div class="versionadded">
@@ -725,7 +723,7 @@ names of the members in <em>cls</em>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">RED</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">value</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span></pre></div>
-<p>Value of the member, can be set in <a class="reference internal" href="enum.html#py:method:enum.Enum.__new__"><code class="xref py method docutils literal">__new__</code></a>.</p>
+<p>Value of the member, can be set in <a class="reference internal" href="enum.html#py:method:enum.Enum.__new__"><code class="xref py method docutils literal">__new__()</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Enum member values</p>
@@ -747,7 +745,7 @@ total number of mutable/unhashable values in the enum.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:enum.Enum._value_"><code class="sig-name">Enum._value_</code></dt>
-  <dd><p>Value of the member, can be set in <a class="reference internal" href="enum.html#py:method:enum.Enum.__new__"><code class="xref py method docutils literal">__new__</code></a>.</p>
+  <dd><p>Value of the member, can be set in <a class="reference internal" href="enum.html#py:method:enum.Enum.__new__"><code class="xref py method docutils literal">__new__()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -910,7 +908,7 @@ call the appropriate <code>__new__</code> instead.</p>
 <dl class="py method">
   <dt id="py:method:enum.Enum.__format__"><code class="sig-name">Enum.__format__(self)</code></dt>
   <dd><p>Returns the string used for <em>format()</em> and <em>f-string</em> calls.  By default,
-returns <a class="reference internal" href="enum.html#py:method:enum.Enum.__str__"><code class="xref py method docutils literal">__str__</code></a> return value, but can be overridden:</p>
+returns <a class="reference internal" href="enum.html#py:method:enum.Enum.__str__"><code class="xref py method docutils literal">__str__()</code></a> return value, but can be overridden:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">enum</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">auto</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">Enum</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">OtherStyle</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Enum</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -990,9 +988,9 @@ value, starting with <code>1</code>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p><a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a> is now <code class="xref py method docutils literal">int.__str__</code> to
+<p><a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__()</code></a> is now <code class="xref py method docutils literal">int.__str__()</code> to
 better support the <em>replacement of existing constants</em> use-case.
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__</code></a> was already <code class="xref py method docutils literal">int.__format__</code> for that same reason.</p>
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__()</code></a> was already <code class="xref py method docutils literal">int.__format__()</code> for that same reason.</p>
 </div>
 </dd>
 </dl>
@@ -1030,9 +1028,9 @@ name as the value.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a> is <code class="xref py method docutils literal">str.__str__</code> to better support the
-<em>replacement of existing constants</em> use-case.  <a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__</code></a> is likewise
-<code class="xref py method docutils literal">str.__format__</code> for that same reason.</p>
+<p><a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__()</code></a> is <code class="xref py method docutils literal">str.__str__()</code> to better support the
+<em>replacement of existing constants</em> use-case.  <a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__()</code></a> is likewise
+<code class="xref py method docutils literal">str.__format__()</code> for that same reason.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -1148,7 +1146,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 <dl class="py method">
   <dt id="py:method:enum.Flag._numeric_repr_"><code class="sig-name">_numeric_repr_</code></dt>
   <dd><p>Function used to format any remaining unnamed numeric values.  Default is
-the value’s repr; common choices are <a class="reference internal" href="functions.html#py:function:hex"><code class="xref py function docutils literal">hex</code></a> and <a class="reference internal" href="functions.html#py:function:oct"><code class="xref py function docutils literal">oct</code></a>.</p>
+the value’s repr; common choices are <a class="reference internal" href="functions.html#py:function:hex"><code class="xref py function docutils literal">hex()</code></a> and <a class="reference internal" href="functions.html#py:function:oct"><code class="xref py function docutils literal">oct()</code></a>.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -1197,7 +1195,7 @@ not an <em>IntFlag</em>:</p>
 <li><p>the result is not a valid <em>IntFlag</em>: the result depends on the <a class="reference internal" href="enum.html#py:class:enum.FlagBoundary"><code class="xref py class docutils literal">FlagBoundary</code></a> setting</p>
 </li>
 </ul>
-<p>The <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> of unnamed zero-valued flags has changed.  It is now:</p>
+<p>The <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> of unnamed zero-valued flags has changed.  It is now:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
@@ -1208,9 +1206,9 @@ of two, starting with <code>1</code>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p><a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a> is now <code class="xref py method docutils literal">int.__str__</code> to better support the
-<em>replacement of existing constants</em> use-case.  <a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__</code></a> was
-already <code class="xref py method docutils literal">int.__format__</code> for that same reason.</p>
+<p><a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__()</code></a> is now <code class="xref py method docutils literal">int.__str__()</code> to better support the
+<em>replacement of existing constants</em> use-case.  <a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__()</code></a> was
+already <code class="xref py method docutils literal">int.__format__()</code> for that same reason.</p>
 <p>Inversion of an <code class="xref py class docutils literal">IntFlag</code> now returns a positive value that is the
 union of all flags not in the given flag, rather than a negative value.
 This matches the existing <a class="reference internal" href="enum.html#py:class:enum.Flag"><code class="xref py class docutils literal">Flag</code></a> behavior.</p>
@@ -1222,12 +1220,12 @@ This matches the existing <a class="reference internal" href="enum.html#py:class
   <dd><p><code class="xref py class docutils literal">ReprEnum</code> uses the <a class="reference internal" href="enum.html#py:method:enum.Enum.__repr__"><code class="xref py method docutils literal">repr()</code></a> of <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>,
 but the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> of the mixed-in data type:</p>
 <ul>
-<li><p><code class="xref py method docutils literal">int.__str__</code> for <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> and <a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">IntFlag</code></a></p>
+<li><p><code class="xref py method docutils literal">int.__str__()</code> for <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> and <a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">IntFlag</code></a></p>
 </li>
-<li><p><code class="xref py method docutils literal">str.__str__</code> for <a class="reference internal" href="enum.html#py:class:enum.StrEnum"><code class="xref py class docutils literal">StrEnum</code></a></p>
+<li><p><code class="xref py method docutils literal">str.__str__()</code> for <a class="reference internal" href="enum.html#py:class:enum.StrEnum"><code class="xref py class docutils literal">StrEnum</code></a></p>
 </li>
 </ul>
-<p>Inherit from <code class="xref py class docutils literal">ReprEnum</code> to keep the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> / <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format</code></a>
+<p>Inherit from <code class="xref py class docutils literal">ReprEnum</code> to keep the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> / <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format()</code></a>
 of the mixed-in data type instead of using the
 <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>-default <a class="reference internal" href="enum.html#py:method:enum.Enum.__str__"><code class="xref py method docutils literal">str()</code></a>.</p>
 <div class="versionadded">
@@ -1237,7 +1235,7 @@ of the mixed-in data type instead of using the
 </dl>
 <dl class="py class">
   <dt id="py:class:enum.EnumCheck"><em class="property">class</em> <code class="sig-name">EnumCheck</code></dt>
-  <dd><p><em>EnumCheck</em> contains the options used by the <a class="reference internal" href="enum.html#py:function:enum.verify"><code class="xref py function docutils literal">verify</code></a> decorator to ensure
+  <dd><p><em>EnumCheck</em> contains the options used by the <a class="reference internal" href="enum.html#py:function:enum.verify"><code class="xref py function docutils literal">verify()</code></a> decorator to ensure
 various constraints; failed constraints result in a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:enum.EnumCheck.UNIQUE"><code class="sig-name">UNIQUE</code></dt>
@@ -1274,7 +1272,7 @@ and the highest-valued member:</p>
 <dl class="py attribute">
   <dt id="py:attribute:enum.EnumCheck.NAMED_FLAGS"><code class="sig-name">NAMED_FLAGS</code></dt>
   <dd><p>Ensure that any flag groups/masks contain only named flags – useful when
-values are specified instead of being generated by <a href="#" class="broken-link"><code class="xref py function docutils literal">auto</code></a>:</p>
+values are specified instead of being generated by <a href="#" class="broken-link"><code class="xref py function docutils literal">auto()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">enum</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Flag</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">verify</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-variable hl-other hl-constant hl-python">NAMED_FLAGS</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-operator hl-matrix hl-python">@</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">verify</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">NAMED_FLAGS</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1381,7 +1379,7 @@ behavior like having multiple values per member.
 It should be called with the name of the enum class being created, otherwise
 private names and internal classes will not be handled correctly.</p>
 <p>Note that only the <a class="reference internal" href="collections.abc.html#py:class:collections.abc.MutableMapping"><code class="xref py class docutils literal">MutableMapping</code></a> interface
-(<a class="reference internal" href="../reference/datamodel.html#py:method:object.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a> and <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">update</code></a>) is overridden.
+(<a class="reference internal" href="../reference/datamodel.html#py:method:object.__setitem__"><code class="xref py method docutils literal">__setitem__()</code></a> and <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">update()</code></a>) is overridden.
 It may be possible to bypass the checks using other <code class="xref py class docutils literal">dict</code>
 operations like <a class="reference internal" href="../reference/datamodel.html#py:method:object.__ior__"><code class="xref py method docutils literal">|=</code></a>.</p>
 <dl class="py attribute">
@@ -1398,7 +1396,7 @@ operations like <a class="reference internal" href="../reference/datamodel.html#
 <h3 id="supported-dunder-names">Supported <code>__dunder__</code> names</h3>
 <p><a class="reference internal" href="enum.html#py:attribute:enum.EnumType.__members__"><code class="xref py attribute docutils literal">__members__</code></a> is a read-only ordered mapping of <code>member_name</code>:<code>member</code>
 items.  It is only available on the class.</p>
-<p><a class="reference internal" href="enum.html#py:method:enum.Enum.__new__"><code class="xref py method docutils literal">__new__</code></a>, if specified, must create and return the enum members;
+<p><a class="reference internal" href="enum.html#py:method:enum.Enum.__new__"><code class="xref py method docutils literal">__new__()</code></a>, if specified, must create and return the enum members;
 it is also a very good idea to set the member’s <code class="xref py attribute docutils literal">_value_</code> appropriately.
 Once all the members are created it is no longer used.</p>
 <h3 id="supported-sunder-names">Supported <code>_sunder_</code> names</h3>
@@ -1407,7 +1405,7 @@ Once all the members are created it is no longer used.</p>
 </li>
 <li><p><a class="reference internal" href="enum.html#py:attribute:enum.Enum._value_"><code class="xref py attribute docutils literal">_value_</code></a> – value of the member; can be set in <code>__new__</code></p>
 </li>
-<li><p><a class="reference internal" href="enum.html#py:method:enum.Enum._missing_"><code class="xref py method docutils literal">_missing_</code></a> – a lookup function used when a value is not found;
+<li><p><a class="reference internal" href="enum.html#py:method:enum.Enum._missing_"><code class="xref py method docutils literal">_missing_()</code></a> – a lookup function used when a value is not found;
 may be overridden</p>
 </li>
 <li><p><a class="reference internal" href="enum.html#py:attribute:enum.Enum._ignore_"><code class="xref py attribute docutils literal">_ignore_</code></a> – a list of names, either as a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> or a
@@ -1417,7 +1415,7 @@ from the final class</p>
 <li><p><a class="reference internal" href="enum.html#py:attribute:enum.Enum._order_"><code class="xref py attribute docutils literal">_order_</code></a> – no longer used, kept for backward
 compatibility (class attribute, removed during class creation)</p>
 </li>
-<li><p><a class="reference internal" href="enum.html#py:method:enum.Enum._generate_next_value_"><code class="xref py method docutils literal">_generate_next_value_</code></a> – used to get an appropriate value for
+<li><p><a class="reference internal" href="enum.html#py:method:enum.Enum._generate_next_value_"><code class="xref py method docutils literal">_generate_next_value_()</code></a> – used to get an appropriate value for
 an enum member; may be overridden</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1427,10 +1425,10 @@ value seen incremented by one.</p>
 power-of-two.</p>
 </div>
 </li>
-<li><p><a class="reference internal" href="enum.html#py:method:enum.Enum._add_alias_"><code class="xref py method docutils literal">_add_alias_</code></a> – adds a new name as an alias to an existing
+<li><p><a class="reference internal" href="enum.html#py:method:enum.Enum._add_alias_"><code class="xref py method docutils literal">_add_alias_()</code></a> – adds a new name as an alias to an existing
 member.</p>
 </li>
-<li><p><a class="reference internal" href="enum.html#py:method:enum.Enum._add_value_alias_"><code class="xref py method docutils literal">_add_value_alias_</code></a> – adds a new value as an alias to an
+<li><p><a class="reference internal" href="enum.html#py:method:enum.Enum._add_value_alias_"><code class="xref py method docutils literal">_add_value_alias_()</code></a> – adds a new value as an alias to an
 existing member.</p>
 </li>
 <li><p>While <code>_sunder_</code> names are generally reserved for the further development
@@ -1458,7 +1456,7 @@ of the <a class="reference internal" href="enum.html#py:class:enum.Enum"><code c
 <dl class="py class">
   <dt id="py:class:enum.auto"><em class="property">class</em> <code class="sig-name">auto</code></dt>
   <dd><p><em>auto</em> can be used in place of a value.  If used, the <em>Enum</em> machinery will
-call an <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>’s <a class="reference internal" href="enum.html#py:method:enum.Enum._generate_next_value_"><code class="xref py method docutils literal">_generate_next_value_</code></a> to get an appropriate value.
+call an <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>’s <a class="reference internal" href="enum.html#py:method:enum.Enum._generate_next_value_"><code class="xref py method docutils literal">_generate_next_value_()</code></a> to get an appropriate value.
 For <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a> and <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> that appropriate value will be the last value plus
 one; for <a class="reference internal" href="enum.html#py:class:enum.Flag"><code class="xref py class docutils literal">Flag</code></a> and <a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">IntFlag</code></a> it will be the first power-of-two greater
 than the highest value; for <a class="reference internal" href="enum.html#py:class:enum.StrEnum"><code class="xref py class docutils literal">StrEnum</code></a> it will be the lower-cased version of
@@ -1554,7 +1552,7 @@ on the decorated enumeration.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:enum.global_enum"><code class="sig-name">@global_enum</code></dt>
-  <dd><p>A decorator to change the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> and <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> of an enum
+  <dd><p>A decorator to change the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> and <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> of an enum
 to show its members as belonging to the module instead of its class.
 Should only be used when the enum members are exported
 to the module global namespace (see <a class="reference internal" href="re.html#py:class:re.RegexFlag"><code class="xref py class docutils literal">re.RegexFlag</code></a> for an example).</p>
@@ -1590,7 +1588,7 @@ base class by mixing in the <code>int</code> or <code>str</code> type yourself:<
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">enum</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Enum</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MyIntEnum</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Enum</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>or you can reassign the appropriate <a href="#" class="broken-link"><code class="xref py method docutils literal">str</code></a>, etc., in your enum:</p>
+<p>or you can reassign the appropriate <a href="#" class="broken-link"><code class="xref py method docutils literal">str()</code></a>, etc., in your enum:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">enum</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Enum</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">IntEnum</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MyIntEnum</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">IntEnum</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1599,7 +1597,7 @@ base class by mixing in the <code>int</code> or <code>str</code> type yourself:<
 
       
       <nav class="page-relations">
-        <a class="prev" href="reprlib.html">&larr; reprlib — Alternate repr implementation</a>
+        <a class="prev" href="reprlib.html">&larr; reprlib — Alternate repr() implementation</a>
         <a class="next" href="graphlib.html">graphlib — Functionality to operate with graph-like structures &rarr;</a>
       </nav>
       

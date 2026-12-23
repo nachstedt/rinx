@@ -487,7 +487,7 @@ displayed by the terminal.</p>
 line buffering is turned off and characters are available to be read one by one.
 However, unlike raw mode, special characters (interrupt, quit, suspend, and flow
 control) retain their effects on the tty driver and calling program.  Calling
-first <a class="reference internal" href="curses.html#py:function:curses.raw"><code class="xref py function docutils literal">raw</code></a> then <a class="reference internal" href="curses.html#py:function:curses.cbreak"><code class="xref py function docutils literal">cbreak</code></a> leaves the terminal in cbreak mode.</p>
+first <a class="reference internal" href="curses.html#py:function:curses.raw"><code class="xref py function docutils literal">raw()</code></a> then <a class="reference internal" href="curses.html#py:function:curses.cbreak"><code class="xref py function docutils literal">cbreak()</code></a> leaves the terminal in cbreak mode.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -503,7 +503,7 @@ containing the R,G,B values for the given color, which will be between
   <dd><p>Return the attribute value for displaying text in the specified color pair.
 Only the first 256 color pairs are supported. This
 attribute value can be combined with <a class="reference internal" href="curses.html#py:data:curses.A_STANDOUT"><code class="xref py data docutils literal">A_STANDOUT</code></a>, <a class="reference internal" href="curses.html#py:data:curses.A_REVERSE"><code class="xref py data docutils literal">A_REVERSE</code></a>,
-and the other <code class="xref py data docutils literal">A_*</code> attributes.  <a class="reference internal" href="curses.html#py:function:curses.pair_number"><code class="xref py function docutils literal">pair_number</code></a> is the counterpart
+and the other <code class="xref py data docutils literal">A_*</code> attributes.  <a class="reference internal" href="curses.html#py:function:curses.pair_number"><code class="xref py function docutils literal">pair_number()</code></a> is the counterpart
 to this function.</p>
 </dd>
 </dl>
@@ -520,7 +520,7 @@ is a block cursor.</p>
   <dt id="py:function:curses.def_prog_mode"><code class="sig-name">def_prog_mode()</code></dt>
   <dd><p>Save the current terminal mode as the “program” mode, the mode when the running
 program is using curses.  (Its counterpart is the “shell” mode, for when the
-program is not in curses.)  Subsequent calls to <a class="reference internal" href="curses.html#py:function:curses.reset_prog_mode"><code class="xref py function docutils literal">reset_prog_mode</code></a> will
+program is not in curses.)  Subsequent calls to <a class="reference internal" href="curses.html#py:function:curses.reset_prog_mode"><code class="xref py function docutils literal">reset_prog_mode()</code></a> will
 restore this mode.</p>
 </dd>
 </dl>
@@ -529,7 +529,7 @@ restore this mode.</p>
   <dd><p>Save the current terminal mode as the “shell” mode, the mode when the running
 program is not using curses.  (Its counterpart is the “program” mode, when the
 program is using curses capabilities.) Subsequent calls to
-<a class="reference internal" href="curses.html#py:function:curses.reset_shell_mode"><code class="xref py function docutils literal">reset_shell_mode</code></a> will restore this mode.</p>
+<a class="reference internal" href="curses.html#py:function:curses.reset_shell_mode"><code class="xref py function docutils literal">reset_shell_mode()</code></a> will restore this mode.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -541,14 +541,14 @@ program is using curses capabilities.) Subsequent calls to
   <dt id="py:function:curses.doupdate"><code class="sig-name">doupdate()</code></dt>
   <dd><p>Update the physical screen.  The curses library keeps two data structures, one
 representing the current physical screen contents and a virtual screen
-representing the desired next state.  The <a class="reference internal" href="curses.html#py:function:curses.doupdate"><code class="xref py function docutils literal">doupdate</code></a> ground updates the
+representing the desired next state.  The <a class="reference internal" href="curses.html#py:function:curses.doupdate"><code class="xref py function docutils literal">doupdate()</code></a> ground updates the
 physical screen to match the virtual screen.</p>
-<p>The virtual screen may be updated by a <a class="reference internal" href="curses.html#py:method:curses.window.noutrefresh"><code class="xref py method docutils literal">noutrefresh</code></a> call after write
-operations such as <a class="reference internal" href="curses.html#py:method:curses.window.addstr"><code class="xref py method docutils literal">addstr</code></a> have been performed on a window.  The normal
-<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a> call is simply <code class="xref py method docutils literal">noutrefresh</code> followed by <code class="xref py function docutils literal">doupdate</code>;
+<p>The virtual screen may be updated by a <a class="reference internal" href="curses.html#py:method:curses.window.noutrefresh"><code class="xref py method docutils literal">noutrefresh()</code></a> call after write
+operations such as <a class="reference internal" href="curses.html#py:method:curses.window.addstr"><code class="xref py method docutils literal">addstr()</code></a> have been performed on a window.  The normal
+<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> call is simply <code class="xref py method docutils literal">noutrefresh()</code> followed by <code class="xref py function docutils literal">doupdate()</code>;
 if you have to update multiple windows, you can speed performance and perhaps
-reduce screen flicker by issuing <code class="xref py method docutils literal">noutrefresh</code> calls on all windows,
-followed by a single <code class="xref py function docutils literal">doupdate</code>.</p>
+reduce screen flicker by issuing <code class="xref py method docutils literal">noutrefresh()</code> calls on all windows,
+followed by a single <code class="xref py function docutils literal">doupdate()</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -571,7 +571,7 @@ the curses library itself.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.filter"><code class="sig-name">filter()</code></dt>
-  <dd><p>The <a class="reference internal" href="curses.html#py:function:curses.filter"><code class="xref py function docutils literal">filter</code></a> routine, if used, must be called before <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a> is
+  <dd><p>The <a class="reference internal" href="curses.html#py:function:curses.filter"><code class="xref py function docutils literal">filter()</code></a> routine, if used, must be called before <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a> is
 called.  The effect is that, during those calls, :envvar:`LINES` is set to <code>1</code>; the
 capabilities <code>clear</code>, <code>cup</code>, <code>cud</code>, <code>cud1</code>, <code>cuu1</code>, <code>cuu</code>, <code>vpa</code> are disabled; and the <code>home</code>
 string is set to the value of <code>cr</code>. The effect is that the cursor is confined to
@@ -583,7 +583,7 @@ character-at-a-time  line editing without touching the rest of the screen.</p>
   <dt id="py:function:curses.flash"><code class="sig-name">flash()</code></dt>
   <dd><p>Flash the screen.  That is, change it to reverse-video and then change it back
 in a short interval.  Some people prefer such as ‘visible bell’ to the audible
-attention signal produced by <a class="reference internal" href="curses.html#py:function:curses.beep"><code class="xref py function docutils literal">beep</code></a>.</p>
+attention signal produced by <a class="reference internal" href="curses.html#py:function:curses.beep"><code class="xref py function docutils literal">beep()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -594,7 +594,7 @@ by the user and has not yet been processed by the program.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.getmouse"><code class="sig-name">getmouse()</code></dt>
-  <dd><p>After <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a> returns <a class="reference internal" href="curses.html#py:data:curses.KEY_MOUSE"><code class="xref py data docutils literal">KEY_MOUSE</code></a> to signal a mouse event, this
+  <dd><p>After <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> returns <a class="reference internal" href="curses.html#py:data:curses.KEY_MOUSE"><code class="xref py data docutils literal">KEY_MOUSE</code></a> to signal a mouse event, this
 method should be called to retrieve the queued mouse event, represented as a
 5-tuple <code>(id, x, y, z, bstate)</code>. <em>id</em> is an ID value used to distinguish
 multiple devices, and <em>x</em>, <em>y</em>, <em>z</em> are the event’s coordinates.  (<em>z</em> is
@@ -619,7 +619,7 @@ underlying curses library.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.getwin"><code class="sig-name">getwin(file)</code></dt>
-  <dd><p>Read window related data stored in the file by an earlier <a href="#" class="broken-link"><code class="xref py function docutils literal">window.putwin</code></a> call.
+  <dd><p>Read window related data stored in the file by an earlier <a href="#" class="broken-link"><code class="xref py function docutils literal">window.putwin()</code></a> call.
 The routine then creates and initializes a new window using that data, returning
 the new window object.</p>
 </dd>
@@ -667,7 +667,7 @@ a key with that value.</p>
 typed by the user are immediately available to the program. However, after
 blocking for <em>tenths</em> tenths of seconds, raise an exception if nothing has
 been typed.  The value of <em>tenths</em> must be a number between <code>1</code> and <code>255</code>.  Use
-<a class="reference internal" href="curses.html#py:function:curses.nocbreak"><code class="xref py function docutils literal">nocbreak</code></a> to leave half-delay mode.</p>
+<a class="reference internal" href="curses.html#py:function:curses.nocbreak"><code class="xref py function docutils literal">nocbreak()</code></a> to leave half-delay mode.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -676,9 +676,9 @@ been typed.  The value of <em>tenths</em> must be a number between <code>1</code
 followed by three RGB values (for the amounts of red, green, and blue
 components).  The value of <em>color_number</em> must be between <code>0</code> and
 <code>COLORS - 1</code>.  Each of <em>r</em>, <em>g</em>, <em>b</em>, must be a value between <code>0</code> and
-<code>1000</code>.  When <a class="reference internal" href="curses.html#py:function:curses.init_color"><code class="xref py function docutils literal">init_color</code></a> is used, all occurrences of that color on the
+<code>1000</code>.  When <a class="reference internal" href="curses.html#py:function:curses.init_color"><code class="xref py function docutils literal">init_color()</code></a> is used, all occurrences of that color on the
 screen immediately change to the new definition.  This function is a no-op on
-most terminals; it is active only if <a class="reference internal" href="curses.html#py:function:curses.can_change_color"><code class="xref py function docutils literal">can_change_color</code></a> returns <code>True</code>.</p>
+most terminals; it is active only if <a class="reference internal" href="curses.html#py:function:curses.can_change_color"><code class="xref py function docutils literal">can_change_color()</code></a> returns <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -687,10 +687,10 @@ most terminals; it is active only if <a class="reference internal" href="curses.
 the color-pair to be changed, the foreground color number, and the background
 color number.  The value of <em>pair_number</em> must be between <code>1</code> and
 <code>COLOR_PAIRS - 1</code> (the <code>0</code> color pair can only be changed by
-<a class="reference internal" href="curses.html#py:function:curses.use_default_colors"><code class="xref py function docutils literal">use_default_colors</code></a> and <a class="reference internal" href="curses.html#py:function:curses.assume_default_colors"><code class="xref py function docutils literal">assume_default_colors</code></a>).
+<a class="reference internal" href="curses.html#py:function:curses.use_default_colors"><code class="xref py function docutils literal">use_default_colors()</code></a> and <a class="reference internal" href="curses.html#py:function:curses.assume_default_colors"><code class="xref py function docutils literal">assume_default_colors()</code></a>).
 The value of <em>fg</em> and <em>bg</em> arguments must be between <code>0</code> and
-<code>COLORS - 1</code>, or, after calling <code class="xref py function docutils literal">use_default_colors</code> or
-<code class="xref py function docutils literal">assume_default_colors</code>, <code>-1</code>.
+<code>COLORS - 1</code>, or, after calling <code class="xref py function docutils literal">use_default_colors()</code> or
+<code class="xref py function docutils literal">assume_default_colors()</code>, <code>-1</code>.
 If the color-pair was previously initialized, the screen is
 refreshed and all occurrences of that color-pair are changed to the new
 definition.</p>
@@ -709,13 +709,13 @@ cause the interpreter to exit.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.is_term_resized"><code class="sig-name">is_term_resized(nlines, ncols)</code></dt>
-  <dd><p>Return <code>True</code> if <a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term</code></a> would modify the window structure,
+  <dd><p>Return <code>True</code> if <a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term()</code></a> would modify the window structure,
 <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.isendwin"><code class="sig-name">isendwin()</code></dt>
-  <dd><p>Return <code>True</code> if <a class="reference internal" href="curses.html#py:function:curses.endwin"><code class="xref py function docutils literal">endwin</code></a> has been called (that is, the  curses library has
+  <dd><p>Return <code>True</code> if <a class="reference internal" href="curses.html#py:function:curses.endwin"><code class="xref py function docutils literal">endwin()</code></a> has been called (that is, the  curses library has
 been deinitialized).</p>
 </dd>
 </dl>
@@ -740,7 +740,7 @@ by the curses library itself.</p>
   <dt id="py:function:curses.longname"><code class="sig-name">longname()</code></dt>
   <dd><p>Return a bytes object containing the terminfo long name field describing the current
 terminal.  The maximum length of a verbose description is 128 characters.  It is
-defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a>.</p>
+defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -778,7 +778,7 @@ of lines and columns.  Return a pad as a window object.</p>
 is not necessarily associated with a particular part of the screen.  Pads can be
 used when a large window is needed, and only a part of the window will be on the
 screen at one time.  Automatic refreshes of pads (such as from scrolling or
-echoing of input) do not occur.  The <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a> and <a class="reference internal" href="curses.html#py:method:curses.window.noutrefresh"><code class="xref py method docutils literal">noutrefresh</code></a>
+echoing of input) do not occur.  The <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> and <a class="reference internal" href="curses.html#py:method:curses.window.noutrefresh"><code class="xref py method docutils literal">noutrefresh()</code></a>
 methods of a pad require 6 arguments to specify the part of the pad to be
 displayed and the location on the screen to be used for the display. The
 arguments are <em>pminrow</em>, <em>pmincol</em>, <em>sminrow</em>, <em>smincol</em>, <em>smaxrow</em>, <em>smaxcol</em>; the <em>p</em>
@@ -825,9 +825,9 @@ able to detect the return key on input.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.noqiflush"><code class="sig-name">noqiflush()</code></dt>
-  <dd><p>When the <code class="xref py function docutils literal">noqiflush</code> routine is used, normal flush of input and output queues
+  <dd><p>When the <code class="xref py function docutils literal">noqiflush()</code> routine is used, normal flush of input and output queues
 associated with the <code>INTR</code>, <code>QUIT</code> and <code>SUSP</code> characters will not be done.  You may
-want to call <code class="xref py function docutils literal">noqiflush</code> in a signal handler if you want output to
+want to call <code class="xref py function docutils literal">noqiflush()</code> in a signal handler if you want output to
 continue as though the interrupt had not occurred, after the handler exits.</p>
 </dd>
 </dl>
@@ -845,19 +845,19 @@ The value of <em>pair_number</em> must be between <code>0</code> and <code>COLOR
 <dl class="py function">
   <dt id="py:function:curses.pair_number"><code class="sig-name">pair_number(attr)</code></dt>
   <dd><p>Return the number of the color-pair set by the attribute value <em>attr</em>.
-<a class="reference internal" href="curses.html#py:function:curses.color_pair"><code class="xref py function docutils literal">color_pair</code></a> is the counterpart to this function.</p>
+<a class="reference internal" href="curses.html#py:function:curses.color_pair"><code class="xref py function docutils literal">color_pair()</code></a> is the counterpart to this function.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.putp"><code class="sig-name">putp(str)</code></dt>
   <dd><p>Equivalent to <code>tputs(str, 1, putchar)</code>; emit the value of a specified
-terminfo capability for the current terminal.  Note that the output of <a class="reference internal" href="curses.html#py:function:curses.putp"><code class="xref py function docutils literal">putp</code></a>
+terminfo capability for the current terminal.  Note that the output of <a class="reference internal" href="curses.html#py:function:curses.putp"><code class="xref py function docutils literal">putp()</code></a>
 always goes to standard output.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.qiflush"><code class="sig-name">qiflush([flag])</code></dt>
-  <dd><p>If <em>flag</em> is <code>False</code>, the effect is the same as calling <a class="reference internal" href="curses.html#py:function:curses.noqiflush"><code class="xref py function docutils literal">noqiflush</code></a>. If
+  <dd><p>If <em>flag</em> is <code>False</code>, the effect is the same as calling <a class="reference internal" href="curses.html#py:function:curses.noqiflush"><code class="xref py function docutils literal">noqiflush()</code></a>. If
 <em>flag</em> is <code>True</code>, or no argument is provided, the queues will be flushed when
 these control characters are read.</p>
 </dd>
@@ -872,27 +872,27 @@ presented to curses input functions one by one.</p>
 <dl class="py function">
   <dt id="py:function:curses.reset_prog_mode"><code class="sig-name">reset_prog_mode()</code></dt>
   <dd><p>Restore the  terminal  to “program” mode, as previously saved  by
-<a class="reference internal" href="curses.html#py:function:curses.def_prog_mode"><code class="xref py function docutils literal">def_prog_mode</code></a>.</p>
+<a class="reference internal" href="curses.html#py:function:curses.def_prog_mode"><code class="xref py function docutils literal">def_prog_mode()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.reset_shell_mode"><code class="sig-name">reset_shell_mode()</code></dt>
   <dd><p>Restore the  terminal  to “shell” mode, as previously saved  by
-<a class="reference internal" href="curses.html#py:function:curses.def_shell_mode"><code class="xref py function docutils literal">def_shell_mode</code></a>.</p>
+<a class="reference internal" href="curses.html#py:function:curses.def_shell_mode"><code class="xref py function docutils literal">def_shell_mode()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.resetty"><code class="sig-name">resetty()</code></dt>
   <dd><p>Restore the state of the terminal modes to what it was at the last call to
-<a class="reference internal" href="curses.html#py:function:curses.savetty"><code class="xref py function docutils literal">savetty</code></a>.</p>
+<a class="reference internal" href="curses.html#py:function:curses.savetty"><code class="xref py function docutils literal">savetty()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.resize_term"><code class="sig-name">resize_term(nlines, ncols)</code></dt>
-  <dd><p>Backend function used by <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm</code></a>, performing most of the work;
-when resizing the windows, <a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term</code></a> blank-fills the areas that are
+  <dd><p>Backend function used by <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm()</code></a>, performing most of the work;
+when resizing the windows, <a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term()</code></a> blank-fills the areas that are
 extended.  The calling application should fill in these areas with
-appropriate data.  The <code class="xref py function docutils literal">resize_term</code> function attempts to resize all
+appropriate data.  The <code class="xref py function docutils literal">resize_term()</code> function attempts to resize all
 windows.  However, due to the calling convention of pads, it is not possible
 to resize these without additional interaction with the application.</p>
 </dd>
@@ -907,12 +907,12 @@ window dimensions (in particular the SIGWINCH handler).</p>
 <dl class="py function">
   <dt id="py:function:curses.savetty"><code class="sig-name">savetty()</code></dt>
   <dd><p>Save the current state of the terminal modes in a buffer, usable by
-<a class="reference internal" href="curses.html#py:function:curses.resetty"><code class="xref py function docutils literal">resetty</code></a>.</p>
+<a class="reference internal" href="curses.html#py:function:curses.resetty"><code class="xref py function docutils literal">resetty()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.get_escdelay"><code class="sig-name">get_escdelay()</code></dt>
-  <dd><p>Retrieves the value set by <a class="reference internal" href="curses.html#py:function:curses.set_escdelay"><code class="xref py function docutils literal">set_escdelay</code></a>.</p>
+  <dd><p>Retrieves the value set by <a class="reference internal" href="curses.html#py:function:curses.set_escdelay"><code class="xref py function docutils literal">set_escdelay()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
@@ -930,7 +930,7 @@ keyboard from escape sequences sent by cursor and function keys.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.get_tabsize"><code class="sig-name">get_tabsize()</code></dt>
-  <dd><p>Retrieves the value set by <a class="reference internal" href="curses.html#py:function:curses.set_tabsize"><code class="xref py function docutils literal">set_tabsize</code></a>.</p>
+  <dd><p>Retrieves the value set by <a class="reference internal" href="curses.html#py:function:curses.set_tabsize"><code class="xref py function docutils literal">set_tabsize()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
@@ -964,8 +964,8 @@ supplied or <code>-1</code>, the file descriptor for <code>sys.stdout</code> wil
   <dt id="py:function:curses.start_color"><code class="sig-name">start_color()</code></dt>
   <dd><p>Must be called if the programmer wants to use colors, and before any other color
 manipulation routine is called.  It is good practice to call this routine right
-after <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a>.</p>
-<p><a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color</code></a> initializes eight basic colors (black, red,  green, yellow,
+after <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a>.</p>
+<p><a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color()</code></a> initializes eight basic colors (black, red,  green, yellow,
 blue, magenta, cyan, and white), and two global variables in the <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a>
 module, <a class="reference internal" href="curses.html#py:data:curses.COLORS"><code class="xref py data docutils literal">COLORS</code></a> and <a class="reference internal" href="curses.html#py:data:curses.COLOR_PAIRS"><code class="xref py data docutils literal">COLOR_PAIRS</code></a>, containing the maximum number
 of colors and color-pairs the terminal can support.  It also restores the colors
@@ -1037,10 +1037,10 @@ example as <code>b'^C'</code>. Printing characters are left as they are.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.ungetch"><code class="sig-name">ungetch(ch)</code></dt>
-  <dd><p>Push <em>ch</em> so the next <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a> will return it.</p>
+  <dd><p>Push <em>ch</em> so the next <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> will return it.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Only one <em>ch</em> can be pushed before <code class="xref py method docutils literal">getch</code> is called.</p>
+<p>Only one <em>ch</em> can be pushed before <code class="xref py method docutils literal">getch()</code> is called.</p>
 </div>
 </dd>
 </dl>
@@ -1055,10 +1055,10 @@ Useful for detecting manual screen resize.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.unget_wch"><code class="sig-name">unget_wch(ch)</code></dt>
-  <dd><p>Push <em>ch</em> so the next <a class="reference internal" href="curses.html#py:method:curses.window.get_wch"><code class="xref py method docutils literal">get_wch</code></a> will return it.</p>
+  <dd><p>Push <em>ch</em> so the next <a class="reference internal" href="curses.html#py:method:curses.window.get_wch"><code class="xref py method docutils literal">get_wch()</code></a> will return it.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Only one <em>ch</em> can be pushed before <code class="xref py method docutils literal">get_wch</code> is called.</p>
+<p>Only one <em>ch</em> can be pushed before <code class="xref py method docutils literal">get_wch()</code> is called.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -1073,7 +1073,7 @@ state data with it.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.use_env"><code class="sig-name">use_env(flag)</code></dt>
-  <dd><p>If used, this function should be called before <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a> or newterm are
+  <dd><p>If used, this function should be called before <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a> or newterm are
 called.  When <em>flag</em> is <code>False</code>, the values of lines and columns specified in the
 terminfo database will be used, even if environment variables :envvar:`LINES`
 and :envvar:`COLUMNS` (used by default) are set, or if curses is running in a
@@ -1093,7 +1093,7 @@ rest of your curses-using application.  If the application raises an exception,
 this function will restore the terminal to a sane state before re-raising the
 exception and generating a traceback.  The callable object <em>func</em> is then passed
 the main window ‘stdscr’ as its first argument, followed by any other arguments
-passed to <code class="xref py function docutils literal">wrapper</code>.  Before calling <em>func</em>, <code class="xref py function docutils literal">wrapper</code> turns on
+passed to <code class="xref py function docutils literal">wrapper()</code>.  Before calling <em>func</em>, <code class="xref py function docutils literal">wrapper()</code> turns on
 cbreak mode, turns off echo, enables the terminal keypad, and initializes colors
 if the terminal has color support.  On exit (whether normally or by exception)
 it restores cooked mode, turns on echo, and disables the terminal keypad.</p>
@@ -1103,7 +1103,7 @@ it restores cooked mode, turns on echo, and disables the terminal keypad.</p>
 <h2 id="window-objects">Window Objects</h2>
 <dl class="py class">
   <dt id="py:class:curses.window"><em class="property">class</em> <code class="sig-name">window</code></dt>
-  <dd><p>Window objects, as returned by <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a> and <a class="reference internal" href="curses.html#py:function:curses.newwin"><code class="xref py function docutils literal">newwin</code></a> above, have
+  <dd><p>Window objects, as returned by <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a> and <a class="reference internal" href="curses.html#py:function:curses.newwin"><code class="xref py function docutils literal">newwin()</code></a> above, have
 the following methods and attributes:</p>
 </dd>
 </dl>
@@ -1144,8 +1144,8 @@ or pad will cause an exception to be raised after the string is printed.</p>
 <li><p>A <a href="https://bugs.python.org/issue35924">bug in ncurses</a>, the backend
 for this Python module, can cause SegFaults when resizing windows. This
 is fixed in ncurses-6.1-20190511.  If you are stuck with an earlier
-ncurses, you can avoid triggering this if you do not call <a href="#" class="broken-link"><code class="xref py function docutils literal">addstr</code></a>
-with a <em>str</em> that has embedded newlines.  Instead, call <a href="#" class="broken-link"><code class="xref py function docutils literal">addstr</code></a>
+ncurses, you can avoid triggering this if you do not call <a href="#" class="broken-link"><code class="xref py function docutils literal">addstr()</code></a>
+with a <em>str</em> that has embedded newlines.  Instead, call <a href="#" class="broken-link"><code class="xref py function docutils literal">addstr()</code></a>
 separately for each line.</p>
 </li>
 </ul>
@@ -1288,7 +1288,7 @@ in this table:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.box"><code class="sig-name">window.box([vertch, horch])</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="curses.html#py:method:curses.window.border"><code class="xref py method docutils literal">border</code></a>, but both <em>ls</em> and <em>rs</em> are <em>vertch</em> and both <em>ts</em> and
+  <dd><p>Similar to <a class="reference internal" href="curses.html#py:method:curses.window.border"><code class="xref py method docutils literal">border()</code></a>, but both <em>ls</em> and <em>rs</em> are <em>vertch</em> and both <em>ts</em> and
 <em>bs</em> are <em>horch</em>.  The default corner characters are always used by this function.</p>
 </dd>
 </dl>
@@ -1301,26 +1301,26 @@ in this table:</p>
 position <code>(y, x)</code> if supplied. If <em>num</em> is not given or is <code>-1</code>,
 the attribute will be set on all the characters to the end of the line.  This
 function moves cursor to position <code>(y, x)</code> if supplied. The changed line
-will be touched using the <a class="reference internal" href="curses.html#py:method:curses.window.touchline"><code class="xref py method docutils literal">touchline</code></a> method so that the contents will
+will be touched using the <a class="reference internal" href="curses.html#py:method:curses.window.touchline"><code class="xref py method docutils literal">touchline()</code></a> method so that the contents will
 be redisplayed by the next window refresh.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.clear"><code class="sig-name">window.clear()</code></dt>
-  <dd><p>Like <a class="reference internal" href="curses.html#py:method:curses.window.erase"><code class="xref py method docutils literal">erase</code></a>, but also cause the whole window to be repainted upon next
-call to <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a>.</p>
+  <dd><p>Like <a class="reference internal" href="curses.html#py:method:curses.window.erase"><code class="xref py method docutils literal">erase()</code></a>, but also cause the whole window to be repainted upon next
+call to <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.clearok"><code class="sig-name">window.clearok(flag)</code></dt>
-  <dd><p>If <em>flag</em> is <code>True</code>, the next call to <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a> will clear the window
+  <dd><p>If <em>flag</em> is <code>True</code>, the next call to <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> will clear the window
 completely.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.clrtobot"><code class="sig-name">window.clrtobot()</code></dt>
   <dd><p>Erase from cursor to the end of the window: all lines below the cursor are
-deleted, and then the equivalent of <a class="reference internal" href="curses.html#py:method:curses.window.clrtoeol"><code class="xref py method docutils literal">clrtoeol</code></a> is performed.</p>
+deleted, and then the equivalent of <a class="reference internal" href="curses.html#py:method:curses.window.clrtoeol"><code class="xref py method docutils literal">clrtoeol()</code></a> is performed.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1347,15 +1347,15 @@ reflect the current cursor position of the window.</p>
 <dl class="py method">
   <dt id="py:method:curses.window.derwin"><code class="sig-name">window.derwin(begin_y, begin_x)</code></dt>
   <dt><code class="sig-name">window.derwin(nlines, ncols, begin_y, begin_x)</code></dt>
-  <dd><p>An abbreviation for “derive window”, <a class="reference internal" href="curses.html#py:method:curses.window.derwin"><code class="xref py method docutils literal">derwin</code></a> is the same as calling
-<a class="reference internal" href="curses.html#py:method:curses.window.subwin"><code class="xref py method docutils literal">subwin</code></a>, except that <em>begin_y</em> and <em>begin_x</em> are relative to the origin
+  <dd><p>An abbreviation for “derive window”, <a class="reference internal" href="curses.html#py:method:curses.window.derwin"><code class="xref py method docutils literal">derwin()</code></a> is the same as calling
+<a class="reference internal" href="curses.html#py:method:curses.window.subwin"><code class="xref py method docutils literal">subwin()</code></a>, except that <em>begin_y</em> and <em>begin_x</em> are relative to the origin
 of the window, rather than relative to the entire screen.  Return a window
 object for the derived window.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.echochar"><code class="sig-name">window.echochar(ch[, attr])</code></dt>
-  <dd><p>Add character <em>ch</em> with attribute <em>attr</em>, and immediately  call <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a>
+  <dd><p>Add character <em>ch</em> with attribute <em>attr</em>, and immediately  call <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>
 on the window.</p>
 </dd>
 </dl>
@@ -1375,8 +1375,8 @@ event.</p>
   <dt id="py:attribute:curses.window.encoding"><code class="sig-name">window.encoding</code></dt>
   <dd><p>Encoding used to encode method arguments (Unicode strings and characters).
 The encoding attribute is inherited from the parent window when a subwindow
-is created, for example with <a class="reference internal" href="curses.html#py:method:curses.window.subwin"><code class="xref py method docutils literal">window.subwin</code></a>.
-By default, current locale encoding is used (see <a class="reference internal" href="locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding</code></a>).</p>
+is created, for example with <a class="reference internal" href="curses.html#py:method:curses.window.subwin"><code class="xref py method docutils literal">window.subwin()</code></a>.
+By default, current locale encoding is used (see <a class="reference internal" href="locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding()</code></a>).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -1417,7 +1417,7 @@ In no-delay mode, raise an exception if there is no input.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.getkey"><code class="sig-name">window.getkey([y, x])</code></dt>
-  <dd><p>Get a character, returning a string instead of an integer, as <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a>
+  <dd><p>Get a character, returning a string instead of an integer, as <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a>
 does. Function keys, keypad keys and other special keys return a multibyte
 string containing the key name.  In no-delay mode, raise an exception if
 there is no input.</p>
@@ -1478,7 +1478,7 @@ editing facilities. Otherwise, line insertion/deletion are disabled.</p>
 <dl class="py method">
   <dt id="py:method:curses.window.immedok"><code class="sig-name">window.immedok(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, any change in the window image automatically causes the
-window to be refreshed; you no longer have to call <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a> yourself.
+window to be refreshed; you no longer have to call <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> yourself.
 However, it may degrade performance considerably, due to repeated calls to
 wrefresh.  This option is disabled by default.</p>
 </dd>
@@ -1535,7 +1535,7 @@ position does not change (after moving to <em>y</em>, <em>x</em>, if specified).
   <dt><code class="sig-name">window.instr(y, x[, n])</code></dt>
   <dd><p>Return a bytes object of characters, extracted from the window starting at the
 current cursor position, or at <em>y</em>, <em>x</em> if specified. Attributes are stripped
-from the characters.  If <em>n</em> is specified, <a class="reference internal" href="curses.html#py:method:curses.window.instr"><code class="xref py method docutils literal">instr</code></a> returns a string
+from the characters.  If <em>n</em> is specified, <a class="reference internal" href="curses.html#py:method:curses.window.instr"><code class="xref py method docutils literal">instr()</code></a> returns a string
 at most <em>n</em> characters long (exclusive of the trailing NUL).
 The maximum value for <em>n</em> is 2047.</p>
 <div class="versionchanged">
@@ -1547,14 +1547,14 @@ The maximum value for <em>n</em> is 2047.</p>
 <dl class="py method">
   <dt id="py:method:curses.window.is_linetouched"><code class="sig-name">window.is_linetouched(line)</code></dt>
   <dd><p>Return <code>True</code> if the specified line was modified since the last call to
-<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a>; otherwise return <code>False</code>.  Raise a <a class="reference internal" href="curses.html#py:exception:curses.error"><code class="xref py exception docutils literal">curses.error</code></a>
+<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>; otherwise return <code>False</code>.  Raise a <a class="reference internal" href="curses.html#py:exception:curses.error"><code class="xref py exception docutils literal">curses.error</code></a>
 exception if <em>line</em> is not valid for the given window.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.is_wintouched"><code class="sig-name">window.is_wintouched()</code></dt>
   <dd><p>Return <code>True</code> if the specified window was modified since the last call to
-<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a>; otherwise return <code>False</code>.</p>
+<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>; otherwise return <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1591,7 +1591,7 @@ the parent window at the same physical position on the screen.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.nodelay"><code class="sig-name">window.nodelay(flag)</code></dt>
-  <dd><p>If <em>flag</em> is <code>True</code>, <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a> will be non-blocking.</p>
+  <dd><p>If <em>flag</em> is <code>True</code>, <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> will be non-blocking.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1605,7 +1605,7 @@ interpreted, and will be left in the input stream as is.</p>
   <dt id="py:method:curses.window.noutrefresh"><code class="sig-name">window.noutrefresh()</code></dt>
   <dd><p>Mark for refresh but wait.  This function updates the data structure
 representing the desired state of the window, but does not force an update of
-the physical screen.  To accomplish that, call  <a class="reference internal" href="curses.html#py:function:curses.doupdate"><code class="xref py function docutils literal">doupdate</code></a>.</p>
+the physical screen.  To accomplish that, call  <a class="reference internal" href="curses.html#py:function:curses.doupdate"><code class="xref py function docutils literal">doupdate()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1615,7 +1615,7 @@ only the overlapping region is copied. This copy is non-destructive, which means
 that the current background character does not overwrite the old contents of
 <em>destwin</em>.</p>
 <p>To get fine-grained control over the copied region, the second form of
-<a class="reference internal" href="curses.html#py:method:curses.window.overlay"><code class="xref py method docutils literal">overlay</code></a> can be used. <em>sminrow</em> and <em>smincol</em> are the upper-left
+<a class="reference internal" href="curses.html#py:method:curses.window.overlay"><code class="xref py method docutils literal">overlay()</code></a> can be used. <em>sminrow</em> and <em>smincol</em> are the upper-left
 coordinates of the source window, and the other variables mark a rectangle in
 the destination window.</p>
 </dd>
@@ -1627,7 +1627,7 @@ in which case only the overlapping region is copied. This copy is destructive,
 which means that the current background character overwrites the old contents of
 <em>destwin</em>.</p>
 <p>To get fine-grained control over the copied region, the second form of
-<a class="reference internal" href="curses.html#py:method:curses.window.overwrite"><code class="xref py method docutils literal">overwrite</code></a> can be used. <em>sminrow</em> and <em>smincol</em> are the upper-left
+<a class="reference internal" href="curses.html#py:method:curses.window.overwrite"><code class="xref py method docutils literal">overwrite()</code></a> can be used. <em>sminrow</em> and <em>smincol</em> are the upper-left
 coordinates of the source window, the other variables mark a rectangle in the
 destination window.</p>
 </dd>
@@ -1635,19 +1635,19 @@ destination window.</p>
 <dl class="py method">
   <dt id="py:method:curses.window.putwin"><code class="sig-name">window.putwin(file)</code></dt>
   <dd><p>Write all data associated with the window into the provided file object.  This
-information can be later retrieved using the <a class="reference internal" href="curses.html#py:function:curses.getwin"><code class="xref py function docutils literal">getwin</code></a> function.</p>
+information can be later retrieved using the <a class="reference internal" href="curses.html#py:function:curses.getwin"><code class="xref py function docutils literal">getwin()</code></a> function.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.redrawln"><code class="sig-name">window.redrawln(beg, num)</code></dt>
   <dd><p>Indicate that the <em>num</em> screen lines, starting at line <em>beg</em>, are corrupted and
-should be completely redrawn on the next <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a> call.</p>
+should be completely redrawn on the next <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> call.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.redrawwin"><code class="sig-name">window.redrawwin()</code></dt>
   <dd><p>Touch the entire window, causing it to be completely redrawn on the next
-<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a> call.</p>
+<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> call.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1655,7 +1655,7 @@ should be completely redrawn on the next <a class="reference internal" href="cur
   <dd><p>Update the display immediately (sync actual screen with previous
 drawing/deleting methods).</p>
 <p>The 6 optional arguments can only be specified when the window is a pad created
-with <a class="reference internal" href="curses.html#py:function:curses.newpad"><code class="xref py function docutils literal">newpad</code></a>.  The additional parameters are needed to indicate what part
+with <a class="reference internal" href="curses.html#py:function:curses.newpad"><code class="xref py function docutils literal">newpad()</code></a>.  The additional parameters are needed to indicate what part
 of the pad and screen are involved. <em>pminrow</em> and <em>pmincol</em> specify the upper
 left-hand corner of the rectangle to be displayed in the pad.  <em>sminrow</em>,
 <em>smincol</em>, <em>smaxrow</em>, and <em>smaxcol</em> specify the edges of the rectangle to be
@@ -1671,7 +1671,7 @@ within their respective structures.  Negative values of <em>pminrow</em>, <em>pm
   <dd><p>Reallocate storage for a curses window to adjust its dimensions to the
 specified values.  If either dimension is larger than the current values, the
 window’s data is filled with blanks that have the current background
-rendition (as set by <a class="reference internal" href="curses.html#py:method:curses.window.bkgdset"><code class="xref py method docutils literal">bkgdset</code></a>) merged into them.</p>
+rendition (as set by <a class="reference internal" href="curses.html#py:method:curses.window.bkgdset"><code class="xref py method docutils literal">bkgdset()</code></a>) merged into them.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1686,7 +1686,7 @@ window or scrolling region, either as a result of a newline action on the bottom
 line, or typing the last character of the last line.  If <em>flag</em> is <code>False</code>, the
 cursor is left on the bottom line.  If <em>flag</em> is <code>True</code>, the window is scrolled up
 one line.  Note that in order to get the physical scrolling effect on the
-terminal, it is also necessary to call <a class="reference internal" href="curses.html#py:method:curses.window.idlok"><code class="xref py method docutils literal">idlok</code></a>.</p>
+terminal, it is also necessary to call <a class="reference internal" href="curses.html#py:method:curses.window.idlok"><code class="xref py method docutils literal">idlok()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1725,13 +1725,13 @@ right corner of the window.</p>
 <dl class="py method">
   <dt id="py:method:curses.window.syncdown"><code class="sig-name">window.syncdown()</code></dt>
   <dd><p>Touch each location in the window that has been touched in any of its ancestor
-windows.  This routine is called by <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a>, so it should almost never
+windows.  This routine is called by <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>, so it should almost never
 be necessary to call it manually.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.syncok"><code class="sig-name">window.syncok(flag)</code></dt>
-  <dd><p>If <em>flag</em> is <code>True</code>, then <a class="reference internal" href="curses.html#py:method:curses.window.syncup"><code class="xref py method docutils literal">syncup</code></a> is called automatically
+  <dd><p>If <em>flag</em> is <code>True</code>, then <a class="reference internal" href="curses.html#py:method:curses.window.syncup"><code class="xref py method docutils literal">syncup()</code></a> is called automatically
 whenever there is a change in the window.</p>
 </dd>
 </dl>
@@ -1745,9 +1745,9 @@ window.</p>
   <dt id="py:method:curses.window.timeout"><code class="sig-name">window.timeout(delay)</code></dt>
   <dd><p>Set blocking or non-blocking read behavior for the window.  If <em>delay</em> is
 negative, blocking read is used (which will wait indefinitely for input).  If
-<em>delay</em> is zero, then non-blocking read is used, and <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a> will
+<em>delay</em> is zero, then non-blocking read is used, and <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> will
 return <code>-1</code> if no input is waiting.  If <em>delay</em> is positive, then
-<a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a> will block for <em>delay</em> milliseconds, and return <code>-1</code> if there is
+<a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> will block for <em>delay</em> milliseconds, and return <code>-1</code> if there is
 still no input at the end of that time.</p>
 </dd>
 </dl>
@@ -1767,7 +1767,7 @@ optimizations.</p>
 <dl class="py method">
   <dt id="py:method:curses.window.untouchwin"><code class="sig-name">window.untouchwin()</code></dt>
   <dd><p>Mark all lines in  the  window  as unchanged since the last call to
-<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh</code></a>.</p>
+<a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1781,13 +1781,13 @@ character <em>ch</em> with attributes <em>attr</em>.</p>
 <p>The <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module defines the following data members:</p>
 <dl class="py data">
   <dt id="py:data:curses.ERR"><code class="sig-name">ERR</code></dt>
-  <dd><p>Some curses routines  that  return  an integer, such as <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a>, return
+  <dd><p>Some curses routines  that  return  an integer, such as <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a>, return
 <a class="reference internal" href="curses.html#py:data:curses.ERR"><code class="xref py data docutils literal">ERR</code></a> upon failure.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:curses.OK"><code class="sig-name">OK</code></dt>
-  <dd><p>Some curses routines  that  return  an integer, such as  <a class="reference internal" href="curses.html#py:function:curses.napms"><code class="xref py function docutils literal">napms</code></a>, return
+  <dd><p>Some curses routines  that  return  an integer, such as  <a class="reference internal" href="curses.html#py:function:curses.napms"><code class="xref py function docutils literal">napms()</code></a>, return
 <a class="reference internal" href="curses.html#py:data:curses.OK"><code class="xref py data docutils literal">OK</code></a> upon success.</p>
 </dd>
 </dl>
@@ -1811,29 +1811,29 @@ is equivalent to <code>curses.ncurses_version.major</code> and so on.</p>
 <dl class="py data">
   <dt id="py:data:curses.COLORS"><code class="sig-name">COLORS</code></dt>
   <dd><p>The maximum number of colors the terminal can support.
-It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color</code></a>.</p>
+It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:curses.COLOR_PAIRS"><code class="sig-name">COLOR_PAIRS</code></dt>
   <dd><p>The maximum number of color pairs the terminal can support.
-It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color</code></a>.</p>
+It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:curses.COLS"><code class="sig-name">COLS</code></dt>
   <dd><p>The width of the screen, i.e., the number of columns.
-It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a>.
-Updated by <a class="reference internal" href="curses.html#py:function:curses.update_lines_cols"><code class="xref py function docutils literal">update_lines_cols</code></a>, <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm</code></a> and
-<a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term</code></a>.</p>
+It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a>.
+Updated by <a class="reference internal" href="curses.html#py:function:curses.update_lines_cols"><code class="xref py function docutils literal">update_lines_cols()</code></a>, <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm()</code></a> and
+<a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:curses.LINES"><code class="sig-name">LINES</code></dt>
   <dd><p>The height of the screen, i.e., the number of lines.
-It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a>.
-Updated by <a class="reference internal" href="curses.html#py:function:curses.update_lines_cols"><code class="xref py function docutils literal">update_lines_cols</code></a>, <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm</code></a> and
-<a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term</code></a>.</p>
+It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a>.
+Updated by <a class="reference internal" href="curses.html#py:function:curses.update_lines_cols"><code class="xref py function docutils literal">update_lines_cols()</code></a>, <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm()</code></a> and
+<a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term()</code></a>.</p>
 </dd>
 </dl>
 <p>Some constants are available to specify character cell attributes.
@@ -2975,7 +2975,7 @@ emulations such as X terminals.  When there is no graphic available, curses
 falls back on a crude printable ASCII approximation.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>These are available only after <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a> has  been called.</p>
+<p>These are available only after <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a> has  been called.</p>
 </div>
 <table>
 <thead>
@@ -3376,7 +3376,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 </tbody>
 </table>
-<p>The following table lists mouse button constants used by <a href="#" class="broken-link"><code class="xref py method docutils literal">getmouse</code></a>:</p>
+<p>The following table lists mouse button constants used by <a href="#" class="broken-link"><code class="xref py method docutils literal">getmouse()</code></a>:</p>
 <table>
 <thead>
 <tr>

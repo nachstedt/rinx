@@ -295,7 +295,7 @@ the code object’s <a class="reference internal" href="../reference/datamodel.h
 </dl>
 <dl class="c function">
   <dt id="c:function:PyFunction_NewWithQualName"><code class="sig-name">PyObject* PyFunction_NewWithQualName(PyObject *code, PyObject *globals, PyObject *qualname)</code></dt>
-  <dd><p>As <a class="reference internal" href="function.html#c:function:PyFunction_New"><code class="xref c function docutils literal">PyFunction_New</code></a>, but also allows setting the function object’s
+  <dd><p>As <a class="reference internal" href="function.html#c:function:PyFunction_New"><code class="xref c function docutils literal">PyFunction_New()</code></a>, but also allows setting the function object’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__qualname__"><code class="xref py attribute docutils literal">__qualname__</code></a> attribute.
 <em>qualname</em> should be a unicode object or <code>NULL</code>;
 if <code>NULL</code>, the <code class="xref py attribute docutils literal">__qualname__</code> attribute is set to the same value as
@@ -403,7 +403,7 @@ do not do type checking. Passing anything other than an instance of
 <dl class="c function">
   <dt id="c:function:PyFunction_AddWatcher"><code class="sig-name">int PyFunction_AddWatcher(PyFunction_WatchCallback callback)</code></dt>
   <dd><p>Register <em>callback</em> as a function watcher for the current interpreter.
-Return an ID which may be passed to <a class="reference internal" href="function.html#c:function:PyFunction_ClearWatcher"><code class="xref c function docutils literal">PyFunction_ClearWatcher</code></a>.
+Return an ID which may be passed to <a class="reference internal" href="function.html#c:function:PyFunction_ClearWatcher"><code class="xref c function docutils literal">PyFunction_ClearWatcher()</code></a>.
 In case of error (e.g. no more watcher IDs available),
 return <code>-1</code> and set an exception.</p>
 <div class="versionadded">
@@ -414,7 +414,7 @@ return <code>-1</code> and set an exception.</p>
 <dl class="c function">
   <dt id="c:function:PyFunction_ClearWatcher"><code class="sig-name">int PyFunction_ClearWatcher(int watcher_id)</code></dt>
   <dd><p>Clear watcher identified by <em>watcher_id</em> previously returned from
-<a class="reference internal" href="function.html#c:function:PyFunction_AddWatcher"><code class="xref c function docutils literal">PyFunction_AddWatcher</code></a> for the current interpreter.
+<a class="reference internal" href="function.html#c:function:PyFunction_AddWatcher"><code class="xref c function docutils literal">PyFunction_AddWatcher()</code></a> for the current interpreter.
 Return <code>0</code> on success, or <code>-1</code> and set an exception on error
 (e.g.  if the given <em>watcher_id</em> was never registered.)</p>
 <div class="versionadded">
@@ -466,7 +466,7 @@ callback to the about-to-be-destroyed function will resurrect it, preventing
 it from being freed at this time. When the resurrected object is destroyed
 later, any watcher callbacks active at that time will be called again.</p>
 <p>If the callback sets an exception, it must return <code>-1</code>; this exception will
-be printed as an unraisable exception using <a class="reference internal" href="exceptions.html#c:function:PyErr_WriteUnraisable"><code class="xref c function docutils literal">PyErr_WriteUnraisable</code></a>.
+be printed as an unraisable exception using <a class="reference internal" href="exceptions.html#c:function:PyErr_WriteUnraisable"><code class="xref c function docutils literal">PyErr_WriteUnraisable()</code></a>.
 Otherwise it should return <code>0</code>.</p>
 <p>There may already be a pending exception set on entry to the callback. In
 this case, the callback should return <code>0</code> with the same exception still

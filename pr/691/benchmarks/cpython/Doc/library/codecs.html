@@ -456,7 +456,7 @@ arguments are stored in attributes of the same name:</p>
   <dt id="py:attribute:codecs.CodecInfo.decode"><code class="sig-name">decode</code></dt>
   <dd><p>The stateless encoding and decoding functions. These must be
 functions or methods which have the same interface as
-the <a class="reference internal" href="codecs.html#py:method:codecs.Codec.encode"><code class="xref py method docutils literal">encode</code></a> and <a class="reference internal" href="codecs.html#py:method:codecs.Codec.decode"><code class="xref py method docutils literal">decode</code></a> methods of Codec
+the <a class="reference internal" href="codecs.html#py:method:codecs.Codec.encode"><code class="xref py method docutils literal">encode()</code></a> and <a class="reference internal" href="codecs.html#py:method:codecs.Codec.decode"><code class="xref py method docutils literal">decode()</code></a> methods of Codec
 instances (see <a href="codecs.html#codec-objects">Codec Interface</a>).
 The functions or methods are expected to work in a stateless mode.</p>
 </dd>
@@ -482,7 +482,7 @@ Stream codecs can maintain state.</p>
 </dd>
 </dl>
 <p>To simplify access to the various codec components, the module provides
-these additional functions which use <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup</code></a> for the codec lookup:</p>
+these additional functions which use <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup()</code></a> for the codec lookup:</p>
 <dl class="py function">
   <dt id="py:function:codecs.getencoder"><code class="sig-name">getencoder(encoding)</code></dt>
   <dd><p>Look up the codec for the given encoding and return its encoder function.</p>
@@ -549,7 +549,7 @@ If the search function is not registered, do nothing.</p>
 </div>
 </dd>
 </dl>
-<p>While the builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> and the associated <a class="reference internal" href="io.html#py:module:io" title="io: Core tools for working with streams."><code class="xref py module docutils literal">io</code></a> module are the
+<p>While the builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> and the associated <a class="reference internal" href="io.html#py:module:io" title="io: Core tools for working with streams."><code class="xref py module docutils literal">io</code></a> module are the
 recommended approach for working with encoded text files, this module
 provides additional utility functions and classes that allow the use of a
 wider range of codecs when working with binary files:</p>
@@ -564,14 +564,14 @@ The default file mode is <code>'r'</code>, meaning to open the file in read mode
 underlying encoded files are always opened in binary mode.
 No automatic conversion of <code>'\n'</code> is done on reading and writing.
 The <em>mode</em> argument may be any binary mode acceptable to the built-in
-<a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function; the <code>'b'</code> is automatically added.</p>
+<a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> function; the <code>'b'</code> is automatically added.</p>
 </div>
 <p><em>encoding</em> specifies the encoding which is to be used for the file.
 Any encoding that encodes to and decodes from bytes is allowed, and
 the data types supported by the file methods depend on the codec used.</p>
 <p><em>errors</em> may be given to define the error handling. It defaults to <code>'strict'</code>
 which causes a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> to be raised in case an encoding error occurs.</p>
-<p><em>buffering</em> has the same meaning as for the built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function.
+<p><em>buffering</em> has the same meaning as for the built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> function.
 It defaults to -1 which means that the default buffer size will be used.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
@@ -579,7 +579,7 @@ It defaults to -1 which means that the default buffer size will be used.</p>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
-<p><a class="reference internal" href="codecs.html#py:function:codecs.open"><code class="xref py function docutils literal">codecs.open</code></a> has been superseded by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>.</p>
+<p><a class="reference internal" href="codecs.html#py:function:codecs.open"><code class="xref py function docutils literal">codecs.open()</code></a> has been superseded by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -619,7 +619,7 @@ other keyword argument) is passed through to the incremental decoder.</p>
 <p>This function requires that the codec accept <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects
 to decode. Therefore it does not support text-to-text encoders such as
 <code>rot_13</code>, although <code>rot_13</code> may be used equivalently with
-<a class="reference internal" href="codecs.html#py:function:codecs.iterencode"><code class="xref py function docutils literal">iterencode</code></a>.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.iterencode"><code class="xref py function docutils literal">iterencode()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -701,7 +701,7 @@ b'German &amp;#223;, &amp;#9836;'</pre></div>
 </td>
 <td><p>Raise <a class="reference internal" href="exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a> (or a subclass),
 this is the default. Implemented in
-<a class="reference internal" href="codecs.html#py:function:codecs.strict_errors"><code class="xref py function docutils literal">strict_errors</code></a>.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.strict_errors"><code class="xref py function docutils literal">strict_errors()</code></a>.</p>
 </td>
 </tr>
 <tr>
@@ -709,7 +709,7 @@ this is the default. Implemented in
 </td>
 <td><p>Ignore the malformed data and continue without
 further notice. Implemented in
-<a class="reference internal" href="codecs.html#py:function:codecs.ignore_errors"><code class="xref py function docutils literal">ignore_errors</code></a>.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.ignore_errors"><code class="xref py function docutils literal">ignore_errors()</code></a>.</p>
 </td>
 </tr>
 <tr>
@@ -719,7 +719,7 @@ further notice. Implemented in
 encoding, use <code>?</code> (ASCII character). On
 decoding, use <code>�</code> (U+FFFD, the official
 REPLACEMENT CHARACTER). Implemented in
-<a class="reference internal" href="codecs.html#py:function:codecs.replace_errors"><code class="xref py function docutils literal">replace_errors</code></a>.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.replace_errors"><code class="xref py function docutils literal">replace_errors()</code></a>.</p>
 </td>
 </tr>
 <tr>
@@ -732,7 +732,7 @@ code point with formats :samp:`\\x{hh}`
 On decoding, use hexadecimal form of byte
 value with format :samp:`\\x{hh}`.
 Implemented in
-<a class="reference internal" href="codecs.html#py:function:codecs.backslashreplace_errors"><code class="xref py function docutils literal">backslashreplace_errors</code></a>.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.backslashreplace_errors"><code class="xref py function docutils literal">backslashreplace_errors()</code></a>.</p>
 </td>
 </tr>
 <tr>
@@ -769,7 +769,7 @@ more.)</p>
 reference, which is a decimal form of Unicode
 code point with format :samp:`&amp;#{num};`.
 Implemented in
-<a class="reference internal" href="codecs.html#py:function:codecs.xmlcharrefreplace_errors"><code class="xref py function docutils literal">xmlcharrefreplace_errors</code></a>.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.xmlcharrefreplace_errors"><code class="xref py function docutils literal">xmlcharrefreplace_errors()</code></a>.</p>
 </td>
 </tr>
 <tr>
@@ -778,7 +778,7 @@ Implemented in
 <td><p>Replace with <code>\N{...}</code> escape sequences,
 what appears in the braces is the Name
 property from Unicode Character Database.
-Implemented in <a class="reference internal" href="codecs.html#py:function:codecs.namereplace_errors"><code class="xref py function docutils literal">namereplace_errors</code></a>.</p>
+Implemented in <a class="reference internal" href="codecs.html#py:function:codecs.namereplace_errors"><code class="xref py function docutils literal">namereplace_errors()</code></a>.</p>
 </td>
 </tr>
 </tbody>
@@ -966,11 +966,11 @@ of the output object type in this situation.</p>
 the basic interface for incremental encoding and decoding. Encoding/decoding the
 input isn’t done with one call to the stateless encoder/decoder function, but
 with multiple calls to the
-<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.encode"><code class="xref py method docutils literal">encode</code></a>/<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.decode"><code class="xref py method docutils literal">decode</code></a> method of
+<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.encode"><code class="xref py method docutils literal">encode()</code></a>/<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.decode"><code class="xref py method docutils literal">decode()</code></a> method of
 the incremental encoder/decoder. The incremental encoder/decoder keeps track of
 the encoding/decoding process during method calls.</p>
 <p>The joined output of calls to the
-<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.encode"><code class="xref py method docutils literal">encode</code></a>/<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.decode"><code class="xref py method docutils literal">decode</code></a> method is
+<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.encode"><code class="xref py method docutils literal">encode()</code></a>/<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.decode"><code class="xref py method docutils literal">decode()</code></a> method is
 the same as if all the single inputs were joined into one, and this input was
 encoded/decoded with the stateless encoder/decoder.</p>
 <a id="incremental-encoder-objects"></a>
@@ -995,7 +995,7 @@ object.</p>
   <dt id="py:method:codecs.IncrementalEncoder.encode"><code class="sig-name">encode(object, final=False)</code></dt>
   <dd><p>Encodes <em>object</em> (taking the current state of the encoder into account)
 and returns the resulting encoded object. If this is the last call to
-<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.encode"><code class="xref py method docutils literal">encode</code></a> <em>final</em> must be true (the default is false).</p>
+<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.encode"><code class="xref py method docutils literal">encode()</code></a> <em>final</em> must be true (the default is false).</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1017,7 +1017,7 @@ of the resulting string into an integer.)</p>
 <dl class="py method">
   <dt id="py:method:codecs.IncrementalEncoder.setstate"><code class="sig-name">setstate(state)</code></dt>
   <dd><p>Set the state of the encoder to <em>state</em>. <em>state</em> must be an encoder state
-returned by <a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.getstate"><code class="xref py method docutils literal">getstate</code></a>.</p>
+returned by <a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.getstate"><code class="xref py method docutils literal">getstate()</code></a>.</p>
 </dd>
 </dl>
 </dd>
@@ -1044,7 +1044,7 @@ object.</p>
   <dt id="py:method:codecs.IncrementalDecoder.decode"><code class="sig-name">decode(object, final=False)</code></dt>
   <dd><p>Decodes <em>object</em> (taking the current state of the decoder into account)
 and returns the resulting decoded object. If this is the last call to
-<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.decode"><code class="xref py method docutils literal">decode</code></a> <em>final</em> must be true (the default is false). If <em>final</em> is
+<a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.decode"><code class="xref py method docutils literal">decode()</code></a> <em>final</em> must be true (the default is false). If <em>final</em> is
 true the decoder must decode the input completely and must flush all
 buffers. If this isn’t possible (e.g. because of incomplete byte sequences
 at the end of the input) it must initiate error handling just like in the
@@ -1074,7 +1074,7 @@ and encoding the bytes of the resulting string into an integer.)</p>
 <dl class="py method">
   <dt id="py:method:codecs.IncrementalDecoder.setstate"><code class="sig-name">setstate(state)</code></dt>
   <dd><p>Set the state of the decoder to <em>state</em>. <em>state</em> must be a decoder state
-returned by <a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.getstate"><code class="xref py method docutils literal">getstate</code></a>.</p>
+returned by <a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.getstate"><code class="xref py method docutils literal">getstate()</code></a>.</p>
 </dd>
 </dl>
 </dd>
@@ -1110,7 +1110,7 @@ handling strategies during the lifetime of the <a class="reference internal" hre
 <dl class="py method">
   <dt id="py:method:codecs.StreamWriter.writelines"><code class="sig-name">writelines(list)</code></dt>
   <dd><p>Writes the concatenated iterable of strings to the stream (possibly by reusing
-the <a class="reference internal" href="codecs.html#py:method:codecs.StreamWriter.write"><code class="xref py method docutils literal">write</code></a> method). Infinite or
+the <a class="reference internal" href="codecs.html#py:method:codecs.StreamWriter.write"><code class="xref py method docutils literal">write()</code></a> method). Infinite or
 very large iterables are not supported. The standard bytes-to-bytes codecs
 do not support this method.</p>
 </dd>
@@ -1147,12 +1147,12 @@ the standard error handlers the underlying stream codec may support.</p>
 Assigning to this attribute makes it possible to switch between different error
 handling strategies during the lifetime of the <a class="reference internal" href="codecs.html#py:class:codecs.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a> object.</p>
 <p>The set of allowed values for the <em>errors</em> argument can be extended with
-<a class="reference internal" href="codecs.html#py:function:codecs.register_error"><code class="xref py function docutils literal">register_error</code></a>.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.register_error"><code class="xref py function docutils literal">register_error()</code></a>.</p>
 <dl class="py method">
   <dt id="py:method:codecs.StreamReader.read"><code class="sig-name">read(size=-1, chars=-1, firstline=False)</code></dt>
   <dd><p>Decodes data from the stream and returns the resulting object.</p>
 <p>The <em>chars</em> argument indicates the number of decoded
-code points or bytes to return. The <a href="#" class="broken-link"><code class="xref py function docutils literal">read</code></a> method will
+code points or bytes to return. The <a href="#" class="broken-link"><code class="xref py function docutils literal">read()</code></a> method will
 never return more data than requested, but it might return less,
 if there is not enough available.</p>
 <p>The <em>size</em> argument indicates the approximate maximum
@@ -1174,7 +1174,7 @@ available on the stream, these should be read too.</p>
   <dt id="py:method:codecs.StreamReader.readline"><code class="sig-name">readline(size=None, keepends=True)</code></dt>
   <dd><p>Read one line from the input stream and return the decoded data.</p>
 <p><em>size</em>, if given, is passed as size argument to the stream’s
-<a class="reference internal" href="codecs.html#py:method:codecs.StreamReader.read"><code class="xref py method docutils literal">read</code></a> method.</p>
+<a class="reference internal" href="codecs.html#py:method:codecs.StreamReader.read"><code class="xref py method docutils literal">read()</code></a> method.</p>
 <p>If <em>keepends</em> is false line-endings will be stripped from the lines
 returned.</p>
 </dd>
@@ -1183,10 +1183,10 @@ returned.</p>
   <dt id="py:method:codecs.StreamReader.readlines"><code class="sig-name">readlines(sizehint=None, keepends=True)</code></dt>
   <dd><p>Read all lines available on the input stream and return them as a list of
 lines.</p>
-<p>Line-endings are implemented using the codec’s <a href="#" class="broken-link"><code class="xref py method docutils literal">decode</code></a> method and
+<p>Line-endings are implemented using the codec’s <a href="#" class="broken-link"><code class="xref py method docutils literal">decode()</code></a> method and
 are included in the list entries if <em>keepends</em> is true.</p>
 <p><em>sizehint</em>, if given, is passed as the <em>size</em> argument to the stream’s
-<a class="reference internal" href="codecs.html#py:method:codecs.StreamReader.read"><code class="xref py method docutils literal">read</code></a> method.</p>
+<a class="reference internal" href="codecs.html#py:method:codecs.StreamReader.read"><code class="xref py method docutils literal">read()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1205,7 +1205,7 @@ all other methods and attributes from the underlying stream.</p>
 <p>The <a class="reference internal" href="codecs.html#py:class:codecs.StreamReaderWriter"><code class="xref py class docutils literal">StreamReaderWriter</code></a> is a convenience class that allows wrapping
 streams which work in both read and write modes.</p>
 <p>The design is such that one can use the factory functions returned by the
-<a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup</code></a> function to construct the instance.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup()</code></a> function to construct the instance.</p>
 <dl class="py class">
   <dt id="py:class:codecs.StreamReaderWriter"><em class="property">class</em> <code class="sig-name">StreamReaderWriter(stream, Reader, Writer, errors='strict')</code></dt>
   <dd><p>Creates a <a class="reference internal" href="codecs.html#py:class:codecs.StreamReaderWriter"><code class="xref py class docutils literal">StreamReaderWriter</code></a> instance. <em>stream</em> must be a file-like
@@ -1222,12 +1222,12 @@ methods and attributes from the underlying stream.</p>
 <p>The <a class="reference internal" href="codecs.html#py:class:codecs.StreamRecoder"><code class="xref py class docutils literal">StreamRecoder</code></a> translates data from one encoding to another,
 which is sometimes useful when dealing with different encoding environments.</p>
 <p>The design is such that one can use the factory functions returned by the
-<a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup</code></a> function to construct the instance.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup()</code></a> function to construct the instance.</p>
 <dl class="py class">
   <dt id="py:class:codecs.StreamRecoder"><em class="property">class</em> <code class="sig-name">StreamRecoder(stream, encode, decode, Reader, Writer, errors='strict')</code></dt>
   <dd><p>Creates a <a class="reference internal" href="codecs.html#py:class:codecs.StreamRecoder"><code class="xref py class docutils literal">StreamRecoder</code></a> instance which implements a two-way conversion:
 <em>encode</em> and <em>decode</em> work on the frontend — the data visible to
-code calling <a class="reference internal" href="codecs.html#py:method:codecs.StreamReader.read"><code class="xref py method docutils literal">read</code></a> and <a class="reference internal" href="codecs.html#py:method:codecs.StreamWriter.write"><code class="xref py method docutils literal">write</code></a>,
+code calling <a class="reference internal" href="codecs.html#py:method:codecs.StreamReader.read"><code class="xref py method docutils literal">read()</code></a> and <a class="reference internal" href="codecs.html#py:method:codecs.StreamWriter.write"><code class="xref py method docutils literal">write()</code></a>,
 while <em>Reader</em> and <em>Writer</em>
 work on the backend — the data in <em>stream</em>.</p>
 <p>You can use these objects to do transparent transcodings, e.g., from Latin-1
@@ -1378,7 +1378,7 @@ encoding is likely used. Neither the list of aliases nor the list of languages
 is meant to be exhaustive. Notice that spelling alternatives that only differ in
 case or use a hyphen instead of an underscore are also valid aliases
 because they are equivalent when normalized by
-<a class="reference internal" href="codecs.html#py:function:encodings.normalize_encoding"><code class="xref py function docutils literal">normalize_encoding</code></a>. For example, <code>'utf-8'</code> is a valid
+<a class="reference internal" href="codecs.html#py:function:encodings.normalize_encoding"><code class="xref py function docutils literal">normalize_encoding()</code></a>. For example, <code>'utf-8'</code> is a valid
 alias for the <code>'utf_8'</code> codec.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -2379,7 +2379,7 @@ by default.</p>
 </div>
 <h3 id="binary-transforms">Binary Transforms</h3>
 <p>The following codecs provide binary transforms: <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>
-to <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> mappings. They are not supported by <a class="reference internal" href="stdtypes.html#py:method:bytes.decode"><code class="xref py method docutils literal">bytes.decode</code></a>
+to <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> mappings. They are not supported by <a class="reference internal" href="stdtypes.html#py:method:bytes.decode"><code class="xref py method docutils literal">bytes.decode()</code></a>
 (which only produces <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> output).</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'tabularcolumns'</p>
@@ -2416,8 +2416,8 @@ as input for encoding and
 decoding</p>
 </div>
 </td>
-<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">base64.encodebytes</code></a> /
-<a href="#" class="broken-link"><code class="xref py method docutils literal">base64.decodebytes</code></a></p>
+<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">base64.encodebytes()</code></a> /
+<a href="#" class="broken-link"><code class="xref py method docutils literal">base64.decodebytes()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -2428,8 +2428,8 @@ decoding</p>
 <td><p>Compress the operand using
 bz2.</p>
 </td>
-<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">bz2.compress</code></a> /
-<a href="#" class="broken-link"><code class="xref py method docutils literal">bz2.decompress</code></a></p>
+<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">bz2.compress()</code></a> /
+<a href="#" class="broken-link"><code class="xref py method docutils literal">bz2.decompress()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -2442,8 +2442,8 @@ hexadecimal
 representation, with two
 digits per byte.</p>
 </td>
-<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">binascii.b2a_hex</code></a> /
-<a href="#" class="broken-link"><code class="xref py method docutils literal">binascii.a2b_hex</code></a></p>
+<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">binascii.b2a_hex()</code></a> /
+<a href="#" class="broken-link"><code class="xref py method docutils literal">binascii.a2b_hex()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -2456,9 +2456,9 @@ quoted_printable</p>
 <td><p>Convert the operand to MIME
 quoted printable.</p>
 </td>
-<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">quopri.encode</code></a> with
+<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">quopri.encode()</code></a> with
 <code>quotetabs=True</code> /
-<a href="#" class="broken-link"><code class="xref py method docutils literal">quopri.decode</code></a></p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">quopri.decode()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -2479,8 +2479,8 @@ uuencode.</p>
 <td><p>Compress the operand using
 gzip.</p>
 </td>
-<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">zlib.compress</code></a> /
-<a href="#" class="broken-link"><code class="xref py method docutils literal">zlib.decompress</code></a></p>
+<td><p><a href="#" class="broken-link"><code class="xref py method docutils literal">zlib.compress()</code></a> /
+<a href="#" class="broken-link"><code class="xref py method docutils literal">zlib.decompress()</code></a></p>
 </td>
 </tr>
 </tbody>
@@ -2495,12 +2495,12 @@ gzip.</p>
 </div>
 <h3 id="standalone-codec-functions">Standalone Codec Functions</h3>
 <p>The following functions provide encoding and decoding functionality similar to codecs,
-but are not available as named codecs through <a class="reference internal" href="codecs.html#py:function:codecs.encode"><code class="xref py function docutils literal">codecs.encode</code></a> or <a class="reference internal" href="codecs.html#py:function:codecs.decode"><code class="xref py function docutils literal">codecs.decode</code></a>.
+but are not available as named codecs through <a class="reference internal" href="codecs.html#py:function:codecs.encode"><code class="xref py function docutils literal">codecs.encode()</code></a> or <a class="reference internal" href="codecs.html#py:function:codecs.decode"><code class="xref py function docutils literal">codecs.decode()</code></a>.
 They are used internally (for example, by <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>) and behave similarly to the
 <code>string_escape</code> codec that was removed in Python 3.</p>
 <dl class="py function">
   <dt id="py:function:codecs.codecs.escape_encode"><code class="sig-name">codecs.escape_encode(input, errors=None)</code></dt>
-  <dd><p>Encode <em>input</em> using escape sequences. Similar to how <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> on bytes
+  <dd><p>Encode <em>input</em> using escape sequences. Similar to how <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> on bytes
 produces escaped byte values.</p>
 <p><em>input</em> must be a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 <p>Returns a tuple <code>(output, length)</code> where <em>output</em> is a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
@@ -2517,7 +2517,7 @@ object and <em>length</em> is the number of bytes consumed.</p>
 </dl>
 <h3 id="text-transforms">Text Transforms</h3>
 <p>The following codec provides a text transform: a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> to <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
-mapping. It is not supported by <a class="reference internal" href="stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">str.encode</code></a> (which only produces
+mapping. It is not supported by <a class="reference internal" href="stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">str.encode()</code></a> (which only produces
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> output).</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'tabularcolumns'</p>
@@ -2574,14 +2574,14 @@ For example, <code>'  -;#'</code> becomes <code>'_'</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The following functions should not be used directly, except for testing
-purposes; <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">codecs.lookup</code></a> should be used instead.</p>
+purposes; <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">codecs.lookup()</code></a> should be used instead.</p>
 </div>
 <dl class="py function">
   <dt id="py:function:encodings.search_function"><code class="sig-name">search_function(encoding)</code></dt>
   <dd><p>Search for the codec module corresponding to the given encoding name
 <em>encoding</em>.</p>
 <p>This function first normalizes the <em>encoding</em> using
-<a class="reference internal" href="codecs.html#py:function:encodings.normalize_encoding"><code class="xref py function docutils literal">normalize_encoding</code></a>, then looks for a corresponding alias.
+<a class="reference internal" href="codecs.html#py:function:encodings.normalize_encoding"><code class="xref py function docutils literal">normalize_encoding()</code></a>, then looks for a corresponding alias.
 It attempts to import a codec module from the encodings package using either
 the alias or the normalized name. If the module is found and defines a valid
 <code>getregentry()</code> function that returns a <a class="reference internal" href="codecs.html#py:class:codecs.CodecInfo"><code class="xref py class docutils literal">codecs.CodecInfo</code></a> object,

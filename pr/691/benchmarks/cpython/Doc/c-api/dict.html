@@ -309,7 +309,7 @@ prevent modification of the dictionary for non-dynamic class types.</p>
 <dl class="c member">
   <dt id="c:member:PyDictProxy_Type"><code class="sig-name">PyTypeObject PyDictProxy_Type</code></dt>
   <dd><p>The type object for mapping proxy objects created by
-<a class="reference internal" href="dict.html#c:function:PyDictProxy_New"><code class="xref c function docutils literal">PyDictProxy_New</code></a> and for the read-only <code>__dict__</code> attribute
+<a class="reference internal" href="dict.html#c:function:PyDictProxy_New"><code class="xref c function docutils literal">PyDictProxy_New()</code></a> and for the read-only <code>__dict__</code> attribute
 of many built-in types. A <a href="#" class="broken-link"><code class="xref c type docutils literal">PyDictProxy_Type</code></a> instance provides a
 dynamic, read-only view of an underlying dictionary: changes to the
 underlying dictionary are reflected in the proxy, but the proxy itself
@@ -331,7 +331,7 @@ This is equivalent to the Python expression <code>key in p</code>.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_ContainsString"><code class="sig-name">int PyDict_ContainsString(PyObject *p, const char *key)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="dict.html#c:function:PyDict_Contains"><code class="xref c function docutils literal">PyDict_Contains</code></a>, but <em>key</em> is specified as a
+  <dd><p>This is the same as <a class="reference internal" href="dict.html#c:function:PyDict_Contains"><code class="xref c function docutils literal">PyDict_Contains()</code></a>, but <em>key</em> is specified as a
 :c:expr:`const char*` UTF-8 encoded bytes string, rather than a
 :c:expr:`PyObject*`.</p>
 <div class="versionadded">
@@ -354,7 +354,7 @@ reference to <em>val</em>.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_SetItemString"><code class="sig-name">int PyDict_SetItemString(PyObject *p, const char *key, PyObject *val)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="dict.html#c:function:PyDict_SetItem"><code class="xref c function docutils literal">PyDict_SetItem</code></a>, but <em>key</em> is
+  <dd><p>This is the same as <a class="reference internal" href="dict.html#c:function:PyDict_SetItem"><code class="xref c function docutils literal">PyDict_SetItem()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 </dd>
@@ -369,7 +369,7 @@ Return <code>0</code> on success or <code>-1</code> on failure.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_DelItemString"><code class="sig-name">int PyDict_DelItemString(PyObject *p, const char *key)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="dict.html#c:function:PyDict_DelItem"><code class="xref c function docutils literal">PyDict_DelItem</code></a>, but <em>key</em> is
+  <dd><p>This is the same as <a class="reference internal" href="dict.html#c:function:PyDict_DelItem"><code class="xref c function docutils literal">PyDict_DelItem()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 </dd>
@@ -390,7 +390,7 @@ to the value and return <code>1</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
-<p>See also the <a class="reference internal" href="object.html#c:function:PyObject_GetItem"><code class="xref c function docutils literal">PyObject_GetItem</code></a> function.</p>
+<p>See also the <a class="reference internal" href="object.html#c:function:PyObject_GetItem"><code class="xref c function docutils literal">PyObject_GetItem()</code></a> function.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -400,9 +400,9 @@ has a key <em>key</em>.  Return <code>NULL</code> if the key <em>key</em> is mis
 setting an exception.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Exceptions that occur while this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__</code></a> methods are silently ignored.
-Prefer the <a class="reference internal" href="dict.html#c:function:PyDict_GetItemWithError"><code class="xref c function docutils literal">PyDict_GetItemWithError</code></a> function instead.</p>
+<p>Exceptions that occur while this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__()</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__()</code></a> methods are silently ignored.
+Prefer the <a class="reference internal" href="dict.html#c:function:PyDict_GetItemWithError"><code class="xref c function docutils literal">PyDict_GetItemWithError()</code></a> function instead.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -413,7 +413,7 @@ reason. It is no longer allowed.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_GetItemWithError"><code class="sig-name">PyObject* PyDict_GetItemWithError(PyObject *p, PyObject *key)</code></dt>
-  <dd><p>Variant of <a class="reference internal" href="dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem</code></a> that does not suppress
+  <dd><p>Variant of <a class="reference internal" href="dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem()</code></a> that does not suppress
 exceptions. Return <code>NULL</code> <strong>with</strong> an exception set if an exception
 occurred.  Return <code>NULL</code> <strong>without</strong> an exception set if the key
 wasn’t present.</p>
@@ -421,22 +421,22 @@ wasn’t present.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_GetItemString"><code class="sig-name">PyObject* PyDict_GetItemString(PyObject *p, const char *key)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem</code></a>, but <em>key</em> is specified as a
+  <dd><p>This is the same as <a class="reference internal" href="dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem()</code></a>, but <em>key</em> is specified as a
 :c:expr:`const char*` UTF-8 encoded bytes string, rather than a
 :c:expr:`PyObject*`.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Exceptions that occur while this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__</code></a> methods or while creating the temporary <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
+<p>Exceptions that occur while this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__()</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__()</code></a> methods or while creating the temporary <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
 object are silently ignored.
-Prefer using the <a class="reference internal" href="dict.html#c:function:PyDict_GetItemWithError"><code class="xref c function docutils literal">PyDict_GetItemWithError</code></a> function with your own
-<a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString</code></a> <em>key</em> instead.</p>
+Prefer using the <a class="reference internal" href="dict.html#c:function:PyDict_GetItemWithError"><code class="xref c function docutils literal">PyDict_GetItemWithError()</code></a> function with your own
+<a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString()</code></a> <em>key</em> instead.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_GetItemStringRef"><code class="sig-name">int PyDict_GetItemStringRef(PyObject *p, const char *key, PyObject **result)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="dict.html#c:function:PyDict_GetItemRef"><code class="xref c function docutils literal">PyDict_GetItemRef</code></a>, but <em>key</em> is specified as a
+  <dd><p>Similar to <a class="reference internal" href="dict.html#c:function:PyDict_GetItemRef"><code class="xref c function docutils literal">PyDict_GetItemRef()</code></a>, but <em>key</em> is specified as a
 :c:expr:`const char*` UTF-8 encoded bytes string, rather than a
 :c:expr:`PyObject*`.</p>
 <div class="versionadded">
@@ -446,7 +446,7 @@ Prefer using the <a class="reference internal" href="dict.html#c:function:PyDict
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_SetDefault"><code class="sig-name">PyObject* PyDict_SetDefault(PyObject *p, PyObject *key, PyObject *defaultobj)</code></dt>
-  <dd><p>This is the same as the Python-level <a class="reference internal" href="../library/stdtypes.html#py:method:dict.setdefault"><code class="xref py method docutils literal">dict.setdefault</code></a>.  If present, it
+  <dd><p>This is the same as the Python-level <a class="reference internal" href="../library/stdtypes.html#py:method:dict.setdefault"><code class="xref py method docutils literal">dict.setdefault()</code></a>.  If present, it
 returns the value corresponding to <em>key</em> from the dictionary <em>p</em>.  If the key
 is not in the dict, it is inserted with value <em>defaultobj</em> and <em>defaultobj</em>
 is returned.  This function evaluates the hash function of <em>key</em> only once,
@@ -491,7 +491,7 @@ value if <em>result</em> is not <code>NULL</code>, and return <code>1</code>.</p
 <li><p>On error, raise an exception and return <code>-1</code>.</p>
 </li>
 </ul>
-<p>Similar to <a class="reference internal" href="../library/stdtypes.html#py:method:dict.pop"><code class="xref py method docutils literal">dict.pop</code></a>, but without the default value and
+<p>Similar to <a class="reference internal" href="../library/stdtypes.html#py:method:dict.pop"><code class="xref py method docutils literal">dict.pop()</code></a>, but without the default value and
 not raising <a class="reference internal" href="../library/exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if the key is missing.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -500,7 +500,7 @@ not raising <a class="reference internal" href="../library/exceptions.html#py:ex
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_PopString"><code class="sig-name">int PyDict_PopString(PyObject *p, const char *key, PyObject **result)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="dict.html#c:function:PyDict_Pop"><code class="xref c function docutils literal">PyDict_Pop</code></a>, but <em>key</em> is specified as a
+  <dd><p>Similar to <a class="reference internal" href="dict.html#c:function:PyDict_Pop"><code class="xref c function docutils literal">PyDict_Pop()</code></a>, but <em>key</em> is specified as a
 :c:expr:`const char*` UTF-8 encoded bytes string, rather than a
 :c:expr:`PyObject*`.</p>
 <div class="versionadded">
@@ -533,7 +533,7 @@ not raising <a class="reference internal" href="../library/exceptions.html#py:ex
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_GET_SIZE"><code class="sig-name">Py_ssize_t PyDict_GET_SIZE(PyObject *p)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="dict.html#c:function:PyDict_Size"><code class="xref c function docutils literal">PyDict_Size</code></a>, but without error checking.</p>
+  <dd><p>Similar to <a class="reference internal" href="dict.html#c:function:PyDict_Size"><code class="xref c function docutils literal">PyDict_Size()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -596,15 +596,15 @@ are <a class="reference internal" href="../glossary.html#term-borrowed-reference
 critical section is held. If you need to use these objects outside the
 critical section or when the critical section can be suspended, create a
 <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> (for example, using
-<a class="reference internal" href="refcounting.html#c:function:Py_NewRef"><code class="xref c function docutils literal">Py_NewRef</code></a>).</p>
+<a class="reference internal" href="refcounting.html#c:function:Py_NewRef"><code class="xref c function docutils literal">Py_NewRef()</code></a>).</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyDict_Merge"><code class="sig-name">int PyDict_Merge(PyObject *a, PyObject *b, int override)</code></dt>
   <dd><p>Iterate over mapping object <em>b</em> adding key-value pairs to dictionary <em>a</em>.
-<em>b</em> may be a dictionary, or any object supporting <a class="reference internal" href="mapping.html#c:function:PyMapping_Keys"><code class="xref c function docutils literal">PyMapping_Keys</code></a>
-and <a class="reference internal" href="object.html#c:function:PyObject_GetItem"><code class="xref c function docutils literal">PyObject_GetItem</code></a>. If <em>override</em> is true, existing pairs in <em>a</em>
+<em>b</em> may be a dictionary, or any object supporting <a class="reference internal" href="mapping.html#c:function:PyMapping_Keys"><code class="xref c function docutils literal">PyMapping_Keys()</code></a>
+and <a class="reference internal" href="object.html#c:function:PyObject_GetItem"><code class="xref c function docutils literal">PyObject_GetItem()</code></a>. If <em>override</em> is true, existing pairs in <em>a</em>
 will be replaced if a matching key is found in <em>b</em>, otherwise pairs will
 only be added if there is not a matching key in <em>a</em>. Return <code>0</code> on
 success or <code>-1</code> if an exception was raised.</p>
@@ -613,7 +613,7 @@ success or <code>-1</code> if an exception was raised.</p>
 <dl class="c function">
   <dt id="c:function:PyDict_Update"><code class="sig-name">int PyDict_Update(PyObject *a, PyObject *b)</code></dt>
   <dd><p>This is the same as <code>PyDict_Merge(a, b, 1)</code> in C, and is similar to
-<code>a.update(b)</code> in Python except that <a class="reference internal" href="dict.html#c:function:PyDict_Update"><code class="xref c function docutils literal">PyDict_Update</code></a> doesn’t fall
+<code>a.update(b)</code> in Python except that <a class="reference internal" href="dict.html#c:function:PyDict_Update"><code class="xref c function docutils literal">PyDict_Update()</code></a> doesn’t fall
 back to the iterating over a sequence of key value pairs if the second
 argument has no “keys” attribute.  Return <code>0</code> on success or <code>-1</code> if an
 exception was raised.</p>
@@ -637,7 +637,7 @@ value):</p>
 <dl class="c function">
   <dt id="c:function:PyDict_AddWatcher"><code class="sig-name">int PyDict_AddWatcher(PyDict_WatchCallback callback)</code></dt>
   <dd><p>Register <em>callback</em> as a dictionary watcher. Return a non-negative integer
-id which must be passed to future calls to <a class="reference internal" href="dict.html#c:function:PyDict_Watch"><code class="xref c function docutils literal">PyDict_Watch</code></a>. In case
+id which must be passed to future calls to <a class="reference internal" href="dict.html#c:function:PyDict_Watch"><code class="xref c function docutils literal">PyDict_Watch()</code></a>. In case
 of error (e.g. no more watcher IDs available), return <code>-1</code> and set an
 exception.</p>
 <div class="versionadded">
@@ -648,7 +648,7 @@ exception.</p>
 <dl class="c function">
   <dt id="c:function:PyDict_ClearWatcher"><code class="sig-name">int PyDict_ClearWatcher(int watcher_id)</code></dt>
   <dd><p>Clear watcher identified by <em>watcher_id</em> previously returned from
-<a class="reference internal" href="dict.html#c:function:PyDict_AddWatcher"><code class="xref c function docutils literal">PyDict_AddWatcher</code></a>. Return <code>0</code> on success, <code>-1</code> on error (e.g.
+<a class="reference internal" href="dict.html#c:function:PyDict_AddWatcher"><code class="xref c function docutils literal">PyDict_AddWatcher()</code></a>. Return <code>0</code> on success, <code>-1</code> on error (e.g.
 if the given <em>watcher_id</em> was never registered.)</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -658,7 +658,7 @@ if the given <em>watcher_id</em> was never registered.)</p>
 <dl class="c function">
   <dt id="c:function:PyDict_Watch"><code class="sig-name">int PyDict_Watch(int watcher_id, PyObject *dict)</code></dt>
   <dd><p>Mark dictionary <em>dict</em> as watched. The callback granted <em>watcher_id</em> by
-<a class="reference internal" href="dict.html#c:function:PyDict_AddWatcher"><code class="xref c function docutils literal">PyDict_AddWatcher</code></a> will be called when <em>dict</em> is modified or
+<a class="reference internal" href="dict.html#c:function:PyDict_AddWatcher"><code class="xref c function docutils literal">PyDict_AddWatcher()</code></a> will be called when <em>dict</em> is modified or
 deallocated. Return <code>0</code> on success or <code>-1</code> on error.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -668,7 +668,7 @@ deallocated. Return <code>0</code> on success or <code>-1</code> on error.</p>
 <dl class="c function">
   <dt id="c:function:PyDict_Unwatch"><code class="sig-name">int PyDict_Unwatch(int watcher_id, PyObject *dict)</code></dt>
   <dd><p>Mark dictionary <em>dict</em> as no longer watched. The callback granted
-<em>watcher_id</em> by <a class="reference internal" href="dict.html#c:function:PyDict_AddWatcher"><code class="xref c function docutils literal">PyDict_AddWatcher</code></a> will no longer be called when
+<em>watcher_id</em> by <a class="reference internal" href="dict.html#c:function:PyDict_AddWatcher"><code class="xref c function docutils literal">PyDict_AddWatcher()</code></a> will no longer be called when
 <em>dict</em> is modified or deallocated. The dict must previously have been
 watched by this watcher. Return <code>0</code> on success or <code>-1</code> on error.</p>
 <div class="versionadded">
@@ -710,7 +710,7 @@ again.</p>
 <p>Callbacks occur before the notified modification to <em>dict</em> takes place, so
 the prior state of <em>dict</em> can be inspected.</p>
 <p>If the callback sets an exception, it must return <code>-1</code>; this exception will
-be printed as an unraisable exception using <a class="reference internal" href="exceptions.html#c:function:PyErr_WriteUnraisable"><code class="xref c function docutils literal">PyErr_WriteUnraisable</code></a>.
+be printed as an unraisable exception using <a class="reference internal" href="exceptions.html#c:function:PyErr_WriteUnraisable"><code class="xref c function docutils literal">PyErr_WriteUnraisable()</code></a>.
 Otherwise it should return <code>0</code>.</p>
 <p>There may already be a pending exception set on entry to the callback. In
 this case, the callback should return <code>0</code> with the same exception still
@@ -733,7 +733,7 @@ function always succeeds.</p>
 <dl class="c member">
   <dt id="c:member:PyDictKeys_Type"><code class="sig-name">PyTypeObject PyDictKeys_Type</code></dt>
   <dd><p>Type object for a view of dictionary keys. In Python, this is the type of
-the object returned by <a class="reference internal" href="../library/stdtypes.html#py:method:dict.keys"><code class="xref py method docutils literal">dict.keys</code></a>.</p>
+the object returned by <a class="reference internal" href="../library/stdtypes.html#py:method:dict.keys"><code class="xref py method docutils literal">dict.keys()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -745,7 +745,7 @@ always succeeds.</p>
 <dl class="c member">
   <dt id="c:member:PyDictValues_Type"><code class="sig-name">PyTypeObject PyDictValues_Type</code></dt>
   <dd><p>Type object for a view of dictionary values. In Python, this is the type of
-the object returned by <a class="reference internal" href="../library/stdtypes.html#py:method:dict.values"><code class="xref py method docutils literal">dict.values</code></a>.</p>
+the object returned by <a class="reference internal" href="../library/stdtypes.html#py:method:dict.values"><code class="xref py method docutils literal">dict.values()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -757,7 +757,7 @@ always succeeds.</p>
 <dl class="c member">
   <dt id="c:member:PyDictItems_Type"><code class="sig-name">PyTypeObject PyDictItems_Type</code></dt>
   <dd><p>Type object for a view of dictionary items. In Python, this is the type of
-the object returned by <a class="reference internal" href="../library/stdtypes.html#py:method:dict.items"><code class="xref py method docutils literal">dict.items</code></a>.</p>
+the object returned by <a class="reference internal" href="../library/stdtypes.html#py:method:dict.items"><code class="xref py method docutils literal">dict.items()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -808,21 +808,21 @@ This function always succeeds.</p>
 <dl class="c function">
   <dt id="c:function:PyODict_New"><code class="sig-name">PyObject *PyODict_New(void)</code></dt>
   <dd><p>Return a new empty ordered dictionary, or <code>NULL</code> on failure.</p>
-<p>This is analogous to <a class="reference internal" href="dict.html#c:function:PyDict_New"><code class="xref c function docutils literal">PyDict_New</code></a>.</p>
+<p>This is analogous to <a class="reference internal" href="dict.html#c:function:PyDict_New"><code class="xref c function docutils literal">PyDict_New()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyODict_SetItem"><code class="sig-name">int PyODict_SetItem(PyObject *od, PyObject *key, PyObject *value)</code></dt>
   <dd><p>Insert <em>value</em> into the ordered dictionary <em>od</em> with a key of <em>key</em>.
 Return <code>0</code> on success or <code>-1</code> with an exception set on failure.</p>
-<p>This is analogous to <a class="reference internal" href="dict.html#c:function:PyDict_SetItem"><code class="xref c function docutils literal">PyDict_SetItem</code></a>.</p>
+<p>This is analogous to <a class="reference internal" href="dict.html#c:function:PyDict_SetItem"><code class="xref c function docutils literal">PyDict_SetItem()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyODict_DelItem"><code class="sig-name">int PyODict_DelItem(PyObject *od, PyObject *key)</code></dt>
   <dd><p>Remove the entry in the ordered dictionary <em>od</em> with key <em>key</em>.
 Return <code>0</code> on success or <code>-1</code> with an exception set on failure.</p>
-<p>This is analogous to <a class="reference internal" href="dict.html#c:function:PyDict_DelItem"><code class="xref c function docutils literal">PyDict_DelItem</code></a>.</p>
+<p>This is analogous to <a class="reference internal" href="dict.html#c:function:PyDict_DelItem"><code class="xref c function docutils literal">PyDict_DelItem()</code></a>.</p>
 </dd>
 </dl>
 <p>These are <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> aliases to <code>PyDict</code> APIs:</p>
@@ -842,7 +842,7 @@ Return <code>0</code> on success or <code>-1</code> with an exception set on fai
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem</code></a></p>
+<td><p><a class="reference internal" href="dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -851,7 +851,7 @@ Return <code>0</code> on success or <code>-1</code> with an exception set on fai
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="dict.html#c:function:PyDict_GetItemWithError"><code class="xref c function docutils literal">PyDict_GetItemWithError</code></a></p>
+<td><p><a class="reference internal" href="dict.html#c:function:PyDict_GetItemWithError"><code class="xref c function docutils literal">PyDict_GetItemWithError()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -860,7 +860,7 @@ Return <code>0</code> on success or <code>-1</code> with an exception set on fai
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="dict.html#c:function:PyDict_GetItemString"><code class="xref c function docutils literal">PyDict_GetItemString</code></a></p>
+<td><p><a class="reference internal" href="dict.html#c:function:PyDict_GetItemString"><code class="xref c function docutils literal">PyDict_GetItemString()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -869,7 +869,7 @@ Return <code>0</code> on success or <code>-1</code> with an exception set on fai
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="dict.html#c:function:PyDict_Contains"><code class="xref c function docutils literal">PyDict_Contains</code></a></p>
+<td><p><a class="reference internal" href="dict.html#c:function:PyDict_Contains"><code class="xref c function docutils literal">PyDict_Contains()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -878,7 +878,7 @@ Return <code>0</code> on success or <code>-1</code> with an exception set on fai
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="dict.html#c:function:PyDict_Size"><code class="xref c function docutils literal">PyDict_Size</code></a></p>
+<td><p><a class="reference internal" href="dict.html#c:function:PyDict_Size"><code class="xref c function docutils literal">PyDict_Size()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -887,7 +887,7 @@ Return <code>0</code> on success or <code>-1</code> with an exception set on fai
   <dd></dd>
 </dl>
 </td>
-<td><p><a class="reference internal" href="dict.html#c:function:PyDict_GET_SIZE"><code class="xref c function docutils literal">PyDict_GET_SIZE</code></a></p>
+<td><p><a class="reference internal" href="dict.html#c:function:PyDict_GET_SIZE"><code class="xref c function docutils literal">PyDict_GET_SIZE()</code></a></p>
 </td>
 </tr>
 </tbody>

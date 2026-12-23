@@ -270,7 +270,7 @@ the <a class="reference internal" href="../library/marshal.html#py:module:marsha
 the least-significant 32 bits of <em>value</em>; regardless of the size of the
 native :c:expr:`long` type.  <em>version</em> indicates the file format.</p>
 <p>This function can fail, in which case it sets the error indicator.
-Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to check for that.</p>
+Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> to check for that.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -278,7 +278,7 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurre
   <dd><p>Marshal a Python object, <em>value</em>, to <em>file</em>.
 <em>version</em> indicates the file format.</p>
 <p>This function can fail, in which case it sets the error indicator.
-Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to check for that.</p>
+Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> to check for that.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -317,7 +317,7 @@ or <a class="reference internal" href="../library/exceptions.html#py:exception:T
 <dl class="c function">
   <dt id="c:function:PyMarshal_ReadLastObjectFromFile"><code class="sig-name">PyObject* PyMarshal_ReadLastObjectFromFile(FILE *file)</code></dt>
   <dd><p>Return a Python object from the data stream in a :c:expr:`FILE*` opened for
-reading.  Unlike <a class="reference internal" href="marshal.html#c:function:PyMarshal_ReadObjectFromFile"><code class="xref c function docutils literal">PyMarshal_ReadObjectFromFile</code></a>, this function
+reading.  Unlike <a class="reference internal" href="marshal.html#c:function:PyMarshal_ReadObjectFromFile"><code class="xref c function docutils literal">PyMarshal_ReadObjectFromFile()</code></a>, this function
 assumes that no further objects will be read from the file, allowing it to
 aggressively load file data into memory so that the de-serialization can
 operate from data in memory rather than reading a byte at a time from the

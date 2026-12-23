@@ -401,8 +401,8 @@ $ perf report --stdio -n -g
 <p><code>perf</code> profiling support can be enabled either from the start using
 the environment variable :envvar:`PYTHONPERFSUPPORT` or the
 <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X perf</code></a> option,
-or dynamically using <a class="reference internal" href="../library/sys.html#py:function:sys.activate_stack_trampoline"><code class="xref py function docutils literal">sys.activate_stack_trampoline</code></a> and
-<a class="reference internal" href="../library/sys.html#py:function:sys.deactivate_stack_trampoline"><code class="xref py function docutils literal">sys.deactivate_stack_trampoline</code></a>.</p>
+or dynamically using <a class="reference internal" href="../library/sys.html#py:function:sys.activate_stack_trampoline"><code class="xref py function docutils literal">sys.activate_stack_trampoline()</code></a> and
+<a class="reference internal" href="../library/sys.html#py:function:sys.deactivate_stack_trampoline"><code class="xref py function docutils literal">sys.deactivate_stack_trampoline()</code></a>.</p>
 <p>The <code class="xref py module docutils literal">sys</code> functions take precedence over the <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!-X</code></a> option,
 the <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!-X</code></a> option takes precedence over the environment variable.</p>
 <p>Example, using the environment variable:</p>

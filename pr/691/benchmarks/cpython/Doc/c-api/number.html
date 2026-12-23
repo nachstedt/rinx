@@ -297,14 +297,14 @@ the equivalent of the Python expression <code>o1 % o2</code>.</p>
 <dl class="c function">
   <dt id="c:function:PyNumber_Divmod"><code class="sig-name">PyObject* PyNumber_Divmod(PyObject *o1, PyObject *o2)</code></dt>
   <dd><span id="index-0"></span>
-<p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:divmod"><code class="xref py function docutils literal">divmod</code></a>. Returns <code>NULL</code> on failure.  This is
+<p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:divmod"><code class="xref py function docutils literal">divmod()</code></a>. Returns <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>divmod(o1, o2)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyNumber_Power"><code class="sig-name">PyObject* PyNumber_Power(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
   <dd><span id="index-1"></span>
-<p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a>. Returns <code>NULL</code> on failure.  This is the
+<p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow()</code></a>. Returns <code>NULL</code> on failure.  This is the
 equivalent of the Python expression <code>pow(o1, o2, o3)</code>, where <em>o3</em> is optional.
 If <em>o3</em> is to be ignored, pass <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a> in its place (passing <code>NULL</code> for
 <em>o3</em> would cause an illegal memory access).</p>
@@ -423,7 +423,7 @@ the Python statement <code>o1 %= o2</code>.</p>
 <dl class="c function">
   <dt id="c:function:PyNumber_InPlacePower"><code class="sig-name">PyObject* PyNumber_InPlacePower(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
   <dd><span id="index-3"></span>
-<p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a>. Returns <code>NULL</code> on failure.  The operation
+<p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow()</code></a>. Returns <code>NULL</code> on failure.  The operation
 is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of the Python
 statement <code>o1 **= o2</code> when o3 is <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a>, or an in-place variant of
 <code>pow(o1, o2, o3)</code> otherwise. If <em>o3</em> is to be ignored, pass <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a>
@@ -496,7 +496,7 @@ could have been an instance of a subclass of <code>int</code>.</p>
 argument must be one of 2, 8, 10, or 16.  For base 2, 8, or 16, the
 returned string is prefixed with a base marker of <code>'0b'</code>, <code>'0o'</code>, or
 <code>'0x'</code>, respectively.  If <em>n</em> is not a Python int, it is converted with
-<a class="reference internal" href="number.html#c:function:PyNumber_Index"><code class="xref c function docutils literal">PyNumber_Index</code></a> first.</p>
+<a class="reference internal" href="number.html#c:function:PyNumber_Index"><code class="xref c function docutils literal">PyNumber_Index()</code></a> first.</p>
 </dd>
 </dl>
 <dl class="c function">

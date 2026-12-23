@@ -516,7 +516,7 @@ to modify the above example to run several commands simultaneously:</p>
 wrappers for <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdout"><code class="xref py attribute docutils literal">stdout</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stderr"><code class="xref py attribute docutils literal">stderr</code></a>
 (if <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">subprocess.PIPE</code></a> is passed to <em>stdout</em> and <em>stderr</em> arguments).</p>
 <p>Return a <a class="reference internal" href="asyncio-subprocess.html#py:class:asyncio.subprocess.Process"><code class="xref py class docutils literal">Process</code></a> instance.</p>
-<p>See the documentation of <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec</code></a> for other
+<p>See the documentation of <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec()</code></a> for other
 parameters.</p>
 <p>If the process object is garbage collected while the process is still
 running, the child process will be killed.</p>
@@ -533,7 +533,7 @@ running, the child process will be killed.</p>
 wrappers for <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdout"><code class="xref py attribute docutils literal">stdout</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stderr"><code class="xref py attribute docutils literal">stderr</code></a>
 (if <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">subprocess.PIPE</code></a> is passed to <em>stdout</em> and <em>stderr</em> arguments).</p>
 <p>Return a <a class="reference internal" href="asyncio-subprocess.html#py:class:asyncio.subprocess.Process"><code class="xref py class docutils literal">Process</code></a> instance.</p>
-<p>See the documentation of <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell</code></a> for other
+<p>See the documentation of <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell()</code></a> for other
 parameters.</p>
 <p>If the process object is garbage collected while the process is still
 running, the child process will be killed.</p>
@@ -541,7 +541,7 @@ running, the child process will be killed.</p>
   <p class="admonition-title">Important</p>
 <p>It is the application’s responsibility to ensure that all whitespace and
 special characters are quoted appropriately to avoid <a href="https://en.wikipedia.org/wiki/Shell_injection#Shell_injection">shell injection</a>
-vulnerabilities. The <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">shlex.quote</code></a> function can be used to properly
+vulnerabilities. The <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">shlex.quote()</code></a> function can be used to properly
 escape whitespace and special shell characters in strings that are going
 to be used to construct shell commands.</p>
 </div>
@@ -560,8 +560,8 @@ for details.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <p>asyncio also has the following <em>low-level</em> APIs to work with subprocesses:
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell</code></a>,
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_read_pipe"><code class="xref py method docutils literal">loop.connect_read_pipe</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_write_pipe"><code class="xref py method docutils literal">loop.connect_write_pipe</code></a>,
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec()</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell()</code></a>,
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_read_pipe"><code class="xref py method docutils literal">loop.connect_read_pipe()</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_write_pipe"><code class="xref py method docutils literal">loop.connect_write_pipe()</code></a>,
 as well as the <a href="asyncio-protocol.html#asyncio-subprocess-transports">Subprocess Transports</a>
 and <a href="asyncio-protocol.html#asyncio-subprocess-protocols">Subprocess Protocols</a>.</p>
 </div>
@@ -592,28 +592,28 @@ to process creation functions.  It indicates that the special file
 </dd>
 </dl>
 <h2 id="interacting-with-subprocesses">Interacting with Subprocesses</h2>
-<p>Both <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell</code></a>
+<p>Both <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec()</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell()</code></a>
 functions return instances of the <em>Process</em> class.  <em>Process</em> is a high-level
 wrapper that allows communicating with subprocesses and watching for
 their completion.</p>
 <dl class="py class">
   <dt id="py:class:asyncio.subprocess.Process"><em class="property">class</em> <code class="sig-name">asyncio.subprocess.Process</code></dt>
   <dd><p>An object that wraps OS processes created by the
-<a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell</code></a>
+<a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec()</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell()</code></a>
 functions.</p>
 <p>This class is designed to have a similar API to the
 <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">subprocess.Popen</code></a> class, but there are some
 notable differences:</p>
 <ul>
 <li><p>unlike Popen, Process instances do not have an equivalent to
-the <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.poll"><code class="xref py method docutils literal">poll</code></a> method;</p>
+the <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.poll"><code class="xref py method docutils literal">poll()</code></a> method;</p>
 </li>
-<li><p>the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate</code></a> and
-<a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.wait"><code class="xref py method docutils literal">wait</code></a> methods don’t have a
-<em>timeout</em> parameter: use the <a class="reference internal" href="asyncio-task.html#py:function:asyncio.wait_for"><code class="xref py function docutils literal">wait_for</code></a> function;</p>
+<li><p>the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate()</code></a> and
+<a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.wait"><code class="xref py method docutils literal">wait()</code></a> methods don’t have a
+<em>timeout</em> parameter: use the <a class="reference internal" href="asyncio-task.html#py:function:asyncio.wait_for"><code class="xref py function docutils literal">wait_for()</code></a> function;</p>
 </li>
 <li><p>the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.wait"><code class="xref py method docutils literal">Process.wait()</code></a> method
-is asynchronous, whereas <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">subprocess.Popen.wait</code></a> method
+is asynchronous, whereas <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">subprocess.Popen.wait()</code></a> method
 is implemented as a blocking busy loop;</p>
 </li>
 <li><p>the <em>universal_newlines</em> parameter is not supported.</p>
@@ -631,7 +631,7 @@ section.</p>
 <p>This method can deadlock when using <code>stdout=PIPE</code> or
 <code>stderr=PIPE</code> and the child process generates so much output
 that it blocks waiting for the OS pipe buffer to accept
-more data. Use the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate</code></a> method when using pipes
+more data. Use the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate()</code></a> method when using pipes
 to avoid this condition.</p>
 </div>
 </dd>
@@ -674,7 +674,7 @@ this method if the data size is large or unlimited.</p>
   <dd><p>Sends the signal <em>signal</em> to the child process.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>On Windows, <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> is an alias for <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.terminate"><code class="xref py method docutils literal">terminate</code></a>.
+<p>On Windows, <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> is an alias for <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.terminate"><code class="xref py method docutils literal">terminate()</code></a>.
 <code>CTRL_C_EVENT</code> and <code>CTRL_BREAK_EVENT</code> can be sent to processes
 started with a <em>creationflags</em> parameter which includes
 <code>CREATE_NEW_PROCESS_GROUP</code>.</p>
@@ -686,7 +686,7 @@ started with a <em>creationflags</em> parameter which includes
   <dd><p>Stop the child process.</p>
 <p>On POSIX systems this method sends <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> to the
 child process.</p>
-<p>On Windows the Win32 API function <code class="xref c function docutils literal">TerminateProcess</code> is
+<p>On Windows the Win32 API function <code class="xref c function docutils literal">TerminateProcess()</code> is
 called to stop the child process.</p>
 </dd>
 </dl>
@@ -695,7 +695,7 @@ called to stop the child process.</p>
   <dd><p>Kill the child process.</p>
 <p>On POSIX systems this method sends <a class="reference internal" href="signal.html#py:data:signal.SIGKILL"><code class="xref py data docutils literal">SIGKILL</code></a> to the child
 process.</p>
-<p>On Windows this method is an alias for <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.terminate"><code class="xref py method docutils literal">terminate</code></a>.</p>
+<p>On Windows this method is an alias for <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.terminate"><code class="xref py method docutils literal">terminate()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -718,7 +718,7 @@ if the process was created with <code>stderr=None</code>.</p>
 </dl>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
-<p>Use the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate</code></a> method rather than
+<p>Use the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate()</code></a> method rather than
 <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdin"><code class="xref py attribute docutils literal">process.stdin.write()</code></a>,
 <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdout"><code class="xref py attribute docutils literal">await process.stdout.read()</code></a> or
 <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stderr"><code class="xref py attribute docutils literal">await process.stderr.read()</code></a>.
@@ -728,7 +728,7 @@ and blocking the child process.</p>
 <dl class="py attribute">
   <dt id="py:attribute:asyncio.subprocess.Process.pid"><code class="sig-name">pid</code></dt>
   <dd><p>Process identification number (PID).</p>
-<p>Note that for processes created by the <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell</code></a>
+<p>Note that for processes created by the <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell()</code></a>
 function, this attribute is the PID of the spawned shell.</p>
 </dd>
 </dl>
@@ -759,7 +759,7 @@ please refer to their documentation.</p>
 control a subprocess and the <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a> class to read from
 its standard output.</p>
 <a id="asyncio-example-create-subprocess-exec"></a>
-<p>The subprocess is created by the <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec</code></a>
+<p>The subprocess is created by the <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec()</code></a>
 function:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
@@ -768,21 +768,17 @@ function:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_date</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">code</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">import datetime; print(datetime.datetime.now())<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create the subprocess; redirect the standard output
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> into a pipe.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create the subprocess; redirect the standard output</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> into a pipe.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proc</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_subprocess_exec</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">executable</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">-c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">code</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-variable hl-parameter hl-python">stdout</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">subprocess</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">PIPE</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Read one line of output.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Read one line of output.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdout</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">readline</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">line</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decode</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ascii<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rstrip</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait for the subprocess exit.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait for the subprocess exit.</span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">wait</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">line</span></span></span>
 <span class="hl-source hl-python"></span>

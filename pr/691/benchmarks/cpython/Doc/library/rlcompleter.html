@@ -371,10 +371,10 @@
 <p><strong>Source code:</strong> :source:`Lib/rlcompleter.py`</p>
 <hr />
 <p>The <code class="xref py module docutils literal">rlcompleter</code> module defines a completion function suitable to be
-passed to <a class="reference internal" href="readline.html#py:function:readline.set_completer"><code class="xref py function docutils literal">set_completer</code></a> in the <a class="reference internal" href="readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module.</p>
+passed to <a class="reference internal" href="readline.html#py:function:readline.set_completer"><code class="xref py function docutils literal">set_completer()</code></a> in the <a class="reference internal" href="readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module.</p>
 <p>When this module is imported on a Unix platform with the <a class="reference internal" href="readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module
 available, an instance of the <a class="reference internal" href="rlcompleter.html#py:class:rlcompleter.Completer"><code class="xref py class docutils literal">Completer</code></a> class is automatically created
-and its <a class="reference internal" href="rlcompleter.html#py:method:rlcompleter.Completer.complete"><code class="xref py method docutils literal">complete</code></a> method is set as the
+and its <a class="reference internal" href="rlcompleter.html#py:method:rlcompleter.Completer.complete"><code class="xref py method docutils literal">complete()</code></a> method is set as the
 <a href="readline.html#readline-completion">readline completer</a>. The method provides
 completion of valid Python <a href="../reference/lexical_analysis.html#identifiers">identifiers and keywords</a>.</p>
 <p>Example:</p>
@@ -408,8 +408,8 @@ complete from names currently defined in <a class="reference internal" href="__m
 keywords (as defined by the <a class="reference internal" href="keyword.html#py:module:keyword" title="keyword: Test whether a string is a keyword in Python."><code class="xref py module docutils literal">keyword</code></a> module).</p>
 <p>If called for a dotted name, it will try to evaluate anything without obvious
 side-effects (functions will not be evaluated, but it can generate calls to
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a>) up to the last part, and find matches for the
-rest via the <a class="reference internal" href="functions.html#py:function:dir"><code class="xref py function docutils literal">dir</code></a> function.  Any exception raised during the
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__()</code></a>) up to the last part, and find matches for the
+rest via the <a class="reference internal" href="functions.html#py:function:dir"><code class="xref py function docutils literal">dir()</code></a> function.  Any exception raised during the
 evaluation of the expression is caught, silenced and <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> is
 returned.</p>
 </dd>

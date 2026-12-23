@@ -270,22 +270,22 @@
 on how to configure the interpreter prior to initialization.</p>
 <a id="pre-init-safe"></a>
 <h2 id="before-python-initialization">Before Python Initialization</h2>
-<p>In an application embedding  Python, the <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> function must
+<p>In an application embedding  Python, the <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> function must
 be called before using any other Python/C API functions; with the exception of
 a few functions and the <a href="init.html#global-conf-vars">global configuration variables</a>.</p>
 <p>The following functions can be safely called before Python is initialized:</p>
 <ul>
 <li><p>Functions that initialize the interpreter:</p>
 <ul>
-<li><p><a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_InitializeEx"><code class="xref c function docutils literal">Py_InitializeEx</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_InitializeEx"><code class="xref c function docutils literal">Py_InitializeEx()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_BytesMain"><code class="xref c function docutils literal">Py_BytesMain</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_BytesMain"><code class="xref c function docutils literal">Py_BytesMain()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_Main"><code class="xref c function docutils literal">Py_Main</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_Main"><code class="xref c function docutils literal">Py_Main()</code></a></p>
 </li>
 <li><p>the runtime pre-initialization functions covered in <a href="init_config.html#init-config">Python Initialization Configuration</a></p>
 </li>
@@ -293,23 +293,23 @@ a few functions and the <a href="init.html#global-conf-vars">global configuratio
 </li>
 <li><p>Configuration functions:</p>
 <ul>
-<li><p><a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab</code></a></p>
+<li><p><a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab</code></a></p>
+<li><p><a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab()</code></a></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyInitFrozenExtensions</code></p>
+<li><p><code class="xref c function docutils literal">PyInitFrozenExtensions()</code></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_SetAllocator"><code class="xref c function docutils literal">PyMem_SetAllocator</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_SetAllocator"><code class="xref c function docutils literal">PyMem_SetAllocator()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_SetArenaAllocator"><code class="xref c function docutils literal">PyObject_SetArenaAllocator</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_SetArenaAllocator"><code class="xref c function docutils literal">PyObject_SetArenaAllocator()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_SetProgramName"><code class="xref c function docutils literal">Py_SetProgramName</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_SetProgramName"><code class="xref c function docutils literal">Py_SetProgramName()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_SetPythonHome"><code class="xref c function docutils literal">Py_SetPythonHome</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_SetPythonHome"><code class="xref c function docutils literal">Py_SetPythonHome()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="sys.html#c:function:PySys_ResetWarnOptions"><code class="xref c function docutils literal">PySys_ResetWarnOptions</code></a></p>
+<li><p><a class="reference internal" href="sys.html#c:function:PySys_ResetWarnOptions"><code class="xref c function docutils literal">PySys_ResetWarnOptions()</code></a></p>
 </li>
 <li><p>the configuration functions covered in <a href="init_config.html#init-config">Python Initialization Configuration</a></p>
 </li>
@@ -317,29 +317,29 @@ a few functions and the <a href="init.html#global-conf-vars">global configuratio
 </li>
 <li><p>Informative functions:</p>
 <ul>
-<li><p><a class="reference internal" href="init.html#c:function:Py_IsInitialized"><code class="xref c function docutils literal">Py_IsInitialized</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_IsInitialized"><code class="xref c function docutils literal">Py_IsInitialized()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_GetAllocator"><code class="xref c function docutils literal">PyMem_GetAllocator</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_GetAllocator"><code class="xref c function docutils literal">PyMem_GetAllocator()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_GetArenaAllocator"><code class="xref c function docutils literal">PyObject_GetArenaAllocator</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_GetArenaAllocator"><code class="xref c function docutils literal">PyObject_GetArenaAllocator()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_GetBuildInfo"><code class="xref c function docutils literal">Py_GetBuildInfo</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_GetBuildInfo"><code class="xref c function docutils literal">Py_GetBuildInfo()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_GetCompiler"><code class="xref c function docutils literal">Py_GetCompiler</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_GetCompiler"><code class="xref c function docutils literal">Py_GetCompiler()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_GetCopyright"><code class="xref c function docutils literal">Py_GetCopyright</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_GetCopyright"><code class="xref c function docutils literal">Py_GetCopyright()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_GetPlatform"><code class="xref c function docutils literal">Py_GetPlatform</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_GetPlatform"><code class="xref c function docutils literal">Py_GetPlatform()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_GetVersion"><code class="xref c function docutils literal">Py_GetVersion</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_GetVersion"><code class="xref c function docutils literal">Py_GetVersion()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:Py_IsInitialized"><code class="xref c function docutils literal">Py_IsInitialized</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:Py_IsInitialized"><code class="xref c function docutils literal">Py_IsInitialized()</code></a></p>
 </li>
 </ul>
 </li>
 <li><p>Utilities:</p>
 <ul>
-<li><p><a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a></p>
+<li><p><a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a></p>
 </li>
 <li><p>the status reporting and utility functions covered in <a href="init_config.html#init-config">Python Initialization Configuration</a></p>
 </li>
@@ -347,21 +347,21 @@ a few functions and the <a href="init.html#global-conf-vars">global configuratio
 </li>
 <li><p>Memory allocators:</p>
 <ul>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawFree"><code class="xref c function docutils literal">PyMem_RawFree</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawFree"><code class="xref c function docutils literal">PyMem_RawFree()</code></a></p>
 </li>
 </ul>
 </li>
 <li><p>Synchronization:</p>
 <ul>
-<li><p><a class="reference internal" href="init.html#c:function:PyMutex_Lock"><code class="xref c function docutils literal">PyMutex_Lock</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:PyMutex_Lock"><code class="xref c function docutils literal">PyMutex_Lock()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="init.html#c:function:PyMutex_Unlock"><code class="xref c function docutils literal">PyMutex_Unlock</code></a></p>
+<li><p><a class="reference internal" href="init.html#c:function:PyMutex_Unlock"><code class="xref c function docutils literal">PyMutex_Unlock()</code></a></p>
 </li>
 </ul>
 </li>
@@ -370,11 +370,11 @@ a few functions and the <a href="init.html#global-conf-vars">global configuratio
   <p class="admonition-title">Note</p>
 <p>Despite their apparent similarity to some of the functions listed above,
 the following functions <strong>should not be called</strong> before the interpreter has
-been initialized: <a class="reference internal" href="sys.html#c:function:Py_EncodeLocale"><code class="xref c function docutils literal">Py_EncodeLocale</code></a>, <a class="reference internal" href="init.html#c:function:Py_GetPath"><code class="xref c function docutils literal">Py_GetPath</code></a>,
-<a class="reference internal" href="init.html#c:function:Py_GetPrefix"><code class="xref c function docutils literal">Py_GetPrefix</code></a>, <a class="reference internal" href="init.html#c:function:Py_GetExecPrefix"><code class="xref c function docutils literal">Py_GetExecPrefix</code></a>,
-<a class="reference internal" href="init.html#c:function:Py_GetProgramFullPath"><code class="xref c function docutils literal">Py_GetProgramFullPath</code></a>, <a class="reference internal" href="init.html#c:function:Py_GetPythonHome"><code class="xref c function docutils literal">Py_GetPythonHome</code></a>,
-<a class="reference internal" href="init.html#c:function:Py_GetProgramName"><code class="xref c function docutils literal">Py_GetProgramName</code></a>, <a class="reference internal" href="init.html#c:function:PyEval_InitThreads"><code class="xref c function docutils literal">PyEval_InitThreads</code></a>, and
-<a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a>.</p>
+been initialized: <a class="reference internal" href="sys.html#c:function:Py_EncodeLocale"><code class="xref c function docutils literal">Py_EncodeLocale()</code></a>, <a class="reference internal" href="init.html#c:function:Py_GetPath"><code class="xref c function docutils literal">Py_GetPath()</code></a>,
+<a class="reference internal" href="init.html#c:function:Py_GetPrefix"><code class="xref c function docutils literal">Py_GetPrefix()</code></a>, <a class="reference internal" href="init.html#c:function:Py_GetExecPrefix"><code class="xref c function docutils literal">Py_GetExecPrefix()</code></a>,
+<a class="reference internal" href="init.html#c:function:Py_GetProgramFullPath"><code class="xref c function docutils literal">Py_GetProgramFullPath()</code></a>, <a class="reference internal" href="init.html#c:function:Py_GetPythonHome"><code class="xref c function docutils literal">Py_GetPythonHome()</code></a>,
+<a class="reference internal" href="init.html#c:function:Py_GetProgramName"><code class="xref c function docutils literal">Py_GetProgramName()</code></a>, <a class="reference internal" href="init.html#c:function:PyEval_InitThreads"><code class="xref c function docutils literal">PyEval_InitThreads()</code></a>, and
+<a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a>.</p>
 </div>
 <a id="global-conf-vars"></a>
 <h2 id="global-configuration-variables">Global configuration variables</h2>
@@ -435,7 +435,7 @@ environment variable.</p>
 <a class="reference internal" href="init_config.html#c:member:PyConfig.pathconfig_warnings"><code class="xref c member docutils literal">PyConfig.pathconfig_warnings</code></a> should be used instead, see
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
 <p>Suppress error messages when calculating the module search path in
-<a class="reference internal" href="init.html#c:function:Py_GetPath"><code class="xref c function docutils literal">Py_GetPath</code></a>.</p>
+<a class="reference internal" href="init.html#c:function:Py_GetPath"><code class="xref c function docutils literal">Py_GetPath()</code></a>.</p>
 <p>Private flag used by <code>_freeze_module</code> and <code>frozenmain</code> programs.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -566,7 +566,7 @@ variable is set to a non-empty string.</p>
 <p>Disable the import of the module <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> and the site-dependent
 manipulations of <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> that it entails.  Also disable these
 manipulations if <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> is explicitly imported later (call
-<a class="reference internal" href="../library/site.html#py:function:site.main"><code class="xref py function docutils literal">site.main</code></a> if you want them to be triggered).</p>
+<a class="reference internal" href="../library/site.html#py:function:site.main"><code class="xref py function docutils literal">site.main()</code></a> if you want them to be triggered).</p>
 <p>Set by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> option.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -661,9 +661,9 @@ the fundamental modules <a class="reference internal" href="../library/builtins.
 It also initializes the module search path (<code>sys.path</code>). It does not set
 <code>sys.argv</code>; use the <a href="init_config.html#init-config">Python Initialization Configuration</a>
 API for that. This is a no-op when called for a second time (without calling
-<a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a> first).  There is no return value; it is a fatal
+<a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a> first).  There is no return value; it is a fatal
 error if the initialization fails.</p>
-<p>Use <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> to customize the
+<p>Use <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> to customize the
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -674,10 +674,10 @@ which will also affect non-Python uses of the console using the C Runtime.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_InitializeEx"><code class="sig-name">void Py_InitializeEx(int initsigs)</code></dt>
-  <dd><p>This function works like <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> if <em>initsigs</em> is <code>1</code>. If
+  <dd><p>This function works like <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> if <em>initsigs</em> is <code>1</code>. If
 <em>initsigs</em> is <code>0</code>, it skips initialization registration of signal handlers,
 which may be useful when CPython is embedded as part of a larger application.</p>
-<p>Use <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> to customize the
+<p>Use <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> to customize the
 <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
 </dd>
 </dl>
@@ -693,8 +693,8 @@ the returned status structure.</p>
 <dl class="c function">
   <dt id="c:function:Py_IsInitialized"><code class="sig-name">int Py_IsInitialized()</code></dt>
   <dd><p>Return true (nonzero) when the Python interpreter has been initialized, false
-(zero) if not.  After <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a> is called, this returns false until
-<a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> is called again.</p>
+(zero) if not.  After <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a> is called, this returns false until
+<a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> is called again.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -708,22 +708,22 @@ the returned status structure.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_FinalizeEx"><code class="sig-name">int Py_FinalizeEx()</code></dt>
-  <dd><p>Undo all initializations made by <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> and subsequent use of
+  <dd><p>Undo all initializations made by <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> and subsequent use of
 Python/C API functions, and destroy all sub-interpreters (see
-<a class="reference internal" href="init.html#c:function:Py_NewInterpreter"><code class="xref c function docutils literal">Py_NewInterpreter</code></a> below) that were created and not yet destroyed since
-the last call to <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.  This is a no-op when called for a second
-time (without calling <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> again first).</p>
-<p>Since this is the reverse of <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, it should be called
+<a class="reference internal" href="init.html#c:function:Py_NewInterpreter"><code class="xref c function docutils literal">Py_NewInterpreter()</code></a> below) that were created and not yet destroyed since
+the last call to <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.  This is a no-op when called for a second
+time (without calling <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> again first).</p>
+<p>Since this is the reverse of <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>, it should be called
 in the same thread with the same interpreter active.  That means
 the main thread and the main interpreter.
-This should never be called while <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a> is running.</p>
+This should never be called while <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a> is running.</p>
 <p>Normally the return value is <code>0</code>.
 If there were errors during finalization (flushing buffered data),
 <code>-1</code> is returned.</p>
 <p>Note that Python will do a best effort at freeing all memory allocated by the Python
 interpreter.  Therefore, any C-Extension should make sure to correctly clean up all
 of the preveiously allocated PyObjects before using them in subsequent calls to
-<a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.  Otherwise it could introduce vulnerabilities and incorrect
+<a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.  Otherwise it could introduce vulnerabilities and incorrect
 behavior.</p>
 <p>This function is provided for a number of reasons.  An embedding application
 might want to restart Python without having to restart the application itself.
@@ -733,7 +733,7 @@ before unloading the DLL. During a hunt for memory leaks in an application a
 developer might want to free all memory allocated by Python before exiting from
 the application.</p>
 <p><strong>Bugs and caveats:</strong> The destruction of modules and objects in modules is done
-in random order; this may cause destructors (<a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> methods) to fail
+in random order; this may cause destructors (<a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__()</code></a> methods) to fail
 when they depend on other objects (even functions) or modules.  Dynamically
 loaded extension modules loaded by Python are not unloaded.  Small amounts of
 memory allocated by the Python interpreter may not be freed (if you find a leak,
@@ -741,8 +741,8 @@ please report it).  Memory tied up in circular references between objects is not
 freed.  Interned strings will all be deallocated regardless of their reference count.
 Some memory allocated by extension modules may not be freed.  Some extensions may not
 work properly if their initialization routine is called more than once; this can
-happen if an application calls <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> and <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a>
-more than once.  <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a> must not be called recursively from
+happen if an application calls <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> and <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a>
+more than once.  <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a> must not be called recursively from
 within itself.  Therefore, it must not be called by any code that may be run
 as part of the interpreter shutdown process, such as <a class="reference internal" href="../library/atexit.html#py:module:atexit" title="atexit: Register and execute cleanup functions."><code class="xref py module docutils literal">atexit</code></a>
 handlers, object finalizers, or any code that may be run while flushing the
@@ -758,13 +758,13 @@ stdout and stderr files.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_Finalize"><code class="sig-name">void Py_Finalize()</code></dt>
-  <dd><p>This is a backwards-compatible version of <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a> that
+  <dd><p>This is a backwards-compatible version of <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a> that
 disregards the return value.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_BytesMain"><code class="sig-name">int Py_BytesMain(int argc, char **argv)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="init.html#c:function:Py_Main"><code class="xref c function docutils literal">Py_Main</code></a> but <em>argv</em> is an array of bytes strings,
+  <dd><p>Similar to <a class="reference internal" href="init.html#c:function:Py_Main"><code class="xref c function docutils literal">Py_Main()</code></a> but <em>argv</em> is an array of bytes strings,
 allowing the calling application to delegate the text decoding step to
 the CPython runtime.</p>
 <div class="versionadded">
@@ -783,13 +783,13 @@ and command line, and then executing <code>__main__</code> in accordance with
 command line interface, rather than just embedding a Python runtime in a
 larger application.</p>
 <p>The <em>argc</em> and <em>argv</em> parameters are similar to those which are passed to a
-C program’s <a href="#" class="broken-link"><code class="xref c function docutils literal">main</code></a> function, except that the <em>argv</em> entries are first
-converted to <code>wchar_t</code> using <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a>. It is also
+C program’s <a href="#" class="broken-link"><code class="xref c function docutils literal">main()</code></a> function, except that the <em>argv</em> entries are first
+converted to <code>wchar_t</code> using <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a>. It is also
 important to note that the argument list entries may be modified to point to
 strings other than those passed in (however, the contents of the strings
 pointed to by the argument list are not modified).</p>
 <p>The return value is <code>2</code> if the argument list does not represent a valid
-Python command line, and otherwise the same as <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a>.</p>
+Python command line, and otherwise the same as <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a>.</p>
 <p>In terms of the CPython runtime configuration APIs documented in the
 <a href="init_config.html#init-config">runtime configuration</a> section (and without accounting
 for error handling), <code>Py_Main</code> is approximately equivalent to:</p>
@@ -802,8 +802,8 @@ for error handling), <code>Py_Main</code> is approximately equivalent to:</p>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_RunMain</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>In normal usage, an embedding application will call this function
-<em>instead</em> of calling <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, <a class="reference internal" href="init.html#c:function:Py_InitializeEx"><code class="xref c function docutils literal">Py_InitializeEx</code></a> or
-<a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> directly, and all settings will be applied
+<em>instead</em> of calling <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>, <a class="reference internal" href="init.html#c:function:Py_InitializeEx"><code class="xref c function docutils literal">Py_InitializeEx()</code></a> or
+<a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> directly, and all settings will be applied
 as described elsewhere in this documentation. If this function is instead
 called <em>after</em> a preceding runtime initialization API call, then exactly
 which environmental and command line configuration settings will be updated
@@ -834,13 +834,13 @@ the status of a <a class="reference internal" href="../library/exceptions.html#p
 <p>This function always finalizes the Python interpreter before it returns.</p>
 <p>See <a href="init_config.html#init-python-config">Python Configuration</a> for an example of a
 customized Python that always runs in isolated mode using
-<a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a>.</p>
+<a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyUnstable_AtExit"><code class="sig-name">int PyUnstable_AtExit(PyInterpreterState *interp, void (*func)(void *), void *data)</code></dt>
   <dd><p>Register an <a class="reference internal" href="../library/atexit.html#py:module:atexit" title="atexit: Register and execute cleanup functions."><code class="xref py module docutils literal">atexit</code></a> callback for the target interpreter <em>interp</em>.
-This is similar to <a class="reference internal" href="sys.html#c:function:Py_AtExit"><code class="xref c function docutils literal">Py_AtExit</code></a>, but takes an explicit interpreter and
+This is similar to <a class="reference internal" href="sys.html#c:function:Py_AtExit"><code class="xref c function docutils literal">Py_AtExit()</code></a>, but takes an explicit interpreter and
 data pointer for the callback.</p>
 <p>There must be an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> for <em>interp</em>.</p>
 <div class="versionadded">
@@ -855,17 +855,17 @@ data pointer for the callback.</p>
 <p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
-<p>This function should be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> is called for
+<p>This function should be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> is called for
 the first time, if it is called at all.  It tells the interpreter the value
-of the <code>argv[0]</code> argument to the <a href="#" class="broken-link"><code class="xref c function docutils literal">main</code></a> function of the program
+of the <code>argv[0]</code> argument to the <a href="#" class="broken-link"><code class="xref c function docutils literal">main()</code></a> function of the program
 (converted to wide characters).
-This is used by <a class="reference internal" href="init.html#c:function:Py_GetPath"><code class="xref c function docutils literal">Py_GetPath</code></a> and some other functions below to find
+This is used by <a class="reference internal" href="init.html#c:function:Py_GetPath"><code class="xref c function docutils literal">Py_GetPath()</code></a> and some other functions below to find
 the Python run-time libraries relative to the interpreter executable.  The
 default value is <code>'python'</code>.  The argument should point to a
 zero-terminated wide character string in static storage whose contents will not
 change for the duration of the program’s execution.  No code in the Python
 interpreter will change the contents of this storage.</p>
-<p>Use <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a> to decode a bytes string to get a
+<p>Use <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a> to decode a bytes string to get a
 :c:expr:`wchar_t*` string.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -878,11 +878,11 @@ interpreter will change the contents of this storage.</p>
   <dd><p>Return the program name set with <a class="reference internal" href="init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a>, or the default.
 The returned string points into static storage; the caller should not modify its
 value.</p>
-<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, otherwise
+<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>, otherwise
 it returns <code>NULL</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -903,11 +903,11 @@ value.  This corresponds to the :makevar:`prefix` variable in the top-level
 :file:`Makefile` and the <a class="reference internal" href="../using/configure.html#std:cmdoption:--prefix"><code class="xref std cmdoption docutils literal">--prefix</code></a> argument to the <strong class="program">configure</strong>
 script at build time.  The value is available to Python code as <code>sys.base_prefix</code>.
 It is only useful on Unix.  See also the next function.</p>
-<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, otherwise
+<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>, otherwise
 it returns <code>NULL</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -950,11 +950,11 @@ which they were compiled!).</p>
 <strong class="program">automount</strong> programs to share :file:`/usr/local` between platforms
 while having :file:`/usr/local/plat` be a different filesystem for each
 platform.</p>
-<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, otherwise
+<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>, otherwise
 it returns <code>NULL</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -975,11 +975,11 @@ side-effect of deriving the default module search path  from the program name
 (set by <a class="reference internal" href="init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a>). The returned string points into
 static storage; the caller should not modify its value.  The value is available
 to Python code as <code>sys.executable</code>.</p>
-<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, otherwise
+<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>, otherwise
 it returns <code>NULL</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -1001,11 +1001,11 @@ static storage; the caller should not modify its value.  The list
 <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> is initialized with this value on interpreter startup; it
 can be (and usually is) modified later to change the search path for loading
 modules.</p>
-<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, otherwise
+<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>, otherwise
 it returns <code>NULL</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -1082,12 +1082,12 @@ value.  The value is available to Python code as part of the variable
 <a class="reference internal" href="init_config.html#c:member:PyConfig.safe_path"><code class="xref c member docutils literal">PyConfig.safe_path</code></a> should be used instead, see <a href="init_config.html#init-config">Python
 Initialization Configuration</a>.</p>
 <p>Set <a class="reference internal" href="../library/sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> based on <em>argc</em> and <em>argv</em>.  These parameters are
-similar to those passed to the program’s <a href="#" class="broken-link"><code class="xref c function docutils literal">main</code></a> function with the
+similar to those passed to the program’s <a href="#" class="broken-link"><code class="xref c function docutils literal">main()</code></a> function with the
 difference that the first entry should refer to the script file to be
 executed rather than the executable hosting the Python interpreter.  If there
 isn’t a script that will be run, the first entry in <em>argv</em> can be an empty
 string.  If this function fails to initialize <a class="reference internal" href="../library/sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a>, a fatal
-condition is signalled using <a class="reference internal" href="sys.html#c:function:Py_FatalError"><code class="xref c function docutils literal">Py_FatalError</code></a>.</p>
+condition is signalled using <a class="reference internal" href="sys.html#c:function:Py_FatalError"><code class="xref c function docutils literal">Py_FatalError()</code></a>.</p>
 <p>If <em>updatepath</em> is zero, this is all the function does.  If <em>updatepath</em>
 is non-zero, the function also modifies <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> according to the
 following algorithm:</p>
@@ -1102,7 +1102,7 @@ to an existing file name), an empty string is prepended to
 directory (<code>"."</code>).</p>
 </li>
 </ul>
-<p>Use <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a> to decode a bytes string to get a
+<p>Use <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a> to decode a bytes string to get a
 :c:expr:`wchar_t*` string.</p>
 <p>See also <a class="reference internal" href="init_config.html#c:member:PyConfig.orig_argv"><code class="xref c member docutils literal">PyConfig.orig_argv</code></a> and <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a>
 members of the <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -1114,7 +1114,7 @@ and update <a class="reference internal" href="../library/sys.html#py:data:sys.p
 See <span class="target" id="index-24"></span><a class="cve reference external" href="https://www.cve.org/CVERecord?id=CVE-2008-5983"><strong>CVE 2008-5983</strong></a>.</p>
 <p>On versions before 3.1.3, you can achieve the same effect by manually
 popping the first <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> element after having called
-<a class="reference internal" href="init.html#c:function:PySys_SetArgv"><code class="xref c function docutils literal">PySys_SetArgv</code></a>, for example using:</p>
+<a class="reference internal" href="init.html#c:function:PySys_SetArgv"><code class="xref c function docutils literal">PySys_SetArgv()</code></a>, for example using:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyRun_SimpleString</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>import sys; sys.path.pop(0)<span class="hl-constant hl-character hl-escape hl-c">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 </div>
@@ -1132,10 +1132,10 @@ popping the first <a class="reference internal" href="../library/sys.html#py:dat
   <dd><p>This API is kept for backward compatibility: setting
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a> and <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">PyConfig.parse_argv</code></a> should be used
 instead, see <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
-<p>This function works like <a class="reference internal" href="init.html#c:function:PySys_SetArgvEx"><code class="xref c function docutils literal">PySys_SetArgvEx</code></a> with <em>updatepath</em> set
+<p>This function works like <a class="reference internal" href="init.html#c:function:PySys_SetArgvEx"><code class="xref c function docutils literal">PySys_SetArgvEx()</code></a> with <em>updatepath</em> set
 to <code>1</code> unless the <strong class="program">python</strong> interpreter was started with the
 <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-I"><code class="xref std cmdoption docutils literal">-I</code></a>.</p>
-<p>Use <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a> to decode a bytes string to get a
+<p>Use <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a> to decode a bytes string to get a
 :c:expr:`wchar_t*` string.</p>
 <p>See also <a class="reference internal" href="init_config.html#c:member:PyConfig.orig_argv"><code class="xref c member docutils literal">PyConfig.orig_argv</code></a> and <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a>
 members of the <a href="init_config.html#init-config">Python Initialization Configuration</a>.</p>
@@ -1161,7 +1161,7 @@ argument string.</p>
 storage whose contents will not change for the duration of the program’s
 execution.  No code in the Python interpreter will change the contents of
 this storage.</p>
-<p>Use <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a> to decode a bytes string to get a
+<p>Use <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a> to decode a bytes string to get a
 :c:expr:`wchar_t*` string.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -1174,11 +1174,11 @@ this storage.</p>
   <dd><p>Return the default “home”, that is, the value set by
 <a class="reference internal" href="init_config.html#c:member:PyConfig.home"><code class="xref c member docutils literal">PyConfig.home</code></a>, or the value of the :envvar:`PYTHONHOME`
 environment variable if it is set.</p>
-<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, otherwise
+<p>This function should not be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>, otherwise
 it returns <code>NULL</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<p>It now returns <code>NULL</code> if called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -1203,7 +1203,7 @@ reference count could end up being incremented only once instead of twice.</p>
 <p>Therefore, the rule exists that only the thread that has acquired the
 <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> may operate on Python objects or call Python/C API functions.
 In order to emulate concurrency of execution, the interpreter regularly
-tries to switch threads (see <a class="reference internal" href="../library/sys.html#py:function:sys.setswitchinterval"><code class="xref py function docutils literal">sys.setswitchinterval</code></a>).  The lock is also
+tries to switch threads (see <a class="reference internal" href="../library/sys.html#py:function:sys.setswitchinterval"><code class="xref py function docutils literal">sys.setswitchinterval()</code></a>).  The lock is also
 released around potentially blocking I/O operations like reading or writing
 a file, so that other Python threads can run in the meantime.</p>
 <span id="index-12"></span>
@@ -1219,7 +1219,7 @@ can be acquired. However,  even on builds with the <a class="reference internal"
 to have an attached thread state to call most of the C API.</p>
 <p>In general, there will always be an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> when using Python’s C API.
 Only in some specific cases (such as in a <a class="reference internal" href="init.html#c:macro:Py_BEGIN_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a> block) will the
-thread not have an attached thread state. If uncertain, check if <a class="reference internal" href="init.html#c:function:PyThreadState_GetUnchecked"><code class="xref c function docutils literal">PyThreadState_GetUnchecked</code></a> returns
+thread not have an attached thread state. If uncertain, check if <a class="reference internal" href="init.html#c:function:PyThreadState_GetUnchecked"><code class="xref c function docutils literal">PyThreadState_GetUnchecked()</code></a> returns
 <code>NULL</code>.</p>
 <h3 id="detaching-the-thread-state-from-extension-code">Detaching the thread state from extension code</h3>
 <p>Most extension code manipulating the <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> has the following simple
@@ -1251,7 +1251,7 @@ the <a class="reference internal" href="../glossary.html#term-attached-thread-st
 a thread state to their own thread, thus getting the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> and can start executing.
 The pointer to the prior <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> is stored as a local variable.
 Upon reaching <a class="reference internal" href="init.html#c:macro:Py_END_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_END_ALLOW_THREADS</code></a>, the thread state that was
-previously <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a> is passed to <a class="reference internal" href="init.html#c:function:PyEval_RestoreThread"><code class="xref c function docutils literal">PyEval_RestoreThread</code></a>.
+previously <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a> is passed to <a class="reference internal" href="init.html#c:function:PyEval_RestoreThread"><code class="xref c function docutils literal">PyEval_RestoreThread()</code></a>.
 This function will block until another releases its <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">thread state</span></a>,
 thus allowing the old <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">thread state</span></a> to get re-attached and the
 C API can be called again.</p>
@@ -1282,7 +1282,7 @@ you must first register these threads with the interpreter by
 creating an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> before you can start using the Python/C
 API.  When you are done, you should detach the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">thread state</span></a>, and
 finally free it.</p>
-<p>The <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> and <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a> functions do
+<p>The <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> and <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a> functions do
 all of the above automatically.  The typical idiom for calling into Python
 from a C thread is:</p>
 <div class="highlight hl-code"><pre>
@@ -1296,10 +1296,10 @@ from a C thread is:</p>
 <span class="hl-source hl-c"><span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> Release the thread. No Python API allowed beyond this point. <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyGILState_Release</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">gstate</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>Note that the <code>PyGILState_*</code> functions assume there is only one global
-interpreter (created automatically by <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>).  Python
+interpreter (created automatically by <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>).  Python
 supports the creation of additional interpreters (using
-<a class="reference internal" href="init.html#c:function:Py_NewInterpreter"><code class="xref c function docutils literal">Py_NewInterpreter</code></a>), but mixing multiple interpreters and the
-<code>PyGILState_*</code> API is unsupported. This is because <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a>
+<a class="reference internal" href="init.html#c:function:Py_NewInterpreter"><code class="xref c function docutils literal">Py_NewInterpreter()</code></a>), but mixing multiple interpreters and the
+<code>PyGILState_*</code> API is unsupported. This is because <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a>
 and similar functions default to <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attaching</span></a> a
 <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> for the main interpreter, meaning that the thread can’t safely
 interact with the calling subinterpreter.</p>
@@ -1308,7 +1308,7 @@ interact with the calling subinterpreter.</p>
 must use the <code>PyThreadState_*</code> API instead of the traditional <code>PyGILState_*</code>
 API.</p>
 <p>In particular, you must store the interpreter state from the calling
-function and pass it to <a class="reference internal" href="init.html#c:function:PyThreadState_New"><code class="xref c function docutils literal">PyThreadState_New</code></a>, which will ensure that
+function and pass it to <a class="reference internal" href="init.html#c:function:PyThreadState_New"><code class="xref c function docutils literal">PyThreadState_New()</code></a>, which will ensure that
 the <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> is targeting the correct interpreter:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> The return value of PyInterpreterState_Get() from the</span></span>
@@ -1328,40 +1328,40 @@ the <a class="reference internal" href="../glossary.html#term-thread-state"><spa
 <a id="fork-and-threads"></a>
 <h3 id="cautions-about-fork">Cautions about fork()</h3>
 <p>Another important thing to note about threads is their behaviour in the face
-of the C <a href="#" class="broken-link"><code class="xref c function docutils literal">fork</code></a> call. On most systems with <a href="#" class="broken-link"><code class="xref c function docutils literal">fork</code></a>, after a
+of the C <a href="#" class="broken-link"><code class="xref c function docutils literal">fork()</code></a> call. On most systems with <a href="#" class="broken-link"><code class="xref c function docutils literal">fork()</code></a>, after a
 process forks only the thread that issued the fork will exist.  This has a
 concrete impact both on how locks must be handled and on all stored state
 in CPython’s runtime.</p>
 <p>The fact that only the “current” thread remains
 means any locks held by other threads will never be released. Python solves
-this for <a class="reference internal" href="../library/os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork</code></a> by acquiring the locks it uses internally before
+this for <a class="reference internal" href="../library/os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork()</code></a> by acquiring the locks it uses internally before
 the fork, and releasing them afterwards. In addition, it resets any
 <a href="../library/threading.html#lock-objects">Lock objects</a> in the child. When extending or embedding Python, there
 is no way to inform Python of additional (non-Python) locks that need to be
 acquired before or reset after a fork. OS facilities such as
-<code class="xref c function docutils literal">pthread_atfork</code> would need to be used to accomplish the same thing.
-Additionally, when extending or embedding Python, calling <a href="#" class="broken-link"><code class="xref c function docutils literal">fork</code></a>
-directly rather than through <a class="reference internal" href="../library/os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork</code></a> (and returning to or calling
+<code class="xref c function docutils literal">pthread_atfork()</code> would need to be used to accomplish the same thing.
+Additionally, when extending or embedding Python, calling <a href="#" class="broken-link"><code class="xref c function docutils literal">fork()</code></a>
+directly rather than through <a class="reference internal" href="../library/os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork()</code></a> (and returning to or calling
 into Python) may result in a deadlock by one of Python’s internal locks
 being held by a thread that is defunct after the fork.
-<a class="reference internal" href="sys.html#c:function:PyOS_AfterFork_Child"><code class="xref c function docutils literal">PyOS_AfterFork_Child</code></a> tries to reset the necessary locks, but is not
+<a class="reference internal" href="sys.html#c:function:PyOS_AfterFork_Child"><code class="xref c function docutils literal">PyOS_AfterFork_Child()</code></a> tries to reset the necessary locks, but is not
 always able to.</p>
 <p>The fact that all other threads go away also means that CPython’s
-runtime state there must be cleaned up properly, which <a class="reference internal" href="../library/os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork</code></a>
+runtime state there must be cleaned up properly, which <a class="reference internal" href="../library/os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork()</code></a>
 does.  This means finalizing all other <a class="reference internal" href="init.html#c:type:PyThreadState"><code class="xref c type docutils literal">PyThreadState</code></a> objects
 belonging to the current interpreter and all other
 <a class="reference internal" href="init.html#c:type:PyInterpreterState"><code class="xref c type docutils literal">PyInterpreterState</code></a> objects.  Due to this and the special
 nature of the <a href="init.html#sub-interpreter-support">“main” interpreter</a>,
-<a href="#" class="broken-link"><code class="xref c function docutils literal">fork</code></a> should only be called in that interpreter’s “main”
+<a href="#" class="broken-link"><code class="xref c function docutils literal">fork()</code></a> should only be called in that interpreter’s “main”
 thread, where the CPython global runtime was originally initialized.
-The only exception is if <a href="#" class="broken-link"><code class="xref c function docutils literal">exec</code></a> will be called immediately
+The only exception is if <a href="#" class="broken-link"><code class="xref c function docutils literal">exec()</code></a> will be called immediately
 after.</p>
 <h3 id="cautions-regarding-runtime-finalization">Cautions regarding runtime finalization</h3>
 <p>In the late stage of <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">interpreter shutdown</span></a>, after attempting to wait for
 non-daemon threads to exit (though this can be interrupted by
 <a class="reference internal" href="../library/exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py class docutils literal">KeyboardInterrupt</code></a>) and running the <a class="reference internal" href="../library/atexit.html#py:module:atexit" title="atexit: Register and execute cleanup functions."><code class="xref py module docutils literal">atexit</code></a> functions, the runtime
-is marked as <em>finalizing</em>: <a class="reference internal" href="init.html#c:function:Py_IsFinalizing"><code class="xref c function docutils literal">Py_IsFinalizing</code></a> and
-<a class="reference internal" href="../library/sys.html#py:function:sys.is_finalizing"><code class="xref py function docutils literal">sys.is_finalizing</code></a> return true.  At this point, only the <em>finalization
+is marked as <em>finalizing</em>: <a class="reference internal" href="init.html#c:function:Py_IsFinalizing"><code class="xref c function docutils literal">Py_IsFinalizing()</code></a> and
+<a class="reference internal" href="../library/sys.html#py:function:sys.is_finalizing"><code class="xref py function docutils literal">sys.is_finalizing()</code></a> return true.  At this point, only the <em>finalization
 thread</em> that initiated finalization (typically the main thread) is allowed to
 acquire the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a>.</p>
 <p>If any thread, other than the finalization thread, attempts to attach a <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a>
@@ -1394,7 +1394,7 @@ interpreter they belong.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p><span class="target" id="index-25"></span><a class="pep reference external" href="https://peps.python.org/pep-0684/"><strong>PEP 684</strong></a> introduced the possibility
 of a <a href="init.html#per-interpreter-gil">per-interpreter GIL</a>.
-See <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig</code></a>.</p>
+See <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -1464,12 +1464,12 @@ interpreter is finalizing.</p>
 thread state, (such as when inside of <a class="reference internal" href="init.html#c:macro:Py_BEGIN_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a>
 block), then this issues a fatal error (so that the caller needn’t check
 for <code>NULL</code>).</p>
-<p>See also <a class="reference internal" href="init.html#c:function:PyThreadState_GetUnchecked"><code class="xref c function docutils literal">PyThreadState_GetUnchecked</code></a>.</p>
+<p>See also <a class="reference internal" href="init.html#c:function:PyThreadState_GetUnchecked"><code class="xref c function docutils literal">PyThreadState_GetUnchecked()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyThreadState_GetUnchecked"><code class="sig-name">PyThreadState* PyThreadState_GetUnchecked()</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="init.html#c:function:PyThreadState_Get"><code class="xref c function docutils literal">PyThreadState_Get</code></a>, but don’t kill the process with a
+  <dd><p>Similar to <a class="reference internal" href="init.html#c:function:PyThreadState_Get"><code class="xref c function docutils literal">PyThreadState_Get()</code></a>, but don’t kill the process with a
 fatal error if it is NULL. The caller is responsible to check if the result
 is NULL.</p>
 <div class="versionadded">
@@ -1487,11 +1487,11 @@ is NULL.</p>
 will simply return <code>NULL</code> indicating that there was no prior thread state.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="init.html#c:function:PyEval_ReleaseThread"><code class="xref c function docutils literal">PyEval_ReleaseThread</code></a></p>
+<p><a class="reference internal" href="init.html#c:function:PyEval_ReleaseThread"><code class="xref c function docutils literal">PyEval_ReleaseThread()</code></a></p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Similar to <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a>, this function will hang the
+<p>Similar to <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a>, this function will hang the
 thread if the runtime is finalizing.</p>
 </div>
 </dd>
@@ -1500,8 +1500,8 @@ thread if the runtime is finalizing.</p>
 with sub-interpreters:</p>
 <dl class="c type">
   <dt id="c:type:PyGILState_STATE"><code class="sig-name">PyGILState_STATE</code></dt>
-  <dd><p>The type of the value returned by <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> and passed to
-<a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a>.</p>
+  <dd><p>The type of the value returned by <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> and passed to
+<a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'c:enumerator'</p>
 <pre class="directive-error-source">.. c:enumerator:: PyGILState_LOCKED
@@ -1521,18 +1521,18 @@ with sub-interpreters:</p>
   <dd><p>Ensure that the current thread is ready to call the Python C API regardless
 of the current state of Python, or of the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>. This may
 be called as many times as desired by a thread as long as each call is
-matched with a call to <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a>. In general, other
-thread-related APIs may be used between <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> and
-<a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a> calls as long as the thread state is restored to
+matched with a call to <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a>. In general, other
+thread-related APIs may be used between <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> and
+<a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a> calls as long as the thread state is restored to
 its previous state before the Release().  For example, normal usage of the
 <a class="reference internal" href="init.html#c:macro:Py_BEGIN_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a> and <a class="reference internal" href="init.html#c:macro:Py_END_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_END_ALLOW_THREADS</code></a> macros is
 acceptable.</p>
 <p>The return value is an opaque “handle” to the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> when
-<a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> was called, and must be passed to
-<a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a> to ensure Python is left in the same state. Even
+<a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> was called, and must be passed to
+<a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a> to ensure Python is left in the same state. Even
 though recursive calls are allowed, these handles <em>cannot</em> be shared - each
-unique call to <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> must save the handle for its call
-to <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a>.</p>
+unique call to <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> must save the handle for its call
+to <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a>.</p>
 <p>When the function returns, there will be an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>
 and the thread will be able to call arbitrary Python code.  Failure is a fatal error.</p>
 <div class="admonition warning">
@@ -1552,11 +1552,11 @@ interpreter is finalizing.</p>
 <dl class="c function">
   <dt id="c:function:PyGILState_Release"><code class="sig-name">void PyGILState_Release(PyGILState_STATE)</code></dt>
   <dd><p>Release any resources previously acquired.  After this call, Python’s state will
-be the same as it was prior to the corresponding <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> call
+be the same as it was prior to the corresponding <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> call
 (but generally this state will be unknown to the caller, hence the use of the
 GILState API).</p>
-<p>Every call to <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> must be matched by a call to
-<a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a> on the same thread.</p>
+<p>Every call to <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> must be matched by a call to
+<a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a> on the same thread.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -1569,12 +1569,12 @@ made on the main thread.  This is mainly a helper/diagnostic function.</p>
   <p class="admonition-title">Note</p>
 <p>This function may return non-<code>NULL</code> even when the <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a>
 is detached.
-Prefer <a class="reference internal" href="init.html#c:function:PyThreadState_Get"><code class="xref c function docutils literal">PyThreadState_Get</code></a> or <a class="reference internal" href="init.html#c:function:PyThreadState_GetUnchecked"><code class="xref c function docutils literal">PyThreadState_GetUnchecked</code></a>
+Prefer <a class="reference internal" href="init.html#c:function:PyThreadState_Get"><code class="xref c function docutils literal">PyThreadState_Get()</code></a> or <a class="reference internal" href="init.html#c:function:PyThreadState_GetUnchecked"><code class="xref c function docutils literal">PyThreadState_GetUnchecked()</code></a>
 for most cases.</p>
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="init.html#c:function:PyThreadState_Get"><code class="xref c function docutils literal">PyThreadState_Get</code></a></p>
+<p><a class="reference internal" href="init.html#c:function:PyThreadState_Get"><code class="xref c function docutils literal">PyThreadState_Get()</code></a></p>
 </div>
 </dd>
 </dl>
@@ -1583,7 +1583,7 @@ for most cases.</p>
   <dd><p>Return <code>1</code> if the current thread is holding the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> and <code>0</code> otherwise.
 This function can be called from any thread at any time.
 Only if it has had its <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">thread state</span></a> initialized
-via <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> will it return <code>1</code>.
+via <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> will it return <code>1</code>.
 This is mainly a helper/diagnostic function.  It can be useful
 for example in callback contexts or memory allocation functions when
 knowing that the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> is locked can allow the caller to perform sensitive
@@ -1591,7 +1591,7 @@ actions or otherwise behave differently.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If the current Python process has ever created a subinterpreter, this
-function will <em>always</em> return <code>1</code>. Prefer <a class="reference internal" href="init.html#c:function:PyThreadState_GetUnchecked"><code class="xref c function docutils literal">PyThreadState_GetUnchecked</code></a>
+function will <em>always</em> return <code>1</code>. Prefer <a class="reference internal" href="init.html#c:function:PyThreadState_GetUnchecked"><code class="xref c function docutils literal">PyThreadState_GetUnchecked()</code></a>
 for most cases.</p>
 </div>
 <div class="versionadded">
@@ -1631,7 +1631,7 @@ declaration.</p>
 </dd>
 </dl>
 <h3 id="low-level-api">Low-level API</h3>
-<p>All of the following functions must be called after <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<p>All of the following functions must be called after <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p><a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a> now initializes the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a>
@@ -1662,7 +1662,7 @@ an <a class="reference internal" href="../glossary.html#term-attached-thread-sta
   <dt id="c:function:PyInterpreterState_Delete"><code class="sig-name">void PyInterpreterState_Delete(PyInterpreterState *interp)</code></dt>
   <dd><p>Destroy an interpreter state object.  There <strong>should not</strong> be an
 <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> for the target interpreter. The interpreter
-state must have been reset with a previous call to <a class="reference internal" href="init.html#c:function:PyInterpreterState_Clear"><code class="xref c function docutils literal">PyInterpreterState_Clear</code></a>.</p>
+state must have been reset with a previous call to <a class="reference internal" href="init.html#c:function:PyInterpreterState_Clear"><code class="xref c function docutils literal">PyInterpreterState_Clear()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -1678,7 +1678,7 @@ must be <a class="reference internal" href="../glossary.html#term-attached-threa
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
 <p>This function now calls the <code class="xref c member docutils literal">PyThreadState.on_delete</code> callback.
-Previously, that happened in <a class="reference internal" href="init.html#c:function:PyThreadState_Delete"><code class="xref c function docutils literal">PyThreadState_Delete</code></a>.</p>
+Previously, that happened in <a class="reference internal" href="init.html#c:function:PyThreadState_Delete"><code class="xref c function docutils literal">PyThreadState_Delete()</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -1691,13 +1691,13 @@ Previously, that happened in <a class="reference internal" href="init.html#c:fun
   <dd><p>Destroy a <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> object.  <em>tstate</em> should not
 be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a> to any thread.
 <em>tstate</em> must have been reset with a previous call to
-<a class="reference internal" href="init.html#c:function:PyThreadState_Clear"><code class="xref c function docutils literal">PyThreadState_Clear</code></a>.</p>
+<a class="reference internal" href="init.html#c:function:PyThreadState_Clear"><code class="xref c function docutils literal">PyThreadState_Clear()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyThreadState_DeleteCurrent"><code class="sig-name">void PyThreadState_DeleteCurrent(void)</code></dt>
   <dd><p>Detach the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> (which must have been reset
-with a previous call to <a class="reference internal" href="init.html#c:function:PyThreadState_Clear"><code class="xref c function docutils literal">PyThreadState_Clear</code></a>) and then destroy it.</p>
+with a previous call to <a class="reference internal" href="init.html#c:function:PyThreadState_Clear"><code class="xref c function docutils literal">PyThreadState_Clear()</code></a>) and then destroy it.</p>
 <p>No <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> will be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a> upon
 returning.</p>
 </dd>
@@ -1707,7 +1707,7 @@ returning.</p>
   <dd><p>Get the current frame of the Python thread state <em>tstate</em>.</p>
 <p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>. Return <code>NULL</code> if no frame is currently
 executing.</p>
-<p>See also <a class="reference internal" href="reflection.html#c:function:PyEval_GetFrame"><code class="xref c function docutils literal">PyEval_GetFrame</code></a>.</p>
+<p>See also <a class="reference internal" href="reflection.html#c:function:PyEval_GetFrame"><code class="xref c function docutils literal">PyEval_GetFrame()</code></a>.</p>
 <p><em>tstate</em> must not be <code>NULL</code>, and must be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -1735,7 +1735,7 @@ executing.</p>
 <dl class="c function">
   <dt id="c:function:PyThreadState_EnterTracing"><code class="sig-name">void PyThreadState_EnterTracing(PyThreadState *tstate)</code></dt>
   <dd><p>Suspend tracing and profiling in the Python thread state <em>tstate</em>.</p>
-<p>Resume them using the <a class="reference internal" href="init.html#c:function:PyThreadState_LeaveTracing"><code class="xref c function docutils literal">PyThreadState_LeaveTracing</code></a> function.</p>
+<p>Resume them using the <a class="reference internal" href="init.html#c:function:PyThreadState_LeaveTracing"><code class="xref c function docutils literal">PyThreadState_LeaveTracing()</code></a> function.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
@@ -1744,8 +1744,8 @@ executing.</p>
 <dl class="c function">
   <dt id="c:function:PyThreadState_LeaveTracing"><code class="sig-name">void PyThreadState_LeaveTracing(PyThreadState *tstate)</code></dt>
   <dd><p>Resume tracing and profiling in the Python thread state <em>tstate</em> suspended
-by the <a class="reference internal" href="init.html#c:function:PyThreadState_EnterTracing"><code class="xref c function docutils literal">PyThreadState_EnterTracing</code></a> function.</p>
-<p>See also <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace</code></a> and <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile</code></a>
+by the <a class="reference internal" href="init.html#c:function:PyThreadState_EnterTracing"><code class="xref c function docutils literal">PyThreadState_EnterTracing()</code></a> function.</p>
+<p>See also <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace()</code></a> and <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a>
 functions.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -1760,17 +1760,17 @@ of a Python thread state.</p>
 On failure, set an exception and return <code>-1</code>.</p>
 <p>CPython implements <a href="exceptions.html#recursion">recursion control</a> for C code by raising
 <a class="reference internal" href="../library/exceptions.html#py:exception:RecursionError"><code class="xref py exception docutils literal">RecursionError</code></a> when it notices that the machine execution stack is close
-to overflow. See for example the <a class="reference internal" href="exceptions.html#c:function:Py_EnterRecursiveCall"><code class="xref c function docutils literal">Py_EnterRecursiveCall</code></a> function.
+to overflow. See for example the <a class="reference internal" href="exceptions.html#c:function:Py_EnterRecursiveCall"><code class="xref c function docutils literal">Py_EnterRecursiveCall()</code></a> function.
 For this, it needs to know the location of the current thread’s stack, which it
 normally gets from the operating system.
 When the stack is changed, for example using context switching techniques like the
 Boost library’s <code>boost::context</code>, you must call
-<a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_SetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_SetStackProtection</code></a> to inform CPython of the change.</p>
-<p>Call <a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_SetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_SetStackProtection</code></a> either before
+<a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_SetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_SetStackProtection()</code></a> to inform CPython of the change.</p>
+<p>Call <a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_SetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_SetStackProtection()</code></a> either before
 or after changing the stack.
 Do not call any other Python C API between the call and the stack
 change.</p>
-<p>See <a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_ResetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_ResetStackProtection</code></a> for undoing this operation.</p>
+<p>See <a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_ResetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_ResetStackProtection()</code></a> for undoing this operation.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14.1:</span></p>
 <div class="admonition warning">
@@ -1790,7 +1790,7 @@ specify <code>Requires-Python: != 3.14.0.*</code> in
   <dt id="c:function:PyUnstable_ThreadState_ResetStackProtection"><code class="sig-name">void PyUnstable_ThreadState_ResetStackProtection(PyThreadState *tstate)</code></dt>
   <dd><p>Reset the stack protection start address and stack protection size
 of a Python thread state to the operating system defaults.</p>
-<p>See <a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_SetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_SetStackProtection</code></a> for an explanation.</p>
+<p>See <a class="reference internal" href="init.html#c:function:PyUnstable_ThreadState_SetStackProtection"><code class="xref c function docutils literal">PyUnstable_ThreadState_SetStackProtection()</code></a> for an explanation.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14.1:</span></p>
 <div class="admonition warning">
@@ -1913,8 +1913,8 @@ created by Python.  Refer to
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Updated to be consistent with <a class="reference internal" href="init.html#c:function:PyEval_RestoreThread"><code class="xref c function docutils literal">PyEval_RestoreThread</code></a>,
-<a class="reference internal" href="init.html#c:macro:Py_END_ALLOW_THREADS"><code class="xref c function docutils literal">Py_END_ALLOW_THREADS</code></a>, and <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a>,
+<p>Updated to be consistent with <a class="reference internal" href="init.html#c:function:PyEval_RestoreThread"><code class="xref c function docutils literal">PyEval_RestoreThread()</code></a>,
+<a class="reference internal" href="init.html#c:macro:Py_END_ALLOW_THREADS"><code class="xref c function docutils literal">Py_END_ALLOW_THREADS()</code></a>, and <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a>,
 and terminate the current thread if called while the interpreter is finalizing.</p>
 </div>
 <div class="versionchanged">
@@ -1922,7 +1922,7 @@ and terminate the current thread if called while the interpreter is finalizing.<
 <p>Hangs the current thread, rather than terminating it, if called while the
 interpreter is finalizing.</p>
 </div>
-<p><a class="reference internal" href="init.html#c:function:PyEval_RestoreThread"><code class="xref c function docutils literal">PyEval_RestoreThread</code></a> is a higher-level function which is always
+<p><a class="reference internal" href="init.html#c:function:PyEval_RestoreThread"><code class="xref c function docutils literal">PyEval_RestoreThread()</code></a> is a higher-level function which is always
 available (even when threads have not been initialized).</p>
 </dd>
 </dl>
@@ -1932,7 +1932,7 @@ available (even when threads have not been initialized).</p>
 The <em>tstate</em> argument, which must not be <code>NULL</code>, is only used to check
 that it represents the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> — if it isn’t, a fatal error is
 reported.</p>
-<p><a class="reference internal" href="init.html#c:function:PyEval_SaveThread"><code class="xref c function docutils literal">PyEval_SaveThread</code></a> is a higher-level function which is always
+<p><a class="reference internal" href="init.html#c:function:PyEval_SaveThread"><code class="xref c function docutils literal">PyEval_SaveThread()</code></a> is a higher-level function which is always
 available (even when threads have not been initialized).</p>
 </dd>
 </dl>
@@ -1946,13 +1946,13 @@ It is usually the only Python interpreter in a process.  Unlike sub-interpreters
 the main interpreter has unique process-global responsibilities like signal
 handling.  It is also responsible for execution during runtime initialization and
 is usually the active interpreter during runtime finalization.  The
-<a class="reference internal" href="init.html#c:function:PyInterpreterState_Main"><code class="xref c function docutils literal">PyInterpreterState_Main</code></a> function returns a pointer to its state.</p>
-<p>You can switch between sub-interpreters using the <a class="reference internal" href="init.html#c:function:PyThreadState_Swap"><code class="xref c function docutils literal">PyThreadState_Swap</code></a>
+<a class="reference internal" href="init.html#c:function:PyInterpreterState_Main"><code class="xref c function docutils literal">PyInterpreterState_Main()</code></a> function returns a pointer to its state.</p>
+<p>You can switch between sub-interpreters using the <a class="reference internal" href="init.html#c:function:PyThreadState_Swap"><code class="xref c function docutils literal">PyThreadState_Swap()</code></a>
 function. You can create and destroy them using the following functions:</p>
 <dl class="c type">
   <dt id="c:type:PyInterpreterConfig"><code class="sig-name">PyInterpreterConfig</code></dt>
   <dd><p>Structure containing most parameters to configure a sub-interpreter.
-Its values are used only in <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig</code></a> and
+Its values are used only in <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig()</code></a> and
 never modified by the runtime.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1982,7 +1982,7 @@ when fork is disallowed.</p>
 <dl class="c member">
   <dt id="c:member:PyInterpreterConfig.allow_exec"><code class="sig-name">int allow_exec</code></dt>
   <dd><p>If this is <code>0</code> then the runtime will not support replacing the
-current process via exec (e.g. <a class="reference internal" href="../library/os.html#py:function:os.execv"><code class="xref py function docutils literal">os.execv</code></a>) in any thread
+current process via exec (e.g. <a class="reference internal" href="../library/os.html#py:function:os.execv"><code class="xref py function docutils literal">os.execv()</code></a>) in any thread
 where the sub-interpreter is currently active.
 Otherwise exec is unrestricted.</p>
 <p>Note that the <a class="reference internal" href="../library/subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a> module still works
@@ -2099,13 +2099,13 @@ may be stored internally on the <a class="reference internal" href="init.html#c:
 <p>Extension modules are shared between (sub-)interpreters as follows:</p>
 <ul>
 <li><p>For modules using multi-phase initialization,
-e.g. <a class="reference internal" href="module.html#c:function:PyModule_FromDefAndSpec"><code class="xref c function docutils literal">PyModule_FromDefAndSpec</code></a>, a separate module object is
+e.g. <a class="reference internal" href="module.html#c:function:PyModule_FromDefAndSpec"><code class="xref c function docutils literal">PyModule_FromDefAndSpec()</code></a>, a separate module object is
 created and initialized for each interpreter.
 Only C-level static and global variables are shared between these
 module objects.</p>
 </li>
 <li><p>For modules using single-phase initialization,
-e.g. <a class="reference internal" href="module.html#c:function:PyModule_Create"><code class="xref c function docutils literal">PyModule_Create</code></a>, the first time a particular extension
+e.g. <a class="reference internal" href="module.html#c:function:PyModule_Create"><code class="xref c function docutils literal">PyModule_Create()</code></a>, the first time a particular extension
 is imported, it is initialized normally, and a (shallow) copy of its
 module’s dictionary is squirreled away.
 When the same extension is imported by another (sub-)interpreter, a new
@@ -2116,7 +2116,7 @@ Objects in the module’s dictionary thus end up shared across
 <a href="#bugs-and-caveats">Bugs and caveats</a> below).</p>
 <p>Note that this is different from what happens when an extension is
 imported after the interpreter has been completely re-initialized by
-calling <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a> and <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>; in that
+calling <a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a> and <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>; in that
 case, the extension’s <code>initmodule</code> function <em>is</em> called again.
 As with multi-phase initialization, this means that only C-level static
 and global variables are shared between these modules.</p>
@@ -2129,7 +2129,7 @@ and global variables are shared between these modules.</p>
   <dt id="c:function:Py_NewInterpreter"><code class="sig-name">PyThreadState* Py_NewInterpreter(void)</code></dt>
   <dd><span id="index-20"></span>
 <p>Create a new sub-interpreter.  This is essentially just a wrapper
-around <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig</code></a> with a config that
+around <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig()</code></a> with a config that
 preserves the existing behavior.  The result is an unisolated
 sub-interpreter that shares the main interpreter’s GIL, allows
 fork/exec, allows daemon threads, and allows single-phase init
@@ -2143,13 +2143,13 @@ modules.</p>
 The given thread state must be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a>.
 When the call returns, there will be no <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.
 All thread states associated with this interpreter are destroyed.</p>
-<p><a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a> will destroy all sub-interpreters that
+<p><a class="reference internal" href="init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx()</code></a> will destroy all sub-interpreters that
 haven’t been explicitly destroyed at that point.</p>
 </dd>
 </dl>
 <a id="per-interpreter-gil"></a>
 <h3 id="a-per-interpreter-gil">A Per-Interpreter GIL</h3>
-<p>Using <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig</code></a> you can create
+<p>Using <a class="reference internal" href="init.html#c:function:Py_NewInterpreterFromConfig"><code class="xref c function docutils literal">Py_NewInterpreterFromConfig()</code></a> you can create
 a sub-interpreter that is completely isolated from other interpreters,
 including having its own GIL.  The most important benefit of this
 isolation is that such an interpreter can execute Python code without
@@ -2184,7 +2184,7 @@ for communicating (and sharing) data between interpreters.</p>
 <h3 id="bugs-and-caveats">Bugs and caveats</h3>
 <p>Because sub-interpreters (and the main interpreter) are part of the same
 process, the insulation between them isn’t perfect — for example, using
-low-level file operations like  <a class="reference internal" href="../library/os.html#py:function:os.close"><code class="xref py function docutils literal">os.close</code></a> they can
+low-level file operations like  <a class="reference internal" href="../library/os.html#py:function:os.close"><code class="xref py function docutils literal">os.close()</code></a> they can
 (accidentally or maliciously) affect each other’s open files.  Because of the
 way extensions are shared between (sub-)interpreters, some extensions may not
 work properly; this is especially likely when using single-phase initialization
@@ -2200,7 +2200,7 @@ objects from which the above are reachable.</p>
 is delicate, because these APIs assume a bijection between Python thread states
 and OS-level threads, an assumption broken by the presence of sub-interpreters.
 It is highly recommended that you don’t switch sub-interpreters between a pair
-of matching <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> and <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a> calls.
+of matching <a class="reference internal" href="init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure()</code></a> and <a class="reference internal" href="init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release()</code></a> calls.
 Furthermore, extensions (such as <a class="reference internal" href="../library/ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a>) using these APIs to allow calling
 of Python code from non-Python created threads will probably be broken when using
 sub-interpreters.</p>
@@ -2292,8 +2292,8 @@ events reported to the trace function are the same as had been reported to the
 Python-level trace functions in previous versions.</p>
 <dl class="c type">
   <dt id="c:type:Py_tracefunc"><code class="sig-name">int (*Py_tracefunc)(PyObject *obj, PyFrameObject *frame, int what, PyObject *arg)</code></dt>
-  <dd><p>The type of the trace function registered using <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile</code></a> and
-<a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace</code></a>. The first parameter is the object passed to the
+  <dd><p>The type of the trace function registered using <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a> and
+<a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace()</code></a>. The first parameter is the object passed to the
 registration function as <em>obj</em>, <em>frame</em> is the frame object to which the event
 pertains, <em>what</em> is one of the constants <a class="reference internal" href="init.html#c:member:PyTrace_CALL"><code class="xref c member docutils literal">PyTrace_CALL</code></a>,
 <a class="reference internal" href="init.html#c:member:PyTrace_EXCEPTION"><code class="xref c member docutils literal">PyTrace_EXCEPTION</code></a>, <a class="reference internal" href="init.html#c:member:PyTrace_LINE"><code class="xref c member docutils literal">PyTrace_LINE</code></a>, <a class="reference internal" href="init.html#c:member:PyTrace_RETURN"><code class="xref c member docutils literal">PyTrace_RETURN</code></a>,
@@ -2319,7 +2319,7 @@ or <a class="reference internal" href="init.html#c:member:PyTrace_OPCODE"><code 
 <td><p><a class="reference internal" href="init.html#c:member:PyTrace_EXCEPTION"><code class="xref c member docutils literal">PyTrace_EXCEPTION</code></a></p>
 </td>
 <td><p>Exception information as returned by
-<a class="reference internal" href="../library/sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a>.</p>
+<a class="reference internal" href="../library/sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>.</p>
 </td>
 </tr>
 <tr>
@@ -2431,16 +2431,16 @@ the profile function needs to maintain state, using a different value for <em>ob
 for each thread provides a convenient and thread-safe place to store it.  The
 profile function is called for all monitored events except <a class="reference internal" href="init.html#c:member:PyTrace_LINE"><code class="xref c member docutils literal">PyTrace_LINE</code></a>
 <a class="reference internal" href="init.html#c:member:PyTrace_OPCODE"><code class="xref c member docutils literal">PyTrace_OPCODE</code></a> and <a class="reference internal" href="init.html#c:member:PyTrace_EXCEPTION"><code class="xref c member docutils literal">PyTrace_EXCEPTION</code></a>.</p>
-<p>See also the <a class="reference internal" href="../library/sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile</code></a> function.</p>
+<p>See also the <a class="reference internal" href="../library/sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile()</code></a> function.</p>
 <p>The caller must have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyEval_SetProfileAllThreads"><code class="sig-name">void PyEval_SetProfileAllThreads(Py_tracefunc func, PyObject *obj)</code></dt>
-  <dd><p>Like <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile</code></a> but sets the profile function in all running threads
+  <dd><p>Like <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a> but sets the profile function in all running threads
 belonging to the current interpreter instead of the setting it only on the current thread.</p>
 <p>The caller must have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
-<p>As <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile</code></a>, this function ignores any exceptions raised while
+<p>As <a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a>, this function ignores any exceptions raised while
 setting the profile functions in all threads.</p>
 </dd>
 </dl>
@@ -2450,21 +2450,21 @@ setting the profile functions in all threads.</p>
 <dl class="c function">
   <dt id="c:function:PyEval_SetTrace"><code class="sig-name">void PyEval_SetTrace(Py_tracefunc func, PyObject *obj)</code></dt>
   <dd><p>Set the tracing function to <em>func</em>.  This is similar to
-<a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile</code></a>, except the tracing function does receive line-number
+<a class="reference internal" href="init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile()</code></a>, except the tracing function does receive line-number
 events and per-opcode events, but does not receive any event related to C function
-objects being called.  Any trace function registered using <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace</code></a>
+objects being called.  Any trace function registered using <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace()</code></a>
 will not receive <a class="reference internal" href="init.html#c:member:PyTrace_C_CALL"><code class="xref c member docutils literal">PyTrace_C_CALL</code></a>, <a class="reference internal" href="init.html#c:member:PyTrace_C_EXCEPTION"><code class="xref c member docutils literal">PyTrace_C_EXCEPTION</code></a> or
 <a class="reference internal" href="init.html#c:member:PyTrace_C_RETURN"><code class="xref c member docutils literal">PyTrace_C_RETURN</code></a> as a value for the <em>what</em> parameter.</p>
-<p>See also the <a class="reference internal" href="../library/sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace</code></a> function.</p>
+<p>See also the <a class="reference internal" href="../library/sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace()</code></a> function.</p>
 <p>The caller must have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyEval_SetTraceAllThreads"><code class="sig-name">void PyEval_SetTraceAllThreads(Py_tracefunc func, PyObject *obj)</code></dt>
-  <dd><p>Like <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace</code></a> but sets the tracing function in all running threads
+  <dd><p>Like <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace()</code></a> but sets the tracing function in all running threads
 belonging to the current interpreter instead of the setting it only on the current thread.</p>
 <p>The caller must have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
-<p>As <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace</code></a>, this function ignores any exceptions raised while
+<p>As <a class="reference internal" href="init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace()</code></a>, this function ignores any exceptions raised while
 setting the trace functions in all threads.</p>
 </dd>
 </dl>
@@ -2477,11 +2477,11 @@ setting the trace functions in all threads.</p>
 </div>
 <dl class="c type">
   <dt id="c:type:PyRefTracer"><code class="sig-name">int (*PyRefTracer)(PyObject *, int event, void* data)</code></dt>
-  <dd><p>The type of the trace function registered using <a class="reference internal" href="init.html#c:function:PyRefTracer_SetTracer"><code class="xref c function docutils literal">PyRefTracer_SetTracer</code></a>.
+  <dd><p>The type of the trace function registered using <a class="reference internal" href="init.html#c:function:PyRefTracer_SetTracer"><code class="xref c function docutils literal">PyRefTracer_SetTracer()</code></a>.
 The first parameter is a Python object that has been just created (when <strong>event</strong>
 is set to <a class="reference internal" href="init.html#c:member:PyRefTracer_CREATE"><code class="xref c member docutils literal">PyRefTracer_CREATE</code></a>) or about to be destroyed (when <strong>event</strong>
 is set to <a class="reference internal" href="init.html#c:member:PyRefTracer_DESTROY"><code class="xref c member docutils literal">PyRefTracer_DESTROY</code></a>). The <strong>data</strong> argument is the opaque pointer
-that was provided when <a class="reference internal" href="init.html#c:function:PyRefTracer_SetTracer"><code class="xref c function docutils literal">PyRefTracer_SetTracer</code></a> was called.</p>
+that was provided when <a class="reference internal" href="init.html#c:function:PyRefTracer_SetTracer"><code class="xref c function docutils literal">PyRefTracer_SetTracer()</code></a> was called.</p>
 </dd>
 </dl>
 <div class="versionadded">
@@ -2519,7 +2519,7 @@ every time the tracer function is called.</p>
 <dl class="c function">
   <dt id="c:function:PyRefTracer_GetTracer"><code class="sig-name">PyRefTracer PyRefTracer_GetTracer(void** data)</code></dt>
   <dd><p>Get the registered reference tracer function and the value of the opaque data
-pointer that was registered when <a class="reference internal" href="init.html#c:function:PyRefTracer_SetTracer"><code class="xref c function docutils literal">PyRefTracer_SetTracer</code></a> was called.
+pointer that was registered when <a class="reference internal" href="init.html#c:function:PyRefTracer_SetTracer"><code class="xref c function docutils literal">PyRefTracer_SetTracer()</code></a> was called.
 If no tracer was registered this function will return NULL and will set the
 <strong>data</strong> pointer to NULL.</p>
 <p>There must be an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> when calling this function.</p>
@@ -2627,8 +2627,8 @@ failure.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyThread_tss_free"><code class="sig-name">void PyThread_tss_free(Py_tss_t *key)</code></dt>
-  <dd><p>Free the given <em>key</em> allocated by <a class="reference internal" href="init.html#c:function:PyThread_tss_alloc"><code class="xref c function docutils literal">PyThread_tss_alloc</code></a>, after
-first calling <a class="reference internal" href="init.html#c:function:PyThread_tss_delete"><code class="xref c function docutils literal">PyThread_tss_delete</code></a> to ensure any associated
+  <dd><p>Free the given <em>key</em> allocated by <a class="reference internal" href="init.html#c:function:PyThread_tss_alloc"><code class="xref c function docutils literal">PyThread_tss_alloc()</code></a>, after
+first calling <a class="reference internal" href="init.html#c:function:PyThread_tss_delete"><code class="xref c function docutils literal">PyThread_tss_delete()</code></a> to ensure any associated
 thread locals have been unassigned. This is a no-op if the <em>key</em>
 argument is <code>NULL</code>.</p>
 <div class="admonition note">
@@ -2640,13 +2640,13 @@ argument is <code>NULL</code>.</p>
 </dl>
 <h4 id="methods">Methods</h4>
 <p>The parameter <em>key</em> of these functions must not be <code>NULL</code>.  Moreover, the
-behaviors of <a class="reference internal" href="init.html#c:function:PyThread_tss_set"><code class="xref c function docutils literal">PyThread_tss_set</code></a> and <a class="reference internal" href="init.html#c:function:PyThread_tss_get"><code class="xref c function docutils literal">PyThread_tss_get</code></a> are
+behaviors of <a class="reference internal" href="init.html#c:function:PyThread_tss_set"><code class="xref c function docutils literal">PyThread_tss_set()</code></a> and <a class="reference internal" href="init.html#c:function:PyThread_tss_get"><code class="xref c function docutils literal">PyThread_tss_get()</code></a> are
 undefined if the given <a class="reference internal" href="init.html#c:type:Py_tss_t"><code class="xref c type docutils literal">Py_tss_t</code></a> has not been initialized by
-<a class="reference internal" href="init.html#c:function:PyThread_tss_create"><code class="xref c function docutils literal">PyThread_tss_create</code></a>.</p>
+<a class="reference internal" href="init.html#c:function:PyThread_tss_create"><code class="xref c function docutils literal">PyThread_tss_create()</code></a>.</p>
 <dl class="c function">
   <dt id="c:function:PyThread_tss_is_created"><code class="sig-name">int PyThread_tss_is_created(Py_tss_t *key)</code></dt>
   <dd><p>Return a non-zero value if the given <a class="reference internal" href="init.html#c:type:Py_tss_t"><code class="xref c type docutils literal">Py_tss_t</code></a> has been initialized
-by <a class="reference internal" href="init.html#c:function:PyThread_tss_create"><code class="xref c function docutils literal">PyThread_tss_create</code></a>.</p>
+by <a class="reference internal" href="init.html#c:function:PyThread_tss_create"><code class="xref c function docutils literal">PyThread_tss_create()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -2663,7 +2663,7 @@ no-op and immediately returns success.</p>
   <dd><p>Destroy a TSS key to forget the values associated with the key across all
 threads, and change the key’s initialization state to uninitialized.  A
 destroyed key is able to be initialized again by
-<a class="reference internal" href="init.html#c:function:PyThread_tss_create"><code class="xref c function docutils literal">PyThread_tss_create</code></a>. This function can be called repeatedly on
+<a class="reference internal" href="init.html#c:function:PyThread_tss_create"><code class="xref c function docutils literal">PyThread_tss_create()</code></a>. This function can be called repeatedly on
 the same key – calling it on an already destroyed key is a no-op.</p>
 </dd>
 </dl>
@@ -2692,7 +2692,7 @@ current thread.</p>
   <p class="admonition-title">Note</p>
 <p>This version of the API does not support platforms where the native TLS key
 is defined in a way that cannot be safely cast to <code>int</code>.  On such platforms,
-<a class="reference internal" href="init.html#c:function:PyThread_create_key"><code class="xref c function docutils literal">PyThread_create_key</code></a> will return immediately with a failure status,
+<a class="reference internal" href="init.html#c:function:PyThread_create_key"><code class="xref c function docutils literal">PyThread_create_key()</code></a> will return immediately with a failure status,
 and the other TLS functions will all be no-ops on such platforms.</p>
 </div>
 <p>Due to the compatibility problem noted above, this version of the API should not
@@ -2785,7 +2785,7 @@ no-ops in versions of Python with the global interpreter lock.</p>
 in C-API extensions. They should generally not be used with built-in types like
 <a class="reference internal" href="../library/stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> because their public C-APIs
 already use critical sections internally, with the notable
-exception of <a class="reference internal" href="dict.html#c:function:PyDict_Next"><code class="xref c function docutils literal">PyDict_Next</code></a>, which requires critical section
+exception of <a class="reference internal" href="dict.html#c:function:PyDict_Next"><code class="xref c function docutils literal">PyDict_Next()</code></a>, which requires critical section
 to be acquired externally.</p>
 <p>Critical sections avoid deadlocks by implicitly suspending active critical
 sections, hence, they do not provide exclusive access such as provided by
@@ -2825,7 +2825,7 @@ a way to lock more than two objects at once.</p>
 can call arbitrary code through an object’s deallocation function.  The critical
 section API avoids potential deadlocks due to reentrancy and lock ordering
 by allowing the runtime to temporarily suspend the critical section if the
-code triggered by the finalizer blocks and calls <a class="reference internal" href="init.html#c:function:PyEval_SaveThread"><code class="xref c function docutils literal">PyEval_SaveThread</code></a>.</p>
+code triggered by the finalizer blocks and calls <a class="reference internal" href="init.html#c:function:PyEval_SaveThread"><code class="xref c function docutils literal">PyEval_SaveThread()</code></a>.</p>
 <dl class="c macro">
   <dt id="c:macro:Py_BEGIN_CRITICAL_SECTION"><code class="sig-name">Py_BEGIN_CRITICAL_SECTION(op)</code></dt>
   <dd><p>Acquires the per-object lock for the object <em>op</em> and begins a
@@ -2980,7 +2980,7 @@ been released.</p>
 <p>If <em>intr_flag</em> is <code>1</code>, acquiring the lock may be interrupted by a signal,
 in which case this function returns :c:enumerator:`PY_LOCK_INTR`. Upon
 interruption, it’s generally expected that the caller makes a call to
-<a class="reference internal" href="init.html#c:function:Py_MakePendingCalls"><code class="xref c function docutils literal">Py_MakePendingCalls</code></a> to propagate an exception to Python code.</p>
+<a class="reference internal" href="init.html#c:function:Py_MakePendingCalls"><code class="xref c function docutils literal">Py_MakePendingCalls()</code></a> to propagate an exception to Python code.</p>
 <p>If the lock is successfully acquired, this function returns
 :c:enumerator:`PY_LOCK_ACQUIRED`.</p>
 <p>The caller does not need to hold an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
@@ -2995,7 +2995,7 @@ function will wait until the lock can be acquired and will always return
 <p>If <em>waitflag</em> is <code>0</code> and another thread holds the lock, this function will
 not wait and instead return <code>0</code>. If the lock is not held by any other
 thread, then this function will acquire it and return <code>1</code>.</p>
-<p>Unlike <a class="reference internal" href="init.html#c:function:PyThread_acquire_lock_timed"><code class="xref c function docutils literal">PyThread_acquire_lock_timed</code></a>, acquiring the lock cannot be
+<p>Unlike <a class="reference internal" href="init.html#c:function:PyThread_acquire_lock_timed"><code class="xref c function docutils literal">PyThread_acquire_lock_timed()</code></a>, acquiring the lock cannot be
 interrupted by a signal.</p>
 <p>The caller does not need to hold an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
 </dd>
@@ -3031,7 +3031,7 @@ this returns <a class="reference internal" href="init.html#c:macro:PYTHREAD_INVA
 <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="../library/threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident</code></a></p>
+<p><a class="reference internal" href="../library/threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident()</code></a></p>
 </div>
 </dd>
 </dl>
@@ -3060,7 +3060,7 @@ defined.</p>
 <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="../library/threading.html#py:function:threading.get_native_id"><code class="xref py function docutils literal">threading.get_native_id</code></a></p>
+<p><a class="reference internal" href="../library/threading.html#py:function:threading.get_native_id"><code class="xref py function docutils literal">threading.get_native_id()</code></a></p>
 </div>
 </dd>
 </dl>

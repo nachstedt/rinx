@@ -480,8 +480,8 @@ and <em>preset</em> arguments should not be used.</p>
 <p>When opening a file for writing, the <em>format</em>, <em>check</em>, <em>preset</em> and
 <em>filters</em> arguments have the same meanings as for <a class="reference internal" href="lzma.html#py:class:lzma.LZMACompressor"><code class="xref py class docutils literal">LZMACompressor</code></a>.</p>
 <p><a class="reference internal" href="lzma.html#py:class:lzma.LZMAFile"><code class="xref py class docutils literal">LZMAFile</code></a> supports all the members specified by
-<a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a>, except for <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.detach"><code class="xref py method docutils literal">detach</code></a>
-and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a>.
+<a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a>, except for <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.detach"><code class="xref py method docutils literal">detach()</code></a>
+and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a>.
 Iteration and the :keyword:`with` statement are supported.</p>
 <p>The following method and attributes are also provided:</p>
 <dl class="py method">
@@ -491,7 +491,7 @@ byte of data will be returned, unless EOF has been reached. The exact
 number of bytes returned is unspecified (the <em>size</em> argument is ignored).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>While calling <a class="reference internal" href="lzma.html#py:method:lzma.LZMAFile.peek"><code class="xref py method docutils literal">peek</code></a> does not change the file position of
+<p>While calling <a class="reference internal" href="lzma.html#py:method:lzma.LZMAFile.peek"><code class="xref py method docutils literal">peek()</code></a> does not change the file position of
 the <a class="reference internal" href="lzma.html#py:class:lzma.LZMAFile"><code class="xref py class docutils literal">LZMAFile</code></a>, it may change the position of the underlying
 file object (e.g. if the <a class="reference internal" href="lzma.html#py:class:lzma.LZMAFile"><code class="xref py class docutils literal">LZMAFile</code></a> was constructed by passing a
 file object for <em>filename</em>).</p>
@@ -521,7 +521,7 @@ attribute of the underlying <a class="reference internal" href="../glossary.html
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>The <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a> method now accepts an argument of
+<p>The <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a> method now accepts an argument of
 <code>None</code>.</p>
 </div>
 <div class="versionchanged">
@@ -535,7 +535,7 @@ attribute of the underlying <a class="reference internal" href="../glossary.html
   <dt id="py:class:lzma.LZMACompressor"><em class="property">class</em> <code class="sig-name">LZMACompressor(format=FORMAT_XZ, check=-1, preset=None, filters=None)</code></dt>
   <dd><p>Create a compressor object, which can be used to compress data incrementally.</p>
 <p>For a more convenient way of compressing a single chunk of data, see
-<a class="reference internal" href="lzma.html#py:function:lzma.compress"><code class="xref py function docutils literal">compress</code></a>.</p>
+<a class="reference internal" href="lzma.html#py:function:lzma.compress"><code class="xref py function docutils literal">compress()</code></a>.</p>
 <p>The <em>format</em> argument specifies what container format should be used.
 Possible values are:</p>
 <ul>
@@ -603,8 +603,8 @@ See <a href="lzma.html#filter-chain-specs">Specifying custom filter chains</a> f
   <dd><p>Compress <em>data</em> (a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object), returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 object containing compressed data for at least part of the input. Some of
 <em>data</em> may be buffered internally, for use in later calls to
-<a class="reference internal" href="lzma.html#py:method:lzma.LZMACompressor.compress"><code class="xref py method docutils literal">compress</code></a> and <a class="reference internal" href="lzma.html#py:method:lzma.LZMACompressor.flush"><code class="xref py method docutils literal">flush</code></a>. The returned data should be
-concatenated with the output of any previous calls to <a class="reference internal" href="lzma.html#py:method:lzma.LZMACompressor.compress"><code class="xref py method docutils literal">compress</code></a>.</p>
+<a class="reference internal" href="lzma.html#py:method:lzma.LZMACompressor.compress"><code class="xref py method docutils literal">compress()</code></a> and <a class="reference internal" href="lzma.html#py:method:lzma.LZMACompressor.flush"><code class="xref py method docutils literal">flush()</code></a>. The returned data should be
+concatenated with the output of any previous calls to <a class="reference internal" href="lzma.html#py:method:lzma.LZMACompressor.compress"><code class="xref py method docutils literal">compress()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -621,7 +621,7 @@ containing any data stored in the compressor’s internal buffers.</p>
   <dd><p>Create a decompressor object, which can be used to decompress data
 incrementally.</p>
 <p>For a more convenient way of decompressing an entire compressed stream at
-once, see <a class="reference internal" href="lzma.html#py:function:lzma.decompress"><code class="xref py function docutils literal">decompress</code></a>.</p>
+once, see <a class="reference internal" href="lzma.html#py:function:lzma.decompress"><code class="xref py function docutils literal">decompress()</code></a>.</p>
 <p>The <em>format</em> argument specifies the container format that should be used. The
 default is <a href="#" class="broken-link"><code class="xref py data docutils literal">FORMAT_AUTO</code></a>, which can decompress both <code>.xz</code> and
 <code>.lzma</code> files. Other possible values are <a href="#" class="broken-link"><code class="xref py data docutils literal">FORMAT_XZ</code></a>,
@@ -637,7 +637,7 @@ See <a href="lzma.html#filter-chain-specs">Specifying custom filter chains</a> f
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This class does not transparently handle inputs containing multiple
-compressed streams, unlike <a class="reference internal" href="lzma.html#py:function:lzma.decompress"><code class="xref py function docutils literal">decompress</code></a> and <a class="reference internal" href="lzma.html#py:class:lzma.LZMAFile"><code class="xref py class docutils literal">LZMAFile</code></a>. To
+compressed streams, unlike <a class="reference internal" href="lzma.html#py:function:lzma.decompress"><code class="xref py function docutils literal">decompress()</code></a> and <a class="reference internal" href="lzma.html#py:class:lzma.LZMAFile"><code class="xref py class docutils literal">LZMAFile</code></a>. To
 decompress a multi-stream input with <a class="reference internal" href="lzma.html#py:class:lzma.LZMADecompressor"><code class="xref py class docutils literal">LZMADecompressor</code></a>, you must
 create a new decompressor for each stream.</p>
 </div>
@@ -645,14 +645,14 @@ create a new decompressor for each stream.</p>
   <dt id="py:method:lzma.LZMADecompressor.decompress"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
   <dd><p>Decompress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning
 uncompressed data as bytes. Some of <em>data</em> may be buffered
-internally, for use in later calls to <a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress</code></a>. The
+internally, for use in later calls to <a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a>. The
 returned data should be concatenated with the output of any
-previous calls to <a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress</code></a>.</p>
+previous calls to <a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a>.</p>
 <p>If <em>max_length</em> is nonnegative, returns at most <em>max_length</em>
 bytes of decompressed data. If this limit is reached and further
 output can be produced, the <a class="reference internal" href="lzma.html#py:attribute:lzma.LZMADecompressor.needs_input"><code class="xref py attribute docutils literal">needs_input</code></a> attribute will
 be set to <code>False</code>. In this case, the next call to
-<a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress</code></a> may provide <em>data</em> as <code>b''</code> to obtain
+<a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> may provide <em>data</em> as <code>b''</code> to obtain
 more of the output.</p>
 <p>If all of the input data was decompressed and returned (either
 because this was less than <em>max_length</em> bytes, or because
@@ -687,7 +687,7 @@ determine what integrity check it uses.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:lzma.LZMADecompressor.needs_input"><code class="sig-name">needs_input</code></dt>
-  <dd><p><code>False</code> if the <a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress</code></a> method can provide more
+  <dd><p><code>False</code> if the <a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> method can provide more
 decompressed data before requiring new uncompressed input.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -827,8 +827,7 @@ that should be mapped to the beginning of the input data. The default is 0.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out2</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lzc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">compress</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Another piece of data<span class="hl-constant hl-character hl-escape hl-python">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out3</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lzc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">compress</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Even more data<span class="hl-constant hl-character hl-escape hl-python">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out4</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lzc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">flush</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Concatenate all the partial results:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Concatenate all the partial results:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out1</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out2</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out3</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out4</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Writing compressed data to an already-open file:</p>
 <div class="highlight hl-code"><pre>

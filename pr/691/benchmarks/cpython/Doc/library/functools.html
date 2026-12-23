@@ -383,21 +383,18 @@ function for the purposes of this module.</p>
 <p>Returns the same as <code>lru_cache(maxsize=None)</code>, creating a thin
 wrapper around a dictionary lookup for the function arguments.  Because it
 never needs to evict old values, this is smaller and faster than
-<a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">lru_cache</code></a> with a size limit.</p>
+<a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">lru_cache()</code></a> with a size limit.</p>
 <p>For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">cache</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">factorial</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">n</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">factorial</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span> <span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">factorial</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> no previously cached result, makes 11 recursive calls
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">factorial</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> no previously cached result, makes 11 recursive calls</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3628800</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">factorial</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> no new calls, just returns the cached result
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">factorial</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> no new calls, just returns the cached result</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">120</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">factorial</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">12</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> two new recursive calls, factorial(10) is cached
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">factorial</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">12</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>   <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> two new recursive calls, factorial(10) is cached</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">479001600</span></span></pre></div>
 <p>The cache is threadsafe so that the wrapped function can be used in
 multiple threads.  This means that the underlying data structure will
@@ -414,7 +411,7 @@ completed and cached.</p>
   <dt id="py:function:functools.cached_property"><code class="sig-name">@cached_property(func)</code></dt>
   <dd><p>Transform a method of a class into a property whose value is computed once
 and then cached as a normal attribute for the life of the instance. Similar
-to <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a>, with the addition of caching. Useful for expensive
+to <a href="#" class="broken-link"><code class="xref py function docutils literal">property()</code></a>, with the addition of caching. Useful for expensive
 computed properties of instances that are otherwise effectively immutable.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
@@ -426,8 +423,8 @@ computed properties of instances that are otherwise effectively immutable.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">cached_property</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">stdev</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">statistics</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">stdev</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">_data</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The mechanics of <a class="reference internal" href="functools.html#py:function:functools.cached_property"><code class="xref py function docutils literal">cached_property</code></a> are somewhat different from
-<a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a>.  A regular property blocks attribute writes unless a
+<p>The mechanics of <a class="reference internal" href="functools.html#py:function:functools.cached_property"><code class="xref py function docutils literal">cached_property()</code></a> are somewhat different from
+<a href="#" class="broken-link"><code class="xref py function docutils literal">property()</code></a>.  A regular property blocks attribute writes unless a
 setter is defined. In contrast, a <em>cached_property</em> allows writes.</p>
 <p>The <em>cached_property</em> decorator only runs on lookups and only when an
 attribute of the same name doesn’t exist.  When it does run, the
@@ -453,9 +450,9 @@ read-only proxies for the class namespace), and those that specify
 <code>__slots__</code> without including <code>__dict__</code> as one of the defined slots
 (as such classes don’t provide a <code>__dict__</code> attribute at all).</p>
 <p>If a mutable mapping is not available or if space-efficient key sharing is
-desired, an effect similar to <a class="reference internal" href="functools.html#py:function:functools.cached_property"><code class="xref py function docutils literal">cached_property</code></a> can also be achieved by
-stacking <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a> on top of <a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">lru_cache</code></a>. See
-<a href="../faq/programming.html#faq-cache-method-calls">How do I cache method calls?</a> for more details on how this differs from <a class="reference internal" href="functools.html#py:function:functools.cached_property"><code class="xref py function docutils literal">cached_property</code></a>.</p>
+desired, an effect similar to <a class="reference internal" href="functools.html#py:function:functools.cached_property"><code class="xref py function docutils literal">cached_property()</code></a> can also be achieved by
+stacking <a href="#" class="broken-link"><code class="xref py function docutils literal">property()</code></a> on top of <a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">lru_cache()</code></a>. See
+<a href="../faq/programming.html#faq-cache-method-calls">How do I cache method calls?</a> for more details on how this differs from <a class="reference internal" href="functools.html#py:function:functools.cached_property"><code class="xref py function docutils literal">cached_property()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
@@ -472,9 +469,9 @@ Python 3.12+ this locking is removed.</p>
 <dl class="py function">
   <dt id="py:function:functools.cmp_to_key"><code class="sig-name">cmp_to_key(func)</code></dt>
   <dd><p>Transform an old-style comparison function to a <a class="reference internal" href="../glossary.html#term-key-function"><span class="xref std std-term">key function</span></a>.  Used
-with tools that accept key functions (such as <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a>, <a class="reference internal" href="functions.html#py:function:min"><code class="xref py function docutils literal">min</code></a>,
-<a class="reference internal" href="functions.html#py:function:max"><code class="xref py function docutils literal">max</code></a>, <a class="reference internal" href="heapq.html#py:function:heapq.nlargest"><code class="xref py function docutils literal">heapq.nlargest</code></a>, <a class="reference internal" href="heapq.html#py:function:heapq.nsmallest"><code class="xref py function docutils literal">heapq.nsmallest</code></a>,
-<a class="reference internal" href="itertools.html#py:function:itertools.groupby"><code class="xref py function docutils literal">itertools.groupby</code></a>).  This function is primarily used as a transition
+with tools that accept key functions (such as <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a>, <a class="reference internal" href="functions.html#py:function:min"><code class="xref py function docutils literal">min()</code></a>,
+<a class="reference internal" href="functions.html#py:function:max"><code class="xref py function docutils literal">max()</code></a>, <a class="reference internal" href="heapq.html#py:function:heapq.nlargest"><code class="xref py function docutils literal">heapq.nlargest()</code></a>, <a class="reference internal" href="heapq.html#py:function:heapq.nsmallest"><code class="xref py function docutils literal">heapq.nsmallest()</code></a>,
+<a class="reference internal" href="itertools.html#py:function:itertools.groupby"><code class="xref py function docutils literal">itertools.groupby()</code></a>).  This function is primarily used as a transition
 tool for programs being converted from Python 2 which supported the use of
 comparison functions.</p>
 <p>A comparison function is any callable that accepts two arguments, compares them,
@@ -527,7 +524,7 @@ rather than their contents.  The scalar arguments, <code>Decimal(42)</code> and
 <code>Fraction(42)</code> are be treated as distinct calls with distinct results.
 In contrast, the tuple arguments <code>('answer', Decimal(42))</code> and
 <code>('answer', Fraction(42))</code> are treated as equivalent.</p>
-<p>The wrapped function is instrumented with a <code class="xref py function docutils literal">cache_parameters</code>
+<p>The wrapped function is instrumented with a <code class="xref py function docutils literal">cache_parameters()</code>
 function that returns a new <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> showing the values for <em>maxsize</em>
 and <em>typed</em>.  This is for information purposes only.  Mutating the values
 has no effect.</p>
@@ -536,14 +533,14 @@ has no effect.</p>
   <dd></dd>
 </dl>
 <p>To help measure the effectiveness of the cache and tune the <em>maxsize</em>
-parameter, the wrapped function is instrumented with a <code class="xref py function docutils literal">cache_info</code>
+parameter, the wrapped function is instrumented with a <code class="xref py function docutils literal">cache_info()</code>
 function that returns a <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> showing <em>hits</em>, <em>misses</em>,
 <em>maxsize</em> and <em>currsize</em>.</p>
 <dl class="py method">
   <dt id="py:method:functools.lru_cache.cache_clear"><code class="sig-name">lru_cache.cache_clear()</code></dt>
   <dd></dd>
 </dl>
-<p>The decorator also provides a <code class="xref py function docutils literal">cache_clear</code> function for clearing or
+<p>The decorator also provides a <code class="xref py function docutils literal">cache_clear()</code> function for clearing or
 invalidating the cache.</p>
 <p>The original underlying function is accessible through the
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__wrapped__</code></a> attribute.  This is useful for introspection, for
@@ -610,7 +607,7 @@ technique:</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
-<p>Added the function <code class="xref py function docutils literal">cache_parameters</code></p>
+<p>Added the function <code class="xref py function docutils literal">cache_parameters()</code></p>
 </div>
 </dd>
 </dl>
@@ -619,9 +616,9 @@ technique:</p>
   <dd><p>Given a class defining one or more rich comparison ordering methods, this
 class decorator supplies the rest.  This simplifies the effort involved
 in specifying all of the possible rich comparison operations:</p>
-<p>The class must define one of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:method:object.__le__"><code class="xref py method docutils literal">__le__</code></a>,
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__gt__"><code class="xref py method docutils literal">__gt__</code></a>, or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__ge__"><code class="xref py method docutils literal">__ge__</code></a>.
-In addition, the class should supply an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__</code></a> method.</p>
+<p>The class must define one of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__()</code></a>, <a class="reference internal" href="../reference/datamodel.html#py:method:object.__le__"><code class="xref py method docutils literal">__le__()</code></a>,
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__gt__"><code class="xref py method docutils literal">__gt__()</code></a>, or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__ge__"><code class="xref py method docutils literal">__ge__()</code></a>.
+In addition, the class should supply an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__()</code></a> method.</p>
 <p>For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">total_ordering</span></span></span></span></span>
@@ -668,8 +665,8 @@ unrecognised types is now supported.</p>
 <dl class="py data">
   <dt id="py:data:functools.Placeholder"><code class="sig-name">Placeholder</code></dt>
   <dd><p>A singleton object used as a sentinel to reserve a place
-for positional arguments when calling <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial</code></a>
-and <a href="#" class="broken-link"><code class="xref py function docutils literal">partialmethod</code></a>.</p>
+for positional arguments when calling <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial()</code></a>
+and <a href="#" class="broken-link"><code class="xref py function docutils literal">partialmethod()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
@@ -691,10 +688,10 @@ Roughly equivalent to:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">newfunc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">args</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">newfunc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">keywords</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">keywords</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">newfunc</span></span></span></pre></div>
-<p>The <code class="xref py function docutils literal">partial</code> function is used for partial function application which “freezes”
+<p>The <code class="xref py function docutils literal">partial()</code> function is used for partial function application which “freezes”
 some portion of a function’s arguments and/or keywords resulting in a new object
-with a simplified signature.  For example, <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial</code></a> can be used to create
-a callable that behaves like the <a href="#" class="broken-link"><code class="xref py function docutils literal">int</code></a> function where the <em>base</em> argument
+with a simplified signature.  For example, <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial()</code></a> can be used to create
+a callable that behaves like the <a href="#" class="broken-link"><code class="xref py function docutils literal">int()</code></a> function where the <em>base</em> argument
 defaults to <code>2</code>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; basetwo = partial(int, base=2)
@@ -702,8 +699,8 @@ defaults to <code>2</code>:</p>
 &gt;&gt;&gt; basetwo('10010')
 18</pre></div>
 <p>If <a class="reference internal" href="functools.html#py:data:functools.Placeholder"><code class="xref py data docutils literal">Placeholder</code></a> sentinels are present in <em>args</em>, they will be filled first
-when <code class="xref py function docutils literal">partial</code> is called. This makes it possible to pre-fill any positional
-argument with a call to <code class="xref py function docutils literal">partial</code>; without <code class="xref py data docutils literal">Placeholder</code>,
+when <code class="xref py function docutils literal">partial()</code> is called. This makes it possible to pre-fill any positional
+argument with a call to <code class="xref py function docutils literal">partial()</code>; without <code class="xref py data docutils literal">Placeholder</code>,
 only the chosen number of leading positional arguments can be pre-filled.</p>
 <p>If any <code class="xref py data docutils literal">Placeholder</code> sentinels are present, all must be filled at call time:</p>
 <div class="highlight hl-code"><pre>
@@ -713,7 +710,7 @@ Hello dear world!</pre></div>
 <p>Calling <code>say_to_world('Hello')</code> raises a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>, because
 only one positional argument is provided, but there are two placeholders
 that must be filled in.</p>
-<p>If <code class="xref py function docutils literal">partial</code> is applied to an existing <code class="xref py function docutils literal">partial</code> object,
+<p>If <code class="xref py function docutils literal">partial()</code> is applied to an existing <code class="xref py function docutils literal">partial()</code> object,
 <code class="xref py data docutils literal">Placeholder</code> sentinels of the input object are filled in with
 new positional arguments.
 A placeholder can be retained by inserting a new
@@ -730,7 +727,7 @@ A placeholder can be retained by inserting a new
 &gt;&gt;&gt; remove_first_dear = partial(remove_dear, _, 1)
 &gt;&gt;&gt; remove_first_dear(message)
 'Hello, dear world!'</pre></div>
-<p><code class="xref py data docutils literal">Placeholder</code> cannot be passed to <code class="xref py function docutils literal">partial</code> as a keyword argument.</p>
+<p><code class="xref py data docutils literal">Placeholder</code> cannot be passed to <code class="xref py function docutils literal">partial()</code> as a keyword argument.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>Added support for <a class="reference internal" href="functools.html#py:data:functools.Placeholder"><code class="xref py data docutils literal">Placeholder</code></a> in positional arguments.</p>
@@ -745,7 +742,7 @@ definition rather than being directly callable.</p>
 <p><em>func</em> must be a <a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a> or a callable (objects which are both,
 like normal functions, are handled as descriptors).</p>
 <p>When <em>func</em> is a descriptor (such as a normal Python function,
-<a class="reference internal" href="functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a>, <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a>, <a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod</code></a> or
+<a class="reference internal" href="functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod()</code></a>, <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod()</code></a>, <a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod()</code></a> or
 another instance of <a class="reference internal" href="functools.html#py:class:functools.partialmethod"><code class="xref py class docutils literal">partialmethod</code></a>), calls to <code>__get__</code> are
 delegated to the underlying descriptor, and an appropriate
 <a href="functools.html#partial-objects">partial object</a> returned as the result.</p>
@@ -801,7 +798,7 @@ a default when the iterable is empty.  If <em>initial</em> is not given and
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">element</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">it</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">function</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">element</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span></span></pre></div>
-<p>See <a class="reference internal" href="itertools.html#py:function:itertools.accumulate"><code class="xref py function docutils literal">itertools.accumulate</code></a> for an iterator that yields all intermediate
+<p>See <a class="reference internal" href="itertools.html#py:function:itertools.accumulate"><code class="xref py function docutils literal">itertools.accumulate()</code></a> for an iterator that yields all intermediate
 values.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
@@ -826,7 +823,7 @@ dispatch happens on the type of the first argument:</p>
   <dt id="py:method:functools.singledispatch.register"><code class="sig-name">singledispatch.register()</code></dt>
   <dd></dd>
 </dl>
-<p>To add overloaded implementations to the function, use the <code class="xref py function docutils literal">register</code>
+<p>To add overloaded implementations to the function, use the <code class="xref py function docutils literal">register()</code>
 attribute of the generic function, which can be used as a decorator.  For
 functions annotated with types, the decorator will infer the type of the
 first argument automatically:</p>
@@ -888,13 +885,13 @@ provided in this example is for static type checkers only and has no
 runtime impact.</p>
 </div>
 <p>To enable registering <a class="reference internal" href="../glossary.html#term-lambda"><span class="xref std std-term">lambdas</span></a> and pre-existing functions,
-the <a href="#" class="broken-link"><code class="xref py function docutils literal">register</code></a> attribute can also be used in a functional form:</p>
+the <a href="#" class="broken-link"><code class="xref py function docutils literal">register()</code></a> attribute can also be used in a functional form:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">nothing</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">verbose</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Nothing.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">register</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">nothing</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">register</code></a> attribute returns the undecorated function. This
+<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">register()</code></a> attribute returns the undecorated function. This
 enables decorator stacking, <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickling</code></a>, and the creation
 of unit tests for each variant independently:</p>
 <div class="highlight hl-code"><pre>
@@ -950,8 +947,7 @@ a given type, use the <code>dispatch()</code> attribute:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dispatch</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">float</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">function</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun_num</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">at</span></span> <span class="hl-constant hl-numeric hl-integer hl-hexadecimal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0x</span>1035a2840</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dispatch</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">dict</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> note: default implementation
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dispatch</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">dict</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> note: default implementation</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">function</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">at</span></span> <span class="hl-constant hl-numeric hl-integer hl-hexadecimal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0x</span>103fe0000</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>To access all registered implementations, use the read-only <code>registry</code>
 attribute:</p>
@@ -969,11 +965,11 @@ attribute:</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">register</code></a> attribute now supports using type annotations.</p>
+<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">register()</code></a> attribute now supports using type annotations.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">register</code></a> attribute now supports
+<p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">register()</code></a> attribute now supports
 <a class="reference internal" href="typing.html#py:class:typing.Union"><code class="xref py class docutils literal">typing.Union</code></a> as a type annotation.</p>
 </div>
 </dd>
@@ -1040,7 +1036,7 @@ function’s <a class="reference internal" href="../reference/datamodel.html#py:
 documentation string) and <code>WRAPPER_UPDATES</code> (which updates the wrapper
 function’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>, i.e. the instance dictionary).</p>
 <p>To allow access to the original function for introspection and other purposes
-(e.g. bypassing a caching decorator such as <a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">lru_cache</code></a>), this function
+(e.g. bypassing a caching decorator such as <a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">lru_cache()</code></a>), this function
 automatically adds a <code>__wrapped__</code> attribute to the wrapper that refers to
 the function being wrapped.</p>
 <p>The main intended use for this function is in <a class="reference internal" href="../glossary.html#term-decorator"><span class="xref std std-term">decorator</span></a> functions which
@@ -1048,7 +1044,7 @@ wrap the decorated function and return the wrapper. If the wrapper function is
 not updated, the metadata of the returned function will reflect the wrapper
 definition rather than the original function definition, which is typically less
 than helpful.</p>
-<p><a class="reference internal" href="functools.html#py:function:functools.update_wrapper"><code class="xref py function docutils literal">update_wrapper</code></a> may be used with callables other than functions. Any
+<p><a class="reference internal" href="functools.html#py:function:functools.update_wrapper"><code class="xref py function docutils literal">update_wrapper()</code></a> may be used with callables other than functions. Any
 attributes named in <em>assigned</em> or <em>updated</em> that are missing from the object
 being wrapped are ignored (i.e. this function will not attempt to set them
 on the wrapper function). <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> is still raised if the
@@ -1073,7 +1069,7 @@ function, even if that function defined a <code>__wrapped__</code> attribute.
 </dl>
 <dl class="py function">
   <dt id="py:function:functools.wraps"><code class="sig-name">@wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)</code></dt>
-  <dd><p>This is a convenience function for invoking <a class="reference internal" href="functools.html#py:function:functools.update_wrapper"><code class="xref py function docutils literal">update_wrapper</code></a> as a
+  <dd><p>This is a convenience function for invoking <a class="reference internal" href="functools.html#py:function:functools.update_wrapper"><code class="xref py function docutils literal">update_wrapper()</code></a> as a
 function decorator when defining a wrapper function.  It is equivalent to
 <code>partial(update_wrapper, wrapped=wrapped, assigned=assigned, updated=updated)</code>.
 For example:</p>
@@ -1099,12 +1095,12 @@ For example:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">example</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__doc__</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Docstring<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>Without the use of this decorator factory, the name of the example function
-would have been <code>'wrapper'</code>, and the docstring of the original <code class="xref py function docutils literal">example</code>
+would have been <code>'wrapper'</code>, and the docstring of the original <code class="xref py function docutils literal">example()</code>
 would have been lost.</p>
 </dd>
 </dl>
 <h2 id="partial-objects"><a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> Objects</h2>
-<p><a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> objects are callable objects created by <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial</code></a>. They
+<p><a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> objects are callable objects created by <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial()</code></a>. They
 have three read-only attributes:</p>
 <dl class="py attribute">
   <dt id="py:attribute:functools.partial.func"><code class="sig-name">partial.func</code></dt>

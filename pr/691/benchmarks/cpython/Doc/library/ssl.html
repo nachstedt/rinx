@@ -458,14 +458,14 @@ the documents in the “See Also” section at the bottom.</p>
 <p>This module provides a class, <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">ssl.SSLSocket</code></a>, which is derived from the
 <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket.socket</code></a> type, and provides a socket-like wrapper that also
 encrypts and decrypts the data going over the socket with SSL.  It supports
-additional methods such as <a href="#" class="broken-link"><code class="xref py method docutils literal">getpeercert</code></a>, which retrieves the
-certificate of the other side of the connection, <a href="#" class="broken-link"><code class="xref py method docutils literal">cipher</code></a>, which
+additional methods such as <a href="#" class="broken-link"><code class="xref py method docutils literal">getpeercert()</code></a>, which retrieves the
+certificate of the other side of the connection, <a href="#" class="broken-link"><code class="xref py method docutils literal">cipher()</code></a>, which
 retrieves the cipher being used for the secure connection or
-<a href="#" class="broken-link"><code class="xref py method docutils literal">get_verified_chain</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">get_unverified_chain</code></a> which retrieves
+<a href="#" class="broken-link"><code class="xref py method docutils literal">get_verified_chain()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">get_unverified_chain()</code></a> which retrieves
 certificate chain.</p>
 <p>For more sophisticated applications, the <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> class
 helps manage settings and certificates, which can then be inherited
-by SSL sockets created through the <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket</code></a> method.</p>
+by SSL sockets created through the <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket()</code></a> method.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5.3:</span></p>
 <p>Updated to support linking with OpenSSL 1.1.0</p>
@@ -485,8 +485,8 @@ or newer.</p>
 <h2 id="functions-constants-and-exceptions">Functions, Constants, and Exceptions</h2>
 <h3 id="socket-creation">Socket creation</h3>
 <p>Instances of <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a> must be created using the
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket</code></a> method. The helper function
-<a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context</code></a> returns a new context with secure default
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket()</code></a> method. The helper function
+<a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context()</code></a> returns a new context with secure default
 settings.</p>
 <p>Client socket example with default context and IPv4/IPv6 dual stack:</p>
 <div class="highlight hl-code"><pre>
@@ -502,8 +502,7 @@ settings.</p>
 <p>Client socket example with custom context and IPv4:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">hostname</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">www.python.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> PROTOCOL_TLS_CLIENT requires valid cert chain and hostname
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> PROTOCOL_TLS_CLIENT requires valid cert chain and hostname</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ssl</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">SSLContext</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ssl</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">PROTOCOL_TLS_CLIENT</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load_verify_locations</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">path/to/cabundle.pem<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -532,7 +531,7 @@ and usually represent a higher security level than when calling the
 <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">SSLContext</code></a> constructor directly.</p>
 <p><em>cafile</em>, <em>capath</em>, <em>cadata</em> represent optional CA certificates to
 trust for certificate verification, as in
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_verify_locations"><code class="xref py method docutils literal">SSLContext.load_verify_locations</code></a>.  If all three are
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_verify_locations"><code class="xref py method docutils literal">SSLContext.load_verify_locations()</code></a>.  If all three are
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, this function can choose to trust the system’s default
 CA certificates instead.</p>
 <p>The settings are: <a class="reference internal" href="ssl.html#py:data:ssl.PROTOCOL_TLS_CLIENT"><code class="xref py data docutils literal">PROTOCOL_TLS_CLIENT</code></a> or
@@ -541,10 +540,10 @@ with high encryption cipher suites without RC4 and
 without unauthenticated cipher suites. Passing <a class="reference internal" href="ssl.html#py:data:ssl.Purpose.SERVER_AUTH"><code class="xref py data docutils literal">SERVER_AUTH</code></a>
 as <em>purpose</em> sets <a href="#" class="broken-link"><code class="xref py data docutils literal">verify_mode</code></a> to <a class="reference internal" href="ssl.html#py:data:ssl.CERT_REQUIRED"><code class="xref py data docutils literal">CERT_REQUIRED</code></a>
 and either loads CA certificates (when at least one of <em>cafile</em>, <em>capath</em> or
-<em>cadata</em> is given) or uses <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_default_certs"><code class="xref py method docutils literal">SSLContext.load_default_certs</code></a> to load
+<em>cadata</em> is given) or uses <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_default_certs"><code class="xref py method docutils literal">SSLContext.load_default_certs()</code></a> to load
 default CA certificates.</p>
 <p>When <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLContext.keylog_filename"><code class="xref py attribute docutils literal">keylog_filename</code></a> is supported and the environment
-variable :envvar:`SSLKEYLOGFILE` is set, <a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context</code></a>
+variable :envvar:`SSLKEYLOGFILE` is set, <a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context()</code></a>
 enables key logging.</p>
 <p>The default settings for this context include
 <a class="reference internal" href="ssl.html#py:data:ssl.VERIFY_X509_PARTIAL_CHAIN"><code class="xref py data docutils literal">VERIFY_X509_PARTIAL_CHAIN</code></a> and <a class="reference internal" href="ssl.html#py:data:ssl.VERIFY_X509_STRICT"><code class="xref py data docutils literal">VERIFY_X509_STRICT</code></a>.
@@ -729,10 +728,10 @@ failed.</p>
   <dt id="py:function:ssl.RAND_bytes"><code class="sig-name">RAND_bytes(num, /)</code></dt>
   <dd><p>Return <em>num</em> cryptographically strong pseudo-random bytes. Raises an
 <a class="reference internal" href="ssl.html#py:exception:ssl.SSLError"><code class="xref py class docutils literal">SSLError</code></a> if the PRNG has not been seeded with enough data or if the
-operation is not supported by the current RAND method. <a class="reference internal" href="ssl.html#py:function:ssl.RAND_status"><code class="xref py function docutils literal">RAND_status</code></a>
-can be used to check the status of the PRNG and <a class="reference internal" href="ssl.html#py:function:ssl.RAND_add"><code class="xref py function docutils literal">RAND_add</code></a> can be used
+operation is not supported by the current RAND method. <a class="reference internal" href="ssl.html#py:function:ssl.RAND_status"><code class="xref py function docutils literal">RAND_status()</code></a>
+can be used to check the status of the PRNG and <a class="reference internal" href="ssl.html#py:function:ssl.RAND_add"><code class="xref py function docutils literal">RAND_add()</code></a> can be used
 to seed the PRNG.</p>
-<p>For almost all applications <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom</code></a> is preferable.</p>
+<p>For almost all applications <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom()</code></a> is preferable.</p>
 <p>Read the Wikipedia article, <a href="https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator">Cryptographically secure pseudorandom number
 generator (CSPRNG)</a>,
 to get the requirements of a cryptographically strong generator.</p>
@@ -745,7 +744,7 @@ to get the requirements of a cryptographically strong generator.</p>
   <dt id="py:function:ssl.RAND_status"><code class="sig-name">RAND_status()</code></dt>
   <dd><p>Return <code>True</code> if the SSL pseudo-random number generator has been seeded
 with ‘enough’ randomness, and <code>False</code> otherwise.  You can use
-<a href="#" class="broken-link"><code class="xref py function docutils literal">ssl.RAND_egd</code></a> and <a class="reference internal" href="ssl.html#py:function:ssl.RAND_add"><code class="xref py function docutils literal">ssl.RAND_add</code></a> to increase the randomness of
+<a href="#" class="broken-link"><code class="xref py function docutils literal">ssl.RAND_egd()</code></a> and <a class="reference internal" href="ssl.html#py:function:ssl.RAND_add"><code class="xref py function docutils literal">ssl.RAND_add()</code></a> to increase the randomness of
 the pseudo-random number generator.</p>
 </dd>
 </dl>
@@ -795,7 +794,7 @@ PEM-encoded string.  If <code>ssl_version</code> is specified, uses that version
 the SSL protocol to attempt to connect to the server.  If <em>ca_certs</em> is
 specified, it should be a file containing a list of root certificates, the
 same format as used for the <em>cafile</em> parameter in
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_verify_locations"><code class="xref py method docutils literal">SSLContext.load_verify_locations</code></a>.  The call will attempt to validate the
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_verify_locations"><code class="xref py method docutils literal">SSLContext.load_verify_locations()</code></a>.  The call will attempt to validate the
 server certificate against that set of root certificates, and will fail
 if the validation attempt fails.  A timeout can be specified with the
 <code>timeout</code> parameter.</p>
@@ -830,7 +829,7 @@ bytes for that same certificate.</p>
   <dt id="py:function:ssl.get_default_verify_paths"><code class="sig-name">get_default_verify_paths()</code></dt>
   <dd><p>Returns a named tuple with paths to OpenSSL’s default cafile and capath.
 The paths are the same as used by
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_default_verify_paths"><code class="xref py method docutils literal">SSLContext.set_default_verify_paths</code></a>. The return value is a
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_default_verify_paths"><code class="xref py method docutils literal">SSLContext.set_default_verify_paths()</code></a>. The return value is a
 <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> <code>DefaultVerifyPaths</code>:</p>
 <ul>
 <li><p><a href="#" class="broken-link"><code class="xref py attribute docutils literal">cafile</code></a> - resolved path to cafile or <code>None</code> if the file doesn’t exist,</p>
@@ -925,7 +924,7 @@ perform TLS client cert authentication.  If the client chooses to send
 a certificate, it is verified.  Any verification error immediately aborts
 the TLS handshake.</p>
 <p>Use of this setting requires a valid set of CA certificates to
-be passed to <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_verify_locations"><code class="xref py method docutils literal">SSLContext.load_verify_locations</code></a>.</p>
+be passed to <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_verify_locations"><code class="xref py method docutils literal">SSLContext.load_verify_locations()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -943,7 +942,7 @@ enables <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLContext
 authentication.  A client certificate request is sent to the client and
 the client must provide a valid and trusted certificate.</p>
 <p>Use of this setting requires a valid set of CA certificates to
-be passed to <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_verify_locations"><code class="xref py method docutils literal">SSLContext.load_verify_locations</code></a>.</p>
+be passed to <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_verify_locations"><code class="xref py method docutils literal">SSLContext.load_verify_locations()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
@@ -1377,7 +1376,7 @@ Indication</em> extension (as defined in <span class="target" id="index-10"></sp
   <dd><p>Whether the OpenSSL library has built-in support for the <em>Next Protocol
 Negotiation</em> as described in the <a href="https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation">Application Layer Protocol
 Negotiation</a>.
-When true, you can use the <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_npn_protocols"><code class="xref py method docutils literal">SSLContext.set_npn_protocols</code></a> method to advertise
+When true, you can use the <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_npn_protocols"><code class="xref py method docutils literal">SSLContext.set_npn_protocols()</code></a> method to advertise
 which protocols you want to support.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -1451,7 +1450,7 @@ which protocols you want to support.</p>
 <dl class="py data">
   <dt id="py:data:ssl.CHANNEL_BINDING_TYPES"><code class="sig-name">CHANNEL_BINDING_TYPES</code></dt>
   <dd><p>List of supported TLS channel binding types.  Strings in this list
-can be used as arguments to <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_channel_binding"><code class="xref py method docutils literal">SSLSocket.get_channel_binding</code></a>.</p>
+can be used as arguments to <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_channel_binding"><code class="xref py method docutils literal">SSLSocket.get_channel_binding()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -1500,7 +1499,7 @@ OpenSSL library:</p>
   <dd><p>Alert Descriptions from <span class="target" id="index-11"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5246.html"><strong>RFC 5246</strong></a> and others. The <a href="https://www.iana.org/assignments/tls-parameters/tls-parameters.xml#tls-parameters-6">IANA TLS Alert Registry</a>
 contains this list and references to the RFCs where their meaning is defined.</p>
 <p>Used as the return value of the callback function in
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_servername_callback"><code class="xref py method docutils literal">SSLContext.set_servername_callback</code></a>.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_servername_callback"><code class="xref py method docutils literal">SSLContext.set_servername_callback()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -1516,8 +1515,8 @@ contains this list and references to the RFCs where their meaning is defined.</p
 </dl>
 <dl class="py data">
   <dt id="py:data:ssl.Purpose.SERVER_AUTH"><code class="sig-name">Purpose.SERVER_AUTH</code></dt>
-  <dd><p>Option for <a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context</code></a> and
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_default_certs"><code class="xref py method docutils literal">SSLContext.load_default_certs</code></a>.  This value indicates that the
+  <dd><p>Option for <a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context()</code></a> and
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_default_certs"><code class="xref py method docutils literal">SSLContext.load_default_certs()</code></a>.  This value indicates that the
 context may be used to authenticate web servers (therefore, it will
 be used to create client-side sockets).</p>
 <div class="versionadded">
@@ -1527,8 +1526,8 @@ be used to create client-side sockets).</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:ssl.Purpose.CLIENT_AUTH"><code class="sig-name">Purpose.CLIENT_AUTH</code></dt>
-  <dd><p>Option for <a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context</code></a> and
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_default_certs"><code class="xref py method docutils literal">SSLContext.load_default_certs</code></a>.  This value indicates that the
+  <dd><p>Option for <a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context()</code></a> and
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_default_certs"><code class="xref py method docutils literal">SSLContext.load_default_certs()</code></a>.  This value indicates that the
 context may be used to authenticate web clients (therefore, it will
 be used to create server-side sockets).</p>
 <div class="versionadded">
@@ -1595,39 +1594,39 @@ TLS/SSL versions.</p>
   <dt id="py:class:ssl.SSLSocket"><em class="property">class</em> <code class="sig-name">SSLSocket(socket.socket)</code></dt>
   <dd><p>SSL sockets provide the following methods of <a href="socket.html#socket-objects">Socket Objects</a>:</p>
 <ul>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.accept"><code class="xref py method docutils literal">accept</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.accept"><code class="xref py method docutils literal">accept()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.bind"><code class="xref py method docutils literal">bind</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.bind"><code class="xref py method docutils literal">bind()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.close"><code class="xref py method docutils literal">close</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.close"><code class="xref py method docutils literal">close()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.connect"><code class="xref py method docutils literal">connect</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.connect"><code class="xref py method docutils literal">connect()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.detach"><code class="xref py method docutils literal">detach</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.detach"><code class="xref py method docutils literal">detach()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.fileno"><code class="xref py method docutils literal">fileno</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.fileno"><code class="xref py method docutils literal">fileno()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.getpeername"><code class="xref py method docutils literal">getpeername</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.getsockname"><code class="xref py method docutils literal">getsockname</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.getpeername"><code class="xref py method docutils literal">getpeername()</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.getsockname"><code class="xref py method docutils literal">getsockname()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.getsockopt"><code class="xref py method docutils literal">getsockopt</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.setsockopt"><code class="xref py method docutils literal">setsockopt</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.getsockopt"><code class="xref py method docutils literal">getsockopt()</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.setsockopt"><code class="xref py method docutils literal">setsockopt()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.gettimeout"><code class="xref py method docutils literal">gettimeout</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.settimeout"><code class="xref py method docutils literal">settimeout</code></a>,
-<a class="reference internal" href="socket.html#py:method:socket.socket.setblocking"><code class="xref py method docutils literal">setblocking</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.gettimeout"><code class="xref py method docutils literal">gettimeout()</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.settimeout"><code class="xref py method docutils literal">settimeout()</code></a>,
+<a class="reference internal" href="socket.html#py:method:socket.socket.setblocking"><code class="xref py method docutils literal">setblocking()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.listen"><code class="xref py method docutils literal">listen</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.listen"><code class="xref py method docutils literal">listen()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">makefile</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">makefile()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.recv_into"><code class="xref py method docutils literal">recv_into</code></a>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv()</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.recv_into"><code class="xref py method docutils literal">recv_into()</code></a>
 (but passing a non-zero <code>flags</code> argument is not allowed)</p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.sendall"><code class="xref py method docutils literal">sendall</code></a> (with
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send()</code></a>, <a class="reference internal" href="socket.html#py:method:socket.socket.sendall"><code class="xref py method docutils literal">sendall()</code></a> (with
 the same limitation)</p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.sendfile"><code class="xref py method docutils literal">sendfile</code></a> (but <a href="#" class="broken-link"><code class="xref py module docutils literal">os.sendfile</code></a> will be used
-for plain-text sockets only, else <a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send</code></a> will be used)</p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.sendfile"><code class="xref py method docutils literal">sendfile()</code></a> (but <a href="#" class="broken-link"><code class="xref py module docutils literal">os.sendfile</code></a> will be used
+for plain-text sockets only, else <a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send()</code></a> will be used)</p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.shutdown"><code class="xref py method docutils literal">shutdown</code></a></p>
+<li><p><a class="reference internal" href="socket.html#py:method:socket.socket.shutdown"><code class="xref py method docutils literal">shutdown()</code></a></p>
 </li>
 </ul>
 <p>However, since the SSL (and TLS) protocol has its own framing atop
@@ -1635,26 +1634,26 @@ of TCP, the SSL sockets abstraction can, in certain respects, diverge from
 the specification of normal, OS-level sockets.  See especially the
 <a href="ssl.html#ssl-nonblocking">notes on non-blocking sockets</a>.</p>
 <p>Instances of <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a> must be created using the
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket</code></a> method.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket()</code></a> method.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">sendfile</code></a> method was added.</p>
+<p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">sendfile()</code></a> method was added.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">shutdown</code></a> does not reset the socket timeout each time bytes
+<p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">shutdown()</code></a> does not reset the socket timeout each time bytes
 are received or sent. The socket timeout is now the maximum total duration
 of the shutdown.</p>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.6:</span></p>
 <p>It is deprecated to create a <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a> instance directly, use
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket</code></a> to wrap a socket.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket()</code></a> to wrap a socket.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p><a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a> instances must to created with
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">wrap_socket</code></a>. In earlier versions, it was possible
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">wrap_socket()</code></a>. In earlier versions, it was possible
 to create instances directly. This was never documented or officially
 supported.</p>
 </div>
@@ -1674,7 +1673,7 @@ a <code>bytes</code> instance. If <em>buffer</em> is specified, then read into t
 instead, and return the number of bytes read.</p>
 <p>Raise <a class="reference internal" href="ssl.html#py:exception:ssl.SSLWantReadError"><code class="xref py exception docutils literal">SSLWantReadError</code></a> or <a class="reference internal" href="ssl.html#py:exception:ssl.SSLWantWriteError"><code class="xref py exception docutils literal">SSLWantWriteError</code></a> if the socket is
 <a href="ssl.html#ssl-nonblocking">non-blocking</a> and the read would block.</p>
-<p>As at any time a re-negotiation is possible, a call to <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read</code></a> can also
+<p>As at any time a re-negotiation is possible, a call to <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read()</code></a> can also
 cause write operations.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -1684,7 +1683,7 @@ bytes.</p>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.6:</span></p>
-<p>Use <a href="#" class="broken-link"><code class="xref py method docutils literal">recv</code></a> instead of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read</code></a>.</p>
+<p>Use <a href="#" class="broken-link"><code class="xref py method docutils literal">recv()</code></a> instead of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -1694,7 +1693,7 @@ bytes.</p>
 <em>data</em> argument must be an object supporting the buffer interface.</p>
 <p>Raise <a class="reference internal" href="ssl.html#py:exception:ssl.SSLWantReadError"><code class="xref py exception docutils literal">SSLWantReadError</code></a> or <a class="reference internal" href="ssl.html#py:exception:ssl.SSLWantWriteError"><code class="xref py exception docutils literal">SSLWantWriteError</code></a> if the socket is
 <a href="ssl.html#ssl-nonblocking">non-blocking</a> and the write would block.</p>
-<p>As at any time a re-negotiation is possible, a call to <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.write"><code class="xref py method docutils literal">write</code></a> can
+<p>As at any time a re-negotiation is possible, a call to <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.write"><code class="xref py method docutils literal">write()</code></a> can
 also cause read operations.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -1703,29 +1702,29 @@ The socket timeout is now the maximum total duration to write <em>data</em>.</p>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.6:</span></p>
-<p>Use <a href="#" class="broken-link"><code class="xref py method docutils literal">send</code></a> instead of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.write"><code class="xref py method docutils literal">write</code></a>.</p>
+<p>Use <a href="#" class="broken-link"><code class="xref py method docutils literal">send()</code></a> instead of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.write"><code class="xref py method docutils literal">write()</code></a>.</p>
 </div>
 </dd>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read</code></a> and <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.write"><code class="xref py method docutils literal">write</code></a> methods are the
+<p>The <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read()</code></a> and <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.write"><code class="xref py method docutils literal">write()</code></a> methods are the
 low-level methods that read and write unencrypted, application-level data
 and decrypt/encrypt it to encrypted, wire-level data. These methods
 require an active SSL connection, i.e. the handshake was completed and
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.unwrap"><code class="xref py method docutils literal">SSLSocket.unwrap</code></a> was not called.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.unwrap"><code class="xref py method docutils literal">SSLSocket.unwrap()</code></a> was not called.</p>
 <p>Normally you should use the socket API methods like
-<a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv</code></a> and <a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send</code></a> instead of these
+<a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv()</code></a> and <a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send()</code></a> instead of these
 methods.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:ssl.SSLSocket.do_handshake"><code class="sig-name">SSLSocket.do_handshake(block=False)</code></dt>
   <dd><p>Perform the SSL setup handshake.</p>
-<p>If <em>block</em> is true and the timeout obtained by <a class="reference internal" href="socket.html#py:method:socket.socket.gettimeout"><code class="xref py method docutils literal">gettimeout</code></a>
+<p>If <em>block</em> is true and the timeout obtained by <a class="reference internal" href="socket.html#py:method:socket.socket.gettimeout"><code class="xref py method docutils literal">gettimeout()</code></a>
 is zero, the socket is set in blocking mode until the handshake is performed.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>The handshake method also performs <code class="xref py function docutils literal">match_hostname</code> when the
+<p>The handshake method also performs <code class="xref py function docutils literal">match_hostname()</code> when the
 <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLContext.check_hostname"><code class="xref py attribute docutils literal">check_hostname</code></a> attribute of the socket’s
 <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLSocket.context"><code class="xref py attribute docutils literal">context</code></a> is true.</p>
 </div>
@@ -1737,7 +1736,7 @@ The socket timeout is now the maximum total duration of the handshake.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p>Hostname or IP address is matched by OpenSSL during handshake. The
-function <code class="xref py function docutils literal">match_hostname</code> is no longer used. In case OpenSSL
+function <code class="xref py function docutils literal">match_hostname()</code> is no longer used. In case OpenSSL
 refuses a hostname or IP address, the handshake is aborted early and
 a TLS alert message is sent to the peer.</p>
 </div>
@@ -1789,7 +1788,7 @@ socket’s role:</p>
 regardless of whether validation was required;</p>
 </li>
 <li><p>for a server SSL socket, the client will only provide a certificate
-when requested by the server; therefore <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">getpeercert</code></a> will return
+when requested by the server; therefore <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">getpeercert()</code></a> will return
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if you used <a class="reference internal" href="ssl.html#py:data:ssl.CERT_NONE"><code class="xref py data docutils literal">CERT_NONE</code></a> (rather than
 <a class="reference internal" href="ssl.html#py:data:ssl.CERT_OPTIONAL"><code class="xref py data docutils literal">CERT_OPTIONAL</code></a> or <a class="reference internal" href="ssl.html#py:data:ssl.CERT_REQUIRED"><code class="xref py data docutils literal">CERT_REQUIRED</code></a>).</p>
 </li>
@@ -1817,7 +1816,7 @@ such as <code>crlDistributionPoints</code>, <code>caIssuers</code> and <code>OCS
   <dd><p>Returns verified certificate chain provided by the other
 end of the SSL channel as a list of DER-encoded bytes.
 If certificate verification was disabled method acts the same as
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_unverified_chain"><code class="xref py method docutils literal">get_unverified_chain</code></a>.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_unverified_chain"><code class="xref py method docutils literal">get_unverified_chain()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -1844,7 +1843,7 @@ bits being used.  If no connection has been established, returns <code>None</cod
   <dd><p>Return the list of ciphers available in both the client and server.  Each
 entry of the returned list is a three-value tuple containing the name of the
 cipher, the version of the SSL protocol that defines its use, and the number
-of secret bits the cipher uses.  <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.shared_ciphers"><code class="xref py method docutils literal">shared_ciphers</code></a> returns
+of secret bits the cipher uses.  <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.shared_ciphers"><code class="xref py method docutils literal">shared_ciphers()</code></a> returns
 <code>None</code> if no connection has been established or the socket is a client
 socket.</p>
 <div class="versionadded">
@@ -1880,7 +1879,7 @@ raised if an unsupported channel binding type is requested.</p>
 <dl class="py method">
   <dt id="py:method:ssl.SSLSocket.selected_alpn_protocol"><code class="sig-name">SSLSocket.selected_alpn_protocol()</code></dt>
   <dd><p>Return the protocol that was selected during the TLS handshake.  If
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_alpn_protocols"><code class="xref py method docutils literal">SSLContext.set_alpn_protocols</code></a> was not called, if the other party does
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_alpn_protocols"><code class="xref py method docutils literal">SSLContext.set_alpn_protocols()</code></a> was not called, if the other party does
 not support ALPN, if this socket does not support any of the client’s
 proposed protocols, or if the handshake has not happened yet, <code>None</code> is
 returned.</p>
@@ -1892,7 +1891,7 @@ returned.</p>
 <dl class="py method">
   <dt id="py:method:ssl.SSLSocket.selected_npn_protocol"><code class="sig-name">SSLSocket.selected_npn_protocol()</code></dt>
   <dd><p>Return the higher-level protocol that was selected during the TLS/SSL
-handshake. If <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_npn_protocols"><code class="xref py method docutils literal">SSLContext.set_npn_protocols</code></a> was not called, or
+handshake. If <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_npn_protocols"><code class="xref py method docutils literal">SSLContext.set_npn_protocols()</code></a> was not called, or
 if the other party does not support NPN, or if the handshake has not yet
 happened, this will return <code>None</code>.</p>
 <div class="versionadded">
@@ -1990,7 +1989,7 @@ A-label form (<code>"xn--pythn-mua.org"</code>), rather than the U-label form
   <dd><p>The <a class="reference internal" href="ssl.html#py:class:ssl.SSLSession"><code class="xref py class docutils literal">SSLSession</code></a> for this SSL connection. The session is available
 for client and server side sockets after the TLS handshake has been
 performed. For client sockets the session can be set before
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">do_handshake</code></a> has been called to reuse a session.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">do_handshake()</code></a> has been called to reuse a session.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
 </div>
@@ -2145,7 +2144,7 @@ to which versions in a server (along the top):</p>
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context</code></a> lets the <a class="reference internal" href="ssl.html#py:module:ssl" title="ssl: TLS/SSL wrapper for socket objects"><code class="xref py module docutils literal">ssl</code></a> module choose
+<p><a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context()</code></a> lets the <a class="reference internal" href="ssl.html#py:module:ssl" title="ssl: TLS/SSL wrapper for socket objects"><code class="xref py module docutils literal">ssl</code></a> module choose
 security settings for a given purpose.</p>
 </div>
 <div class="versionchanged">
@@ -2237,7 +2236,7 @@ match with the certificate.</p>
   <dd><p>Load a set of default “certification authority” (CA) certificates from
 default locations. On Windows it loads CA certs from the <code>CA</code> and
 <code>ROOT</code> system stores. On all systems it calls
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_default_verify_paths"><code class="xref py method docutils literal">SSLContext.set_default_verify_paths</code></a>. In the future the method may
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_default_verify_paths"><code class="xref py method docutils literal">SSLContext.set_default_verify_paths()</code></a>. In the future the method may
 load CA certificates from other locations, too.</p>
 <p>The <em>purpose</em> flag specifies what kind of CA certificates are loaded. The
 default settings <a class="reference internal" href="ssl.html#py:data:ssl.Purpose.SERVER_AUTH"><code class="xref py data docutils literal">Purpose.SERVER_AUTH</code></a> loads certificates, that are
@@ -2278,7 +2277,7 @@ certificates are ignored but at least one certificate must be present.</p>
   <dt id="py:method:ssl.SSLContext.get_ca_certs"><code class="sig-name">SSLContext.get_ca_certs(binary_form=False)</code></dt>
   <dd><p>Get a list of loaded “certification authority” (CA) certificates. If the
 <code>binary_form</code> parameter is <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> each list
-entry is a dict like the output of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">SSLSocket.getpeercert</code></a>. Otherwise
+entry is a dict like the output of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">SSLSocket.getpeercert()</code></a>. Otherwise
 the method returns a list of DER-encoded certificates. The returned list
 does not contain certificates from <em>capath</em> unless a certificate was
 requested and loaded by a SSL connection.</p>
@@ -2295,7 +2294,7 @@ been used at least once.</p>
 <dl class="py method">
   <dt id="py:method:ssl.SSLContext.get_ciphers"><code class="sig-name">SSLContext.get_ciphers()</code></dt>
   <dd><p>Get a list of enabled ciphers. The list is in order of cipher priority.
-See <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_ciphers"><code class="xref py method docutils literal">SSLContext.set_ciphers</code></a>.</p>
+See <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_ciphers"><code class="xref py method docutils literal">SSLContext.set_ciphers()</code></a>.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ctx</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ssl</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">SSLContext</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ssl</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">PROTOCOL_SSLv23</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -2349,10 +2348,10 @@ configuration forbids use of all the specified ciphers), an
 <a class="reference internal" href="ssl.html#py:exception:ssl.SSLError"><code class="xref py class docutils literal">SSLError</code></a> will be raised.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>when connected, the <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.cipher"><code class="xref py method docutils literal">SSLSocket.cipher</code></a> method of SSL sockets will
+<p>when connected, the <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.cipher"><code class="xref py method docutils literal">SSLSocket.cipher()</code></a> method of SSL sockets will
 give the currently selected cipher.</p>
 <p>TLS 1.3 cipher suites cannot be disabled with
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_ciphers"><code class="xref py method docutils literal">set_ciphers</code></a>.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_ciphers"><code class="xref py method docutils literal">set_ciphers()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -2362,7 +2361,7 @@ give the currently selected cipher.</p>
 handshake. It should be a list of ASCII strings, like <code>['http/1.1',
 'spdy/2']</code>, ordered by preference. The selection of a protocol will happen
 during the handshake, and will play out according to <span class="target" id="index-14"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7301.html"><strong>RFC 7301</strong></a>. After a
-successful handshake, the <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_alpn_protocol"><code class="xref py method docutils literal">SSLSocket.selected_alpn_protocol</code></a> method will
+successful handshake, the <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_alpn_protocol"><code class="xref py method docutils literal">SSLSocket.selected_alpn_protocol()</code></a> method will
 return the agreed-upon protocol.</p>
 <p>This method will raise <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> if <a class="reference internal" href="ssl.html#py:data:ssl.HAS_ALPN"><code class="xref py data docutils literal">HAS_ALPN</code></a> is
 <code>False</code>.</p>
@@ -2377,7 +2376,7 @@ return the agreed-upon protocol.</p>
 handshake. It should be a list of strings, like <code>['http/1.1', 'spdy/2']</code>,
 ordered by preference. The selection of a protocol will happen during the
 handshake, and will play out according to the <a href="https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation">Application Layer Protocol Negotiation</a>. After a
-successful handshake, the <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_npn_protocol"><code class="xref py method docutils literal">SSLSocket.selected_npn_protocol</code></a> method will
+successful handshake, the <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_npn_protocol"><code class="xref py method docutils literal">SSLSocket.selected_npn_protocol()</code></a> method will
 return the agreed-upon protocol.</p>
 <p>This method will raise <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> if <a class="reference internal" href="ssl.html#py:data:ssl.HAS_NPN"><code class="xref py data docutils literal">HAS_NPN</code></a> is
 <code>False</code>.</p>
@@ -2412,10 +2411,10 @@ name is an IDN A-label (<code>"xn--pythn-mua.org"</code>).</p>
 name.</p>
 <p>Due to the early negotiation phase of the TLS connection, only limited
 methods and attributes are usable like
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_alpn_protocol"><code class="xref py method docutils literal">SSLSocket.selected_alpn_protocol</code></a> and <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLSocket.context"><code class="xref py attribute docutils literal">SSLSocket.context</code></a>.
-The <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">SSLSocket.getpeercert</code></a>, <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_verified_chain"><code class="xref py method docutils literal">SSLSocket.get_verified_chain</code></a>,
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_unverified_chain"><code class="xref py method docutils literal">SSLSocket.get_unverified_chain</code></a> <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.cipher"><code class="xref py method docutils literal">SSLSocket.cipher</code></a>
-and <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">SSLSocket.compression</code></a> methods require that
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_alpn_protocol"><code class="xref py method docutils literal">SSLSocket.selected_alpn_protocol()</code></a> and <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLSocket.context"><code class="xref py attribute docutils literal">SSLSocket.context</code></a>.
+The <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">SSLSocket.getpeercert()</code></a>, <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_verified_chain"><code class="xref py method docutils literal">SSLSocket.get_verified_chain()</code></a>,
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_unverified_chain"><code class="xref py method docutils literal">SSLSocket.get_unverified_chain()</code></a> <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.cipher"><code class="xref py method docutils literal">SSLSocket.cipher()</code></a>
+and <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">SSLSocket.compression()</code></a> methods require that
 the TLS connection has progressed beyond the TLS Client Hello and therefore
 will not return meaningful values nor can they be called safely.</p>
 <p>The <em>sni_callback</em> function must return <code>None</code> to allow the
@@ -2496,31 +2495,31 @@ socket types are unsupported.</p>
 server-side or client-side behavior is desired from this socket.</p>
 <p>For client-side sockets, the context construction is lazy; if the
 underlying socket isn’t connected yet, the context construction will be
-performed after <a href="#" class="broken-link"><code class="xref py method docutils literal">connect</code></a> is called on the socket.  For
+performed after <a href="#" class="broken-link"><code class="xref py method docutils literal">connect()</code></a> is called on the socket.  For
 server-side sockets, if the socket has no remote peer, it is assumed
 to be a listening socket, and the server-side SSL wrapping is
 automatically performed on client connections accepted via the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">accept</code></a> method. The method may raise <a class="reference internal" href="ssl.html#py:exception:ssl.SSLError"><code class="xref py exception docutils literal">SSLError</code></a>.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">accept()</code></a> method. The method may raise <a class="reference internal" href="ssl.html#py:exception:ssl.SSLError"><code class="xref py exception docutils literal">SSLError</code></a>.</p>
 <p>On client connections, the optional parameter <em>server_hostname</em> specifies
 the hostname of the service which we are connecting to.  This allows a
 single server to host multiple SSL-based services with distinct certificates,
 quite similarly to HTTP virtual hosts. Specifying <em>server_hostname</em> will
 raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>server_side</em> is true.</p>
 <p>The parameter <code>do_handshake_on_connect</code> specifies whether to do the SSL
-handshake automatically after doing a <a href="#" class="broken-link"><code class="xref py method docutils literal">socket.connect</code></a>, or whether the
+handshake automatically after doing a <a href="#" class="broken-link"><code class="xref py method docutils literal">socket.connect()</code></a>, or whether the
 application program will call it explicitly, by invoking the
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">SSLSocket.do_handshake</code></a> method.  Calling
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">SSLSocket.do_handshake</code></a> explicitly gives the program control over the
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">SSLSocket.do_handshake()</code></a> method.  Calling
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">SSLSocket.do_handshake()</code></a> explicitly gives the program control over the
 blocking behavior of the socket I/O involved in the handshake.</p>
 <p>The parameter <code>suppress_ragged_eofs</code> specifies how the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">SSLSocket.recv</code></a> method should signal unexpected EOF from the other end
+<a href="#" class="broken-link"><code class="xref py method docutils literal">SSLSocket.recv()</code></a> method should signal unexpected EOF from the other end
 of the connection.  If specified as <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> (the default), it returns a
 normal EOF (an empty bytes object) in response to unexpected EOF errors
 raised from the underlying socket; if <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>, it will raise the
 exceptions back to the caller.</p>
 <p><em>session</em>, see <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLSocket.session"><code class="xref py attribute docutils literal">session</code></a>.</p>
 <p>To wrap an <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a> in another <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a>, use
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_bio"><code class="xref py method docutils literal">SSLContext.wrap_bio</code></a>.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_bio"><code class="xref py method docutils literal">SSLContext.wrap_bio()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>Always allow a server_hostname to be passed, even if OpenSSL does not
@@ -2539,7 +2538,7 @@ instead of hard-coded <a class="reference internal" href="ssl.html#py:class:ssl.
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:ssl.SSLContext.sslsocket_class"><code class="sig-name">SSLContext.sslsocket_class</code></dt>
-  <dd><p>The return type of <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket</code></a>, defaults to
+  <dd><p>The return type of <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket()</code></a>, defaults to
 <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a>. The attribute can be assigned to on instances of
 <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">SSLContext</code></a> in order to return a custom subclass of
 <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a>.</p>
@@ -2555,7 +2554,7 @@ instead of hard-coded <a class="reference internal" href="ssl.html#py:class:ssl.
 routines will read input data from the incoming BIO and write data to the
 outgoing BIO.</p>
 <p>The <em>server_side</em>, <em>server_hostname</em> and <em>session</em> parameters have the
-same meaning as in <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket</code></a>.</p>
+same meaning as in <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p><em>session</em> argument was added.</p>
@@ -2569,7 +2568,7 @@ instead of hard-coded <a class="reference internal" href="ssl.html#py:class:ssl.
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:ssl.SSLContext.sslobject_class"><code class="sig-name">SSLContext.sslobject_class</code></dt>
-  <dd><p>The return type of <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_bio"><code class="xref py method docutils literal">SSLContext.wrap_bio</code></a>, defaults to
+  <dd><p>The return type of <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_bio"><code class="xref py method docutils literal">SSLContext.wrap_bio()</code></a>, defaults to
 <a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a>. The attribute can be overridden on instance of class
 in order to return a custom subclass of <a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a>.</p>
 <div class="versionadded">
@@ -2592,10 +2591,10 @@ in the session cache since the context was created:</p>
 <dl class="py attribute">
   <dt id="py:attribute:ssl.SSLContext.check_hostname"><code class="sig-name">SSLContext.check_hostname</code></dt>
   <dd><p>Whether to match the peer cert’s hostname in
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">SSLSocket.do_handshake</code></a>. The context’s
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">SSLSocket.do_handshake()</code></a>. The context’s
 <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLContext.verify_mode"><code class="xref py attribute docutils literal">verify_mode</code></a> must be set to <a class="reference internal" href="ssl.html#py:data:ssl.CERT_OPTIONAL"><code class="xref py data docutils literal">CERT_OPTIONAL</code></a> or
 <a class="reference internal" href="ssl.html#py:data:ssl.CERT_REQUIRED"><code class="xref py data docutils literal">CERT_REQUIRED</code></a>, and you must pass <em>server_hostname</em> to
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">wrap_socket</code></a> in order to match the hostname.  Enabling
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">wrap_socket()</code></a> in order to match the hostname.  Enabling
 hostname checking automatically sets <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLContext.verify_mode"><code class="xref py attribute docutils literal">verify_mode</code></a> from
 <a class="reference internal" href="ssl.html#py:data:ssl.CERT_NONE"><code class="xref py data docutils literal">CERT_NONE</code></a> to <a class="reference internal" href="ssl.html#py:data:ssl.CERT_REQUIRED"><code class="xref py data docutils literal">CERT_REQUIRED</code></a>.  It cannot be set back to
 <a class="reference internal" href="ssl.html#py:data:ssl.CERT_NONE"><code class="xref py data docutils literal">CERT_NONE</code></a> as long as hostname checking is enabled. The
@@ -2708,7 +2707,7 @@ it supports post-handshake authentication.</p>
 <p>When enabled on server-side sockets, <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLContext.verify_mode"><code class="xref py attribute docutils literal">SSLContext.verify_mode</code></a> must
 be set to <a class="reference internal" href="ssl.html#py:data:ssl.CERT_OPTIONAL"><code class="xref py data docutils literal">CERT_OPTIONAL</code></a> or <a class="reference internal" href="ssl.html#py:data:ssl.CERT_REQUIRED"><code class="xref py data docutils literal">CERT_REQUIRED</code></a>, too. The
 actual client cert exchange is delayed until
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.verify_client_post_handshake"><code class="xref py method docutils literal">SSLSocket.verify_client_post_handshake</code></a> is called and some I/O is
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.verify_client_post_handshake"><code class="xref py method docutils literal">SSLSocket.verify_client_post_handshake()</code></a> is called and some I/O is
 performed.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -2812,13 +2811,11 @@ length PSK to reject the connection.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">maximum_version</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ssl</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">TLSVersion</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">TLSv1_2</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_ciphers</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">PSK<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> A simple lambda:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> A simple lambda:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">psk</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">bytes</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fromhex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c0ffee<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_psk_client_callback</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-storage hl-type hl-function hl-inline hl-python"><span class="hl-keyword hl-declaration hl-function hl-inline hl-python">lambda</span></span></span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-meta hl-function hl-inline hl-parameters hl-python"> <span class="hl-variable hl-parameter hl-python">hint</span><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span><span class="hl-meta hl-function hl-inline hl-body hl-python"> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">psk</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> A table using the hint from the server:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> A table using the hint from the server:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">psk_table</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ServerId_1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">bytes</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fromhex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c0ffee<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python">              </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ServerId_2<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">bytes</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fromhex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">facade<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-value hl-python"></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
@@ -2856,13 +2853,11 @@ UTF-8 encoded.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">maximum_version</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ssl</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">TLSVersion</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">TLSv1_2</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_ciphers</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">PSK<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> A simple lambda:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> A simple lambda:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">psk</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">bytes</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fromhex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c0ffee<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_psk_server_callback</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-storage hl-type hl-function hl-inline hl-python"><span class="hl-keyword hl-declaration hl-function hl-inline hl-python">lambda</span></span></span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-meta hl-function hl-inline hl-parameters hl-python"> <span class="hl-variable hl-parameter hl-python">identity</span><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span><span class="hl-meta hl-function hl-inline hl-body hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">psk</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> A table using the identity of the client:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> A table using the identity of the client:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">psk_table</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ClientId_1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">bytes</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fromhex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c0ffee<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python">              </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ClientId_2<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">bytes</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fromhex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">facade<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-value hl-python"></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
@@ -2941,11 +2936,11 @@ certificate, you need to provide a “CA certs” file, filled with the certific
 chains for each issuer you are willing to trust.  Again, this file just contains
 these chains concatenated together.  For validation, Python will use the first
 chain it finds in the file which matches.  The platform’s certificates file can
-be used by calling <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_default_certs"><code class="xref py method docutils literal">SSLContext.load_default_certs</code></a>, this is done
-automatically with <a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context</code></a>.</p>
+be used by calling <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_default_certs"><code class="xref py method docutils literal">SSLContext.load_default_certs()</code></a>, this is done
+automatically with <a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context()</code></a>.</p>
 <h3 id="combined-key-and-certificate">Combined key and certificate</h3>
 <p>Often the private key is stored in the same file as the certificate; in this
-case, only the <code>certfile</code> parameter to <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_cert_chain"><code class="xref py method docutils literal">SSLContext.load_cert_chain</code></a>
+case, only the <code>certfile</code> parameter to <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_cert_chain"><code class="xref py method docutils literal">SSLContext.load_cert_chain()</code></a>
 needs to be passed.  If the private key is stored
 with the certificate, it should come before the first certificate in
 the certificate chain:</p>
@@ -3098,7 +3093,7 @@ proceed to talk with the server:</p>
 <p>For server operation, typically you’ll need to have a server certificate, and
 private key, each in a file.  You’ll first create a context holding the key
 and the certificate, so that clients can check your authenticity.  Then
-you’ll open a socket, bind it to a port, call <a href="#" class="broken-link"><code class="xref py method docutils literal">listen</code></a> on it, and start
+you’ll open a socket, bind it to a port, call <a href="#" class="broken-link"><code class="xref py method docutils literal">listen()</code></a> on it, and start
 waiting for clients to connect:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ssl</span></span></span></span>
@@ -3109,8 +3104,8 @@ waiting for clients to connect:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bindsocket</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bindsocket</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">bind</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">myaddr.example.com<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10023</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bindsocket</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">listen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>When a client connects, you’ll call <a href="#" class="broken-link"><code class="xref py method docutils literal">accept</code></a> on the socket to get the
-new socket from the other end, and use the context’s <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket</code></a>
+<p>When a client connects, you’ll call <a href="#" class="broken-link"><code class="xref py method docutils literal">accept()</code></a> on the socket to get the
+new socket from the other end, and use the context’s <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_socket"><code class="xref py method docutils literal">SSLContext.wrap_socket()</code></a>
 method to create a server-side SSL socket for the connection:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
@@ -3126,14 +3121,11 @@ are finished with the client (or the client is finished with you):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">deal_with_client</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">connstream</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">connstream</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">recv</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1024</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> empty data means the client is finished with us
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> empty data means the client is finished with us</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">do_something</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">connstream</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> we&#39;ll assume do_something returns False
-</span></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> when we&#39;re finished with client
-</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> we&#39;ll assume do_something returns False</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> when we&#39;re finished with client</span></span>
 <span class="hl-source hl-python">            <span class="hl-keyword hl-control hl-flow hl-break hl-python">break</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">connstream</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">recv</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1024</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> finished with client</span></span></pre></div>
@@ -3157,29 +3149,29 @@ socket first, and attempts to <em>read</em> from the SSL socket may require
 a prior <em>write</em> to the underlying socket.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>In earlier Python versions, the <code class="xref py method docutils literal">SSLSocket.send</code> method
+<p>In earlier Python versions, the <code class="xref py method docutils literal">SSLSocket.send()</code> method
 returned zero instead of raising <a class="reference internal" href="ssl.html#py:exception:ssl.SSLWantWriteError"><code class="xref py exception docutils literal">SSLWantWriteError</code></a> or
 <a class="reference internal" href="ssl.html#py:exception:ssl.SSLWantReadError"><code class="xref py exception docutils literal">SSLWantReadError</code></a>.</p>
 </div>
 </li>
-<li><p>Calling <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select</code></a> tells you that the OS-level socket can be
+<li><p>Calling <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select()</code></a> tells you that the OS-level socket can be
 read from (or written to), but it does not imply that there is sufficient
 data at the upper SSL layer.  For example, only part of an SSL frame might
-have arrived.  Therefore, you must be ready to handle <a href="#" class="broken-link"><code class="xref py method docutils literal">SSLSocket.recv</code></a>
-and <a href="#" class="broken-link"><code class="xref py method docutils literal">SSLSocket.send</code></a> failures, and retry after another call to
-<a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select</code></a>.</p>
+have arrived.  Therefore, you must be ready to handle <a href="#" class="broken-link"><code class="xref py method docutils literal">SSLSocket.recv()</code></a>
+and <a href="#" class="broken-link"><code class="xref py method docutils literal">SSLSocket.send()</code></a> failures, and retry after another call to
+<a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select()</code></a>.</p>
 </li>
 <li><p>Conversely, since the SSL layer has its own framing, a SSL socket may
-still have data available for reading without <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select</code></a>
+still have data available for reading without <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select()</code></a>
 being aware of it.  Therefore, you should first call
-<a href="#" class="broken-link"><code class="xref py method docutils literal">SSLSocket.recv</code></a> to drain any potentially available data, and then
-only block on a <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select</code></a> call if still necessary.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">SSLSocket.recv()</code></a> to drain any potentially available data, and then
+only block on a <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select()</code></a> call if still necessary.</p>
 <p>(of course, similar provisions apply when using other primitives such as
-<a class="reference internal" href="select.html#py:function:select.poll"><code class="xref py function docutils literal">poll</code></a>, or those in the <a class="reference internal" href="selectors.html#py:module:selectors" title="selectors: High-level I/O multiplexing."><code class="xref py module docutils literal">selectors</code></a> module)</p>
+<a class="reference internal" href="select.html#py:function:select.poll"><code class="xref py function docutils literal">poll()</code></a>, or those in the <a class="reference internal" href="selectors.html#py:module:selectors" title="selectors: High-level I/O multiplexing."><code class="xref py module docutils literal">selectors</code></a> module)</p>
 </li>
 <li><p>The SSL handshake itself will be non-blocking: the
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">SSLSocket.do_handshake</code></a> method has to be retried until it returns
-successfully.  Here is a synopsis using <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select</code></a> to wait for
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">SSLSocket.do_handshake()</code></a> method has to be retried until it returns
+successfully.  Here is a synopsis using <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select()</code></a> to wait for
 the socket’s readiness:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
@@ -3235,7 +3227,7 @@ implemented by OpenSSL. This object captures the state of an SSL connection
 but does not provide any network IO itself. IO needs to be performed through
 separate “BIO” objects which are OpenSSL’s IO abstraction layer.</p>
 <p>This class has no public constructor.  An <a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a> instance
-must be created using the <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_bio"><code class="xref py method docutils literal">wrap_bio</code></a> method. This
+must be created using the <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_bio"><code class="xref py method docutils literal">wrap_bio()</code></a> method. This
 method will create the <a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a> instance and bind it to a
 pair of BIOs. The <em>incoming</em> BIO is used to pass data from Python to the
 SSL protocol instance, while the <em>outgoing</em> BIO is used to pass data the
@@ -3252,37 +3244,37 @@ other way around.</p>
 </li>
 <li><p><a class="reference internal" href="ssl.html#py:attribute:ssl.SSLSocket.session_reused"><code class="xref py attribute docutils literal">session_reused</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.write"><code class="xref py method docutils literal">write</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.write"><code class="xref py method docutils literal">write()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">getpeercert</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">getpeercert()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_verified_chain"><code class="xref py method docutils literal">get_verified_chain</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_verified_chain"><code class="xref py method docutils literal">get_verified_chain()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_unverified_chain"><code class="xref py method docutils literal">get_unverified_chain</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_unverified_chain"><code class="xref py method docutils literal">get_unverified_chain()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_alpn_protocol"><code class="xref py method docutils literal">selected_alpn_protocol</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_alpn_protocol"><code class="xref py method docutils literal">selected_alpn_protocol()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_npn_protocol"><code class="xref py method docutils literal">selected_npn_protocol</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.selected_npn_protocol"><code class="xref py method docutils literal">selected_npn_protocol()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.cipher"><code class="xref py method docutils literal">cipher</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.cipher"><code class="xref py method docutils literal">cipher()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.shared_ciphers"><code class="xref py method docutils literal">shared_ciphers</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.shared_ciphers"><code class="xref py method docutils literal">shared_ciphers()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">compression</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">compression()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.pending"><code class="xref py method docutils literal">pending</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.pending"><code class="xref py method docutils literal">pending()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">do_handshake</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">do_handshake()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.verify_client_post_handshake"><code class="xref py method docutils literal">verify_client_post_handshake</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.verify_client_post_handshake"><code class="xref py method docutils literal">verify_client_post_handshake()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.unwrap"><code class="xref py method docutils literal">unwrap</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.unwrap"><code class="xref py method docutils literal">unwrap()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_channel_binding"><code class="xref py method docutils literal">get_channel_binding</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.get_channel_binding"><code class="xref py method docutils literal">get_channel_binding()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.version"><code class="xref py method docutils literal">version</code></a></p>
+<li><p><a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.version"><code class="xref py method docutils literal">version()</code></a></p>
 </li>
 </ul>
 <p>When compared to <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a>, this object lacks the following
@@ -3292,24 +3284,24 @@ features:</p>
 the underlying <a class="reference internal" href="ssl.html#py:class:ssl.MemoryBIO"><code class="xref py class docutils literal">MemoryBIO</code></a> buffers.</p>
 </li>
 <li><p>There is no <em>do_handshake_on_connect</em> machinery. You must always manually
-call <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">do_handshake</code></a> to start the handshake.</p>
+call <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.do_handshake"><code class="xref py method docutils literal">do_handshake()</code></a> to start the handshake.</p>
 </li>
 <li><p>There is no handling of <em>suppress_ragged_eofs</em>. All end-of-file conditions
 that are in violation of the protocol are reported via the
 <a class="reference internal" href="ssl.html#py:exception:ssl.SSLEOFError"><code class="xref py exception docutils literal">SSLEOFError</code></a> exception.</p>
 </li>
-<li><p>The method <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.unwrap"><code class="xref py method docutils literal">unwrap</code></a> call does not return anything,
+<li><p>The method <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.unwrap"><code class="xref py method docutils literal">unwrap()</code></a> call does not return anything,
 unlike for an SSL socket where it returns the underlying socket.</p>
 </li>
 <li><p>The <em>server_name_callback</em> callback passed to
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_servername_callback"><code class="xref py method docutils literal">SSLContext.set_servername_callback</code></a> will get an <a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_servername_callback"><code class="xref py method docutils literal">SSLContext.set_servername_callback()</code></a> will get an <a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a>
 instance instead of a <a class="reference internal" href="ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">SSLSocket</code></a> instance as its first parameter.</p>
 </li>
 </ul>
 <p>Some notes related to the use of <a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a>:</p>
 <ul>
 <li><p>All IO on an <a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a> is <a href="ssl.html#ssl-nonblocking">non-blocking</a>.
-This means that for example <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read</code></a> will raise an
+This means that for example <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.read"><code class="xref py method docutils literal">read()</code></a> will raise an
 <a class="reference internal" href="ssl.html#py:exception:ssl.SSLWantReadError"><code class="xref py exception docutils literal">SSLWantReadError</code></a> if it needs more data than the incoming BIO has
 available.</p>
 </li>
@@ -3317,7 +3309,7 @@ available.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p><a class="reference internal" href="ssl.html#py:class:ssl.SSLObject"><code class="xref py class docutils literal">SSLObject</code></a> instances must be created with
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_bio"><code class="xref py method docutils literal">wrap_bio</code></a>. In earlier versions, it was possible to
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.wrap_bio"><code class="xref py method docutils literal">wrap_bio()</code></a>. In earlier versions, it was possible to
 create instances directly. This was never documented or officially
 supported.</p>
 </div>
@@ -3358,7 +3350,7 @@ the length of <em>buf</em>.</p>
 <dl class="py method">
   <dt id="py:method:ssl.MemoryBIO.write_eof"><code class="sig-name">MemoryBIO.write_eof()</code></dt>
   <dd><p>Write an EOF marker to the memory BIO. After this method has been called, it
-is illegal to call <a class="reference internal" href="ssl.html#py:method:ssl.MemoryBIO.write"><code class="xref py method docutils literal">write</code></a>. The attribute <a class="reference internal" href="ssl.html#py:attribute:ssl.MemoryBIO.eof"><code class="xref py attribute docutils literal">eof</code></a> will
+is illegal to call <a class="reference internal" href="ssl.html#py:method:ssl.MemoryBIO.write"><code class="xref py method docutils literal">write()</code></a>. The attribute <a class="reference internal" href="ssl.html#py:attribute:ssl.MemoryBIO.eof"><code class="xref py attribute docutils literal">eof</code></a> will
 become true after all data currently in the buffer has been read.</p>
 </dd>
 </dl>
@@ -3398,7 +3390,7 @@ become true after all data currently in the buffer has been read.</p>
 <h3 id="best-defaults">Best defaults</h3>
 <p>For <strong>client use</strong>, if you don’t have any special requirements for your
 security policy, it is highly recommended that you use the
-<a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context</code></a> function to create your SSL context.
+<a class="reference internal" href="ssl.html#py:function:ssl.create_default_context"><code class="xref py function docutils literal">create_default_context()</code></a> function to create your SSL context.
 It will load the system’s trusted CA certificates, enable certificate
 validation and hostname checking, and try to choose reasonably secure
 protocol and cipher settings.</p>
@@ -3411,7 +3403,7 @@ create a trusted, secure connection to a SMTP server:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">smtp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">starttls</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">context</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">220</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">2.0.0 Ready to start TLS<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 <p>If a client certificate is needed for the connection, it can be added with
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_cert_chain"><code class="xref py method docutils literal">SSLContext.load_cert_chain</code></a>.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.load_cert_chain"><code class="xref py method docutils literal">SSLContext.load_cert_chain()</code></a>.</p>
 <p>By contrast, if you create the SSL context by calling the <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">SSLContext</code></a>
 constructor yourself, it will not have certificate validation nor hostname
 checking enabled by default.  If you do so, please read the paragraphs below
@@ -3425,14 +3417,14 @@ would like to ensure the authenticity of the server you’re talking to.
 Therefore, when in client mode, it is highly recommended to use
 <a class="reference internal" href="ssl.html#py:data:ssl.CERT_REQUIRED"><code class="xref py data docutils literal">CERT_REQUIRED</code></a>.  However, it is in itself not sufficient; you also
 have to check that the server certificate, which can be obtained by calling
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">SSLSocket.getpeercert</code></a>, matches the desired service.  For many
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">SSLSocket.getpeercert()</code></a>, matches the desired service.  For many
 protocols and applications, the service can be identified by the hostname.
 This common check is automatically performed when
 <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLContext.check_hostname"><code class="xref py attribute docutils literal">SSLContext.check_hostname</code></a> is enabled.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p>Hostname matchings is now performed by OpenSSL. Python no longer uses
-<code class="xref py function docutils literal">match_hostname</code>.</p>
+<code class="xref py function docutils literal">match_hostname()</code>.</p>
 </div>
 <p>In server mode, if you want to authenticate your clients using the SSL layer
 (rather than using a higher-level authentication mechanism), you’ll also have
@@ -3454,20 +3446,20 @@ load certificates into the context.</p>
 <h4 id="cipher-selection">Cipher selection</h4>
 <p>If you have advanced security requirements, fine-tuning of the ciphers
 enabled when negotiating a SSL session is possible through the
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_ciphers"><code class="xref py method docutils literal">SSLContext.set_ciphers</code></a> method.  Starting from Python 3.2.3, the
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_ciphers"><code class="xref py method docutils literal">SSLContext.set_ciphers()</code></a> method.  Starting from Python 3.2.3, the
 ssl module disables certain weak ciphers by default, but you may want
 to further restrict the cipher choice. Be sure to read OpenSSL’s documentation
 about the <a href="https://docs.openssl.org/1.1.1/man1/ciphers/#cipher-list-format">cipher list format</a>.
 If you want to check which ciphers are enabled by a given cipher list, use
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.get_ciphers"><code class="xref py method docutils literal">SSLContext.get_ciphers</code></a> or the <code>openssl ciphers</code> command on your
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.get_ciphers"><code class="xref py method docutils literal">SSLContext.get_ciphers()</code></a> or the <code>openssl ciphers</code> command on your
 system.</p>
 <h3 id="multi-processing">Multi-processing</h3>
 <p>If using this module as part of a multi-processed application (using,
 for example the <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> or <a class="reference internal" href="concurrent.futures.html#py:module:concurrent.futures" title="concurrent.futures: Execute computations concurrently using threads or processes."><code class="xref py module docutils literal">concurrent.futures</code></a> modules),
 be aware that OpenSSL’s internal random number generator does not properly
 handle forked processes.  Applications must change the PRNG state of the
-parent process if they use any SSL feature with <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork</code></a>.  Any
-successful call of <a class="reference internal" href="ssl.html#py:function:ssl.RAND_add"><code class="xref py function docutils literal">RAND_add</code></a> or <a class="reference internal" href="ssl.html#py:function:ssl.RAND_bytes"><code class="xref py function docutils literal">RAND_bytes</code></a> is
+parent process if they use any SSL feature with <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork()</code></a>.  Any
+successful call of <a class="reference internal" href="ssl.html#py:function:ssl.RAND_add"><code class="xref py function docutils literal">RAND_add()</code></a> or <a class="reference internal" href="ssl.html#py:function:ssl.RAND_bytes"><code class="xref py function docutils literal">RAND_bytes()</code></a> is
 sufficient.</p>
 <a id="ssl-tlsv1-3"></a>
 <h2 id="tls-1-3">TLS 1.3</h2>
@@ -3479,8 +3471,8 @@ of TLS/SSL. Some new TLS 1.3 features are not yet available.</p>
 <ul>
 <li><p>TLS 1.3 uses a disjunct set of cipher suites. All AES-GCM and
 ChaCha20 cipher suites are enabled by default.  The method
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_ciphers"><code class="xref py method docutils literal">SSLContext.set_ciphers</code></a> cannot enable or disable any TLS 1.3
-ciphers yet, but <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.get_ciphers"><code class="xref py method docutils literal">SSLContext.get_ciphers</code></a> returns them.</p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.set_ciphers"><code class="xref py method docutils literal">SSLContext.set_ciphers()</code></a> cannot enable or disable any TLS 1.3
+ciphers yet, but <a class="reference internal" href="ssl.html#py:method:ssl.SSLContext.get_ciphers"><code class="xref py method docutils literal">SSLContext.get_ciphers()</code></a> returns them.</p>
 </li>
 <li><p>Session tickets are no longer sent as part of the initial handshake and
 are handled differently.  <a class="reference internal" href="ssl.html#py:attribute:ssl.SSLSocket.session"><code class="xref py attribute docutils literal">SSLSocket.session</code></a> and <a class="reference internal" href="ssl.html#py:class:ssl.SSLSession"><code class="xref py class docutils literal">SSLSession</code></a>

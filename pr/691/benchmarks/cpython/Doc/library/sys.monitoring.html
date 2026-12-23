@@ -475,7 +475,7 @@ Raises a <a class="reference internal" href="exceptions.html#py:exception:ValueE
 <dl class="py function">
   <dt id="py:function:sys.monitoring.free_tool_id"><code class="sig-name">free_tool_id(tool_id: int, /) -&gt; None</code></dt>
   <dd><p>Should be called once a tool no longer requires <em>tool_id</em>.
-Will call <a class="reference internal" href="sys.monitoring.html#py:function:sys.monitoring.clear_tool_id"><code class="xref py function docutils literal">clear_tool_id</code></a> before releasing <em>tool_id</em>.</p>
+Will call <a class="reference internal" href="sys.monitoring.html#py:function:sys.monitoring.clear_tool_id"><code class="xref py function docutils literal">clear_tool_id()</code></a> before releasing <em>tool_id</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -774,7 +774,7 @@ for all tools.</p>
   <dd><p>Registers the callable <em>func</em> for the <em>event</em> with the given <em>tool_id</em></p>
 <p>If another callback was registered for the given <em>tool_id</em> and <em>event</em>,
 it is unregistered and returned.
-Otherwise <a class="reference internal" href="sys.monitoring.html#py:function:sys.monitoring.register_callback"><code class="xref py function docutils literal">register_callback</code></a> returns <code>None</code>.</p>
+Otherwise <a class="reference internal" href="sys.monitoring.html#py:function:sys.monitoring.register_callback"><code class="xref py function docutils literal">register_callback()</code></a> returns <code>None</code>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: sys.monitoring.register_callback func sys.monitoring.register_callback</pre>

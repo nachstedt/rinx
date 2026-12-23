@@ -114,7 +114,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="stat.html">stat — Interpreting stat results</a>
+            <a href="stat.html">stat — Interpreting stat() results</a>
             
           </li>
         
@@ -384,7 +384,7 @@
 using pattern matching rules similar to the Unix shell.
 No tilde expansion is done, but <code>*</code>, <code>?</code>, and character
 ranges expressed with <code>[]</code> will be correctly matched.  This is done by using
-the <a class="reference internal" href="os.html#py:function:os.scandir"><code class="xref py function docutils literal">os.scandir</code></a> and <a class="reference internal" href="fnmatch.html#py:function:fnmatch.fnmatch"><code class="xref py function docutils literal">fnmatch.fnmatch</code></a> functions in concert, and
+the <a class="reference internal" href="os.html#py:function:os.scandir"><code class="xref py function docutils literal">os.scandir()</code></a> and <a class="reference internal" href="fnmatch.html#py:function:fnmatch.fnmatch"><code class="xref py function docutils literal">fnmatch.fnmatch()</code></a> functions in concert, and
 not by actually invoking a subshell.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -393,9 +393,9 @@ order, sort the results.</p>
 </div>
 <p>Files beginning with a dot (<code>.</code>) can only be matched by
 patterns that also start with a dot,
-unlike <a class="reference internal" href="fnmatch.html#py:function:fnmatch.fnmatch"><code class="xref py function docutils literal">fnmatch.fnmatch</code></a> or <a href="#" class="broken-link"><code class="xref py function docutils literal">pathlib.Path.glob</code></a>.
-For tilde and shell variable expansion, use <a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser</code></a> and
-<a class="reference internal" href="os.path.html#py:function:os.path.expandvars"><code class="xref py function docutils literal">os.path.expandvars</code></a>.</p>
+unlike <a class="reference internal" href="fnmatch.html#py:function:fnmatch.fnmatch"><code class="xref py function docutils literal">fnmatch.fnmatch()</code></a> or <a href="#" class="broken-link"><code class="xref py function docutils literal">pathlib.Path.glob()</code></a>.
+For tilde and shell variable expansion, use <a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser()</code></a> and
+<a class="reference internal" href="os.path.html#py:function:os.path.expandvars"><code class="xref py function docutils literal">os.path.expandvars()</code></a>.</p>
 <p>For a literal match, wrap the meta-characters in brackets.
 For example, <code>'[?]'</code> matches the character <code>'?'</code>.</p>
 <p>The <code class="xref py module docutils literal">glob</code> module defines the following functions:</p>
@@ -411,7 +411,7 @@ conditions is removed or added during the call of this function, whether
 a path name for that file will be included is unspecified.</p>
 <p>If <em>root_dir</em> is not <code>None</code>, it should be a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>
 specifying the root directory for searching.  It has the same effect on
-<code class="xref py function docutils literal">glob</code> as changing the current directory before calling it.  If
+<code class="xref py function docutils literal">glob()</code> as changing the current directory before calling it.  If
 <em>pathname</em> is relative, the result will contain paths relative to
 <em>root_dir</em>.</p>
 <p>This function can support <a href="os.html#dir-fd">paths relative to directory descriptors</a> with the <em>dir_fd</em> parameter.</p>
@@ -455,7 +455,7 @@ contains multiple “<code>**</code>” patterns and <em>recursive</em> is true.
 </dl>
 <dl class="py function">
   <dt id="py:function:glob.iglob"><code class="sig-name">iglob(pathname, *, root_dir=None, dir_fd=None, recursive=False, include_hidden=False)</code></dt>
-  <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> which yields the same values as <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob</code></a>
+  <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> which yields the same values as <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob()</code></a>
 without actually storing them all simultaneously.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -499,7 +499,7 @@ sharepoints are not escaped, e.g. on Windows
 <dl class="py function">
   <dt id="py:function:glob.translate"><code class="sig-name">translate(pathname, *, recursive=False, include_hidden=False, seps=None)</code></dt>
   <dd><p>Convert the given path specification to a regular expression for use with
-<a class="reference internal" href="re.html#py:function:re.match"><code class="xref py function docutils literal">re.match</code></a>. The path specification can contain shell-style wildcards.</p>
+<a class="reference internal" href="re.html#py:function:re.match"><code class="xref py function docutils literal">re.match()</code></a>. The path specification can contain shell-style wildcards.</p>
 <p>For example:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -513,7 +513,7 @@ sharepoints are not escaped, e.g. on Windows
 &lt;re.Match object; span=(0, 15), match='foo/bar/baz.txt'&gt;</pre></div>
 </blockquote>
 <p>Path separators and segments are meaningful to this function, unlike
-<a class="reference internal" href="fnmatch.html#py:function:fnmatch.translate"><code class="xref py function docutils literal">fnmatch.translate</code></a>. By default wildcards do not match path
+<a class="reference internal" href="fnmatch.html#py:function:fnmatch.translate"><code class="xref py function docutils literal">fnmatch.translate()</code></a>. By default wildcards do not match path
 separators, and <code>*</code> pattern segments match precisely one path segment.</p>
 <p>If <em>recursive</em> is true, the pattern segment “<code>**</code>” will match any number
 of path segments.</p>
@@ -523,7 +523,7 @@ with a dot (<code>.</code>).</p>
 not given, <a class="reference internal" href="os.html#py:data:os.sep"><code class="xref py data docutils literal">os.sep</code></a> and <a class="reference internal" href="os.html#py:data:os.altsep"><code class="xref py data docutils literal">altsep</code></a> (if available) are used.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.full_match"><code class="xref py method docutils literal">pathlib.PurePath.full_match</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">pathlib.Path.glob</code></a>
+<p><a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.full_match"><code class="xref py method docutils literal">pathlib.PurePath.full_match()</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">pathlib.Path.glob()</code></a>
 methods, which call this function to implement pattern matching and
 globbing.</p>
 </div>
@@ -535,7 +535,7 @@ globbing.</p>
 <h2 id="examples">Examples</h2>
 <p>Consider a directory containing the following files:
 :file:`1.gif`, :file:`2.txt`, :file:`card.gif` and a subdirectory :file:`sub`
-which contains only the file :file:`3.txt`.  <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob</code></a> will produce
+which contains only the file :file:`3.txt`.  <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob()</code></a> will produce
 the following results.  Notice how any leading components of the path are
 preserved.</p>
 <div class="highlight hl-code"><pre>

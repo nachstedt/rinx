@@ -468,11 +468,11 @@ Protocol) and <span class="target" id="index-2"></span><a class="rfc reference e
   <dt id="py:class:smtplib.SMTP"><em class="property">class</em> <code class="sig-name">SMTP(host='', port=0, local_hostname=None[, timeout], source_address=None)</code></dt>
   <dd><p>An <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> instance encapsulates an SMTP connection.  It has methods
 that support a full repertoire of SMTP and ESMTP operations. If the optional
-<em>host</em> and <em>port</em> parameters are given, the SMTP <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect</code></a> method is
+<em>host</em> and <em>port</em> parameters are given, the SMTP <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect()</code></a> method is
 called with those parameters during initialization.  If specified,
 <em>local_hostname</em> is used as the FQDN of the local host in the HELO/EHLO
 command.  Otherwise, the local hostname is found using
-<a class="reference internal" href="socket.html#py:function:socket.getfqdn"><code class="xref py function docutils literal">socket.getfqdn</code></a>.  If the <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect</code></a> call returns anything other
+<a class="reference internal" href="socket.html#py:function:socket.getfqdn"><code class="xref py function docutils literal">socket.getfqdn()</code></a>.  If the <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect()</code></a> call returns anything other
 than a success code, an <a class="reference internal" href="smtplib.html#py:exception:smtplib.SMTPConnectError"><code class="xref py exception docutils literal">SMTPConnectError</code></a> is raised. The optional
 <em>timeout</em> parameter specifies a timeout in seconds for blocking operations
 like the connection attempt (if not specified, the global default timeout
@@ -484,7 +484,7 @@ interfaces, and/or to some specific source TCP port. It takes a 2-tuple
 connecting. If omitted (or if <em>host</em> or <em>port</em> are <code>''</code> and/or <code>0</code>
 respectively) the OS default behavior will be used.</p>
 <p>For normal use, you should only require the initialization/connect,
-<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail</code></a>, and <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.quit"><code class="xref py method docutils literal">SMTP.quit</code></a> methods.
+<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail()</code></a>, and <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.quit"><code class="xref py method docutils literal">SMTP.quit()</code></a> methods.
 An example is included below.</p>
 <p>The <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> class supports the :keyword:`with` statement.  When used
 like this, the SMTP <code>QUIT</code> command is issued automatically when the
@@ -527,7 +527,7 @@ like this, the SMTP <code>QUIT</code> command is issued automatically when the
   <dt id="py:class:smtplib.SMTP_SSL"><em class="property">class</em> <code class="sig-name">SMTP_SSL(host='', port=0, local_hostname=None, * [, timeout], context=None, source_address=None)</code></dt>
   <dd><p>An <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP_SSL"><code class="xref py class docutils literal">SMTP_SSL</code></a> instance behaves exactly the same as instances of
 <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a>. <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP_SSL"><code class="xref py class docutils literal">SMTP_SSL</code></a> should be used for situations where SSL is
-required from the beginning of the connection and using <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.starttls"><code class="xref py method docutils literal">starttls</code></a>
+required from the beginning of the connection and using <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.starttls"><code class="xref py method docutils literal">starttls()</code></a>
 is not appropriate. If <em>host</em> is not specified, the local host is used. If
 <em>port</em> is zero, the standard SMTP-over-SSL port (465) is used.  The optional
 arguments <em>local_hostname</em>, <em>timeout</em> and <em>source_address</em> have the same
@@ -564,7 +564,7 @@ best practices.</p>
   <dt id="py:class:smtplib.LMTP"><em class="property">class</em> <code class="sig-name">LMTP(host='', port=LMTP_PORT, local_hostname=None, source_address=None[, timeout])</code></dt>
   <dd><p>The LMTP protocol, which is very similar to ESMTP, is heavily based on the
 standard SMTP client. It’s common to use Unix sockets for LMTP, so our
-<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect</code></a> method must support that as well as a regular host:port
+<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.connect"><code class="xref py method docutils literal">connect()</code></a> method must support that as well as a regular host:port
 server. The optional arguments <em>local_hostname</em> and <em>source_address</em> have the
 same meaning as they do in the <a class="reference internal" href="smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> class. To specify a Unix
 socket, you must use an absolute path for <em>host</em>, starting with a ‘/’.</p>
@@ -624,7 +624,7 @@ the SMTP server refused.</p>
 <dl class="py attribute">
   <dt id="py:attribute:smtplib.SMTPRecipientsRefused.recipients"><code class="sig-name">recipients</code></dt>
   <dd><p>A dictionary of exactly the same sort as returned
-by <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">SMTP.sendmail</code></a> containing the errors for
+by <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">SMTP.sendmail()</code></a> containing the errors for
 each recipient.</p>
 </dd>
 </dl>
@@ -722,28 +722,28 @@ defaults to the fully qualified domain name of the local host.
 The message returned by the server is stored as the <a class="reference internal" href="smtplib.html#py:attribute:smtplib.SMTP.helo_resp"><code class="xref py attribute docutils literal">helo_resp</code></a> attribute
 of the object.</p>
 <p>In normal operation it should not be necessary to call this method explicitly.
-It will be implicitly called by the <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail</code></a> when necessary.</p>
+It will be implicitly called by the <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail()</code></a> when necessary.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:smtplib.SMTP.ehlo"><code class="sig-name">SMTP.ehlo(name='')</code></dt>
   <dd><p>Identify yourself to an ESMTP server using <code>EHLO</code>.  The hostname argument
 defaults to the fully qualified domain name of the local host.  Examine the
-response for ESMTP option and store them for use by <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.has_extn"><code class="xref py method docutils literal">has_extn</code></a>.
+response for ESMTP option and store them for use by <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.has_extn"><code class="xref py method docutils literal">has_extn()</code></a>.
 Also sets several informational attributes: the message returned by
 the server is stored as the <a class="reference internal" href="smtplib.html#py:attribute:smtplib.SMTP.ehlo_resp"><code class="xref py attribute docutils literal">ehlo_resp</code></a> attribute, <a class="reference internal" href="smtplib.html#py:attribute:smtplib.SMTP.does_esmtp"><code class="xref py attribute docutils literal">does_esmtp</code></a>
 is set to <code>True</code> or <code>False</code> depending on whether the server supports
 ESMTP, and <a class="reference internal" href="smtplib.html#py:attribute:smtplib.SMTP.esmtp_features"><code class="xref py attribute docutils literal">esmtp_features</code></a> will be a dictionary containing the names
 of the SMTP service extensions this server supports, and their parameters
 (if any).</p>
-<p>Unless you wish to use <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.has_extn"><code class="xref py method docutils literal">has_extn</code></a> before sending mail, it should not be
+<p>Unless you wish to use <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.has_extn"><code class="xref py method docutils literal">has_extn()</code></a> before sending mail, it should not be
 necessary to call this method explicitly.  It will be implicitly called by
-<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail</code></a> when necessary.</p>
+<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail()</code></a> when necessary.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:smtplib.SMTP.ehlo_or_helo_if_needed"><code class="sig-name">SMTP.ehlo_or_helo_if_needed()</code></dt>
-  <dd><p>This method calls <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo</code></a> and/or <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.helo"><code class="xref py method docutils literal">helo</code></a> if there has been no
+  <dd><p>This method calls <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a> and/or <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.helo"><code class="xref py method docutils literal">helo()</code></a> if there has been no
 previous <code>EHLO</code> or <code>HELO</code> command this session.  It tries ESMTP <code>EHLO</code>
 first.</p>
 <dl>
@@ -793,9 +793,9 @@ may raise the following exceptions:</p>
 </dd>
 </dl>
 <p>Each of the authentication methods supported by <a class="reference internal" href="smtplib.html#py:module:smtplib" title="smtplib: SMTP protocol client (requires sockets)."><code class="xref py module docutils literal">smtplib</code></a> are tried in
-turn if they are advertised as supported by the server.  See <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.auth"><code class="xref py method docutils literal">auth</code></a>
+turn if they are advertised as supported by the server.  See <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.auth"><code class="xref py method docutils literal">auth()</code></a>
 for a list of supported authentication methods.  <em>initial_response_ok</em> is
-passed through to <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.auth"><code class="xref py method docutils literal">auth</code></a>.</p>
+passed through to <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.auth"><code class="xref py method docutils literal">auth()</code></a>.</p>
 <p>Optional keyword argument <em>initial_response_ok</em> specifies whether, for
 authentication methods that support it, an “initial response” as specified
 in <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4954.html"><strong>RFC 4954</strong></a> can be sent along with the <code>AUTH</code> command, rather than
@@ -835,7 +835,7 @@ and <code>LOGIN</code> mechanisms; they are named <code>SMTP.auth_cram_md5</code
 that the <code>user</code> and <code>password</code> properties of the <code>SMTP</code> instance are
 set to appropriate values.</p>
 <p>User code does not normally need to call <code>auth</code> directly, but can instead
-call the <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.login"><code class="xref py method docutils literal">login</code></a> method, which will try each of the above mechanisms
+call the <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.login"><code class="xref py method docutils literal">login()</code></a> method, which will try each of the above mechanisms
 in turn, in the order listed.  <code>auth</code> is exposed to facilitate the
 implementation of authentication methods not (or not yet) supported
 directly by <a class="reference internal" href="smtplib.html#py:module:smtplib" title="smtplib: SMTP protocol client (requires sockets)."><code class="xref py module docutils literal">smtplib</code></a>.</p>
@@ -847,7 +847,7 @@ directly by <a class="reference internal" href="smtplib.html#py:module:smtplib" 
 <dl class="py method">
   <dt id="py:method:smtplib.SMTP.starttls"><code class="sig-name">SMTP.starttls(*, context=None)</code></dt>
   <dd><p>Put the SMTP connection in TLS (Transport Layer Security) mode.  All SMTP
-commands that follow will be encrypted.  You should then call <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo</code></a>
+commands that follow will be encrypted.  You should then call <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a>
 again.</p>
 <p>If <em>keyfile</em> and <em>certfile</em> are provided, they are used to create an
 <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a>.</p>
@@ -898,7 +898,7 @@ address), and a message string.  The caller may pass a list of ESMTP options
 ESMTP options (such as <code>DSN</code> commands) that should be used with all <code>RCPT</code>
 commands can be passed as <em>rcpt_options</em>.  (If you need to use different ESMTP
 options to different recipients you have to use the low-level methods such as
-<code class="xref py method docutils literal">mail</code>, <code class="xref py method docutils literal">rcpt</code> and <code class="xref py method docutils literal">data</code> to send the message.)</p>
+<code class="xref py method docutils literal">mail()</code>, <code class="xref py method docutils literal">rcpt()</code> and <code class="xref py method docutils literal">data()</code> to send the message.)</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <em>from_addr</em> and <em>to_addrs</em> parameters are used to construct the message
@@ -957,9 +957,9 @@ raised if <code>SMTPUTF8</code> is specified but the server does not support it.
 </dl>
 <dl class="py method">
   <dt id="py:method:smtplib.SMTP.send_message"><code class="sig-name">SMTP.send_message(msg, from_addr=None, to_addrs=None, mail_options=(), rcpt_options=())</code></dt>
-  <dd><p>This is a convenience method for calling <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail</code></a> with the message
+  <dd><p>This is a convenience method for calling <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail()</code></a> with the message
 represented by an <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a> object.  The arguments have
-the same meaning as for <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail</code></a>, except that <em>msg</em> is a <code>Message</code>
+the same meaning as for <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail()</code></a>, except that <em>msg</em> is a <code>Message</code>
 object.</p>
 <p>If <em>from_addr</em> is <code>None</code> or <em>to_addrs</em> is <code>None</code>, <code>send_message</code> fills
 those arguments with addresses extracted from the headers of <em>msg</em> as
@@ -974,7 +974,7 @@ a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><
 the most recent set of :mailheader:`Resent-` headers.</p>
 <p><code>send_message</code> serializes <em>msg</em> using
 <a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a> with <code>\r\n</code> as the <em>linesep</em>, and
-calls <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail</code></a> to transmit the resulting message.  Regardless of the
+calls <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">sendmail()</code></a> to transmit the resulting message.  Regardless of the
 values of <em>from_addr</em> and <em>to_addrs</em>, <code>send_message</code> does not transmit any
 :mailheader:`Bcc` or :mailheader:`Resent-Bcc` headers that may appear
 in <em>msg</em>.  If any of the addresses in <em>from_addr</em> and <em>to_addrs</em> contain
@@ -1005,24 +1005,24 @@ here.  For details, consult the module code.</p>
 <p>Additionally, an SMTP instance has the following attributes:</p>
 <dl class="py attribute">
   <dt id="py:attribute:smtplib.SMTP.helo_resp"><code class="sig-name">SMTP.helo_resp</code></dt>
-  <dd><p>The response to the <code>HELO</code> command, see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.helo"><code class="xref py method docutils literal">helo</code></a>.</p>
+  <dd><p>The response to the <code>HELO</code> command, see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.helo"><code class="xref py method docutils literal">helo()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:smtplib.SMTP.ehlo_resp"><code class="sig-name">SMTP.ehlo_resp</code></dt>
-  <dd><p>The response to the <code>EHLO</code> command, see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo</code></a>.</p>
+  <dd><p>The response to the <code>EHLO</code> command, see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:smtplib.SMTP.does_esmtp"><code class="sig-name">SMTP.does_esmtp</code></dt>
   <dd><p>A boolean value indicating whether the server supports ESMTP, see
-<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo</code></a>.</p>
+<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:smtplib.SMTP.esmtp_features"><code class="sig-name">SMTP.esmtp_features</code></dt>
   <dd><p>A dictionary of the names of SMTP service extensions supported by the server,
-see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo</code></a>.</p>
+see <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.ehlo"><code class="xref py method docutils literal">ehlo()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="smtp-example">SMTP Example</h2>
@@ -1041,8 +1041,7 @@ example doesn’t do any processing of the <span class="target" id="index-12"></
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">to_addrs</span></span>  <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">prompt</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">To: <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">split</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Enter message, end with ^D (Unix) or ^Z (Windows):<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Add the From: and To: headers at the start!
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Add the From: and To: headers at the start!</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lines</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python">From: </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">from_addr</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python">To: </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">, <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">to_addrs</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
@@ -1063,7 +1062,7 @@ example doesn’t do any processing of the <span class="target" id="index-12"></
   <p class="admonition-title">Note</p>
 <p>In general, you will want to use the <a class="reference internal" href="email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a> package’s features to
 construct an email message, which you can then send
-via <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.send_message"><code class="xref py method docutils literal">send_message</code></a>; see <a href="email.examples.html#email-examples">email: Examples</a>.</p>
+via <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.send_message"><code class="xref py method docutils literal">send_message()</code></a>; see <a href="email.examples.html#email-examples">email: Examples</a>.</p>
 </div>
 
       

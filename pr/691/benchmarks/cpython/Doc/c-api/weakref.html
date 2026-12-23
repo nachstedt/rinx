@@ -352,7 +352,7 @@ weakly referenceable object, or if <em>callback</em> is not callable, <code>None
 <code>NULL</code>, this will return <code>NULL</code> and raise <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="type.html#c:function:PyType_SUPPORTS_WEAKREFS"><code class="xref c function docutils literal">PyType_SUPPORTS_WEAKREFS</code></a> for checking if <em>ob</em> is weakly
+<p><a class="reference internal" href="type.html#c:function:PyType_SUPPORTS_WEAKREFS"><code class="xref c function docutils literal">PyType_SUPPORTS_WEAKREFS()</code></a> for checking if <em>ob</em> is weakly
 referenceable.</p>
 </div>
 </dd>
@@ -369,7 +369,7 @@ is not a weakly referenceable object, or if <em>callback</em> is not callable,
 <code>None</code>, or <code>NULL</code>, this will return <code>NULL</code> and raise <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="type.html#c:function:PyType_SUPPORTS_WEAKREFS"><code class="xref c function docutils literal">PyType_SUPPORTS_WEAKREFS</code></a> for checking if <em>ob</em> is weakly
+<p><a class="reference internal" href="type.html#c:function:PyType_SUPPORTS_WEAKREFS"><code class="xref c function docutils literal">PyType_SUPPORTS_WEAKREFS()</code></a> for checking if <em>ob</em> is weakly
 referenceable.</p>
 </div>
 </dd>
@@ -399,7 +399,7 @@ reference, <em>ref</em>.  If the referent is no longer live, returns <code>Py_No
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function returns a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a> to the referenced object.
-This means that you should always call <a class="reference internal" href="refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> on the object
+This means that you should always call <a class="reference internal" href="refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF()</code></a> on the object
 except when it cannot be destroyed before the last usage of the borrowed
 reference.</p>
 </div>
@@ -412,7 +412,7 @@ reference.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyWeakref_GET_OBJECT"><code class="sig-name">PyObject* PyWeakref_GET_OBJECT(PyObject *ref)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="weakref.html#c:function:PyWeakref_GetObject"><code class="xref c function docutils literal">PyWeakref_GetObject</code></a>, but does no error checking.</p>
+  <dd><p>Similar to <a class="reference internal" href="weakref.html#c:function:PyWeakref_GetObject"><code class="xref c function docutils literal">PyWeakref_GetObject()</code></a>, but does no error checking.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
 <pre class="directive-error-source">.. deprecated-removed:: 3.13 3.15
@@ -443,12 +443,12 @@ been attempted.</p>
   <dt id="c:function:PyUnstable_Object_ClearWeakRefsNoCallbacks"><code class="sig-name">void PyUnstable_Object_ClearWeakRefsNoCallbacks(PyObject *object)</code></dt>
   <dd><p>Clears the weakrefs for <em>object</em> without calling the callbacks.</p>
 <p>This function is called by the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> handler
-for types with finalizers (i.e., <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a>).  The handler for
-those objects first calls <a class="reference internal" href="weakref.html#c:function:PyObject_ClearWeakRefs"><code class="xref c function docutils literal">PyObject_ClearWeakRefs</code></a> to clear weakrefs
+for types with finalizers (i.e., <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__()</code></a>).  The handler for
+those objects first calls <a class="reference internal" href="weakref.html#c:function:PyObject_ClearWeakRefs"><code class="xref c function docutils literal">PyObject_ClearWeakRefs()</code></a> to clear weakrefs
 and call their callbacks, then the finalizer, and finally this function to
 clear any weakrefs that may have been created by the finalizer.</p>
 <p>In most circumstances, it’s more appropriate to use
-<a class="reference internal" href="weakref.html#c:function:PyObject_ClearWeakRefs"><code class="xref c function docutils literal">PyObject_ClearWeakRefs</code></a> to clear weakrefs instead of this function.</p>
+<a class="reference internal" href="weakref.html#c:function:PyObject_ClearWeakRefs"><code class="xref c function docutils literal">PyObject_ClearWeakRefs()</code></a> to clear weakrefs instead of this function.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>

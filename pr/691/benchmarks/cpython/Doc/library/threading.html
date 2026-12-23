@@ -428,8 +428,7 @@ creating and starting threads using <a class="reference internal" href="threadin
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">crawl</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">link</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">delay</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python">crawl started for </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">link</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">time</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sleep</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">delay</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Blocking I/O (simulating a network request)
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">time</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sleep</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">delay</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Blocking I/O (simulating a network request)</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python">crawl ended for </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">link</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">links</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span></span></span>
@@ -438,22 +437,18 @@ creating and starting threads using <a class="reference internal" href="threadin
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">https://peps.python.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Start threads for each link
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Start threads for each link</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">threads</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">link</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">links</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Using `args` to pass positional arguments and `kwargs` for keyword arguments
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Using `args` to pass positional arguments and `kwargs` for keyword arguments</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">threading</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Thread</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">target</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">crawl</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">args</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">link</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">kwargs</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">delay<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">threads</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">append</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Start each thread
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Start each thread</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">t</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">threads</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">start</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait for all threads to finish
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait for all threads to finish</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">t</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">threads</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="versionchanged">
@@ -506,7 +501,7 @@ feature is not available by default (see <span class="target" id="index-4"></spa
 <dl class="py function">
   <dt id="py:function:threading.active_count"><code class="sig-name">active_count()</code></dt>
   <dd><p>Return the number of <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> objects currently alive.  The returned
-count is equal to the length of the list returned by <a class="reference internal" href="threading.html#py:function:threading.enumerate"><code class="xref py function docutils literal">enumerate</code></a>.</p>
+count is equal to the length of the list returned by <a class="reference internal" href="threading.html#py:function:threading.enumerate"><code class="xref py function docutils literal">enumerate()</code></a>.</p>
 <p>The function <code>activeCount</code> is a deprecated alias for this function.</p>
 </dd>
 </dl>
@@ -521,7 +516,7 @@ returned.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:threading.excepthook"><code class="sig-name">excepthook(args, /)</code></dt>
-  <dd><p>Handle uncaught exception raised by <a href="#" class="broken-link"><code class="xref py function docutils literal">Thread.run</code></a>.</p>
+  <dd><p>Handle uncaught exception raised by <a href="#" class="broken-link"><code class="xref py function docutils literal">Thread.run()</code></a>.</p>
 <p>The <em>args</em> argument has the following attributes:</p>
 <ul>
 <li><p><em>exc_type</em>: Exception type.</p>
@@ -535,10 +530,10 @@ returned.</p>
 </ul>
 <p>If <em>exc_type</em> is <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a>, the exception is silently ignored.
 Otherwise, the exception is printed out on <a class="reference internal" href="sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>.</p>
-<p>If  this function raises an exception, <a class="reference internal" href="sys.html#py:function:sys.excepthook"><code class="xref py function docutils literal">sys.excepthook</code></a> is called to
+<p>If  this function raises an exception, <a class="reference internal" href="sys.html#py:function:sys.excepthook"><code class="xref py function docutils literal">sys.excepthook()</code></a> is called to
 handle it.</p>
-<p><a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook</code></a> can be overridden to control how uncaught
-exceptions raised by <a href="#" class="broken-link"><code class="xref py function docutils literal">Thread.run</code></a> are handled.</p>
+<p><a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook()</code></a> can be overridden to control how uncaught
+exceptions raised by <a href="#" class="broken-link"><code class="xref py function docutils literal">Thread.run()</code></a> are handled.</p>
 <p>Storing <em>exc_value</em> using a custom hook can create a reference cycle. It
 should be cleared explicitly to break the reference cycle when the
 exception is no longer needed.</p>
@@ -547,7 +542,7 @@ object which is being finalized. Avoid storing <em>thread</em> after the custom
 hook completes to avoid resurrecting objects.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="sys.html#py:function:sys.excepthook"><code class="xref py function docutils literal">sys.excepthook</code></a> handles uncaught exceptions.</p>
+<p><a class="reference internal" href="sys.html#py:function:sys.excepthook"><code class="xref py function docutils literal">sys.excepthook()</code></a> handles uncaught exceptions.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -556,7 +551,7 @@ hook completes to avoid resurrecting objects.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:threading.__excepthook__"><code class="sig-name">__excepthook__</code></dt>
-  <dd><p>Holds the original value of <a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook</code></a>. It is saved so that the
+  <dd><p>Holds the original value of <a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook()</code></a>. It is saved so that the
 original value can be restored in case they happen to get replaced with
 broken or alternative objects.</p>
 <div class="versionadded">
@@ -599,7 +594,7 @@ Its value may be used to uniquely identify this particular thread system-wide
   <dt id="py:function:threading.enumerate"><code class="sig-name">enumerate()</code></dt>
   <dd><p>Return a list of all <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> objects currently active.  The list
 includes daemonic threads and dummy thread objects created by
-<a class="reference internal" href="threading.html#py:function:threading.current_thread"><code class="xref py function docutils literal">current_thread</code></a>.  It excludes terminated threads and threads
+<a class="reference internal" href="threading.html#py:function:threading.current_thread"><code class="xref py function docutils literal">current_thread()</code></a>.  It excludes terminated threads and threads
 that have not yet been started.  However, the main thread is always part
 of the result, even when terminated.</p>
 </dd>
@@ -618,16 +613,16 @@ started.</p>
   <dt id="py:function:threading.settrace"><code class="sig-name">settrace(func)</code></dt>
   <dd><span id="index-0"></span>
 <p>Set a trace function for all threads started from the <code class="xref py module docutils literal">threading</code> module.
-The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace</code></a> for each thread, before its
-<a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method is called.</p>
+The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace()</code></a> for each thread, before its
+<a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method is called.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:threading.settrace_all_threads"><code class="sig-name">settrace_all_threads(func)</code></dt>
   <dd><p>Set a trace function for all threads started from the <code class="xref py module docutils literal">threading</code> module
 and all Python threads that are currently executing.</p>
-<p>The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace</code></a> for each thread, before its
-<a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method is called.</p>
+<p>The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace()</code></a> for each thread, before its
+<a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method is called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
 </div>
@@ -636,7 +631,7 @@ and all Python threads that are currently executing.</p>
 <dl class="py function">
   <dt id="py:function:threading.gettrace"><code class="sig-name">gettrace()</code></dt>
   <dd><span id="index-1"></span>
-<p>Get the trace function as set by <a class="reference internal" href="threading.html#py:function:threading.settrace"><code class="xref py function docutils literal">settrace</code></a>.</p>
+<p>Get the trace function as set by <a class="reference internal" href="threading.html#py:function:threading.settrace"><code class="xref py function docutils literal">settrace()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
@@ -646,16 +641,16 @@ and all Python threads that are currently executing.</p>
   <dt id="py:function:threading.setprofile"><code class="sig-name">setprofile(func)</code></dt>
   <dd><span id="index-2"></span>
 <p>Set a profile function for all threads started from the <code class="xref py module docutils literal">threading</code> module.
-The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile</code></a> for each thread, before its
-<a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method is called.</p>
+The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile()</code></a> for each thread, before its
+<a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method is called.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:threading.setprofile_all_threads"><code class="sig-name">setprofile_all_threads(func)</code></dt>
   <dd><p>Set a profile function for all threads started from the <code class="xref py module docutils literal">threading</code> module
 and all Python threads that are currently executing.</p>
-<p>The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile</code></a> for each thread, before its
-<a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method is called.</p>
+<p>The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile()</code></a> for each thread, before its
+<a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method is called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
 </div>
@@ -664,7 +659,7 @@ and all Python threads that are currently executing.</p>
 <dl class="py function">
   <dt id="py:function:threading.getprofile"><code class="sig-name">getprofile()</code></dt>
   <dd><span id="index-3"></span>
-<p>Get the profiler function as set by <a class="reference internal" href="threading.html#py:function:threading.setprofile"><code class="xref py function docutils literal">setprofile</code></a>.</p>
+<p>Get the profiler function as set by <a class="reference internal" href="threading.html#py:function:threading.setprofile"><code class="xref py function docutils literal">setprofile()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
@@ -698,7 +693,7 @@ the suggested approach in the absence of more specific information).</p>
 <dl class="py data">
   <dt id="py:data:threading.TIMEOUT_MAX"><code class="sig-name">TIMEOUT_MAX</code></dt>
   <dd><p>The maximum value allowed for the <em>timeout</em> parameter of blocking functions
-(<a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire</code></a>, <a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">RLock.acquire</code></a>, <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">Condition.wait</code></a>, etc.).
+(<a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire()</code></a>, <a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">RLock.acquire()</code></a>, <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">Condition.wait()</code></a>, etc.).
 Specifying a timeout greater than this value will raise an
 <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>.</p>
 <div class="versionadded">
@@ -768,7 +763,7 @@ the thread they came from.</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">squared</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>         <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">number</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span></pre></div>
 <p>This can be useful to support default values, methods and
-initialization.  Note that if you define an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a>
+initialization.  Note that if you define an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a>
 method, it will be called each time the <a class="reference internal" href="threading.html#py:class:threading.local"><code class="xref py class docutils literal">local</code></a> object is used
 in a separate thread.  This is necessary to initialize each thread’s
 dictionary.</p>
@@ -830,25 +825,25 @@ thread local. They are shared across threads:</p>
 <h3 id="thread-objects">Thread objects</h3>
 <p>The <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> class represents an activity that is run in a separate
 thread of control.  There are two ways to specify the activity: by passing a
-callable object to the constructor, or by overriding the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a>
+callable object to the constructor, or by overriding the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a>
 method in a subclass.  No other methods (except for the constructor) should be
 overridden in a subclass.  In other words, <em>only</em>  override the
-<code>__init__()</code> and <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> methods of this class.</p>
+<code>__init__()</code> and <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> methods of this class.</p>
 <p>Once a thread object is created, its activity must be started by calling the
-thread’s <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start</code></a> method.  This invokes the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a>
+thread’s <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start()</code></a> method.  This invokes the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a>
 method in a separate thread of control.</p>
 <p>Once the thread’s activity is started, the thread is considered ‘alive’. It
-stops being alive when its <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method terminates – either
-normally, or by raising an unhandled exception.  The <a class="reference internal" href="threading.html#py:method:threading.Thread.is_alive"><code class="xref py method docutils literal">is_alive</code></a>
+stops being alive when its <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method terminates – either
+normally, or by raising an unhandled exception.  The <a class="reference internal" href="threading.html#py:method:threading.Thread.is_alive"><code class="xref py method docutils literal">is_alive()</code></a>
 method tests whether the thread is alive.</p>
-<p>Other threads can call a thread’s <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> method.  This blocks
-the calling thread until the thread whose <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> method is
+<p>Other threads can call a thread’s <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> method.  This blocks
+the calling thread until the thread whose <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> method is
 called is terminated.</p>
 <p>A thread has a name.  The name can be passed to the constructor, and read or
 changed through the <a class="reference internal" href="threading.html#py:attribute:threading.Thread.name"><code class="xref py attribute docutils literal">name</code></a> attribute.</p>
-<p>If the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method raises an exception,
-<a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook</code></a> is called to handle it. By default,
-<a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook</code></a> ignores silently <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a>.</p>
+<p>If the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method raises an exception,
+<a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook()</code></a> is called to handle it. By default,
+<a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook()</code></a> ignores silently <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a>.</p>
 <p>A thread can be flagged as a “daemon thread”.  The significance of this flag is
 that the entire Python program exits when only daemon threads are left.  The
 initial value is inherited from the creating thread.  The flag can be set
@@ -875,7 +870,7 @@ since it is impossible to detect the termination of alien threads.</p>
 are:</p>
 <p><em>group</em> should be <code>None</code>; reserved for future extension when a
 <code class="xref py class docutils literal">ThreadGroup</code> class is implemented.</p>
-<p><em>target</em> is the callable object to be invoked by the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method.
+<p><em>target</em> is the callable object to be invoked by the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method.
 Defaults to <code>None</code>, meaning nothing is called.</p>
 <p><em>name</em> is the thread name. By default, a unique name is constructed
 of the form “Thread-<em>N</em>” where <em>N</em> is a small decimal number,
@@ -891,10 +886,10 @@ current thread.</p>
 the thread.  The default value is <code>None</code> which indicates that the
 <a href="#" class="broken-link"><code class="xref py data docutils literal">sys.flags.thread_inherit_context</code></a> flag controls the behaviour.  If
 the flag is true, threads will start with a copy of the context of the
-caller of <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start</code></a>.  If false, they will start with an empty
+caller of <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start()</code></a>.  If false, they will start with an empty
 context.  To explicitly start with an empty context, pass a new instance of
 <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">Context()</code></a>.  To explicitly start with a copy of the
-current context, pass the value from <a class="reference internal" href="contextvars.html#py:function:contextvars.copy_context"><code class="xref py function docutils literal">copy_context</code></a>. The
+current context, pass the value from <a class="reference internal" href="contextvars.html#py:function:contextvars.copy_context"><code class="xref py function docutils literal">copy_context()</code></a>. The
 flag defaults true on free-threaded builds and false otherwise.</p>
 <p>If the subclass overrides the constructor, it must make sure to invoke the
 base class constructor (<code>Thread.__init__()</code>) before doing anything else to
@@ -915,7 +910,7 @@ the thread.</p>
   <dt id="py:method:threading.Thread.start"><code class="sig-name">start()</code></dt>
   <dd><p>Start the thread’s activity.</p>
 <p>It must be called at most once per thread object.  It arranges for the
-object’s <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method to be invoked in a separate thread
+object’s <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method to be invoked in a separate thread
 of control.</p>
 <p>This method will raise a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if called more than once
 on the same thread object.</p>
@@ -931,7 +926,7 @@ operating system thread name limits.</p>
 <dl class="py method">
   <dt id="py:method:threading.Thread.run"><code class="sig-name">run()</code></dt>
   <dd><p>Method representing the thread’s activity.</p>
-<p>You may override this method in a subclass.  The standard <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a>
+<p>You may override this method in a subclass.  The standard <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a>
 method invokes the callable object passed to the object’s constructor as
 the <em>target</em> argument, if any, with positional and keyword arguments taken
 from the <em>args</em> and <em>kwargs</em> arguments, respectively.</p>
@@ -952,24 +947,24 @@ could achieve the same effect.</p>
 <dl class="py method">
   <dt id="py:method:threading.Thread.join"><code class="sig-name">join(timeout=None)</code></dt>
   <dd><p>Wait until the thread terminates. This blocks the calling thread until
-the thread whose <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> method is called terminates – either
+the thread whose <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> method is called terminates – either
 normally or through an unhandled exception – or until the optional
 timeout occurs.</p>
 <p>When the <em>timeout</em> argument is present and not <code>None</code>, it should be a
 floating-point number specifying a timeout for the operation in seconds
-(or fractions thereof). As <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> always returns <code>None</code>,
-you must call <a class="reference internal" href="threading.html#py:method:threading.Thread.is_alive"><code class="xref py method docutils literal">is_alive</code></a> after <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> to
+(or fractions thereof). As <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> always returns <code>None</code>,
+you must call <a class="reference internal" href="threading.html#py:method:threading.Thread.is_alive"><code class="xref py method docutils literal">is_alive()</code></a> after <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> to
 decide whether a timeout happened – if the thread is still alive, the
-<a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> call timed out.</p>
+<a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> call timed out.</p>
 <p>When the <em>timeout</em> argument is not present or <code>None</code>, the operation will
 block until the thread terminates.</p>
 <p>A thread can be joined many times.</p>
-<p><a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> raises a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if an attempt is made
+<p><a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> raises a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if an attempt is made
 to join the current thread as that would cause a deadlock. It is also
-an error to <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> a thread before it has been started
+an error to <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> a thread before it has been started
 and attempts to do so raise the same exception.</p>
 <p>If an attempt is made to join a running daemonic thread in late stages
-of <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">Python finalization</span></a> <code class="xref py method docutils literal">join</code>
+of <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">Python finalization</span></a> <code class="xref py method docutils literal">join()</code>
 raises a <a class="reference internal" href="exceptions.html#py:exception:PythonFinalizationError"><code class="xref py exception docutils literal">PythonFinalizationError</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
@@ -1004,7 +999,7 @@ property instead.</p>
 <dl class="py attribute">
   <dt id="py:attribute:threading.Thread.ident"><code class="sig-name">ident</code></dt>
   <dd><p>The ‘thread identifier’ of this thread or <code>None</code> if the thread has not
-been started.  This is a nonzero integer.  See the <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">get_ident</code></a>
+been started.  This is a nonzero integer.  See the <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">get_ident()</code></a>
 function.  Thread identifiers may be recycled when a thread exits and
 another thread is created.  The identifier is available even after the
 thread has exited.</p>
@@ -1014,7 +1009,7 @@ thread has exited.</p>
   <dt id="py:attribute:threading.Thread.native_id"><code class="sig-name">native_id</code></dt>
   <dd><p>The Thread ID (<code>TID</code>) of this thread, as assigned by the OS (kernel).
 This is a non-negative integer, or <code>None</code> if the thread has not
-been started. See the <a class="reference internal" href="threading.html#py:function:threading.get_native_id"><code class="xref py function docutils literal">get_native_id</code></a> function.
+been started. See the <a class="reference internal" href="threading.html#py:function:threading.get_native_id"><code class="xref py function docutils literal">get_native_id()</code></a> function.
 This value may be used to uniquely identify this particular thread
 system-wide (until the thread terminates, after which the value
 may be recycled by the OS).</p>
@@ -1036,15 +1031,15 @@ has been terminated.</p>
 <dl class="py method">
   <dt id="py:method:threading.Thread.is_alive"><code class="sig-name">is_alive()</code></dt>
   <dd><p>Return whether the thread is alive.</p>
-<p>This method returns <code>True</code> just before the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method
-starts until just after the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run</code></a> method terminates.  The
-module function <a class="reference internal" href="threading.html#py:function:threading.enumerate"><code class="xref py function docutils literal">enumerate</code></a> returns a list of all alive threads.</p>
+<p>This method returns <code>True</code> just before the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method
+starts until just after the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method terminates.  The
+module function <a class="reference internal" href="threading.html#py:function:threading.enumerate"><code class="xref py function docutils literal">enumerate()</code></a> returns a list of all alive threads.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:threading.Thread.daemon"><code class="sig-name">daemon</code></dt>
   <dd><p>A boolean value indicating whether this thread is a daemon thread (<code>True</code>)
-or not (<code>False</code>).  This must be set before <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start</code></a> is called,
+or not (<code>False</code>).  This must be set before <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start()</code></a> is called,
 otherwise <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.  Its initial value is inherited
 from the creating thread; the main thread is not a daemon thread and
 therefore all threads created in the main thread default to
@@ -1070,18 +1065,18 @@ particular thread when locked.  In Python, it is currently the lowest level
 synchronization primitive available, implemented directly by the <a class="reference internal" href="_thread.html#py:module:_thread" title="_thread: Low-level threading API."><code class="xref py module docutils literal">_thread</code></a>
 extension module.</p>
 <p>A primitive lock is in one of two states, “locked” or “unlocked”. It is created
-in the unlocked state.  It has two basic methods, <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire</code></a> and
-<a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release</code></a>.  When the state is unlocked, <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire</code></a>
+in the unlocked state.  It has two basic methods, <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire()</code></a> and
+<a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release()</code></a>.  When the state is unlocked, <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire()</code></a>
 changes the state to locked and returns immediately.  When the state is locked,
-<a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire</code></a> blocks until a call to <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release</code></a> in another
-thread changes it to unlocked, then the <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire</code></a> call resets it
-to locked and returns.  The <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release</code></a> method should only be
+<a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire()</code></a> blocks until a call to <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release()</code></a> in another
+thread changes it to unlocked, then the <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire()</code></a> call resets it
+to locked and returns.  The <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release()</code></a> method should only be
 called in the locked state; it changes the state to unlocked and returns
 immediately. If an attempt is made to release an unlocked lock, a
 <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> will be raised.</p>
 <p>Locks also support the <a href="threading.html#with-locks">context management protocol</a>.</p>
-<p>When more than one thread is blocked in <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire</code></a> waiting for the
-state to turn to unlocked, only one thread proceeds when a <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release</code></a>
+<p>When more than one thread is blocked in <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire()</code></a> waiting for the
+state to turn to unlocked, only one thread proceeds when a <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release()</code></a>
 call resets the state to unlocked; which one of the waiting threads proceeds
 is not defined, and may vary across implementations.</p>
 <p>All methods are executed atomically.</p>
@@ -1150,21 +1145,21 @@ times by the same thread.  Internally, it uses the concepts of “owning thread�
 and “recursion level” in addition to the locked/unlocked state used by primitive
 locks.  In the locked state, some thread owns the lock; in the unlocked state,
 no thread owns it.</p>
-<p>Threads call a lock’s <a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire</code></a> method to lock it,
-and its <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release</code></a> method to unlock it.</p>
+<p>Threads call a lock’s <a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire()</code></a> method to lock it,
+and its <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release()</code></a> method to unlock it.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Reentrant locks support the <a href="threading.html#with-locks">context management protocol</a>,
 so it is recommended to use :keyword:`with` instead of manually calling
-<a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire</code></a> and <a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release</code></a>
+<a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire()</code></a> and <a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release()</code></a>
 to handle acquiring and releasing the lock for a block of code.</p>
 </div>
-<p>RLock’s <a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire</code></a>/<a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release</code></a> call pairs may be nested,
-unlike Lock’s <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire</code></a>/<a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release</code></a>. Only the final
-<a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release</code></a> (the <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release</code></a> of the outermost pair) resets
+<p>RLock’s <a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire()</code></a>/<a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release()</code></a> call pairs may be nested,
+unlike Lock’s <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire()</code></a>/<a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release()</code></a>. Only the final
+<a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release()</code></a> (the <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release()</code></a> of the outermost pair) resets
 the lock to an unlocked state and allows another thread blocked in
-<a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire</code></a> to proceed.</p>
-<p><a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire</code></a>/<a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release</code></a> must be used in pairs: each acquire
+<a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire()</code></a> to proceed.</p>
+<p><a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">acquire()</code></a>/<a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release()</code></a> must be used in pairs: each acquire
 must have a release in the thread that has acquired the lock. Failing to
 call release as many times the lock has been acquired can lead to deadlock.</p>
 <dl class="py class">
@@ -1183,7 +1178,7 @@ by the platform.</p>
   <p class="admonition-title">See also</p>
 <dl>
 <dt><a href="threading.html#with-locks">Using RLock as a context manager</a></dt>
-<dd><p>Recommended over manual <code class="xref py method docutils literal">acquire</code> and <a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release</code></a> calls
+<dd><p>Recommended over manual <code class="xref py method docutils literal">acquire()</code> and <a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release()</code></a> calls
 whenever practical.</p>
 </dd>
 </dl>
@@ -1218,7 +1213,7 @@ immediately.</p>
 <p>In all cases, if the thread was able to acquire the lock, return <code>True</code>.
 If the thread was unable to acquire the lock (i.e. if not blocking or
 the timeout was reached) return <code>False</code>.</p>
-<p>If called multiple times, failing to call <a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release</code></a> as many times
+<p>If called multiple times, failing to call <a class="reference internal" href="threading.html#py:method:threading.RLock.release"><code class="xref py method docutils literal">release()</code></a> as many times
 may lead to deadlock. Consider using <code class="xref py class docutils literal">RLock</code> as a context manager rather than
 calling acquire/release directly.</p>
 <div class="versionchanged">
@@ -1257,56 +1252,53 @@ several condition variables must share the same lock.  The lock is part of
 the condition object: you don’t have to track it separately.</p>
 <p>A condition variable obeys the <a href="threading.html#with-locks">context management protocol</a>:
 using the <code>with</code> statement acquires the associated lock for the duration of
-the enclosed block.  The <a class="reference internal" href="threading.html#py:method:threading.Condition.acquire"><code class="xref py method docutils literal">acquire</code></a> and
-<a class="reference internal" href="threading.html#py:method:threading.Condition.release"><code class="xref py method docutils literal">release</code></a> methods also call the corresponding methods of
+the enclosed block.  The <a class="reference internal" href="threading.html#py:method:threading.Condition.acquire"><code class="xref py method docutils literal">acquire()</code></a> and
+<a class="reference internal" href="threading.html#py:method:threading.Condition.release"><code class="xref py method docutils literal">release()</code></a> methods also call the corresponding methods of
 the associated lock.</p>
 <p>Other methods must be called with the associated lock held.  The
-<a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait</code></a> method releases the lock, and then blocks until
-another thread awakens it by calling <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> or
-<a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a>.  Once awakened, <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait</code></a>
+<a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait()</code></a> method releases the lock, and then blocks until
+another thread awakens it by calling <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> or
+<a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all()</code></a>.  Once awakened, <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait()</code></a>
 re-acquires the lock and returns.  It is also possible to specify a timeout.</p>
-<p>The <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> method wakes up one of the threads waiting for
-the condition variable, if any are waiting.  The <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a>
+<p>The <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> method wakes up one of the threads waiting for
+the condition variable, if any are waiting.  The <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all()</code></a>
 method wakes up all threads waiting for the condition variable.</p>
-<p>Note: the <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> and <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a> methods
+<p>Note: the <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> and <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all()</code></a> methods
 don’t release the lock; this means that the thread or threads awakened will
-not return from their <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait</code></a> call immediately, but only when
-the thread that called <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> or <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a>
+not return from their <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait()</code></a> call immediately, but only when
+the thread that called <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> or <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all()</code></a>
 finally relinquishes ownership of the lock.</p>
 <p>The typical programming style using condition variables uses the lock to
 synchronize access to some shared state; threads that are interested in a
-particular change of state call <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait</code></a> repeatedly until they
+particular change of state call <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait()</code></a> repeatedly until they
 see the desired state, while threads that modify the state call
-<a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> or <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a> when they change
+<a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> or <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all()</code></a> when they change
 the state in such a way that it could possibly be a desired state for one
 of the waiters.  For example, the following code is a generic
 producer-consumer situation with unlimited buffer capacity:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Consume one item
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Consume one item</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cv</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">an_item_is_available</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cv</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">wait</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_an_available_item</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Produce one item
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Produce one item</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cv</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">make_an_item_available</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cv</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">notify</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The <code>while</code> loop checking for the application’s condition is necessary
-because <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait</code></a> can return after an arbitrary long time,
-and the condition which prompted the <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> call may
+because <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait()</code></a> can return after an arbitrary long time,
+and the condition which prompted the <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> call may
 no longer hold true.  This is inherent to multi-threaded programming.  The
-<a class="reference internal" href="threading.html#py:method:threading.Condition.wait_for"><code class="xref py method docutils literal">wait_for</code></a> method can be used to automate the condition
+<a class="reference internal" href="threading.html#py:method:threading.Condition.wait_for"><code class="xref py method docutils literal">wait_for()</code></a> method can be used to automate the condition
 checking, and eases the computation of timeouts:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Consume an item
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Consume an item</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cv</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cv</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">wait_for</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">an_item_is_available</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_an_available_item</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>To choose between <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> and <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a>,
+<p>To choose between <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> and <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all()</code></a>,
 consider whether one state change can be interesting for only one or several
 waiting threads.  E.g. in a typical producer-consumer situation, adding one
 item to the buffer only needs to wake up one consumer thread.</p>
@@ -1347,14 +1339,14 @@ the underlying lock; there is no return value.</p>
 not acquired the lock when this method is called, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is
 raised.</p>
 <p>This method releases the underlying lock, and then blocks until it is
-awakened by a <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> or <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a> call for the same
+awakened by a <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> or <a class="reference internal" href="threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all()</code></a> call for the same
 condition variable in another thread, or until the optional timeout
 occurs.  Once awakened or timed out, it re-acquires the lock and returns.</p>
 <p>When the <em>timeout</em> argument is present and not <code>None</code>, it should be a
 floating-point number specifying a timeout for the operation in seconds
 (or fractions thereof).</p>
 <p>When the underlying lock is an <a class="reference internal" href="threading.html#py:class:threading.RLock"><code class="xref py class docutils literal">RLock</code></a>, it is not released using
-its <a class="reference internal" href="threading.html#py:method:threading.Condition.release"><code class="xref py method docutils literal">release</code></a> method, since this may not actually unlock the lock
+its <a class="reference internal" href="threading.html#py:method:threading.Condition.release"><code class="xref py method docutils literal">release()</code></a> method, since this may not actually unlock the lock
 when it was acquired multiple times recursively.  Instead, an internal
 interface of the <a class="reference internal" href="threading.html#py:class:threading.RLock"><code class="xref py class docutils literal">RLock</code></a> class is used, which really unlocks it
 even when it has been recursively acquired several times. Another internal
@@ -1373,7 +1365,7 @@ case it is <code>False</code>.</p>
   <dd><p>Wait until a condition evaluates to true.  <em>predicate</em> should be a
 callable which result will be interpreted as a boolean value.
 A <em>timeout</em> may be provided giving the maximum time to wait.</p>
-<p>This utility method may call <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait</code></a> repeatedly until the predicate
+<p>This utility method may call <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait()</code></a> repeatedly until the predicate
 is satisfied, or until a timeout occurs. The return value is
 the last return value of the predicate and will evaluate to
 <code>False</code> if the method timed out.</p>
@@ -1382,7 +1374,7 @@ writing:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">predicate</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cv</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">wait</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Therefore, the same rules apply as with <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait</code></a>: The lock must be
+<p>Therefore, the same rules apply as with <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait()</code></a>: The lock must be
 held when called and is re-acquired on return.  The predicate is evaluated
 with the lock held.</p>
 <div class="versionadded">
@@ -1401,15 +1393,15 @@ variable; it is a no-op if no threads are waiting.</p>
 threads are waiting.  However, it’s not safe to rely on this behavior.
 A future, optimized implementation may occasionally wake up more than
 <em>n</em> threads.</p>
-<p>Note: an awakened thread does not actually return from its <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait</code></a>
-call until it can reacquire the lock.  Since <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a> does not
+<p>Note: an awakened thread does not actually return from its <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">wait()</code></a>
+call until it can reacquire the lock.  Since <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a> does not
 release the lock, its caller should.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:threading.Condition.notify_all"><code class="sig-name">notify_all()</code></dt>
   <dd><p>Wake up all threads waiting on this condition.  This method acts like
-<a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify</code></a>, but wakes up all waiting threads instead of one. If the
+<a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a>, but wakes up all waiting threads instead of one. If the
 calling thread has not acquired the lock when this method is called, a
 <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.</p>
 <p>The method <code>notifyAll</code> is a deprecated alias for this method.</p>
@@ -1420,19 +1412,19 @@ calling thread has not acquired the lock when this method is called, a
 <h3 id="semaphore-objects">Semaphore objects</h3>
 <p>This is one of the oldest synchronization primitives in the history of computer
 science, invented by the early Dutch computer scientist Edsger W. Dijkstra (he
-used the names <code>P()</code> and <code>V()</code> instead of <a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire</code></a> and
-<a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release</code></a>).</p>
+used the names <code>P()</code> and <code>V()</code> instead of <a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire()</code></a> and
+<a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release()</code></a>).</p>
 <p>A semaphore manages an internal counter which is decremented by each
-<a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire</code></a> call and incremented by each <a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release</code></a>
-call.  The counter can never go below zero; when <a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire</code></a>
+<a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire()</code></a> call and incremented by each <a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release()</code></a>
+call.  The counter can never go below zero; when <a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire()</code></a>
 finds that it is zero, it blocks, waiting until some other thread calls
-<a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release</code></a>.</p>
+<a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release()</code></a>.</p>
 <p>Semaphores also support the <a href="threading.html#with-locks">context management protocol</a>.</p>
 <dl class="py class">
   <dt id="py:class:threading.Semaphore"><em class="property">class</em> <code class="sig-name">Semaphore(value=1)</code></dt>
   <dd><p>This class implements semaphore objects.  A semaphore manages an atomic
-counter representing the number of <a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release</code></a> calls minus the number of
-<a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire</code></a> calls, plus an initial value.  The <a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire</code></a> method
+counter representing the number of <a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release()</code></a> calls minus the number of
+<a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire()</code></a> calls, plus an initial value.  The <a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire()</code></a> method
 blocks if necessary until it can return without making the counter negative.
 If not given, <em>value</em> defaults to 1.</p>
 <p>The optional argument gives the initial <em>value</em> for the internal counter; it
@@ -1451,9 +1443,9 @@ raised.</p>
 one and return <code>True</code> immediately.</p>
 </li>
 <li><p>If the internal counter is zero on entry, block until awoken by a call to
-<a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release</code></a>.  Once awoken (and the counter is greater
+<a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release()</code></a>.  Once awoken (and the counter is greater
 than 0), decrement the counter by 1 and return <code>True</code>.  Exactly one
-thread will be awoken by each call to <a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release</code></a>.  The
+thread will be awoken by each call to <a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release()</code></a>.  The
 order in which threads are awoken should not be relied on.</p>
 </li>
 </ul>
@@ -1503,8 +1495,7 @@ you should use a bounded semaphore.  Before spawning any worker threads, your
 main thread would initialize the semaphore:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">maxconnections</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ...
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pool_sema</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">BoundedSemaphore</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">value</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">maxconnections</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Once spawned, worker threads call the semaphore’s acquire and release methods
 when they need to connect to the server:</p>
@@ -1512,8 +1503,7 @@ when they need to connect to the server:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pool_sema</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">conn</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">connectdb</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ... use connection ...
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ... use connection ...</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-finally hl-python"><span class="hl-keyword hl-control hl-exception hl-finally hl-python">finally</span><span class="hl-punctuation hl-section hl-block hl-exception hl-finally hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">conn</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The use of a bounded semaphore reduces the chance that a programming error which
@@ -1522,13 +1512,13 @@ causes the semaphore to be released more than it’s acquired will go undetected
 <p>This is one of the simplest mechanisms for communication between threads: one
 thread signals an event and other threads wait for it.</p>
 <p>An event object manages an internal flag that can be set to true with the
-<a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set</code></a> method and reset to false with the <a class="reference internal" href="threading.html#py:method:threading.Event.clear"><code class="xref py method docutils literal">clear</code></a>
-method.  The <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait</code></a> method blocks until the flag is true.</p>
+<a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set()</code></a> method and reset to false with the <a class="reference internal" href="threading.html#py:method:threading.Event.clear"><code class="xref py method docutils literal">clear()</code></a>
+method.  The <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait()</code></a> method blocks until the flag is true.</p>
 <dl class="py class">
   <dt id="py:class:threading.Event"><em class="property">class</em> <code class="sig-name">Event()</code></dt>
   <dd><p>Class implementing event objects.  An event manages a flag that can be set to
-true with the <a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set</code></a> method and reset to false with the
-<a class="reference internal" href="threading.html#py:method:threading.Event.clear"><code class="xref py method docutils literal">clear</code></a> method.  The <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait</code></a> method blocks until the flag is true.
+true with the <a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set()</code></a> method and reset to false with the
+<a class="reference internal" href="threading.html#py:method:threading.Event.clear"><code class="xref py method docutils literal">clear()</code></a> method.  The <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait()</code></a> method blocks until the flag is true.
 The flag is initially false.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -1543,14 +1533,14 @@ The flag is initially false.</p>
 <dl class="py method">
   <dt id="py:method:threading.Event.set"><code class="sig-name">set()</code></dt>
   <dd><p>Set the internal flag to true. All threads waiting for it to become true
-are awakened. Threads that call <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait</code></a> once the flag is true will
+are awakened. Threads that call <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait()</code></a> once the flag is true will
 not block at all.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:threading.Event.clear"><code class="sig-name">clear()</code></dt>
   <dd><p>Reset the internal flag to false. Subsequently, threads calling
-<a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait</code></a> will block until <a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set</code></a> is called to set the internal
+<a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait()</code></a> will block until <a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set()</code></a> is called to set the internal
 flag to true again.</p>
 </dd>
 </dl>
@@ -1578,7 +1568,7 @@ of time has passed — a timer.  <a class="reference internal" href="threading.h
 and as such also functions as an example of creating custom threads.</p>
 <p>Timers are started, as with threads, by calling their <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">Timer.start</code></a>
 method.  The timer can be stopped (before its action has begun) by calling the
-<a class="reference internal" href="threading.html#py:method:threading.Timer.cancel"><code class="xref py method docutils literal">cancel</code></a> method.  The interval the timer will wait before
+<a class="reference internal" href="threading.html#py:method:threading.Timer.cancel"><code class="xref py method docutils literal">cancel()</code></a> method.  The interval the timer will wait before
 executing its action may not be exactly the same as the interval specified by
 the user.</p>
 <p>For example:</p>
@@ -1612,8 +1602,8 @@ only work if the timer is still in its waiting stage.</p>
 </div>
 <p>This class provides a simple synchronization primitive for use by a fixed number
 of threads that need to wait for each other.  Each of the threads tries to pass
-the barrier by calling the <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait</code></a> method and will block until
-all of the threads have made their <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait</code></a> calls. At this point,
+the barrier by calling the <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait()</code></a> method and will block until
+all of the threads have made their <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait()</code></a> calls. At this point,
 the threads are released simultaneously.</p>
 <p>The barrier can be reused any number of times for the same number of threads.</p>
 <p>As an example, here is a simple way to synchronize a client and server thread:</p>
@@ -1637,7 +1627,7 @@ the threads are released simultaneously.</p>
   <dd><p>Create a barrier object for <em>parties</em> number of threads.  An <em>action</em>, when
 provided, is a callable to be called by one of the threads when they are
 released.  <em>timeout</em> is the default timeout value if none is specified for
-the <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait</code></a> method.</p>
+the <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait()</code></a> method.</p>
 <dl class="py method">
   <dt id="py:method:threading.Barrier.wait"><code class="sig-name">wait(timeout=None)</code></dt>
   <dd><p>Pass the barrier.  When all the threads party to the barrier have called
@@ -1650,8 +1640,7 @@ housekeeping, e.g.:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">barrier</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">wait</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Only one thread needs to print this
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Only one thread needs to print this</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">passed the barrier<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If an <em>action</em> was provided to the constructor, one of the threads will
 have called it prior to being released.  Should this call raise an error,
@@ -1673,7 +1662,7 @@ barrier is broken it may be better to just leave it and create a new one.</p>
 <dl class="py method">
   <dt id="py:method:threading.Barrier.abort"><code class="sig-name">abort()</code></dt>
   <dd><p>Put the barrier into a broken state.  This causes any active or future
-calls to <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait</code></a> to fail with the <a class="reference internal" href="threading.html#py:exception:threading.BrokenBarrierError"><code class="xref py class docutils literal">BrokenBarrierError</code></a>.  Use
+calls to <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait()</code></a> to fail with the <a class="reference internal" href="threading.html#py:exception:threading.BrokenBarrierError"><code class="xref py class docutils literal">BrokenBarrierError</code></a>.  Use
 this for example if one of the threads needs to abort, to avoid deadlocking the
 application.</p>
 <p>It may be preferable to simply create the barrier with a sensible
@@ -1718,8 +1707,7 @@ the following snippet:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">some_lock</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">acquire</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> do something...
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> do something...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-finally hl-python"><span class="hl-keyword hl-control hl-exception hl-finally hl-python">finally</span><span class="hl-punctuation hl-section hl-block hl-exception hl-finally hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">some_lock</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">release</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Currently, <a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">Lock</code></a>, <a class="reference internal" href="threading.html#py:class:threading.RLock"><code class="xref py class docutils literal">RLock</code></a>, <a class="reference internal" href="threading.html#py:class:threading.Condition"><code class="xref py class docutils literal">Condition</code></a>,

@@ -461,16 +461,12 @@ as mirroring other FTP servers.  It is also used by the module
 <p>Here’s a sample session using the <a class="reference internal" href="ftplib.html#py:module:ftplib" title="ftplib: FTP protocol client (requires sockets)."><code class="xref py module docutils literal">ftplib</code></a> module:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">ftplib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-variable hl-other hl-constant hl-python">FTP</span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">FTP</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ftp.us.debian.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> connect to host, default port
-</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">login</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>                     <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> user anonymous, passwd anonymous@
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">FTP</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ftp.us.debian.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> connect to host, default port</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">login</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>                     <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> user anonymous, passwd anonymous@</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">230 Login successful.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">cwd</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">debian<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>               <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> change into &quot;debian&quot; directory
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">cwd</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">debian<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>               <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> change into &quot;debian&quot; directory</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">250 Directory successfully changed.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">retrlines</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">LIST<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>           <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> list directory contents
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ftp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">retrlines</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">LIST<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>           <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> list directory contents</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rw</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rw</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">r</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span>    <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1176</span>     <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1176</span>         <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1063</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Jun</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">15</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">18</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">README</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">drwxr</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sr</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span>    <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1176</span>     <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1176</span>         <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4096</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Dec</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">19</span>  <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2000</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pool</span></span></span>
@@ -505,7 +501,7 @@ by the constructor.</p>
 <dd><p>Account information to be used for the <code>ACCT</code> FTP command. Few systems implement this. See <a href="https://datatracker.ietf.org/doc/html/rfc959.html">RFC-959</a> for more details.</p>
 </dd>
 <dt>:param timeout:</dt>
-<dd><p>A timeout in seconds for blocking operations like <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.connect"><code class="xref py method docutils literal">connect</code></a>
+<dd><p>A timeout in seconds for blocking operations like <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.connect"><code class="xref py method docutils literal">connect()</code></a>
 (default: the global default timeout setting).</p>
 </dd>
 </dl>
@@ -690,7 +686,7 @@ Defaults to <code>8192</code>.</p>
 </dd>
 <dt>:param int rest:</dt>
 <dd><p>A <code>REST</code> command to be sent to the server.
-See the documentation for the <em>rest</em> parameter of the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a> method.</p>
+See the documentation for the <em>rest</em> parameter of the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd()</code></a> method.</p>
 </dd>
 </dl>
 </dd>
@@ -699,7 +695,7 @@ See the documentation for the <em>rest</em> parameter of the <a class="reference
   <dt id="py:method:ftplib.FTP.retrlines"><code class="sig-name">FTP.retrlines(cmd, callback=None)</code></dt>
   <dd><p>Retrieve a file or directory listing in the encoding specified by the
 <em>encoding</em> parameter at initialization.
-<em>cmd</em> should be an appropriate <code>RETR</code> command (see <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.retrbinary"><code class="xref py method docutils literal">retrbinary</code></a>) or
+<em>cmd</em> should be an appropriate <code>RETR</code> command (see <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.retrbinary"><code class="xref py method docutils literal">retrbinary()</code></a>) or
 a command such as <code>LIST</code> or <code>NLST</code> (usually just the string <code>'LIST'</code>).
 <code>LIST</code> retrieves a list of files and information about those files.
 <code>NLST</code> retrieves a list of file names.
@@ -723,7 +719,7 @@ Passive mode is on by default.</p>
 </dd>
 <dt>:param fp:</dt>
 <dd><p>A file object (opened in binary mode) which is read until EOF,
-using its <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read</code></a> method in blocks of size <em>blocksize</em>
+using its <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read()</code></a> method in blocks of size <em>blocksize</em>
 to provide the data to be stored.</p>
 </dd>
 </dl>
@@ -743,7 +739,7 @@ with its single argument being the data as <a class="reference internal" href="s
 <dl>
 <dt>:param int rest:</dt>
 <dd><p>A <code>REST</code> command to be sent to the server.
-See the documentation for the <em>rest</em> parameter of the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a> method.</p>
+See the documentation for the <em>rest</em> parameter of the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd()</code></a> method.</p>
 </dd>
 </dl>
 <div class="versionchanged">
@@ -755,8 +751,8 @@ See the documentation for the <em>rest</em> parameter of the <a class="reference
 <dl class="py method">
   <dt id="py:method:ftplib.FTP.storlines"><code class="sig-name">FTP.storlines(cmd, fp, callback=None)</code></dt>
   <dd><p>Store a file in line mode.  <em>cmd</em> should be an appropriate
-<code>STOR</code> command (see <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.storbinary"><code class="xref py method docutils literal">storbinary</code></a>).  Lines are read until EOF from the
-<a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>fp</em> (opened in binary mode) using its <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline</code></a>
+<code>STOR</code> command (see <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.storbinary"><code class="xref py method docutils literal">storbinary()</code></a>).  Lines are read until EOF from the
+<a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>fp</em> (opened in binary mode) using its <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline()</code></a>
 method to provide the data to be stored.  <em>callback</em> is an optional single
 parameter callable that is called on each line after it is sent.</p>
 </dd>
@@ -771,20 +767,20 @@ socket for the connection.</p>
 <p>If optional <em>rest</em> is given, a <code>REST</code> command is sent to the server, passing
 <em>rest</em> as an argument.  <em>rest</em> is usually a byte offset into the requested file,
 telling the server to restart sending the file’s bytes at the requested offset,
-skipping over the initial bytes.  Note however that the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a>
+skipping over the initial bytes.  Note however that the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd()</code></a>
 method converts <em>rest</em> to a string with the <em>encoding</em> parameter specified
 at initialization, but no check is performed on the string’s contents.  If the
 server does not recognize the <code>REST</code> command, an <a class="reference internal" href="ftplib.html#py:exception:ftplib.error_reply"><code class="xref py exception docutils literal">error_reply</code></a> exception
-will be raised.  If this happens, simply call <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a> without a
+will be raised.  If this happens, simply call <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd()</code></a> without a
 <em>rest</em> argument.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:ftplib.FTP.ntransfercmd"><code class="sig-name">FTP.ntransfercmd(cmd, rest=None)</code></dt>
-  <dd><p>Like <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a>, but returns a tuple of the data connection and the
+  <dd><p>Like <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd()</code></a>, but returns a tuple of the data connection and the
 expected size of the data.  If the expected size could not be computed, <code>None</code>
 will be returned as the expected size.  <em>cmd</em> and <em>rest</em> means the same thing as
-in <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd</code></a>.</p>
+in <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -810,7 +806,7 @@ directory).  Multiple arguments can be used to pass non-standard options to
 the <code>NLST</code> command.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>If your server supports the command, <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.mlsd"><code class="xref py method docutils literal">mlsd</code></a> offers a better API.</p>
+<p>If your server supports the command, <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.mlsd"><code class="xref py method docutils literal">mlsd()</code></a> offers a better API.</p>
 </div>
 </dd>
 </dl>
@@ -820,11 +816,11 @@ the <code>NLST</code> command.</p>
 standard output.  The optional <em>argument</em> is a directory to list (default is the
 current server directory).  Multiple arguments can be used to pass non-standard
 options to the <code>LIST</code> command.  If the last argument is a function, it is used
-as a <em>callback</em> function as for <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.retrlines"><code class="xref py method docutils literal">retrlines</code></a>; the default prints to
+as a <em>callback</em> function as for <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.retrlines"><code class="xref py method docutils literal">retrlines()</code></a>; the default prints to
 <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a>.  This method returns <code>None</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>If your server supports the command, <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.mlsd"><code class="xref py method docutils literal">mlsd</code></a> offers a better API.</p>
+<p>If your server supports the command, <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.mlsd"><code class="xref py method docutils literal">mlsd()</code></a> offers a better API.</p>
 </div>
 </dd>
 </dl>
@@ -873,17 +869,17 @@ common server implementations.</p>
   <dd><p>Send a <code>QUIT</code> command to the server and close the connection. This is the
 “polite” way to close a connection, but it may raise an exception if the server
 responds with an error to the <code>QUIT</code> command.  This implies a call to the
-<a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.close"><code class="xref py method docutils literal">close</code></a> method which renders the <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> instance useless for
+<a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.close"><code class="xref py method docutils literal">close()</code></a> method which renders the <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> instance useless for
 subsequent calls (see below).</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:ftplib.FTP.close"><code class="sig-name">FTP.close()</code></dt>
   <dd><p>Close the connection unilaterally.  This should not be applied to an already
-closed connection such as after a successful call to <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.quit"><code class="xref py method docutils literal">quit</code></a>.
+closed connection such as after a successful call to <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.quit"><code class="xref py method docutils literal">quit()</code></a>.
 After this call the <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> instance should not be used any more (after
-a call to <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.close"><code class="xref py method docutils literal">close</code></a> or <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.quit"><code class="xref py method docutils literal">quit</code></a> you cannot reopen the
-connection by issuing another <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.login"><code class="xref py method docutils literal">login</code></a> method).</p>
+a call to <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.close"><code class="xref py method docutils literal">close()</code></a> or <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.quit"><code class="xref py method docutils literal">quit()</code></a> you cannot reopen the
+connection by issuing another <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.login"><code class="xref py method docutils literal">login()</code></a> method).</p>
 </dd>
 </dl>
 </dd>
@@ -898,7 +894,7 @@ before authenticating.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The user must explicitly secure the data connection
-by calling the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP_TLS.prot_p"><code class="xref py method docutils literal">prot_p</code></a> method.</p>
+by calling the <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP_TLS.prot_p"><code class="xref py method docutils literal">prot_p()</code></a> method.</p>
 </div>
 <dl>
 <dt>:param str host:</dt>
@@ -926,7 +922,7 @@ Please read <a href="ssl.html#ssl-security">Security considerations</a> for best
 <p>:type context: <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a></p>
 <dl>
 <dt>:param timeout:</dt>
-<dd><p>A timeout in seconds for blocking operations like <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.connect"><code class="xref py method docutils literal">connect</code></a>
+<dd><p>A timeout in seconds for blocking operations like <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.connect"><code class="xref py method docutils literal">connect()</code></a>
 (default: the global default timeout setting).</p>
 </dd>
 </dl>

@@ -387,7 +387,7 @@ whoever provided Python to you).
 If you are the distributor, see <a href="../using/configure.html#optional-module-requirements">Requirements for optional modules</a>.</p>
 <p>The data compression is provided by the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module.</p>
 <p>The <a class="reference internal" href="gzip.html#py:module:gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py module docutils literal">gzip</code></a> module provides the <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> class, as well as the
-<a class="reference internal" href="gzip.html#py:function:gzip.open"><code class="xref py function docutils literal">open</code></a>, <a class="reference internal" href="gzip.html#py:function:gzip.compress"><code class="xref py function docutils literal">compress</code></a> and <a class="reference internal" href="gzip.html#py:function:gzip.decompress"><code class="xref py function docutils literal">decompress</code></a> convenience functions.
+<a class="reference internal" href="gzip.html#py:function:gzip.open"><code class="xref py function docutils literal">open()</code></a>, <a class="reference internal" href="gzip.html#py:function:gzip.compress"><code class="xref py function docutils literal">compress()</code></a> and <a class="reference internal" href="gzip.html#py:function:gzip.decompress"><code class="xref py function docutils literal">decompress()</code></a> convenience functions.
 The <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> class reads and writes <strong class="program">gzip</strong>-format files,
 automatically compressing or decompressing the data so that it looks like an
 ordinary <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.</p>
@@ -440,7 +440,7 @@ files.</p>
 <dl class="py class">
   <dt id="py:class:gzip.GzipFile"><em class="property">class</em> <code class="sig-name">GzipFile(filename=None, mode=None, compresslevel=9, fileobj=None, mtime=None)</code></dt>
   <dd><p>Constructor for the <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> class, which simulates most of the
-methods of a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, with the exception of the <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a>
+methods of a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, with the exception of the <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a>
 method.  At least one of <em>fileobj</em> and <em>filename</em> must be given a non-trivial
 value.</p>
 <p>The new class instance is based on <em>fileobj</em>, which can be a regular file, an
@@ -458,7 +458,7 @@ written.  The default is the mode of <em>fileobj</em> if discernible; otherwise,
 default is <code>'rb'</code>.  In future Python releases the mode of <em>fileobj</em> will
 not be used.  It is better to always specify <em>mode</em> for writing.</p>
 <p>Note that the file is always opened in binary mode. To open a compressed file
-in text mode, use <a class="reference internal" href="gzip.html#py:function:gzip.open"><code class="xref py function docutils literal">open</code></a> (or wrap your <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> with an
+in text mode, use <a class="reference internal" href="gzip.html#py:function:gzip.open"><code class="xref py function docutils literal">open()</code></a> (or wrap your <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> with an
 <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a>).</p>
 <p>The <em>compresslevel</em> argument is an integer from <code>0</code> to <code>9</code> controlling
 the level of compression; <code>1</code> is fastest and produces the least
@@ -469,14 +469,14 @@ is in Unix format, i.e., seconds since 00:00:00 UTC, January 1, 1970.
 If <em>mtime</em> is omitted or <code>None</code>, the current time is used. Use <em>mtime</em> = 0
 to generate a compressed stream that does not depend on creation time.</p>
 <p>See below for the <a class="reference internal" href="gzip.html#py:attribute:gzip.GzipFile.mtime"><code class="xref py attribute docutils literal">mtime</code></a> attribute that is set when decompressing.</p>
-<p>Calling a <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> object’s <code class="xref py method docutils literal">close</code> method does not close
+<p>Calling a <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> object’s <code class="xref py method docutils literal">close()</code> method does not close
 <em>fileobj</em>, since you might wish to append more material after the compressed
 data.  This also allows you to pass an <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> object opened for
 writing as <em>fileobj</em>, and retrieve the resulting memory buffer using the
-<a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> object’s <a class="reference internal" href="io.html#py:method:io.BytesIO.getvalue"><code class="xref py method docutils literal">getvalue</code></a> method.</p>
+<a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> object’s <a class="reference internal" href="io.html#py:method:io.BytesIO.getvalue"><code class="xref py method docutils literal">getvalue()</code></a> method.</p>
 <p><a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> supports the <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> interface,
 including iteration and the :keyword:`with` statement.  Only the
-<a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a> method isn’t implemented.</p>
+<a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a> method isn’t implemented.</p>
 <p><a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> also provides the following method and attribute:</p>
 <dl class="py method">
   <dt id="py:method:gzip.GzipFile.peek"><code class="sig-name">peek(n)</code></dt>
@@ -484,7 +484,7 @@ including iteration and the :keyword:`with` statement.  Only the
 The number of bytes returned may be more or less than requested.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>While calling <a class="reference internal" href="gzip.html#py:method:gzip.GzipFile.peek"><code class="xref py method docutils literal">peek</code></a> does not change the file position of
+<p>While calling <a class="reference internal" href="gzip.html#py:method:gzip.GzipFile.peek"><code class="xref py method docutils literal">peek()</code></a> does not change the file position of
 the <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a>, it may change the position of the underlying
 file object (e.g. if the <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> was constructed with the
 <em>fileobj</em> parameter).</p>
@@ -514,7 +514,7 @@ The initial value before reading any headers is <code>None</code>.</p>
 <dl class="py attribute">
   <dt id="py:attribute:gzip.GzipFile.name"><code class="sig-name">name</code></dt>
   <dd><p>The path to the gzip file on disk, as a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.
-Equivalent to the output of <a class="reference internal" href="os.html#py:function:os.fspath"><code class="xref py function docutils literal">os.fspath</code></a> on the original input path,
+Equivalent to the output of <a class="reference internal" href="os.html#py:function:os.fspath"><code class="xref py function docutils literal">os.fspath()</code></a> on the original input path,
 with no other normalization, resolution or expansion.</p>
 </dd>
 </dl>
@@ -529,7 +529,7 @@ with no other normalization, resolution or expansion.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>The <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read1"><code class="xref py method docutils literal">io.BufferedIOBase.read1</code></a> method is now implemented.</p>
+<p>The <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read1"><code class="xref py method docutils literal">io.BufferedIOBase.read1()</code></a> method is now implemented.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -539,7 +539,7 @@ with no other normalization, resolution or expansion.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>Added support for writing arbitrary
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a>.
-The <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a> method now accepts an argument of
+The <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a> method now accepts an argument of
 <code>None</code>.</p>
 </div>
 <div class="versionchanged">
@@ -575,7 +575,7 @@ but <em>mtime</em> defaults to 0 for reproducible output.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>Speed is improved by compressing all data at once instead of in a
 streamed fashion. Calls with <em>mtime</em> set to <code>0</code> are delegated to
-<a class="reference internal" href="zlib.html#py:function:zlib.compress"><code class="xref py function docutils literal">zlib.compress</code></a> for better speed. In this situation the
+<a class="reference internal" href="zlib.html#py:function:zlib.compress"><code class="xref py function docutils literal">zlib.compress()</code></a> for better speed. In this situation the
 output may contain a gzip header “OS” byte value other than 255
 “unknown” as supplied by the underlying zlib implementation.</p>
 </div>
@@ -597,7 +597,7 @@ pass <code>None</code> to <em>mtime</em>.</p>
   <dd><p>Decompress the <em>data</em>, returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object containing the
 uncompressed data. This function is capable of decompressing multi-member
 gzip data (multiple gzip blocks concatenated together). When the data is
-certain to contain only one member the <a class="reference internal" href="zlib.html#py:function:zlib.decompress"><code class="xref py function docutils literal">zlib.decompress</code></a> function with
+certain to contain only one member the <a class="reference internal" href="zlib.html#py:function:zlib.decompress"><code class="xref py function docutils literal">zlib.decompress()</code></a> function with
 <em>wbits</em> set to 31 is faster.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>

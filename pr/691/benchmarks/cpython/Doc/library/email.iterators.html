@@ -448,7 +448,7 @@ message object trees.</p>
 string payloads line-by-line.  It skips over all the subpart headers, and it
 skips over any subpart with a payload that isn’t a Python string.  This is
 somewhat equivalent to reading the flat text representation of the message from
-a file using <a class="reference internal" href="io.html#py:method:io.TextIOBase.readline"><code class="xref py method docutils literal">readline</code></a>, skipping over all the
+a file using <a class="reference internal" href="io.html#py:method:io.TextIOBase.readline"><code class="xref py method docutils literal">readline()</code></a>, skipping over all the
 intervening headers.</p>
 <p>Optional <em>decode</em> is passed through to <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_payload"><code class="xref py method docutils literal">Message.get_payload</code></a>.</p>
 </dd>
@@ -460,7 +460,7 @@ match the MIME type specified by <em>maintype</em> and <em>subtype</em>.</p>
 <p>Note that <em>subtype</em> is optional; if omitted, then subpart MIME type matching is
 done only with the main type.  <em>maintype</em> is optional too; it defaults to
 :mimetype:`text`.</p>
-<p>Thus, by default <a class="reference internal" href="email.iterators.html#py:function:email.iterators.typed_subpart_iterator"><code class="xref py function docutils literal">typed_subpart_iterator</code></a> returns each subpart that has a
+<p>Thus, by default <a class="reference internal" href="email.iterators.html#py:function:email.iterators.typed_subpart_iterator"><code class="xref py function docutils literal">typed_subpart_iterator()</code></a> returns each subpart that has a
 MIME type of :mimetype:`text/\*`.</p>
 </dd>
 </dl>
@@ -489,7 +489,7 @@ multipart/mixed
             text/plain
     text/plain</pre></div>
 <p>Optional <em>fp</em> is a file-like object to print the output to.  It must be
-suitable for Python’s <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a> function.  <em>level</em> is used internally.
+suitable for Python’s <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a> function.  <em>level</em> is used internally.
 <em>include_default</em>, if true, prints the default type as well.</p>
 </dd>
 </dl>

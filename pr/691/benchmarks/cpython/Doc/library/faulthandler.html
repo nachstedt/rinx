@@ -406,7 +406,7 @@
 </div>
 <hr />
 <p>This module contains functions to dump Python tracebacks explicitly, on a fault,
-after a timeout, or on a user signal. Call <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable</code></a> to
+after a timeout, or on a user signal. Call <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable()</code></a> to
 install fault handlers for the <a class="reference internal" href="signal.html#py:data:signal.SIGSEGV"><code class="xref py data docutils literal">SIGSEGV</code></a>,
 <a class="reference internal" href="signal.html#py:data:signal.SIGFPE"><code class="xref py data docutils literal">SIGFPE</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGABRT"><code class="xref py data docutils literal">SIGABRT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGBUS"><code class="xref py data docutils literal">SIGBUS</code></a>, and
 <a class="reference internal" href="signal.html#py:data:signal.SIGILL"><code class="xref py data docutils literal">SIGILL</code></a> signals. You can also
@@ -414,7 +414,7 @@ enable them at startup by setting the :envvar:`PYTHONFAULTHANDLER` environment
 variable or by using the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X</code></a> <code>faulthandler</code> command line option.</p>
 <p>The fault handler is compatible with system fault handlers like Apport or the
 Windows fault handler. The module uses an alternative stack for signal handlers
-if the <code class="xref c function docutils literal">sigaltstack</code> function is available. This allows it to dump the
+if the <code class="xref c function docutils literal">sigaltstack()</code> function is available. This allows it to dump the
 traceback even on a stack overflow.</p>
 <p>The fault handler is called on catastrophic cases and therefore can only use
 signal-safe functions (e.g. it cannot allocate memory on the heap). Because of
@@ -436,10 +436,10 @@ displayed. (no source code)</p>
 </ul>
 <p>By default, the Python traceback is written to <a class="reference internal" href="sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>. To see
 tracebacks, applications must be run in the terminal. A log file can
-alternatively be passed to <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable</code></a>.</p>
+alternatively be passed to <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable()</code></a>.</p>
 <p>The module is implemented in C, so tracebacks can be dumped on a crash or when
 Python is deadlocked.</p>
-<p>The <a href="devmode.html#devmode">Python Development Mode</a> calls <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable</code></a>
+<p>The <a href="devmode.html#devmode">Python Development Mode</a> calls <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable()</code></a>
 at Python startup.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -459,7 +459,7 @@ at Python startup.</p>
 <code>False</code>, dump only the current thread.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="traceback.html#py:function:traceback.print_tb"><code class="xref py function docutils literal">traceback.print_tb</code></a>, which can be used to print a traceback object.</p>
+<p><a class="reference internal" href="traceback.html#py:function:traceback.print_tb"><code class="xref py function docutils literal">traceback.print_tb()</code></a>, which can be used to print a traceback object.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -503,7 +503,7 @@ thread.</p>
 <p>The <em>file</em> must be kept open until the fault handler is disabled: see
 <a href="faulthandler.html#faulthandler-fd">issue with file descriptors</a>.</p>
 <p>If <em>c_stack</em> is <code>True</code>, then the C stack trace is printed after the Python
-traceback, unless the system does not support it. See <a class="reference internal" href="faulthandler.html#py:function:faulthandler.dump_c_stack"><code class="xref py function docutils literal">dump_c_stack</code></a> for
+traceback, unless the system does not support it. See <a class="reference internal" href="faulthandler.html#py:function:faulthandler.dump_c_stack"><code class="xref py function docutils literal">dump_c_stack()</code></a> for
 more information on compatibility.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -532,7 +532,7 @@ prevent the risk of data races.</p>
 <dl class="py function">
   <dt id="py:function:faulthandler.disable"><code class="sig-name">disable()</code></dt>
   <dd><p>Disable the fault handler: uninstall the signal handlers installed by
-<a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">enable</code></a>.</p>
+<a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">enable()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -545,13 +545,13 @@ prevent the risk of data races.</p>
   <dt id="py:function:faulthandler.dump_traceback_later"><code class="sig-name">dump_traceback_later(timeout, repeat=False, file=sys.stderr, exit=False)</code></dt>
   <dd><p>Dump the tracebacks of all threads, after a timeout of <em>timeout</em> seconds, or
 every <em>timeout</em> seconds if <em>repeat</em> is <code>True</code>.  If <em>exit</em> is <code>True</code>, call
-<code class="xref c function docutils literal">_exit</code> with status=1 after dumping the tracebacks.  (Note
-<code class="xref c function docutils literal">_exit</code> exits the process immediately, which means it doesn’t do any
+<code class="xref c function docutils literal">_exit()</code> with status=1 after dumping the tracebacks.  (Note
+<code class="xref c function docutils literal">_exit()</code> exits the process immediately, which means it doesn’t do any
 cleanup like flushing file buffers.) If the function is called twice, the new
 call replaces previous parameters and resets the timeout. The timer has a
 sub-second resolution.</p>
 <p>The <em>file</em> must be kept open until the traceback is dumped or
-<a class="reference internal" href="faulthandler.html#py:function:faulthandler.cancel_dump_traceback_later"><code class="xref py function docutils literal">cancel_dump_traceback_later</code></a> is called: see <a href="faulthandler.html#faulthandler-fd">issue with file
+<a class="reference internal" href="faulthandler.html#py:function:faulthandler.cancel_dump_traceback_later"><code class="xref py function docutils literal">cancel_dump_traceback_later()</code></a> is called: see <a href="faulthandler.html#faulthandler-fd">issue with file
 descriptors</a>.</p>
 <p>This function is implemented using a watchdog thread.</p>
 <div class="versionchanged">
@@ -566,7 +566,7 @@ descriptors</a>.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:faulthandler.cancel_dump_traceback_later"><code class="sig-name">cancel_dump_traceback_later()</code></dt>
-  <dd><p>Cancel the last call to <a class="reference internal" href="faulthandler.html#py:function:faulthandler.dump_traceback_later"><code class="xref py function docutils literal">dump_traceback_later</code></a>.</p>
+  <dd><p>Cancel the last call to <a class="reference internal" href="faulthandler.html#py:function:faulthandler.dump_traceback_later"><code class="xref py function docutils literal">dump_traceback_later()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="dumping-the-traceback-on-a-user-signal">Dumping the traceback on a user signal</h2>
@@ -576,7 +576,7 @@ descriptors</a>.</p>
 the traceback of all threads, or of the current thread if <em>all_threads</em> is
 <code>False</code>, into <em>file</em>. Call the previous handler if chain is <code>True</code>.</p>
 <p>The <em>file</em> must be kept open until the signal is unregistered by
-<a class="reference internal" href="faulthandler.html#py:function:faulthandler.unregister"><code class="xref py function docutils literal">unregister</code></a>: see <a href="faulthandler.html#faulthandler-fd">issue with file descriptors</a>.</p>
+<a class="reference internal" href="faulthandler.html#py:function:faulthandler.unregister"><code class="xref py function docutils literal">unregister()</code></a>: see <a href="faulthandler.html#faulthandler-fd">issue with file descriptors</a>.</p>
 <p>Not available on Windows.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -587,16 +587,16 @@ the traceback of all threads, or of the current thread if <em>all_threads</em> i
 <dl class="py function">
   <dt id="py:function:faulthandler.unregister"><code class="sig-name">unregister(signum)</code></dt>
   <dd><p>Unregister a user signal: uninstall the handler of the <em>signum</em> signal
-installed by <a class="reference internal" href="faulthandler.html#py:function:faulthandler.register"><code class="xref py function docutils literal">register</code></a>. Return <code>True</code> if the signal was registered,
+installed by <a class="reference internal" href="faulthandler.html#py:function:faulthandler.register"><code class="xref py function docutils literal">register()</code></a>. Return <code>True</code> if the signal was registered,
 <code>False</code> otherwise.</p>
 <p>Not available on Windows.</p>
 </dd>
 </dl>
 <a id="faulthandler-fd"></a>
 <h2 id="issue-with-file-descriptors">Issue with file descriptors</h2>
-<p><a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">enable</code></a>, <a class="reference internal" href="faulthandler.html#py:function:faulthandler.dump_traceback_later"><code class="xref py function docutils literal">dump_traceback_later</code></a> and <a class="reference internal" href="faulthandler.html#py:function:faulthandler.register"><code class="xref py function docutils literal">register</code></a> keep the
+<p><a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">enable()</code></a>, <a class="reference internal" href="faulthandler.html#py:function:faulthandler.dump_traceback_later"><code class="xref py function docutils literal">dump_traceback_later()</code></a> and <a class="reference internal" href="faulthandler.html#py:function:faulthandler.register"><code class="xref py function docutils literal">register()</code></a> keep the
 file descriptor of their <em>file</em> argument. If the file is closed and its file
-descriptor is reused by a new file, or if <a class="reference internal" href="os.html#py:function:os.dup2"><code class="xref py function docutils literal">os.dup2</code></a> is used to replace
+descriptor is reused by a new file, or if <a class="reference internal" href="os.html#py:function:os.dup2"><code class="xref py function docutils literal">os.dup2()</code></a> is used to replace
 the file descriptor, the traceback will be written into a different file. Call
 these functions again each time that the file is replaced.</p>
 <h2 id="example">Example</h2>

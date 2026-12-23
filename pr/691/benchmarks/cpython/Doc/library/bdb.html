@@ -426,7 +426,7 @@ formatted:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Breakpoint.bpprint"><code class="sig-name">bpprint(out=None)</code></dt>
-  <dd><p>Print the output of <a class="reference internal" href="bdb.html#py:method:bdb.Breakpoint.bpformat"><code class="xref py method docutils literal">bpformat</code></a> to the file <em>out</em>, or if it is
+  <dd><p>Print the output of <a class="reference internal" href="bdb.html#py:method:bdb.Breakpoint.bpformat"><code class="xref py method docutils literal">bpformat()</code></a> to the file <em>out</em>, or if it is
 <code>None</code>, to standard output.</p>
 </dd>
 </dl>
@@ -498,7 +498,7 @@ frame is considered to originate in a certain module is determined
 by the <code>__name__</code> in the frame globals.</p>
 <p>The <em>backend</em> argument specifies the backend to use for <a class="reference internal" href="bdb.html#py:class:bdb.Bdb"><code class="xref py class docutils literal">Bdb</code></a>. It
 can be either <code>'settrace'</code> or <code>'monitoring'</code>. <code>'settrace'</code> uses
-<a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace</code></a> which has the best backward compatibility. The
+<a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace()</code></a> which has the best backward compatibility. The
 <code>'monitoring'</code> backend uses the new <a class="reference internal" href="sys.monitoring.html#py:module:sys.monitoring" title="sys.monitoring: Access and control event monitoring"><code class="xref py module docutils literal">sys.monitoring</code></a> that was
 introduced in Python 3.12, which can be much more efficient because it
 can disable unused events. We are trying to keep the exact interfaces
@@ -573,7 +573,7 @@ entered.</p>
 <p>For the Python events, specialized functions (see below) are called.  For
 the C events, no action is taken.</p>
 <p>The <em>arg</em> parameter depends on the previous event.</p>
-<p>See the documentation for <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace</code></a> for more information on the
+<p>See the documentation for <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace()</code></a> for more information on the
 trace function.  For more information on code and frame objects, refer to
 <a href="../reference/datamodel.html#types">The standard type hierarchy</a>.</p>
 </dd>
@@ -581,37 +581,37 @@ trace function.  For more information on code and frame objects, refer to
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.dispatch_line"><code class="sig-name">dispatch_line(frame)</code></dt>
   <dd><p>If the debugger should stop on the current line, invoke the
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_line"><code class="xref py method docutils literal">user_line</code></a> method (which should be overridden in subclasses).
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_line"><code class="xref py method docutils literal">user_line()</code></a> method (which should be overridden in subclasses).
 Raise a <a class="reference internal" href="bdb.html#py:exception:bdb.BdbQuit"><code class="xref py exception docutils literal">BdbQuit</code></a> exception if the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">quitting</code></a> flag is set
-(which can be set from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_line"><code class="xref py method docutils literal">user_line</code></a>).  Return a reference to the
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch</code></a> method for further tracing in that scope.</p>
+(which can be set from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_line"><code class="xref py method docutils literal">user_line()</code></a>).  Return a reference to the
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch()</code></a> method for further tracing in that scope.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.dispatch_call"><code class="sig-name">dispatch_call(frame, arg)</code></dt>
   <dd><p>If the debugger should stop on this function call, invoke the
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_call"><code class="xref py method docutils literal">user_call</code></a> method (which should be overridden in subclasses).
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_call"><code class="xref py method docutils literal">user_call()</code></a> method (which should be overridden in subclasses).
 Raise a <a class="reference internal" href="bdb.html#py:exception:bdb.BdbQuit"><code class="xref py exception docutils literal">BdbQuit</code></a> exception if the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">quitting</code></a> flag is set
-(which can be set from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_call"><code class="xref py method docutils literal">user_call</code></a>).  Return a reference to the
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch</code></a> method for further tracing in that scope.</p>
+(which can be set from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_call"><code class="xref py method docutils literal">user_call()</code></a>).  Return a reference to the
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch()</code></a> method for further tracing in that scope.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.dispatch_return"><code class="sig-name">dispatch_return(frame, arg)</code></dt>
   <dd><p>If the debugger should stop on this function return, invoke the
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_return"><code class="xref py method docutils literal">user_return</code></a> method (which should be overridden in subclasses).
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_return"><code class="xref py method docutils literal">user_return()</code></a> method (which should be overridden in subclasses).
 Raise a <a class="reference internal" href="bdb.html#py:exception:bdb.BdbQuit"><code class="xref py exception docutils literal">BdbQuit</code></a> exception if the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">quitting</code></a> flag is set
-(which can be set from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_return"><code class="xref py method docutils literal">user_return</code></a>).  Return a reference to the
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch</code></a> method for further tracing in that scope.</p>
+(which can be set from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_return"><code class="xref py method docutils literal">user_return()</code></a>).  Return a reference to the
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch()</code></a> method for further tracing in that scope.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.dispatch_exception"><code class="sig-name">dispatch_exception(frame, arg)</code></dt>
   <dd><p>If the debugger should stop at this exception, invokes the
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_exception"><code class="xref py method docutils literal">user_exception</code></a> method (which should be overridden in subclasses).
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_exception"><code class="xref py method docutils literal">user_exception()</code></a> method (which should be overridden in subclasses).
 Raise a <a class="reference internal" href="bdb.html#py:exception:bdb.BdbQuit"><code class="xref py exception docutils literal">BdbQuit</code></a> exception if the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">quitting</code></a> flag is set
-(which can be set from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_exception"><code class="xref py method docutils literal">user_exception</code></a>).  Return a reference to the
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch</code></a> method for further tracing in that scope.</p>
+(which can be set from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.user_exception"><code class="xref py method docutils literal">user_exception()</code></a>).  Return a reference to the
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.trace_dispatch"><code class="xref py method docutils literal">trace_dispatch()</code></a> method for further tracing in that scope.</p>
 </dd>
 </dl>
 <p>Normally derived classes don’t override the following methods, but they may
@@ -630,7 +630,7 @@ if they want to redefine the definition of stopping and breakpoints.</p>
   <dt id="py:method:bdb.Bdb.break_here"><code class="sig-name">break_here(frame)</code></dt>
   <dd><p>Return <code>True</code> if there is an effective breakpoint for this line.</p>
 <p>Check whether a line or function breakpoint exists and is in effect.  Delete temporary
-breakpoints based on information from <a class="reference internal" href="bdb.html#py:function:bdb.effective"><code class="xref py function docutils literal">effective</code></a>.</p>
+breakpoints based on information from <a class="reference internal" href="bdb.html#py:function:bdb.effective"><code class="xref py function docutils literal">effective()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -642,7 +642,7 @@ breakpoints based on information from <a class="reference internal" href="bdb.ht
 operation.</p>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.user_call"><code class="sig-name">user_call(frame, argument_list)</code></dt>
-  <dd><p>Called from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.dispatch_call"><code class="xref py method docutils literal">dispatch_call</code></a> if a break might stop inside the
+  <dd><p>Called from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.dispatch_call"><code class="xref py method docutils literal">dispatch_call()</code></a> if a break might stop inside the
 called function.</p>
 <p><em>argument_list</em> is not used anymore and will always be <code>None</code>.
 The argument is kept for backwards compatibility.</p>
@@ -650,18 +650,18 @@ The argument is kept for backwards compatibility.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.user_line"><code class="sig-name">user_line(frame)</code></dt>
-  <dd><p>Called from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.dispatch_line"><code class="xref py method docutils literal">dispatch_line</code></a> when either <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.stop_here"><code class="xref py method docutils literal">stop_here</code></a> or
-<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.break_here"><code class="xref py method docutils literal">break_here</code></a> returns <code>True</code>.</p>
+  <dd><p>Called from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.dispatch_line"><code class="xref py method docutils literal">dispatch_line()</code></a> when either <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.stop_here"><code class="xref py method docutils literal">stop_here()</code></a> or
+<a class="reference internal" href="bdb.html#py:method:bdb.Bdb.break_here"><code class="xref py method docutils literal">break_here()</code></a> returns <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.user_return"><code class="sig-name">user_return(frame, return_value)</code></dt>
-  <dd><p>Called from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.dispatch_return"><code class="xref py method docutils literal">dispatch_return</code></a> when <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.stop_here"><code class="xref py method docutils literal">stop_here</code></a> returns <code>True</code>.</p>
+  <dd><p>Called from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.dispatch_return"><code class="xref py method docutils literal">dispatch_return()</code></a> when <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.stop_here"><code class="xref py method docutils literal">stop_here()</code></a> returns <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.user_exception"><code class="sig-name">user_exception(frame, exc_info)</code></dt>
-  <dd><p>Called from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.dispatch_exception"><code class="xref py method docutils literal">dispatch_exception</code></a> when <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.stop_here"><code class="xref py method docutils literal">stop_here</code></a>
+  <dd><p>Called from <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.dispatch_exception"><code class="xref py method docutils literal">dispatch_exception()</code></a> when <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.stop_here"><code class="xref py method docutils literal">stop_here()</code></a>
 returns <code>True</code>.</p>
 </dd>
 </dl>
@@ -700,7 +700,7 @@ reached or when returning from current frame.</p>
 starts from caller’s frame.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p><a class="reference internal" href="bdb.html#py:function:bdb.set_trace"><code class="xref py function docutils literal">set_trace</code></a> will enter the debugger immediately, rather than
+<p><a class="reference internal" href="bdb.html#py:function:bdb.set_trace"><code class="xref py function docutils literal">set_trace()</code></a> will enter the debugger immediately, rather than
 on the next line of code to be executed.</p>
 </div>
 </dd>
@@ -715,7 +715,7 @@ set the system trace function to <code>None</code>.</p>
   <dt id="py:method:bdb.Bdb.set_quit"><code class="sig-name">set_quit()</code></dt>
   <dd><span id="index-0"></span>
 <p>Set the <code class="xref py attribute docutils literal">quitting</code> attribute to <code>True</code>.  This raises <a class="reference internal" href="bdb.html#py:exception:bdb.BdbQuit"><code class="xref py exception docutils literal">BdbQuit</code></a> in
-the next call to one of the <code class="xref py method docutils literal">dispatch_*</code> methods.</p>
+the next call to one of the <code class="xref py method docutils literal">dispatch_*()</code> methods.</p>
 </dd>
 </dl>
 <p>Derived classes and clients can call the following methods to manipulate
@@ -725,7 +725,7 @@ something went wrong, or <code>None</code> if all is well.</p>
   <dt id="py:method:bdb.Bdb.set_break"><code class="sig-name">set_break(filename, lineno, temporary=False, cond=None, funcname=None)</code></dt>
   <dd><p>Set a new breakpoint.  If the <em>lineno</em> line doesn’t exist for the
 <em>filename</em> passed as argument, return an error message.  The <em>filename</em>
-should be in canonical form, as described in the <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.canonic"><code class="xref py method docutils literal">canonic</code></a> method.</p>
+should be in canonical form, as described in the <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.canonic"><code class="xref py method docutils literal">canonic()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -790,7 +790,7 @@ restart events to achieve better performance. These methods only work
 when using the <code>'monitoring'</code> backend.</p>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.disable_current_event"><code class="sig-name">disable_current_event()</code></dt>
-  <dd><p>Disable the current event until the next time <a href="#" class="broken-link"><code class="xref py function docutils literal">restart_events</code></a> is
+  <dd><p>Disable the current event until the next time <a href="#" class="broken-link"><code class="xref py function docutils literal">restart_events()</code></a> is
 called. This is helpful when the debugger is not interested in the current
 line.</p>
 <div class="versionadded">
@@ -840,19 +840,19 @@ of frames below the frame where the debugger was invoked.</p>
 a <a class="reference internal" href="../glossary.html#term-statement"><span class="xref std std-term">statement</span></a>, given as a string.</p>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.run"><code class="sig-name">run(cmd, globals=None, locals=None)</code></dt>
-  <dd><p>Debug a statement executed via the <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> function.  <em>globals</em>
+  <dd><p>Debug a statement executed via the <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> function.  <em>globals</em>
 defaults to <code class="xref py attribute docutils literal">__main__.__dict__</code>, <em>locals</em> defaults to <em>globals</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.runeval"><code class="sig-name">runeval(expr, globals=None, locals=None)</code></dt>
-  <dd><p>Debug an expression executed via the <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> function.  <em>globals</em> and
-<em>locals</em> have the same meaning as in <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.run"><code class="xref py method docutils literal">run</code></a>.</p>
+  <dd><p>Debug an expression executed via the <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a> function.  <em>globals</em> and
+<em>locals</em> have the same meaning as in <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.run"><code class="xref py method docutils literal">run()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:bdb.Bdb.runctx"><code class="sig-name">runctx(cmd, globals, locals)</code></dt>
-  <dd><p>For backwards compatibility.  Calls the <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.run"><code class="xref py method docutils literal">run</code></a> method.</p>
+  <dd><p>For backwards compatibility.  Calls the <a class="reference internal" href="bdb.html#py:method:bdb.Bdb.run"><code class="xref py method docutils literal">run()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -883,7 +883,7 @@ breakpoint to act upon.</p>
 <a class="reference internal" href="bdb.html#py:attribute:bdb.Breakpoint.bplist"><code class="xref py attribute docutils literal">bplist</code></a> for the
 (<a class="reference internal" href="bdb.html#py:attribute:bdb.Breakpoint.file"><code class="xref py attribute docutils literal">file</code></a>, <a class="reference internal" href="bdb.html#py:attribute:bdb.Breakpoint.line"><code class="xref py attribute docutils literal">line</code></a>)
 (which must exist) that is <a class="reference internal" href="bdb.html#py:attribute:bdb.Breakpoint.enabled"><code class="xref py attribute docutils literal">enabled</code></a>, for
-which <a class="reference internal" href="bdb.html#py:function:bdb.checkfuncname"><code class="xref py function docutils literal">checkfuncname</code></a> is true, and that has neither a false
+which <a class="reference internal" href="bdb.html#py:function:bdb.checkfuncname"><code class="xref py function docutils literal">checkfuncname()</code></a> is true, and that has neither a false
 <a class="reference internal" href="bdb.html#py:attribute:bdb.Breakpoint.cond"><code class="xref py attribute docutils literal">condition</code></a> nor positive
 <a class="reference internal" href="bdb.html#py:attribute:bdb.Breakpoint.ignore"><code class="xref py attribute docutils literal">ignore</code></a> count.  The <em>flag</em>, meaning that a
 temporary breakpoint should be deleted, is <code>False</code> only when the

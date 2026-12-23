@@ -388,15 +388,15 @@ Return <code>NULL</code> with an exception set on error.</p>
   <dt id="c:function:PyComplex_RealAsDouble"><code class="sig-name">double PyComplex_RealAsDouble(PyObject *op)</code></dt>
   <dd><p>Return the real part of <em>op</em> as a C :c:expr:`double`.</p>
 <p>If <em>op</em> is not a Python complex number object but has a
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__</code></a> method, this method will first be called to
-convert <em>op</em> to a Python complex number object.  If <code class="xref py method docutils literal">__complex__</code> is
-not defined then it falls back to call <a class="reference internal" href="float.html#c:function:PyFloat_AsDouble"><code class="xref c function docutils literal">PyFloat_AsDouble</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a> method, this method will first be called to
+convert <em>op</em> to a Python complex number object.  If <code class="xref py method docutils literal">__complex__()</code> is
+not defined then it falls back to call <a class="reference internal" href="float.html#c:function:PyFloat_AsDouble"><code class="xref c function docutils literal">PyFloat_AsDouble()</code></a> and
 returns its result.</p>
 <p>Upon failure, this method returns <code>-1.0</code> with an exception set, so one
-should call <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to check for errors.</p>
+should call <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> to check for errors.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__</code></a> if available.</p>
+<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a> if available.</p>
 </div>
 </dd>
 </dl>
@@ -404,32 +404,32 @@ should call <a class="reference internal" href="exceptions.html#c:function:PyErr
   <dt id="c:function:PyComplex_ImagAsDouble"><code class="sig-name">double PyComplex_ImagAsDouble(PyObject *op)</code></dt>
   <dd><p>Return the imaginary part of <em>op</em> as a C :c:expr:`double`.</p>
 <p>If <em>op</em> is not a Python complex number object but has a
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__</code></a> method, this method will first be called to
-convert <em>op</em> to a Python complex number object.  If <code class="xref py method docutils literal">__complex__</code> is
-not defined then it falls back to call <a class="reference internal" href="float.html#c:function:PyFloat_AsDouble"><code class="xref c function docutils literal">PyFloat_AsDouble</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a> method, this method will first be called to
+convert <em>op</em> to a Python complex number object.  If <code class="xref py method docutils literal">__complex__()</code> is
+not defined then it falls back to call <a class="reference internal" href="float.html#c:function:PyFloat_AsDouble"><code class="xref c function docutils literal">PyFloat_AsDouble()</code></a> and
 returns <code>0.0</code> on success.</p>
 <p>Upon failure, this method returns <code>-1.0</code> with an exception set, so one
-should call <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to check for errors.</p>
+should call <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> to check for errors.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__</code></a> if available.</p>
+<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a> if available.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyComplex_AsCComplex"><code class="sig-name">Py_complex PyComplex_AsCComplex(PyObject *op)</code></dt>
   <dd><p>Return the <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a> value of the complex number <em>op</em>.</p>
-<p>If <em>op</em> is not a Python complex number object but has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__</code></a>
+<p>If <em>op</em> is not a Python complex number object but has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a>
 method, this method will first be called to convert <em>op</em> to a Python complex
-number object.  If <code class="xref py method docutils literal">__complex__</code> is not defined then it falls back to
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__</code></a>.  If <code class="xref py method docutils literal">__float__</code> is not defined then it falls back
-to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>.</p>
+number object.  If <code class="xref py method docutils literal">__complex__()</code> is not defined then it falls back to
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__()</code></a>.  If <code class="xref py method docutils literal">__float__()</code> is not defined then it falls back
+to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a>.</p>
 <p>Upon failure, this method returns <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a>
 with <a class="reference internal" href="complex.html#c:member:Py_complex.real"><code class="xref c member docutils literal">real</code></a> set to <code>-1.0</code> and with an exception set, so one
-should call <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to check for errors.</p>
+should call <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> to check for errors.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> if available.</p>
+<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> if available.</p>
 </div>
 </dd>
 </dl>

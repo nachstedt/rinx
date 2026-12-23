@@ -424,7 +424,7 @@ or <a class="reference internal" href="dbm.html#py:module:dbm.dumb" title="dbm.d
 <dl>
 <dt>:param file:</dt>
 <dd><p>The database file to open.</p>
-<p>If the database file already exists, the <a class="reference internal" href="dbm.html#py:function:dbm.whichdb"><code class="xref py function docutils literal">whichdb</code></a> function is used to
+<p>If the database file already exists, the <a class="reference internal" href="dbm.html#py:function:dbm.whichdb"><code class="xref py function docutils literal">whichdb()</code></a> function is used to
 determine its type and the appropriate module is used; if it does not exist,
 the first submodule listed above that can be imported is used.</p>
 </dd>
@@ -453,13 +453,13 @@ the first submodule listed above that can be imported is used.</p>
 </div>
 </dd>
 </dl>
-<p>The object returned by <a class="reference internal" href="dbm.html#py:function:dbm.open"><code class="xref py function docutils literal">open</code></a> supports the basic
+<p>The object returned by <a class="reference internal" href="dbm.html#py:function:dbm.open"><code class="xref py function docutils literal">open()</code></a> supports the basic
 functionality of mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mappings</span></a>;
 keys and their corresponding values can be stored, retrieved, and
-deleted, and iteration, the :keyword:`in` operator and methods <code class="xref py method docutils literal">keys</code>,
-<code class="xref py method docutils literal">get</code>, <code class="xref py method docutils literal">setdefault</code> and <code class="xref py method docutils literal">clear</code> are available.
-The <code class="xref py method docutils literal">keys</code> method returns a list instead of a view object.
-The <code class="xref py method docutils literal">setdefault</code> method requires two arguments.</p>
+deleted, and iteration, the :keyword:`in` operator and methods <code class="xref py method docutils literal">keys()</code>,
+<code class="xref py method docutils literal">get()</code>, <code class="xref py method docutils literal">setdefault()</code> and <code class="xref py method docutils literal">clear()</code> are available.
+The <code class="xref py method docutils literal">keys()</code> method returns a list instead of a view object.
+The <code class="xref py method docutils literal">setdefault()</code> method requires two arguments.</p>
 <p>Key and values are always stored as <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>. This means that when
 strings are used they are implicitly converted to the default encoding before
 being stored.</p>
@@ -467,13 +467,13 @@ being stored.</p>
 will automatically close them when done.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p><code class="xref py method docutils literal">get</code> and <code class="xref py method docutils literal">setdefault</code> methods are now available for all
+<p><code class="xref py method docutils literal">get()</code> and <code class="xref py method docutils literal">setdefault()</code> methods are now available for all
 <a class="reference internal" href="dbm.html#py:module:dbm" title="dbm: Interfaces to various Unix &quot;database&quot; formats."><code class="xref py module docutils literal">dbm</code></a> backends.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>Added native support for the context management protocol to the objects
-returned by <a class="reference internal" href="dbm.html#py:function:dbm.open"><code class="xref py function docutils literal">open</code></a>.</p>
+returned by <a class="reference internal" href="dbm.html#py:function:dbm.open"><code class="xref py function docutils literal">open()</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -482,38 +482,31 @@ instead of <a class="reference internal" href="exceptions.html#py:exception:KeyE
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p><code class="xref py method docutils literal">clear</code> methods are now available for all <a class="reference internal" href="dbm.html#py:module:dbm" title="dbm: Interfaces to various Unix &quot;database&quot; formats."><code class="xref py module docutils literal">dbm</code></a> backends.</p>
+<p><code class="xref py method docutils literal">clear()</code> methods are now available for all <a class="reference internal" href="dbm.html#py:module:dbm" title="dbm: Interfaces to various Unix &quot;database&quot; formats."><code class="xref py module docutils literal">dbm</code></a> backends.</p>
 </div>
 <p>The following example records some hostnames and a corresponding title,  and
 then prints out the contents of the database:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">dbm</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Open database, creating it if necessary.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Open database, creating it if necessary.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">dbm</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">cache<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">db</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Record some values
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Record some values</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">db</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hello<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">there<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">db</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">www.python.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Python Website<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">db</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">www.cnn.com<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Cable News Network<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Note that the keys are considered bytes now.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Note that the keys are considered bytes now.</span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">db</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">www.python.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Python Website<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Notice how the value is now in bytes.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Notice how the value is now in bytes.</span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">db</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">www.cnn.com<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Cable News Network<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Often-used methods of the dict interface work too.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Often-used methods of the dict interface work too.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">db</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">python.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">not present<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Storing a non-string key or value will raise an exception (most
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> likely a TypeError).
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Storing a non-string key or value will raise an exception (most</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> likely a TypeError).</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">db</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">www.yahoo.com<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> db is automatically closed when leaving the with statement.</span></span></pre></div>
@@ -576,8 +569,8 @@ used only when the database has to be created.</p>
 </dd>
 </dl>
 <p>The returned database object behaves similar to a mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mapping</span></a>,
-but the <code class="xref py method docutils literal">keys</code> method returns a list, and
-the <code class="xref py method docutils literal">setdefault</code> method requires two arguments.
+but the <code class="xref py method docutils literal">keys()</code> method returns a list, and
+the <code class="xref py method docutils literal">setdefault()</code> method requires two arguments.
 It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <p>The following method is also provided:</p>
 <dl class="py method">
@@ -617,7 +610,7 @@ raised for general mapping errors like specifying an incorrect key.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:dbm.gnu.open_flags"><code class="sig-name">open_flags</code></dt>
-  <dd><p>A string of characters the <em>flag</em> parameter of <a href="#" class="broken-link"><code class="xref py method docutils literal">open</code></a> supports.</p>
+  <dd><p>A string of characters the <em>flag</em> parameter of <a href="#" class="broken-link"><code class="xref py method docutils literal">open()</code></a> supports.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -668,18 +661,18 @@ See the <a class="reference internal" href="dbm.html#py:data:dbm.gnu.open_flags"
 <p><em>filename</em> accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
 </div>
 <p><code class="xref py class docutils literal">gdbm</code> objects behave similar to mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mappings</span></a>,
-but methods <code class="xref py method docutils literal">items</code>, <code class="xref py method docutils literal">values</code>, <code class="xref py method docutils literal">pop</code>, <code class="xref py method docutils literal">popitem</code>,
-and <code class="xref py method docutils literal">update</code> are not supported,
-the <code class="xref py method docutils literal">keys</code> method returns a list, and
-the <code class="xref py method docutils literal">setdefault</code> method requires two arguments.
+but methods <code class="xref py method docutils literal">items()</code>, <code class="xref py method docutils literal">values()</code>, <code class="xref py method docutils literal">pop()</code>, <code class="xref py method docutils literal">popitem()</code>,
+and <code class="xref py method docutils literal">update()</code> are not supported,
+the <code class="xref py method docutils literal">keys()</code> method returns a list, and
+the <code class="xref py method docutils literal">setdefault()</code> method requires two arguments.
 It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p>Added the <code class="xref py method docutils literal">get</code> and <code class="xref py method docutils literal">setdefault</code> methods.</p>
+<p>Added the <code class="xref py method docutils literal">get()</code> and <code class="xref py method docutils literal">setdefault()</code> methods.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Added the <code class="xref py method docutils literal">clear</code> method.</p>
+<p>Added the <code class="xref py method docutils literal">clear()</code> method.</p>
 </div>
 <p>The following methods are also provided:</p>
 <dl class="py method">
@@ -690,7 +683,7 @@ It also supports a “closing” context manager via the :keyword:`with` keyword
 <dl class="py method">
   <dt id="py:method:dbm.gnu.gdbm.firstkey"><code class="sig-name">gdbm.firstkey()</code></dt>
   <dd><p>It’s possible to loop over every key in the database using this method  and the
-<a class="reference internal" href="dbm.html#py:method:dbm.gnu.gdbm.nextkey"><code class="xref py method docutils literal">nextkey</code></a> method.  The traversal is ordered by GDBM’s internal
+<a class="reference internal" href="dbm.html#py:method:dbm.gnu.gdbm.nextkey"><code class="xref py method docutils literal">nextkey()</code></a> method.  The traversal is ordered by GDBM’s internal
 hash values, and won’t be sorted by the key values.  This method returns
 the starting key.</p>
 </dd>
@@ -797,18 +790,18 @@ for general mapping errors like specifying an incorrect key.</p>
 <p>Accepts <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a> for filename.</p>
 </div>
 <p><code class="xref py class docutils literal">ndbm</code> objects behave similar to mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mappings</span></a>,
-but methods <code class="xref py method docutils literal">items</code>, <code class="xref py method docutils literal">values</code>, <code class="xref py method docutils literal">pop</code>, <code class="xref py method docutils literal">popitem</code>,
-and <code class="xref py method docutils literal">update</code> are not supported,
-the <code class="xref py method docutils literal">keys</code> method returns a list, and
-the <code class="xref py method docutils literal">setdefault</code> method requires two arguments.
+but methods <code class="xref py method docutils literal">items()</code>, <code class="xref py method docutils literal">values()</code>, <code class="xref py method docutils literal">pop()</code>, <code class="xref py method docutils literal">popitem()</code>,
+and <code class="xref py method docutils literal">update()</code> are not supported,
+the <code class="xref py method docutils literal">keys()</code> method returns a list, and
+the <code class="xref py method docutils literal">setdefault()</code> method requires two arguments.
 It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p>Added the <code class="xref py method docutils literal">get</code> and <code class="xref py method docutils literal">setdefault</code> methods.</p>
+<p>Added the <code class="xref py method docutils literal">get()</code> and <code class="xref py method docutils literal">setdefault()</code> methods.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Added the <code class="xref py method docutils literal">clear</code> method.</p>
+<p>Added the <code class="xref py method docutils literal">clear()</code> method.</p>
 </div>
 <p>The following method is also provided:</p>
 <dl class="py method">
@@ -885,7 +878,7 @@ Python’s AST compiler.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p><a class="reference internal" href="dbm.html#py:function:dbm.dumb.open"><code class="xref py function docutils literal">open</code></a> always creates a new database when <em>flag</em> is <code>'n'</code>.</p>
+<p><a class="reference internal" href="dbm.html#py:function:dbm.dumb.open"><code class="xref py function docutils literal">open()</code></a> always creates a new database when <em>flag</em> is <code>'n'</code>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -897,8 +890,8 @@ A database is not created if it does not exist if <em>flag</em> is <code>'r'</co
 <p><em>filename</em> accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
 </div>
 <p>The returned database object behaves similar to a mutable <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mapping</span></a>,
-but the <code class="xref py method docutils literal">keys</code> and <code class="xref py method docutils literal">items</code> methods return lists, and
-the <code class="xref py method docutils literal">setdefault</code> method requires two arguments.
+but the <code class="xref py method docutils literal">keys()</code> and <code class="xref py method docutils literal">items()</code> methods return lists, and
+the <code class="xref py method docutils literal">setdefault()</code> method requires two arguments.
 It also supports a “closing” context manager via the :keyword:`with` keyword.</p>
 <p>The following methods are also provided:</p>
 <dl class="py method">
@@ -909,7 +902,7 @@ It also supports a “closing” context manager via the :keyword:`with` keyword
 <dl class="py method">
   <dt id="py:method:dbm.dumb.dumbdbm.sync"><code class="sig-name">dumbdbm.sync()</code></dt>
   <dd><p>Synchronize the on-disk directory and data files.  This method is called
-by the <a class="reference internal" href="shelve.html#py:method:shelve.Shelf.sync"><code class="xref py method docutils literal">shelve.Shelf.sync</code></a> method.</p>
+by the <a class="reference internal" href="shelve.html#py:method:shelve.Shelf.sync"><code class="xref py method docutils literal">shelve.Shelf.sync()</code></a> method.</p>
 </dd>
 </dl>
 </dd>

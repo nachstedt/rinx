@@ -100,6 +100,11 @@
             
           </li>
         
+          <li class="toctree-l3">
+            <a href="function_parentheses_off/index.html">Functions without Parentheses</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -158,7 +163,7 @@
       
       <nav class="page-relations">
         <a class="prev" href="domains.html">&larr; Domains</a>
-        <a class="next" href="../problems/index.html">When something is wrong &rarr;</a>
+        <a class="next" href="function_parentheses_off/index.html">Functions without Parentheses &rarr;</a>
       </nav>
       
       <h1 id="current-module">Current Module</h1>
@@ -176,12 +181,12 @@ unqualified.</p>
 below is defined on the Domains page (<code>greetings.shout</code> and
 <code>clock.clock.now</code>), proving <code>currentmodule</code> scopes references across
 files exactly as <code>py:module</code> does within one.</p>
-<p>With <code>greetings</code> set as the current module, <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout</code></a> — written
+<p>With <code>greetings</code> set as the current module, <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">shout()</code></a> — written
 bare, with no <code>greetings.</code> prefix, and with no <code>.. py:module::</code> anywhere
 on this page — still resolves to <code>greetings.shout</code>, exactly as if this
 page had opened with <code>.. py:module:: greetings</code> itself.</p>
 <p>Switching the current module again reaches a different page’s objects the
-same way: <a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.now</code></a> resolves to <code>clock.clock.now</code>. The module
+same way: <a class="reference internal" href="domains.html#py:method:clock.clock.now"><code class="xref py method docutils literal">clock.now()</code></a> resolves to <code>clock.clock.now</code>. The module
 switch to <code>clock</code> supplies the module tier of the search, and the <code>clock</code>
 class prefix written in the target itself supplies the rest — together
 reaching the same classmethod the Domains page cross-references as
@@ -191,14 +196,14 @@ reaching the same classmethod the Domains page cross-references as
 current module entirely, as if no <code>currentmodule</code>/<code>module</code> directive had
 ever appeared on this page. A bare reference written after the reset would no
 longer resolve — this page is built with <code>strict_links</code>, so that failure
-case isn’t demonstrated directly, but <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">greetings.shout</code></a> still
+case isn’t demonstrated directly, but <a class="reference internal" href="domains.html#py:function:greetings.shout"><code class="xref py function docutils literal">greetings.shout()</code></a> still
 resolves here because it is written fully qualified, independent of module
 scope.</p>
 
       
       <nav class="page-relations">
         <a class="prev" href="domains.html">&larr; Domains</a>
-        <a class="next" href="../problems/index.html">When something is wrong &rarr;</a>
+        <a class="next" href="function_parentheses_off/index.html">Functions without Parentheses &rarr;</a>
       </nav>
       
     </main>

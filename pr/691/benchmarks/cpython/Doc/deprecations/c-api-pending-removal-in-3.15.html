@@ -107,62 +107,62 @@
       
       <h1 id="pending-removal-in-python-3-15">Pending removal in Python 3.15</h1>
 <ul>
-<li><p>The <a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleNoBlock"><code class="xref c function docutils literal">PyImport_ImportModuleNoBlock</code></a>:
-Use <a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a> instead.</p>
+<li><p>The <a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleNoBlock"><code class="xref c function docutils literal">PyImport_ImportModuleNoBlock()</code></a>:
+Use <a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule()</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetObject"><code class="xref c function docutils literal">PyWeakref_GetObject</code></a> and <a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GET_OBJECT"><code class="xref c function docutils literal">PyWeakref_GET_OBJECT</code></a>:
-Use <a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetRef"><code class="xref c function docutils literal">PyWeakref_GetRef</code></a> instead. The <a href="https://github.com/python/pythoncapi-compat/">pythoncapi-compat project</a> can be used to get
-<a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetRef"><code class="xref c function docutils literal">PyWeakref_GetRef</code></a> on Python 3.12 and older.</p>
+<li><p><a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetObject"><code class="xref c function docutils literal">PyWeakref_GetObject()</code></a> and <a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GET_OBJECT"><code class="xref c function docutils literal">PyWeakref_GET_OBJECT()</code></a>:
+Use <a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetRef"><code class="xref c function docutils literal">PyWeakref_GetRef()</code></a> instead. The <a href="https://github.com/python/pythoncapi-compat/">pythoncapi-compat project</a> can be used to get
+<a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetRef"><code class="xref c function docutils literal">PyWeakref_GetRef()</code></a> on Python 3.12 and older.</p>
 </li>
 <li><p><a class="reference internal" href="../c-api/unicode.html#c:type:Py_UNICODE"><code class="xref c type docutils literal">Py_UNICODE</code></a> type and the <code class="xref c macro docutils literal">Py_UNICODE_WIDE</code> macro:
 Use <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> instead.</p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_AsDecodedObject</code>:
-Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Decode"><code class="xref c function docutils literal">PyCodec_Decode</code></a> instead.</p>
+<li><p><code class="xref c function docutils literal">PyUnicode_AsDecodedObject()</code>:
+Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Decode"><code class="xref c function docutils literal">PyCodec_Decode()</code></a> instead.</p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_AsDecodedUnicode</code>:
-Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Decode"><code class="xref c function docutils literal">PyCodec_Decode</code></a> instead; Note that some codecs (for example, “base64”)
+<li><p><code class="xref c function docutils literal">PyUnicode_AsDecodedUnicode()</code>:
+Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Decode"><code class="xref c function docutils literal">PyCodec_Decode()</code></a> instead; Note that some codecs (for example, “base64”)
 may return a type other than <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, such as <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_AsEncodedObject</code>:
-Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Encode"><code class="xref c function docutils literal">PyCodec_Encode</code></a> instead.</p>
+<li><p><code class="xref c function docutils literal">PyUnicode_AsEncodedObject()</code>:
+Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Encode"><code class="xref c function docutils literal">PyCodec_Encode()</code></a> instead.</p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_AsEncodedUnicode</code>:
-Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Encode"><code class="xref c function docutils literal">PyCodec_Encode</code></a> instead; Note that some codecs (for example, “base64”)
+<li><p><code class="xref c function docutils literal">PyUnicode_AsEncodedUnicode()</code>:
+Use <a class="reference internal" href="../c-api/codec.html#c:function:PyCodec_Encode"><code class="xref c function docutils literal">PyCodec_Encode()</code></a> instead; Note that some codecs (for example, “base64”)
 may return a type other than <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, such as <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
 </li>
 <li><p>Python initialization functions, deprecated in Python 3.13:</p>
 <ul>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetPath"><code class="xref c function docutils literal">Py_GetPath</code></a>:
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetPath"><code class="xref c function docutils literal">Py_GetPath()</code></a>:
 Use <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("module_search_paths")</code></a>
 (<a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>) instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetPrefix"><code class="xref c function docutils literal">Py_GetPrefix</code></a>:
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetPrefix"><code class="xref c function docutils literal">Py_GetPrefix()</code></a>:
 Use <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("base_prefix")</code></a>
 (<a class="reference internal" href="../library/sys.html#py:data:sys.base_prefix"><code class="xref py data docutils literal">sys.base_prefix</code></a>) instead. Use <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("prefix")</code></a> (<a class="reference internal" href="../library/sys.html#py:data:sys.prefix"><code class="xref py data docutils literal">sys.prefix</code></a>) if <a href="../library/venv.html#venv-def">virtual environments</a> need to be handled.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetExecPrefix"><code class="xref c function docutils literal">Py_GetExecPrefix</code></a>:
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetExecPrefix"><code class="xref c function docutils literal">Py_GetExecPrefix()</code></a>:
 Use <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("base_exec_prefix")</code></a>
 (<a class="reference internal" href="../library/sys.html#py:data:sys.base_exec_prefix"><code class="xref py data docutils literal">sys.base_exec_prefix</code></a>) instead. Use
 <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("exec_prefix")</code></a>
 (<a class="reference internal" href="../library/sys.html#py:data:sys.exec_prefix"><code class="xref py data docutils literal">sys.exec_prefix</code></a>) if <a href="../library/venv.html#venv-def">virtual environments</a> need to
 be handled.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetProgramFullPath"><code class="xref c function docutils literal">Py_GetProgramFullPath</code></a>:
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetProgramFullPath"><code class="xref c function docutils literal">Py_GetProgramFullPath()</code></a>:
 Use <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("executable")</code></a>
 (<a class="reference internal" href="../library/sys.html#py:data:sys.executable"><code class="xref py data docutils literal">sys.executable</code></a>) instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetProgramName"><code class="xref c function docutils literal">Py_GetProgramName</code></a>:
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetProgramName"><code class="xref c function docutils literal">Py_GetProgramName()</code></a>:
 Use <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("executable")</code></a>
 (<a class="reference internal" href="../library/sys.html#py:data:sys.executable"><code class="xref py data docutils literal">sys.executable</code></a>) instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetPythonHome"><code class="xref c function docutils literal">Py_GetPythonHome</code></a>:
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:Py_GetPythonHome"><code class="xref c function docutils literal">Py_GetPythonHome()</code></a>:
 Use <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("home")</code></a> or the
 :envvar:`PYTHONHOME` environment variable instead.</p>
 </li>
 </ul>
 <p>The <a href="https://github.com/python/pythoncapi-compat/">pythoncapi-compat project</a> can be used to get
-<a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get</code></a> on Python 3.13 and older.</p>
+<a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get()</code></a> on Python 3.13 and older.</p>
 </li>
 <li><p>Functions to configure Python’s initialization, deprecated in Python 3.11:</p>
 <ul>
@@ -178,11 +178,11 @@ Set <a class="reference internal" href="../c-api/init_config.html#c:member:PyCon
 <li><p><code class="xref c function docutils literal">Py_SetPythonHome()</code>:
 Set <a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.home"><code class="xref c member docutils literal">PyConfig.home</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/sys.html#c:function:PySys_ResetWarnOptions"><code class="xref c function docutils literal">PySys_ResetWarnOptions</code></a>:
+<li><p><a class="reference internal" href="../c-api/sys.html#c:function:PySys_ResetWarnOptions"><code class="xref c function docutils literal">PySys_ResetWarnOptions()</code></a>:
 Clear <a class="reference internal" href="../library/sys.html#py:data:sys.warnoptions"><code class="xref py data docutils literal">sys.warnoptions</code></a> and <code class="xref py data docutils literal">warnings.filters</code> instead.</p>
 </li>
 </ul>
-<p>The <a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> API should be used with
+<p>The <a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> API should be used with
 <a class="reference internal" href="../c-api/init_config.html#c:type:PyConfig"><code class="xref c type docutils literal">PyConfig</code></a> instead.</p>
 </li>
 <li><p>Global configuration variables:</p>
@@ -267,11 +267,11 @@ Use <a class="reference internal" href="../c-api/init_config.html#c:member:PyCon
 <li><p><code class="xref c member docutils literal">Py_UTF8Mode</code>:
 Use <a class="reference internal" href="../c-api/init_config.html#c:member:PyPreConfig.utf8_mode"><code class="xref c member docutils literal">PyPreConfig.utf8_mode</code></a> or
 <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get("utf8_mode")</code></a> instead.
-(see <a class="reference internal" href="../c-api/init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize</code></a>)</p>
+(see <a class="reference internal" href="../c-api/init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize()</code></a>)</p>
 </li>
 </ul>
-<p>The <a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> API should be used with
-<a class="reference internal" href="../c-api/init_config.html#c:type:PyConfig"><code class="xref c type docutils literal">PyConfig</code></a> to set these options. Or <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get</code></a> can be
+<p>The <a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> API should be used with
+<a class="reference internal" href="../c-api/init_config.html#c:type:PyConfig"><code class="xref c type docutils literal">PyConfig</code></a> to set these options. Or <a class="reference internal" href="../c-api/init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get()</code></a> can be
 used to get these options at runtime.</p>
 </li>
 </ul>

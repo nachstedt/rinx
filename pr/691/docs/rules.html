@@ -280,7 +280,7 @@ read when rendering.</p>
 </table>
 <a id="parser-config"></a>
 <h3 id="parse-configuration">Parse configuration</h3>
-<p>A <code>rinx_parser.toml</code> holds two settings, each of them optional:</p>
+<p>A <code>rinx_parser.toml</code> holds three settings, each of them optional:</p>
 <div class="highlight-toml notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> The roles this library&#39;s documents write that rinx does not implement —</span></span>
@@ -289,7 +289,11 @@ read when rendering.</p>
 <span class="hl-source hl-toml"></span>
 <span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> Whether quotes, dashes and dots in prose become typographic ones.</span></span>
 <span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> The default is true.</span></span>
-<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">smartquotes</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">false</span></span></pre></div>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">smartquotes</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">false</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> Whether &quot;()&quot; follows the name a :func: or :meth: reference shows.</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> The default is true.</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">add_function_parentheses</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">false</span></span></pre></div>
 </div>
 <p>An ignored role is shown as its text, as docutils shows a role it has no
 meaning for: <code>:issue:`4321`</code> reads <code>4321</code>, and it is not reported. A role
@@ -301,6 +305,9 @@ implements whatever the default domain, an unknown key or a name no role is writ
 <p><code>smartquotes</code> is Sphinx’s setting of the same name (see <a href="syntax.html#syntax">Supported syntax</a>). The
 quotes are English ones, so turn it off for documents in a language quoting
 differently.</p>
+<p><code>add_function_parentheses</code> is Sphinx’s setting of the same name too: by
+default <code>:func:`print`</code> is shown as <code>print()</code>. Turned off, a <code>()</code> the author
+wrote is left out as well. A title of the reference’s own is never changed.</p>
 <p>The language server reads the same file beside a Sphinx project’s <code>conf.py</code>
 (see <a href="vscode.html#vscode">VS Code Extension</a>).</p>
 <h2 id="rinx-site">rinx_site</h2>

@@ -416,16 +416,16 @@ contents of <code>.zst</code> files created by the <strong class="program">zstd<
 raw zstd compressed streams.</p>
 <p>The <code class="xref py module docutils literal">compression.zstd</code> module contains:</p>
 <ul>
-<li><p>The <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.open"><code class="xref py function docutils literal">open</code></a> function and <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdFile"><code class="xref py class docutils literal">ZstdFile</code></a> class for reading and
+<li><p>The <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.open"><code class="xref py function docutils literal">open()</code></a> function and <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdFile"><code class="xref py class docutils literal">ZstdFile</code></a> class for reading and
 writing compressed files.</p>
 </li>
 <li><p>The <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdCompressor"><code class="xref py class docutils literal">ZstdCompressor</code></a> and <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDecompressor"><code class="xref py class docutils literal">ZstdDecompressor</code></a> classes for
 incremental (de)compression.</p>
 </li>
-<li><p>The <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.compress"><code class="xref py function docutils literal">compress</code></a> and <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.decompress"><code class="xref py function docutils literal">decompress</code></a> functions for one-shot
+<li><p>The <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.compress"><code class="xref py function docutils literal">compress()</code></a> and <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.decompress"><code class="xref py function docutils literal">decompress()</code></a> functions for one-shot
 (de)compression.</p>
 </li>
-<li><p>The <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict</code></a> and <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.finalize_dict"><code class="xref py function docutils literal">finalize_dict</code></a> functions and the
+<li><p>The <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict()</code></a> and <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.finalize_dict"><code class="xref py function docutils literal">finalize_dict()</code></a> functions and the
 <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a> class to train and manage Zstandard dictionaries.</p>
 </li>
 <li><p>The <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.CompressionParameter"><code class="xref py class docutils literal">CompressionParameter</code></a>, <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.DecompressionParameter"><code class="xref py class docutils literal">DecompressionParameter</code></a>, and
@@ -508,8 +508,8 @@ writing compressed data. Only one of <em>level</em> or <em>options</em> may be p
 <em>zstd_dict</em> argument is a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a> instance to be used during
 compression.</p>
 <p><code class="xref py class docutils literal">ZstdFile</code> supports all the members specified by
-<a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a>, except for <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.detach"><code class="xref py method docutils literal">detach</code></a>
-and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a>.
+<a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a>, except for <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.detach"><code class="xref py method docutils literal">detach()</code></a>
+and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a>.
 Iteration and the :keyword:`with` statement are supported.</p>
 <p>The following method and attributes are also provided:</p>
 <dl class="py method">
@@ -519,7 +519,7 @@ byte of data will be returned, unless EOF has been reached. The exact
 number of bytes returned is unspecified (the <em>size</em> argument is ignored).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>While calling <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdFile.peek"><code class="xref py method docutils literal">peek</code></a> does not change the file position of
+<p>While calling <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdFile.peek"><code class="xref py method docutils literal">peek()</code></a> does not change the file position of
 the <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdFile"><code class="xref py class docutils literal">ZstdFile</code></a>, it may change the position of the underlying
 file object (for example, if the <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdFile"><code class="xref py class docutils literal">ZstdFile</code></a> was constructed by
 passing a file object for <em>file</em>).</p>
@@ -547,7 +547,7 @@ data as a <a class="reference internal" href="stdtypes.html#py:class:bytes"><cod
 <p>The <em>level</em> argument is an integer controlling the level of
 compression. <em>level</em> is an alternative to setting
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.CompressionParameter.compression_level"><code class="xref py attribute docutils literal">CompressionParameter.compression_level</code></a> in <em>options</em>. Use
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.CompressionParameter.bounds"><code class="xref py method docutils literal">bounds</code></a> on
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.CompressionParameter.bounds"><code class="xref py method docutils literal">bounds()</code></a> on
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.CompressionParameter.compression_level"><code class="xref py attribute docutils literal">compression_level</code></a> to get the values that can
 be passed for <em>level</em>. If advanced compression options are needed, the
 <em>level</em> argument must be omitted and in the <em>options</em> dictionary the
@@ -557,7 +557,7 @@ compression parameters. The valid keys and values for compression parameters
 are documented as part of the <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.CompressionParameter"><code class="xref py class docutils literal">CompressionParameter</code></a> documentation.</p>
 <p>The <em>zstd_dict</em> argument is an instance of <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a>
 containing trained data to improve compression efficiency. The
-function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict</code></a> can be used to generate a Zstandard dictionary.</p>
+function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict()</code></a> can be used to generate a Zstandard dictionary.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -580,11 +580,11 @@ decompress all of these frames, and return the concatenation of the results.</p>
   <dd><p>Create a compressor object, which can be used to compress data
 incrementally.</p>
 <p>For a more convenient way of compressing a single chunk of data, see the
-module-level function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.compress"><code class="xref py function docutils literal">compress</code></a>.</p>
+module-level function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.compress"><code class="xref py function docutils literal">compress()</code></a>.</p>
 <p>The <em>level</em> argument is an integer controlling the level of
 compression. <em>level</em> is an alternative to setting
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.CompressionParameter.compression_level"><code class="xref py attribute docutils literal">CompressionParameter.compression_level</code></a> in <em>options</em>. Use
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.CompressionParameter.bounds"><code class="xref py method docutils literal">bounds</code></a> on
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.CompressionParameter.bounds"><code class="xref py method docutils literal">bounds()</code></a> on
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.CompressionParameter.compression_level"><code class="xref py attribute docutils literal">compression_level</code></a> to get the values that can
 be passed for <em>level</em>. If advanced compression options are needed, the
 <em>level</em> argument must be omitted and in the <em>options</em> dictionary the
@@ -594,22 +594,22 @@ compression parameters. The valid keys and values for compression parameters
 are documented as part of the <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.CompressionParameter"><code class="xref py class docutils literal">CompressionParameter</code></a> documentation.</p>
 <p>The <em>zstd_dict</em> argument is an optional instance of <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdDict"><code class="xref py class docutils literal">ZstdDict</code></a>
 containing trained data to improve compression efficiency. The
-function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict</code></a> can be used to generate a Zstandard dictionary.</p>
+function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict()</code></a> can be used to generate a Zstandard dictionary.</p>
 <dl class="py method">
   <dt id="py:method:compression.zstd.ZstdCompressor.compress"><code class="sig-name">compress(data, mode=ZstdCompressor.CONTINUE)</code></dt>
   <dd><p>Compress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 object with compressed data if possible, or otherwise an empty
 <code class="xref py class docutils literal">bytes</code> object. Some of <em>data</em> may be buffered internally, for
-use in later calls to <code class="xref py method docutils literal">compress</code> and <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush</code></a>. The returned
+use in later calls to <code class="xref py method docutils literal">compress()</code> and <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush()</code></a>. The returned
 data should be concatenated with the output of any previous calls to
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress</code></a>.</p>
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a>.</p>
 <p>The <em>mode</em> argument is a <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdCompressor"><code class="xref py class docutils literal">ZstdCompressor</code></a> attribute, either
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.CONTINUE"><code class="xref py attribute docutils literal">CONTINUE</code></a>, <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_BLOCK"><code class="xref py attribute docutils literal">FLUSH_BLOCK</code></a>,
 or <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>.</p>
 <p>When all data has been provided to the compressor, call the
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush</code></a> method to finish the compression process. If
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress</code></a> is called with <em>mode</em> set to <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>,
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush</code></a> should not be called, as it would write out a new empty
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush()</code></a> method to finish the compression process. If
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a> is called with <em>mode</em> set to <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>,
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush()</code></a> should not be called, as it would write out a new empty
 frame.</p>
 </dd>
 </dl>
@@ -633,12 +633,12 @@ at higher compression levels.</p>
 <p>If <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.last_mode"><code class="xref py attribute docutils literal">last_mode</code></a> is not <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>, a
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised as the compressor is not at the start of
 a frame. If the pledged size does not match the actual size of data
-provided to <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress</code></a>, future calls to <code class="xref py method docutils literal">compress</code> or
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush</code></a> may raise <a class="reference internal" href="compression.zstd.html#py:exception:compression.zstd.ZstdError"><code class="xref py exception docutils literal">ZstdError</code></a> and the last chunk of data may
+provided to <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a>, future calls to <code class="xref py method docutils literal">compress()</code> or
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush()</code></a> may raise <a class="reference internal" href="compression.zstd.html#py:exception:compression.zstd.ZstdError"><code class="xref py exception docutils literal">ZstdError</code></a> and the last chunk of data may
 be lost.</p>
-<p>After <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush</code></a> or <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress</code></a> are called with mode
+<p>After <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush()</code></a> or <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a> are called with mode
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>, the next frame will not include the frame size into
-the header unless <code class="xref py method docutils literal">set_pledged_input_size</code> is called again.</p>
+the header unless <code class="xref py method docutils literal">set_pledged_input_size()</code> is called again.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -652,20 +652,20 @@ amount of data per block and frame.</p>
   <dt id="py:attribute:compression.zstd.ZstdCompressor.FLUSH_BLOCK"><code class="sig-name">FLUSH_BLOCK</code></dt>
   <dd><p>Complete and write a block to the data stream. The data returned so far
 can be immediately decompressed. Past data can still be referenced in
-future blocks generated by calls to <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress</code></a>,
+future blocks generated by calls to <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a>,
 improving compression.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="sig-name">FLUSH_FRAME</code></dt>
   <dd><p>Complete and write out a frame. Future data provided to
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress</code></a> will be written into a new frame and
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a> will be written into a new frame and
 <em>cannot</em> reference past data.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:compression.zstd.ZstdCompressor.last_mode"><code class="sig-name">last_mode</code></dt>
-  <dd><p>The last mode passed to either <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress</code></a> or <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush</code></a>.
+  <dd><p>The last mode passed to either <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">compress()</code></a> or <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.flush"><code class="xref py method docutils literal">flush()</code></a>.
 The value can be one of <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.CONTINUE"><code class="xref py attribute docutils literal">CONTINUE</code></a>, <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_BLOCK"><code class="xref py attribute docutils literal">FLUSH_BLOCK</code></a>, or
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>. The initial value is <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">FLUSH_FRAME</code></a>,
 signifying that the compressor is at the start of a new frame.</p>
@@ -678,7 +678,7 @@ signifying that the compressor is at the start of a new frame.</p>
   <dd><p>Create a decompressor object, which can be used to decompress data
 incrementally.</p>
 <p>For a more convenient way of decompressing an entire compressed stream at
-once, see the module-level function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.decompress"><code class="xref py function docutils literal">decompress</code></a>.</p>
+once, see the module-level function <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.decompress"><code class="xref py function docutils literal">decompress()</code></a>.</p>
 <p>The <em>options</em> argument is a Python dictionary containing advanced
 decompression parameters. The valid keys and values for compression
 parameters are documented as part of the <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.DecompressionParameter"><code class="xref py class docutils literal">DecompressionParameter</code></a>
@@ -689,23 +689,23 @@ the same Zstandard dictionary used during compression.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This class does not transparently handle inputs containing multiple
-compressed frames, unlike the <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.decompress"><code class="xref py function docutils literal">decompress</code></a> function and
+compressed frames, unlike the <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.decompress"><code class="xref py function docutils literal">decompress()</code></a> function and
 <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdFile"><code class="xref py class docutils literal">ZstdFile</code></a> class. To decompress a multi-frame input, you should
-use <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.decompress"><code class="xref py function docutils literal">decompress</code></a>, <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdFile"><code class="xref py class docutils literal">ZstdFile</code></a> if working with a
+use <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.decompress"><code class="xref py function docutils literal">decompress()</code></a>, <a class="reference internal" href="compression.zstd.html#py:class:compression.zstd.ZstdFile"><code class="xref py class docutils literal">ZstdFile</code></a> if working with a
 <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, or multiple <code class="xref py class docutils literal">ZstdDecompressor</code> instances.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:compression.zstd.ZstdDecompressor.decompress"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
   <dd><p>Decompress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning
 uncompressed data as bytes. Some of <em>data</em> may be buffered
-internally, for use in later calls to <code class="xref py method docutils literal">decompress</code>.
+internally, for use in later calls to <code class="xref py method docutils literal">decompress()</code>.
 The returned data should be concatenated with the output of any previous
-calls to <code class="xref py method docutils literal">decompress</code>.</p>
+calls to <code class="xref py method docutils literal">decompress()</code>.</p>
 <p>If <em>max_length</em> is non-negative, the method returns at most <em>max_length</em>
 bytes of decompressed data. If this limit is reached and further
 output can be produced, the <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdDecompressor.needs_input"><code class="xref py attribute docutils literal">needs_input</code></a> attribute will
 be set to <code>False</code>. In this case, the next call to
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdDecompressor.decompress"><code class="xref py method docutils literal">decompress</code></a> may provide <em>data</em> as <code>b''</code> to obtain
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdDecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> may provide <em>data</em> as <code>b''</code> to obtain
 more of the output.</p>
 <p>If all of the input data was decompressed and returned (either
 because this was less than <em>max_length</em> bytes, or because
@@ -729,7 +729,7 @@ and saved in the <a class="reference internal" href="compression.zstd.html#py:at
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:compression.zstd.ZstdDecompressor.needs_input"><code class="sig-name">needs_input</code></dt>
-  <dd><p><code>False</code> if the <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdDecompressor.decompress"><code class="xref py method docutils literal">decompress</code></a> method can provide more
+  <dd><p><code>False</code> if the <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdDecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> method can provide more
 decompressed data before requiring new compressed input.</p>
 </dd>
 </dl>
@@ -765,7 +765,7 @@ the <a class="reference internal" href="compression.zstd.html#py:attribute:compr
 <p>The <em>samples</em> argument (an iterable of <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects), contains
 sample data for generating the Zstandard dictionary.</p>
 <p>The <em>dict_size</em> argument, an integer, is the maximum size (in bytes) the
-Zstandard dictionary should be. See <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict</code></a> for
+Zstandard dictionary should be. See <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict()</code></a> for
 suggestions on the maximum dictionary size.</p>
 <p>The <em>level</em> argument (an integer) is the compression level expected to be
 passed to the compressors using this dictionary. The dictionary information
@@ -776,7 +776,7 @@ level can make compression more efficient.</p>
 <dl class="py class">
   <dt id="py:class:compression.zstd.ZstdDict"><em class="property">class</em> <code class="sig-name">ZstdDict(dict_content, /, *, is_raw=False)</code></dt>
   <dd><p>A wrapper around Zstandard dictionaries. Dictionaries can be used to improve
-the compression of many small chunks of data. Use <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict</code></a> if you
+the compression of many small chunks of data. Use <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict()</code></a> if you
 need to train a new dictionary from sample data.</p>
 <p>The <em>dict_content</em> argument (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), is the already
 trained dictionary information.</p>
@@ -784,7 +784,7 @@ trained dictionary information.</p>
 meaning of <em>dict_content</em>. <code>True</code> means <em>dict_content</em> is a “raw content”
 dictionary, without any format restrictions. <code>False</code> means <em>dict_content</em>
 is an ordinary Zstandard dictionary, created from Zstandard functions,
-for example, <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict</code></a> or the external <strong class="program">zstd</strong> CLI.</p>
+for example, <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.train_dict"><code class="xref py function docutils literal">train_dict()</code></a> or the external <strong class="program">zstd</strong> CLI.</p>
 <p>When passing a <code class="xref py class docutils literal">ZstdDict</code> to a function, the
 <code class="xref py attribute docutils literal">as_digested_dict</code> and <code class="xref py attribute docutils literal">as_undigested_dict</code> attributes can
 control how the dictionary is loaded by passing them as the <code>zstd_dict</code>
@@ -858,7 +858,7 @@ used for advanced users.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The meaning of <code>0</code> for <code class="xref py attribute docutils literal">ZstdDict.dict_id</code> is different
-from the <code>dictionary_id</code> attribute to the <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.get_frame_info"><code class="xref py function docutils literal">get_frame_info</code></a>
+from the <code>dictionary_id</code> attribute to the <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.get_frame_info"><code class="xref py function docutils literal">get_frame_info()</code></a>
 function.</p>
 </div>
 </dd>
@@ -881,7 +881,7 @@ function.</p>
   <dt id="py:class:compression.zstd.CompressionParameter"><em class="property">class</em> <code class="sig-name">CompressionParameter()</code></dt>
   <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> containing the advanced compression parameter
 keys that can be used when compressing data.</p>
-<p>The <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.CompressionParameter.bounds"><code class="xref py method docutils literal">bounds</code></a> method can be used on any attribute to get the valid
+<p>The <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.CompressionParameter.bounds"><code class="xref py method docutils literal">bounds()</code></a> method can be used on any attribute to get the valid
 values for that parameter.</p>
 <p>Parameters are optional; any omitted parameter will have it’s value selected
 automatically.</p>
@@ -1037,16 +1037,16 @@ the default value will likely result in a compression ratio decrease.</p>
 header when known prior to compressing.</p>
 <p>This flag only takes effect under the following scenarios:</p>
 <ul>
-<li><p>Calling <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.compress"><code class="xref py function docutils literal">compress</code></a> for one-shot compression</p>
+<li><p>Calling <a class="reference internal" href="compression.zstd.html#py:function:compression.zstd.compress"><code class="xref py function docutils literal">compress()</code></a> for one-shot compression</p>
 </li>
 <li><p>Providing all of the data to be compressed in the frame in a single
-<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">ZstdCompressor.compress</code></a> call, with the
+<a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">ZstdCompressor.compress()</code></a> call, with the
 <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.ZstdCompressor.FLUSH_FRAME"><code class="xref py attribute docutils literal">ZstdCompressor.FLUSH_FRAME</code></a> mode.</p>
 </li>
-<li><p>Calling <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.set_pledged_input_size"><code class="xref py method docutils literal">ZstdCompressor.set_pledged_input_size</code></a> with the exact
+<li><p>Calling <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.set_pledged_input_size"><code class="xref py method docutils literal">ZstdCompressor.set_pledged_input_size()</code></a> with the exact
 amount of data that will be provided to the compressor prior to any
-calls to <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">ZstdCompressor.compress</code></a> for the current frame.
-<code class="xref py method docutils literal">ZstdCompressor.set_pledged_input_size</code> must be called for each
+calls to <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.ZstdCompressor.compress"><code class="xref py method docutils literal">ZstdCompressor.compress()</code></a> for the current frame.
+<code class="xref py method docutils literal">ZstdCompressor.set_pledged_input_size()</code> must be called for each
 new frame.</p>
 </li>
 </ul>
@@ -1119,7 +1119,7 @@ values vary from 0 to 9.</p>
   <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> containing the advanced decompression parameter
 keys that can be used when decompressing data. Parameters are optional; any
 omitted parameter will have it’s value selected automatically.</p>
-<p>The <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.DecompressionParameter.bounds"><code class="xref py method docutils literal">bounds</code></a> method can be used on any attribute to get the valid
+<p>The <a class="reference internal" href="compression.zstd.html#py:method:compression.zstd.DecompressionParameter.bounds"><code class="xref py method docutils literal">bounds()</code></a> method can be used on any attribute to get the valid
 values for that parameter.</p>
 <p>Example setting the <a class="reference internal" href="compression.zstd.html#py:attribute:compression.zstd.DecompressionParameter.window_log_max"><code class="xref py attribute docutils literal">window_log_max</code></a> to the maximum size:</p>
 <div class="highlight hl-code"><pre>
@@ -1270,8 +1270,7 @@ is not needed, or that the ID of a required dictionary was not recorded.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out2</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">comp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">compress</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Another piece of data<span class="hl-constant hl-character hl-escape hl-python">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out3</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">comp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">compress</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Even more data<span class="hl-constant hl-character hl-escape hl-python">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out4</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">comp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">flush</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Concatenate all the partial results:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Concatenate all the partial results:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out1</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out2</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out3</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">out4</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </div>
 <p>Writing compressed data to an already-open file:</p>

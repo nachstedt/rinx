@@ -412,8 +412,8 @@ are interchangeable. As the <code>MagicMock</code> is the more capable class it 
 a sensible one to use by default.</p>
 </div>
 <p>Once the mock has been called its <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.called"><code class="xref py attribute docutils literal">called</code></a> attribute is set to
-<code>True</code>. More importantly we can use the <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a> or
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a> method to check that it was called with
+<code>True</code>. More importantly we can use the <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with()</code></a> or
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with()</code></a> method to check that it was called with
 the correct arguments.</p>
 <p>This example tests that calling <code>ProductionClass().method</code> results in a call to
 the <code>something</code> method:</p>
@@ -455,7 +455,7 @@ that it was called correctly.</p>
 </blockquote>
 <p>We don’t have to do any work to provide the ‘close’ method on our mock.
 Accessing close creates it. So, if ‘close’ hasn’t already been called then
-accessing it in the test will create it, but <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a>
+accessing it in the test will create it, but <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with()</code></a>
 will raise a failure exception.</p>
 <h3 id="mocking-classes">Mocking Classes</h3>
 <p>A common use case is to mock out classes instantiated by your code under test.
@@ -463,7 +463,7 @@ When you patch a class, then that class is replaced with a mock. Instances
 are created by <em>calling the class</em>. This means you access the “mock instance”
 by looking at the return value of the mocked class.</p>
 <p>In the example below we have a function <code>some_function</code> that instantiates <code>Foo</code>
-and calls a method on it. The call to <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> replaces the class <code>Foo</code> with a
+and calls a method on it. The call to <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a> replaces the class <code>Foo</code> with a
 mock. The <code>Foo</code> instance is the result of calling the mock, so it is configured
 by modifying the mock <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>.</p>
 <div class="highlight hl-code"><pre>
@@ -694,7 +694,7 @@ you can use <a href="unittest.mock.html#auto-speccing">auto-speccing</a>.</p>
 of arbitrary attributes as well as the getting of them then you can use
 <em>spec_set</em> instead of <em>spec</em>.</p>
 <h3 id="using-side-effect-to-return-per-file-content">Using side_effect to return per file content</h3>
-<p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.mock_open"><code class="xref py function docutils literal">mock_open</code></a> is used to patch <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> method. <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>
+<p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.mock_open"><code class="xref py function docutils literal">mock_open()</code></a> is used to patch <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> method. <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>
 can be used to return a new Mock object per call. This can be used to return different
 contents per file stored in a dictionary:</p>
 <div class="highlight hl-code"><pre>
@@ -717,7 +717,7 @@ contents per file stored in a dictionary:</p>
 <h2 id="patch-decorators">Patch Decorators</h2>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>With <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> it matters that you patch objects in the namespace where
+<p>With <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a> it matters that you patch objects in the namespace where
 they are looked up. This is normally straightforward, but for a quick guide
 read <a href="unittest.mock.html#where-to-patch">where to patch</a>.</p>
 </div>
@@ -726,8 +726,8 @@ for example patching a builtin or patching a class in a module to test that it
 is instantiated. Modules and classes are effectively global, so patching on
 them has to be undone after the test or the patch will persist into other
 tests and cause hard to diagnose problems.</p>
-<p>mock provides three convenient decorators for this: <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a>, <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.object"><code class="xref py function docutils literal">patch.object</code></a> and
-<a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.dict"><code class="xref py function docutils literal">patch.dict</code></a>. <code>patch</code> takes a single string, of the form
+<p>mock provides three convenient decorators for this: <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a>, <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.object"><code class="xref py function docutils literal">patch.object()</code></a> and
+<a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.dict"><code class="xref py function docutils literal">patch.dict()</code></a>. <code>patch</code> takes a single string, of the form
 <code>package.module.Class.attribute</code> to specify the attribute you are patching. It
 also optionally takes a value that you want the attribute (or class or
 whatever) to be replaced with. ‘patch.object’ takes an object and the name of
@@ -749,8 +749,8 @@ with.</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">attribute</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sentinel</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">attribute</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>If you are patching a module (including <a class="reference internal" href="builtins.html#py:module:builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py module docutils literal">builtins</code></a>) then use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a>
-instead of <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.object"><code class="xref py function docutils literal">patch.object</code></a>:</p>
+<p>If you are patching a module (including <a class="reference internal" href="builtins.html#py:module:builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py module docutils literal">builtins</code></a>) then use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a>
+instead of <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.object"><code class="xref py function docutils literal">patch.object()</code></a>:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = MagicMock(return_value=sentinel.file_handle)
@@ -780,8 +780,8 @@ instead of <a class="reference internal" href="unittest.mock.html#py:function:un
 &gt;&gt;&gt; MyTest('test_something').test_something()
 &gt;&gt;&gt; assert SomeClass.attribute == original</pre></div>
 </blockquote>
-<p>If you want to patch with a Mock, you can use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> with only one argument
-(or <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.object"><code class="xref py function docutils literal">patch.object</code></a> with two arguments). The mock will be created for you and
+<p>If you want to patch with a Mock, you can use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a> with only one argument
+(or <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.object"><code class="xref py function docutils literal">patch.object()</code></a> with two arguments). The mock will be created for you and
 passed into the test function / method:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -807,7 +807,7 @@ passed into the test function / method:</p>
 function in the same order they applied (the normal <em>Python</em> order that
 decorators are applied). This means from the bottom up, so in the example
 above the mock for <code>test_module.ClassName2</code> is passed in first.</p>
-<p>There is also <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.dict"><code class="xref py function docutils literal">patch.dict</code></a> for setting values in a dictionary just
+<p>There is also <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.dict"><code class="xref py function docutils literal">patch.dict()</code></a> for setting values in a dictionary just
 during a scope and restoring the dictionary to its original state when the test
 ends:</p>
 <blockquote>
@@ -820,7 +820,7 @@ ends:</p>
 &gt;&gt;&gt; assert foo == original</pre></div>
 </blockquote>
 <p><code>patch</code>, <code>patch.object</code> and <code>patch.dict</code> can all be used as context managers.</p>
-<p>Where you use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> to create a mock for you, you can get a reference to the
+<p>Where you use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a> to create a mock for you, you can get a reference to the
 mock using the “as” form of the with statement:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -875,13 +875,13 @@ the <code>backend</code> attribute on a <code>Something</code> instance. In this
 we are only interested in the return value from the final call to
 <code>start_call</code> so we don’t have much configuration to do. Let’s assume the
 object it returns is ‘file-like’, so we’ll ensure that our response object
-uses the builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> as its <code>spec</code>.</p>
+uses the builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> as its <code>spec</code>.</p>
 <p>To do this we create a mock instance as our mock backend and create a mock
 response object for it. To set the response as the return value for that final
 <code>start_call</code> we could do this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mock_backend</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">get_endpoint</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">return_value</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">create_call</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">return_value</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">start_call</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">return_value</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mock_response</span></span></span></pre></div>
-<p>We can do that in a slightly nicer way using the <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.configure_mock"><code class="xref py method docutils literal">configure_mock</code></a>
+<p>We can do that in a slightly nicer way using the <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.configure_mock"><code class="xref py method docutils literal">configure_mock()</code></a>
 method to directly set the return value for us:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">something</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Something</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -896,17 +896,17 @@ call:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">something</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">method</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Using <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> we can check the chained call with a single
 assert. A chained call is several calls in one line of code, so there will be
-several entries in <code>mock_calls</code>. We can use <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.call.call_list"><code class="xref py method docutils literal">call.call_list</code></a> to create
+several entries in <code>mock_calls</code>. We can use <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.call.call_list"><code class="xref py method docutils literal">call.call_list()</code></a> to create
 this list of calls for us:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">chained</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">call</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_endpoint</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foobar<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_call</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">spam<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">eggs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">start_call</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">call_list</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">chained</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">call_list</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mock_backend</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">mock_calls</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">call_list</span></span></span></pre></div>
 <h3 id="partial-mocking">Partial mocking</h3>
-<p>For some tests, you may want to mock out a call to <a class="reference internal" href="datetime.html#py:method:datetime.date.today"><code class="xref py method docutils literal">datetime.date.today</code></a>
+<p>For some tests, you may want to mock out a call to <a class="reference internal" href="datetime.html#py:method:datetime.date.today"><code class="xref py method docutils literal">datetime.date.today()</code></a>
 to return a known date, but don’t want to prevent the code under test from
 creating new date objects. Unfortunately <a class="reference internal" href="datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a> is written in C,
-so you cannot just monkey-patch out the static <a class="reference internal" href="datetime.html#py:method:datetime.date.today"><code class="xref py method docutils literal">datetime.date.today</code></a> method.</p>
+so you cannot just monkey-patch out the static <a class="reference internal" href="datetime.html#py:method:datetime.date.today"><code class="xref py method docutils literal">datetime.date.today()</code></a> method.</p>
 <p>Instead, you can effectively wrap the date
 class with a mock, while passing through calls to the constructor to the real
 class (and returning real instances).</p>
@@ -938,7 +938,7 @@ is discussed in <a href="https://williambert.online/2011/07/how-to-unit-testing-
 to return a series of values when iterated over [#]_.</p>
 <p>A generator method / function is called to return the generator object. It is
 the generator object that is then iterated over. The protocol method for
-iteration is <a class="reference internal" href="stdtypes.html#py:method:container.__iter__"><code class="xref py method docutils literal">__iter__</code></a>, so we can
+iteration is <a class="reference internal" href="stdtypes.html#py:method:container.__iter__"><code class="xref py method docutils literal">__iter__()</code></a>, so we can
 mock this using a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>.</p>
 <p>Here’s an example class with an “iter” method implemented as a generator:</p>
 <blockquote>
@@ -965,7 +965,7 @@ mock this using a <a class="reference internal" href="unittest.mock.html#py:clas
 <h3 id="applying-the-same-patch-to-every-test-method">Applying the same patch to every test method</h3>
 <p>If you want several patches in place for multiple test methods the obvious way
 is to apply the patch decorators to every method. This can feel like unnecessary
-repetition. Instead, you can use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> (in all its
+repetition. Instead, you can use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a> (in all its
 various forms) as a class decorator. This applies the patches to all test
 methods on the class. A test method is identified by methods whose names start
 with <code>test</code>:</p>
@@ -1004,7 +1004,7 @@ These allow you to move the patching into your <code>setUp</code> and <code>tear
 <p>If you use this technique you must ensure that the patching is “undone” by
 calling <code>stop</code>. This can be fiddlier than you might think, because if an
 exception is raised in the setUp then tearDown is not called.
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">unittest.TestCase.addCleanup</code></a> makes this easier:</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">unittest.TestCase.addCleanup()</code></a> makes this easier:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MyTest</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">TestCase</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setUp</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1024,7 +1024,7 @@ about which objects were calling this particular method, you need to pass
 this, because if you replace an unbound method with a mock it doesn’t become
 a bound method when fetched from the instance, and so it doesn’t get <code>self</code>
 passed in. The workaround is to patch the unbound method with a real function
-instead. The <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> decorator makes it so simple to patch out methods
+instead. The <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a> decorator makes it so simple to patch out methods
 with a mock that having to create a real function becomes a nuisance.</p>
 <p>If you pass <code>autospec=True</code> to patch then it does the patching with a
 <em>real</em> function object. This function object has the same signature as the one
@@ -1060,7 +1060,7 @@ with a Mock instance instead, and isn’t called with <code>self</code>.</p>
 &gt;&gt;&gt; mock.foo_bar.assert_called_with('baz', spam='eggs')</pre></div>
 </blockquote>
 <p>If your mock is only being called once you can use the
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a> method that also asserts that the
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with()</code></a> method that also asserts that the
 <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_count"><code class="xref py attribute docutils literal">call_count</code></a> is one.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1176,7 +1176,7 @@ AssertionError</pre></div>
 </blockquote>
 </div>
 <p>An alternative approach is to create a subclass of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> or
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> that copies (using <a class="reference internal" href="copy.html#py:function:copy.deepcopy"><code class="xref py function docutils literal">copy.deepcopy</code></a>) the arguments.
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> that copies (using <a class="reference internal" href="copy.html#py:function:copy.deepcopy"><code class="xref py function docutils literal">copy.deepcopy()</code></a>) the arguments.
 Here’s an example implementation:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1253,7 +1253,7 @@ access to it whilst having it still behave like a dictionary.</p>
 <p>We can do this with <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>, which will behave like a dictionary,
 and using <a href="#" class="broken-link"><code class="xref py data docutils literal">side_effect</code></a> to delegate dictionary access to a real
 underlying dictionary that is under our control.</p>
-<p>When the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a> methods
+<p>When the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__setitem__"><code class="xref py method docutils literal">__setitem__()</code></a> methods
 of our <code>MagicMock</code> are called
 (normal dictionary access) then <code>side_effect</code> is called with the key (and in
 the case of <code>__setitem__</code> the value too). We can also control what is returned.</p>
@@ -1395,7 +1395,7 @@ fetches an <em>object</em>, which need not be a module. Importing a module for t
 first time results in a module object being put in <code>sys.modules</code>, so usually
 when you import something you get a module back. This need not be the case
 however.</p>
-<p>This means you can use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.dict"><code class="xref py function docutils literal">patch.dict</code></a> to <em>temporarily</em> put a mock in place
+<p>This means you can use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.dict"><code class="xref py function docutils literal">patch.dict()</code></a> to <em>temporarily</em> put a mock in place
 in <a class="reference internal" href="sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>. Any imports whilst this patch is active will fetch the mock.
 When the patch is complete (the decorated function exits, the with statement
 body is complete or <code>patcher.stop()</code> is called) then whatever was there
@@ -1470,7 +1470,7 @@ the <code>mock_calls</code> attribute on the manager mock:</p>
 True</pre></div>
 </blockquote>
 <p>If <code>patch</code> is creating, and putting in place, your mocks then you can attach
-them to a manager mock using the <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.attach_mock"><code class="xref py method docutils literal">attach_mock</code></a> method. After
+them to a manager mock using the <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.attach_mock"><code class="xref py method docutils literal">attach_mock()</code></a> method. After
 attaching calls will be recorded in <code>mock_calls</code> of the manager.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">manager</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MagicMock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1489,7 +1489,7 @@ attaching calls will be recorded in <code>mock_calls</code> of the manager.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">call</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MockClass2</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">bar</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
 <p>If many calls have been made, but you’re only interested in a particular
 sequence of them then an alternative is to use the
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_has_calls"><code class="xref py method docutils literal">assert_has_calls</code></a> method. This takes a list of calls (constructed
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_has_calls"><code class="xref py method docutils literal">assert_has_calls()</code></a> method. This takes a list of calls (constructed
 with the <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> object). If that sequence of calls are in
 <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> then the assert succeeds.</p>
 <blockquote>
@@ -1520,7 +1520,7 @@ order. In this case you can pass <code>any_order=True</code> to <code>assert_has
 complex assertions on objects used as arguments to mocks.</p>
 <p>Suppose we expect some object to be passed to a mock that by default
 compares equal based on object identity (which is the Python default for user
-defined classes). To use <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a> we would need to pass
+defined classes). To use <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with()</code></a> we would need to pass
 in the exact same object. If we are only interested in some of the attributes
 of this object then we can create a matcher that will check these attributes
 for us.</p>

@@ -490,7 +490,7 @@ buffer.  Raises the <a class="reference internal" href="zlib.html#py:exception:z
 <a id="decompress-wbits"></a>
 <p>The <em>wbits</em> parameter controls the size of the history buffer
 (or “window size”), and what header and trailer format is expected.
-It is similar to the parameter for <a class="reference internal" href="zlib.html#py:function:zlib.compressobj"><code class="xref py function docutils literal">compressobj</code></a>, but accepts
+It is similar to the parameter for <a class="reference internal" href="zlib.html#py:function:zlib.compressobj"><code class="xref py function docutils literal">compressobj()</code></a>, but accepts
 more ranges of values:</p>
 <ul>
 <li><p>+8 to +15: The base-two logarithm of the window size.  The input
@@ -519,7 +519,7 @@ trailer to be included.</p>
 <p><em>bufsize</em> is the initial size of the buffer used to hold decompressed data.  If
 more space is required, the buffer size will be increased as needed, so you
 don’t have to get this value exactly right; tuning it will only save a few calls
-to <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>.</p>
+to <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p><em>wbits</em> and <em>bufsize</em> can be used as keyword arguments.</p>
@@ -539,7 +539,7 @@ produced the data that is to be decompressed.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If <em>zdict</em> is a mutable object (such as a <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>), you must not
-modify its contents between the call to <a class="reference internal" href="zlib.html#py:function:zlib.decompressobj"><code class="xref py function docutils literal">decompressobj</code></a> and the first
+modify its contents between the call to <a class="reference internal" href="zlib.html#py:function:zlib.decompressobj"><code class="xref py function docutils literal">decompressobj()</code></a> and the first
 call to the decompressor’s <code>decompress()</code> method.</p>
 </div>
 <div class="versionchanged">
@@ -553,7 +553,7 @@ call to the decompressor’s <code>decompress()</code> method.</p>
   <dt id="py:method:zlib.Compress.compress"><code class="sig-name">Compress.compress(data)</code></dt>
   <dd><p>Compress <em>data</em>, returning a bytes object containing compressed data for at least
 part of the data in <em>data</em>.  This data should be concatenated to the output
-produced by any preceding calls to the <a class="reference internal" href="zlib.html#py:method:zlib.Compress.compress"><code class="xref py method docutils literal">compress</code></a> method.  Some input may
+produced by any preceding calls to the <a class="reference internal" href="zlib.html#py:method:zlib.Compress.compress"><code class="xref py method docutils literal">compress()</code></a> method.  Some input may
 be kept in internal buffers for later processing.</p>
 </dd>
 </dl>
@@ -565,8 +565,8 @@ output is returned.  <em>mode</em> can be selected from the constants
 <a class="reference internal" href="zlib.html#py:data:zlib.Z_FULL_FLUSH"><code class="xref py data docutils literal">Z_FULL_FLUSH</code></a>, <a class="reference internal" href="zlib.html#py:data:zlib.Z_BLOCK"><code class="xref py data docutils literal">Z_BLOCK</code></a>, or <a class="reference internal" href="zlib.html#py:data:zlib.Z_FINISH"><code class="xref py data docutils literal">Z_FINISH</code></a>,
 defaulting to <a class="reference internal" href="zlib.html#py:data:zlib.Z_FINISH"><code class="xref py data docutils literal">Z_FINISH</code></a>.  Except <a class="reference internal" href="zlib.html#py:data:zlib.Z_FINISH"><code class="xref py data docutils literal">Z_FINISH</code></a>, all constants
 allow compressing further bytestrings of data, while <a class="reference internal" href="zlib.html#py:data:zlib.Z_FINISH"><code class="xref py data docutils literal">Z_FINISH</code></a> finishes the
-compressed stream and prevents compressing any more data.  After calling <a class="reference internal" href="zlib.html#py:method:zlib.Compress.flush"><code class="xref py method docutils literal">flush</code></a>
-with <em>mode</em> set to <a class="reference internal" href="zlib.html#py:data:zlib.Z_FINISH"><code class="xref py data docutils literal">Z_FINISH</code></a>, the <a class="reference internal" href="zlib.html#py:method:zlib.Compress.compress"><code class="xref py method docutils literal">compress</code></a> method cannot be called again;
+compressed stream and prevents compressing any more data.  After calling <a class="reference internal" href="zlib.html#py:method:zlib.Compress.flush"><code class="xref py method docutils literal">flush()</code></a>
+with <em>mode</em> set to <a class="reference internal" href="zlib.html#py:data:zlib.Z_FINISH"><code class="xref py data docutils literal">Z_FINISH</code></a>, the <a class="reference internal" href="zlib.html#py:method:zlib.Compress.compress"><code class="xref py method docutils literal">compress()</code></a> method cannot be called again;
 the only realistic action is to delete the object.</p>
 </dd>
 </dl>
@@ -578,7 +578,7 @@ compress a set of data that share a common initial prefix.</p>
 </dl>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Added <a class="reference internal" href="copy.html#py:function:copy.copy"><code class="xref py function docutils literal">copy.copy</code></a> and <a class="reference internal" href="copy.html#py:function:copy.deepcopy"><code class="xref py function docutils literal">copy.deepcopy</code></a> support to compression
+<p>Added <a class="reference internal" href="copy.html#py:function:copy.copy"><code class="xref py function docutils literal">copy.copy()</code></a> and <a class="reference internal" href="copy.html#py:function:copy.deepcopy"><code class="xref py function docutils literal">copy.deepcopy()</code></a> support to compression
 objects.</p>
 </div>
 <p>Decompression objects support the following methods and attributes:</p>
@@ -593,10 +593,10 @@ available.  If the whole bytestring turned out to contain compressed data, this 
 <dl class="py attribute">
   <dt id="py:attribute:zlib.Decompress.unconsumed_tail"><code class="sig-name">Decompress.unconsumed_tail</code></dt>
   <dd><p>A bytes object that contains any data that was not consumed by the last
-<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress</code></a> call because it exceeded the limit for the uncompressed data
+<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress()</code></a> call because it exceeded the limit for the uncompressed data
 buffer.  This data has not yet been seen by the zlib machinery, so you must feed
 it (possibly with further data concatenated to it) back to a subsequent
-<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress</code></a> method call in order to get correct output.</p>
+<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress()</code></a> method call in order to get correct output.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -615,13 +615,13 @@ stream, and an incomplete or truncated one.</p>
   <dd><p>Decompress <em>data</em>, returning a bytes object containing the uncompressed data
 corresponding to at least part of the data in <em>string</em>.  This data should be
 concatenated to the output produced by any preceding calls to the
-<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress</code></a> method.  Some of the input data may be preserved in internal
+<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress()</code></a> method.  Some of the input data may be preserved in internal
 buffers for later processing.</p>
 <p>If the optional parameter <em>max_length</em> is non-zero then the return value will be
 no longer than <em>max_length</em>. This may mean that not all of the compressed input
 can be processed; and unconsumed data will be stored in the attribute
 <a class="reference internal" href="zlib.html#py:attribute:zlib.Decompress.unconsumed_tail"><code class="xref py attribute docutils literal">unconsumed_tail</code></a>. This bytestring must be passed to a subsequent call to
-<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress</code></a> if decompression is to continue.  If <em>max_length</em> is zero
+<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress()</code></a> if decompression is to continue.  If <em>max_length</em> is zero
 then the whole input is decompressed, and <a class="reference internal" href="zlib.html#py:attribute:zlib.Decompress.unconsumed_tail"><code class="xref py attribute docutils literal">unconsumed_tail</code></a> is empty.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -632,8 +632,8 @@ then the whole input is decompressed, and <a class="reference internal" href="zl
 <dl class="py method">
   <dt id="py:method:zlib.Decompress.flush"><code class="sig-name">Decompress.flush([length])</code></dt>
   <dd><p>All pending input is processed, and a bytes object containing the remaining
-uncompressed output is returned.  After calling <a class="reference internal" href="zlib.html#py:method:zlib.Decompress.flush"><code class="xref py method docutils literal">flush</code></a>, the
-<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress</code></a> method cannot be called again; the only realistic action is
+uncompressed output is returned.  After calling <a class="reference internal" href="zlib.html#py:method:zlib.Decompress.flush"><code class="xref py method docutils literal">flush()</code></a>, the
+<a class="reference internal" href="zlib.html#py:method:zlib.Decompress.decompress"><code class="xref py method docutils literal">decompress()</code></a> method cannot be called again; the only realistic action is
 to delete the object.</p>
 <p>The optional parameter <em>length</em> sets the initial size of the output buffer.</p>
 </dd>
@@ -647,7 +647,7 @@ seeks into the stream at a future point.</p>
 </dl>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Added <a class="reference internal" href="copy.html#py:function:copy.copy"><code class="xref py function docutils literal">copy.copy</code></a> and <a class="reference internal" href="copy.html#py:function:copy.deepcopy"><code class="xref py function docutils literal">copy.deepcopy</code></a> support to decompression
+<p>Added <a class="reference internal" href="copy.html#py:function:copy.copy"><code class="xref py function docutils literal">copy.copy()</code></a> and <a class="reference internal" href="copy.html#py:function:copy.deepcopy"><code class="xref py function docutils literal">copy.deepcopy()</code></a> support to decompression
 objects.</p>
 </div>
 <p>The following constants are available to configure compression and decompression

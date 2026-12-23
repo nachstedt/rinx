@@ -331,7 +331,7 @@ On error, return <code>-1</code> with an exception set.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyTuple_GET_SIZE"><code class="sig-name">Py_ssize_t PyTuple_GET_SIZE(PyObject *p)</code></dt>
-  <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_Size"><code class="xref c function docutils literal">PyTuple_Size</code></a>, but without error checking.</p>
+  <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_Size"><code class="xref c function docutils literal">PyTuple_Size()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -342,12 +342,12 @@ negative or out of bounds, return <code>NULL</code> and set an <a class="referen
 (that is: it is only valid as long as you hold a reference to <em>p</em>).
 To get a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>, use
 <a class="reference internal" href="refcounting.html#c:function:Py_NewRef"><code class="xref c function docutils literal">Py_NewRef(PyTuple_GetItem(...))</code></a>
-or <a class="reference internal" href="sequence.html#c:function:PySequence_GetItem"><code class="xref c function docutils literal">PySequence_GetItem</code></a>.</p>
+or <a class="reference internal" href="sequence.html#c:function:PySequence_GetItem"><code class="xref c function docutils literal">PySequence_GetItem()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyTuple_GET_ITEM"><code class="sig-name">PyObject* PyTuple_GET_ITEM(PyObject *p, Py_ssize_t pos)</code></dt>
-  <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_GetItem"><code class="xref c function docutils literal">PyTuple_GetItem</code></a>, but does no checking of its arguments.</p>
+  <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_GetItem"><code class="xref c function docutils literal">PyTuple_GetItem()</code></a>, but does no checking of its arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -372,14 +372,14 @@ an item already in the tuple at the affected position.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyTuple_SET_ITEM"><code class="sig-name">void PyTuple_SET_ITEM(PyObject *p, Py_ssize_t pos, PyObject *o)</code></dt>
-  <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_SetItem"><code class="xref c function docutils literal">PyTuple_SetItem</code></a>, but does no error checking, and should <em>only</em> be
+  <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_SetItem"><code class="xref c function docutils literal">PyTuple_SetItem()</code></a>, but does no error checking, and should <em>only</em> be
 used to fill in brand new tuples.</p>
 <p>Bounds checking is performed as an assertion if Python is built in
 <a href="../using/configure.html#debug-build">debug mode</a> or <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-assertions"><code class="xref std cmdoption docutils literal">with assertions</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function “steals” a reference to <em>o</em>, and, unlike
-<a class="reference internal" href="tuple.html#c:function:PyTuple_SetItem"><code class="xref c function docutils literal">PyTuple_SetItem</code></a>, does <em>not</em> discard a reference to any item that
+<a class="reference internal" href="tuple.html#c:function:PyTuple_SetItem"><code class="xref c function docutils literal">PyTuple_SetItem()</code></a>, does <em>not</em> discard a reference to any item that
 is being replaced; any reference in the tuple at position <em>pos</em> will be
 leaked.</p>
 </div>
@@ -406,14 +406,14 @@ raises <a class="reference internal" href="../library/exceptions.html#py:excepti
 </dd>
 </dl>
 <h1 id="struct-sequence-objects">Struct Sequence Objects</h1>
-<p>Struct sequence objects are the C equivalent of <a class="reference internal" href="../library/collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple</code></a>
+<p>Struct sequence objects are the C equivalent of <a class="reference internal" href="../library/collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a>
 objects, i.e. a sequence whose items can also be accessed through attributes.
 To create a struct sequence, you first have to create a specific struct sequence
 type.</p>
 <dl class="c function">
   <dt id="c:function:PyStructSequence_NewType"><code class="sig-name">PyTypeObject* PyStructSequence_NewType(PyStructSequence_Desc *desc)</code></dt>
   <dd><p>Create a new struct sequence type from the data in <em>desc</em>, described below. Instances
-of the resulting type can be created with <a class="reference internal" href="tuple.html#c:function:PyStructSequence_New"><code class="xref c function docutils literal">PyStructSequence_New</code></a>.</p>
+of the resulting type can be created with <a class="reference internal" href="tuple.html#c:function:PyStructSequence_New"><code class="xref c function docutils literal">PyStructSequence_New()</code></a>.</p>
 <p>Return <code>NULL</code> with an exception set on failure.</p>
 </dd>
 </dl>
@@ -424,7 +424,7 @@ of the resulting type can be created with <a class="reference internal" href="tu
 </dl>
 <dl class="c function">
   <dt id="c:function:PyStructSequence_InitType2"><code class="sig-name">int PyStructSequence_InitType2(PyTypeObject *type, PyStructSequence_Desc *desc)</code></dt>
-  <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyStructSequence_InitType"><code class="xref c function docutils literal">PyStructSequence_InitType</code></a>, but returns <code>0</code> on success
+  <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyStructSequence_InitType"><code class="xref c function docutils literal">PyStructSequence_InitType()</code></a>, but returns <code>0</code> on success
 and <code>-1</code> with an exception set on failure.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -489,7 +489,7 @@ set to <a class="reference internal" href="tuple.html#c:member:PyStructSequence_
 <dl class="c function">
   <dt id="c:function:PyStructSequence_New"><code class="sig-name">PyObject* PyStructSequence_New(PyTypeObject *type)</code></dt>
   <dd><p>Creates an instance of <em>type</em>, which must have been created with
-<a class="reference internal" href="tuple.html#c:function:PyStructSequence_NewType"><code class="xref c function docutils literal">PyStructSequence_NewType</code></a>.</p>
+<a class="reference internal" href="tuple.html#c:function:PyStructSequence_NewType"><code class="xref c function docutils literal">PyStructSequence_NewType()</code></a>.</p>
 <p>Return <code>NULL</code> with an exception set on failure.</p>
 </dd>
 </dl>
@@ -502,17 +502,17 @@ set to <a class="reference internal" href="tuple.html#c:member:PyStructSequence_
 </dl>
 <dl class="c function">
   <dt id="c:function:PyStructSequence_GET_ITEM"><code class="sig-name">PyObject* PyStructSequence_GET_ITEM(PyObject *p, Py_ssize_t pos)</code></dt>
-  <dd><p>Alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_GetItem"><code class="xref c function docutils literal">PyStructSequence_GetItem</code></a>.</p>
+  <dd><p>Alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_GetItem"><code class="xref c function docutils literal">PyStructSequence_GetItem()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Now implemented as an alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_GetItem"><code class="xref c function docutils literal">PyStructSequence_GetItem</code></a>.</p>
+<p>Now implemented as an alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_GetItem"><code class="xref c function docutils literal">PyStructSequence_GetItem()</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyStructSequence_SetItem"><code class="sig-name">void PyStructSequence_SetItem(PyObject *p, Py_ssize_t pos, PyObject *o)</code></dt>
   <dd><p>Sets the field at index <em>pos</em> of the struct sequence <em>p</em> to value <em>o</em>.  Like
-<a class="reference internal" href="tuple.html#c:function:PyTuple_SET_ITEM"><code class="xref c function docutils literal">PyTuple_SET_ITEM</code></a>, this should only be used to fill in brand new
+<a class="reference internal" href="tuple.html#c:function:PyTuple_SET_ITEM"><code class="xref c function docutils literal">PyTuple_SET_ITEM()</code></a>, this should only be used to fill in brand new
 instances.</p>
 <p>Bounds checking is performed as an assertion if Python is built in
 <a href="../using/configure.html#debug-build">debug mode</a> or <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-assertions"><code class="xref std cmdoption docutils literal">with assertions</code></a>.</p>
@@ -524,10 +524,10 @@ instances.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyStructSequence_SET_ITEM"><code class="sig-name">void PyStructSequence_SET_ITEM(PyObject *p, Py_ssize_t *pos, PyObject *o)</code></dt>
-  <dd><p>Alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_SetItem"><code class="xref c function docutils literal">PyStructSequence_SetItem</code></a>.</p>
+  <dd><p>Alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_SetItem"><code class="xref c function docutils literal">PyStructSequence_SetItem()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Now implemented as an alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_SetItem"><code class="xref c function docutils literal">PyStructSequence_SetItem</code></a>.</p>
+<p>Now implemented as an alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_SetItem"><code class="xref c function docutils literal">PyStructSequence_SetItem()</code></a>.</p>
 </div>
 </dd>
 </dl>

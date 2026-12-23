@@ -235,13 +235,12 @@ extension module <code class="xref py module docutils literal">custom</code>:</p
 <p>What we’re showing here is the traditional way of defining <em>static</em>
 extension types.  It should be adequate for most uses.  The C API also
 allows defining heap-allocated extension types using the
-<a class="reference internal" href="../c-api/type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec</code></a> function, which isn’t covered in this tutorial.</p>
+<a class="reference internal" href="../c-api/type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec()</code></a> function, which isn’t covered in this tutorial.</p>
 </div>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">PY_SSIZE_T_CLEAN</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">typedef</span> <span class="hl-storage hl-type hl-c">struct</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    PyObject_HEAD</span></span>
@@ -274,8 +273,7 @@ allows defining heap-allocated extension types using the
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyModuleDef_Slot custom_module_slots<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span>Py_mod_exec<span class="hl-punctuation hl-separator hl-c">,</span> custom_module_exec<span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span><span class="hl-punctuation hl-separator hl-c">,</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Just use this while using static types
-</span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Just use this while using static types</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span>Py_mod_multiple_interpreters<span class="hl-punctuation hl-separator hl-c">,</span> Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED<span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span><span class="hl-punctuation hl-separator hl-c">,</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -388,7 +386,7 @@ only used for variable-sized objects and should otherwise be zero.</p>
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_basicsize"><code class="xref c member docutils literal">tp_basicsize</code></a> as its base type, you may have problems with multiple
 inheritance.  A Python subclass of your type will have to list your type first
 in its <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__bases__"><code class="xref py attribute docutils literal">__bases__</code></a>, or else it will not be able to call your type’s
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> method without getting an error.  You can avoid this problem by
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__()</code></a> method without getting an error.  You can avoid this problem by
 ensuring that your type has a larger value for <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_basicsize"><code class="xref c member docutils literal">tp_basicsize</code></a> than its
 base type does.  Most of the time, this will be true anyway, because either your
 base type will be <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a>, or else you will be adding data members to
@@ -404,13 +402,13 @@ you will need to OR the corresponding flags.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_doc</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyDoc_STR</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>Custom objects<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
 <p>To enable object creation, we have to provide a <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a>
-handler.  This is the equivalent of the Python method <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a>, but
+handler.  This is the equivalent of the Python method <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__()</code></a>, but
 has to be specified explicitly.  In this case, we can just use the default
-implementation provided by the API function <a class="reference internal" href="../c-api/type.html#c:function:PyType_GenericNew"><code class="xref c function docutils literal">PyType_GenericNew</code></a>.</p>
+implementation provided by the API function <a class="reference internal" href="../c-api/type.html#c:function:PyType_GenericNew"><code class="xref c function docutils literal">PyType_GenericNew()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_new</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> PyType_GenericNew<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
 <p>Everything else in the file should be familiar, except for some code in
-<code class="xref c function docutils literal">custom_module_exec</code>:</p>
+<code class="xref c function docutils literal">custom_module_exec()</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyType_Ready</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-keyword hl-operator hl-c">&amp;</span>CustomType</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span> <span class="hl-keyword hl-operator hl-comparison hl-c">&lt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-keyword hl-operator hl-arithmetic hl-c">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">1</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span>
@@ -465,10 +463,8 @@ adds these capabilities:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">PY_SSIZE_T_CLEAN</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
-</span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>stddef.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> for offsetof() <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>stddef.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> for offsetof() <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">typedef</span> <span class="hl-storage hl-type hl-c">struct</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    PyObject_HEAD</span></span>
@@ -635,7 +631,7 @@ allocation and deallocation.  At a minimum, we need a deallocation method:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_dealloc</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> Custom_dealloc<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
 <p>This method first clears the reference counts of the two Python attributes.
-<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a> correctly handles the case where its argument is
+<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF()</code></a> correctly handles the case where its argument is
 <code>NULL</code> (which might happen here if <code>tp_new</code> failed midway).  It then
 calls the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> member of the object’s type
 (computed by <code>Py_TYPE(self)</code>) to free the object’s memory.  Note that
@@ -693,9 +689,9 @@ strings, so we provide a <code>tp_new</code> implementation:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_new</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> Custom_new<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
 <p>The <code>tp_new</code> handler is responsible for creating (as opposed to initializing)
-objects of the type.  It is exposed in Python as the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a> method.
+objects of the type.  It is exposed in Python as the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__()</code></a> method.
 It is not required to define a <code>tp_new</code> member, and indeed many extension
-types will simply reuse <a class="reference internal" href="../c-api/type.html#c:function:PyType_GenericNew"><code class="xref c function docutils literal">PyType_GenericNew</code></a> as done in the first
+types will simply reuse <a class="reference internal" href="../c-api/type.html#c:function:PyType_GenericNew"><code class="xref c function docutils literal">PyType_GenericNew()</code></a> as done in the first
 version of the <code class="xref py class docutils literal">Custom</code> type above.  In this case, we use the <code>tp_new</code>
 handler to initialize the <code>first</code> and <code>last</code> attributes to non-<code>NULL</code>
 default values.</p>
@@ -719,14 +715,14 @@ result against <code>NULL</code> before proceeding.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>We didn’t fill the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot ourselves. Rather
-<a class="reference internal" href="../c-api/type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a> fills it for us by inheriting it from our base class,
+<a class="reference internal" href="../c-api/type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready()</code></a> fills it for us by inheriting it from our base class,
 which is <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> by default.  Most types use the default allocation
 strategy.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If you are creating a co-operative <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> (one
-that calls a base type’s <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__</code></a>),
+that calls a base type’s <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__()</code></a>),
 you must <em>not</em> try to determine what method to call using method resolution
 order at runtime.  Always statically determine what type you are going to
 call, and call its <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> directly, or via
@@ -768,13 +764,13 @@ initial values for our instance:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_init</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> Custom_init<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
 <p>The <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_init"><code class="xref c member docutils literal">tp_init</code></a> slot is exposed in Python as the
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method.  It is used to initialize an object after it’s
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a> method.  It is used to initialize an object after it’s
 created.  Initializers always accept positional and keyword arguments,
 and they should return either <code>0</code> on success or <code>-1</code> on error.</p>
 <p>Unlike the <code>tp_new</code> handler, there is no guarantee that <code>tp_init</code>
 is called at all (for example, the <a class="reference internal" href="../library/pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module by default
-doesn’t call <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> on unpickled instances).  It can also be
-called multiple times.  Anyone can call the <code class="xref py method docutils literal">__init__</code> method on
+doesn’t call <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a> on unpickled instances).  It can also be
+called multiple times.  Anyone can call the <code class="xref py method docutils literal">__init__()</code> method on
 our objects.  For this reason, we have to be extra careful when assigning
 the new attribute values.  We might be tempted, for example to assign the
 <code>first</code> member like this:</p>
@@ -827,7 +823,7 @@ first and last names to be strings, but any Python objects can be assigned.
 Further, the attributes can be deleted, setting the C pointers to <code>NULL</code>.  Even
 though we can make sure the members are initialized to non-<code>NULL</code> values, the
 members can be set to <code>NULL</code> if the attributes are deleted.</p>
-<p>We define a single method, <code class="xref py method docutils literal">Custom.name</code>, that outputs the objects name as the
+<p>We define a single method, <code class="xref py method docutils literal">Custom.name()</code>, that outputs the objects name as the
 concatenation of the first and last names.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span></span>
@@ -880,7 +876,7 @@ about the type of the object being created or used, so all we need to do is
 to add the <a class="reference internal" href="../c-api/typeobj.html#c:macro:Py_TPFLAGS_BASETYPE"><code class="xref c macro docutils literal">Py_TPFLAGS_BASETYPE</code></a> to our class flag definition:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-punctuation hl-accessor hl-c">.</span><span class="hl-variable hl-other hl-member hl-c">tp_flags</span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> Py_TPFLAGS_DEFAULT <span class="hl-keyword hl-operator hl-arithmetic hl-c">|</span> Py_TPFLAGS_BASETYPE<span class="hl-punctuation hl-separator hl-c">,</span></span></pre></div>
-<p>We rename <code class="xref c function docutils literal">PyInit_custom</code> to <code class="xref c function docutils literal">PyInit_custom2</code>, update the
+<p>We rename <code class="xref c function docutils literal">PyInit_custom()</code> to <code class="xref c function docutils literal">PyInit_custom2()</code>, update the
 module name in the <a class="reference internal" href="../c-api/module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a> struct, and update the full class
 name in the <a class="reference internal" href="../c-api/type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> struct.</p>
 <p>Finally, we update our :file:`setup.py` file to include the new module,</p>
@@ -906,10 +902,8 @@ these attributes always contain strings.</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">PY_SSIZE_T_CLEAN</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
-</span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>stddef.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> for offsetof() <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>stddef.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> for offsetof() <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">typedef</span> <span class="hl-storage hl-type hl-c">struct</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    PyObject_HEAD</span></span>
@@ -1187,8 +1181,8 @@ allow strings [#]_ to be passed:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>With these changes, we can assure that the <code>first</code> and <code>last</code> members are
 never <code>NULL</code> so we can remove checks for <code>NULL</code> values in almost all cases.
-This means that most of the <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a> calls can be converted to
-<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> calls.  The only place we can’t change these calls is in
+This means that most of the <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF()</code></a> calls can be converted to
+<a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a> calls.  The only place we can’t change these calls is in
 the <code>tp_dealloc</code> implementation, where there is the possibility that the
 initialization of these members failed in <code>tp_new</code>.</p>
 <p>We also rename the module initialization function and module name in the
@@ -1227,10 +1221,8 @@ needs to fill two additional slots and to enable a flag that enables these slots
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">PY_SSIZE_T_CLEAN</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
-</span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>stddef.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> for offsetof() <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>stddef.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> for offsetof() <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">typedef</span> <span class="hl-storage hl-type hl-c">struct</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    PyObject_HEAD</span></span>
@@ -1455,12 +1447,12 @@ participate in cycles:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>For each subobject that can participate in cycles, we need to call the
-<code class="xref c function docutils literal">visit</code> function, which is passed to the traversal method. The
-<code class="xref c function docutils literal">visit</code> function takes as arguments the subobject and the extra argument
+<code class="xref c function docutils literal">visit()</code> function, which is passed to the traversal method. The
+<code class="xref c function docutils literal">visit()</code> function takes as arguments the subobject and the extra argument
 <em>arg</em> passed to the traversal method.  It returns an integer value that must be
 returned if it is non-zero.</p>
-<p>Python provides a <a class="reference internal" href="../c-api/gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT</code></a> macro that automates calling visit
-functions.  With <a class="reference internal" href="../c-api/gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT</code></a>, we can minimize the amount of boilerplate
+<p>Python provides a <a class="reference internal" href="../c-api/gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT()</code></a> macro that automates calling visit
+functions.  With <a class="reference internal" href="../c-api/gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT()</code></a>, we can minimize the amount of boilerplate
 in <code>Custom_traverse</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">int</span></span>
@@ -1474,7 +1466,7 @@ in <code>Custom_traverse</code>:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> implementation must name its
-arguments exactly <em>visit</em> and <em>arg</em> in order to use <a class="reference internal" href="../c-api/gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT</code></a>.</p>
+arguments exactly <em>visit</em> and <em>arg</em> in order to use <a class="reference internal" href="../c-api/gcsupport.html#c:macro:Py_VISIT"><code class="xref c function docutils literal">Py_VISIT()</code></a>.</p>
 </div>
 <p>Second, we need to provide a method for clearing any subobjects that can
 participate in cycles:</p>
@@ -1487,29 +1479,29 @@ participate in cycles:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_CLEAR</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">self<span class="hl-punctuation hl-accessor hl-c">-&gt;</span>last</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
-<p>Notice the use of the <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR</code></a> macro.  It is the recommended and safe
+<p>Notice the use of the <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR()</code></a> macro.  It is the recommended and safe
 way to clear data attributes of arbitrary types while decrementing
-their reference counts.  If you were to call <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF</code></a> instead
+their reference counts.  If you were to call <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_XDECREF"><code class="xref c function docutils literal">Py_XDECREF()</code></a> instead
 on the attribute before setting it to <code>NULL</code>, there is a possibility
 that the attribute’s destructor would call back into code that reads the
 attribute again (<em>especially</em> if there is a reference cycle).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>You could emulate <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR</code></a> by writing:</p>
+<p>You could emulate <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR()</code></a> by writing:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span>tmp<span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c">tmp <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> self<span class="hl-punctuation hl-accessor hl-c">-&gt;</span>first<span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c">self<span class="hl-punctuation hl-accessor hl-c">-&gt;</span>first <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_XDECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">tmp</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>Nevertheless, it is much easier and less error-prone to always
-use <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR</code></a> when deleting an attribute.  Don’t
+use <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_CLEAR"><code class="xref c function docutils literal">Py_CLEAR()</code></a> when deleting an attribute.  Don’t
 try to micro-optimize at the expense of robustness!</p>
 </div>
 <p>The deallocator <code>Custom_dealloc</code> may call arbitrary code when clearing
 attributes.  It means the circular GC can be triggered inside the function.
 Since the GC assumes reference count is not zero, we need to untrack the object
-from the GC by calling <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_UnTrack"><code class="xref c function docutils literal">PyObject_GC_UnTrack</code></a> before clearing members.
-Here is our reimplemented deallocator using <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_UnTrack"><code class="xref c function docutils literal">PyObject_GC_UnTrack</code></a>
+from the GC by calling <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_UnTrack"><code class="xref c function docutils literal">PyObject_GC_UnTrack()</code></a> before clearing members.
+Here is our reimplemented deallocator using <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_UnTrack"><code class="xref c function docutils literal">PyObject_GC_UnTrack()</code></a>
 and <code>Custom_clear</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">void</span></span>
@@ -1532,7 +1524,7 @@ easily use the <a class="reference internal" href="../c-api/type.html#c:type:PyT
 these <a class="reference internal" href="../c-api/type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> structures between extension modules.</p>
 <p>In this example we will create a <code class="xref py class docutils literal">SubList</code> type that inherits from the
 built-in <a class="reference internal" href="../library/stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> type. The new type will be completely compatible with
-regular lists, but will have an additional <code class="xref py method docutils literal">increment</code> method that
+regular lists, but will have an additional <code class="xref py method docutils literal">increment()</code> method that
 increases an internal counter:</p>
 <div class="highlight-pycon notranslate">
 <div class="highlight hl-code"><pre>
@@ -1549,8 +1541,7 @@ increases an internal counter:</p>
 <div class="highlight-c notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">PY_SSIZE_T_CLEAN</span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
-</span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span></span></span>
 <span class="hl-source hl-c"></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">typedef</span> <span class="hl-storage hl-type hl-c">struct</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    PyListObject list<span class="hl-punctuation hl-terminator hl-c">;</span></span></span>
@@ -1636,7 +1627,7 @@ previous sections. We will break down the main differences between them.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span> <span class="hl-entity hl-name hl-type hl-typedef hl-c">SubListObject</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>The primary difference for derived type objects is that the base type’s
 object structure must be the first value.  The base type will already include
-the <a class="reference internal" href="../c-api/structures.html#c:macro:PyObject_HEAD"><code class="xref c function docutils literal">PyObject_HEAD</code></a> at the beginning of its structure.</p>
+the <a class="reference internal" href="../c-api/structures.html#c:macro:PyObject_HEAD"><code class="xref c function docutils literal">PyObject_HEAD()</code></a> at the beginning of its structure.</p>
 <p>When a Python object is a <code class="xref py class docutils literal">SubList</code> instance, its <code>PyObject *</code> pointer
 can be safely cast to both <code>PyListObject *</code> and <code>SubListObject *</code>:</p>
 <div class="highlight hl-code"><pre>
@@ -1649,7 +1640,7 @@ can be safely cast to both <code>PyListObject *</code> and <code>SubListObject *
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    self<span class="hl-punctuation hl-accessor hl-c">-&gt;</span>state <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
-<p>We see above how to call through to the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a> method of the base
+<p>We see above how to call through to the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a> method of the base
 type.</p>
 <p>This pattern is important when writing a type with custom
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> and <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>
@@ -1676,12 +1667,12 @@ function:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
-<p>Before calling <a class="reference internal" href="../c-api/type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a>, the type structure must have the
+<p>Before calling <a class="reference internal" href="../c-api/type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready()</code></a>, the type structure must have the
 <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_base"><code class="xref c member docutils literal">tp_base</code></a> slot filled in.  When we are deriving an
 existing type, it is not necessary to fill out the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a>
-slot with <a class="reference internal" href="../c-api/type.html#c:function:PyType_GenericNew"><code class="xref c function docutils literal">PyType_GenericNew</code></a> – the allocation function from the base
+slot with <a class="reference internal" href="../c-api/type.html#c:function:PyType_GenericNew"><code class="xref c function docutils literal">PyType_GenericNew()</code></a> – the allocation function from the base
 type will be inherited.</p>
-<p>After that, calling <a class="reference internal" href="../c-api/type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready</code></a> and adding the type object to the
+<p>After that, calling <a class="reference internal" href="../c-api/type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready()</code></a> and adding the type object to the
 module is the same as with the basic <code class="xref py class docutils literal">Custom</code> examples.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'rubric'</p>

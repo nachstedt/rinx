@@ -446,7 +446,7 @@ on older Pythons.</p>
 <dl class="py function">
   <dt id="py:function:importlib.resources.as_file"><code class="sig-name">as_file(traversable)</code></dt>
   <dd><p>Given a <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.Traversable"><code class="xref py class docutils literal">Traversable</code></a> object representing
-a file or directory, typically from <a class="reference internal" href="importlib.resources.html#py:function:importlib.resources.files"><code class="xref py function docutils literal">importlib.resources.files</code></a>,
+a file or directory, typically from <a class="reference internal" href="importlib.resources.html#py:function:importlib.resources.files"><code class="xref py function docutils literal">importlib.resources.files()</code></a>,
 return a context manager for use in a :keyword:`with` statement.
 The context manager provides a <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> object.</p>
 <p>Exiting the context manager cleans up any temporary file or directory
@@ -470,7 +470,7 @@ These allow common operations in a single function call.</p>
 <p>For all the following functions:</p>
 <ul>
 <li><p><em>anchor</em> is an <a class="reference internal" href="importlib.resources.html#py:class:importlib.resources.Anchor"><code class="xref py class docutils literal">Anchor</code></a>,
-as in <a class="reference internal" href="importlib.resources.html#py:function:importlib.resources.files"><code class="xref py function docutils literal">files</code></a>.
+as in <a class="reference internal" href="importlib.resources.html#py:function:importlib.resources.files"><code class="xref py function docutils literal">files()</code></a>.
 Unlike in <code>files</code>, it may not be omitted.</p>
 </li>
 <li><p><em>path_names</em> are components of a resource’s path name, relative to
@@ -515,7 +515,7 @@ that is, a binary stream open for reading.</p>
 By default, the contents are read as strict UTF-8.</p>
 <p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.
-<em>encoding</em> and <em>errors</em> have the same meaning as in built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>.</p>
+<em>encoding</em> and <em>errors</em> have the same meaning as in built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>.</p>
 <p>For backward compatibility reasons, the <em>encoding</em> argument must be given
 explicitly if there are multiple <em>path_names</em>.
 This limitation is scheduled to be removed in Python 3.15.</p>
@@ -551,7 +551,7 @@ details on <em>anchor</em> and <em>path_names</em>.</p>
 By default, the contents are read as strict UTF-8.</p>
 <p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.
-<em>encoding</em> and <em>errors</em> have the same meaning as in built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>.</p>
+<em>encoding</em> and <em>errors</em> have the same meaning as in built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>.</p>
 <p>For backward compatibility reasons, the <em>encoding</em> argument must be given
 explicitly if there are multiple <em>path_names</em>.
 This limitation is scheduled to be removed in Python 3.15.</p>
@@ -572,7 +572,7 @@ function returns a context manager for use in a :keyword:`with` statement.
 The context manager provides a <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> object.</p>
 <p>Exiting the context manager cleans up any temporary files created, e.g.
 when the resource needs to be extracted from a zip file.</p>
-<p>For example, the <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">stat</code></a> method requires
+<p>For example, the <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">stat()</code></a> method requires
 an actual file system path; it can be used like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">resources</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">anchor</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">resource.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">fspath</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>

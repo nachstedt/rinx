@@ -431,15 +431,15 @@ cursor to the left non-destructively, etc.).</p>
 <p>An end-of-file on input is passed back as the string <code>'EOF'</code>.</p>
 <span id="index-0"></span>
 <p>An interpreter instance will recognize a command name <code>foo</code> if and only if it
-has a method <code class="xref py method docutils literal">do_foo</code>.  As a special case, a line beginning with the
-character <code>'?'</code> is dispatched to the method <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.do_help"><code class="xref py method docutils literal">do_help</code></a>.  As another
+has a method <code class="xref py method docutils literal">do_foo()</code>.  As a special case, a line beginning with the
+character <code>'?'</code> is dispatched to the method <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.do_help"><code class="xref py method docutils literal">do_help()</code></a>.  As another
 special case, a line beginning with the character <code>'!'</code> is dispatched to the
-method <code class="xref py method docutils literal">do_shell</code> (if such a method is defined).</p>
-<p>This method will return when the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd</code></a> method returns a true value.
-The <em>stop</em> argument to <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd</code></a> is the return value from the command’s
-corresponding <code class="xref py method docutils literal">do_*</code> method.</p>
+method <code class="xref py method docutils literal">do_shell()</code> (if such a method is defined).</p>
+<p>This method will return when the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd()</code></a> method returns a true value.
+The <em>stop</em> argument to <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd()</code></a> is the return value from the command’s
+corresponding <code class="xref py method docutils literal">do_*()</code> method.</p>
 <p>If completion is enabled, completing commands will be done automatically, and
-completing of commands args is done by calling <code class="xref py method docutils literal">complete_foo</code> with
+completing of commands args is done by calling <code class="xref py method docutils literal">complete_foo()</code> with
 arguments <em>text</em>, <em>line</em>, <em>begidx</em>, and <em>endidx</em>.  <em>text</em> is the string prefix
 we are attempting to match: all returned matches must begin with it. <em>line</em> is
 the current input line with leading whitespace removed, <em>begidx</em> and <em>endidx</em>
@@ -449,12 +449,12 @@ provide different completion depending upon which position the argument is in.</
 </dl>
 <dl class="py method">
   <dt id="py:method:cmd.Cmd.do_help"><code class="sig-name">Cmd.do_help(arg)</code></dt>
-  <dd><p>All subclasses of <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> inherit a predefined <code class="xref py method docutils literal">do_help</code>.  This
+  <dd><p>All subclasses of <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> inherit a predefined <code class="xref py method docutils literal">do_help()</code>.  This
 method, called with an argument <code>'bar'</code>, invokes the corresponding method
-<code class="xref py method docutils literal">help_bar</code>, and if that is not present, prints the docstring of
-<code class="xref py method docutils literal">do_bar</code>, if available.  With no argument, <code class="xref py method docutils literal">do_help</code> lists all
+<code class="xref py method docutils literal">help_bar()</code>, and if that is not present, prints the docstring of
+<code class="xref py method docutils literal">do_bar()</code>, if available.  With no argument, <code class="xref py method docutils literal">do_help()</code> lists all
 available help topics (that is, all commands with corresponding
-<code class="xref py method docutils literal">help_*</code> methods or commands that have docstrings), and also lists any
+<code class="xref py method docutils literal">help_*()</code> methods or commands that have docstrings), and also lists any
 undocumented commands.</p>
 </dd>
 </dl>
@@ -462,11 +462,11 @@ undocumented commands.</p>
   <dt id="py:method:cmd.Cmd.onecmd"><code class="sig-name">Cmd.onecmd(str)</code></dt>
   <dd><p>Interpret the argument as though it had been typed in response to the prompt.
 This may be overridden, but should not normally need to be; see the
-<a class="reference internal" href="cmd.html#py:method:cmd.Cmd.precmd"><code class="xref py method docutils literal">precmd</code></a> and <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd</code></a> methods for useful execution hooks.  The
+<a class="reference internal" href="cmd.html#py:method:cmd.Cmd.precmd"><code class="xref py method docutils literal">precmd()</code></a> and <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd()</code></a> methods for useful execution hooks.  The
 return value is a flag indicating whether interpretation of commands by the
-interpreter should stop.  If there is a <code class="xref py method docutils literal">do_*</code> method for the command
+interpreter should stop.  If there is a <code class="xref py method docutils literal">do_*()</code> method for the command
 <em>str</em>, the return value of that method is returned, otherwise the return value
-from the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.default"><code class="xref py method docutils literal">default</code></a> method is returned.</p>
+from the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.default"><code class="xref py method docutils literal">default()</code></a> method is returned.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -484,7 +484,7 @@ this method is not overridden, it prints an error message and returns.</p>
 <dl class="py method">
   <dt id="py:method:cmd.Cmd.completedefault"><code class="sig-name">Cmd.completedefault(text, line, begidx, endidx)</code></dt>
   <dd><p>Method called to complete an input line when no command-specific
-<code class="xref py method docutils literal">complete_*</code> method is available.  By default, it returns an empty list.</p>
+<code class="xref py method docutils literal">complete_*()</code> method is available.  By default, it returns an empty list.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -499,8 +499,8 @@ Columns are separated by two spaces for readability.</p>
   <dd><p>Hook method executed just before the command line <em>line</em> is interpreted, but
 after the input prompt is generated and issued.  This method is a stub in
 <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a>; it exists to be overridden by subclasses.  The return value is
-used as the command which will be executed by the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.onecmd"><code class="xref py method docutils literal">onecmd</code></a> method; the
-<a class="reference internal" href="cmd.html#py:method:cmd.Cmd.precmd"><code class="xref py method docutils literal">precmd</code></a> implementation may re-write the command or simply return <em>line</em>
+used as the command which will be executed by the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.onecmd"><code class="xref py method docutils literal">onecmd()</code></a> method; the
+<a class="reference internal" href="cmd.html#py:method:cmd.Cmd.precmd"><code class="xref py method docutils literal">precmd()</code></a> implementation may re-write the command or simply return <em>line</em>
 unchanged.</p>
 </dd>
 </dl>
@@ -509,21 +509,21 @@ unchanged.</p>
   <dd><p>Hook method executed just after a command dispatch is finished.  This method is
 a stub in <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a>; it exists to be overridden by subclasses.  <em>line</em> is the
 command line which was executed, and <em>stop</em> is a flag which indicates whether
-execution will be terminated after the call to <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd</code></a>; this will be the
-return value of the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.onecmd"><code class="xref py method docutils literal">onecmd</code></a> method.  The return value of this method will
+execution will be terminated after the call to <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.postcmd"><code class="xref py method docutils literal">postcmd()</code></a>; this will be the
+return value of the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.onecmd"><code class="xref py method docutils literal">onecmd()</code></a> method.  The return value of this method will
 be used as the new value for the internal flag which corresponds to <em>stop</em>;
 returning false will cause interpretation to continue.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:cmd.Cmd.preloop"><code class="sig-name">Cmd.preloop()</code></dt>
-  <dd><p>Hook method executed once when <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop</code></a> is called.  This method is a stub
+  <dd><p>Hook method executed once when <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> is called.  This method is a stub
 in <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a>; it exists to be overridden by subclasses.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:cmd.Cmd.postloop"><code class="sig-name">Cmd.postloop()</code></dt>
-  <dd><p>Hook method executed once when <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop</code></a> is about to return. This method
+  <dd><p>Hook method executed once when <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> is about to return. This method
 is a stub in <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a>; it exists to be overridden by subclasses.</p>
 </dd>
 </dl>
@@ -546,14 +546,14 @@ is a stub in <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><cod
 <dl class="py attribute">
   <dt id="py:attribute:cmd.Cmd.cmdqueue"><code class="sig-name">Cmd.cmdqueue</code></dt>
   <dd><p>A list of queued input lines.  The cmdqueue list is checked in
-<a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop</code></a> when new input is needed; if it is nonempty, its elements
+<a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> when new input is needed; if it is nonempty, its elements
 will be processed in order, as if entered at the prompt.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:cmd.Cmd.intro"><code class="sig-name">Cmd.intro</code></dt>
   <dd><p>A string to issue as an intro or banner.  May be overridden by giving the
-<a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop</code></a> method an argument.</p>
+<a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> method an argument.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -564,14 +564,14 @@ will be processed in order, as if entered at the prompt.</p>
 <dl class="py attribute">
   <dt id="py:attribute:cmd.Cmd.misc_header"><code class="sig-name">Cmd.misc_header</code></dt>
   <dd><p>The header to issue if the help output has a section for miscellaneous  help
-topics (that is, there are <code class="xref py method docutils literal">help_*</code> methods without corresponding
-<code class="xref py method docutils literal">do_*</code> methods).</p>
+topics (that is, there are <code class="xref py method docutils literal">help_*()</code> methods without corresponding
+<code class="xref py method docutils literal">do_*()</code> methods).</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:cmd.Cmd.undoc_header"><code class="sig-name">Cmd.undoc_header</code></dt>
   <dd><p>The header to issue if the help output has a section for undocumented  commands
-(that is, there are <code class="xref py method docutils literal">do_*</code> methods without corresponding <code class="xref py method docutils literal">help_*</code>
+(that is, there are <code class="xref py method docutils literal">do_*()</code> methods without corresponding <code class="xref py method docutils literal">help_*()</code>
 methods).</p>
 </dd>
 </dl>
@@ -583,7 +583,7 @@ empty, no ruler line is drawn.  It defaults to <code>'='</code>.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:cmd.Cmd.use_rawinput"><code class="sig-name">Cmd.use_rawinput</code></dt>
-  <dd><p>A flag, defaulting to true.  If true, <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop</code></a> uses <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input</code></a> to
+  <dd><p>A flag, defaulting to true.  If true, <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.cmdloop"><code class="xref py method docutils literal">cmdloop()</code></a> uses <a class="reference internal" href="functions.html#py:function:input"><code class="xref py function docutils literal">input()</code></a> to
 display a prompt and read the next command; if false, <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout.write()</code></a>
 and <a class="reference internal" href="sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin.readline()</code></a> are used. (This means that by importing
 <a class="reference internal" href="readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a>, on systems that support it, the interpreter will automatically
@@ -599,13 +599,13 @@ support <strong class="program">Emacs</strong>-like line editing  and command-hi
 user work with a program interactively.</p>
 <p>This section presents a simple example of how to build a shell around a few of
 the commands in the <a class="reference internal" href="turtle.html#py:module:turtle" title="turtle: An educational framework for simple graphics applications"><code class="xref py module docutils literal">turtle</code></a> module.</p>
-<p>Basic turtle commands such as <a href="#" class="broken-link"><code class="xref py method docutils literal">forward</code></a> are added to a
-<a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> subclass with method named <code class="xref py method docutils literal">do_forward</code>.  The argument is
+<p>Basic turtle commands such as <a href="#" class="broken-link"><code class="xref py method docutils literal">forward()</code></a> are added to a
+<a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">Cmd</code></a> subclass with method named <code class="xref py method docutils literal">do_forward()</code>.  The argument is
 converted to a number and dispatched to the turtle module.  The docstring is
 used in the help utility provided by the shell.</p>
 <p>The example also includes a basic record and playback facility implemented with
-the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.precmd"><code class="xref py method docutils literal">precmd</code></a> method which is responsible for converting the input to
-lowercase and writing the commands to a file.  The <code class="xref py method docutils literal">do_playback</code> method
+the <a class="reference internal" href="cmd.html#py:method:cmd.Cmd.precmd"><code class="xref py method docutils literal">precmd()</code></a> method which is responsible for converting the input to
+lowercase and writing the commands to a file.  The <code class="xref py method docutils literal">do_playback()</code> method
 reads the file and adds the recorded commands to the <a class="reference internal" href="cmd.html#py:attribute:cmd.Cmd.cmdqueue"><code class="xref py attribute docutils literal">cmdqueue</code></a> for
 immediate playback:</p>
 <div class="highlight hl-code"><pre>
@@ -617,8 +617,7 @@ immediate playback:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">prompt</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">(turtle) <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">file</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-language hl-python">None</span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ----- basic turtle commands -----
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ----- basic turtle commands -----</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">do_forward</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">arg</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Move the turtle forward by the specified distance:  FORWARD 10<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">forward</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">parse</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -658,8 +657,7 @@ immediate playback:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">bye</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-constant hl-language hl-python">True</span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ----- record and playback -----
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ----- record and playback -----</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">do_record</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">arg</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Save future commands to filename:  RECORD rose.cmd<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">file</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">w<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

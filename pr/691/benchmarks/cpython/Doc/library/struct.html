@@ -411,7 +411,7 @@ position <em>offset</em>.  Note that <em>offset</em> is a required argument.</p>
   <dd><p>Unpack from the buffer <em>buffer</em> (presumably packed by <code>pack(format, ...)</code>)
 according to the format string <em>format</em>.  The result is a tuple even if it
 contains exactly one item.  The buffer’s size in bytes must match the
-size required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize</code></a>.</p>
+size required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -419,7 +419,7 @@ size required by the format, as reflected by <a class="reference internal" href=
   <dd><p>Unpack from <em>buffer</em> starting at position <em>offset</em>, according to the format
 string <em>format</em>.  The result is a tuple even if it contains exactly one
 item.  The buffer’s size in bytes, starting at position <em>offset</em>, must be at
-least the size required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize</code></a>.</p>
+least the size required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -428,7 +428,7 @@ least the size required by the format, as reflected by <a class="reference inter
 string <em>format</em>.  This function returns an iterator which will read
 equally sized chunks from the buffer until all its contents have been
 consumed.  The buffer’s size in bytes must be a multiple of the size
-required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize</code></a>.</p>
+required by the format, as reflected by <a class="reference internal" href="struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">calcsize()</code></a>.</p>
 <p>Each iteration yields a tuple as specified by the format string.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -892,11 +892,11 @@ defined by C standards since C99.  In standard mode, it is
 represented by one byte.</p>
 </li>
 <li><p>When attempting to pack a non-integer using any of the integer conversion
-codes, if the non-integer has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method then that method is
+codes, if the non-integer has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method then that method is
 called to convert the argument to an integer before packing.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p>Added use of the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method for non-integers.</p>
+<p>Added use of the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method for non-integers.</p>
 </div>
 </li>
 <li><p>The <code>'n'</code> and <code>'N'</code> conversion codes are only available for the native
@@ -930,10 +930,10 @@ format</a> for more information.</p>
 variable-length string stored in a <em>fixed number of bytes</em>, given by the count.
 The first byte stored is the length of the string, or 255, whichever is
 smaller.  The bytes of the string follow.  If the string passed in to
-<a class="reference internal" href="struct.html#py:function:struct.pack"><code class="xref py function docutils literal">pack</code></a> is too long (longer than the count minus 1), only the leading
+<a class="reference internal" href="struct.html#py:function:struct.pack"><code class="xref py function docutils literal">pack()</code></a> is too long (longer than the count minus 1), only the leading
 <code>count-1</code> bytes of the string are stored.  If the string is shorter than
 <code>count-1</code>, it is padded with null bytes so that exactly count bytes in all
-are used.  Note that for <a class="reference internal" href="struct.html#py:function:struct.unpack"><code class="xref py function docutils literal">unpack</code></a>, the <code>'p'</code> format character consumes
+are used.  Note that for <a class="reference internal" href="struct.html#py:function:struct.unpack"><code class="xref py function docutils literal">unpack()</code></a>, the <code>'p'</code> format character consumes
 <code>count</code> bytes, but that the string returned can never contain more than 255
 bytes.</p>
 </li>
@@ -1144,31 +1144,31 @@ instance.</p>
 <p>Compiled Struct objects support the following methods and attributes:</p>
 <dl class="py method">
   <dt id="py:method:struct.Struct.pack"><code class="sig-name">pack(v1, v2, ...)</code></dt>
-  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.pack"><code class="xref py function docutils literal">pack</code></a> function, using the compiled format.
+  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.pack"><code class="xref py function docutils literal">pack()</code></a> function, using the compiled format.
 (<code>len(result)</code> will equal <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.)</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:struct.Struct.pack_into"><code class="sig-name">pack_into(buffer, offset, v1, v2, ...)</code></dt>
-  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.pack_into"><code class="xref py function docutils literal">pack_into</code></a> function, using the compiled format.</p>
+  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.pack_into"><code class="xref py function docutils literal">pack_into()</code></a> function, using the compiled format.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:struct.Struct.unpack"><code class="sig-name">unpack(buffer)</code></dt>
-  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack"><code class="xref py function docutils literal">unpack</code></a> function, using the compiled format.
+  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack"><code class="xref py function docutils literal">unpack()</code></a> function, using the compiled format.
 The buffer’s size in bytes must equal <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:struct.Struct.unpack_from"><code class="sig-name">unpack_from(buffer, offset=0)</code></dt>
-  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack_from"><code class="xref py function docutils literal">unpack_from</code></a> function, using the compiled format.
+  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack_from"><code class="xref py function docutils literal">unpack_from()</code></a> function, using the compiled format.
 The buffer’s size in bytes, starting at position <em>offset</em>, must be at least
 <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:struct.Struct.iter_unpack"><code class="sig-name">iter_unpack(buffer)</code></dt>
-  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.iter_unpack"><code class="xref py function docutils literal">iter_unpack</code></a> function, using the compiled format.
+  <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.iter_unpack"><code class="xref py function docutils literal">iter_unpack()</code></a> function, using the compiled format.
 The buffer’s size in bytes must be a multiple of <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -1187,7 +1187,7 @@ The buffer’s size in bytes must be a multiple of <a class="reference internal"
 <dl class="py attribute">
   <dt id="py:attribute:struct.Struct.size"><code class="sig-name">size</code></dt>
   <dd><p>The calculated size of the struct (and hence of the bytes object produced
-by the <a class="reference internal" href="struct.html#py:method:struct.Struct.pack"><code class="xref py method docutils literal">pack</code></a> method) corresponding to <a class="reference internal" href="struct.html#py:attribute:struct.Struct.format"><code class="xref py attribute docutils literal">format</code></a>.</p>
+by the <a class="reference internal" href="struct.html#py:method:struct.Struct.pack"><code class="xref py method docutils literal">pack()</code></a> method) corresponding to <a class="reference internal" href="struct.html#py:attribute:struct.Struct.format"><code class="xref py attribute docutils literal">format</code></a>.</p>
 </dd>
 </dl>
 <div class="versionchanged">

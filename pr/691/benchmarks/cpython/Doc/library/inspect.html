@@ -477,9 +477,9 @@ getting source code, inspecting classes and functions, and examining the
 interpreter stack.</p>
 <a id="inspect-types"></a>
 <h2 id="types-and-members">Types and members</h2>
-<p>The <a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers</code></a> function retrieves the members of an object such as a
+<p>The <a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers()</code></a> function retrieves the members of an object such as a
 class or module. The functions whose names begin with “is” are mainly
-provided as convenient choices for the second argument to <a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers</code></a>.
+provided as convenient choices for the second argument to <a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers()</code></a>.
 They also help you determine when you can expect to find the following special
 attributes (see <a href="../reference/datamodel.html#import-mod-attrs">Import-related attributes on module objects</a> for module attributes):</p>
 <table>
@@ -1134,7 +1134,7 @@ or <code>None</code></p>
 </td>
 <td><p>where coroutine was
 created, or <code>None</code>. See
-<a class="reference internal" href="sys.html#py:function:sys.set_coroutine_origin_tracking_depth"><code class="xref py function docutils literal">sys.set_coroutine_origin_tracking_depth</code></a></p>
+<a class="reference internal" href="sys.html#py:function:sys.set_coroutine_origin_tracking_depth"><code class="xref py function docutils literal">sys.set_coroutine_origin_tracking_depth()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1197,9 +1197,9 @@ called with the <code>value</code> object of each member—is supplied, only mem
 for which the predicate returns a true value are included.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers</code></a> will only return class attributes defined in the
+<p><a class="reference internal" href="inspect.html#py:function:inspect.getmembers"><code class="xref py function docutils literal">getmembers()</code></a> will only return class attributes defined in the
 metaclass when the argument is a class and those attributes have been
-listed in the metaclass’ custom <a class="reference internal" href="../reference/datamodel.html#py:method:object.__dir__"><code class="xref py method docutils literal">__dir__</code></a>.</p>
+listed in the metaclass’ custom <a class="reference internal" href="../reference/datamodel.html#py:method:object.__dir__"><code class="xref py method docutils literal">__dir__()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -1211,7 +1211,7 @@ protocol, __getattr__ or __getattribute__. Optionally, only return members
 that satisfy a given predicate.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="inspect.html#py:function:inspect.getmembers_static"><code class="xref py function docutils literal">getmembers_static</code></a> may not be able to retrieve all members
+<p><a class="reference internal" href="inspect.html#py:function:inspect.getmembers_static"><code class="xref py function docutils literal">getmembers_static()</code></a> may not be able to retrieve all members
 that getmembers can fetch (like dynamically created attributes)
 and may find members that getmembers can’t (like descriptors
 that raise AttributeError). It can also return descriptor objects
@@ -1226,7 +1226,7 @@ instead of instance members in some cases.</p>
   <dt id="py:function:inspect.getmodulename"><code class="sig-name">getmodulename(path)</code></dt>
   <dd><p>Return the name of the module named by the file <em>path</em>, without including the
 names of enclosing packages. The file extension is checked against all of
-the entries in <a class="reference internal" href="importlib.html#py:function:importlib.machinery.all_suffixes"><code class="xref py function docutils literal">importlib.machinery.all_suffixes</code></a>. If it matches,
+the entries in <a class="reference internal" href="importlib.html#py:function:importlib.machinery.all_suffixes"><code class="xref py function docutils literal">importlib.machinery.all_suffixes()</code></a>. If it matches,
 the final path component is returned with the extension removed.
 Otherwise, <code>None</code> is returned.</p>
 <p>Note that this function <em>only</em> returns a meaningful name for actual
@@ -1273,12 +1273,12 @@ created by a <a class="reference internal" href="../glossary.html#term-lambda"><
   <dd><p>Return <code>True</code> if the object is a Python generator function.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Functions wrapped in <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a> now return <code>True</code> if the
+<p>Functions wrapped in <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial()</code></a> now return <code>True</code> if the
 wrapped function is a Python generator function.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Functions wrapped in <a href="#" class="broken-link"><code class="xref py function docutils literal">functools.partialmethod</code></a> now return <code>True</code>
+<p>Functions wrapped in <a href="#" class="broken-link"><code class="xref py function docutils literal">functools.partialmethod()</code></a> now return <code>True</code>
 if the wrapped function is a Python generator function.</p>
 </div>
 </dd>
@@ -1291,25 +1291,25 @@ if the wrapped function is a Python generator function.</p>
 <dl class="py function">
   <dt id="py:function:inspect.iscoroutinefunction"><code class="sig-name">iscoroutinefunction(object)</code></dt>
   <dd><p>Return <code>True</code> if the object is a <a class="reference internal" href="../glossary.html#term-coroutine-function"><span class="xref std std-term">coroutine function</span></a> (a function
-defined with an :keyword:`async def` syntax), a <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a>
+defined with an :keyword:`async def` syntax), a <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial()</code></a>
 wrapping a <a class="reference internal" href="../glossary.html#term-coroutine-function"><span class="xref std std-term">coroutine function</span></a>, or a sync function marked with
-<a class="reference internal" href="inspect.html#py:function:inspect.markcoroutinefunction"><code class="xref py function docutils literal">markcoroutinefunction</code></a>.</p>
+<a class="reference internal" href="inspect.html#py:function:inspect.markcoroutinefunction"><code class="xref py function docutils literal">markcoroutinefunction()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Functions wrapped in <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a> now return <code>True</code> if the
+<p>Functions wrapped in <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial()</code></a> now return <code>True</code> if the
 wrapped function is a <a class="reference internal" href="../glossary.html#term-coroutine-function"><span class="xref std std-term">coroutine function</span></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p>Sync functions marked with <a class="reference internal" href="inspect.html#py:function:inspect.markcoroutinefunction"><code class="xref py function docutils literal">markcoroutinefunction</code></a> now return
+<p>Sync functions marked with <a class="reference internal" href="inspect.html#py:function:inspect.markcoroutinefunction"><code class="xref py function docutils literal">markcoroutinefunction()</code></a> now return
 <code>True</code>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Functions wrapped in <a href="#" class="broken-link"><code class="xref py function docutils literal">functools.partialmethod</code></a> now return <code>True</code>
+<p>Functions wrapped in <a href="#" class="broken-link"><code class="xref py function docutils literal">functools.partialmethod()</code></a> now return <code>True</code>
 if the wrapped function is a <a class="reference internal" href="../glossary.html#term-coroutine-function"><span class="xref std std-term">coroutine function</span></a>.</p>
 </div>
 </dd>
@@ -1317,12 +1317,12 @@ if the wrapped function is a <a class="reference internal" href="../glossary.htm
 <dl class="py function">
   <dt id="py:function:inspect.markcoroutinefunction"><code class="sig-name">markcoroutinefunction(func)</code></dt>
   <dd><p>Decorator to mark a callable as a <a class="reference internal" href="../glossary.html#term-coroutine-function"><span class="xref std std-term">coroutine function</span></a> if it would not
-otherwise be detected by <a class="reference internal" href="inspect.html#py:function:inspect.iscoroutinefunction"><code class="xref py function docutils literal">iscoroutinefunction</code></a>.</p>
+otherwise be detected by <a class="reference internal" href="inspect.html#py:function:inspect.iscoroutinefunction"><code class="xref py function docutils literal">iscoroutinefunction()</code></a>.</p>
 <p>This may be of use for sync functions that return a <a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a>, if
-the function is passed to an API that requires <a class="reference internal" href="inspect.html#py:function:inspect.iscoroutinefunction"><code class="xref py function docutils literal">iscoroutinefunction</code></a>.</p>
+the function is passed to an API that requires <a class="reference internal" href="inspect.html#py:function:inspect.iscoroutinefunction"><code class="xref py function docutils literal">iscoroutinefunction()</code></a>.</p>
 <p>When possible, using an :keyword:`async def` function is preferred. Also
 acceptable is calling the function and testing the return with
-<a class="reference internal" href="inspect.html#py:function:inspect.iscoroutine"><code class="xref py function docutils literal">iscoroutine</code></a>.</p>
+<a class="reference internal" href="inspect.html#py:function:inspect.iscoroutine"><code class="xref py function docutils literal">iscoroutine()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
 </div>
@@ -1373,12 +1373,12 @@ True</pre></div>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Functions wrapped in <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a> now return <code>True</code> if the
+<p>Functions wrapped in <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial()</code></a> now return <code>True</code> if the
 wrapped function is an <a class="reference internal" href="../glossary.html#term-asynchronous-generator"><span class="xref std std-term">asynchronous generator</span></a> function.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Functions wrapped in <a href="#" class="broken-link"><code class="xref py function docutils literal">functools.partialmethod</code></a> now return <code>True</code>
+<p>Functions wrapped in <a href="#" class="broken-link"><code class="xref py function docutils literal">functools.partialmethod()</code></a> now return <code>True</code>
 if the wrapped function is a <a class="reference internal" href="../glossary.html#term-coroutine-function"><span class="xref std std-term">coroutine function</span></a>.</p>
 </div>
 </dd>
@@ -1415,8 +1415,8 @@ created by an <a class="reference internal" href="../glossary.html#term-asynchro
 <dl class="py function">
   <dt id="py:function:inspect.ismethodwrapper"><code class="sig-name">ismethodwrapper(object)</code></dt>
   <dd><p>Return <code>True</code> if the type of object is a <a href="#" class="broken-link"><code class="xref py class docutils literal">MethodWrapperType</code></a>.</p>
-<p>These are instances of <a href="#" class="broken-link"><code class="xref py class docutils literal">MethodWrapperType</code></a>, such as <a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a>,
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__</code></a>.</p>
+<p>These are instances of <a href="#" class="broken-link"><code class="xref py class docutils literal">MethodWrapperType</code></a>, such as <a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__()</code></a>,
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__eq__"><code class="xref py method docutils literal">__eq__()</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
@@ -1435,22 +1435,22 @@ created by an <a class="reference internal" href="../glossary.html#term-asynchro
 <dl class="py function">
   <dt id="py:function:inspect.ismethoddescriptor"><code class="sig-name">ismethoddescriptor(object)</code></dt>
   <dd><p>Return <code>True</code> if the object is a method descriptor, but not if
-<a class="reference internal" href="inspect.html#py:function:inspect.ismethod"><code class="xref py function docutils literal">ismethod</code></a>, <a class="reference internal" href="inspect.html#py:function:inspect.isclass"><code class="xref py function docutils literal">isclass</code></a>, <a class="reference internal" href="inspect.html#py:function:inspect.isfunction"><code class="xref py function docutils literal">isfunction</code></a> or <a class="reference internal" href="inspect.html#py:function:inspect.isbuiltin"><code class="xref py function docutils literal">isbuiltin</code></a>
+<a class="reference internal" href="inspect.html#py:function:inspect.ismethod"><code class="xref py function docutils literal">ismethod()</code></a>, <a class="reference internal" href="inspect.html#py:function:inspect.isclass"><code class="xref py function docutils literal">isclass()</code></a>, <a class="reference internal" href="inspect.html#py:function:inspect.isfunction"><code class="xref py function docutils literal">isfunction()</code></a> or <a class="reference internal" href="inspect.html#py:function:inspect.isbuiltin"><code class="xref py function docutils literal">isbuiltin()</code></a>
 are true.</p>
 <p>This, for example, is true of <code>int.__add__</code>.  An object passing this test
-has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> method, but not a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a>
-method or a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__</code></a> method.  Beyond that, the set of
+has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__()</code></a> method, but not a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__()</code></a>
+method or a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__()</code></a> method.  Beyond that, the set of
 attributes varies.  A <a class="reference internal" href="stdtypes.html#py:attribute:definition.__name__"><code class="xref py attribute docutils literal">__name__</code></a> attribute is usually
 sensible, and <a class="reference internal" href="stdtypes.html#py:attribute:definition.__doc__"><code class="xref py attribute docutils literal">__doc__</code></a> often is.</p>
 <p>Methods implemented via descriptors that also pass one of the other tests
-return <code>False</code> from the <a class="reference internal" href="inspect.html#py:function:inspect.ismethoddescriptor"><code class="xref py function docutils literal">ismethoddescriptor</code></a> test, simply because the
+return <code>False</code> from the <a class="reference internal" href="inspect.html#py:function:inspect.ismethoddescriptor"><code class="xref py function docutils literal">ismethoddescriptor()</code></a> test, simply because the
 other tests promise more – you can, e.g., count on having the
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:method.__func__"><code class="xref py attribute docutils literal">__func__</code></a> attribute (etc) when an object passes
-<a class="reference internal" href="inspect.html#py:function:inspect.ismethod"><code class="xref py function docutils literal">ismethod</code></a>.</p>
+<a class="reference internal" href="inspect.html#py:function:inspect.ismethod"><code class="xref py function docutils literal">ismethod()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>This function no longer incorrectly reports objects with <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a>
-and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__</code></a>, but not <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a>, as being method
+<p>This function no longer incorrectly reports objects with <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__()</code></a>
+and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delete__"><code class="xref py method docutils literal">__delete__()</code></a>, but not <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__()</code></a>, as being method
 descriptors (such objects are data descriptors, not method descriptors).</p>
 </div>
 </dd>
@@ -1497,7 +1497,7 @@ not guaranteed.</p>
 <h2 id="retrieving-source-code">Retrieving source code</h2>
 <dl class="py function">
   <dt id="py:function:inspect.getdoc"><code class="sig-name">getdoc(object)</code></dt>
-  <dd><p>Get the documentation string for an object, cleaned up with <a class="reference internal" href="inspect.html#py:function:inspect.cleandoc"><code class="xref py function docutils literal">cleandoc</code></a>.
+  <dd><p>Get the documentation string for an object, cleaned up with <a class="reference internal" href="inspect.html#py:function:inspect.cleandoc"><code class="xref py function docutils literal">cleandoc()</code></a>.
 If the documentation string for an object is not provided and the object is
 a class, a method, a property or a descriptor, retrieve the documentation
 string from the inheritance hierarchy.
@@ -1587,7 +1587,7 @@ expanded to spaces.</p>
 </div>
 <p>The <a class="reference internal" href="inspect.html#py:class:inspect.Signature"><code class="xref py class docutils literal">Signature</code></a> object represents the call signature of a callable object
 and its return annotation. To retrieve a <code class="xref py class docutils literal">Signature</code> object,
-use the <code class="xref py function docutils literal">signature</code>
+use the <code class="xref py function docutils literal">signature()</code>
 function.</p>
 <dl class="py function">
   <dt id="py:function:inspect.signature"><code class="sig-name">signature(callable, *, follow_wrapped=True, globals=None, locals=None, eval_str=False, annotation_format=Format.VALUE)</code></dt>
@@ -1608,14 +1608,14 @@ function.</p>
 &gt;&gt;&gt; sig.parameters['b'].annotation
 &lt;class 'int'&gt;</pre></div>
 <p>Accepts a wide range of Python callables, from plain functions and classes to
-<a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a> objects.</p>
+<a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial()</code></a> objects.</p>
 <p>If some of the annotations are strings (e.g., because
-<code>from __future__ import annotations</code> was used), <a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature</code></a> will
+<code>from __future__ import annotations</code> was used), <a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature()</code></a> will
 attempt to automatically un-stringize the annotations using
-<a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations</code></a>.  The
+<a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations()</code></a>.  The
 <em>globals</em>, <em>locals</em>, and <em>eval_str</em> parameters are passed
-into <code class="xref py function docutils literal">annotationlib.get_annotations</code> when resolving the
-annotations; see the documentation for <code class="xref py function docutils literal">annotationlib.get_annotations</code>
+into <code class="xref py function docutils literal">annotationlib.get_annotations()</code> when resolving the
+annotations; see the documentation for <code class="xref py function docutils literal">annotationlib.get_annotations()</code>
 for instructions on how to use these parameters. A member of the
 <a class="reference internal" href="annotationlib.html#py:class:annotationlib.Format"><code class="xref py class docutils literal">annotationlib.Format</code></a> enum can be passed to the
 <em>annotation_format</em> parameter to control the format of the returned
@@ -1625,7 +1625,7 @@ format.</p>
 <p>Raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if no signature can be provided, and
 <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if that type of object is not supported.  Also,
 if the annotations are stringized, and <em>eval_str</em> is not false,
-the <code>eval()</code> call(s) to un-stringize the annotations in <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations</code></a>
+the <code>eval()</code> call(s) to un-stringize the annotations in <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations()</code></a>
 could potentially raise any kind of exception.</p>
 <p>A slash (/) in the signature of a function denotes that the parameters prior
 to it are positional-only. For more info, see
@@ -1675,8 +1675,8 @@ positional-only first, then positional-or-keyword, and that parameters with
 defaults follow parameters without defaults.</p>
 <p>The optional <em>return_annotation</em> argument can be an arbitrary Python object.
 It represents the “return” annotation of the callable.</p>
-<p><code class="xref py class docutils literal">Signature</code> objects are <em>immutable</em>.  Use <a class="reference internal" href="inspect.html#py:method:inspect.Signature.replace"><code class="xref py method docutils literal">Signature.replace</code></a> or
-<a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace</code></a> to make a modified copy.</p>
+<p><code class="xref py class docutils literal">Signature</code> objects are <em>immutable</em>.  Use <a class="reference internal" href="inspect.html#py:method:inspect.Signature.replace"><code class="xref py method docutils literal">Signature.replace()</code></a> or
+<a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace()</code></a> to make a modified copy.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p><code class="xref py class docutils literal">Signature</code> objects are now picklable and <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>.</p>
@@ -1714,8 +1714,8 @@ signature, or raises a <a class="reference internal" href="exceptions.html#py:ex
 </dl>
 <dl class="py method">
   <dt id="py:method:inspect.Signature.bind_partial"><code class="sig-name">Signature.bind_partial(*args, **kwargs)</code></dt>
-  <dd><p>Works the same way as <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind</code></a>, but allows the omission of
-some required arguments (mimics <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a> behavior.)
+  <dd><p>Works the same way as <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind()</code></a>, but allows the omission of
+some required arguments (mimics <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial()</code></a> behavior.)
 Returns <a class="reference internal" href="inspect.html#py:class:inspect.BoundArguments"><code class="xref py class docutils literal">BoundArguments</code></a>, or raises a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if the
 passed arguments do not match the signature.</p>
 </dd>
@@ -1723,7 +1723,7 @@ passed arguments do not match the signature.</p>
 <dl class="py method">
   <dt id="py:method:inspect.Signature.replace"><code class="sig-name">Signature.replace(*[, parameters][, return_annotation])</code></dt>
   <dd><p>Create a new <a class="reference internal" href="inspect.html#py:class:inspect.Signature"><code class="xref py class docutils literal">Signature</code></a> instance based on the instance
-<a class="reference internal" href="inspect.html#py:method:inspect.Signature.replace"><code class="xref py method docutils literal">replace</code></a> was invoked on.
+<a class="reference internal" href="inspect.html#py:method:inspect.Signature.replace"><code class="xref py method docutils literal">replace()</code></a> was invoked on.
 It is possible to pass different <em>parameters</em> and/or
 <em>return_annotation</em> to override the corresponding properties of the base
 signature.  To remove <code>return_annotation</code> from the copied
@@ -1738,7 +1738,7 @@ signature.  To remove <code>return_annotation</code> from the copied
 &gt;&gt;&gt; str(new_sig)
 "(a, b) -&gt; 'new return anno'"</pre></div>
 <p><a class="reference internal" href="inspect.html#py:class:inspect.Signature"><code class="xref py class docutils literal">Signature</code></a> objects are also supported by the generic function
-<a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace</code></a>.</p>
+<a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1772,7 +1772,7 @@ marks if they are strings. This is useful if the signature was created with the
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sig</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">MySignature</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">from_callable</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">sum</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">isinstance</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sig</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">MySignature</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Its behavior is otherwise identical to that of <a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature</code></a>.</p>
+<p>Its behavior is otherwise identical to that of <a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -1788,7 +1788,7 @@ marks if they are strings. This is useful if the signature was created with the
   <dt id="py:class:inspect.Parameter"><em class="property">class</em> <code class="sig-name">Parameter(name, kind, *, default=Parameter.empty, annotation=Parameter.empty)</code></dt>
   <dd><p><code class="xref py class docutils literal">Parameter</code> objects are <em>immutable</em>.
 Instead of modifying a <code class="xref py class docutils literal">Parameter</code> object,
-you can use <a class="reference internal" href="inspect.html#py:method:inspect.Parameter.replace"><code class="xref py method docutils literal">Parameter.replace</code></a> or <a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace</code></a> to create a modified copy.</p>
+you can use <a class="reference internal" href="inspect.html#py:method:inspect.Parameter.replace"><code class="xref py method docutils literal">Parameter.replace()</code></a> or <a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace()</code></a> to create a modified copy.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>Parameter objects are now picklable and <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>.</p>
@@ -1946,7 +1946,7 @@ argument.  To remove a default value or/and an annotation from a
 &gt;&gt;&gt; str(param.replace(default=Parameter.empty, annotation='spam'))
 "foo: 'spam'"</pre></div>
 <p><a class="reference internal" href="inspect.html#py:class:inspect.Parameter"><code class="xref py class docutils literal">Parameter</code></a> objects are also supported by the generic function
-<a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace</code></a>.</p>
+<a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace()</code></a>.</p>
 </dd>
 </dl>
 <div class="versionchanged">
@@ -1959,7 +1959,7 @@ This is no longer permitted.</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:inspect.BoundArguments"><em class="property">class</em> <code class="sig-name">BoundArguments</code></dt>
-  <dd><p>Result of a <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind</code></a> or <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind_partial"><code class="xref py method docutils literal">Signature.bind_partial</code></a> call.
+  <dd><p>Result of a <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind()</code></a> or <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind_partial"><code class="xref py method docutils literal">Signature.bind_partial()</code></a> call.
 Holds the mapping of arguments to the function’s parameters.</p>
 <dl class="py attribute">
   <dt id="py:attribute:inspect.BoundArguments.arguments"><code class="sig-name">BoundArguments.arguments</code></dt>
@@ -1970,9 +1970,9 @@ will reflect in <a class="reference internal" href="inspect.html#py:attribute:in
 argument processing purposes.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Arguments for which <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind</code></a> or
-<a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind_partial"><code class="xref py method docutils literal">Signature.bind_partial</code></a> relied on a default value are skipped.
-However, if needed, use <a class="reference internal" href="inspect.html#py:method:inspect.BoundArguments.apply_defaults"><code class="xref py method docutils literal">BoundArguments.apply_defaults</code></a> to add
+<p>Arguments for which <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind()</code></a> or
+<a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind_partial"><code class="xref py method docutils literal">Signature.bind_partial()</code></a> relied on a default value are skipped.
+However, if needed, use <a class="reference internal" href="inspect.html#py:method:inspect.BoundArguments.apply_defaults"><code class="xref py method docutils literal">BoundArguments.apply_defaults()</code></a> to add
 them.</p>
 </div>
 <div class="versionchanged">
@@ -2070,7 +2070,7 @@ to the default values used if no argument is supplied.
 <em>annotations</em> is a dictionary mapping parameter names to annotations.
 The special key <code>"return"</code> is used to report the function return value
 annotation (if any).</p>
-<p>Note that <a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature</code></a> and
+<p>Note that <a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature()</code></a> and
 <a href="inspect.html#inspect-signature-object">Signature Object</a> provide the recommended
 API for callable introspection, and support additional behaviours (like
 positional-only arguments) that are sometimes encountered in extension module
@@ -2078,17 +2078,17 @@ APIs. This function is retained primarily for use in code that needs to
 maintain compatibility with the Python 2 <code>inspect</code> module API.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>This function is now based on <a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature</code></a>, but still ignores
+<p>This function is now based on <a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature()</code></a>, but still ignores
 <code>__wrapped__</code> attributes and includes the already bound first
 parameter in the signature output for bound methods.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>This method was previously documented as deprecated in favour of
-<a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature</code></a> in Python 3.5, but that decision has been reversed
+<a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature()</code></a> in Python 3.5, but that decision has been reversed
 in order to restore a clearly supported standard interface for
 single-source Python 2/3 code migrating away from the legacy
-<code class="xref py function docutils literal">getargspec</code> API.</p>
+<code class="xref py function docutils literal">getargspec()</code> API.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
@@ -2114,7 +2114,7 @@ locals dictionary of the given frame.</p>
 <dl class="py function">
   <dt id="py:function:inspect.formatargvalues"><code class="sig-name">formatargvalues(args[, varargs, varkw, locals, formatarg, formatvarargs, formatvarkw, formatvalue])</code></dt>
   <dd><p>Format a pretty argument spec from the four values returned by
-<a class="reference internal" href="inspect.html#py:function:inspect.getargvalues"><code class="xref py function docutils literal">getargvalues</code></a>.  The format* arguments are the corresponding optional
+<a class="reference internal" href="inspect.html#py:function:inspect.getargvalues"><code class="xref py function docutils literal">getargvalues()</code></a>.  The format* arguments are the corresponding optional
 formatting functions that are called to turn names and values into strings.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -2158,7 +2158,7 @@ TypeError: f() missing 1 required positional argument: 'a'</pre></div>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.5:</span></p>
-<p>Use <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind</code></a> and <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind_partial"><code class="xref py method docutils literal">Signature.bind_partial</code></a> instead.</p>
+<p>Use <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind"><code class="xref py method docutils literal">Signature.bind()</code></a> and <a class="reference internal" href="inspect.html#py:method:inspect.Signature.bind_partial"><code class="xref py method docutils literal">Signature.bind_partial()</code></a> instead.</p>
 </div>
 </dd>
 </dl>
@@ -2186,7 +2186,7 @@ attributes returning the last object in the chain.</p>
 as its sole argument that allows the unwrapping to be terminated early if
 the callback returns a true value. If the callback never returns a true
 value, the last object in the chain is returned as usual. For example,
-<a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature</code></a> uses this to stop unwrapping if any object in the
+<a class="reference internal" href="inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">signature()</code></a> uses this to stop unwrapping if any object in the
 chain has a <code>__signature__</code> attribute defined.</p>
 <p><a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised if a cycle is encountered.</p>
 <div class="versionadded">
@@ -2197,7 +2197,7 @@ chain has a <code>__signature__</code> attribute defined.</p>
 <dl class="py function">
   <dt id="py:function:inspect.get_annotations"><code class="sig-name">get_annotations(obj, *, globals=None, locals=None, eval_str=False, format=annotationlib.Format.VALUE)</code></dt>
   <dd><p>Compute the annotations dict for an object.</p>
-<p>This is an alias for <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations</code></a>; see the documentation
+<p>This is an alias for <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations()</code></a>; see the documentation
 of that function for more information.</p>
 <div class="admonition caution">
   <p class="admonition-title">Caution</p>
@@ -2209,7 +2209,7 @@ See <a href="annotationlib.html#annotationlib-security">Security implications of
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>This function is now an alias for <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations</code></a>.
+<p>This function is now an alias for <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations()</code></a>.
 Calling it as <code>inspect.get_annotations</code> will continue to work.</p>
 </div>
 </dd>
@@ -2330,18 +2330,17 @@ delayed destruction of objects and increased memory consumption which occurs.</p
 <p>Though the cycle detector will catch these, destruction of the frames (and local
 variables) can be made deterministic by removing the cycle in a
 :keyword:`finally` clause.  This is also important if the cycle detector was
-disabled when Python was compiled or using <a class="reference internal" href="gc.html#py:function:gc.disable"><code class="xref py function docutils literal">gc.disable</code></a>.  For example:</p>
+disabled when Python was compiled or using <a class="reference internal" href="gc.html#py:function:gc.disable"><code class="xref py function docutils literal">gc.disable()</code></a>.  For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">handle_stackframe_without_leak</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">frame</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inspect</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">currentframe</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> do something with the frame
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> do something with the frame</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-finally hl-python"><span class="hl-keyword hl-control hl-exception hl-finally hl-python">finally</span><span class="hl-punctuation hl-section hl-block hl-exception hl-finally hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-other hl-del hl-python">del</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">frame</span></span></span></pre></div>
 <p>If you want to keep the frame around (for example to print a traceback
 later), you can also break reference cycles by using the
-<a class="reference internal" href="../reference/datamodel.html#py:method:frame.clear"><code class="xref py method docutils literal">frame.clear</code></a> method.</p>
+<a class="reference internal" href="../reference/datamodel.html#py:method:frame.clear"><code class="xref py method docutils literal">frame.clear()</code></a> method.</p>
 </div>
 <p>The optional <em>context</em> argument supported by most of these functions specifies
 the number of lines of context to return, which are centered around the current
@@ -2442,19 +2441,19 @@ is returned.</p>
 </dd>
 </dl>
 <h2 id="fetching-attributes-statically">Fetching attributes statically</h2>
-<p>Both <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a> and <a class="reference internal" href="functions.html#py:function:hasattr"><code class="xref py function docutils literal">hasattr</code></a> can trigger code execution when
+<p>Both <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr()</code></a> and <a class="reference internal" href="functions.html#py:function:hasattr"><code class="xref py function docutils literal">hasattr()</code></a> can trigger code execution when
 fetching or checking for the existence of attributes. Descriptors, like
-properties, will be invoked and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a>
+properties, will be invoked and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__()</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__()</code></a>
 may be called.</p>
 <p>For cases where you want passive introspection, like documentation tools, this
-can be inconvenient. <a class="reference internal" href="inspect.html#py:function:inspect.getattr_static"><code class="xref py function docutils literal">getattr_static</code></a> has the same signature as <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a>
+can be inconvenient. <a class="reference internal" href="inspect.html#py:function:inspect.getattr_static"><code class="xref py function docutils literal">getattr_static()</code></a> has the same signature as <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr()</code></a>
 but avoids executing code when it fetches attributes.</p>
 <dl class="py function">
   <dt id="py:function:inspect.getattr_static"><code class="sig-name">getattr_static(obj, attr, default=None)</code></dt>
   <dd><p>Retrieve attributes without triggering dynamic lookup via the
-descriptor protocol, <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a>
-or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a>.</p>
+descriptor protocol, <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__()</code></a>
+or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__()</code></a>.</p>
 <p>Note: this function may not be able to retrieve all attributes
 that getattr can fetch (like dynamically created attributes)
 and may find attributes that getattr can’t (like descriptors
@@ -2468,15 +2467,14 @@ members.</p>
 </div>
 </dd>
 </dl>
-<p><a class="reference internal" href="inspect.html#py:function:inspect.getattr_static"><code class="xref py function docutils literal">getattr_static</code></a> does not resolve descriptors, for example slot descriptors or
+<p><a class="reference internal" href="inspect.html#py:function:inspect.getattr_static"><code class="xref py function docutils literal">getattr_static()</code></a> does not resolve descriptors, for example slot descriptors or
 getset descriptors on objects implemented in C. The descriptor object
 is returned instead of the underlying attribute.</p>
 <p>You can handle these with code like the following. Note that
 for arbitrary getset descriptors invoking these may trigger
 code execution:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> example code for resolving the builtin descriptor types
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> example code for resolving the builtin descriptor types</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">_foo</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__slots__</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -2490,20 +2488,16 @@ code execution:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__get__</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-keyword hl-control hl-exception hl-catch hl-python">except</span> <span class="hl-support hl-type hl-exception hl-python">AttributeError</span><span class="hl-punctuation hl-section hl-block hl-exception hl-catch hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> descriptors can raise AttributeError to
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> indicate there is no underlying value
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> in which case the descriptor itself will
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> have to do
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> descriptors can raise AttributeError to</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> indicate there is no underlying value</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> in which case the descriptor itself will</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> have to do</span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
 <h2 id="current-state-of-generators-coroutines-and-asynchronous-generators">Current State of Generators, Coroutines, and Asynchronous Generators</h2>
 <p>When implementing coroutine schedulers and for other advanced uses of
 generators, it is useful to determine whether a generator is currently
 executing, is waiting to start or resume or execution, or has already
-terminated. <a class="reference internal" href="inspect.html#py:function:inspect.getgeneratorstate"><code class="xref py function docutils literal">getgeneratorstate</code></a> allows the current state of a
+terminated. <a class="reference internal" href="inspect.html#py:function:inspect.getgeneratorstate"><code class="xref py function docutils literal">getgeneratorstate()</code></a> allows the current state of a
 generator to be determined easily.</p>
 <dl class="py function">
   <dt id="py:function:inspect.getgeneratorstate"><code class="sig-name">getgeneratorstate(generator)</code></dt>
@@ -2576,7 +2570,7 @@ updated as expected:</p>
   <dt id="py:function:inspect.getgeneratorlocals"><code class="sig-name">getgeneratorlocals(generator)</code></dt>
   <dd><p>Get the mapping of live local variables in <em>generator</em> to their current
 values.  A dictionary is returned that maps from variable names to values.
-This is the equivalent of calling <a class="reference internal" href="functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a> in the body of the
+This is the equivalent of calling <a class="reference internal" href="functions.html#py:function:locals"><code class="xref py function docutils literal">locals()</code></a> in the body of the
 generator, and all the same caveats apply.</p>
 <p>If <em>generator</em> is a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a> with no currently associated frame,
 then an empty dictionary is returned.  <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised if
@@ -2597,7 +2591,7 @@ then an empty dictionary is returned.  <a class="reference internal" href="excep
 </dl>
 <dl class="py function">
   <dt id="py:function:inspect.getcoroutinelocals"><code class="sig-name">getcoroutinelocals(coroutine)</code></dt>
-  <dd><p>This function is analogous to <a class="reference internal" href="inspect.html#py:function:inspect.getgeneratorlocals"><code class="xref py function docutils literal">getgeneratorlocals</code></a>, but
+  <dd><p>This function is analogous to <a class="reference internal" href="inspect.html#py:function:inspect.getgeneratorlocals"><code class="xref py function docutils literal">getgeneratorlocals()</code></a>, but
 works for coroutine objects created by :keyword:`async def` functions.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -2606,7 +2600,7 @@ works for coroutine objects created by :keyword:`async def` functions.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:inspect.getasyncgenlocals"><code class="sig-name">getasyncgenlocals(agen)</code></dt>
-  <dd><p>This function is analogous to <a class="reference internal" href="inspect.html#py:function:inspect.getgeneratorlocals"><code class="xref py function docutils literal">getgeneratorlocals</code></a>, but
+  <dd><p>This function is analogous to <a class="reference internal" href="inspect.html#py:function:inspect.getgeneratorlocals"><code class="xref py function docutils literal">getgeneratorlocals()</code></a>, but
 works for asynchronous generator objects created by :keyword:`async def`
 functions which use the :keyword:`yield` statement.</p>
 <div class="versionadded">
@@ -2712,7 +2706,7 @@ for any introspection needs.</p>
 <dl class="py class">
   <dt id="py:class:inspect.BufferFlags"><em class="property">class</em> <code class="sig-name">BufferFlags</code></dt>
   <dd><p>This is an <a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">enum.IntFlag</code></a> that represents the flags that
-can be passed to the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__buffer__"><code class="xref py method docutils literal">__buffer__</code></a> method of objects
+can be passed to the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__buffer__"><code class="xref py method docutils literal">__buffer__()</code></a> method of objects
 implementing the <a href="../c-api/buffer.html#bufferobjects">buffer protocol</a>.</p>
 <p>The meaning of the flags is explained at <a href="../c-api/buffer.html#buffer-request-types">Buffer request types</a>.</p>
 <dl class="py attribute">

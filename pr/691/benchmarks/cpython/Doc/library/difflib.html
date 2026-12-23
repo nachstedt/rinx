@@ -508,9 +508,9 @@ either full or contextual difference mode.</p>
 defaults to <code>8</code>.</p>
 <p><em>wrapcolumn</em> is an optional keyword to specify column number where lines are
 broken and wrapped, defaults to <code>None</code> where lines are not wrapped.</p>
-<p><em>linejunk</em> and <em>charjunk</em> are optional keyword arguments passed into <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff</code></a>
+<p><em>linejunk</em> and <em>charjunk</em> are optional keyword arguments passed into <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff()</code></a>
 (used by <a class="reference internal" href="difflib.html#py:class:difflib.HtmlDiff"><code class="xref py class docutils literal">HtmlDiff</code></a> to generate the side by side HTML differences).  See
-<a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff</code></a> documentation for argument default values and descriptions.</p>
+<a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff()</code></a> documentation for argument default values and descriptions.</p>
 </dd>
 </dl>
 <p>The following methods are public:</p>
@@ -547,7 +547,7 @@ HTML document changed from <code>'ISO-8859-1'</code> to <code>'utf-8'</code>.</p
   <dd><p>Compares <em>fromlines</em> and <em>tolines</em> (lists of strings) and returns a string which
 is a complete HTML table showing line by line differences with inter-line and
 intra-line changes highlighted.</p>
-<p>The arguments for this method are the same as those for the <a class="reference internal" href="difflib.html#py:method:difflib.HtmlDiff.make_file"><code class="xref py method docutils literal">make_file</code></a>
+<p>The arguments for this method are the same as those for the <a class="reference internal" href="difflib.html#py:method:difflib.HtmlDiff.make_file"><code class="xref py method docutils literal">make_file()</code></a>
 method.</p>
 </dd>
 </dl>
@@ -562,8 +562,8 @@ a few lines of context.  The changes are shown in a before/after style.  The
 number of context lines is set by <em>n</em> which defaults to three.</p>
 <p>By default, the diff control lines (those with <code>***</code> or <code>---</code>) are created
 with a trailing newline.  This is helpful so that inputs created from
-<a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.readlines</code></a> result in diffs that are suitable for use with
-<a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.writelines</code></a> since both the inputs and outputs have trailing
+<a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.readlines()</code></a> result in diffs that are suitable for use with
+<a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.writelines()</code></a> since both the inputs and outputs have trailing
 newlines.</p>
 <p>For inputs that do not have trailing newlines, set the <em>lineterm</em> argument to
 <code>""</code> so that the output will be uniformly newline free.</p>
@@ -630,14 +630,14 @@ delta (a <a class="reference internal" href="../glossary.html#term-generator"><s
 (or <code>None</code>):</p>
 <p><em>linejunk</em>: A function that accepts a single string argument, and returns
 true if the string is junk, or false if not. The default is <code>None</code>. There
-is also a module-level function <a class="reference internal" href="difflib.html#py:function:difflib.IS_LINE_JUNK"><code class="xref py function docutils literal">IS_LINE_JUNK</code></a>, which filters out lines
+is also a module-level function <a class="reference internal" href="difflib.html#py:function:difflib.IS_LINE_JUNK"><code class="xref py function docutils literal">IS_LINE_JUNK()</code></a>, which filters out lines
 without visible characters, except for at most one hash character (<code>'#'</code>)
 – however the underlying <a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a> class does a dynamic
 analysis of which lines are so frequent as to constitute noise, and this
 usually works better than using this function.</p>
 <p><em>charjunk</em>: A function that accepts a character (a string of length 1), and
 returns if the character is junk, or false if not. The default is module-level
-function <a class="reference internal" href="difflib.html#py:function:difflib.IS_CHARACTER_JUNK"><code class="xref py function docutils literal">IS_CHARACTER_JUNK</code></a>, which filters out whitespace characters (a
+function <a class="reference internal" href="difflib.html#py:function:difflib.IS_CHARACTER_JUNK"><code class="xref py function docutils literal">IS_CHARACTER_JUNK()</code></a>, which filters out whitespace characters (a
 blank or tab; it’s a bad idea to include newline in this!).</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -659,7 +659,7 @@ blank or tab; it’s a bad idea to include newline in this!).</p>
 <dl class="py function">
   <dt id="py:function:difflib.restore"><code class="sig-name">restore(sequence, which)</code></dt>
   <dd><p>Return one of the two sequences that generated a delta.</p>
-<p>Given a <em>sequence</em> produced by <a class="reference internal" href="difflib.html#py:method:difflib.Differ.compare"><code class="xref py method docutils literal">Differ.compare</code></a> or <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff</code></a>, extract
+<p>Given a <em>sequence</em> produced by <a class="reference internal" href="difflib.html#py:method:difflib.Differ.compare"><code class="xref py method docutils literal">Differ.compare()</code></a> or <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff()</code></a>, extract
 lines originating from file 1 or 2 (parameter <em>which</em>), stripping off line
 prefixes.</p>
 <p>Example:</p>
@@ -689,8 +689,8 @@ separate before/after blocks).  The number of context lines is set by <em>n</em>
 defaults to three.</p>
 <p>By default, the diff control lines (those with <code>---</code>, <code>+++</code>, or <code>@@</code>) are
 created with a trailing newline.  This is helpful so that inputs created from
-<a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.readlines</code></a> result in diffs that are suitable for use with
-<a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.writelines</code></a> since both the inputs and outputs have trailing
+<a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.readlines()</code></a> result in diffs that are suitable for use with
+<a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.writelines()</code></a> since both the inputs and outputs have trailing
 newlines.</p>
 <p>For inputs that do not have trailing newlines, set the <em>lineterm</em> argument to
 <code>""</code> so that the output will be uniformly newline free.</p>
@@ -722,8 +722,8 @@ strings default to blanks.</p>
   <dt id="py:function:difflib.diff_bytes"><code class="sig-name">diff_bytes(dfunc, a, b, fromfile=b'', tofile=b'', fromfiledate=b'', tofiledate=b'', n=3, lineterm=b'\n')</code></dt>
   <dd><p>Compare <em>a</em> and <em>b</em> (lists of bytes objects) using <em>dfunc</em>; yield a
 sequence of delta lines (also bytes) in the format returned by <em>dfunc</em>.
-<em>dfunc</em> must be a callable, typically either <a class="reference internal" href="difflib.html#py:function:difflib.unified_diff"><code class="xref py function docutils literal">unified_diff</code></a> or
-<a class="reference internal" href="difflib.html#py:function:difflib.context_diff"><code class="xref py function docutils literal">context_diff</code></a>.</p>
+<em>dfunc</em> must be a callable, typically either <a class="reference internal" href="difflib.html#py:function:difflib.unified_diff"><code class="xref py function docutils literal">unified_diff()</code></a> or
+<a class="reference internal" href="difflib.html#py:function:difflib.context_diff"><code class="xref py function docutils literal">context_diff()</code></a>.</p>
 <p>Allows you to compare data with unknown or inconsistent encoding. All
 inputs except <em>n</em> must be bytes objects, not str. Works by losslessly
 converting all inputs (except <em>n</em>) to str, and calling <code>dfunc(a, b,
@@ -739,14 +739,14 @@ receive have the same unknown/inconsistent encodings as <em>a</em> and <em>b</em
   <dt id="py:function:difflib.IS_LINE_JUNK"><code class="sig-name">IS_LINE_JUNK(line)</code></dt>
   <dd><p>Return <code>True</code> for ignorable lines.  The line <em>line</em> is ignorable if <em>line</em> is
 blank or contains a single <code>'#'</code>, otherwise it is not ignorable.  Used as a
-default for parameter <em>linejunk</em> in <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff</code></a> in older versions.</p>
+default for parameter <em>linejunk</em> in <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff()</code></a> in older versions.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:difflib.IS_CHARACTER_JUNK"><code class="sig-name">IS_CHARACTER_JUNK(ch)</code></dt>
   <dd><p>Return <code>True</code> for ignorable characters.  The character <em>ch</em> is ignorable if <em>ch</em>
 is a space or tab, otherwise it is not ignorable.  Used as a default for
-parameter <em>charjunk</em> in <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff</code></a>.</p>
+parameter <em>charjunk</em> in <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">ndiff()</code></a>.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -785,7 +785,7 @@ set of elements of <em>b</em> for which <em>isjunk</em> is <code>True</code>; <e
 non-junk elements considered popular by the heuristic (if it is not
 disabled); <em>b2j</em> is a dict mapping the remaining elements of <em>b</em> to a list
 of positions where they occur. All three are reset whenever <em>b</em> is reset
-with <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seqs"><code class="xref py method docutils literal">set_seqs</code></a> or <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seq2"><code class="xref py method docutils literal">set_seq2</code></a>.</p>
+with <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seqs"><code class="xref py method docutils literal">set_seqs()</code></a> or <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seq2"><code class="xref py method docutils literal">set_seq2()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 <p>The <em>bjunk</em> and <em>bpopular</em> attributes.</p>
@@ -798,8 +798,8 @@ with <a class="reference internal" href="difflib.html#py:method:difflib.Sequence
 </dl>
 <p><a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a> computes and caches detailed information about the
 second sequence, so if you want to compare one sequence against many
-sequences, use <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seq2"><code class="xref py method docutils literal">set_seq2</code></a> to set the commonly used sequence once and
-call <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seq1"><code class="xref py method docutils literal">set_seq1</code></a> repeatedly, once for each of the other sequences.</p>
+sequences, use <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seq2"><code class="xref py method docutils literal">set_seq2()</code></a> to set the commonly used sequence once and
+call <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.set_seq1"><code class="xref py method docutils literal">set_seq1()</code></a> repeatedly, once for each of the other sequences.</p>
 <dl class="py method">
   <dt id="py:method:difflib.SequenceMatcher.set_seq1"><code class="sig-name">set_seq1(a)</code></dt>
   <dd><p>Set the first sequence to be compared.  The second sequence to be compared
@@ -815,7 +815,7 @@ is not changed.</p>
 <dl class="py method">
   <dt id="py:method:difflib.SequenceMatcher.find_longest_match"><code class="sig-name">find_longest_match(alo=0, ahi=None, blo=0, bhi=None)</code></dt>
   <dd><p>Find longest matching block in <code>a[alo:ahi]</code> and <code>b[blo:bhi]</code>.</p>
-<p>If <em>isjunk</em> was omitted or <code>None</code>, <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.find_longest_match"><code class="xref py method docutils literal">find_longest_match</code></a> returns
+<p>If <em>isjunk</em> was omitted or <code>None</code>, <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.find_longest_match"><code class="xref py method docutils literal">find_longest_match()</code></a> returns
 <code>(i, j, k)</code> such that <code>a[i:i+k]</code> is equal to <code>b[j:j+k]</code>, where <code>alo
 &lt;= i &lt;= i+k &lt;= ahi</code> and <code>blo &lt;= j &lt;= j+k &lt;= bhi</code>. For all <code>(i', j',
 k')</code> meeting those conditions, the additional conditions <code>k &gt;= k'</code>, <code>i
@@ -936,10 +936,10 @@ are equal).</p>
 <dl class="py method">
   <dt id="py:method:difflib.SequenceMatcher.get_grouped_opcodes"><code class="sig-name">get_grouped_opcodes(n=3)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a> of groups with up to <em>n</em> lines of context.</p>
-<p>Starting with the groups returned by <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes</code></a>, this method
+<p>Starting with the groups returned by <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes()</code></a>, this method
 splits out smaller change clusters and eliminates intervening ranges which
 have no changes.</p>
-<p>The groups are returned in the same format as <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes</code></a>.</p>
+<p>The groups are returned in the same format as <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -949,13 +949,13 @@ have no changes.</p>
 <p>Where T is the total number of elements in both sequences, and M is the
 number of matches, this is 2.0*M / T. Note that this is <code>1.0</code> if the
 sequences are identical, and <code>0.0</code> if they have nothing in common.</p>
-<p>This is expensive to compute if <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="xref py method docutils literal">get_matching_blocks</code></a> or
-<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes</code></a> hasn’t already been called, in which case you may want
-to try <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.quick_ratio"><code class="xref py method docutils literal">quick_ratio</code></a> or <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.real_quick_ratio"><code class="xref py method docutils literal">real_quick_ratio</code></a> first to get an
+<p>This is expensive to compute if <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="xref py method docutils literal">get_matching_blocks()</code></a> or
+<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes()</code></a> hasn’t already been called, in which case you may want
+to try <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.quick_ratio"><code class="xref py method docutils literal">quick_ratio()</code></a> or <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.real_quick_ratio"><code class="xref py method docutils literal">real_quick_ratio()</code></a> first to get an
 upper bound.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Caution: The result of a <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio</code></a> call may depend on the order of
+<p>Caution: The result of a <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio()</code></a> call may depend on the order of
 the arguments. For instance:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">SequenceMatcher</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">tide<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">diet<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ratio</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -967,20 +967,20 @@ the arguments. For instance:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:difflib.SequenceMatcher.quick_ratio"><code class="sig-name">quick_ratio()</code></dt>
-  <dd><p>Return an upper bound on <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio</code></a> relatively quickly.</p>
+  <dd><p>Return an upper bound on <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio()</code></a> relatively quickly.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:difflib.SequenceMatcher.real_quick_ratio"><code class="sig-name">real_quick_ratio()</code></dt>
-  <dd><p>Return an upper bound on <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio</code></a> very quickly.</p>
+  <dd><p>Return an upper bound on <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio()</code></a> very quickly.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <p>The three methods that return the ratio of matching to total characters can give
 different results due to differing levels of approximation, although
-<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.quick_ratio"><code class="xref py method docutils literal">quick_ratio</code></a> and <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.real_quick_ratio"><code class="xref py method docutils literal">real_quick_ratio</code></a>
-are always at least as large as <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio</code></a>:</p>
+<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.quick_ratio"><code class="xref py method docutils literal">quick_ratio()</code></a> and <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.real_quick_ratio"><code class="xref py method docutils literal">real_quick_ratio()</code></a>
+are always at least as large as <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio()</code></a>:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; s = SequenceMatcher(None, "abcd", "bcde")
@@ -999,8 +999,8 @@ are always at least as large as <a class="reference internal" href="difflib.html
 ...                     "private Thread currentThread;",
 ...                     "private volatile Thread currentThread;")</pre></div>
 </blockquote>
-<p><a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio</code></a> returns a float in [0, 1], measuring the similarity of the
-sequences.  As a rule of thumb, a <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio</code></a> value over 0.6 means the
+<p><a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio()</code></a> returns a float in [0, 1], measuring the similarity of the
+sequences.  As a rule of thumb, a <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.ratio"><code class="xref py method docutils literal">ratio()</code></a> value over 0.6 means the
 sequences are close matches:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1008,7 +1008,7 @@ sequences are close matches:</p>
 0.866</pre></div>
 </blockquote>
 <p>If you’re only interested in where the sequences match,
-<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="xref py method docutils literal">get_matching_blocks</code></a> is handy:</p>
+<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="xref py method docutils literal">get_matching_blocks()</code></a> is handy:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; for block in s.get_matching_blocks():
@@ -1017,11 +1017,11 @@ a[0] and b[0] match for 8 elements
 a[8] and b[17] match for 21 elements
 a[29] and b[38] match for 0 elements</pre></div>
 </blockquote>
-<p>Note that the last tuple returned by <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="xref py method docutils literal">get_matching_blocks</code></a>
+<p>Note that the last tuple returned by <a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_matching_blocks"><code class="xref py method docutils literal">get_matching_blocks()</code></a>
 is always a dummy, <code>(len(a), len(b), 0)</code>, and this is the only case in which the last
 tuple element (number of elements matched) is <code>0</code>.</p>
 <p>If you want to know how to change the first sequence into the second, use
-<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes</code></a>:</p>
+<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.get_opcodes"><code class="xref py method docutils literal">get_opcodes()</code></a>:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; for opcode in s.get_opcodes():
@@ -1033,7 +1033,7 @@ insert a[8:8] b[8:17]
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p>The <a class="reference internal" href="difflib.html#py:function:difflib.get_close_matches"><code class="xref py function docutils literal">get_close_matches</code></a> function in this module which shows how
+<li><p>The <a class="reference internal" href="difflib.html#py:function:difflib.get_close_matches"><code class="xref py function docutils literal">get_close_matches()</code></a> function in this module which shows how
 simple code building on <a class="reference internal" href="difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a> can be used to do useful
 work.</p>
 </li>
@@ -1062,7 +1062,7 @@ meaning that no character is considered junk.</p>
 <p>These junk-filtering functions speed up matching to find
 differences and do not cause any differing lines or characters to
 be ignored.  Read the description of the
-<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.find_longest_match"><code class="xref py method docutils literal">find_longest_match</code></a> method’s <em>isjunk</em>
+<a class="reference internal" href="difflib.html#py:method:difflib.SequenceMatcher.find_longest_match"><code class="xref py method docutils literal">find_longest_match()</code></a> method’s <em>isjunk</em>
 parameter for an explanation.</p>
 <p><a class="reference internal" href="difflib.html#py:class:difflib.Differ"><code class="xref py class docutils literal">Differ</code></a> objects are used (deltas generated) via a single method:</p>
 <dl class="py method">
@@ -1070,9 +1070,9 @@ parameter for an explanation.</p>
   <dd><p>Compare two sequences of lines, and generate the delta (a sequence of lines).</p>
 <p>Each sequence must contain individual single-line strings ending with
 newlines.  Such sequences can be obtained from the
-<a class="reference internal" href="io.html#py:method:io.IOBase.readlines"><code class="xref py method docutils literal">readlines</code></a> method of file-like objects.  The delta
+<a class="reference internal" href="io.html#py:method:io.IOBase.readlines"><code class="xref py method docutils literal">readlines()</code></a> method of file-like objects.  The delta
 generated also consists of newline-terminated strings, ready to be
-printed as-is via the <a class="reference internal" href="io.html#py:method:io.IOBase.writelines"><code class="xref py method docutils literal">writelines</code></a> method of a
+printed as-is via the <a class="reference internal" href="io.html#py:method:io.IOBase.writelines"><code class="xref py method docutils literal">writelines()</code></a> method of a
 file-like object.</p>
 </dd>
 </dl>
@@ -1082,7 +1082,7 @@ file-like object.</p>
 <h2 id="differ-example">Differ Example</h2>
 <p>This example compares two texts. First we set up the texts, sequences of
 individual single-line strings ending with newlines (such sequences can also be
-obtained from the <a class="reference internal" href="io.html#py:method:io.IOBase.readlines"><code class="xref py method docutils literal">readlines</code></a> method of file-like objects):</p>
+obtained from the <a class="reference internal" href="io.html#py:method:io.IOBase.readlines"><code class="xref py method docutils literal">readlines()</code></a> method of file-like objects):</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; text1 = '''  1. Beautiful is better than ugly.
@@ -1106,7 +1106,7 @@ obtained from the <a class="reference internal" href="io.html#py:method:io.IOBas
 &gt;&gt;&gt; d = Differ()</pre></div>
 </blockquote>
 <p>Note that when instantiating a <a class="reference internal" href="difflib.html#py:class:difflib.Differ"><code class="xref py class docutils literal">Differ</code></a> object we may pass functions to
-filter out line and character “junk.”  See the <a href="#" class="broken-link"><code class="xref py method docutils literal">Differ</code></a> constructor for
+filter out line and character “junk.”  See the <a href="#" class="broken-link"><code class="xref py method docutils literal">Differ()</code></a> constructor for
 details.</p>
 <p>Finally, we compare the two:</p>
 <blockquote>
@@ -1211,7 +1211,7 @@ details.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </div>
 <h2 id="ndiff-example">ndiff example</h2>
-<p>This example shows how to use <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">difflib.ndiff</code></a>.</p>
+<p>This example shows how to use <a class="reference internal" href="difflib.html#py:function:difflib.ndiff"><code class="xref py function docutils literal">difflib.ndiff()</code></a>.</p>
 <div class="highlight-python3 notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-block hl-documentation hl-python"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-python">&quot;&quot;&quot;</span>ndiff [-q] file1 file2</span></span>
@@ -1259,18 +1259,15 @@ details.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">out</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__doc__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> open a file &amp; return the file object; gripe and return 0 if it
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> couldn&#39;t be opened
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> open a file &amp; return the file object; gripe and return 0 if it</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> couldn&#39;t be opened</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fopen</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">fname</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fname</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-keyword hl-control hl-exception hl-catch hl-python">except</span> <span class="hl-support hl-type hl-exception hl-python">IOError</span> <span class="hl-keyword hl-control hl-exception hl-catch hl-as hl-python">as</span></span><span class="hl-meta hl-statement hl-exception hl-catch hl-python"> <span class="hl-meta hl-generic-name hl-python">detail</span></span><span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-punctuation hl-section hl-block hl-exception hl-catch hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fail</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">couldn&#39;t open <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fname</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">: <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">str</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">detail</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> open two files &amp; spray the diff to stdout; return false iff a problem
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> open two files &amp; spray the diff to stdout; return false iff a problem</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fcompare</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">f1name</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">f2name</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f1</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fopen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f1name</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f2</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fopen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f2name</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1284,10 +1281,8 @@ details.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> crack args (sys.argv[1:] is normal) &amp; compare;
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> return false iff a problem
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> crack args (sys.argv[1:] is normal) &amp; compare;</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> return false iff a problem</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">args</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">getopt</span></span></span></span>
@@ -1321,10 +1316,8 @@ details.</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">+:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f2name</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fcompare</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f1name</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f2name</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> read ndiff output from stdin, and print file1 (which==&#39;1&#39;) or
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> file2 (which==&#39;2&#39;) to stdout
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> read ndiff output from stdin, and print file1 (which==&#39;1&#39;) or</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> file2 (which==&#39;2&#39;) to stdout</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">restore</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">which</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">restored</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">difflib</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">restore</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdin</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">readlines</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">which</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
