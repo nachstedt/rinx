@@ -101,19 +101,7 @@ impl Snapshot {
             entities.insert(id.to_string(), facts_of(id, record, index, schema));
             doc_paths.insert(id.to_string(), record.doc_path.clone());
             umls.insert(id.to_string(), record.uml.clone());
-            outgoing.insert(
-                id.to_string(),
-                record
-                    .outgoing
-                    .iter()
-                    .map(|(relation, targets)| {
-                        (
-                            relation.clone(),
-                            targets.iter().map(ToString::to_string).collect(),
-                        )
-                    })
-                    .collect(),
-            );
+            outgoing.insert(id.to_string(), targets_of(id, record, index));
         }
 
         Self {
@@ -220,6 +208,38 @@ impl Snapshot {
     }
 }
 
+/// The relations this entity points along, whether it wrote them itself or an
+/// `.. entity-update::` gave it one. A name both know comes twice.
+fn relation_names<'a>(
+    id: &EntityId,
+    record: &'a EntityRecord,
+    index: &'a ProjectIndex,
+) -> impl Iterator<Item = &'a String> {
+    let updated = index
+        .entity_update_history
+        .get(id)
+        .into_iter()
+        .flat_map(|history| history.relations.keys());
+    record.outgoing.keys().chain(updated)
+}
+
+/// The ids this entity points at, by relation, with every update applied.
+fn targets_of(
+    id: &EntityId,
+    record: &EntityRecord,
+    index: &ProjectIndex,
+) -> BTreeMap<String, Vec<String>> {
+    relation_names(id, record, index)
+        .map(|relation| {
+            let targets = index.effective_relation_targets(id, relation);
+            (
+                relation.clone(),
+                targets.iter().map(ToString::to_string).collect(),
+            )
+        })
+        .collect()
+}
+
 /// Every field name this entity answers to, resolved through [`EntitySubject`].
 ///
 /// The name list is assembled from what the entity actually carries plus the
@@ -244,7 +264,10 @@ fn facts_of(
         .map(|name| (*name).to_string())
         .collect();
     names.extend(record.attributes.keys().cloned());
-    names.extend(record.outgoing.keys().cloned());
+    names.extend(relation_names(id, record, index).cloned());
+    if let Some(history) = index.entity_update_history.get(id) {
+        names.extend(history.attributes.keys().cloned());
+    }
     if let Some(incoming) = index.entity_backlinks.get(id) {
         names.extend(incoming.keys().cloned());
     }

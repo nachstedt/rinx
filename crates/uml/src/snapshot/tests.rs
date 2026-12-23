@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 use rinx_ast::{AttributeValue, EntityId};
-use rinx_index::EntityRecord;
+use rinx_index::{AttributeFieldHistory, EntityFieldHistory, EntityRecord, RelationFieldHistory};
 
 use super::*;
 
@@ -266,4 +266,49 @@ fn test_type_name_is_the_declared_type() {
     // Then
     assert_eq!(snapshot.type_name("REQ_001"), "req");
     assert_eq!(snapshot.type_name("REQ_404"), "");
+}
+
+#[test]
+fn test_a_diagram_sees_what_an_entity_update_changed() {
+    // Given — a requirement written without a status and with one link, which
+    // updates gave a status and another link
+    let written = EntityId::new("SPEC_001").expect("a valid id");
+    let added = EntityId::new("SPEC_002").expect("a valid id");
+    let mut record = requirement("reqs.rst", Some("First"));
+    record
+        .outgoing
+        .insert("links".to_string(), vec![written.clone()]);
+    let mut index = index_with(vec![("REQ_001", record)]);
+    index.entity_update_history.insert(
+        EntityId::new("REQ_001").expect("a valid id"),
+        EntityFieldHistory {
+            attributes: BTreeMap::from([(
+                "status".to_string(),
+                AttributeFieldHistory {
+                    original: None,
+                    applied: Vec::new(),
+                    current: Some(AttributeValue::String("closed".to_string())),
+                },
+            )]),
+            relations: BTreeMap::from([(
+                "links".to_string(),
+                RelationFieldHistory {
+                    original: vec![written.clone()],
+                    applied: Vec::new(),
+                    current: vec![written, added],
+                },
+            )]),
+        },
+    );
+
+    // When
+    let snapshot = snapshot_of(&index, "index.rst");
+
+    // Then — the arrows and the fields are the updated ones
+    assert_eq!(
+        snapshot.targets("REQ_001", "links"),
+        ["SPEC_001", "SPEC_002"]
+    );
+    let closed = rinx_filter::parse_filter("status == \"closed\"").expect("a valid filter");
+    assert!(snapshot.matches("REQ_001", &closed));
 }
