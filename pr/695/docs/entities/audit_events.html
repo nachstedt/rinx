@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit events — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="requirements.html">Requirements</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current">
+            <a href="audit_events.html">Audit events</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html">Listing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="charts.html">Charting the graph</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="imported.html">Importing from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="entity_update.html">Updating entities after the fact</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="diagrams.html">Diagrams over the entity graph</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="requirements.html">&larr; Requirements</a>
+        <a class="next" href="tables.html">Listing entities &rarr;</a>
+      </nav>
+      
+      <h1 id="audit-events">Audit events</h1>
+<p>The same mechanism expresses CPython’s <code>.. audit-event::</code>, whose argument is
+a comma-separated signature rather than a title, and whose id is derived from
+its first field instead of generated.</p>
+
+<div class="audit-event" id="entity-os.system">
+  <p>
+    Raises an auditing event
+    <code class="audit-event-name">os.system</code> with arguments
+    <code class="audit-event-args">command</code>.
+    <span class="audit-event-version">Added in version 3.8.</span>
+  </p>
+  <p>Raised when a shell command is about to run.</p>
+
+</div>
+<div class="audit-event" id="entity-open">
+  <p>
+    Raises an auditing event
+    <code class="audit-event-name">open</code> with arguments
+    <code class="audit-event-args">path mode flags</code>.
+    <span class="audit-event-version">Added in version 3.8.</span>
+  </p>
+  <p>Raised by every call that opens a file.</p>
+
+</div><p>The reference <a class="reference internal" href="audit_events.html#entity-os.system"><span class="xref entity entity-audit-event">os.system</span></a> resolves against the derived id.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="requirements.html">&larr; Requirements</a>
+        <a class="next" href="tables.html">Listing entities &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

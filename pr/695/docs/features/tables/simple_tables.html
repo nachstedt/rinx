@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple tables — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Tables</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Tables"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="tables.html">Grid tables</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current">
+            <a href="simple_tables.html">Simple tables</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="list_table.html">List tables</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="csv_table.html">CSV tables</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="table_directive.html">A title for a drawn table</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, math and downloads</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="tables.html">&larr; Grid tables</a>
+        <a class="next" href="list_table.html">List tables &rarr;</a>
+      </nav>
+      
+      <h1 id="simple-tables">Simple tables</h1>
+<p>Lines of <code>=</code> mark the columns, and the text lines up below them. A second
+line of <code>=</code> ends the header:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  =========================</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Fruit   Notes</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  =========================</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Apple   Crisp, keeps well.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Pear    Best eaten on the day it</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span><span class="hl-meta hl-paragraph hl-restructuredtext">        is picked.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span><span class="hl-meta hl-paragraph hl-restructuredtext">======  =========================</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Crisp, keeps well.</p>
+</td>
+</tr>
+<tr>
+<td><p>Pear</p>
+</td>
+<td><p>Best eaten on the day it
+is picked.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>A line whose first column is blank continues the row above it.</p>
+<h2 id="without-a-header">Without a header</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  ======</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Apple   Red</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Quince  Yellow</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  ======</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Quince</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="cells-across-columns">Cells across columns</h2>
+<p>A line of <code>-</code> below a row joins the columns it runs under:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  =======  =======</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Baskets by time of day</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">------------------------</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Fruit   Morning  Evening</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  =======  =======</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Apple   12       8</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Pear    5        6</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  =======  =======</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<thead>
+<tr>
+<th colspan="3"><p>Baskets by time of day</p>
+</th>
+</tr>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Morning</p>
+</th>
+<th><p>Evening</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>12</p>
+</td>
+<td><p>8</p>
+</td>
+</tr>
+<tr>
+<td><p>Pear</p>
+</td>
+<td><p>5</p>
+</td>
+<td><p>6</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>A cell cannot span rows; for that, draw a <a class="reference internal" href="tables.html"><span class="doc">grid table</span></a>.</p>
+<h2 id="what-fits-in-a-cell">What fits in a cell</h2>
+<p>A cell holds whatever a page does. A blank line starts a new paragraph or list
+item in it:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  ==========================</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Season  Work</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  ==========================</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Spring  Watch the <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>blossoms<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span>.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Autumn  - Pick the apples.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">        - Then the <span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span>pears<span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span></span>, see</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span><span class="hl-meta hl-paragraph hl-restructuredtext">          <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>list-tables<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span><span class="hl-meta hl-paragraph hl-restructuredtext">======  ==========================</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<thead>
+<tr>
+<th><p>Season</p>
+</th>
+<th><p>Work</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Spring</p>
+</td>
+<td><p>Watch the <em>blossoms</em>.</p>
+</td>
+</tr>
+<tr>
+<td><p>Autumn</p>
+</td>
+<td><ul>
+<li><p>Pick the apples.</p>
+</li>
+<li><p>Then the <code>pears</code>, see
+<a href="list_table.html#list-tables">List tables</a>.</p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The last column has no end: text may run past its border.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  =====</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Fruit   Notes</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  =====</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Quince  Hard and sour until it is cooked, and then nothing beats it.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">======  =====</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Quince</p>
+</td>
+<td><p>Hard and sour until it is cooked, and then nothing beats it.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>As in a grid table, a wide East Asian character takes two columns.</p>
+<h2 id="see-also">See also</h2>
+<p><a class="reference internal" href="table_directive.html"><span class="doc">A title for a drawn table</span></a>, to give a simple table a title, a width or a label.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="tables.html">&larr; Grid tables</a>
+        <a class="next" href="list_table.html">List tables &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
