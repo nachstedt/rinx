@@ -3,8 +3,10 @@ use super::token::{Token, TokenKind, tokenize};
 
 /// How deeply declarators may nest before the parser gives up.
 ///
-/// Grouped declarators recurse, so without a bound a pathological input like
-/// `int ((((((…x))))))` would exhaust the stack. Real declarations nest a
+/// Pointers, groups and parameters recurse here, and each array or function
+/// suffix is one more level for whoever walks or drops the finished tree. So
+/// without a bound a pathological input like `int ((((((…x))))))` or
+/// `int x[][][][]…` would exhaust the stack. Real declarations nest a
 /// handful of levels at most; this is far above anything a documentation
 /// signature contains, and turns a would-be crash into an ordinary
 /// [`ParseError`].
@@ -49,6 +51,10 @@ const SPECIFIER_KEYWORDS: &[&str] = &[
 /// `char * const * x`.
 const POINTER_QUALIFIERS: &[&str] = &["const", "volatile", "restrict", "_Atomic"];
 
+/// The brackets that nest inside an array size or an initialiser, each opening
+/// one with the one closing it.
+const BRACKETS: [(&str, &str); 3] = [("(", ")"), ("[", "]"), ("{", "}")];
+
 /// Identifiers that introduce a parenthesised attribute to be skipped whole.
 const ATTRIBUTE_KEYWORDS: &[&str] = &["__attribute__", "__declspec"];
 
@@ -77,9 +83,9 @@ impl std::error::Error for ParseError {}
 /// Parses a C declaration, as written in a Sphinx C-domain directive
 /// argument.
 ///
-/// Never panics and always terminates, whatever the input: recursion is
-/// bounded by [`MAX_DECLARATOR_DEPTH`] and every loop either consumes a token
-/// or breaks.
+/// Never panics and always terminates, whatever the input: recursion and the
+/// result's nesting are bounded by [`MAX_DECLARATOR_DEPTH`], and every loop
+/// either consumes a token or breaks.
 ///
 /// # Errors
 ///
@@ -129,8 +135,9 @@ pub fn declared_name(text: &str) -> Result<String, ParseError> {
         })
 }
 
-/// Recursive-descent parser state: the token stream plus a cursor and the
-/// current declarator nesting depth.
+/// Recursive-descent parser state: the token stream plus a cursor and how many
+/// levels the declarator being read has nested so far, those of the
+/// declarations around it included.
 ///
 /// Holds the original `input` so opaque spans (array sizes, initialisers) can
 /// be captured as exact source slices rather than reassembled from tokens.
@@ -201,12 +208,12 @@ impl Parser<'_> {
         let specifiers = self.parse_specifiers();
         let declarator = self.parse_declarator()?;
         let bitfield_width = if self.consume_punctuation(":") {
-            Some(self.capture_span_until(&[",", ")"]))
+            Some(self.capture_span_until(&[","]))
         } else {
             None
         };
         let initializer = if self.consume_punctuation("=") {
-            Some(self.capture_span_until(&[",", ")"]))
+            Some(self.capture_span_until(&[","]))
         } else {
             None
         };
@@ -299,7 +306,8 @@ impl Parser<'_> {
         }
         self.advance();
         let qualifiers = self.parse_pointer_qualifiers();
-        let inner = self.recurse(Self::parse_declarator)?;
+        self.descend()?;
+        let inner = self.parse_declarator()?;
         Ok(Declarator::Pointer {
             qualifiers,
             inner: Box::new(inner),
@@ -344,7 +352,8 @@ impl Parser<'_> {
     fn parse_declarator_base(&mut self) -> Result<Declarator, ParseError> {
         if self.at_grouped_declarator() {
             self.advance();
-            let inner = self.recurse(Self::parse_declarator)?;
+            self.descend()?;
+            let inner = self.parse_declarator()?;
             self.expect_punctuation(")")?;
             return Ok(inner);
         }
@@ -373,6 +382,7 @@ impl Parser<'_> {
 
     /// Parses `(parameters)` applied to `inner`.
     fn parse_function_suffix(&mut self, inner: Declarator) -> Result<Declarator, ParseError> {
+        self.descend()?;
         self.advance();
         let (parameters, varargs) = self.parse_parameter_list()?;
         self.expect_punctuation(")")?;
@@ -385,8 +395,9 @@ impl Parser<'_> {
 
     /// Parses `[size]` applied to `inner`, capturing the size verbatim.
     fn parse_array_suffix(&mut self, inner: Declarator) -> Result<Declarator, ParseError> {
+        self.descend()?;
         self.advance();
-        let size = self.capture_span_until(&["]"]);
+        let size = self.capture_span_until(&[]);
         self.expect_punctuation("]")?;
         Ok(Declarator::Array {
             inner: Box::new(inner),
@@ -410,7 +421,7 @@ impl Parser<'_> {
                 varargs = true;
                 break;
             }
-            parameters.push(self.recurse(Self::parse_declaration)?);
+            parameters.push(self.parse_parameter()?);
             if !self.consume_punctuation(",") {
                 break;
             }
@@ -421,23 +432,44 @@ impl Parser<'_> {
         Ok((parameters, varargs))
     }
 
+    /// Parses one parameter, whose nesting is given back afterwards: the next
+    /// parameter is beside it, not inside it.
+    fn parse_parameter(&mut self) -> Result<Declaration, ParseError> {
+        let depth = self.depth;
+        self.descend()?;
+        let parameter = self.parse_declaration()?;
+        self.depth = depth;
+        Ok(parameter)
+    }
+
     /// Captures the source text from the cursor up to (not including) the
-    /// first of `terminators` seen outside any nested brackets.
+    /// first of `terminators`, or the first closing bracket, seen outside any
+    /// nested brackets. A closing bracket there belongs to whatever is around
+    /// the span, or to nothing, which is for the caller to find out.
     ///
     /// Array sizes and initialisers are kept as opaque spans rather than
     /// parsed as expressions — nothing downstream evaluates them, and a real
     /// expression grammar would be a large amount of parser for no reader.
+    /// Brackets are paired as Sphinx pairs them in an expression it cannot
+    /// parse: inside one, a closing bracket of another kind is plain text.
     fn capture_span_until(&mut self, terminators: &[&str]) -> String {
         let start = self.position;
-        let mut depth = 0usize;
+        let mut awaited: Vec<&str> = Vec::new();
         while let Some(token) = self.peek() {
-            if depth == 0 && terminators.iter().any(|text| token.is_punctuation(text)) {
-                break;
-            }
-            if token.is_punctuation("(") || token.is_punctuation("[") {
-                depth += 1;
-            } else if token.is_punctuation(")") || token.is_punctuation("]") {
-                depth -= 1;
+            let is_any_of = |texts: &[&str]| texts.iter().any(|text| token.is_punctuation(text));
+            match awaited.last() {
+                None if is_any_of(terminators) || is_any_of(&BRACKETS.map(|(_, close)| close)) => {
+                    break;
+                }
+                Some(close) if token.is_punctuation(close) => {
+                    awaited.pop();
+                }
+                _ => awaited.extend(
+                    BRACKETS
+                        .iter()
+                        .find(|(open, _)| token.is_punctuation(open))
+                        .map(|(_, close)| close),
+                ),
             }
             self.advance();
         }
@@ -456,19 +488,13 @@ impl Parser<'_> {
             .to_string()
     }
 
-    /// Runs `production` one level deeper, failing rather than recursing past
-    /// [`MAX_DECLARATOR_DEPTH`].
-    fn recurse<T>(
-        &mut self,
-        production: fn(&mut Self) -> Result<T, ParseError>,
-    ) -> Result<T, ParseError> {
+    /// Goes one level deeper, or fails past [`MAX_DECLARATOR_DEPTH`].
+    fn descend(&mut self) -> Result<(), ParseError> {
         if self.depth >= MAX_DECLARATOR_DEPTH {
             return Err(self.error("declarator nested too deeply"));
         }
         self.depth += 1;
-        let result = production(self);
-        self.depth -= 1;
-        result
+        Ok(())
     }
 }
 
@@ -481,6 +507,10 @@ fn is_void_parameter_list(parameters: &[Declaration]) -> bool {
 }
 
 #[cfg(test)]
+mod bracket_tests;
+#[cfg(test)]
 mod declaration_tests;
 #[cfg(test)]
 mod function_tests;
+#[cfg(test)]
+mod property_tests;

@@ -11,6 +11,11 @@ use super::string::{Prefix, is_identifier_char, is_identifier_start, lex_string}
 use crate::position::{Position, Span};
 use crate::token::{SyntaxError, SyntaxErrorKind, Token, TokenKind};
 
+/// How deeply brackets may nest, which is also how deeply a reader of the
+/// tokens may have to recurse. `CPython`'s tokenizer has the same bound and
+/// refuses a module exceeding it with "too many nested parentheses".
+const MAX_BRACKETS: usize = 200;
+
 /// Every operator and delimiter, longest first so the longest match wins.
 const OPERATORS: &[&str] = &[
     "**=", "//=", ">>=", "<<=", "...", "->", ":=", "**", "//", "<<", ">>", "<=", ">=", "==", "!=",
@@ -260,7 +265,15 @@ impl Lexer {
         }
         let span = self.cursor.span_from(start);
         match operator {
-            "(" | "[" | "{" => self.brackets.push((c, span)),
+            "(" | "[" | "{" => {
+                if self.brackets.len() >= MAX_BRACKETS {
+                    return Err(SyntaxError {
+                        kind: SyntaxErrorKind::TooDeeplyNested,
+                        span,
+                    });
+                }
+                self.brackets.push((c, span));
+            }
             ")" | "]" | "}" => {
                 let expected = match c {
                     ')' => '(',
@@ -331,6 +344,22 @@ mod tests {
             kinds("# header\n\n  # indented note\nx = 1  # trailing\n\n"),
             [name("x"), Op("="), number("1"), Newline]
         );
+    }
+
+    #[test]
+    fn test_tokenize_refuses_brackets_nested_deeper_than_python_reads() {
+        // Given
+        let nested = |depth: usize| format!("{}{}", "(".repeat(depth), ")".repeat(depth));
+
+        // When
+        let deepest = tokenize(&nested(MAX_BRACKETS));
+        let deeper = tokenize(&nested(MAX_BRACKETS + 1));
+
+        // Then
+        assert_eq!(deepest.error, None);
+        let error = deeper.error.expect("should be refused");
+        assert_eq!(error.kind, SyntaxErrorKind::TooDeeplyNested);
+        assert_eq!(error.span.start.column, 201);
     }
 
     #[test]

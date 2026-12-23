@@ -407,6 +407,12 @@ C Domain
    pure directive-name alias for ``.. c:member::`` in real Sphinx — both
    produce the exact same kind of definition, just spelled differently.
 
+.. c:var:: const char separators[] = {',', ';', ']'}
+
+   The characters that end a word. An initializer is shown as written; the
+   commas and brackets in it, quoted or not, are no part of the declaration
+   around it.
+
 .. c:member:: int hidden_field
    :no-index:
 

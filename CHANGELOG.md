@@ -470,6 +470,13 @@ incompatible ways.
   if it were `--`, `...` or a straight quote.
 - An image substitution without an `:alt:` has its name as alternative text, as
   in docutils, instead of the image's path.
+- A closing bracket nothing opened in a C declaration (`.. c:member:: int a = x ]`)
+  is reported as `c-decl.unparsed` instead of crashing the parser. Brackets and
+  commas in a character or string literal (`char c = ']'`) and in a braced
+  initializer (`int a[] = {1, 2}`) no longer keep a declaration from being read.
+- A C declaration with thousands of `[]` or `()`, a `:filter:` with thousands of
+  `and`, `or` or `not`, or a `conf.py` with thousands of nested brackets no longer
+  crashes the build or the language server.
 
 ## [0.2.1] - 2026-12-14
 

@@ -12,5 +12,10 @@ keywords.workspace = true
 
 [dependencies]
 
+[dev-dependencies]
+# Without the default `fork`/`timeout` features, which spawn a process per case
+# and are not needed for tests that cannot hang.
+proptest = { version = "1", default-features = false, features = ["std"] }
+
 [lints]
 workspace = true
