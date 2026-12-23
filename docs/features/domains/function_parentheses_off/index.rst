@@ -1,9 +1,18 @@
 .. _function-parentheses-off-index:
 
-#############################
-Functions without Parentheses
-#############################
+Functions without parentheses
+=============================
 
-This library's ``rinx_parser.toml`` sets ``add_function_parentheses = false``,
-so :py:func:`greet` and :c:func:`add` are shown by their name alone, even where
-one is written as a call: :py:func:`greet()`.
+The library of this page has its own parser configuration:
+
+.. literalinclude:: rinx_parser.toml
+   :language: toml
+   :caption: rinx_parser.toml
+
+So a link to a function shows its name alone, even if you write the parentheses:
+
+.. rst-example::
+
+   :py:func:`pick`, :py:func:`pick()` and :c:func:`count_apples`
+
+Everywhere else, :doc:`links to functions <../code_references>` have them.

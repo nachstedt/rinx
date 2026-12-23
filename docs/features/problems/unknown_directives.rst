@@ -1,63 +1,76 @@
 .. _unknown-directives-example:
 
-Unrecognized and malformed directives
-=====================================
+Markup that rinx cannot read
+============================
 
-rinx implements a subset of reStructuredText and Sphinx, so a document
-may well name a directive this build does not know. Such a directive is never
-dropped silently: the page shows what could not be rendered, quoting the source
-verbatim, and the build reports it with a code a ``.. noqa:`` can name.
+Each problem is a warning with the file, the line, the column and a code:
 
-That matters more than it looks like it should. An unrecognized directive's body
-is never parsed, so everything written inside it — prose, targets, nested
-entities — leaves the page with it. Without the block below, a reader would have
-no way to tell that anything was missing at all.
+.. code-block:: text
 
-An unrecognized name
---------------------
+   trees.rst:12:1: directive.unknown: unknown directive type 'mermaid'
 
-``.. mermaid::`` is not implemented here. The directive is reported as
-``directive.unknown`` and rendered as an error block holding its source.
+The page shows the source, so that nothing is lost.
 
-.. noqa: directive.unknown
+Unknown directives
+------------------
 
-.. mermaid:: A flowchart
+.. rst-example::
 
-   graph TD;
-     A[Start] --> B{Works?};
-     B -->|yes| C[Ship it];
-     B -->|no| A;
+   .. noqa: directive.unknown
 
-A recognized name this build had to refuse
-------------------------------------------
+   .. mermaid:: From tree to glass
 
-A directive whose *name* is known but whose content cannot be used is reported
-against what is actually wrong with it, and the block says the same thing the
-build log does — never "unknown directive", which would blame the name.
+      graph LR;
+        Tree --> Basket --> Press --> Glass;
 
-``.. figure::`` needs an image path as its argument:
+The comment in the first line :doc:`silences the warning <noqa>`. The box stays.
 
-.. noqa: directive.missing-argument
+Directives with a mistake
+-------------------------
 
-.. figure::
+The box says what is wrong. Here, the figure lacks its picture:
 
-   A caption for a picture that was never named.
+.. rst-example::
 
-``.. table::`` needs its content to be exactly one table:
+   .. noqa: directive.missing-argument
 
-.. noqa: table.directive.not-a-table
+   .. figure::
 
-.. table:: Not a table at all
+      The biggest apple of all times.
 
-   Just a paragraph.
+Unknown roles
+-------------
 
-The suppression silences the warning, not the block
----------------------------------------------------
+They stay in the sentence, just as you wrote them:
 
-Both blocks above are written under a ``.. noqa:``, because this site is built
-with ``strict_links = True`` and a clean build is worth keeping. The comment
-takes the *warning* out of the build log — it does not take the author's text
-off the page. Suppressing a diagnostic is saying "I know", not "hide this from
-my readers".
+.. rst-example::
 
-See :ref:`noqa-example` for the suppression mechanism itself.
+   .. noqa: interpreted.unknown-role, interpreted.unsupported-role
+
+   Press :kbd:`Enter`, then :fruit:`apples`.
+
+Sphinx knows ``:kbd:`` and rinx does not, yet. The warning is
+``interpreted.unsupported-role`` for such a role, and ``interpreted.unknown-role``
+for one that nobody knows.
+
+Warnings and errors
+-------------------
+
+A build with warnings succeeds. With ``strict_links = True``, a link that leads
+nowhere makes it fail.
+
+Differences from Sphinx
+-----------------------
+
+- An unknown directive is a warning. For Sphinx, it is an error, and the page
+  does not show the content.
+- All warnings have a code.
+- The place of a warning is less exact in two cases. For a mistake in a formula,
+  it is the first line of the formula, and for one in a cell of a ``.. csv-table::``
+  there is none.
+
+See also
+--------
+
+- :ref:`diagnostics`, for all codes and what they mean.
+- :ref:`compatibility`, for what is not supported.

@@ -44,19 +44,8 @@ Supported:
 - Admonitions, ``.. seealso::`` and version changes: :ref:`features-boxes`.
 - Literal blocks, code blocks, code from a file and tested examples:
   :ref:`features-code`.
-- The Python domain (``py:function``, ``py:class``, ``py:method``,
-  ``py:module``, … and their roles), the C domain (``c:function``,
-  ``c:struct``, ``c:macro``, …) and the standard domain's ``.. program::`` and
-  ``.. option::``. A module's ``:synopsis:`` is shown in the Python Module
-  Index, which a site enables with ``domain_indices`` (see :ref:`rules`),
-  and as the tooltip of every ``:mod:`` link. Every object takes
-  ``:no-index:`` (for a second description of something documented
-  elsewhere), ``:no-index-entry:`` and ``:no-contents-entry:``, a signature
-  may wrap with a trailing backslash, and an option the object does not take
-  is reported as ``directive.unknown-option``. Object and option names are
-  case-sensitive, as in Sphinx: ``PyObject_Malloc`` and ``PyObject_MALLOC``
-  are two objects, and a reference that differs only in case is reported
-  with the spelling it may have meant.
+- Functions, classes, options and other objects of Python, C and the command
+  line: :ref:`features-domains`.
 - Publishing an ``objects.inv`` for other sites; see :ref:`intersphinx`.
 
 Not yet supported: autodoc, ``.. only::``, and the ``:envvar:`` and

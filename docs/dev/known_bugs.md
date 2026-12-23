@@ -91,5 +91,5 @@ modules" rule is deliberately not reproduced here.
   `multiprocessing.managers.sharedmemorymanager`) and the option leaking into
   the rendered body as a stray paragraph. An empty `:module:` value clears
   the module instead of setting it, matching real Sphinx's falsy-`modname`
-  check in `add_target_and_index`. See the "The `:module:` Option Override"
-  section of `docs/features/domains/domains.rst` and `compatibility.rst` for details.
+  check in `add_target_and_index`. See "Objects from elsewhere"
+  in `docs/features/domains/python_modules.rst`.

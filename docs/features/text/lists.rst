@@ -124,7 +124,7 @@ also start on the next line, indented:
        And then some more.
 
 To document a program with options that you can link to, use ``.. option::`` (see
-:doc:`../domains/domains`).
+:doc:`../domains/command_options`).
 
 Differences from Sphinx
 -----------------------

@@ -8,8 +8,8 @@ numfig = true
 
 # Module name prefixes the Python Module Index sets aside when filing a module
 # under a letter: Sphinx's `modindex_common_prefix`. This one lists
-# `multiprocessing.shared_memory` under "s". See features/domains/domains.rst.
-modindex_common_prefix = ["multiprocessing."]
+# `tools.ladder` under "l". See features/domains/python_modules.rst.
+modindex_common_prefix = ["tools."]
 
 # Named PlantUML preambles a diagram may ask for with `:config:`. The text of a
 # preamble, not a path to one, which would not survive a sandboxed build

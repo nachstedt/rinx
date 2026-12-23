@@ -1,29 +1,34 @@
 .. _ignored-roles-index:
 
-##############
-Ignored Roles
-##############
+Roles of your own extensions
+============================
 
-A Sphinx project may use roles its own extensions provide, which rinx does not
-implement. Its library lists them as ``ignored_roles`` in the
-``rinx_parser.toml`` its ``parse_config`` names, and each is shown as its text,
-as docutils shows a role it has no meaning for:
+A Sphinx project may use roles that only its extensions know. List them as
+``ignored_roles``, and the page shows their text without a warning:
 
-* Before the text: fixed in :issue:`4321`.
-* After the text: reported in `1234`:issue:.
-* With a domain: as :cite:p:`knuth1984` shows.
+.. rst-example::
 
-A role neither implemented nor ignored keeps the source it was written as,
-and is reported as ``interpreted.unknown-role`` — silenced here:
+   Fixed in :issue:`4321`, as :cite:p:`knuth1984` suggested.
 
-.. noqa: interpreted.unknown-role
+**Bazel setup:** the list is in the :ref:`parser configuration <parser-config>` of
+the library:
 
-:gh:`99`.
+.. literalinclude:: rinx_parser.toml
+   :language: toml
+   :caption: rinx_parser.toml
 
-A role Sphinx defines that rinx does not implement yet is reported as
-``interpreted.unsupported-role`` instead, which the language server shows as
-information in a Sphinx project:
+.. code-block:: python
 
-.. noqa: interpreted.unsupported-role
+   rinx_library(
+       name = "docs",
+       srcs = ["index.rst"],
+       parse_config = "rinx_parser.toml",
+   )
 
-Press :kbd:`Ctrl+C`.
+A role that rinx knows cannot be ignored.
+
+See also
+--------
+
+- :doc:`../unknown_directives`, for roles that are not in the list.
+- :doc:`../../text/roles`, to define a role.
