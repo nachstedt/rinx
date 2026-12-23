@@ -23,6 +23,15 @@ Supported:
   comments.
 - Inline markup: emphasis, strong, inline literals, hyperlinks (named and
   anonymous), backslash escapes, and smart quotes and dashes.
+- Inline internal targets, which make a phrase of a sentence something to link
+  to, by its text within the page and with a titled ``:ref:`` from any page:
+
+  .. code-block:: rst
+
+     The _`cache key` covers every input.
+
+     A changed `cache key`_ runs the action again; see
+     :ref:`what it covers <cache key>`.
 - Bullet, enumerated, definition and option lists, line blocks, block quotes,
   literal blocks and doctest blocks.
 - Grid and simple tables, ``.. table::``, ``.. list-table::`` and

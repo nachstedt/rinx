@@ -639,3 +639,24 @@ fn test_rename_rewrites_exactly_the_names_behind_tabs() {
         texts(&[("notes.rst", &notes.replace("install", "setup"))])
     );
 }
+
+#[test]
+fn test_rename_rewrites_an_inline_target_and_its_uses() {
+    // Given
+    let text = "An _`inline\nspot` here, see `inline spot`_ and :ref:`it <inline spot>`.\n";
+    let (workspace, mut state) = server_over("rename_inline_target", &[], text);
+
+    // When — on the target's own name, then on the second reference to it
+    for (line, character) in [(0, 6), (1, 50)] {
+        let after = renamed(&workspace, &mut state, line, character, "setup");
+
+        // Then
+        assert_eq!(
+            after,
+            texts(&[(
+                "notes.rst",
+                "An _`setup` here, see `setup`_ and :ref:`it <setup>`.\n"
+            )])
+        );
+    }
+}

@@ -149,6 +149,7 @@ fn test_parse_reports_a_start_string_without_an_end_string_per_construct() {
         ("a **b c", "**", DiagnosticCode::StrongUnclosed),
         ("a ``b c", "``", DiagnosticCode::LiteralUnclosed),
         ("a `b c", "`", DiagnosticCode::InterpretedUnclosed),
+        ("a _`b c", "_`", DiagnosticCode::TargetUnclosed),
         ("a |b c", "|", DiagnosticCode::SubstitutionUnclosed),
     ] {
         // When
@@ -360,4 +361,39 @@ fn test_parse_reports_a_start_string_an_end_string_follows_at_once() {
         diagnostics.first(),
         Some(&(DiagnosticCode::StrongUnclosed, 3, 5))
     );
+}
+
+#[test]
+fn test_parse_reads_an_inline_target_only_where_markup_may_start() {
+    // Given — quoted, escaped, glued to a word, and before a blank
+    for (input, shown) in [
+        ("a (_`) b", "a (_`) b"),
+        (r"a \_`b", "a _`b"),
+        ("a_`b", "a_`b"),
+        ("a _` b", "a _` b"),
+    ] {
+        // When
+        let (inlines, diagnostics) = parse_with_diagnostics(input);
+
+        // Then
+        assert_eq!(inlines, vec![text(shown)], "{input}");
+        assert!(diagnostics.is_empty(), "{input}: {diagnostics:?}");
+    }
+}
+
+#[test]
+fn test_parse_reads_no_markup_inside_an_inline_target() {
+    // Given — docutils nests nothing: the backquotes and asterisks are text
+    let (inlines, diagnostics) = parse_with_diagnostics("_``x`` and _`a *b*`");
+
+    // Then
+    let shown: Vec<&str> = inlines
+        .iter()
+        .filter_map(|node| match node {
+            InlineNode::InternalTarget { text, .. } => Some(text.as_str()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(shown, ["`x`", "a *b*"]);
+    assert!(diagnostics.is_empty(), "{diagnostics:?}");
 }

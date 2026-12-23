@@ -846,3 +846,23 @@ fn test_completion_reads_names_in_any_letter_case() {
         "{documents:?}"
     );
 }
+
+#[test]
+fn test_completion_lists_an_inline_target_as_a_label() {
+    // Given
+    let text = "An _`inline spot`.\n\nSee :ref:`x`.\n";
+    let (workspace, mut state) = server_with_notes("completion_inline_target", text);
+
+    // When — right after the role's opening backquote
+    let response = handle_request(
+        &mut state,
+        completion(workspace.uri("guide/notes.rst"), 2, 10),
+    );
+
+    // Then
+    let labels: Vec<String> = shown(&list(&response).expect("a list"))
+        .into_iter()
+        .map(|(label, _)| label)
+        .collect();
+    assert!(labels.contains(&"inline spot".to_string()), "{labels:?}");
+}

@@ -21,7 +21,7 @@ Guide
 Installing
 ----------
 
-See :ref:`install` and :py:func:`shapes.Circle.area`.
+See :ref:`install` and :py:func:`shapes.Circle.area`, and _`this spot`.
 
 .. py:module:: shapes
 
@@ -212,7 +212,7 @@ fn test_each_named_definition_s_site_holds_exactly_its_name() {
     let texts: Vec<&str> = named.iter().map(|(_, text)| text.as_str()).collect();
     assert_eq!(
         texts,
-        ["example", "install", "sizes", "energy"],
+        ["example", "install", "sizes", "this spot", "energy"],
         "{named:?}"
     );
 }

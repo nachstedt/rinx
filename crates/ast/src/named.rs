@@ -25,8 +25,8 @@ impl NameId {
     }
 }
 
-/// A name the author wrote — a label, a directive's `:name:`, an equation's
-/// `:label:`, an entity's `:id:` — with the id under which the parse recorded
+/// A name the author wrote — a label, an inline target, a directive's
+/// `:name:`, an equation's `:label:`, an entity's `:id:` — with the id under which the parse recorded
 /// exactly its characters.
 ///
 /// The characters are the editor's alone: a rename rewrites them and nothing

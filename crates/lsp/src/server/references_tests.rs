@@ -492,3 +492,26 @@ fn test_references_of_a_label_leave_anonymous_references_leading_elsewhere() {
     // Then
     assert_eq!(found, Some(Vec::new()));
 }
+
+#[test]
+fn test_references_of_an_inline_target_are_found_from_its_name() {
+    // Given
+    let text = "An _`inline spot` here.\n\nSee `inline spot`_ and :ref:`it <inline spot>`.\n";
+    let (workspace, mut state) = server_over("references_inline_target", &[], text);
+
+    // When — on the target's name, its definition included
+    let found = references_at(&mut state, workspace.uri("notes.rst"), 0, 8, true);
+
+    // Then
+    let mut found = found.expect("the uses");
+    found.sort_by_key(|location| (location.range.start.line, location.range.start.character));
+    let notes = workspace.uri("notes.rst");
+    assert_eq!(
+        found,
+        vec![
+            Location::new(notes.clone(), on_line(0, 5, 16)),
+            Location::new(notes.clone(), on_line(2, 4, 18)),
+            Location::new(notes, on_line(2, 23, 46)),
+        ]
+    );
+}

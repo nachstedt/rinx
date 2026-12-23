@@ -34,7 +34,9 @@ pub(super) fn index_label_aliases(
         .filter(|target| {
             matches!(
                 target.kind,
-                ExplicitTargetKind::Internal | ExplicitTargetKind::Entity
+                ExplicitTargetKind::Internal
+                    | ExplicitTargetKind::Inline
+                    | ExplicitTargetKind::Entity
             )
         })
         .map(|target| &target.name)

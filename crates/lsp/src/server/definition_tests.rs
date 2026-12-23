@@ -461,3 +461,26 @@ fn test_definition_of_a_missing_or_external_toctree_entry_is_none() {
     assert_eq!(definition_of(&external), None);
     assert_eq!(definition_of(&directive), None);
 }
+
+#[test]
+fn test_definition_of_a_ref_to_an_inline_target_is_its_name() {
+    // Given
+    let files = [("setup.rst", "Setup\n=====\n\nAn _`inline spot` here.\n")];
+    let (workspace, mut state) = server_over(
+        "definition_inline_target",
+        &files,
+        ":ref:`it <inline spot>`\n",
+    );
+
+    // When
+    let found = definition_in_notes(&workspace, &mut state, 8);
+
+    // Then
+    assert_eq!(
+        found,
+        Some(GotoDefinitionResponse::Scalar(Location::new(
+            workspace.uri("setup.rst"),
+            on_line(3, 5, 16)
+        )))
+    );
+}

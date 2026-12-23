@@ -2,8 +2,8 @@
 //! defines more than once.
 //!
 //! docutils keeps every explicit target of a document in one namespace: a
-//! `.. _label:`, a directive's `:name:`, an external or alias target
-//! (`.. _name: destination`) and the text of an embedded
+//! `.. _label:`, an inline `` _`text` ``, a directive's `:name:`, an external
+//! or alias target (`.. _name: destination`) and the text of an embedded
 //! `` `text <destination>`_ ``. Sphinx adds an entity's id, which `:ref:`
 //! reaches as it reaches a label. Several phases ask about that namespace —
 //! the parser reports a name written twice, the analyzer indexes the
@@ -46,6 +46,8 @@ pub enum ExplicitTargetKind<'a> {
     /// A place in the document — a `.. _label:` labelling what follows, or
     /// the directive a `:name:` is written on.
     Internal,
+    /// The text of an `` _`text` ``, which is the place it names.
+    Inline,
     /// An entity, whose id is a `:ref:` target too.
     Entity,
     /// Where the target written directly below leads: a `.. _label:` above a
@@ -74,7 +76,9 @@ impl<'a> ExplicitTarget<'a> {
         match self.kind {
             ExplicitTargetKind::Chained(destination)
             | ExplicitTargetKind::Destination(destination) => Some(destination),
-            ExplicitTargetKind::Internal | ExplicitTargetKind::Entity => None,
+            ExplicitTargetKind::Internal
+            | ExplicitTargetKind::Inline
+            | ExplicitTargetKind::Entity => None,
         }
     }
 
@@ -102,8 +106,8 @@ impl<'a> ExplicitTarget<'a> {
 }
 
 /// Every explicit target written in `nodes`, a whole document's, nested ones
-/// included: those of each block in document order, then the embedded
-/// references of its inline content.
+/// included: those of each block in document order, then the inline targets
+/// and embedded references of its inline content.
 #[must_use]
 pub fn explicit_targets(nodes: &[Node]) -> Vec<ExplicitTarget<'_>> {
     explicit_targets_among(nodes, &ChainedTargets::of(nodes))
@@ -120,7 +124,7 @@ pub(crate) fn explicit_targets_among<'a>(
         block_targets(node, chained, &mut targets);
         for_each_child(node, &mut |child| {
             if let Child::Inline(inlines) = child {
-                embedded_targets(inlines, &mut targets);
+                inline_targets(inlines, &mut targets);
             }
         });
     });
@@ -285,22 +289,26 @@ fn internal(name: &Named<TargetName>, site: TargetSite) -> ExplicitTarget<'_> {
     }
 }
 
-/// The target each embedded `` `text <destination>`_ `` in `inlines` makes
-/// of its text, as docutils does.
-fn embedded_targets<'a>(inlines: &'a [InlineNode], targets: &mut Vec<ExplicitTarget<'a>>) {
+/// The targets `inlines` define: each `` _`text` ``, and the text of each
+/// embedded `` `text <destination>`_ ``, which docutils makes a target too.
+fn inline_targets<'a>(inlines: &'a [InlineNode], targets: &mut Vec<ExplicitTarget<'a>>) {
     for inline in inlines {
-        if let InlineNode::Hyperlink {
-            text,
-            target: HyperlinkTarget::Embedded(destination),
-            span,
-        } = inline
-        {
-            targets.push(ExplicitTarget {
+        match inline {
+            InlineNode::InternalTarget { name, .. } => targets.push(ExplicitTarget {
+                kind: ExplicitTargetKind::Inline,
+                ..internal(name, TargetSite::Span(None))
+            }),
+            InlineNode::Hyperlink {
+                text,
+                target: HyperlinkTarget::Embedded(destination),
+                span,
+            } => targets.push(ExplicitTarget {
                 name: TargetName::new(text),
                 kind: ExplicitTargetKind::Destination(destination),
                 written: None,
                 site: TargetSite::Span(*span),
-            });
+            }),
+            _ => {}
         }
     }
 }
@@ -584,5 +592,39 @@ mod tests {
 
         // When / Then
         assert_eq!(target.definition_span(Some(&source_map)), Some(at(3, 1)));
+    }
+
+    #[test]
+    fn test_explicit_targets_places_an_inline_target_at_its_name() {
+        // Given
+        let mut source_map = SourceMap::default();
+        let written = at(3, 6);
+        let id = source_map.record_name(written);
+        let nodes = vec![Node::paragraph(vec![InlineNode::InternalTarget {
+            text: "Spot".to_string(),
+            name: Named::new(TargetName::new("spot"), Some(id)),
+        }])];
+
+        // When
+        let targets = explicit_targets(&nodes);
+
+        // Then
+        assert_eq!(targets.len(), 1);
+        assert_eq!(targets[0].name.as_str(), "spot");
+        assert_eq!(targets[0].kind, ExplicitTargetKind::Inline);
+        assert_eq!(targets[0].destination(), None);
+        assert_eq!(targets[0].definition_span(Some(&source_map)), Some(written));
+    }
+
+    #[test]
+    fn test_duplicate_explicit_targets_finds_a_label_and_an_inline_target() {
+        // Given
+        let inline = Node::paragraph(vec![InlineNode::InternalTarget {
+            text: "Intro".to_string(),
+            name: TargetName::new("intro").into(),
+        }]);
+
+        // When / Then
+        assert_eq!(duplicated(&[label("intro"), inline]), ["intro"]);
     }
 }

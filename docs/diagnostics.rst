@@ -1116,14 +1116,21 @@ docutils' "malformed hyperlink target". The line stays on the page as a
 paragraph. A name holding such a colon or underscore is written escaped
 (``.. _a\: b: url``) or in backquotes (``.. _`a: b`: url``).
 
+target.unclosed
+~~~~~~~~~~~~~~~
+
+A ``_``` opening an inline internal target that no backquote closes, as in
+``_`foo``; shown as written, and the text after it is read as if it started
+there.
+
 target.duplicate-name
 ~~~~~~~~~~~~~~~~~~~~~
 
 A label, ``:name:`` or other ``:ref:`` target another document defines too, or
-an explicit target name — a label, ``:name:``, external target or embedded
-```text <url>`_`` — its own document gives two meanings. Neither is a target
-until one is renamed: whichever won would depend on the order the definitions
-were read in. Repeating one URL under one name is fine.
+an explicit target name — a label, inline target, ``:name:``, external target
+or embedded ```text <url>`_`` — its own document gives two meanings. Neither is
+a target until one is renamed: whichever won would depend on the order the
+definitions were read in. Repeating one URL under one name is fine.
 
 glossary
 --------
@@ -1375,11 +1382,13 @@ substitution.malformed
 
 A ``.. |name|`` line that is no well-formed substitution definition: no ``|``
 directly after the name and before a blank ends it (``.. |name``), no directive
-follows it (``.. |name| text``), or its ``replace`` holds no text or a second
-paragraph. docutils' "malformed substitution definition" and "Substitution
-definition empty or invalid". The source stays on the page or, when only a
-blank is out of place (``.. |name|replace:: text``) or a paragraph too many,
-the name is defined all the same.
+follows it (``.. |name| text``), or its ``replace`` holds no text, a second
+paragraph or a target (``_`text```), which each use of the substitution would
+define again. docutils' "malformed substitution definition", "Substitution
+definition empty or invalid" and "Targets … are not supported in a substitution
+definition". The source stays on the page or, when only a blank is out of place
+(``.. |name|replace:: text``), a paragraph too many or a target its text, the
+name is defined all the same.
 
 substitution.duplicate-definition
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

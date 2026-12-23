@@ -1,6 +1,7 @@
-//! Emphasis / strong / inline-literal / substitution recognition: finding
-//! where a `*`, `**`, ``` `` ``` or `|` span may validly open and close, per
-//! docutils' start-string and end-string context rules. Interpreted text
+//! Emphasis / strong / inline-literal / inline-target / substitution
+//! recognition: finding where a `*`, `**`, ``` `` ```, `` _` `` or `|` span
+//! may validly open and close, per docutils' start-string and end-string
+//! context rules. Interpreted text
 //! opens here under the same rules too, but what may follow its closing
 //! backquote is [`super::interpreted`]'s to read.
 //!
@@ -9,9 +10,9 @@
 //! either being skipped for a later one that does close. The scan then
 //! resumes right after it.
 
-use rinx_ast::{InlineNode, RoleRefusal, StartString};
+use rinx_ast::{InlineNode, Named, RoleRefusal, StartString, TargetName};
 
-use super::escapes::is_escaped_at;
+use super::escapes::{is_escaped_at, unescape};
 use super::interpreted::{
     Trailer, find_interpreted_closes, follows_prefix_role, refused, try_match_interpreted,
 };
@@ -144,6 +145,7 @@ fn start_string_at(rest: &str) -> Option<(StartString, usize)> {
     [
         ("``", StartString::Literal),
         ("`", StartString::Interpreted),
+        ("_`", StartString::InternalTarget),
         ("**", StartString::Strong),
         ("*", StartString::Emphasis),
         ("|", StartString::Substitution),
@@ -167,6 +169,9 @@ pub(super) struct Closes {
     literal: Vec<usize>,
     strong: Vec<usize>,
     emphasis: Vec<usize>,
+    /// A backquote with nothing after it but the end-string context, unlike
+    /// [`Self::interpreted`]'s.
+    target: Vec<usize>,
     /// A `|`, `|_` and `|__`: a substitution reference, and one that is
     /// also a hyperlink reference.
     substitution: [Vec<usize>; 3],
@@ -179,6 +184,7 @@ impl Closes {
             literal: find_valid_close_positions(text, "``", true),
             strong: find_valid_close_positions(text, "**", false),
             emphasis: find_valid_close_positions(text, "*", false),
+            target: find_valid_close_positions(text, "`", false),
             substitution: ["|", "|_", "|__"]
                 .map(|marker| find_valid_close_positions(text, marker, false)),
             interpreted: find_interpreted_closes(text),
@@ -236,11 +242,13 @@ pub(super) fn inline_markup_at(
     }
     let found = match start_string {
         StartString::Literal => try_match_inline(text, from, i, 2, &closes.literal)
-            .map(|(end, content)| (end, InlineMarkup::Node(InlineNode::Literal(content)))),
+            .map(|(close, content)| (close + 2, InlineMarkup::Node(InlineNode::Literal(content)))),
         StartString::Strong => try_match_inline(text, from, i, 2, &closes.strong)
-            .map(|(end, content)| (end, InlineMarkup::Node(InlineNode::Strong(content)))),
+            .map(|(close, content)| (close + 2, InlineMarkup::Node(InlineNode::Strong(content)))),
         StartString::Emphasis => try_match_inline(text, from, i, 1, &closes.emphasis)
-            .map(|(end, content)| (end, InlineMarkup::Node(InlineNode::Emphasis(content)))),
+            .map(|(close, content)| (close + 1, InlineMarkup::Node(InlineNode::Emphasis(content)))),
+        StartString::InternalTarget => try_match_inline(text, from, i, 2, &closes.target)
+            .map(|(close, content)| (close + 1, InlineMarkup::Node(internal_target(content)))),
         StartString::Substitution => match_substitution(text, from, i, &closes.substitution),
         StartString::Interpreted => match try_match_interpreted(text, from, i, &closes.interpreted)
         {
@@ -256,6 +264,18 @@ pub(super) fn inline_markup_at(
         (i + marker_len, InlineMarkup::Node(node))
     });
     Some((i, end, markup))
+}
+
+/// The inline internal target with `text` between its backquotes, still
+/// escaped as the scan holds it, its name's characters not recorded yet.
+///
+/// Its name is read before smart typography, which docutils applies long
+/// after it named the target.
+fn internal_target(text: String) -> InlineNode {
+    InlineNode::InternalTarget {
+        name: Named::unplaced(TargetName::new(&unescape(&text))),
+        text,
+    }
 }
 
 /// The substitution reference opening with the `|` at `start_pos`, as its
@@ -306,7 +326,10 @@ fn closes_interpreted_text(
         .is_some_and(|(close, _, _)| *close >= search_pos)
 }
 
-pub(super) fn try_match_inline(
+/// The construct the `marker_len`-byte start-string at `start_pos` opens, as
+/// where its end-string — the first of `close_positions` that can close it —
+/// starts and the content between the two; `None` when nothing closes it.
+fn try_match_inline(
     text: &str,
     from: usize,
     start_pos: usize,
@@ -324,7 +347,7 @@ pub(super) fn try_match_inline(
     }
     let content = text[start_pos + marker_len..abs_end_pos].to_string();
 
-    Some((abs_end_pos + marker_len, content))
+    Some((abs_end_pos, content))
 }
 
 /// Where the search for a closing marker starts, when the `marker_len`-byte
@@ -419,7 +442,7 @@ mod tests {
         // When
         let res = try_match_inline(input, 0, 0, 1, &close_positions);
         // Then
-        assert_eq!(res, Some((4, "π".to_string())));
+        assert_eq!(res, Some((3, "π".to_string())));
     }
     #[test]
     fn test_try_match_inline_rejects_space_after_open_marker() {
@@ -534,7 +557,12 @@ mod tests {
         assert_eq!(start_string_at("**x"), Some((StartString::Strong, 2)));
         assert_eq!(start_string_at("*x"), Some((StartString::Emphasis, 1)));
         assert_eq!(start_string_at("|x"), Some((StartString::Substitution, 1)));
+        assert_eq!(
+            start_string_at("_`x"),
+            Some((StartString::InternalTarget, 2))
+        );
         assert_eq!(start_string_at("x*"), None);
+        assert_eq!(start_string_at("_x"), None);
     }
 
     #[test]
@@ -703,5 +731,36 @@ mod tests {
     fn test_read_start_string_never_quotes_one_where_the_scan_resumed() {
         // Given / When / Then
         assert_eq!(read_start_string("(*)", 1, 1, 1), Some(StartContext::Opens));
+    }
+
+    #[test]
+    fn test_internal_target_is_named_by_its_unescaped_text() {
+        // When
+        let node = internal_target(escaped(r"A \*Spot"));
+
+        // Then — the text keeps its escape marker for the scan to strip
+        assert_eq!(
+            node,
+            InlineNode::InternalTarget {
+                text: escaped(r"A \*Spot"),
+                name: Named::unplaced(TargetName::new("a *spot")),
+            }
+        );
+    }
+
+    #[test]
+    fn test_find_inline_markup_ends_an_inline_target_at_its_backquote() {
+        // Given — a backquote before the suffix of a reference closes none
+        for (text, found_end) in [("a _`b c` d", 8), ("a _`b`_ c` d", 10)] {
+            // When
+            let found = find_inline_markup(text, 0, &Closes::find(text));
+
+            // Then
+            let Some((start, end, InlineMarkup::Node(InlineNode::InternalTarget { .. }))) = found
+            else {
+                panic!("{text}: {found:?}");
+            };
+            assert_eq!((start, end), (2, found_end), "{text}");
+        }
     }
 }

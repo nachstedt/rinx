@@ -146,6 +146,7 @@ const fn unclosed_start_string_code(start_string: StartString) -> DiagnosticCode
         StartString::Strong => DiagnosticCode::StrongUnclosed,
         StartString::Literal => DiagnosticCode::LiteralUnclosed,
         StartString::Interpreted => DiagnosticCode::InterpretedUnclosed,
+        StartString::InternalTarget => DiagnosticCode::TargetUnclosed,
         StartString::Substitution => DiagnosticCode::SubstitutionUnclosed,
     }
 }
@@ -158,6 +159,7 @@ fn unclosed_start_string_message(start_string: StartString) -> String {
         StartString::Strong => "strong emphasis",
         StartString::Literal => "literal",
         StartString::Interpreted => "interpreted text or phrase reference",
+        StartString::InternalTarget => "target",
         StartString::Substitution => "substitution reference",
     };
     format!("inline {construct} start-string without end-string")
@@ -655,6 +657,7 @@ mod tests {
                 StartString::Interpreted,
                 DiagnosticCode::InterpretedUnclosed,
             ),
+            (StartString::InternalTarget, DiagnosticCode::TargetUnclosed),
             (
                 StartString::Substitution,
                 DiagnosticCode::SubstitutionUnclosed,

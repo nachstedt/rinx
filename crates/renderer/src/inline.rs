@@ -24,6 +24,7 @@
 //! [`docutils_rfc_reference`], docutils' plainer `:pep-reference:` and
 //! `:rfc-reference:`. [`index_reference`] is no reference at all: `:index:`
 //! writes the anchor its general-index entries link to and shows its text.
+//! [`internal_target`] is where references lead: `` _`text` ``.
 //! [`script`] is plain markup with a module of its own only because it
 //! serves six spellings: `:sub:`/`:subscript:`, `:sup:`/`:superscript:` and
 //! the roles derived from them with `.. role::`.
@@ -47,6 +48,7 @@ pub(crate) mod entity_reference;
 mod external_link;
 mod hyperlink;
 mod index_reference;
+mod internal_target;
 mod math;
 mod number_reference;
 mod option_reference;

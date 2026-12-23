@@ -12,8 +12,8 @@
 //! parsing finishes, since a `|name|` may be written before its definition.
 
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, SubstitutionDefinition, SubstitutionKind, TokenKind,
-    TokenModifier, TokenModifiers,
+    Diagnostic, DiagnosticCode, Directive, InlineNode, SubstitutionDefinition, SubstitutionKind,
+    TokenKind, TokenModifier, TokenModifiers,
 };
 
 use crate::blocks::span_in_block;
@@ -243,8 +243,8 @@ const REPLACE_SPEC: DirectiveSpec = DirectiveSpec {
 /// `.. csv-table::`'s generated cells make, and for the same reason: there is
 /// no single source line this text belongs to.
 ///
-/// docutils refuses a second paragraph with the whole definition; it is
-/// reported here, and its text kept.
+/// docutils refuses a second paragraph and a target with the whole
+/// definition; they are reported here, and their text kept.
 fn parse_replace_kind(
     invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
@@ -264,8 +264,28 @@ fn parse_replace_kind(
         ));
     }
     let ctx = &invocation.ctx;
-    let inlines = parse_inline_text_mapped(&text, ctx.default_domain, &SourceMap::none(), ctx);
+    let mut inlines = parse_inline_text_mapped(&text, ctx.default_domain, &SourceMap::none(), ctx);
+    if flatten_internal_targets(&mut inlines) {
+        diagnostics.push(Diagnostic::at(
+            DiagnosticCode::SubstitutionMalformed,
+            "replace: a target cannot be defined in a substitution".to_string(),
+            invocation.span,
+        ));
+    }
     Ok(SubstitutionKind::Replace(inlines))
+}
+
+/// Replaces each inline target among `inlines` with its text, returning
+/// whether there was one: every use of the substitution would define it again.
+fn flatten_internal_targets(inlines: &mut [InlineNode]) -> bool {
+    let mut found = false;
+    for inline in inlines {
+        if let InlineNode::InternalTarget { text, .. } = inline {
+            *inline = InlineNode::Text(std::mem::take(text));
+            found = true;
+        }
+    }
+    found
 }
 
 /// The lines that are not blank, trimmed and joined by spaces.
@@ -324,7 +344,7 @@ mod tests {
     use super::super::test_support::{codes, dispatch, parsed};
     use super::*;
     use crate::directives::spec::{OptionSupport, OptionValue, substitution_directive_spec};
-    use rinx_ast::{AssetUri, Domain, ImageAlign, InlineNode};
+    use rinx_ast::{AssetUri, Domain, ImageAlign};
 
     #[test]
     fn test_try_parse_substitution_definition_keeps_an_unmodelled_directive_unknown() {
@@ -672,5 +692,31 @@ mod tests {
             crate::diagnostics::lines_reported(input, DiagnosticCode::DirectiveMissingArgument),
             [3]
         );
+    }
+
+    #[test]
+    fn test_flatten_internal_targets_keeps_the_text_of_each() {
+        // Given
+        let mut inlines = vec![
+            InlineNode::Emphasis("a".to_string()),
+            InlineNode::InternalTarget {
+                text: "Spot".to_string(),
+                name: rinx_ast::TargetName::new("spot").into(),
+            },
+        ];
+
+        // When
+        let found = flatten_internal_targets(&mut inlines);
+
+        // Then
+        assert!(found);
+        assert_eq!(
+            inlines,
+            [
+                InlineNode::Emphasis("a".to_string()),
+                InlineNode::Text("Spot".to_string())
+            ]
+        );
+        assert!(!flatten_internal_targets(&mut inlines));
     }
 }

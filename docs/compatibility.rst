@@ -125,6 +125,10 @@ Inline markup
          equation's, an entity's or an index entry's gets a number after
          it, wherever it is written. Sphinx numbers a term written later
          instead.
+   * - Inline internal targets (``_`text```)
+     - ✅ ℹ️
+     - - ``:ref:`` and ``:any:`` without a title show the target's name; Sphinx
+         warns, as an inline target has no title.
    * - Smart typography (``---``, ``--``, ``...``)
      - ✅
      -
@@ -1084,6 +1088,9 @@ Document structure
        - A definition with only a blank out of place (``.. |a|replace:: x``) or
          with several paragraphs is reported as ``substitution.malformed``, as
          in docutils, but still defines the name.
+       - An inline target in a ``replace`` definition is reported as
+         ``substitution.malformed`` and shown as its text; docutils refuses
+         the whole definition.
        - A ``unicode`` code naming no character and an image's horizontal
          ``:align:`` are reported, as in docutils, but the name is still
          defined.

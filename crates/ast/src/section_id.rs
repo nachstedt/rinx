@@ -224,6 +224,18 @@ impl AnchorIdAllocator {
         })
     }
 
+    /// The id for the next inline target `` _`name` ``: `name` as docutils'
+    /// `make_id` spells it, or `target-1`, `target-2`, … when that leaves
+    /// nothing of it.
+    pub(crate) fn allocate_inline_target(&mut self, name: &str) -> String {
+        let slug = section_slug(name);
+        if slug.is_empty() {
+            self.allocate_numbered("target")
+        } else {
+            self.allocate(&slug)
+        }
+    }
+
     /// `id` itself while no other anchor carries it, else `id` plus `-1`,
     /// `-2`, …, whichever is free first.
     pub fn allocate(&mut self, id: &str) -> String {
@@ -519,5 +531,23 @@ mod tests {
 
         // Then
         assert_eq!(restored.as_str(), "overview-1");
+    }
+
+    #[test]
+    fn test_allocate_inline_target_spells_a_name_as_an_id() {
+        // Given
+        let mut allocator = AnchorIdAllocator::new();
+
+        // When / Then — a name with nothing an id may hold is numbered
+        assert_eq!(
+            allocator.allocate_inline_target("inline spot"),
+            "inline-spot"
+        );
+        assert_eq!(
+            allocator.allocate_inline_target("inline-spot"),
+            "inline-spot-1"
+        );
+        assert_eq!(allocator.allocate_inline_target("\u{6587}"), "target-1");
+        assert_eq!(allocator.allocate_inline_target("\u{5b57}"), "target-2");
     }
 }
