@@ -84,6 +84,12 @@ incompatible ways.
 - A label written directly before a section of the same name, such as
   `.. _Sec:` before `Sec`, no longer writes the section's HTML `id` a second
   time: the heading carries it, as in docutils.
+- No two elements of a page share an HTML `id` when a section's title and a
+  label, a `:name:`, a glossary term, an equation, an entity or an index entry
+  would give the same one. As in docutils, the section or label written first
+  keeps the plain id and the other gets a number after it (`setup-1`);
+  `:ref:`, navigation and `objects.inv` link to each one's own. The entries of
+  several `.. contents::` on one page are numbered through.
 - A paragraph ending in a `::` after a space or on a line of its own drops the
   whole `::`, as in docutils, instead of keeping a `:`.
 - A paragraph ending in an escaped `\::` keeps both colons and introduces no

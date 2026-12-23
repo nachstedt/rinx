@@ -563,7 +563,7 @@ mod tests {
         index.targets.insert(name.clone(), "reqs.rst".to_string());
         index
             .target_anchors
-            .insert(name.clone(), rinx_index::entity_anchor("REQ_001"));
+            .insert(name.clone(), rinx_ast::entity_anchor("REQ_001"));
         index.target_titles.insert(name, "Fast builds".to_string());
         index
     }
@@ -572,7 +572,7 @@ mod tests {
         in_document(
             "Fast builds",
             "reqs.rst",
-            Some(&rinx_index::entity_anchor("REQ_001")),
+            Some(&rinx_ast::entity_anchor("REQ_001")),
         )
         .naming_entity(EntityId::new("REQ_001").unwrap())
     }

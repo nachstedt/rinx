@@ -23,9 +23,9 @@ use super::reference::{
     write_special_page_link,
 };
 use super::term_reference::{term_href, term_reference_target};
-use crate::blocks::equation_anchor_id;
 use crate::resolution::{AnyHit, AnyResolution, AnyResolver, unresolved_kind};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
+use rinx_ast::equation_anchor_id;
 
 /// An `:any:` as the author wrote it.
 #[derive(Debug, Clone, Copy)]

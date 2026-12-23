@@ -12,13 +12,13 @@
 //! section inside a directive body, so a heading nested in one is ordinary
 //! content — it is neither given an id nor listed in an outline.
 
-use rinx_ast::{Node, SectionId, allocate_section_ids, inline_plain_text};
+use rinx_ast::{DocumentAnchors, Node, SectionId, inline_plain_text};
 use rinx_index::{DocumentOutline, OutlineSection};
 
 /// Builds the outline of `nodes`, a document's top-level node list.
 ///
-/// Section ids come from [`allocate_section_ids`] — the same call the renderer
-/// makes when it emits the `id` attributes — so an outline entry and the
+/// Section ids come from `anchors`, the document's [`DocumentAnchors`] — which
+/// the renderer reads too when it emits the `id` attributes — so an outline entry and the
 /// anchor it points at can never disagree, even when two headings share a
 /// title.
 ///
@@ -33,8 +33,11 @@ use rinx_index::{DocumentOutline, OutlineSection};
 /// document *title* rather than a section — a toctree already shows it as the
 /// document's own entry — so its children are returned in its place.
 #[must_use]
-pub(super) fn build_document_outline(nodes: &[Node]) -> DocumentAnalysis {
-    let ids = allocate_section_ids(nodes);
+pub(super) fn build_document_outline(
+    nodes: &[Node],
+    anchors: &DocumentAnchors,
+) -> DocumentAnalysis {
+    let ids = anchors.sections();
 
     // Each entry is one open ancestor: the heading's level plus the section
     // being accumulated for it. A heading closes every open ancestor at its
@@ -85,7 +88,7 @@ pub(super) fn build_document_outline(nodes: &[Node]) -> DocumentAnalysis {
     let sections = unwrap_single_title(roots);
     // A toctree written under the lone title heading is written under the
     // *document*, since that heading is not itself a section here.
-    let title_id = lone_title_id(&sections, &ids, nodes);
+    let title_id = lone_title_id(&sections, ids, nodes);
     if let Some(title_id) = title_id {
         for placement in &mut toctree_sections {
             if placement.as_ref() == Some(&title_id) {
@@ -206,7 +209,7 @@ mod tests {
         let nodes = vec![heading(1, "Guide"), toctree_node(), heading(2, "Install")];
 
         // When
-        let analysis = build_document_outline(&nodes);
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
         assert_eq!(analysis.toctree_sections, vec![None]);
@@ -219,7 +222,7 @@ mod tests {
         let nodes = vec![heading(1, "Guide"), heading(2, "Advanced"), toctree_node()];
 
         // When
-        let analysis = build_document_outline(&nodes);
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
         assert_eq!(
@@ -239,7 +242,7 @@ mod tests {
         ];
 
         // When
-        let analysis = build_document_outline(&nodes);
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
         assert_eq!(
@@ -255,7 +258,7 @@ mod tests {
         let nodes = vec![heading(1, "Guide"), toctree_node()];
 
         // When
-        let analysis = build_document_outline(&nodes);
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
         assert_eq!(analysis.toctree_sections, vec![None]);
@@ -272,7 +275,7 @@ mod tests {
         ];
 
         // When
-        let analysis = build_document_outline(&nodes);
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
         assert_eq!(
@@ -287,7 +290,7 @@ mod tests {
         let nodes = vec![paragraph("Just prose.")];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then
         assert!(outline.is_empty());
@@ -303,7 +306,7 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then — the level-1 title is unwrapped, leaving Install as the root.
         assert_eq!(shape(&outline.sections), "Install(From Source)");
@@ -319,7 +322,7 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then
         assert_eq!(shape(&outline.sections), "Install,Configure");
@@ -336,7 +339,7 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then — Configure is a sibling of Install, not a child of From Source.
         assert_eq!(shape(&outline.sections), "Install(From Source),Configure");
@@ -352,7 +355,7 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then — no empty level-3 section is invented.
         assert_eq!(shape(&outline.sections), "Install(Deep)");
@@ -364,7 +367,7 @@ mod tests {
         let nodes = vec![heading(1, "Part One"), heading(1, "Part Two")];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then
         assert_eq!(shape(&outline.sections), "Part One,Part Two");
@@ -376,7 +379,7 @@ mod tests {
         let nodes = vec![heading(1, "Guide"), heading(2, "Install")];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then — the title is not repeated as a section of itself.
         assert_eq!(shape(&outline.sections), "Install");
@@ -388,7 +391,7 @@ mod tests {
         let nodes = vec![heading(1, "Guide"), paragraph("Prose.")];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then
         assert!(outline.is_empty());
@@ -405,11 +408,12 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
-        // Then — the ids match what `allocate_section_ids` (and so the
+        // Then — the ids match what `DocumentAnchors` (and so the
         // renderer's `id` attributes) produced.
-        let expected = allocate_section_ids(&nodes);
+        let anchors = DocumentAnchors::of(&nodes);
+        let expected = anchors.sections();
         assert_eq!(outline.sections[0].id, expected[&1]);
         assert_eq!(outline.sections[1].id, expected[&2]);
         assert_ne!(outline.sections[0].id, outline.sections[1].id);
@@ -432,7 +436,7 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then
         assert_eq!(outline.sections[0].title, "The fast path");
@@ -454,7 +458,7 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then
         assert_eq!(outline.sections[0].title, "Reading Dune");
@@ -481,7 +485,7 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then
         assert_eq!(outline.sections[0].title, "CO2 levels");
@@ -500,7 +504,7 @@ mod tests {
         ];
 
         // When
-        let outline = build_document_outline(&nodes).outline;
+        let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
 
         // Then
         assert_eq!(shape(&outline.sections), "Install");

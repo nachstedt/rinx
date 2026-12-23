@@ -206,8 +206,8 @@ pub(super) fn render_image_directive(
         .into_iter()
         .collect();
 
-    if let Some(name) = ctx.claim_target_id(options.name.as_ref().map(rinx_ast::Named::value)) {
-        let id_attr = html_escape::encode_double_quoted_attribute(name.as_str());
+    if let Some(id) = ctx.claim_target_id(options.name.as_ref().map(rinx_ast::Named::value)) {
+        let id_attr = html_escape::encode_double_quoted_attribute(id);
         let _ = write!(html, "<span id=\"{id_attr}\"></span>");
     }
     render_linked_image(html, options, &align_class, ctx);

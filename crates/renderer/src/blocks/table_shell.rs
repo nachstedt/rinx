@@ -6,15 +6,15 @@
 //! such options.
 
 use crate::numbering::write_caption_number;
-use rinx_ast::{TableAlign, TableWidths, TargetName};
+use rinx_ast::{TableAlign, TableWidths};
 use std::fmt::Write as _;
 
-/// Emits a `:name:` anchor exactly like an explicit hyperlink target
+/// Emits the anchor `id` of a `:name:` exactly like an explicit hyperlink target
 /// (`Node::Target` with no `uri`, see `render_nodes`) — reusing that same
 /// mechanism rather than inventing a new target-location concept.
-pub(super) fn render_table_name_anchor(html: &mut String, name: Option<&TargetName>) {
-    if let Some(target_name) = name {
-        let escaped = html_escape::encode_text(target_name.as_str());
+pub(super) fn render_table_name_anchor(html: &mut String, id: Option<&str>) {
+    if let Some(id) = id {
+        let escaped = html_escape::encode_double_quoted_attribute(id);
         let _ = writeln!(html, "<a id=\"{escaped}\"></a>");
     }
 }
@@ -88,10 +88,9 @@ mod tests {
     fn test_render_table_name_anchor_emits_an_id_anchor() {
         // Given
         let mut html = String::new();
-        let name = TargetName::new("fruit-table");
 
         // When
-        render_table_name_anchor(&mut html, Some(&name));
+        render_table_name_anchor(&mut html, Some("fruit-table"));
 
         // Then
         assert_eq!(html, "<a id=\"fruit-table\"></a>\n");

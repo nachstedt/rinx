@@ -99,7 +99,7 @@ pub(super) fn entity_target(
         ReferenceTarget::in_document(
             record.display_text(&id),
             &record.doc_path,
-            Some(crate::blocks::entity_anchor(target)),
+            Some(rinx_ast::entity_anchor(target)),
         )
         .defined_as(rinx_index::DefinitionKey::Entity(id.clone()))
         .naming_entity(id),
@@ -126,7 +126,7 @@ pub(crate) fn entity_href(record: &EntityRecord, doc_path: &str, target: &str) -
     format!(
         "{}#{}",
         relative_path.display(),
-        crate::blocks::entity_anchor(target)
+        rinx_ast::entity_anchor(target)
     )
 }
 

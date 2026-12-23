@@ -106,7 +106,7 @@ mod tests {
         let targets = DocumentHyperlinkTargets::collect(
             &doc,
             &rinx_index::ProjectIndex::default(),
-            &std::collections::BTreeMap::new(),
+            &rinx_ast::DocumentAnchors::default(),
         );
         let mut html = String::new();
         let mut broken_links = Vec::new();

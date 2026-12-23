@@ -14,7 +14,7 @@
 use std::collections::BTreeMap;
 
 use rinx_ast::{
-    Directive, Document, Node, SectionId, TargetName, allocate_section_ids, enumerable_elements,
+    Directive, Document, DocumentAnchors, Node, SectionId, TargetName, enumerable_elements,
     preceding_labels,
 };
 use rinx_index::{NumberingStep, NumrefSubject, NumrefTarget};
@@ -27,8 +27,8 @@ pub(super) struct DocumentNumbering {
 }
 
 /// Records `doc`'s numbering steps and the labels a `:numref:` may name.
-pub(super) fn collect_numbering(doc: &Document) -> DocumentNumbering {
-    let sections = enclosing_sections(&doc.nodes);
+pub(super) fn collect_numbering(doc: &Document, anchors: &DocumentAnchors) -> DocumentNumbering {
+    let sections = enclosing_sections(&doc.nodes, anchors);
     let elements = enumerable_elements(&doc.nodes);
     let mut targets = BTreeMap::new();
 
@@ -46,8 +46,8 @@ pub(super) fn collect_numbering(doc: &Document) -> DocumentNumbering {
             );
         }
     }
-    for (index, id) in allocate_section_ids(&doc.nodes) {
-        for label in preceding_labels(&doc.nodes, index) {
+    for (index, id) in anchors.sections() {
+        for label in preceding_labels(&doc.nodes, *index) {
             targets.insert(
                 label.clone(),
                 NumrefTarget {
@@ -91,8 +91,8 @@ pub(super) fn collect_numbering(doc: &Document) -> DocumentNumbering {
 /// Nesting follows heading levels exactly as the outline's does: a heading
 /// closes every open section at its own level or deeper. A heading is inside
 /// its own section — it opens it.
-fn enclosing_sections(nodes: &[Node]) -> Vec<Vec<SectionId>> {
-    let ids = allocate_section_ids(nodes);
+fn enclosing_sections(nodes: &[Node], anchors: &DocumentAnchors) -> Vec<Vec<SectionId>> {
+    let ids = anchors.sections();
     let mut open: Vec<(u8, SectionId)> = Vec::new();
     nodes
         .iter()
@@ -161,7 +161,7 @@ mod tests {
         );
 
         // When
-        let numbering = collect_numbering(&doc);
+        let numbering = collect_numbering(&doc, &DocumentAnchors::of(&doc.nodes));
 
         // Then
         let root = vec![id("Root")];
@@ -199,7 +199,7 @@ mod tests {
         );
 
         // When
-        let numbering = collect_numbering(&doc);
+        let numbering = collect_numbering(&doc, &DocumentAnchors::of(&doc.nodes));
 
         // Then
         assert_eq!(
@@ -226,7 +226,7 @@ mod tests {
         );
 
         // When
-        let numbering = collect_numbering(&doc);
+        let numbering = collect_numbering(&doc, &DocumentAnchors::of(&doc.nodes));
 
         // Then
         assert_eq!(
@@ -257,7 +257,7 @@ mod tests {
         ];
 
         // When
-        let sections = enclosing_sections(&nodes);
+        let sections = enclosing_sections(&nodes, &DocumentAnchors::of(&nodes));
 
         // Then
         assert_eq!(sections[2], vec![id("A"), id("B")]);

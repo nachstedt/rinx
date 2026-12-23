@@ -12,7 +12,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{ImageAlign, LengthOrPercentage, TargetName};
+use rinx_ast::{ImageAlign, LengthOrPercentage};
 
 /// Everything about a chart's placement, borrowed from its node.
 pub(super) struct ChartFigure<'a> {
@@ -23,7 +23,7 @@ pub(super) struct ChartFigure<'a> {
     pub caption: Option<&'a str>,
     pub align: Option<ImageAlign>,
     pub classes: &'a [String],
-    pub name: Option<&'a TargetName>,
+    pub id: Option<&'a str>,
     /// `:width:` with `:scale:` already applied.
     pub width: Option<LengthOrPercentage>,
 }
@@ -34,8 +34,8 @@ pub(super) fn write_chart_figure(html: &mut String, figure: &ChartFigure<'_>, sv
     let classes = wrapper_classes(figure);
     let classes = html_escape::encode_double_quoted_attribute(&classes);
     let _ = write!(html, "<div class=\"{classes}\"");
-    if let Some(name) = figure.name {
-        let id_attr = html_escape::encode_double_quoted_attribute(name.as_str());
+    if let Some(id) = figure.id {
+        let id_attr = html_escape::encode_double_quoted_attribute(id);
         let _ = write!(html, " id=\"{id_attr}\"");
     }
     let _ = writeln!(html, ">");
@@ -81,7 +81,7 @@ mod tests {
             caption: None,
             align: None,
             classes: &[],
-            name: None,
+            id: None,
             width: None,
         }
     }
@@ -130,11 +130,10 @@ mod tests {
     fn test_the_name_alignment_classes_and_width_are_applied() {
         // Given
         let classes = ["wide".to_string()];
-        let name = TargetName::new("authors");
         let figure = ChartFigure {
             align: Some(ImageAlign::Right),
             classes: &classes,
-            name: Some(&name),
+            id: Some("authors"),
             width: Some(LengthOrPercentage::new("60%").unwrap()),
             ..figure()
         };

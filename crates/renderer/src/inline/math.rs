@@ -11,9 +11,9 @@ use math_core::MathDisplay;
 use rinx_ast::Span;
 use rinx_index::{EquationLocation, ProjectIndex};
 
-use crate::blocks::equation_anchor_id;
 use crate::math::{MathError, MathRenderer};
 use crate::{BrokenLink, BrokenLinkKind, ReferenceTarget};
+use rinx_ast::equation_anchor_id;
 use rinx_index::relative_doc_href;
 
 /// Renders a `:math:` role.

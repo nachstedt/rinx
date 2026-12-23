@@ -174,8 +174,8 @@ Nothing here is a second implementation of something the build already had:
   template runs.
 - `flow()` and `ref()` build hrefs from `relative_doc_href` and
   `entity_anchor`, so a clickable node lands exactly where a `:ref:` to the
-  same entity would. Both moved from the renderer into `rinx_index` to
-  make that possible.
+  same entity would. Both moved out of the renderer, into `rinx_index` and
+  `rinx_ast`, to make that possible.
 - `EntitySubject` — what a field *name* is worth — likewise moved into
   `rinx_index`. A filter meaning one thing in a table and another in a
   diagram would be a bug neither crate's tests could see.

@@ -1,4 +1,4 @@
-//! Turning a document path or an entity id into the href a page links it by.
+//! Turning a document path into the href a page links it by.
 //!
 //! Every internal cross-reference needs this and they must all agree, since a
 //! page's links are resolved against its own location — so `:ref:`, `:eq:`, an
@@ -33,48 +33,9 @@ pub fn relative_doc_href(target_doc: &str, doc_path: &str) -> String {
     relative_path.display().to_string()
 }
 
-/// The `id` an entity's anchor carries, and the fragment a link to it uses.
-///
-/// One function rather than two spellings, so a reference and the definition
-/// it points at cannot drift — the same reason `rinx_ast::domain_object_anchor`
-/// exists for domain objects. It sits beside [`relative_doc_href`] because a
-/// complete link to an entity is the two joined, and three phases now build
-/// one.
-#[must_use]
-pub fn entity_anchor(id: &str) -> String {
-    format!("entity-{id}")
-}
-
-/// The id of the entity whose anchor is `anchor` — the inverse of
-/// [`entity_anchor`] — or `None` for any other anchor.
-///
-/// What tells a label leading to an entity from one leading to a section: a
-/// label's name is lowercased, so only the anchor still carries the id as
-/// written.
-#[must_use]
-pub fn entity_of_anchor(anchor: &str) -> Option<&str> {
-    anchor.strip_prefix("entity-").filter(|id| !id.is_empty())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn test_entity_of_anchor_inverts_entity_anchor() {
-        // Given
-        let anchor = entity_anchor("REQ_001");
-
-        // When / Then
-        assert_eq!(entity_of_anchor(&anchor), Some("REQ_001"));
-    }
-
-    #[test]
-    fn test_entity_of_anchor_is_none_for_another_anchor() {
-        // Given / When / Then
-        assert_eq!(entity_of_anchor("install"), None);
-        assert_eq!(entity_of_anchor("entity-"), None);
-    }
 
     #[test]
     fn test_relative_doc_href_within_the_same_directory() {
@@ -114,24 +75,5 @@ mod tests {
 
         // Then
         assert_eq!(href, "team_a/index.html");
-    }
-
-    #[test]
-    fn test_entity_anchor_prefixes_the_id() {
-        // Given / When
-        let anchor = entity_anchor("REQ_001");
-
-        // Then
-        assert_eq!(anchor, "entity-REQ_001");
-    }
-
-    #[test]
-    fn test_entity_anchor_is_the_same_for_a_link_and_a_definition() {
-        // Given — the whole point of one function: a reference and the anchor
-        // it lands on cannot drift
-        let id = "REQ_001";
-
-        // When / Then
-        assert_eq!(entity_anchor(id), entity_anchor(id));
     }
 }

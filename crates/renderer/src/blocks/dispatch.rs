@@ -269,7 +269,7 @@ pub(crate) fn render_nodes_with_paragraph_class(
         match node {
             Node::Heading { level, text, .. } => {
                 let id = at_top_level
-                    .then(|| ctx.section_ids.get(&index))
+                    .then(|| ctx.anchors.sections().get(&index))
                     .flatten()
                     .cloned();
                 render_heading(html, *level, text, id.as_ref(), index == title_index, ctx);
@@ -284,8 +284,7 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 destination: None,
                 ..
             } => {
-                let section_ids = at_top_level.then_some(ctx.section_ids);
-                render_target_anchor(html, name.value(), nodes, index, section_ids, ctx);
+                render_target_anchor(html, name.value(), ctx);
             }
             // External targets, anonymous targets and comments produce no
             // HTML output.
@@ -446,8 +445,8 @@ fn render_toctree_directive(html: &mut String, toctree: &Toctree, ctx: &mut Rend
     // `:name:` makes the toctree a `:ref:` target, so its anchor is emitted
     // even for a `:hidden:` toctree — which otherwise renders nothing, and
     // would leave every reference to it dangling.
-    if let Some(name) = ctx.claim_target_id(toctree.options.name.as_ref().map(Named::value)) {
-        let escaped = html_escape::encode_double_quoted_attribute(name.as_str());
+    if let Some(id) = ctx.claim_target_id(toctree.options.name.as_ref().map(Named::value)) {
+        let escaped = html_escape::encode_double_quoted_attribute(id);
         let _ = writeln!(html, "<a id=\"{escaped}\"></a>");
     }
 

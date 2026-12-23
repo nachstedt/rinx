@@ -1,8 +1,8 @@
 use std::collections::BTreeSet;
 
 use rinx_ast::{
-    Child, Directive, Document, ExplicitTargetKind, IndexEntry, InlineNode, Named, Node, SourceMap,
-    TargetName, allocate_section_ids, duplicate_explicit_targets, explicit_targets, for_each_child,
+    Child, Directive, Document, DocumentAnchors, ExplicitTargetKind, IndexEntry, InlineNode, Named,
+    Node, SourceMap, TargetName, duplicate_explicit_targets, explicit_targets, for_each_child,
     for_each_inline_list,
 };
 use rinx_index::{
@@ -63,8 +63,9 @@ pub(crate) fn analyze_with_definitions<'m>(
             found_title = true;
         }
     }
-    record_section_spans(&doc.nodes, &mut spans);
-    let analysis = build_document_outline(&doc.nodes);
+    let anchors = DocumentAnchors::of(&doc.nodes);
+    record_section_spans(&doc.nodes, &anchors, &mut spans);
+    let analysis = build_document_outline(&doc.nodes, &anchors);
     if !analysis.outline.is_empty() {
         index
             .document_outlines
@@ -96,7 +97,9 @@ pub(crate) fn analyze_with_definitions<'m>(
         index.toctrees.insert(doc.path.clone(), toctrees);
     }
 
-    index_internal_targets(&doc.nodes, &doc.path, &mut index, &mut spans, source_map);
+    index_internal_targets(
+        &doc.nodes, &anchors, &doc.path, &mut index, &mut spans, source_map,
+    );
     index_nodes(
         &doc.nodes,
         &doc.path,
@@ -105,7 +108,7 @@ pub(crate) fn analyze_with_definitions<'m>(
         &DocumentScopes::of(&doc.nodes),
     );
     index_inline_index_entries(&doc.nodes, &doc.path, &mut index);
-    let numbering = collect_numbering(doc);
+    let numbering = collect_numbering(doc, &anchors);
     if !numbering.steps.is_empty() {
         index
             .numbering_steps
@@ -122,8 +125,9 @@ pub(crate) fn analyze_with_definitions<'m>(
 }
 
 /// Records the labels, `:name:`s and entity ids `nodes` define as `:ref:`
-/// targets of `doc_path`, wherever they are nested, and where each was
-/// written.
+/// targets of `doc_path`, wherever they are nested, where each was written,
+/// and the anchor of a label whose own name something else on the page is
+/// anchored by.
 ///
 /// A name the document defines twice defines nothing: it is recorded as
 /// contested, with this document its one claimant, so a `:ref:` to it is
@@ -135,6 +139,7 @@ pub(crate) fn analyze_with_definitions<'m>(
 /// the renderer reads it from the document it is written in.
 fn index_internal_targets(
     nodes: &[Node],
+    anchors: &DocumentAnchors,
     doc_path: &str,
     index: &mut ProjectIndex,
     spans: &mut DefinitionSpans<'_>,
@@ -158,6 +163,12 @@ fn index_internal_targets(
             index
                 .targets
                 .insert(target.name.clone(), doc_path.to_string());
+            let anchor = anchors.target(&target.name);
+            if anchor != target.name.as_str() {
+                index
+                    .target_anchors
+                    .insert(target.name.clone(), anchor.to_string());
+            }
         }
         if placed.insert(&target.name) {
             spans.record_at(
@@ -170,13 +181,17 @@ fn index_internal_targets(
 }
 
 /// Records where each section's title stands, by the id its anchor is —
-/// from [`allocate_section_ids`], the call the outline and the renderer's
-/// headings make, so the three cannot name a section differently.
-fn record_section_spans(nodes: &[Node], spans: &mut DefinitionSpans<'_>) {
-    for (position, id) in allocate_section_ids(nodes) {
-        if let Some(Node::Heading { block, .. }) = nodes.get(position) {
+/// from [`DocumentAnchors`], which the outline and the renderer's headings
+/// read too, so the three cannot name a section differently.
+fn record_section_spans(
+    nodes: &[Node],
+    anchors: &DocumentAnchors,
+    spans: &mut DefinitionSpans<'_>,
+) {
+    for (position, id) in anchors.sections() {
+        if let Some(Node::Heading { block, .. }) = nodes.get(*position) {
             let lines = spans.block_lines(*block);
-            spans.record(DefinitionKey::Section(id), lines);
+            spans.record(DefinitionKey::Section(id.clone()), lines);
         }
     }
 }
@@ -274,7 +289,7 @@ fn index_entity(
     let name = TargetName::new(entity.id.value().as_str());
     index
         .target_anchors
-        .insert(name, rinx_index::entity_anchor(entity.id.value().as_str()));
+        .insert(name, rinx_ast::entity_anchor(entity.id.value().as_str()));
 }
 
 /// Recursively registers targets, glossary terms, domain objects and every

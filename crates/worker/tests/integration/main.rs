@@ -1,5 +1,6 @@
 //! Integration tests for Rinx public API.
 
+mod anchor_ids;
 mod any_role;
 mod ast_round_trip;
 mod block_lines;
