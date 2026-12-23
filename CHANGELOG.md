@@ -452,6 +452,8 @@ incompatible ways.
 - The language server's link from a diagnostic to its code's documentation, and
   the project report's links to the compatibility page, open the published page
   instead of a 404.
+- A highlighted code line that ends in a comment is no longer followed by an empty
+  line.
 
 ## [0.2.1] - 2026-12-14
 

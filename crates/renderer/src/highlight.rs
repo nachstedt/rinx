@@ -124,8 +124,8 @@ pub(crate) struct Highlighter {
     syntaxes: &'static SyntaxSet,
 }
 
-/// One line of a highlighted block: HTML with its `<span>` tags balanced, so
-/// the caller may wrap it or prepend to it freely.
+/// One line of a highlighted block, without its newline: HTML with its `<span>`
+/// tags balanced, so the caller may wrap it or prepend to it freely.
 pub(crate) type HighlightedLine = String;
 
 impl Highlighter {
@@ -217,20 +217,26 @@ impl Highlighter {
             // before emitting anything of its own.
             let carried = stack.scopes.clone();
 
-            let ops = state
+            let mut ops = state
                 .parse_line(line, self.syntaxes)
                 .map_err(|error| error.to_string())?;
-            let (body, delta) = line_tokens_to_classed_spans(line, &ops, CLASS_STYLE, &mut stack)
+
+            // The grammars match the newline (a comment's scope closes behind
+            // it), but the HTML must not hold it: a `<pre>` gets its line
+            // breaks from the caller, which knows what stands around a line.
+            // So what happens behind the newline is moved in front of it.
+            let text = line.strip_suffix('\n').unwrap_or(line);
+            for (offset, _) in &mut ops {
+                *offset = (*offset).min(text.len());
+            }
+            let (body, delta) = line_tokens_to_classed_spans(text, &ops, CLASS_STYLE, &mut stack)
                 .map_err(|error| error.to_string())?;
 
             let mut html = String::with_capacity(body.len() + carried.len() * 32);
             for scope in &carried {
                 push_open_tag(&mut html, *scope);
             }
-            // `body` never contains the trailing newline as markup — it is
-            // escaped text — but a `<pre>` gets its line breaks from the
-            // caller, which knows whether a line-number cell precedes them.
-            html.push_str(body.trim_end_matches('\n'));
+            html.push_str(&body);
 
             let still_open = isize::try_from(carried.len()).unwrap_or(isize::MAX) + delta;
             for _ in 0..still_open.max(0) {
@@ -366,6 +372,64 @@ mod tests {
                 line.matches("</span>").count(),
                 "unbalanced spans in:\n{line}"
             );
+        }
+    }
+
+    /// The text a reader sees in one highlighted line, checking on the way
+    /// that every `</span>` closes a tag the line itself opened.
+    fn shown_text(line: &str) -> String {
+        let mut text = String::new();
+        let mut depth = 0_usize;
+        let mut rest = line;
+        while let Some((before, tag)) = rest.split_once('<') {
+            text.push_str(before);
+            let (tag, after) = tag.split_once('>').expect("a tag is closed");
+            if tag == "/span" {
+                depth = depth.checked_sub(1).expect("a stray </span>");
+            } else {
+                assert!(tag.starts_with("span class="), "{line}");
+                depth += 1;
+            }
+            rest = after;
+        }
+        assert_eq!(depth, 0, "unbalanced spans in:\n{line}");
+        text.push_str(rest);
+        html_escape::decode_html_entities(&text).into_owned()
+    }
+
+    #[test]
+    fn test_highlight_shows_every_line_as_written_without_its_newline() {
+        // Given sources whose grammars keep a scope open up to or past a
+        // line's end: line and block comments, strings, preprocessor lines,
+        // continued commands, and blank lines within them
+        let sources = [
+            ("python", "# one\nx = 1  # two\n\ny = 2  # <three>\n"),
+            ("python", "x = \"\"\"one\n\n  two\n\"\"\"  # end\ny = '\n"),
+            ("c", "// one\nint x; // two\n/* a\n\n * b */\nint y;"),
+            ("c", "#define A(x) \\\n  x + 1 // c\n#include <a.h>\nint z;"),
+            (
+                "bash",
+                "# one\nls -l # two\necho a \\\n  b\ncat <<E\nc\nE\n",
+            ),
+            ("rust", "/// doc\nfn f() {} // two\n/* a\nb */ fn g() {}"),
+            ("ini", "; one\n[a]\nb = c\n"),
+            ("yaml", "# one\na: |\n  b\n\n  c\nd: e # two\n"),
+            ("html", "<!-- a\nb -->\n<p\n class=\"c\">d</p>\n"),
+            ("diff", "--- a\n+++ b\n@@ -1 +1 @@\n-x\n+y\n"),
+        ];
+        let highlighter = Highlighter::new();
+
+        for (language, source) in sources {
+            // When
+            let lines = highlighter
+                .highlight(source, &named(language))
+                .unwrap()
+                .unwrap();
+
+            // Then
+            let shown: Vec<String> = lines.iter().map(|line| shown_text(line)).collect();
+            let written: Vec<&str> = source.lines().collect();
+            assert_eq!(shown, written, "{language}");
         }
     }
 

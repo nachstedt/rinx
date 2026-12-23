@@ -298,6 +298,29 @@ mod tests {
     }
 
     #[test]
+    fn test_render_code_block_adds_no_line_after_a_comment() {
+        // Given comments ending a plain, an emphasized and the last line
+        let mut code = block("python", "# one\nx = 1  # two\ny = 2  # three");
+        code.linenos = true;
+        code.emphasize_lines = vec![NonZeroU32::new(2).unwrap()];
+
+        // When
+        let html = render(&code);
+
+        // Then every line break is the one between two lines
+        let (_, body) = html.split_once("<pre>\n").unwrap();
+        let (body, _) = body.split_once("</pre>").unwrap();
+        let lines: Vec<&str> = body.split('\n').collect();
+        assert_eq!(lines.len(), 3, "{body}");
+        assert!(lines[0].contains("one"), "{body}");
+        assert!(lines[1].contains("two"), "{body}");
+        assert!(
+            lines[2].starts_with("</span><span class=\"linenos\">3</span>"),
+            "{body}"
+        );
+    }
+
+    #[test]
     fn test_render_code_block_escapes_html_in_the_source() {
         // Given — source that would otherwise become markup
         let code = block("none", "a < b && b > c");
