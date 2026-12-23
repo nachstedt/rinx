@@ -58,7 +58,6 @@ Where to go
    syntax
    compatibility
    features/index
-   entities
    entities/index
    intersphinx
    vscode

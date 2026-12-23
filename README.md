@@ -52,7 +52,7 @@ action. So:
   declared in a schema, with typed attributes, relations and derived
   back-links, plus tables, flowcharts, sequence diagrams and charts over them.
   `needimport` reads sphinx-needs' `needs.json`. See
-  [Entities](https://nachstedt.github.io/rinx/latest/docs/entities.html).
+  [Entities](https://nachstedt.github.io/rinx/latest/docs/entities/index.html).
 - PlantUML diagrams, opted into per library so projects without diagrams pay
   nothing for them.
 - Jinja templating of sources, and `sphinx-design`'s `dropdown`, `grid` and
@@ -99,7 +99,7 @@ rinx itself from [`docs/`](docs/):
 [the Bazel rules](https://nachstedt.github.io/rinx/latest/docs/rules.html),
 [supported syntax](https://nachstedt.github.io/rinx/latest/docs/syntax.html),
 [a page per feature](https://nachstedt.github.io/rinx/latest/docs/features/index.html),
-[entities](https://nachstedt.github.io/rinx/latest/docs/entities.html),
+[entities](https://nachstedt.github.io/rinx/latest/docs/entities/index.html),
 [intersphinx](https://nachstedt.github.io/rinx/latest/docs/intersphinx.html),
 [the VS Code preview](https://nachstedt.github.io/rinx/latest/docs/vscode.html) and
 [benchmarking](https://nachstedt.github.io/rinx/latest/docs/benchmark.html).

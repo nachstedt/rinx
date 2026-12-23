@@ -1,82 +1,159 @@
-Listing entities
-================
+.. _entity-tables:
 
-A ``.. entity-table::`` asks the entity graph a question and renders the
-answer. Its rows come from the project index rather than from this document,
-so a table lists entities declared anywhere in the site — including the
-requirements and audit events on the neighbouring pages.
+Tables and filters
+==================
 
-``.. needtable::`` is accepted as a second spelling of the same directive, so
-a project migrating from sphinx-needs keeps its documents unchanged.
+``.. entity-table::`` lists entities from the whole site, wherever they are
+written. ``.. needtable::`` is the name of sphinx-needs for it.
 
-Every entity in the project
----------------------------
+.. rst-example::
 
-With no ``:filter:``, a table lists everything. The default columns are the
-three fields every entity has, whatever its type declares.
+   .. entity-table::
+      :filter: type == "req" and status != "closed"
+      :columns: id, title, status, verified_by
+      :sort: title
 
-.. entity-table::
+Options
+-------
 
-Choosing columns
-----------------
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-``:columns:`` names the fields to show, in the order to show them. A column
-may name a built-in field, an attribute, an outgoing relation, or a back-link
-derived from one — ``verified_by`` is declared nowhere, and falls out of
-``test.verifies`` pointing at a requirement.
+   * - Option
+     - Effect
+   * - ``:filter:``
+     - Which entities to list. Without it, all of them.
+   * - ``:columns:``
+     - The fields to show. Without it, ``id``, ``type`` and ``title``.
+   * - ``:sort:``
+     - The field to sort by. Without it, the id.
+   * - ``:widths:``, ``:colwidths:``
+     - The widths of the columns, relative to each other. The two are the same.
+   * - ``:width:``, ``:align:``, ``:class:``, ``:name:``
+     - As on every :doc:`table <../features/tables/index>`.
 
-.. entity-table::
-   :columns: id, title, status, owner, verified_by
-   :filter: type == "req"
+.. rst-example::
 
-Headings come from the schema's own labels, so a column is never a second copy
-of a name that can drift from it.
+   .. entity-table::
+      :filter: "safety" in tags
+      :columns: title, owner, tags
+      :sort: owner
+      :colwidths: 60, 20, 20
+      :name: safety-first
 
-Filtering
----------
+   See :ref:`safety-first`.
 
-A filter is a small typed expression language with Python's spelling. It
-supports ``==``, ``!=``, ``in``, ``not in``, ``is None``, ``is not None``,
-``and``, ``or``, ``not`` and parentheses, over field names, strings, whole
-numbers and ``True``/``False``.
+Ids and titles link to the entity, and connections link to the entities they
+lead to. A table without a single entity shows its headings and gets a warning.
 
-``in`` means what it means in Python: a substring test over text, and a
-membership test over a list.
+.. _entity-fields:
 
-.. entity-table::
-   :columns: id, title, tags
-   :filter: "boot" in tags
+Fields
+------
 
-Conditions combine, and parentheses group them:
+Columns, filters and ``:sort:`` use the same names: those of the attributes,
+relations and back-links that the :doc:`schema <schema>` declares, and five that every
+entity has.
 
-.. entity-table::
-   :columns: id, title, status
-   :filter: type == "req" and (status == "open" or status == "in_progress")
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
 
-A filter may also test whether a field was written at all:
+   * - Field
+     - Value
+   * - ``id``
+     - The id.
+   * - ``type``
+     - The name of the directive, such as ``req``.
+   * - ``type_name``
+     - The label of the type, such as ``Requirement``.
+   * - ``title``
+     - The title, if the type has one.
+   * - ``docname``
+     - The document that holds the entity.
 
-.. entity-table::
-   :columns: id, name, version
-   :filter: type == "audit-event" and version is not None
+An entity whose type does not have a field simply has no value there. A field
+that no type has gets a warning.
 
-Anything outside this language is reported by name — ``len(tags) > 0`` is
-refused as "function calls are not supported here", pointing at ``len``,
-rather than silently matching nothing.
+.. _entity-filters:
 
-Sorting and layout
-------------------
+Filters
+-------
 
-``:sort:`` orders rows by one field; without it, rows are in id order, which
-keeps a rendered page byte-identical between builds. The presentation options
-every other table directive takes work here too, and sphinx-needs'
-``:colwidths:`` is accepted as a spelling of ``:widths:``.
+Filters are written like conditions in Python. They mean the same in tables,
+charts, diagrams, updates and imports.
 
-.. entity-table::
-   :columns: id, title, status
-   :filter: type == "req"
-   :sort: title
-   :colwidths: 20, 50, 30
-   :name: requirements-by-title
+.. list-table::
+   :header-rows: 1
+   :widths: 55 45
 
-That table registers an ordinary target, so :ref:`requirements-by-title`
-links to it.
+   * - Filter
+     - Selects
+   * - ``status == "open"``
+     - Entities with this status.
+   * - ``status != "open"``
+     - All others, also those without a status.
+   * - ``"motor" in tags``
+     - Entities with this tag. In a text, ``in`` looks for a part of it.
+   * - ``"motor" not in tags``
+     - All others.
+   * - ``owner is None``
+     - Entities without an owner. The opposite is ``is not None``.
+   * - ``verified_by``
+     - Entities that have a value there.
+   * - ``id.startswith("REQ_")``
+     - Entities whose id starts like this. There is ``endswith``, too.
+   * - ``type == "req" and not (tags or owner)``
+     - Conditions combined with ``and``, ``or``, ``not`` and brackets.
+
+Values are texts in double or single quotes, whole numbers, ``True`` and
+``False``.
+
+.. rst-example::
+
+   .. entity-table::
+      :filter: type == "req" and not verified_by
+      :columns: id, title, owner
+
+A filter that rinx cannot read gets a warning that names the problem, and the
+table then lists everything. These are not supported:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   * - Not supported
+     - Instead
+   * - ``status != None``
+     - ``status is not None``
+   * - ``need.id == "REQ_1"``
+     - ``id == "REQ_1"``
+   * - ``a && b``
+     - ``a and b``
+   * - ``len(tags) > 0``
+     - ``tags``
+   * - ``title.lower() == "press"``
+     - Only ``startswith`` and ``endswith`` can be called.
+   * - ``priority > 2``
+     - Values cannot be compared by size.
+   * - ``[n for n in needs]``, ``[[copy('id')]]``
+     - Neither comprehensions nor dynamic functions exist.
+
+Differences from sphinx-needs
+-----------------------------
+
+- Filters are not Python but the language above.
+- Rows are sorted by id unless you write ``:sort:``.
+- ``:style:`` can only be ``table``; ``datatables`` is refused.
+- ``:show_filters:``, ``:show_parts:``, ``:filter-func:``,
+  ``:filter_warning:``, ``:cypher:``, ``:export_id:``, ``:max_items:``,
+  ``:page_size:``, ``:sort_by:``, ``:style_row:``, ``:style_col:``, ``:tags:``,
+  ``:status:`` and ``:types:`` are not supported.
+- There is no ``.. needlist::``.
+
+See also
+--------
+
+- :doc:`charts` and :doc:`flowcharts`, for other answers to the same question.
+- :ref:`diagnostics`: the codes that start with ``entity-table.``.

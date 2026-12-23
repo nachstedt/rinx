@@ -21,7 +21,7 @@ BAZEL=${BAZEL:-bazel}
 
 SITE_BUILD=docs/BUILD.bazel
 LIB_BUILD=docs/entities/BUILD.bazel
-DOC=docs/entities/requirements.rst
+DOC=docs/entities/writing.rst
 
 restore() {
     for f in "$SITE_BUILD" "$LIB_BUILD" "$DOC"; do
@@ -41,7 +41,7 @@ force_reparse() {
 
 echo "=== Baseline: the site builds and renders the entities ==="
 "$BAZEL" build //docs:site > /dev/null 2>&1
-RENDERED=$("$BAZEL" info bazel-bin)/docs/site_site_out/docs/entities/requirements.html
+RENDERED=$("$BAZEL" info bazel-bin)/docs/site_site_out/docs/entities/writing.html
 if ! grep -q 'class="entity entity-req"' "$RENDERED"; then
     echo "FAIL: baseline site does not render an entity"
     exit 1
