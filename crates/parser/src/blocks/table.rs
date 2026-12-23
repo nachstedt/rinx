@@ -7,5 +7,6 @@
 mod geometry;
 mod grid;
 
+pub(super) use geometry::is_grid_table_top;
 pub(crate) use geometry::{NormalizedCell, normalize_cell_lines};
 pub(super) use grid::try_parse_grid_table;

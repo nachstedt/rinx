@@ -140,7 +140,7 @@ fn adornment_fits(text: &str, adornment: &str) -> AdornmentFit {
 /// docutils matches overlines and underlines at the block's own indentation
 /// only: an indented run of punctuation under a line is that line's
 /// definition, not its underline. Trailing whitespace is not part of it.
-fn column_zero_adornment(line: &str) -> Option<&str> {
+pub(super) fn column_zero_adornment(line: &str) -> Option<&str> {
     if line.starts_with(char::is_whitespace) {
         return None;
     }
@@ -150,7 +150,7 @@ fn column_zero_adornment(line: &str) -> Option<&str> {
 
 /// Whether `line` is an adornment long enough to be read as an overline
 /// rather than as text — docutils' `short_overline` threshold.
-fn is_long_adornment(line: &str) -> bool {
+pub(super) fn is_long_adornment(line: &str) -> bool {
     column_zero_adornment(line).is_some_and(|adornment| adornment.len() >= MIN_TOLERATED_ADORNMENT)
 }
 

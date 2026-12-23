@@ -380,18 +380,12 @@ fn try_parse_construct(
     if let Some(found) = try_parse_bullet_list(lines, i, adornment_order, diagnostics, ctx) {
         return Some(single(found));
     }
-    // Before the definition list: `detect_definition_term` matches any line
-    // followed by a more-indented one, which every multi-line enumerated
-    // item also is. docutils resolves this the same way, trying its
-    // `enumerator` transition before falling through to text.
+    // Before the definition list, which starts at any text above a
+    // more-indented line: what an enumerator opens is only known to be text
+    // once no enumerated list has been read from it, as in docutils.
     if let Some(found) = try_parse_enumerated_list(lines, i, adornment_order, diagnostics, ctx) {
         return Some(single(found));
     }
-    // Before the definition list, for the same reason as the enumerated list
-    // above: an option marker with no same-line description (`--long`
-    // followed by an indented line) has the exact "line, then more-indented
-    // line" shape `detect_definition_term` matches. docutils' own transition
-    // order is bullet -> enumerated -> option -> definition.
     if let Some(found) = try_parse_option_list(lines, i, adornment_order, diagnostics, ctx) {
         return Some(single(found));
     }

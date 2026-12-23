@@ -9,7 +9,7 @@ use rinx_ast::{Enumerator, EnumeratorFormat, EnumeratorSequence};
 
 /// A line's enumerator, as recognised by [`detect_enumerator`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct EnumeratorMatch {
+pub(in crate::blocks) struct EnumeratorMatch {
     /// The enumerator this line carries, or `None` when the text is shaped like
     /// one but denotes no ordinal (`mmmmm.`, or an arabic run too large to
     /// hold). docutils treats that as "not a list item".
@@ -74,7 +74,7 @@ fn resolve_sequence(
 ///
 /// `expected` is the sequence the enclosing list has already established, if
 /// any; see [`resolve_sequence`] for why passing it changes the outcome.
-pub(super) fn detect_enumerator(
+pub(in crate::blocks) fn detect_enumerator(
     line: &str,
     expected: Option<EnumeratorSequence>,
 ) -> Option<EnumeratorMatch> {

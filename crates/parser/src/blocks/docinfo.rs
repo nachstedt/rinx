@@ -12,11 +12,7 @@
 
 use std::collections::BTreeMap;
 
-/// Whether `name` is a well-formed field name, by docutils' rule: non-empty,
-/// and neither starting nor ending with a space.
-fn is_field_name(name: &str) -> bool {
-    !name.is_empty() && !name.starts_with(' ') && !name.ends_with(' ')
-}
+use super::field_marker::split_field_marker;
 
 /// Splits a document's leading metadata field list off its content, returning
 /// the fields and the number of lines they occupied.
@@ -46,20 +42,9 @@ pub(super) fn split_document_metadata(lines: &[&str]) -> (BTreeMap<String, Strin
         if trimmed.is_empty() {
             break;
         }
-        let Some(rest) = trimmed.strip_prefix(':') else {
+        let Some((name, value)) = split_field_marker(trimmed) else {
             break;
         };
-        let Some((name, value)) = rest.split_once(':') else {
-            break;
-        };
-        // docutils' field marker requires the closing colon to be followed by
-        // whitespace or the end of the line, and the name itself to be
-        // non-empty and not to start or end with a space. Without that rule an
-        // inline role opening a document — `:func:`spawn`` — reads as a field
-        // named `func`, and the paragraph disappears.
-        if !is_field_name(name) || !(value.is_empty() || value.starts_with(' ')) {
-            break;
-        }
         fields.insert(name.to_string(), value.trim().to_string());
         index += 1;
     }

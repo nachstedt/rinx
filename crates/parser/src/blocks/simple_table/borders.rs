@@ -29,7 +29,7 @@ pub(super) fn is_span_line(line: &str) -> bool {
 /// one repeated character. Because the two languages cannot overlap, the
 /// order in which `parse_blocks` tries them is irrelevant — a single-column
 /// `=====` block stays a heading, exactly as in docutils.
-pub(super) fn is_simple_table_top(line: &str) -> bool {
+pub(in crate::blocks) fn is_simple_table_top(line: &str) -> bool {
     is_equals_border(line) && parse_column_spans(line).len() >= 2
 }
 
