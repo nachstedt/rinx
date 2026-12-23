@@ -17,7 +17,7 @@ site_outputs() {
     $BAZEL cquery --output=files //docs:site 2>/dev/null
 }
 
-PAGE=bazel-bin/docs/site_site_out/docs/features/domains/domains.html
+PAGE=bazel-bin/docs/site_site_out/docs/features/domains/python_modules.html
 
 echo "=== Testing an enabled module index is written and linked ==="
 $BAZEL build //docs:site > /dev/null 2>&1
@@ -38,13 +38,13 @@ restore() {
 trap restore EXIT
 
 echo "=== Testing a site without domain_indices writes and links no module index ==="
-# Without the index, the example's `:ref:`py-modindex`` is a broken link, which
+# Without the index, the page's `:ref:`modindex`` is a broken link, which
 # strict_links would turn into a failed build; drop both to observe the rest.
 sed -i.tmp -e '/domain_indices = \["py-modindex"\],/d' -e '/strict_links = True,/d' docs/BUILD.bazel
 rm -f docs/BUILD.bazel.tmp
 OUTPUT=$($BAZEL build //docs:site 2>&1)
-if ! grep -q "broken ref 'py-modindex'" <<< "$OUTPUT"; then
-    echo "ERROR: :ref:\`py-modindex\` resolved although the site writes no module index."
+if ! grep -q "broken ref 'modindex'" <<< "$OUTPUT"; then
+    echo "ERROR: :ref:\`modindex\` resolved although the site writes no module index."
     exit 1
 fi
 if site_outputs | grep -q 'py-modindex.html$'; then

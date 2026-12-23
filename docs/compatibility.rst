@@ -77,10 +77,6 @@ Inline markup
    * - :doc:`features/text/roles`: ``:program:``
      - ✅
      -
-   * - Domain-object role target modifiers: ``!target``, ``~target``,
-       ``.target``, trailing ``target()``
-     - ✅
-     -
    * - :doc:`Web links and targets <features/links/hyperlinks>`, named and
        anonymous
      - 🔶
@@ -654,35 +650,31 @@ Every domain
    * - Feature
      - Status
      - Notes
-   * - ``:no-index:``, ``:no-index-entry:`` and ``:no-contents-entry:``
-       (and ``:noindex:``, ``:noindexentry:``, ``:nocontentsentry:``)
+   * - :doc:`Objects left out of the index <features/domains/python>`
+       (``:no-index:``, ``:no-index-entry:``)
+     - ✅
+     -
+   * - ``:no-contents-entry:``
      - 🔶
-     - - ``:no-contents-entry:`` has no effect, since rinx lists no objects
-         in a local table of contents.
+     - - Has no effect, since rinx lists no objects in the contents of a page.
    * - .. _compatibility-no-typesetting:
 
        ``:no-typesetting:``
      - ❌
      - - Warns as ``directive.unsupported-option``; on a ``.. py:module::``,
          where Sphinx accepts it and does nothing, it does nothing.
-   * - Signatures wrapped with a trailing backslash
+   * - :doc:`Several signatures, and long ones <features/domains/python>`
      - ✅
      -
    * - An option an object does not take
      - ✅ ℹ️
      - - Warns, as Sphinx errors.
-   * - A label, term, equation, object or entity defined in two documents,
-       or twice in one
+   * - The same label, term, equation, object or entity defined twice
      - ✅ ℹ️
-     - - Defines nothing, and every document defining it is warned; Sphinx
-         warns and links to the definition it read last, which depends on
-         the order documents are read in.
-       - Defined twice in one document, it is warned at each later
-         definition, under the same code; only the first writes its anchor
-         ``id``. Several signatures of one name in one directive are one
-         description, as in Sphinx.
-       - A reference to it is reported as ``link.ambiguous-target``, and a
-         labelled equation is not numbered.
+     - - Every definition after the first of a page, and every page, gets a
+         warning. Sphinx links to the definition it read last.
+       - A link to it is reported as ``link.ambiguous-target``, and an equation
+         is not numbered.
 
 Python (``py``)
 ~~~~~~~~~~~~~~~
@@ -694,55 +686,47 @@ Python (``py``)
    * - Feature
      - Status
      - Notes
-   * - ``.. py:function::`` and ``:func:``
+   * - :doc:`Functions <features/domains/python>` (``.. py:function::``,
+       ``.. py:decorator::``, ``:py:func:``)
      - 🔶
      - - ``:canonical:``, ``:annotation:`` and the signature wrapping options
          (``:single-line-parameter-list:``, …) are not supported, on this
          and every Python object below.
-   * - ``.. py:module::`` and ``:mod:``
-     - ✅ ℹ️
-     - - ``:synopsis:``, ``:platform:`` and ``:deprecated:`` are shown only
-         in the Python Module Index and a ``:mod:`` link's tooltip, as in
-         Sphinx; a synopsis wrapped over several lines is joined with a
-         space, where Sphinx keeps the line break in the tooltip.
-   * - Python Module Index (``py-modindex.html``)
-     - ✅ ℹ️
-     - - Opt-in with ``domain_indices = ["py-modindex"]`` on ``rinx_site``,
-         where Sphinx writes it whenever a module is documented.
-       - Submodules fold without JavaScript, behind a checkbox toggle.
-       - ``:ref:`modindex``` and ``:ref:`py-modindex``` are broken links on
-         a site without the index, where Sphinx links a page it never wrote.
-   * - ``.. py:currentmodule::`` and the ``:module:`` option
-     - ✅
-     -
-   * - ``.. py:data::`` and ``:data:``/``:const:``
-     - ✅
-     -
-   * - ``.. py:method::`` and ``:meth:``
+   * - :doc:`Methods <features/domains/python>` (``.. py:method::``,
+       ``.. py:classmethod::``, ``.. py:staticmethod::``,
+       ``.. py:decoratormethod::``, ``:py:meth:``)
      - 🔶
      - - ``:final:`` is not supported.
-   * - ``.. classmethod::`` / ``.. staticmethod::``
-     - ✅
-     -
-   * - ``.. py:class::`` and ``:class:``
+   * - :doc:`Classes and exceptions <features/domains/python>`
+       (``.. py:class::``, ``.. py:exception::``, ``:py:class:``,
+       ``:py:exc:``)
      - 🔶
      - - ``:abstract:`` is not supported.
-   * - ``.. py:attribute::`` and ``:attr:``
+   * - :doc:`Attributes <features/domains/python>` (``.. py:attribute::``,
+       ``:py:attr:``)
      - 🔶
      - - ``:canonical:`` is shown but creates no alias.
+   * - :doc:`Variables and constants <features/domains/python>`
+       (``.. py:data::``, ``:py:data:``, ``:py:const:``)
+     - ✅
+     -
+   * - .. _compatibility-py-property:
+
+       ``.. py:property::``
+     - ❌
+     -
+   * - :doc:`Modules <features/domains/python_modules>` (``.. py:module::``,
+       ``.. py:currentmodule::``, ``:module:``, ``:py:mod:``)
+     - ✅
+     -
+   * - :ref:`Python module index <modindex>` (``py-modindex.html``)
+     - ✅ ℹ️
+     - - Opt-in with ``domain_indices = ["py-modindex"]`` on ``rinx_site``.
+       - Submodules fold without JavaScript.
    * - .. _compatibility-py-roles:
 
        ``:py:obj:``, ``:py:deco:``, ``:py:type:`` roles
      - ❌
-     -
-   * - ``.. py:exception::`` and ``:exc:``
-     - 🔶
-     - - ``:abstract:`` is not supported.
-   * - ``:exc:``/``:class:`` resolving to either kind
-     - 🔶
-     - - ``:obj:`` is not supported.
-   * - Qualification by nesting and by ``.. py:module::``
-     - ✅
      -
 
 C (``c``)
@@ -755,22 +739,20 @@ C (``c``)
    * - Feature
      - Status
      - Notes
-   * - ``.. c:function::`` and ``:func:``
+   * - :doc:`Functions <features/domains/c>` (``.. c:function::``,
+       ``:c:func:``)
      - 🔶
      - - ``:single-line-parameter-list:`` is not supported, on this and
          every C object below.
-       - ``:no-index:`` is accepted, which Sphinx's C domain refuses.
-   * - ``.. c:macro::`` and ``:macro:``
+   * - :doc:`Macros <features/domains/c>` (``.. c:macro::``, ``:c:macro:``)
      - ✅
      -
-   * - ``.. c:struct::``, ``.. c:union::``, ``.. c:member::``,
-       ``.. c:var::`` and their roles
+   * - :doc:`Structures and variables <features/domains/c>`
+       (``.. c:struct::``, ``.. c:union::``, ``.. c:member::``,
+       ``.. c:var::`` and their roles, ``:c:data:``)
      - ✅
      -
-   * - ``:data:`` role
-     - ✅
-     -
-   * - ``.. c:type::`` and ``:type:``
+   * - :doc:`Types <features/domains/c>` (``.. c:type::``, ``:c:type:``)
      - ✅
      -
    * - .. _compatibility-c-expr:
@@ -783,15 +765,14 @@ C (``c``)
        ``.. c:enum::`` / ``.. c:enumerator::``
      - ❌
      -
-   * - ``.. c:namespace::``, ``.. c:namespace-push::``,
-       ``.. c:namespace-pop::``
+   * - :doc:`Namespaces <features/domains/c>` (``.. c:namespace::``,
+       ``.. c:namespace-push::``, ``.. c:namespace-pop::``)
      - ✅ ℹ️
-     - - An unmatched push inside a body ends with that body.
-   * - Name extraction from C declarations
+     - - A push inside an object ends with that object.
+   * - Every C declaration
      - 🔶
-     - - Multiple declarators, K&R definitions, expressions in array sizes
-         and macro wrappers such as ``PyAPI_FUNC(...)`` fall back to a
-         heuristic with a warning.
+     - - Some, such as those with several names or a macro around them, get a
+         warning and a guessed name.
 
 Standard (``std``)
 ~~~~~~~~~~~~~~~~~~
@@ -803,10 +784,8 @@ Standard (``std``)
    * - Feature
      - Status
      - Notes
-   * - ``.. option::`` / ``.. cmdoption::`` and ``:option:``
-     - ✅
-     -
-   * - ``.. program::``
+   * - :doc:`features/domains/command_options` (``.. program::``,
+       ``.. option::``, ``.. cmdoption::``, ``:option:``)
      - ✅
      -
    * - :doc:`features/links/glossary` (``.. glossary::``, ``:term:``)
@@ -850,25 +829,22 @@ Across domains
    * - Feature
      - Status
      - Notes
-   * - Several signatures per directive
+   * - :ref:`Default domain <default-domain>` for directives and roles without
+       one
      - ✅
      -
-   * - Default domain for unprefixed directives and roles
-     - ✅
-     -
-   * - Target resolution order
+   * - :doc:`Finding the target of a link <features/domains/code_references>`
      - ✅ ℹ️
-     - - The requested object type is checked in every search tier.
-       - An ambiguous suffix match does not resolve; Sphinx links the first.
-   * - Explicit ``title <target>`` in domain roles
+     - - A name that fits several objects does not link. Sphinx links to the
+         first.
+       - A role links only to objects of its kind.
+   * - :doc:`Text of a link <features/domains/code_references>`:
+       ``title <target>``, ``!target``, ``~target``, ``.target``, ``target()``
      - ✅
      -
-   * - Targets nested in tables, lists and directive bodies
-     - ✅
-     -
-   * - General-index entries for domain objects
+   * - Index entries for objects
      - ✅ ℹ️
-     - - Simplified entry text, e.g. ``Greeter.greet (method)``.
+     - - Simplified text, e.g. ``Greeter.greet (method)``.
 
 Linking between sites (intersphinx)
 -----------------------------------
@@ -943,25 +919,25 @@ Diagnostics
    * - Feature
      - Status
      - Notes
-   * - ``path:line:column`` on every warning
-     - ✅
-     -
+   * - :doc:`Warnings <features/problems/unknown_directives>` with file, line,
+       column and a code
+     - ✅ ℹ️
+     - - The codes are an addition of rinx.
    * - Positions for ``.. math::`` LaTeX errors
      - 🔶
      - - Point at the body's first line, not the offending character.
    * - Positions inside ``.. csv-table::`` cells
      - 🔶
      - - Reported without a position.
-   * - Stable diagnostic codes
+   * - :doc:`features/problems/noqa` (``.. noqa:``)
      - ✅ ℹ️
-     - - rinx extension.
-   * - ``.. noqa:`` suppression comments
+     - - An addition of rinx.
+   * - :doc:`Unknown directives <features/problems/unknown_directives>`
      - ✅ ℹ️
-     - - rinx extension; ``noqa.unknown-code`` reports a mistyped code.
-   * - Unknown directives
+     - - A warning, and a box with the source on the page; Sphinx errors.
+   * - :doc:`features/problems/ignored_roles/index` (``ignored_roles``)
      - ✅ ℹ️
-     - - A warning and a visible error block quoting the source; Sphinx
-         errors.
+     - - An addition of rinx.
    * - ``noqa.unused`` for a suppression that matched nothing
      - ❌
      -

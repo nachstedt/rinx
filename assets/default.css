@@ -1762,6 +1762,9 @@ dl.py dd, dl.c dd {
   color: #475569;
 }
 
+/* An object without a description, such as a module, has no bar to show. */
+dl.py dd:empty, dl.c dd:empty { display: none; }
+
 dl.py dd > :first-child, dl.c dd > :first-child { margin-top: 0; }
 dl.py dd > :last-child, dl.c dd > :last-child { margin-bottom: 0; }
 

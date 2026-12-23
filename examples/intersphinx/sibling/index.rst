@@ -9,10 +9,10 @@ the ``objects.inv`` every site writes — the other half of intersphinx:
 
 * The documentation's home page: :ref:`home`.
 * Its page on these very links: :ref:`intersphinx-example`.
-* A Python class it documents: :py:class:`Greeter`.
+* A Python class it documents: :py:class:`Basket`.
 * A glossary term it defines: :term:`pomace`.
 * Any of those through ``:any:``, which searches every kind of entry the
-  inventory lists: :any:`Greeter`.
+  inventory lists: :any:`Basket`.
 * A whole page, through ``:external:doc:`` — a bare ``:doc:`` never leaves
   this site, as in Sphinx — named as the inventory lists it, from the other
   site's source root: :external:doc:`docs/features/links/references`.

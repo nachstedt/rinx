@@ -39,7 +39,7 @@ rinx_site(
     name = "site",
     config = "rinx.toml",
     # Write the Python Module Index (Sphinx's `html_domain_indices`); see
-    # `features/domains/domains.rst`. Off by default, since a site without
+    # `features/domains/python_modules.rst`. Off by default, since a site without
     # Python has no use for one.
     domain_indices = ["py-modindex"],
     # The same schema `//docs/entities:docs` was parsed against: the index

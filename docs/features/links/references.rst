@@ -78,8 +78,8 @@ entities, and Python and C objects:
    - A label: :any:`doctests`
    - A page: :any:`glossary`
    - A term: :any:`pomace`
-   - An option: :any:`greet --config`
-   - A function: :any:`greetings.shout`
+   - An option: :any:`cider-press --strength`
+   - A function: :any:`orchard.press`
    - An equation: :any:`baskets`
 
 If the name fits several things, none is linked, and the warning

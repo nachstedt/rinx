@@ -3,10 +3,19 @@
 When something is wrong
 =======================
 
-What rinx shows for markup it cannot read, and how to silence a finding.
+rinx never drops what you wrote. It shows it, and tells you what is wrong.
+
+:doc:`unknown_directives`
+   What a page shows in place of markup that rinx cannot read.
+
+:doc:`noqa`
+   Silence a warning that you know about.
+
+:doc:`ignored_roles/index`
+   Accept roles that only your Sphinx extensions know.
 
 .. toctree::
-   :maxdepth: 1
+   :hidden:
 
    unknown_directives
    noqa

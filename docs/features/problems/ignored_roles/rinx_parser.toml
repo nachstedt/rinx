@@ -1,4 +1,2 @@
-# The roles this library's documents write that rinx does not implement — a
-# Sphinx extension of the project's own would provide them. Each is shown as
-# its text.
+# Roles of our Sphinx extensions. Show their text.
 ignored_roles = ["issue", "cite:p"]

@@ -12,5 +12,7 @@ rinx_library(
     name = "docs",
     srcs = ["index.rst"],
     parse_config = "rinx_parser.toml",
+    # Shown on the page as well.
+    parse_data = ["rinx_parser.toml"],
     visibility = ["//visibility:public"],
 )
