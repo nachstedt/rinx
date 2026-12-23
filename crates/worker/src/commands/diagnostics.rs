@@ -18,7 +18,7 @@
 //! document it was included from in parentheses:
 //!
 //! ```text
-//! warning: shared/params.rst:7:3 (included from guide/api.rst): table.grid.no-columns: ...
+//! warning: shared/params.rst:7:3 (included from guide/api.rst): table.grid.no-body-rows: ...
 //! ```
 //!
 //! One line either way, because these are read with `grep` as often as with
@@ -308,8 +308,8 @@ mod tests {
     fn test_format_diagnostic_names_the_position_code_and_message() {
         // Given a parse-time diagnostic
         let diagnostic = Diagnostic::new(
-            DiagnosticCode::TableGridNoColumns,
-            "grid table: top border defines no columns",
+            DiagnosticCode::TableGridNoBodyRows,
+            "grid table: has no body rows",
             a_span(),
         );
 
@@ -322,7 +322,7 @@ mod tests {
         // Then
         assert_eq!(
             message,
-            "warning: guide/tables.rst:42:18: table.grid.no-columns: grid table: top border defines no columns"
+            "warning: guide/tables.rst:42:18: table.grid.no-body-rows: grid table: has no body rows"
         );
     }
 
@@ -373,8 +373,8 @@ mod tests {
         let files = ["shared/params.rst".to_string()];
         let origin = WarningOrigin::new("guide/api.rst", &files);
         let diagnostic = Diagnostic::new(
-            DiagnosticCode::TableGridNoColumns,
-            "grid table: top border defines no columns",
+            DiagnosticCode::TableGridNoBodyRows,
+            "grid table: has no body rows",
             Span::new(Position::new(7, 3), Position::new(7, 20))
                 .with_file(Some(rinx_ast::FileId::new(0))),
         );
@@ -387,7 +387,7 @@ mod tests {
         assert_eq!(
             message,
             "warning: shared/params.rst:7:3 (included from guide/api.rst): \
-             table.grid.no-columns: grid table: top border defines no columns"
+             table.grid.no-body-rows: grid table: has no body rows"
         );
     }
 

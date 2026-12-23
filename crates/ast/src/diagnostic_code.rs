@@ -220,13 +220,10 @@ diagnostic_codes! {
     TableGridUnterminated => "table.grid.unterminated",
     /// A grid table with more than one `=` header/body separator line.
     TableGridMultipleHeaderSeparators => "table.grid.multiple-header-separators",
-    /// A grid table with no row content between its borders.
-    TableGridNoRows => "table.grid.no-rows",
     /// A grid table whose every row is a header row, leaving no body.
     TableGridNoBodyRows => "table.grid.no-body-rows",
-    /// A grid table whose top border defines no columns.
-    TableGridNoColumns => "table.grid.no-columns",
-    /// A grid table whose `|` column boundaries do not line up from row to row.
+    /// A grid table whose `+`, `-` and `|` borders do not close into cells,
+    /// usually because one is misaligned or interrupted.
     TableGridInconsistentColumnBoundary => "table.grid.inconsistent-column-boundary",
 
     // --- Simple tables -----------------------------------------------------
@@ -1426,7 +1423,7 @@ mod tests {
     #[test]
     fn test_code_serialization_roundtrip() {
         // Given
-        let code = DiagnosticCode::TableGridNoColumns;
+        let code = DiagnosticCode::TableGridWidthMismatch;
 
         // When
         let json = serde_json::to_string(&code).expect("Failed to serialize");
@@ -1435,7 +1432,7 @@ mod tests {
 
         // Then — the wire form is the documented dotted id, the same string an
         // author writes in a `.. noqa:`, not the Rust variant name
-        assert_eq!(json, "\"table.grid.no-columns\"");
+        assert_eq!(json, "\"table.grid.width-mismatch\"");
         assert_eq!(code, deserialized);
     }
 }

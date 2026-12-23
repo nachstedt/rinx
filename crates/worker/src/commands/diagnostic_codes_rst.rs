@@ -287,7 +287,7 @@ mod tests {
     #[test]
     fn test_code_group_is_the_id_before_the_first_dot() {
         // Given / When / Then
-        assert_eq!(code_group(DiagnosticCode::TableGridNoRows), "table");
+        assert_eq!(code_group(DiagnosticCode::TableGridNoBodyRows), "table");
         assert_eq!(code_group(DiagnosticCode::LinkBrokenRef), "link");
     }
 
