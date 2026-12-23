@@ -3,8 +3,8 @@
 use std::fmt::Write as _;
 
 use super::RefText;
-use rinx_ast::{InventorySelector, TargetName};
-use rinx_index::{DefinitionKey, ProjectIndex};
+use rinx_ast::{InventorySelector, TermName};
+use rinx_index::{DefinitionKey, ProjectIndex, TermLocation, TermLookup};
 
 use super::external_link::write_external_link;
 use crate::resolution::{ExternalHit, TERM_ENTRY_TYPE, resolve_external, unresolved_kind};
@@ -29,8 +29,8 @@ pub(super) fn render_inline_term_reference(
     } = reference;
     let display_escaped = html_escape::encode_text(display);
     match resolve_term(index, term, inventory) {
-        TermResolution::Local(glossary_doc_path) => {
-            let href = term_href(glossary_doc_path, term, doc_path);
+        TermResolution::Local(_, location) => {
+            let href = term_href(location, doc_path);
             let href_attr = html_escape::encode_double_quoted_attribute(&href);
             let _ = write!(
                 html,
@@ -57,8 +57,8 @@ pub(super) fn render_inline_term_reference(
 
 /// What a `:term:` resolved to.
 enum TermResolution<'a> {
-    /// A term a glossary of this site defines, in the document at this path.
-    Local(&'a str),
+    /// A term a glossary of this site defines, by its name there.
+    Local(&'a TermName, &'a TermLocation),
     /// A term another site's inventory lists.
     External(ExternalHit<'a>),
     /// Nothing the reference may link to; why.
@@ -72,39 +72,42 @@ fn resolve_term<'a>(
     term: &str,
     inventory: &InventorySelector,
 ) -> TermResolution<'a> {
-    let term_name = TargetName::new(term);
-    if let Some(glossary_doc_path) = index
-        .glossary_terms
-        .get(&term_name)
-        .filter(|_| inventory.allows_local())
-    {
-        return TermResolution::Local(glossary_doc_path);
-    }
-    // A term several glossaries define is this site's, twice: refused rather
-    // than looked up in another site.
-    let contested = index
-        .ambiguous_definitions
-        .glossary_terms
-        .get(&term_name)
-        .filter(|_| inventory.allows_local());
-    if contested.is_none()
-        && let Some(hit) = resolve_external(
+    let local = if inventory.allows_local() {
+        index.find_term(term)
+    } else {
+        TermLookup::Missing
+    };
+    // A term this site defines twice is refused rather than looked up in
+    // another site.
+    match local {
+        TermLookup::Defined { name, location } => TermResolution::Local(name, location),
+        TermLookup::Contested(documents) => {
+            TermResolution::Unresolved(BrokenLinkKind::AmbiguousTarget {
+                documents: documents.iter().cloned().collect(),
+            })
+        }
+        TermLookup::SeveralCases(names) => {
+            TermResolution::Unresolved(BrokenLinkKind::AmbiguousTermReference {
+                candidates: names.iter().map(|name| name.as_str().to_string()).collect(),
+            })
+        }
+        TermLookup::Missing => resolve_external(
             &index.external_inventories,
             &[TERM_ENTRY_TYPE.to_string()],
             term,
             inventory,
         )
-    {
-        return TermResolution::External(hit);
+        .map_or_else(
+            || {
+                TermResolution::Unresolved(unresolved_kind(
+                    inventory,
+                    &index.external_inventories,
+                    BrokenLinkKind::TermReference,
+                ))
+            },
+            TermResolution::External,
+        ),
     }
-    TermResolution::Unresolved(
-        unresolved_kind(
-            inventory,
-            &index.external_inventories,
-            BrokenLinkKind::TermReference,
-        )
-        .unless_contested(contested),
-    )
 }
 
 /// Where the `:term:` to `term`, written in the page at `doc_path`, leads —
@@ -116,7 +119,7 @@ pub(super) fn term_target(
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
     match resolve_term(index, term, inventory) {
-        TermResolution::Local(glossary_doc) => Some(term_reference_target(term, glossary_doc)),
+        TermResolution::Local(name, location) => Some(term_reference_target(name, location)),
         TermResolution::External(hit) => Some(ReferenceTarget::external(
             None,
             hit.inventory,
@@ -127,20 +130,23 @@ pub(super) fn term_target(
     }
 }
 
-/// The glossary term `term`, defined in `glossary_doc`, as a reference target
-/// — shared with `:any:`.
-pub(super) fn term_reference_target(term: &str, glossary_doc: &str) -> ReferenceTarget {
-    ReferenceTarget::in_document(term, glossary_doc, Some(rinx_ast::term_id(term)))
-        .defined_as(DefinitionKey::Term(TargetName::new(term)))
+/// The glossary term `name`, defined at `location`, as a reference target —
+/// shared with `:any:`.
+pub(super) fn term_reference_target(name: &TermName, location: &TermLocation) -> ReferenceTarget {
+    ReferenceTarget::in_document(
+        name.as_str(),
+        &location.doc_path,
+        Some(location.anchor.clone()),
+    )
+    .defined_as(DefinitionKey::Term(name.clone()))
 }
 
-/// The href a page at `doc_path` links `term`, defined by a glossary in
-/// `glossary_doc`, by.
-pub(super) fn term_href(glossary_doc: &str, term: &str, doc_path: &str) -> String {
+/// The href a page at `doc_path` links the glossary term at `location` by.
+pub(super) fn term_href(location: &TermLocation, doc_path: &str) -> String {
     format!(
         "{}#{}",
-        rinx_index::relative_doc_href(glossary_doc, doc_path),
-        rinx_ast::term_id(term)
+        rinx_index::relative_doc_href(&location.doc_path, doc_path),
+        location.anchor
     )
 }
 
@@ -183,9 +189,10 @@ mod tests {
     fn test_render_inline_term_reference_resolved_with_css_classes() {
         // Given
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("widget"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("widget"),
+            TermLocation::new("glossary.rst", "term-widget"),
+        );
         let mut html = String::new();
         let mut broken_links = Vec::new();
 
@@ -249,9 +256,10 @@ mod tests {
     fn test_render_inline_term_reference_resolves_cross_directory_path() {
         // Given — document is two levels deep, glossary at root
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("api"), "reference/glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("api"),
+            TermLocation::new("reference/glossary.rst", "term-api"),
+        );
         let mut html = String::new();
         let mut broken_links = Vec::new();
 
@@ -278,9 +286,10 @@ mod tests {
     fn test_render_inline_term_reference_custom_display_differs_from_term() {
         // Given
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("environment"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("environment"),
+            TermLocation::new("glossary.rst", "term-environment"),
+        );
         let mut html = String::new();
         let mut broken_links = Vec::new();
 

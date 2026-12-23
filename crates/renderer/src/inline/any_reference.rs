@@ -171,10 +171,7 @@ fn hit_target(hit: &AnyHit<'_>, target: &str, index: &ProjectIndex) -> Reference
             name,
             doc_path: target_doc,
         } => label_reference_target(index, name, target, target_doc),
-        AnyHit::Term {
-            name,
-            doc_path: term_doc,
-        } => term_reference_target(name.as_str(), term_doc),
+        AnyHit::Term { name, location } => term_reference_target(name, location),
         AnyHit::Option {
             qualified_name,
             doc_path: target_doc,
@@ -212,10 +209,7 @@ fn hit_href(hit: &AnyHit<'_>, index: &ProjectIndex, doc_path: &str) -> String {
             name,
             doc_path: target_doc,
         } => label_href(index, name, target_doc, doc_path),
-        AnyHit::Term {
-            name,
-            doc_path: term_doc,
-        } => term_href(term_doc, name.as_str(), doc_path),
+        AnyHit::Term { location, .. } => term_href(location, doc_path),
         AnyHit::Option {
             qualified_name,
             doc_path: target_doc,
@@ -308,8 +302,8 @@ fn write_hit(
 mod tests {
     use super::*;
     use crate::resolution::{DomainObjectResolver, OptionResolver};
-    use rinx_ast::{CObjectType, ObjectName, ObjectType, PyObjectType, TargetName};
-    use rinx_index::EquationLocation;
+    use rinx_ast::{CObjectType, ObjectName, ObjectType, PyObjectType, TargetName, TermName};
+    use rinx_index::{EquationLocation, TermLocation};
 
     /// Renders `` :any:`written` `` from `index.rst`, returning the HTML and
     /// what was reported.
@@ -431,9 +425,10 @@ mod tests {
     fn test_a_term_hit_links_the_glossary_entry() {
         // Given
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("Widget"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("Widget"),
+            TermLocation::new("glossary.rst", "term-Widget"),
+        );
 
         // When
         let (html, _) = render(&index, &Scope::default(), bare("widget"));
@@ -441,7 +436,7 @@ mod tests {
         // Then
         assert_eq!(
             html,
-            "<a class=\"reference internal\" href=\"glossary.html#term-widget\">\
+            "<a class=\"reference internal\" href=\"glossary.html#term-Widget\">\
              <span class=\"xref any std std-term\">widget</span></a>"
         );
     }

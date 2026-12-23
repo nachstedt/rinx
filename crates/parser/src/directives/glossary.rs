@@ -11,7 +11,7 @@ use crate::headings::Adornment;
 use crate::indent::{common_indent, unindent_body_lines};
 use crate::inline::{SourceMap, parse_named_inline_text};
 use rinx_ast::{
-    BlockKind, Diagnostic, DiagnosticCode, Directive, GlossaryEntry, GlossaryTerm, Node,
+    BlockKind, Diagnostic, DiagnosticCode, Directive, GlossaryEntry, GlossaryTerm, Node, TermName,
 };
 
 use super::options::{DirectiveOptions, classify_options, directive_options};
@@ -219,7 +219,7 @@ fn parse_term(line: &str, index: usize, ctx: &ParseCtx<'_>) -> GlossaryTerm {
     let map = SourceMap::single_line(written, index, 0);
     let (text, name) = parse_named_inline_text(written, ctx.default_domain, &map, ctx);
     GlossaryTerm {
-        name,
+        name: TermName::new(&name),
         text,
         index_key: index_key.map(str::to_string),
         block: ctx.record_block_lines(ctx.line_span(index, line.trim_end())),
@@ -411,7 +411,7 @@ mod tests {
         let term = parse_term("*big* a -- b : key", 0, &ParseCtx::default());
 
         // Then
-        assert_eq!(term.name, "big a -- b");
+        assert_eq!(term.name.as_str(), "big a -- b");
         assert_eq!(term.index_key.as_deref(), Some("key"));
         assert_eq!(
             term.text,
@@ -524,7 +524,10 @@ mod tests {
         let entries = entries
             .iter()
             .map(|entry| {
-                let names = entry.terms.iter().map(|term| term.name.clone());
+                let names = entry
+                    .terms
+                    .iter()
+                    .map(|term| term.name.as_str().to_string());
                 (names.collect(), entry.definition.len())
             })
             .collect();

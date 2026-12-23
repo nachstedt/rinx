@@ -5,6 +5,7 @@ use unicode_normalization::UnicodeNormalization;
 use crate::block_id::BlockId;
 use crate::inline_node::{InlineNode, inline_plain_text};
 use crate::node::Node;
+use crate::term_name::TermName;
 
 /// A single entry in a `.. glossary::` directive.
 ///
@@ -48,11 +49,12 @@ impl GlossaryEntry {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GlossaryTerm {
     /// What the term is called: its text without markup, by which `:term:`
-    /// finds it and from which its anchor is made.
+    /// finds it and from which its anchor is made
+    /// ([`crate::DocumentAnchors::term`]).
     ///
     /// Not derivable from [`Self::text`], since Sphinx takes it before
     /// substitutions and smart typography: `|name|` is called `name`.
-    pub name: String,
+    pub name: TermName,
     /// The term as shown, its index key (`term : key`) stripped.
     pub text: Vec<InlineNode>,
     /// The index key (`term : key`): the heading of the general index the
@@ -68,37 +70,14 @@ impl GlossaryTerm {
     /// A term written nowhere in particular — a fixture's, or one whose
     /// position is not known.
     #[must_use]
-    pub fn unplaced(name: impl Into<String>) -> Self {
-        let name = name.into();
+    pub fn unplaced(name: &str) -> Self {
         Self {
-            text: vec![InlineNode::Text(name.clone())],
-            name,
+            text: vec![InlineNode::Text(name.to_string())],
+            name: TermName::new(name),
             index_key: None,
             block: None,
         }
     }
-}
-
-/// Generates the HTML anchor `id` for a glossary term.
-///
-/// Lowercases the term and replaces runs of whitespace with hyphens,
-/// then prepends `"term-"`. This is consistent with Sphinx's HTML output.
-///
-/// # Examples
-///
-/// ```
-/// use rinx_ast::term_id;
-/// assert_eq!(term_id("Environment Variable"), "term-environment-variable");
-/// assert_eq!(term_id("python"), "term-python");
-/// ```
-#[must_use]
-pub fn term_id(term: &str) -> String {
-    let normalized = term
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join("-")
-        .to_lowercase();
-    format!("term-{normalized}")
 }
 
 #[cfg(test)]
@@ -111,7 +90,7 @@ mod tests {
         let entry = GlossaryEntry {
             terms: vec![
                 GlossaryTerm {
-                    name: "x".to_string(),
+                    name: TermName::new("x"),
                     text: vec![
                         InlineNode::Emphasis("É".to_string()),
                         InlineNode::Text(
@@ -128,54 +107,6 @@ mod tests {
 
         // When / Then
         assert_eq!(entry.sort_key(), "e\u{301} -- b... \"it's\"");
-    }
-
-    #[test]
-    fn test_term_id_single_word() {
-        // Given
-        let term = "python";
-
-        // When
-        let id = term_id(term);
-
-        // Then
-        assert_eq!(id, "term-python");
-    }
-
-    #[test]
-    fn test_term_id_multi_word_joins_with_hyphens() {
-        // Given
-        let term = "Environment Variable";
-
-        // When
-        let id = term_id(term);
-
-        // Then
-        assert_eq!(id, "term-environment-variable");
-    }
-
-    #[test]
-    fn test_term_id_normalizes_to_lowercase() {
-        // Given
-        let term = "MY TERM";
-
-        // When
-        let id = term_id(term);
-
-        // Then
-        assert_eq!(id, "term-my-term");
-    }
-
-    #[test]
-    fn test_term_id_collapses_extra_whitespace() {
-        // Given
-        let term = "  term   with   spaces  ";
-
-        // When
-        let id = term_id(term);
-
-        // Then
-        assert_eq!(id, "term-term-with-spaces");
     }
 
     #[test]

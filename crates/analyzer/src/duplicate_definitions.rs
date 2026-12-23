@@ -123,7 +123,7 @@ fn quote_all<'a>(documents: impl Iterator<Item = &'a String>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{EntityId, ObjectName, ObjectType, PyObjectType};
+    use rinx_ast::{EntityId, ObjectName, ObjectType, PyObjectType, TermName};
 
     fn claimants(documents: &[&str]) -> BTreeSet<String> {
         documents.iter().map(ToString::to_string).collect()
@@ -200,7 +200,7 @@ mod tests {
         let contested = &mut index.ambiguous_definitions;
         contested
             .glossary_terms
-            .insert(TargetName::new("bytecode"), claimants(&["a.rst"]));
+            .insert(TermName::new("bytecode"), claimants(&["a.rst"]));
         contested
             .domain_objects
             .entry(ObjectName::new("f"))
@@ -280,7 +280,7 @@ mod tests {
         index
             .ambiguous_definitions
             .glossary_terms
-            .insert(TargetName::new("bytecode"), claimants(&["a.rst", "b.rst"]));
+            .insert(TermName::new("bytecode"), claimants(&["a.rst", "b.rst"]));
         index
             .ambiguous_definitions
             .equations

@@ -168,12 +168,12 @@ pub(crate) fn scoped_reference_target(
 mod tests {
     use rinx_ast::{
         Directive, Document, EntityId, InventorySelector, Node, ObjectName, ObjectType,
-        PyObjectType, SectionId, StdObjectType, TargetName, TargetSearchOrder,
+        PyObjectType, SectionId, StdObjectType, TargetName, TargetSearchOrder, TermName,
     };
     use rinx_entity::EntitySchema;
     use rinx_index::{
         DefinitionKey, DocumentNumbers, EntityRecord, EquationLocation, NumrefSubject,
-        NumrefTarget, ProjectIndex,
+        NumrefTarget, ProjectIndex, TermLocation,
     };
 
     use std::collections::BTreeMap;
@@ -346,9 +346,10 @@ mod tests {
     fn test_reference_target_leads_a_term_to_its_glossary_entry() {
         // Given
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("widget"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("widget"),
+            TermLocation::new("glossary.rst", "term-widget"),
+        );
         let reference = rinx_ast::InlineNode::TermReference {
             display: "widgets".to_string(),
             term: "widget".to_string(),
@@ -364,7 +365,7 @@ mod tests {
             found,
             Some(
                 in_document("widget", "glossary.rst", Some("term-widget"))
-                    .defined_as(DefinitionKey::Term(TargetName::new("widget")))
+                    .defined_as(DefinitionKey::Term(TermName::new("widget")))
             )
         );
     }
@@ -499,9 +500,10 @@ mod tests {
     fn test_reference_target_leads_an_any_reference_to_its_one_hit() {
         // Given
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("widget"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("widget"),
+            TermLocation::new("glossary.rst", "term-widget"),
+        );
         let reference = rinx_ast::InlineNode::AnyReference {
             display: None,
             target: "widget".to_string(),
@@ -518,7 +520,7 @@ mod tests {
             found,
             Some(
                 in_document("widget", "glossary.rst", Some("term-widget"))
-                    .defined_as(DefinitionKey::Term(TargetName::new("widget")))
+                    .defined_as(DefinitionKey::Term(TermName::new("widget")))
             )
         );
     }
@@ -527,9 +529,10 @@ mod tests {
     fn test_reference_target_has_none_for_an_ambiguous_any_reference() {
         // Given — a label and a term of one name
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("widget"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("widget"),
+            TermLocation::new("glossary.rst", "term-widget"),
+        );
         index
             .targets
             .insert(TargetName::new("widget"), "setup.rst".to_string());

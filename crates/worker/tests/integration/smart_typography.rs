@@ -67,7 +67,7 @@ fn test_smart_typography_changes_what_is_shown_and_no_name() {
         "What’s brand-new in a–b",
         "href=\"https://example.com/a--b\">it’s here</a>",
         "href=\"#it-s-named\">It’s Named</a>",
-        "id=\"term-dog's-life\"",
+        "id=\"term-dog-s-life\"",
         ">dog’s life",
         "it's</code>” and \"so\"",
     ] {

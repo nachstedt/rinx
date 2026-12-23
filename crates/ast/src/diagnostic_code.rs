@@ -102,7 +102,8 @@ diagnostic_codes! {
     LinkAmbiguousAny => "link.ambiguous-any",
     /// A reference to a name several documents define, so it links to none
     /// of them. Each definition is reported on its own page, under its
-    /// family's `duplicate` code.
+    /// family's `duplicate` code. Or a `:term:` written in a case no term
+    /// has, which several terms match without it.
     LinkAmbiguousTarget => "link.ambiguous-target",
     /// A domain-object role that resolved only via an object-type alias — the
     /// definition's own type differs from the one the role asked for.

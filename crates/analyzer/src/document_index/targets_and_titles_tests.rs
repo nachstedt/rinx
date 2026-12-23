@@ -3,7 +3,7 @@
 //! domain or scope handling.
 
 use super::*;
-use rinx_ast::{InlineNode, ObjectType, PyObjectType, TableSource, TargetSearchOrder};
+use rinx_ast::{InlineNode, ObjectType, PyObjectType, TableSource, TargetSearchOrder, TermName};
 
 #[test]
 fn test_analyze_returns_default_index_for_empty_document() {
@@ -170,8 +170,11 @@ fn test_analyze_registers_glossary_terms() {
     // Then
     assert_eq!(index.glossary_terms.len(), 1);
     assert_eq!(
-        index.glossary_terms.get(&TargetName::new("environment")),
-        Some(&"glossary.rst".to_string())
+        index.glossary_terms.get(&TermName::new("environment")),
+        Some(&rinx_index::TermLocation::new(
+            "glossary.rst",
+            "term-environment"
+        ))
     );
 }
 
@@ -197,16 +200,8 @@ fn test_analyze_registers_all_terms_in_multi_term_entry() {
 
     // Then
     assert_eq!(index.glossary_terms.len(), 2);
-    assert!(
-        index
-            .glossary_terms
-            .contains_key(&TargetName::new("term 1"))
-    );
-    assert!(
-        index
-            .glossary_terms
-            .contains_key(&TargetName::new("term 2"))
-    );
+    assert!(index.glossary_terms.contains_key(&TermName::new("term 1")));
+    assert!(index.glossary_terms.contains_key(&TermName::new("term 2")));
 }
 
 #[test]

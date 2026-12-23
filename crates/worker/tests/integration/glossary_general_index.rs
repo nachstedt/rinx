@@ -105,9 +105,7 @@ fn test_a_term_with_a_semicolon_is_an_entry_and_a_subentry() {
 
     // Then
     assert!(
-        html.contains(
-            "<li>loop<ul>\n<li>endless <strong><a href=\"page.html#term-loop;-endless\">"
-        ),
+        html.contains("<li>loop<ul>\n<li>endless <strong><a href=\"page.html#term-loop-endless\">"),
         "{html}"
     );
 }

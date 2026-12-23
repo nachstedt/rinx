@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 /// command-line option — exactly as its definition or reference spells it.
 ///
 /// Unlike a [`crate::TargetName`], which folds case and whitespace because a
-/// reST label and a glossary term are matched that way, an object name is
+/// reST label is matched that way, an object name is
 /// kept verbatim: Sphinx keys `py`, `c` and `std:cmdoption` objects
 /// case-sensitively, so `PyObject_Malloc` and `PyObject_MALLOC`, or the
 /// options `-X` and `-x`, are different objects. A type of its own, so a name

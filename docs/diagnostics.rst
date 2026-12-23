@@ -89,7 +89,8 @@ link.ambiguous-target
 
 A reference to a name several documents define, so it links to none of them.
 Each definition is reported on its own page, under its family's ``duplicate``
-code.
+code. Or a ``:term:`` written in a case no term has, which several terms match
+without it.
 
 link.type-mismatch
 ~~~~~~~~~~~~~~~~~~

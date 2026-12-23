@@ -68,7 +68,7 @@ use copied_content::CopiedContent;
 use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
-use rinx_ast::{Document, ResolvedLanguage, TargetName};
+use rinx_ast::{Document, ResolvedLanguage, TargetName, TermName};
 use rinx_index::{AnonymousLinks, DocumentHyperlinkTargets, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
@@ -274,6 +274,13 @@ impl<'a> RenderCtx<'a> {
     /// render without the `id` the first one already wrote.
     pub(crate) fn claim_anchor_id(&mut self, id: &str) -> bool {
         !self.withholds_ids() && self.anchor_ids.insert(id.to_string())
+    }
+
+    /// The `id` the glossary term `name` carries, when the page does not hold
+    /// it yet, as [`Self::claim_anchor_id`] decides.
+    pub(crate) fn claim_term_id(&mut self, name: &TermName) -> Option<&'a str> {
+        let anchors = self.anchors;
+        anchors.term(name).filter(|id| self.claim_anchor_id(id))
     }
 
     /// The anchor the general index links an entry to, `id`, to be written —

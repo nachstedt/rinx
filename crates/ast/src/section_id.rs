@@ -16,6 +16,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use unicode_normalization::UnicodeNormalization;
 
+use crate::term_name::TermName;
+
 /// Characters docutils replaces with a two-letter ASCII expansion before
 /// normalizing. Transcribed from docutils' `_non_id_translate_digraphs`
 /// rather than re-derived, so the two cannot drift as either side changes.
@@ -142,26 +144,7 @@ impl<'de> Deserialize<'de> for SectionId {
 /// to a generated name.
 #[must_use]
 pub fn section_slug(title: &str) -> String {
-    let digraphs: BTreeMap<char, &str> = DIGRAPHS.into_iter().collect();
-    let translate: BTreeMap<char, char> = TRANSLATE.into_iter().collect();
-
-    let mut expanded = String::with_capacity(title.len());
-    for ch in title.to_lowercase().chars() {
-        if let Some(replacement) = digraphs.get(&ch) {
-            expanded.push_str(replacement);
-        } else if let Some(replacement) = translate.get(&ch) {
-            expanded.push(*replacement);
-        } else {
-            expanded.push(ch);
-        }
-    }
-
-    // NFKD splits an accented letter into its base plus a combining mark; the
-    // ASCII filter then keeps the base and drops the mark, which is how `é`
-    // becomes `e` rather than disappearing.
-    let ascii: String = expanded.nfkd().filter(char::is_ascii).collect();
-
-    let collapsed = ascii.split_whitespace().collect::<Vec<_>>().join(" ");
+    let collapsed = ascii_words(&title.to_lowercase());
     let mut slug = String::with_capacity(collapsed.len());
     let mut pending_hyphen = false;
     for ch in collapsed.chars() {
@@ -181,6 +164,52 @@ pub fn section_slug(title: &str) -> String {
     leading_trimmed.trim_end_matches('-').to_string()
 }
 
+/// Converts `text` into the form of the ids Sphinx itself makes, a glossary
+/// term's among them.
+///
+/// A port of `_make_id` of `sphinx/util/nodes.py`, which unlike docutils'
+/// [`section_slug`] keeps capitals, `.` and `_`. Empty when nothing usable is
+/// left.
+fn sphinx_slug(text: &str) -> String {
+    let mut slug = String::with_capacity(text.len());
+    for ch in ascii_words(text).chars() {
+        if ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_') {
+            slug.push(ch);
+        } else if !slug.ends_with('-') {
+            slug.push('-');
+        }
+    }
+    // `^[-0-9._]+|-+$`
+    slug.trim_start_matches(|c: char| matches!(c, '-' | '.' | '_') || c.is_ascii_digit())
+        .trim_end_matches('-')
+        .to_string()
+}
+
+/// `text` in ASCII, its words separated by one space: the digraphs expanded,
+/// the stroked and hooked letters mapped, any other letter reduced to its
+/// base, and what is still not ASCII dropped.
+fn ascii_words(text: &str) -> String {
+    let digraphs: BTreeMap<char, &str> = DIGRAPHS.into_iter().collect();
+    let translate: BTreeMap<char, char> = TRANSLATE.into_iter().collect();
+
+    let mut expanded = String::with_capacity(text.len());
+    for ch in text.chars() {
+        if let Some(replacement) = digraphs.get(&ch) {
+            expanded.push_str(replacement);
+        } else if let Some(replacement) = translate.get(&ch) {
+            expanded.push(*replacement);
+        } else {
+            expanded.push(ch);
+        }
+    }
+
+    // NFKD splits an accented letter into its base plus a combining mark; the
+    // ASCII filter then keeps the base and drops the mark, which is how `é`
+    // becomes `e` rather than disappearing.
+    let ascii: String = expanded.nfkd().filter(char::is_ascii).collect();
+    ascii.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 /// Hands out the anchor ids of one document so that no two are alike, the
 /// counterpart of docutils' `document.ids` and `document.id_counter`.
 ///
@@ -197,6 +226,9 @@ pub struct AnchorIdAllocator {
     used: BTreeSet<String>,
     /// Per-prefix counters, mirroring docutils' `document.id_counter`.
     counters: BTreeMap<String, usize>,
+    /// How many numbered ids glossary terms were given, Sphinx's
+    /// `new_serialno('term')`: counted apart from docutils' and from 0.
+    numbered_terms: usize,
 }
 
 impl AnchorIdAllocator {
@@ -233,6 +265,23 @@ impl AnchorIdAllocator {
             self.allocate_numbered("target")
         } else {
             self.allocate(&slug)
+        }
+    }
+
+    /// The id for the next glossary term, called `name`: Sphinx's
+    /// `make_id(…, 'term', name)`. A name that leaves nothing usable, and one
+    /// whose id is taken, get `term-0`, `term-1`, ….
+    pub(crate) fn allocate_term(&mut self, name: &TermName) -> String {
+        let slug = sphinx_slug(&format!("term-{}", name.as_str()));
+        if slug != "term" && self.used.insert(slug.clone()) {
+            return slug;
+        }
+        loop {
+            let candidate = format!("term-{}", self.numbered_terms);
+            self.numbered_terms += 1;
+            if self.used.insert(candidate.clone()) {
+                return candidate;
+            }
         }
     }
 
@@ -531,6 +580,46 @@ mod tests {
 
         // Then
         assert_eq!(restored.as_str(), "overview-1");
+    }
+
+    #[test]
+    fn test_sphinx_slug_spells_an_id_as_sphinx_does() {
+        // Given / When / Then — what `_make_id` returns
+        for (text, id) in [
+            ("term-GIL", "term-GIL"),
+            ("term-I/O-bound", "term-I-O-bound"),
+            ("term-a  -- b", "term-a-b"),
+            ("term-__slots__", "term-__slots__"),
+            ("term-...", "term-..."),
+            (
+                "term-Stra\u{df}e \u{c9}t\u{e9} \u{142}",
+                "term-Strasze-Ete-l",
+            ),
+            ("term-\u{74b0}\u{5883}", "term"),
+            ("1._-x-", "x"),
+        ] {
+            assert_eq!(sphinx_slug(text), id, "{text}");
+        }
+    }
+
+    #[test]
+    fn test_ascii_words_keeps_the_case_and_joins_words_with_one_space() {
+        // Given / When / Then
+        assert_eq!(ascii_words(" \u{c9}t\u{e9}\t  \u{e6} B "), "Ete ae B");
+    }
+
+    #[test]
+    fn test_allocate_term_numbers_what_has_no_free_id_from_zero() {
+        // Given
+        let mut allocator = AnchorIdAllocator::new();
+        let mut allocate = |name: &str| allocator.allocate_term(&TermName::new(name));
+
+        // When / Then — `term-1` is taken by the term `1`
+        assert_eq!(allocate("C"), "term-C");
+        assert_eq!(allocate("c"), "term-c");
+        assert_eq!(allocate("1"), "term-1");
+        assert_eq!(allocate(">>>"), "term-0");
+        assert_eq!(allocate("C++"), "term-2");
     }
 
     #[test]

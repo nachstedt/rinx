@@ -426,8 +426,8 @@ fn test_analyze_lists_a_glossary_term_as_a_main_entry() {
     assert_eq!(
         index.genindex_entries,
         [
-            entry("Big Term", None, Some("k"), "term-big-term"),
-            entry("loop", Some("endless"), None, "term-loop;-endless"),
+            entry("Big Term", None, Some("k"), "term-Big-Term"),
+            entry("loop", Some("endless"), None, "term-loop-endless"),
         ]
     );
 }

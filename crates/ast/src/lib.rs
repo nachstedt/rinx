@@ -111,6 +111,7 @@ mod syntax;
 mod table;
 mod target_name;
 mod target_search_order;
+mod term_name;
 mod toctree;
 mod uml;
 mod version_change_kind;
@@ -163,7 +164,7 @@ pub use enumerator::{Enumerator, EnumeratorError, EnumeratorFormat, EnumeratorSe
 pub use explicit_target::{
     ExplicitTarget, ExplicitTargetKind, TargetSite, duplicate_explicit_targets, explicit_targets,
 };
-pub use glossary_entry::{GlossaryEntry, GlossaryTerm, term_id};
+pub use glossary_entry::{GlossaryEntry, GlossaryTerm};
 pub use grid::{
     ChildAlign, ChildDirection, ColumnPrefix, ColumnSpec, Grid, GridItem, Gutter, InvalidMediaSpec,
     MediaDomain, MediaSpec, MediaValue,
@@ -221,6 +222,7 @@ pub use syntax::{
 pub use table::{TableAlign, TableCell, TableRow, TableSource, TableWidths};
 pub use target_name::TargetName;
 pub use target_search_order::TargetSearchOrder;
+pub use term_name::TermName;
 pub use toctree::{NumberedDepth, TocEntry, Toctree, ToctreeFlag, ToctreeOptions};
 pub use uml::{Uml, UmlSource};
 pub use version_change_kind::VersionChangeKind;

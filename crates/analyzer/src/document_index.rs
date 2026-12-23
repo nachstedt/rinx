@@ -6,7 +6,7 @@ use rinx_ast::{
 };
 use rinx_index::{
     DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry, GenIndexRedirect,
-    GenIndexRedirectKind, ProjectIndex,
+    GenIndexRedirectKind, ProjectIndex, TermLocation,
 };
 use rinx_scope::DocumentScopes;
 
@@ -102,7 +102,9 @@ pub(crate) fn analyze_with_definitions<'m>(
         &doc.nodes, &anchors, &doc.path, &mut index, &mut spans, source_map,
     );
     let scopes = DocumentScopes::of(&doc.nodes);
-    index_nodes(&doc.nodes, &doc.path, &mut index, &mut spans, &scopes);
+    index_nodes(
+        &doc.nodes, &doc.path, &mut index, &mut spans, &scopes, &anchors,
+    );
     index_inline_index_entries(&doc.nodes, &doc.path, &mut index);
     let numbering = collect_numbering(doc, &anchors);
     if !numbering.steps.is_empty() {
@@ -308,20 +310,22 @@ fn index_entity(
 ///
 /// `scopes` holds the names every domain object in the document is qualified
 /// to — computed once, in one walk, by [`DocumentScopes`], so the keys indexed
-/// here and the anchor `id`s the renderer writes come from the same answer.
+/// here and the anchor `id`s the renderer writes come from the same answer;
+/// `anchors` is the same for a glossary term's.
 pub(super) fn index_nodes(
     nodes: &[Node],
     doc_path: &str,
     index: &mut ProjectIndex,
     spans: &mut DefinitionSpans<'_>,
     scopes: &DocumentScopes,
+    anchors: &DocumentAnchors,
 ) {
     record_target_titles(nodes, index);
     for node in nodes {
-        index_node(node, doc_path, index, spans, scopes);
+        index_node(node, doc_path, index, spans, scopes, anchors);
         for_each_child(node, &mut |child| {
             if let Child::Nodes(children) = child {
-                index_nodes(children, doc_path, index, spans, scopes);
+                index_nodes(children, doc_path, index, spans, scopes, anchors);
             }
         });
     }
@@ -336,13 +340,16 @@ fn index_node(
     index: &mut ProjectIndex,
     spans: &mut DefinitionSpans<'_>,
     scopes: &DocumentScopes,
+    anchors: &DocumentAnchors,
 ) {
     let Node::Directive { directive, block } = node else {
         return;
     };
     match directive {
         Directive::Entity(entity) => index_entity(entity, doc_path, index, spans),
-        Directive::Glossary { entries, .. } => index_glossary(entries, doc_path, index, spans),
+        Directive::Glossary { entries, .. } => {
+            index_glossary(entries, doc_path, index, spans, anchors);
+        }
         Directive::Index { entries, id } => index_genindex_entries(entries, id, doc_path, index),
         Directive::DomainObject { object } => {
             let lines = spans.block_lines(*block);
@@ -367,32 +374,34 @@ fn index_node(
 }
 
 /// Records every term of a glossary, where each was written, and its entry in
-/// the general index: Sphinx's `('single', term, id, 'main', index_key)`.
+/// the general index: Sphinx's `('single', term, id, 'main', index_key)`. Its
+/// id is `anchors`', which the page writes.
 fn index_glossary(
     entries: &[rinx_ast::GlossaryEntry],
     doc_path: &str,
     index: &mut ProjectIndex,
     spans: &mut DefinitionSpans<'_>,
+    anchors: &DocumentAnchors,
 ) {
     for term in entries.iter().flat_map(|entry| &entry.terms) {
-        let name = TargetName::new(&term.name);
+        let anchor = anchors.term(&term.name).unwrap_or_default();
         index
             .glossary_terms
-            .insert(name.clone(), doc_path.to_string());
+            .insert(term.name.clone(), TermLocation::new(doc_path, anchor));
         let lines = spans.block_lines(term.block);
-        spans.record(DefinitionKey::Term(name), lines);
+        spans.record(DefinitionKey::Term(term.name.clone()), lines);
         // Nothing to list, which Sphinx reports as an invalid entry.
-        if term.name.trim().is_empty() {
+        if term.name.as_str().is_empty() {
             continue;
         }
-        let (primary, subentry) = rinx_ast::split_single_index_value(&term.name);
+        let (primary, subentry) = rinx_ast::split_single_index_value(term.name.as_str());
         index.genindex_entries.push(GenIndexEntry {
             primary,
             subentry,
             index_key: term.index_key.clone(),
             main: true,
             doc_path: doc_path.to_string(),
-            anchor: rinx_ast::term_id(&term.name),
+            anchor: anchor.to_string(),
         });
     }
 }

@@ -80,6 +80,14 @@ incompatible ways.
   fragment no longer reaches its place. Names made of lowercase letters, digits
   and single hyphens, starting with a letter, keep their `id`, except that one
   whose `id` another name of the page already has gets a number after it.
+- A glossary term keeps its case in its `id` and in `objects.inv`, and its `id`
+  is spelled as Sphinx spells it: `GIL` is listed as `GIL` at `#term-GIL` (was
+  `gil` at `#term-gil`), and `>>>` is `#term-0`. A hand-written link to an old
+  fragment no longer reaches its term. `:term:` takes the term spelled as
+  written, else the one spelled so in another case, here and in other sites'
+  inventories. So terms that differ only in case are no longer duplicates; a
+  `:term:` that matches several of them only in another case reports
+  `link.ambiguous-target`.
 
 ### Removed
 

@@ -1,6 +1,7 @@
 //! The anchor `id`s that follow from what a definition is called: an entity's
-//! and an equation's, beside [`crate::term_id`] and
-//! [`crate::domain_object_anchor`] for the other kinds.
+//! and an equation's, beside [`crate::domain_object_anchor`] for a domain
+//! object's. A glossary term's follows from its page's other terms too
+//! ([`crate::DocumentAnchors::term`]).
 //!
 //! Here because [`crate::DocumentAnchors`] keeps the document's other ids
 //! clear of them, and every later phase links to them.

@@ -31,7 +31,7 @@ fn test_of_admits_labels_equations_and_entities_only() {
     assert!(Renamed::of(Some(&DefinitionKey::Equation(name.clone()))).is_ok());
     assert_eq!(Renamed::of(None), Err(RenameRefusal::Document));
     assert_eq!(
-        Renamed::of(Some(&DefinitionKey::Term(name))),
+        Renamed::of(Some(&DefinitionKey::Term(rinx_ast::TermName::new("x")))),
         Err(RenameRefusal::Term)
     );
 }

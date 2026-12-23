@@ -8,7 +8,7 @@ use super::*;
 use rinx_ast::{
     AdmonitionKind, AttributeValue, DescriptionFlags, DomainObjectBody, EntityBody, EntityId,
     GlossaryEntry, GlossaryTerm, InlineNode, LinkDestination, ModuleOptions, NonEmptyVector,
-    ObjectName, ObjectType, Position, PyObjectType, SectionId, Span, TableSource,
+    ObjectName, ObjectType, Position, PyObjectType, SectionId, Span, TableSource, TermName,
 };
 use rinx_index::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
 
@@ -163,13 +163,13 @@ fn test_analyze_with_sites_records_each_glossary_term() {
         &map,
     );
 
-    // Then — by the normalized name the index keys a term by
+    // Then — by the name each term is written with
     assert_eq!(
-        sites.get(&DefinitionKey::Term(TargetName::new("api"))),
+        sites.get(&DefinitionKey::Term(TermName::new("API"))),
         Some(&site_at(3, 6))
     );
     assert_eq!(
-        sites.get(&DefinitionKey::Term(TargetName::new("interface"))),
+        sites.get(&DefinitionKey::Term(TermName::new("Interface"))),
         Some(&site_at(4, 12))
     );
 }

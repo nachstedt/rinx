@@ -6,7 +6,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::*;
-use rinx_ast::{EntityBody, EntityId, ObjectName, ObjectType, PyObjectType};
+use rinx_ast::{EntityBody, EntityId, ObjectName, ObjectType, PyObjectType, TermName};
 
 /// The index `source`, parsed as `page.rst`, analyzes to.
 fn analyze_source(source: &str) -> ProjectIndex {
@@ -36,13 +36,13 @@ fn entity(id: &str) -> Node {
 fn test_analyze_contests_a_glossary_term_defined_twice() {
     // When
     let index = analyze_source(
-        ".. glossary::\n\n   foo\n      First.\n\n   bar\n      Other.\n\n   Foo\n      Second.\n",
+        ".. glossary::\n\n   foo\n      First.\n\n   bar\n      Other.\n\n   foo\n      Second.\n",
     );
 
     // Then
-    let foo = TargetName::new("foo");
+    let foo = TermName::new("foo");
     assert!(!index.glossary_terms.contains_key(&foo));
-    assert!(index.glossary_terms.contains_key(&TargetName::new("bar")));
+    assert!(index.glossary_terms.contains_key(&TermName::new("bar")));
     assert_eq!(
         index.ambiguous_definitions.glossary_terms.get(&foo),
         Some(&page_alone())

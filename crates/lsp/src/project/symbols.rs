@@ -15,8 +15,7 @@ use std::path::{Path, PathBuf};
 use lsp_types::SymbolKind;
 use rinx_analyzer::DocumentAnalysis;
 use rinx_ast::{
-    Directive, Document, Node, Position, SectionId, TargetName, allocate_section_ids,
-    inline_plain_text, walk_nodes,
+    Document, Node, Position, SectionId, TargetName, allocate_section_ids, inline_plain_text,
 };
 use rinx_index::{DefinitionKey, DefinitionSite};
 
@@ -49,7 +48,6 @@ impl DocumentSymbols {
     pub fn of(document: &Document, analysis: &DocumentAnalysis) -> Self {
         let sites = analysis.definition_sites();
         let titles = section_titles(document);
-        let terms = term_spellings(document);
         // An entity is a label too, recorded at the same site; every
         // reference to it names the entity, so it is listed once, as one.
         let entity_labels: BTreeMap<TargetName, Position> = sites
@@ -71,13 +69,9 @@ impl DocumentSymbols {
                         }
                         (name.as_str().to_string(), SymbolKind::KEY)
                     }
-                    DefinitionKey::Term(name) => (
-                        terms
-                            .get(name)
-                            .map_or(name.as_str(), String::as_str)
-                            .to_string(),
-                        SymbolKind::ENUM_MEMBER,
-                    ),
+                    DefinitionKey::Term(name) => {
+                        (name.as_str().to_string(), SymbolKind::ENUM_MEMBER)
+                    }
                     DefinitionKey::Object(object_type, name) => {
                         (name.as_str().to_string(), symbol_kind(*object_type))
                     }
@@ -145,25 +139,6 @@ fn section_titles(document: &Document) -> BTreeMap<SectionId, String> {
         .collect()
 }
 
-/// Each glossary term of `document` by the name the index keys it under,
-/// with the spelling it was written in — the later of two, as the index
-/// keeps the later definition.
-fn term_spellings(document: &Document) -> BTreeMap<TargetName, String> {
-    let mut spellings = BTreeMap::new();
-    walk_nodes(&document.nodes, &mut |node| {
-        if let Node::Directive {
-            directive: Directive::Glossary { entries, .. },
-            ..
-        } = node
-        {
-            for term in entries.iter().flat_map(|entry| &entry.terms) {
-                spellings.insert(TargetName::new(&term.name), term.name.clone());
-            }
-        }
-    });
-    spellings
-}
-
 /// The title of the section `id`, or its id when it has none to show.
 fn section_title(titles: &BTreeMap<SectionId, String>, id: &SectionId) -> String {
     let title = titles.get(id).cloned().unwrap_or_default();
@@ -173,7 +148,7 @@ fn section_title(titles: &BTreeMap<SectionId, String>, id: &SectionId) -> String
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{EntityBody, EntityId, Span};
+    use rinx_ast::{Directive, EntityBody, EntityId, Span};
 
     fn symbols_of(text: &str) -> Vec<(String, SymbolKind)> {
         let parsed = rinx_parser::parse("guide.rst", text, &rinx_parser::ParseCtx::default());
@@ -311,28 +286,6 @@ Guide
             Some("Usage")
         );
         assert_eq!(titles.len(), 2);
-    }
-
-    #[test]
-    fn test_term_spellings_keeps_each_term_as_written() {
-        // Given — a glossary inside a note
-        let document = rinx_parser::parse(
-            "guide.rst",
-            ".. note::\n\n   .. glossary::\n\n      Build Step\n         A step.\n",
-            &rinx_parser::ParseCtx::default(),
-        )
-        .document;
-
-        // When
-        let spellings = term_spellings(&document);
-
-        // Then
-        assert_eq!(
-            spellings
-                .get(&TargetName::new("build step"))
-                .map(String::as_str),
-            Some("Build Step")
-        );
     }
 
     #[test]

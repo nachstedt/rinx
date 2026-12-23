@@ -17,7 +17,7 @@
 //!   Sphinx's `:any:` finds nothing, since its `:ref:` needs a title to show;
 //! - an option with the ambient `.. program::`, through
 //!   [`OptionResolver::resolve_local`];
-//! - a glossary term case-insensitively, as `:term:` does — Sphinx 9's
+//! - a glossary term as written, else in any case, as `:term:` does — Sphinx 9's
 //!   `:any:` misses every term, keying its lookup differently from how it
 //!   stores them;
 //! - a document by its name relative to the referencing one, or from the
@@ -31,8 +31,10 @@
 //! Another site's inventory is searched only when nothing local answers, and
 //! the first listing wins — intersphinx reports no ambiguity for `:any:`.
 
-use rinx_ast::{Domain, InventorySelector, ObjectName, ObjectType, TargetName, TargetSearchOrder};
-use rinx_index::{EquationLocation, ProjectIndex, SpecialPage};
+use rinx_ast::{
+    Domain, InventorySelector, ObjectName, ObjectType, TargetName, TargetSearchOrder, TermName,
+};
+use rinx_index::{EquationLocation, ProjectIndex, SpecialPage, TermLocation, TermLookup};
 use rinx_scope::Scope;
 
 use super::{
@@ -45,8 +47,11 @@ use super::{
 pub(crate) enum AnyHit<'a> {
     /// A `.. _label:` (or any other `:ref:` target, an entity's included).
     Label { name: TargetName, doc_path: &'a str },
-    /// A glossary term, defined in `doc_path`.
-    Term { name: TargetName, doc_path: &'a str },
+    /// A glossary term, by its name in its glossary.
+    Term {
+        name: &'a TermName,
+        location: &'a TermLocation,
+    },
     /// A `.. option::`, under the program-qualified name it matched.
     Option {
         qualified_name: String,
@@ -78,7 +83,8 @@ impl AnyHit<'_> {
     pub(crate) fn disambiguating_role(&self, target: &str) -> String {
         match self {
             Self::Label { .. } | Self::SpecialPage { .. } => format!(":std:ref:`{target}`"),
-            Self::Term { .. } => format!(":std:term:`{target}`"),
+            // The target may be written in a case several terms match.
+            Self::Term { name, .. } => format!(":std:term:`{}`", name.as_str()),
             Self::Option { .. } => format!(":std:option:`{target}`"),
             Self::Document { .. } => format!(":std:doc:`{target}`"),
             Self::Equation { .. } => format!(":math:eq:`{target}`"),
@@ -152,16 +158,28 @@ impl<'a> AnyResolver<'_, 'a> {
     fn contested_claimants(&self, target: &str) -> std::collections::BTreeSet<String> {
         let name = TargetName::new(target);
         let contested = &self.index.ambiguous_definitions;
-        [
-            contested.targets.get(&name),
-            contested.glossary_terms.get(&name),
-            contested.equations.get(&name),
-        ]
-        .into_iter()
-        .flatten()
-        .flatten()
-        .cloned()
-        .collect()
+        let terms: Vec<&String> = match self.index.find_term(target) {
+            TermLookup::Contested(claimants) => claimants.iter().collect(),
+            TermLookup::SeveralCases(names) => names
+                .into_iter()
+                .flat_map(|name| {
+                    let defined = self.index.glossary_terms.get(name);
+                    let claimants = contested.glossary_terms.get(name);
+                    defined
+                        .map(|location| &location.doc_path)
+                        .into_iter()
+                        .chain(claimants.into_iter().flatten())
+                })
+                .collect(),
+            TermLookup::Defined { .. } | TermLookup::Missing => Vec::new(),
+        };
+        [contested.targets.get(&name), contested.equations.get(&name)]
+            .into_iter()
+            .flatten()
+            .flatten()
+            .chain(terms)
+            .cloned()
+            .collect()
     }
 
     /// Every hit of this site, in the module documentation's order.
@@ -194,12 +212,7 @@ impl<'a> AnyResolver<'_, 'a> {
                 doc_path: option_doc,
             });
         }
-        if let Some(term_doc) = self.index.glossary_terms.get(&name) {
-            hits.push(AnyHit::Term {
-                name: name.clone(),
-                doc_path: term_doc,
-            });
-        }
+        hits.extend(self.term_hits(target));
         if let Some(document) = resolve_document(self.index, doc_path, target) {
             hits.push(AnyHit::Document { doc_path: document });
         }
@@ -212,6 +225,24 @@ impl<'a> AnyResolver<'_, 'a> {
         }
         hits.extend(self.domain_object_hits(scope, Domain::Py, target));
         hits
+    }
+
+    /// The glossary term `target` names, or every one that differs from it
+    /// only in case when none is spelled so — none if one of those is itself
+    /// contested, which [`Self::contested_claimants`] then reports.
+    fn term_hits(&self, target: &str) -> Vec<AnyHit<'a>> {
+        match self.index.find_term(target) {
+            TermLookup::Defined { name, location } => vec![AnyHit::Term { name, location }],
+            TermLookup::SeveralCases(names) => names
+                .into_iter()
+                .map(|name| {
+                    let (name, location) = self.index.glossary_terms.get_key_value(name)?;
+                    Some(AnyHit::Term { name, location })
+                })
+                .collect::<Option<Vec<_>>>()
+                .unwrap_or_default(),
+            TermLookup::Contested(_) | TermLookup::Missing => Vec::new(),
+        }
     }
 
     /// The objects of `domain` the target names: every object under the
@@ -352,17 +383,37 @@ mod tests {
     fn test_resolve_finds_a_glossary_term() {
         // Given
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("Widget"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("Widget"),
+            TermLocation::new("glossary.rst", "term-Widget"),
+        );
 
         // When / Then
         assert_eq!(
             resolve(&index, "widget"),
             AnyResolution::Local(vec![AnyHit::Term {
-                name: TargetName::new("widget"),
-                doc_path: "glossary.rst",
+                name: &TermName::new("Widget"),
+                location: &TermLocation::new("glossary.rst", "term-Widget"),
             }])
+        );
+    }
+
+    #[test]
+    fn test_resolve_refuses_terms_differing_in_case_of_which_one_is_contested() {
+        // Given
+        let mut index = ProjectIndex::default();
+        index
+            .glossary_terms
+            .insert(TermName::new("GIL"), TermLocation::new("a.rst", "term-GIL"));
+        index.ambiguous_definitions.glossary_terms.insert(
+            TermName::new("Gil"),
+            ["b.rst", "c.rst"].map(str::to_string).into(),
+        );
+
+        // When / Then
+        assert_eq!(
+            resolve(&index, "gil"),
+            AnyResolution::Contested(["a.rst", "b.rst", "c.rst"].map(str::to_string).into())
         );
     }
 

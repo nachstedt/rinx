@@ -980,6 +980,9 @@ Standard (``std``)
      - - A directive or target between the entries is reported
          (``glossary.dropped-markup``), which Sphinx drops without a word, and
          text above the first term is shown.
+       - A ``:term:`` that several terms match only in another case is reported
+         as ``link.ambiguous-target`` and not linked; Sphinx links the last
+         one it read.
    * - .. _compatibility-envvar:
 
        ``.. envvar::`` and ``:envvar:``

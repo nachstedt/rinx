@@ -155,6 +155,32 @@ fn test_definition_of_a_term_is_its_line_in_the_glossary() {
 }
 
 #[test]
+fn test_definition_of_a_term_is_the_one_spelled_as_written() {
+    // Given — two terms differing in case, and one written in another case
+    let glossary = ".. glossary::\n\n   GIL\n      A.\n\n   Gil\n      B.\n\n   API\n      C.\n";
+    for (index, (reference, line)) in [("GIL", 2), ("Gil", 5), ("api", 8)].iter().enumerate() {
+        let (workspace, mut state) = server_over(
+            &format!("definition_term_case_{index}"),
+            &[("glossary.rst", glossary)],
+            &format!("A :term:`{reference}`.\n"),
+        );
+
+        // When
+        let found = definition_in_notes(&workspace, &mut state, 10);
+
+        // Then
+        assert_eq!(
+            found,
+            Some(GotoDefinitionResponse::Scalar(Location::new(
+                workspace.uri("glossary.rst"),
+                on_line(*line, 3, 6)
+            ))),
+            "{reference}"
+        );
+    }
+}
+
+#[test]
 fn test_definition_of_a_domain_object_is_its_directive() {
     // Given
     let api = "API\n===\n\n.. py:module:: pkg\n\n.. py:function:: run()\n\n   Runs.\n";

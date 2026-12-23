@@ -7,7 +7,7 @@ use super::super::document_index::analyze;
 use super::*;
 use rinx_ast::{
     Directive, Document, Domain, InlineNode, Node, NonEmptyVector, ObjectType, TableSource,
-    TargetName,
+    TargetName, TermName,
 };
 
 /// Looks up a domain object by the pre-refactor flat `"domain:objtype:name"`
@@ -387,7 +387,7 @@ fn test_analyze_indexes_a_cmdoptions_body_once_shared_across_flags() {
     assert!(
         index
             .glossary_terms
-            .contains_key(&TargetName::new("compression"))
+            .contains_key(&TermName::new("compression"))
     );
 }
 #[test]

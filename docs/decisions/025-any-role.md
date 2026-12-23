@@ -40,7 +40,7 @@ alone rather than the parser stripping it for every kind.
 `DomainObjectResolver` and `OptionResolver` — through `names_ending_in` and
 `resolve_local` — rather than re-implementing their searches, so `:any:` finds
 what the dedicated role would have found: an option with the ambient program,
-a term case-insensitively, a document relative to the referencing one. Domain
+a term as written or else in any case, a document relative to the referencing one. Domain
 objects follow `find_obj`'s fuzzy mode: the first scope tier naming any object
 of the domain wins, and only a `py` name falls back to a dotted-suffix match.
 
