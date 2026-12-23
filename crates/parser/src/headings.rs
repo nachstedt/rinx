@@ -161,9 +161,10 @@ pub(super) fn detect_adornment(lines: &[&str], i: usize) -> Option<DetectedHeadi
 
 /// The overline + title + underline form starting at line `i`.
 ///
-/// Only the title may be inset (docutils' `Line.indent`); both adornments
-/// start in column 0. A short overline that does not match its underline is
-/// not one — below [`MIN_TOLERATED_ADORNMENT`] docutils reads it as text.
+/// Only the title may be inset (docutils' `Line.indent`), and is measured with
+/// its inset; both adornments start in column 0. A short overline that does not
+/// match its underline is not one — below [`MIN_TOLERATED_ADORNMENT`] docutils
+/// reads it as text.
 fn detect_overlined_title(lines: &[&str], i: usize) -> Option<DetectedHeading> {
     let overline = column_zero_adornment(lines.get(i)?)?;
     let text = lines.get(i + 1)?.trim();
@@ -172,7 +173,9 @@ fn detect_overlined_title(lines: &[&str], i: usize) -> Option<DetectedHeading> {
         return None;
     }
     let problem = if overline == underline {
-        adornment_fits(text, overline).problem().ok()?
+        adornment_fits(lines[i + 1].trim_end(), overline)
+            .problem()
+            .ok()?
     } else if overline.len() >= MIN_TOLERATED_ADORNMENT {
         Some(HeadingProblem::OverlineMismatch)
     } else {
@@ -217,10 +220,8 @@ fn detect_underlined_title(lines: &[&str], i: usize) -> Option<DetectedHeading> 
 
 /// What is wrong with the overline at `i`, when it starts no heading.
 ///
-/// Asked only once [`detect_adornment`] has found no heading at `i`, and kept
-/// apart from it because the paragraph parser asks that function too, to know
-/// where a paragraph ends: these shapes stay text, so they must not end one.
-/// An overline followed by a blank line is a transition's business, and one
+/// Asked only once [`detect_adornment`] has found no heading at `i`. An
+/// overline followed by a blank line is a transition's business, and one
 /// shorter than [`MIN_TOLERATED_ADORNMENT`] is ordinary text, as in docutils.
 pub(super) fn find_malformed_overline(lines: &[&str], i: usize) -> Option<MalformedOverline> {
     if !is_long_adornment(lines.get(i)?) {
@@ -241,6 +242,43 @@ pub(super) fn find_malformed_overline(lines: &[&str], i: usize) -> Option<Malfor
         Some(_) => None,
         None => Some(MalformedOverline::MissingUnderline),
     }
+}
+
+impl MalformedOverline {
+    /// How many lines docutils refuses as this block; a new one starts below.
+    pub(super) const fn line_count(self) -> usize {
+        match self {
+            Self::MissingUnderline => 3,
+            Self::AdornmentWithoutTitle => 2,
+        }
+    }
+}
+
+/// The first line of the section title that `lines[i]`, inside a paragraph,
+/// looks like part of: its overline or, without one, its text.
+///
+/// An adornment between two lines may underline the upper or overline the
+/// lower one. It is taken for an underline when it is as wide as the upper
+/// line, as authors draw them, and for an overline when a matching underline
+/// follows.
+///
+/// A short run of `:` or `.` is a literal block's marker, an empty comment or
+/// an ellipsis, not an adornment anyone would miss.
+pub(super) fn find_title_in_text(lines: &[&str], i: usize) -> Option<usize> {
+    let underlined = detect_underlined_title(lines, i);
+    let drawn_to_fit = underlined
+        .as_ref()
+        .is_some_and(|title| column_width(&title.text) == lines[i + 1].trim_end().len());
+    if !drawn_to_fit
+        && detect_overlined_title(lines, i + 1).is_some_and(|title| title.problem.is_none())
+    {
+        return Some(i + 1);
+    }
+    let title = underlined.or_else(|| detect_overlined_title(lines, i))?;
+    let adornment = lines[i + title.consumed - 1].trim_end();
+    let is_punctuation =
+        adornment.len() < MIN_TOLERATED_ADORNMENT && adornment.starts_with([':', '.']);
+    (!is_punctuation).then_some(i)
 }
 
 /// Reports the overline at `i` that starts no heading, if it is one.

@@ -123,15 +123,39 @@ fn test_parse_gives_a_mismatched_title_its_overline_style() {
 #[test]
 fn test_parse_treats_a_short_mismatched_overline_as_text() {
     // Given — below four characters an overline is ordinary text, as in
-    // docutils, and the lines below it make an underlined title
+    // docutils, so the title below it is inside a paragraph
     let input = "===\nTitle\n=====\n";
 
     // When
     let doc = parse_document("test.rst", input);
 
     // Then
-    assert_eq!(headings(&doc), vec![(1, title("Title"))]);
-    assert_eq!(diagnostic_codes(&doc), Vec::new());
+    assert_eq!(headings(&doc), vec![]);
+    assert_eq!(
+        diagnostic_codes(&doc),
+        vec![DiagnosticCode::HeadingNoBlankLine]
+    );
+}
+
+#[test]
+fn test_parse_measures_an_overlined_title_with_its_inset() {
+    // Given — as docutils does; without the inset both would fit
+    let long = "=====\n Title\n=====\n";
+    let short = "Text.\n\n---\n FAQ\n---\n";
+
+    // When
+    let (long, short) = (
+        parse_document("test.rst", long),
+        parse_document("test.rst", short),
+    );
+
+    // Then
+    assert_eq!(headings(&long), vec![(1, title("Title"))]);
+    assert_eq!(
+        diagnostic_codes(&long),
+        vec![DiagnosticCode::HeadingUnderlineTooShort]
+    );
+    assert_eq!(headings(&short), vec![]);
 }
 
 #[test]
@@ -409,4 +433,30 @@ fn test_detect_underlined_title_refuses_a_long_adornment_as_its_title() {
     assert!(detect_underlined_title(&["...", "====="], 0).is_some());
     assert!(detect_underlined_title(&["  Title", "====="], 0).is_none());
     assert!(detect_underlined_title(&["Title", "  ====="], 0).is_none());
+}
+
+#[test]
+fn test_malformed_overline_line_count_is_what_docutils_refuses() {
+    // Given / When / Then
+    assert_eq!(MalformedOverline::MissingUnderline.line_count(), 3);
+    assert_eq!(MalformedOverline::AdornmentWithoutTitle.line_count(), 2);
+}
+
+#[test]
+fn test_find_title_in_text_tells_an_underline_from_an_overline() {
+    // Given / When / Then
+    for (lines, expected) in [
+        (&["Title", "-----", "Other", "-----"][..], Some(0)),
+        (&["some text", "-----", "Other", "-----"], Some(1)),
+        (&["some text", "-----", "Other"], Some(0)),
+        (&["some long text", "---", "FAQ", "---"], Some(1)),
+        (&["===", "FAQ", "==="], Some(0)),
+        (&["and", "..."], None),
+        (&["bb", "::"], None),
+        (&["Title", "....."], Some(0)),
+        (&["some text", "---"], None),
+        (&["text"], None),
+    ] {
+        assert_eq!(find_title_in_text(lines, 0), expected, "for {lines:?}");
+    }
 }

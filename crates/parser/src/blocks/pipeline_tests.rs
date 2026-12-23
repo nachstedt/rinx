@@ -267,11 +267,10 @@ fn test_parse_creates_indented_external_target_node() {
 }
 
 #[test]
-fn test_parse_paragraph_breaks_at_overline() {
-    // Given — an adornment of fewer than four characters, so the paragraph
-    // line above it cannot itself be read as a too-short-underlined heading
-    // (see `headings.rs`) and the overlined form below is the only heading.
-    let input = "Para text.\n###\nHi\n###";
+fn test_parse_reads_an_overlined_title_below_a_blank_line() {
+    // Given — an adornment of fewer than four characters, which still makes
+    // a title when it covers the text
+    let input = "Para text.\n\n###\nHi\n###";
     // When
     let (doc, map) = crate::parse_placed("test.rst", input);
     // Then
@@ -285,7 +284,7 @@ fn test_parse_paragraph_breaks_at_overline() {
         (
             1,
             vec![InlineNode::Text("Hi".to_string())],
-            Some(Span::new(Position::new(3, 1), Position::new(3, 3)))
+            Some(Span::new(Position::new(4, 1), Position::new(4, 3)))
         )
     );
 }

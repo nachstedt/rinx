@@ -41,6 +41,8 @@ incompatible ways.
   docutils does. The text after it, and after any other inline construct, is
   read as if it started there, so `|*x*` and `*foo_` hold emphasis and a
   reference, and `*x*:sup:`2`` a role.
+- `heading.no-blank-line` warns about a section title directly below the text of
+  a paragraph, which docutils reads as text without a word.
 
 ### Changed
 
@@ -58,6 +60,10 @@ incompatible ways.
 
 ### Fixed
 
+- A title and its underline directly below the text of a paragraph belong to
+  that paragraph, as in docutils, and no longer start a section. So does a `::`
+  there, which introduces a literal block. An overlined title is measured with
+  its indentation when its adornment is checked for being too short.
 - An indented block after an empty comment (`..` followed by a blank line) is
   shown as the block quote it is, as in docutils, rather than dropped as the
   comment's text. In a figure's body, the text directly below a bare `..` is a
