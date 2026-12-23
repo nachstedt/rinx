@@ -91,7 +91,9 @@ impl ColumnMap {
             .iter()
             .rev()
             .find(|(anchor, _)| *anchor <= rendered)
-            .map_or(rendered, |(anchor, written)| written + (rendered - anchor))
+            .map_or(rendered, |(anchor, written)| {
+                written.saturating_add(rendered - anchor)
+            })
     }
 }
 
@@ -235,7 +237,8 @@ fn read_line(line: &str) -> (String, Vec<Marker>) {
 fn parse_marker(payload: &str, rendered: u32) -> Option<Marker> {
     let mut fields = payload.split(':');
     let source: usize = fields.next()?.parse().ok()?;
-    let line = fields.next()?.parse().ok()?;
+    // Lines count from 1, which text spelling a marker itself may not.
+    let line = fields.next()?.parse().ok().filter(|&line| line > 0)?;
     let written = fields.next()?.parse().ok()?;
     if fields.next().is_some() {
         return None;
@@ -503,5 +506,21 @@ mod tests {
         // When / Then
         assert_eq!(map.written_column(2), 2);
         assert_eq!(ColumnMap::IDENTITY.written_column(5), 5);
+    }
+
+    #[test]
+    fn test_written_column_of_a_marker_the_text_spells_itself_does_not_overflow() {
+        // Given — a document may hold the very characters a marker is made of
+        let (_, lines) = strip("\u{1}0:1:4294967295\u{2}abc");
+
+        // When / Then
+        assert_eq!(lines[0].columns.written_column(2), u32::MAX);
+    }
+
+    #[test]
+    fn test_parse_marker_refuses_a_line_before_the_first() {
+        // When / Then
+        assert_eq!(parse_marker("0:0:0", 0), None);
+        assert!(parse_marker("0:1:0", 0).is_some());
     }
 }

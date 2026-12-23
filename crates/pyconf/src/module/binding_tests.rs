@@ -233,3 +233,27 @@ fn test_read_module_reads_no_keys_of_what_is_no_plain_dict_display() {
         assert!(is_unread(&reading, "d"), "{value}");
     }
 }
+
+#[test]
+fn test_read_module_stops_at_brackets_nested_without_end() {
+    // Given — targets that nest one unpacking per bracket
+    let depth = 100_000;
+    let source = format!("a = 1\n{}b{} = 2\n", "(".repeat(depth), ",)".repeat(depth));
+
+    // When
+    let reading = read_module(&source);
+
+    // Then — what stands above is read, and the error is reported
+    assert_eq!(literal(&reading, "a"), Some(ValueKind::Int(1)));
+    assert!(reading.binding("b").is_none());
+    assert!(reading.error.is_some());
+}
+
+#[test]
+fn test_read_module_unpacks_targets_nested_as_deep_as_python_allows() {
+    // Given
+    let source = format!("{}b{} = 2\n", "(".repeat(200), ",)".repeat(200));
+
+    // When / Then
+    assert!(is_unread(&read_module(&source), "b"));
+}

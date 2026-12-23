@@ -1045,6 +1045,9 @@ dependencies = [
 [[package]]
 name = "rinx_cdecl"
 version = "0.2.1"
+dependencies = [
+ "proptest",
+]
 
 [[package]]
 name = "rinx_entity"
@@ -1064,6 +1067,7 @@ dependencies = [
 name = "rinx_filter"
 version = "0.2.1"
 dependencies = [
+ "proptest",
  "serde",
  "serde_json",
 ]

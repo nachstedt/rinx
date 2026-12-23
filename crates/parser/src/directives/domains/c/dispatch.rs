@@ -396,6 +396,50 @@ mod tests {
         );
     }
     #[test]
+    fn test_parse_reports_a_closing_bracket_nothing_opened() {
+        // Given
+        let signatures = [
+            "c:member:: int a = x ]",
+            "c:var:: int a : 3 ]",
+            "c:function:: int f(int a) = x ]",
+            "c:function:: int f(int a = x ])",
+            "c:type:: int a[]]",
+            "c:macro:: MAX(a, b)]",
+        ];
+
+        for signature in signatures {
+            // When
+            let doc = parse_document("test.rst", &format!(".. {signature}\n\n   Body."));
+
+            // Then
+            let codes: Vec<DiagnosticCode> = doc
+                .diagnostics
+                .iter()
+                .map(|diagnostic| diagnostic.code)
+                .collect();
+            assert_eq!(codes, [DiagnosticCode::CDeclUnparsed], "{signature}");
+        }
+    }
+    #[test]
+    fn test_parse_reads_a_bracket_inside_a_character_literal() {
+        // Given
+        let input = ".. c:member:: char close = ']'\n\n   Body.";
+
+        // When
+        let doc = parse_document("test.rst", input);
+
+        // Then
+        assert!(doc.diagnostics.is_empty(), "{:?}", doc.diagnostics);
+        let Some(Node::Directive {
+            directive: Directive::DomainObject { object, .. },
+            ..
+        }) = doc.nodes.first()
+        else {
+            panic!("Expected a domain object, got {:?}", doc.nodes);
+        };
+        assert_eq!(object.names().as_slice(), ["close"]);
+    }
+    #[test]
     fn test_parse_reports_only_the_unparseable_signature_of_a_multi_signature_object() {
         // Given — one directive declaring two aliases, only one of which is
         // malformed; each signature is parsed independently.

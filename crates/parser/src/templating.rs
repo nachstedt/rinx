@@ -73,7 +73,9 @@ impl TemplateMap {
         };
         WrittenPoint {
             line: *line,
-            column: columns.written_column(column.saturating_sub(1)) + 1,
+            column: columns
+                .written_column(column.saturating_sub(1))
+                .saturating_add(1),
         }
     }
 }
@@ -278,6 +280,23 @@ mod tests {
                 _ => None,
             })
             .collect()
+    }
+
+    #[test]
+    fn test_a_document_spelling_a_line_marker_itself_is_read() {
+        // Given — the control characters the Jinja pass marks lines with, and
+        // the largest numbers they can give
+        let rst = "{{ release }}\n\n\u{1}0:4294967295:4294967295\u{2}*unclosed\n";
+
+        // When
+        let document = parse_templated(&[], rst);
+
+        // Then
+        assert_eq!(document.diagnostics.len(), 1);
+        assert_eq!(
+            document.diagnostics[0].code,
+            DiagnosticCode::EmphasisUnclosed
+        );
     }
 
     #[test]

@@ -4,7 +4,7 @@ use crate::field_name::FieldName;
 use crate::token::{Token, TokenKind, tokenize};
 use crate::value::Literal;
 
-/// How deeply parentheses may nest before the parser gives up.
+/// How deeply parentheses and `not`s may nest before the parser gives up.
 ///
 /// Recursion is the only unbounded resource here, and a filter is one line of
 /// an option block: real ones nest two levels at most. The bound turns what
@@ -62,6 +62,35 @@ fn attribute_access((offset, length): (usize, usize)) -> FilterError {
     )
 }
 
+/// `first` and `rest` joined by `join` in the order written, as a tree only as
+/// deep as their number's logarithm.
+///
+/// Both operators are associative, so where the parentheses go changes neither
+/// the answer nor which operand decides it. One level per operand would: a
+/// generated `id == "a" or id == "b" or …` of a few hundred ids nests deeper
+/// than a serialized document may, and a longer one exhausts the stack of
+/// whatever evaluates it.
+fn join_balanced(
+    first: Expr,
+    rest: Vec<Expr>,
+    join: impl Fn(Box<Expr>, Box<Expr>) -> Expr,
+) -> Expr {
+    let mut operands = vec![first];
+    operands.extend(rest);
+    while operands.len() > 1 {
+        let mut pairs = Vec::with_capacity(operands.len().div_ceil(2));
+        let mut unpaired = operands.into_iter();
+        while let Some(left) = unpaired.next() {
+            pairs.push(match unpaired.next() {
+                Some(right) => join(Box::new(left), Box::new(right)),
+                None => left,
+            });
+        }
+        operands = pairs;
+    }
+    operands.remove(0)
+}
+
 /// Recursive-descent state: the token stream and how far into it we are.
 struct Parser<'a> {
     tokens: &'a [Token],
@@ -74,28 +103,30 @@ struct Parser<'a> {
 impl Parser<'_> {
     /// `or := and ("or" and)*`
     fn parse_or(&mut self, depth: usize) -> Result<Expr, FilterError> {
-        let mut left = self.parse_and(depth)?;
+        let first = self.parse_and(depth)?;
+        let mut rest = Vec::new();
         while self.eat(&TokenKind::Or) {
-            let right = self.parse_and(depth)?;
-            left = Expr::Or(Box::new(left), Box::new(right));
+            rest.push(self.parse_and(depth)?);
         }
-        Ok(left)
+        Ok(join_balanced(first, rest, Expr::Or))
     }
 
     /// `and := unary ("and" unary)*`
     fn parse_and(&mut self, depth: usize) -> Result<Expr, FilterError> {
-        let mut left = self.parse_unary(depth)?;
+        let first = self.parse_unary(depth)?;
+        let mut rest = Vec::new();
         while self.eat(&TokenKind::And) {
-            let right = self.parse_unary(depth)?;
-            left = Expr::And(Box::new(left), Box::new(right));
+            rest.push(self.parse_unary(depth)?);
         }
-        Ok(left)
+        Ok(join_balanced(first, rest, Expr::And))
     }
 
     /// `unary := "not" unary | comparison`
     fn parse_unary(&mut self, depth: usize) -> Result<Expr, FilterError> {
-        if self.eat(&TokenKind::Not) {
-            let inner = self.parse_unary(depth)?;
+        if self.check(&TokenKind::Not) {
+            self.check_depth(depth)?;
+            self.at += 1;
+            let inner = self.parse_unary(depth + 1)?;
             return Ok(Expr::Not(Box::new(inner)));
         }
         self.parse_comparison(depth)
@@ -146,14 +177,7 @@ impl Parser<'_> {
 
     /// `"(" or ")"`, guarding the recursion depth.
     fn parse_group(&mut self, depth: usize) -> Result<Expr, FilterError> {
-        if depth >= MAX_DEPTH {
-            let (offset, length) = self.here();
-            return Err(FilterError::new(
-                FilterErrorKind::unsupported_but("expressions nested this deeply", "simplify it"),
-                offset,
-                length,
-            ));
-        }
+        self.check_depth(depth)?;
         self.at += 1;
         let inner = self.parse_or(depth + 1)?;
         if !self.eat(&TokenKind::RParen) {
@@ -165,6 +189,19 @@ impl Parser<'_> {
             ));
         }
         Ok(inner)
+    }
+
+    /// Refuses the token about to be read when it nests past [`MAX_DEPTH`].
+    fn check_depth(&self, depth: usize) -> Result<(), FilterError> {
+        if depth < MAX_DEPTH {
+            return Ok(());
+        }
+        let (offset, length) = self.here();
+        Err(FilterError::new(
+            FilterErrorKind::unsupported_but("expressions nested this deeply", "simplify it"),
+            offset,
+            length,
+        ))
     }
 
     /// The right-hand side of `==`/`!=`, where `None` is refused in favour of
@@ -384,3 +421,7 @@ mod corpus_tests;
 mod error_tests;
 #[cfg(test)]
 mod grammar_tests;
+#[cfg(test)]
+mod nesting_tests;
+#[cfg(test)]
+mod property_tests;

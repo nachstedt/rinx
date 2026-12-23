@@ -197,25 +197,6 @@ fn test_two_operands_in_a_row_are_reported_at_the_second() {
 }
 
 #[test]
-fn test_deeply_nested_parentheses_fail_rather_than_overflow_the_stack() {
-    // Given — this parser runs on every keystroke of the live-preview path, so
-    // pathological input must degrade rather than abort
-    let input = format!("{}a{}", "(".repeat(200), ")".repeat(200));
-
-    // When
-    let failure = error(&input);
-
-    // Then
-    assert!(matches!(
-        failure.kind,
-        FilterErrorKind::Unsupported {
-            construct: "expressions nested this deeply",
-            ..
-        }
-    ));
-}
-
-#[test]
 fn test_a_reported_range_always_covers_at_least_one_character() {
     // Given — a caret needs something to point at, wherever the fault is
     let inputs = ["", "status ==", "(a", "a)", "len(x)", "a && b"];

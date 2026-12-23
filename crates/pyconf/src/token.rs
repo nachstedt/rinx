@@ -75,7 +75,8 @@ pub enum SyntaxErrorKind {
     InconsistentDedent,
     /// A `\x`, `\u` or `\U` escape without its hexadecimal digits.
     InvalidEscape,
-    /// Strings nested in f-strings deeper than the reader follows.
+    /// Brackets, or strings in f-strings, nested deeper than the reader
+    /// follows.
     TooDeeplyNested,
 }
 
@@ -90,7 +91,7 @@ impl fmt::Display for SyntaxErrorKind {
                 write!(f, "unindent does not match any outer indentation level")
             }
             Self::InvalidEscape => write!(f, "truncated escape sequence"),
-            Self::TooDeeplyNested => write!(f, "strings nested too deeply"),
+            Self::TooDeeplyNested => write!(f, "brackets or strings nested too deeply"),
         }
     }
 }
@@ -150,7 +151,7 @@ mod tests {
         );
         assert_eq!(
             SyntaxErrorKind::TooDeeplyNested.to_string(),
-            "strings nested too deeply"
+            "brackets or strings nested too deeply"
         );
     }
 }

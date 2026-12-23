@@ -12,6 +12,10 @@ pub enum TokenKind {
     /// `1.5`, `10UL`) — kept as one opaque token because array sizes and
     /// initializers are captured verbatim rather than evaluated.
     Number,
+    /// A string or character literal with its quotes (`"a, b"`, `']'`), so
+    /// that what it holds is never taken for the declaration's own brackets
+    /// and commas. An encoding prefix (`L"x"`) is an identifier before it.
+    Literal,
     /// Anything else, one character at a time, plus the multi-character `...`.
     Punctuation,
 }
@@ -47,10 +51,17 @@ impl Token {
 /// what counts as malformed is left entirely to the parser — which is what
 /// lets the parser produce one meaningful error rather than the tokenizer
 /// failing on input the parser might otherwise have recovered from.
+///
+/// That includes a quote no other one closes, as in `10'000`: it is a
+/// punctuation character, and what follows it is read as usual.
 #[must_use]
 pub fn tokenize(input: &str) -> Vec<Token> {
     let mut tokens = Vec::new();
     let mut chars = input.char_indices().peekable();
+    // The quotes found to be unclosed. Every later one of the same kind was
+    // passed over as escaped, and is unclosed for the same reason, so the rest
+    // of the input is searched for a closing quote at most once per kind.
+    let mut unclosed = Vec::new();
 
     while let Some(&(offset, character)) = chars.peek() {
         if character.is_whitespace() {
@@ -59,6 +70,16 @@ pub fn tokenize(input: &str) -> Vec<Token> {
             tokens.push(take_identifier(&mut chars, offset));
         } else if character.is_ascii_digit() {
             tokens.push(take_number(&mut chars, offset));
+        } else if matches!(character, '"' | '\'') && !unclosed.contains(&character) {
+            if let Some(length) = literal_length(&input[offset..]) {
+                tokens.push(take_literal(
+                    &mut chars,
+                    offset,
+                    &input[offset..offset + length],
+                ));
+            } else {
+                unclosed.push(character);
+            }
         } else {
             tokens.push(take_punctuation(&mut chars, offset, input));
         }
@@ -97,6 +118,37 @@ fn take_number(chars: &mut std::iter::Peekable<std::str::CharIndices>, offset: u
     Token {
         kind: TokenKind::Number,
         text: take_while(chars, is_number_continuation),
+        offset,
+    }
+}
+
+/// The length in bytes of the literal at the start of `text`, up to the next
+/// quote like its first one that no backslash escapes, or `None` without one.
+fn literal_length(text: &str) -> Option<usize> {
+    let mut chars = text.char_indices();
+    let (_, quote) = chars.next()?;
+    while let Some((offset, character)) = chars.next() {
+        if character == '\\' {
+            chars.next();
+        } else if character == quote {
+            return Some(offset + character.len_utf8());
+        }
+    }
+    None
+}
+
+/// Consumes the literal token `text` starting at `offset`.
+fn take_literal(
+    chars: &mut std::iter::Peekable<std::str::CharIndices>,
+    offset: usize,
+    text: &str,
+) -> Token {
+    for _ in text.chars() {
+        chars.next();
+    }
+    Token {
+        kind: TokenKind::Literal,
+        text: text.to_string(),
         offset,
     }
 }
@@ -214,6 +266,89 @@ mod tests {
                 (TokenKind::Identifier, "PY_SSIZE_T_MAX"),
             ]
         );
+    }
+
+    #[test]
+    fn test_tokenize_keeps_a_literal_whole() {
+        // Given
+        let input = r#"L"a \"b]" ',' x"#;
+
+        // When
+        let tokens = tokenize(input);
+
+        // Then
+        assert_eq!(
+            kinds_and_texts(&tokens),
+            vec![
+                (TokenKind::Identifier, "L"),
+                (TokenKind::Literal, r#""a \"b]""#),
+                (TokenKind::Literal, "','"),
+                (TokenKind::Identifier, "x"),
+            ]
+        );
+        assert_eq!(tokens[3].offset, 14);
+    }
+
+    #[test]
+    fn test_tokenize_reads_on_after_a_quote_nothing_closes() {
+        // Given
+        let input = r"10'000, '\' é";
+
+        // When
+        let tokens = tokenize(input);
+
+        // Then — the first quote is closed by the second, which leaves the
+        // third one alone.
+        assert_eq!(
+            kinds_and_texts(&tokens),
+            vec![
+                (TokenKind::Number, "10"),
+                (TokenKind::Literal, "'000, '"),
+                (TokenKind::Punctuation, "\\"),
+                (TokenKind::Punctuation, "'"),
+                (TokenKind::Punctuation, "é"),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_tokenize_searches_for_a_closing_quote_once_per_kind() {
+        // Given — a quote followed only by escaped ones; searching from each
+        // of them again would take minutes.
+        let pairs = 200_000;
+        let input = format!("'{}", r"\'".repeat(pairs));
+
+        // When
+        let tokens = tokenize(&input);
+
+        // Then
+        assert_eq!(tokens.len(), 1 + 2 * pairs);
+        assert!(
+            tokens
+                .iter()
+                .all(|token| token.kind == TokenKind::Punctuation)
+        );
+    }
+
+    #[test]
+    fn test_literal_length_ends_at_the_first_unescaped_quote() {
+        // Given
+        let cases = [
+            ("'a'b'", Some(3)),
+            (r"'\''", Some(4)),
+            (r"'\\''", Some(4)),
+            ("'é\"'", Some(5)),
+            ("''", Some(2)),
+            ("'a\"", None),
+            (r"'\", None),
+            ("'", None),
+            ("", None),
+        ];
+
+        // When / Then
+        for (text, expected) in cases {
+            assert_eq!(literal_length(text), expected, "{text:?}");
+        }
     }
 
     #[test]
