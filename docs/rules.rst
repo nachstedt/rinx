@@ -108,7 +108,7 @@ document that a ``rinx_site`` renders, not HTML.
 Parse configuration
 ~~~~~~~~~~~~~~~~~~~
 
-A ``rinx_parser.toml`` holds two settings, each of them optional:
+A ``rinx_parser.toml`` holds three settings, each of them optional:
 
 .. code-block:: toml
 
@@ -119,6 +119,10 @@ A ``rinx_parser.toml`` holds two settings, each of them optional:
    # Whether quotes, dashes and dots in prose become typographic ones.
    # The default is true.
    smartquotes = false
+
+   # Whether "()" follows the name a :func: or :meth: reference shows.
+   # The default is true.
+   add_function_parentheses = false
 
 An ignored role is shown as its text, as docutils shows a role it has no
 meaning for: ``:issue:`4321``` reads ``4321``, and it is not reported. A role
@@ -131,6 +135,10 @@ implements whatever the default domain, an unknown key or a name no role is writ
 ``smartquotes`` is Sphinx's setting of the same name (see :ref:`syntax`). The
 quotes are English ones, so turn it off for documents in a language quoting
 differently.
+
+``add_function_parentheses`` is Sphinx's setting of the same name too: by
+default ``:func:`print``` is shown as ``print()``. Turned off, a ``()`` the author
+wrote is left out as well. A title of the reference's own is never changed.
 
 The language server reads the same file beside a Sphinx project's ``conf.py``
 (see :ref:`vscode`).

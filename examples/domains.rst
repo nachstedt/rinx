@@ -547,6 +547,7 @@ Cross-References
 -----------------
 
 Call :py:func:`greet` to greet someone, or :c:func:`add` to add two numbers.
+As in Sphinx, a function's or method's name is shown with ``()`` after it.
 See :c:func:`duplicate_greeting` for the pointer-return-type function above.
 The bare role :func:`farewell` also resolves to the ``py`` domain, since
 that is this library's default. The :py:mod:`greetings` module holds both
@@ -642,7 +643,7 @@ link entirely — e.g. :py:func:`!not_a_real_function` renders as plain text
 with no warning, even though no such function is defined. A ``~`` prefix
 instead keeps the link but shortens the displayed text to the last dotted
 component — e.g. :py:func:`~greetings.shout` links to ``greetings.shout``
-but displays only ``shout``.
+but displays only ``shout()``.
 
 A domain-object role's target may also use Sphinx's explicit-title syntax,
 ``text <target>``, to display custom text while resolving against a
@@ -650,13 +651,13 @@ different target — e.g. :py:func:`the greet function <greet>` displays "the
 greet function" but links to the ``greet`` function defined above, exactly
 like :ref:`the site home <home-index>` already does for ``:ref:``.
 
-A target may also carry a trailing ``()``, so the reference reads as a call at
-the point of use — the shape CPython's C API docs use throughout, e.g.
+A target may also be written with a trailing ``()``, as a call — the shape
+CPython's C API docs use throughout, e.g.
 ``:c:func:`Py_TYPE()```. The parens are markup, not part of any name:
 :c:func:`add()` and :c:macro:`MAX()` resolve against the plain
 ``.. c:function:: int add(int a, int b)`` and ``.. c:macro:: MAX(a, b)``
 definitions above, because a declaration's name is always cut at its first
-``(``. The reader still sees ``add()`` and ``MAX()``. This is not a C-domain
+``(``. The reader sees ``add()`` and ``MAX()``. This is not a C-domain
 quirk: :py:func:`greet()` resolves the same way, since Sphinx's Python domain
 strips a trailing ``()`` from the target too.
 

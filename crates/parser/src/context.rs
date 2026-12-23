@@ -509,6 +509,12 @@ impl<'a> ParseCtx<'a> {
         self.config.ignored_roles.contains(name)
     }
 
+    /// The library's parse configuration.
+    #[must_use]
+    pub(crate) const fn parser_config(&self) -> &ParserConfig {
+        self.config
+    }
+
     /// Whether prose is set in smart typography.
     #[must_use]
     pub(crate) const fn smartquotes(&self) -> bool {

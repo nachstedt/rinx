@@ -39,7 +39,7 @@ fn test_parse_bare_func_role_resolves_via_default_domain() {
             InlineNode::DomainObjectReference {
                 object_type: ObjectType::C(CObjectType::Function),
                 name: "greet".to_string(),
-                display: "greet".to_string(),
+                display: "greet()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -67,7 +67,7 @@ fn test_parse_prefixed_func_role_ignores_default_domain() {
             without_spans(inlines).contains(&InlineNode::DomainObjectReference {
                 object_type: ObjectType::Py(PyObjectType::Function),
                 name: "greet".to_string(),
-                display: "greet".to_string(),
+                display: "greet()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -78,7 +78,7 @@ fn test_parse_prefixed_func_role_ignores_default_domain() {
             without_spans(inlines).contains(&InlineNode::DomainObjectReference {
                 object_type: ObjectType::C(CObjectType::Function),
                 name: "add".to_string(),
-                display: "add".to_string(),
+                display: "add()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -279,7 +279,7 @@ fn test_parse_bare_meth_role_resolves_via_default_domain() {
             InlineNode::DomainObjectReference {
                 object_type: ObjectType::Py(PyObjectType::Method),
                 name: "greet".to_string(),
-                display: "greet".to_string(),
+                display: "greet()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -307,7 +307,7 @@ fn test_parse_prefixed_meth_role_ignores_default_domain() {
             without_spans(inlines).contains(&InlineNode::DomainObjectReference {
                 object_type: ObjectType::Py(PyObjectType::Method),
                 name: "greet".to_string(),
-                display: "greet".to_string(),
+                display: "greet()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -335,7 +335,7 @@ fn test_parse_meth_role_with_bang_prefix_suppresses_link_end_to_end() {
             without_spans(inlines).contains(&InlineNode::DomainObjectReference {
                 object_type: ObjectType::Py(PyObjectType::Method),
                 name: "secret_method".to_string(),
-                display: "secret_method".to_string(),
+                display: "secret_method()".to_string(),
                 link: false,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -526,7 +526,7 @@ fn test_parse_func_role_with_tilde_prefix_shortens_display_end_to_end() {
             without_spans(inlines).contains(&InlineNode::DomainObjectReference {
                 object_type: ObjectType::Py(PyObjectType::Function),
                 name: "greetings.shout".to_string(),
-                display: "shout".to_string(),
+                display: "shout()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,

@@ -45,6 +45,7 @@ const CARRIED_SETTINGS: &[&str] = &[
     "rst_prolog",
     "rst_epilog",
     "smartquotes",
+    "add_function_parentheses",
     "numfig",
     "numfig_secnum_depth",
     "highlight_language",

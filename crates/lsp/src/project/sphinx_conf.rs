@@ -368,6 +368,9 @@ impl<'a> Reader<'a> {
         let defaults = ParserConfig::default();
         ParserConfig {
             smartquotes: self.boolean("smartquotes").unwrap_or(defaults.smartquotes),
+            add_function_parentheses: self
+                .boolean("add_function_parentheses")
+                .unwrap_or(defaults.add_function_parentheses),
             ..defaults
         }
     }
@@ -998,6 +1001,18 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
         assert!(!smartquotes("smartquotes = False\n"));
         assert_eq!(
             findings("smartquotes = 'no'\n"),
+            [("conf.invalid-value", 1)]
+        );
+    }
+
+    #[test]
+    fn test_read_sphinx_conf_reads_add_function_parentheses() {
+        // When / Then
+        let added = |text| settings(text).parse.config.add_function_parentheses;
+        assert!(added(""));
+        assert!(!added("add_function_parentheses = False\n"));
+        assert_eq!(
+            findings("add_function_parentheses = 'no'\n"),
             [("conf.invalid-value", 1)]
         );
     }

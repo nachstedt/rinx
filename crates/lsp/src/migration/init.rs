@@ -192,13 +192,16 @@ mod tests {
     }
 
     #[test]
-    fn test_init_from_sphinx_carries_smartquotes_over_without_a_parse_config() {
+    fn test_init_from_sphinx_carries_parser_settings_over_without_a_parse_config() {
         // Given
         let index = ("index.rst", "Home\n====\n");
-        let off = ("conf.py", "smartquotes = False\n");
-        let bare = temp_tree("smartquotes", &[off, index]);
+        let off = (
+            "conf.py",
+            "smartquotes = False\nadd_function_parentheses = False\n",
+        );
+        let bare = temp_tree("parser_settings", &[off, index]);
         let configured = temp_tree(
-            "smartquotes_configured",
+            "parser_settings_configured",
             &[off, index, ("rinx_parser.toml", "ignored_roles = []\n")],
         );
 
@@ -208,7 +211,7 @@ mod tests {
         // Then — a file of the project's own is never written over
         assert_eq!(
             created(&plan(&bare), &bare, "rinx_parser.toml"),
-            "smartquotes = false\n"
+            "smartquotes = false\nadd_function_parentheses = false\n"
         );
         assert!(
             !written(&plan(&configured), &configured).contains(&"rinx_parser.toml".to_string())

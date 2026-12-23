@@ -1,0 +1,2 @@
+# Show a reference to a function as `name` rather than `name()`.
+add_function_parentheses = false
