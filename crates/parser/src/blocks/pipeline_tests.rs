@@ -240,7 +240,7 @@ fn test_parse_creates_indented_external_target_node() {
     );
     assert_eq!(
         block.and_then(|id| map.block_lines(id)),
-        Some(Span::new(Position::new(1, 1), Position::new(1, 13)))
+        Some(Span::new(Position::new(1, 1), Position::new(2, 23)))
     );
 }
 

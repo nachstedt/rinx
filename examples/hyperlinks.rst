@@ -82,6 +82,19 @@ reference never reaches another page — that is what ``:ref:`` is for, as in
 Section titles are targets of their own page too: `Embedded URIs`_ links to
 the section above.
 
+Wrapped Targets
+===============
+
+A long name or URI may continue on indented lines, up to a blank one. The
+whitespace a URI is wrapped with is dropped: `a target with a rather long name`_
+and `long URI`_.
+
+.. _a target with a
+   rather long name: https://example.com/name
+
+.. _long URI: https://example.com/a/very/
+   long/path
+
 Case Insensitivity and Normalization
 ====================================
 
@@ -104,6 +117,10 @@ The second anonymous link points to the second anonymous target: link2__.
 
 .. __: https://example.com/one
 .. __: https://example.com/two
+
+The dots and the colon may be left out: this is `Example 3`__.
+
+__ https://example.com/three
 
 You can also use embedded URIs anonymously: `Google Search <https://google.com>`__.
 These do not consume targets from the list above.

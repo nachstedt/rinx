@@ -162,15 +162,9 @@ fn test_parse_reads_a_doctest_with_indented_output_as_a_doctest() {
 #[test]
 fn test_parse_shows_a_refused_marker_above_indented_text_as_a_paragraph() {
     // Given — lines docutils never reads as text, refused by the construct
-    // they open or not supported. docutils drops most of them with an error;
+    // they open. docutils drops most of them with an error;
     // here they stay visible, but not as a term.
-    for line in [
-        ".. _malformed",
-        "__ https://example.org",
-        "========",
-        "+---+---+",
-        "===  ===",
-    ] {
+    for line in [".. _malformed", "========", "+---+---+", "===  ==="] {
         let input = format!("Intro.\n\n{line}\n   body\n\nText.");
 
         // When / Then

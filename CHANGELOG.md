@@ -74,6 +74,13 @@ incompatible ways.
   escaped or backquoted, as in docutils: `.. _py:mod: url` names `py:mod`
   rather than `py`, so `py:mod_` links to it. `target.malformed` warns at a
   `.. _` line that is no target.
+- A hyperlink target's name and destination may wrap onto indented lines, as
+  in docutils, and an anonymous target may be written `__ https://…`. Before,
+  the rest of a wrapped URI became a block quote, and the short form was shown
+  as text.
+- A hyperlink target's URI ending in an underscore (`.. _a: https://x.org/b_`)
+  is no longer read as the name of another target, and an escaped blank in a
+  URI is kept as a space, as in docutils.
 - A label written directly before a section of the same name, such as
   `.. _Sec:` before `Sec`, no longer writes the section's HTML `id` a second
   time: the heading carries it, as in docutils.

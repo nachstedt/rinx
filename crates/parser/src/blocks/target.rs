@@ -1,62 +1,57 @@
 //! Hyperlink target parsing: the named `.. _label: destination` form and the
-//! anonymous `.. __: destination` form, either of which may carry its
-//! destination on the following indented line instead of inline. A
+//! anonymous one, `.. __: destination` or `__ destination` for short. A
 //! destination is a URI, or another target's name (`.. _a: b_`).
+//!
+//! A target takes the indented lines below it up to a blank one, and both its
+//! name and its destination may wrap over them.
 
 use std::ops::Range;
 
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Named, Node, Span, TargetName, TokenKind, TokenModifier,
-    TokenModifiers,
+    Diagnostic, DiagnosticCode, LinkDestination, Named, Node, Span, TargetName, TokenKind,
+    TokenModifier, TokenModifiers,
 };
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::inline::{EscapedText, is_escaped_at, read_target_destination, unescape};
 
-/// The marker every named target's line opens with.
+/// The marker every named target opens with.
 const MARKER: &str = ".. _";
 
-/// Parses the hyperlink target at `i`, if one starts there. A named target
-/// records the span of its own line, which its label's definition is.
+/// The marker the short form of an anonymous target opens with.
+const SHORT_ANONYMOUS_MARKER: &str = "__";
+
+/// Parses the hyperlink target at `i`, if one starts there. The lines it
+/// wraps over are recorded by the block parser, as any other block's are.
 ///
 /// A `.. _` line that is no target is reported as docutils' "malformed
 /// hyperlink target" and left to the block parsers after this one, so it
-/// stays on the page as the paragraph it reads as.
+/// stays on the page as the text it reads as.
 pub(super) fn try_parse_target(
     lines: &[&str],
     i: usize,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
-    let line = lines[i].trim();
-    if let Some(rest) = line.strip_prefix(".. __:") {
-        let mut uri = rest.trim().to_string();
-        let mut consumed = 1;
-
-        if uri.is_empty() && i + 1 < lines.len() {
-            let next_line = lines[i + 1];
-            if next_line.starts_with(' ') || next_line.starts_with('\t') {
-                uri = next_line.trim().to_string();
-                consumed = 2;
-            }
-        }
-
-        if !uri.is_empty() {
-            return Some((
-                consumed,
-                Node::AnonymousTarget {
-                    destination: read_target_destination(&uri),
-                },
-            ));
-        }
+    if ![MARKER, SHORT_ANONYMOUS_MARKER]
+        .iter()
+        .any(|marker| lines[i].starts_with(marker))
+    {
+        return None;
     }
+    let (consumed, text) = target_block(lines, i);
 
-    if !line.starts_with(MARKER) {
+    if let Some(start) = anonymous_destination_start(&text)
+        && let Some(destination) = read_destination(&text[start..])
+    {
+        return Some((consumed, Node::AnonymousTarget { destination }));
+    }
+    if !text.starts_with(MARKER) {
         return None;
     }
 
-    let Some(parts) = split_named_target(line) else {
+    let Some(parts) = split_named_target(&text) else {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::TargetMalformed,
             "malformed hyperlink target".to_string(),
@@ -64,25 +59,9 @@ pub(super) fn try_parse_target(
         ));
         return None;
     };
-    let name = unescape(&EscapedText::new(line).as_str()[parts.name.clone()]);
+    let name = unescape(&EscapedText::new(&text).as_str()[parts.name.clone()]);
 
-    let mut uri = line[parts.destination..].trim().to_string();
-    let mut consumed = 1;
-
-    // If URI is empty on the same line, check the next line for an indented block
-    if uri.is_empty() && i + 1 < lines.len() {
-        let next_line = lines[i + 1];
-        if next_line.starts_with(' ') || next_line.starts_with('\t') {
-            uri = next_line.trim().to_string();
-            consumed = 2;
-        }
-    }
-
-    // An empty destination makes an internal target, labelling what
-    // follows; anything else leads to a URI or to another target.
-    let destination = (!uri.is_empty()).then(|| read_target_destination(&uri));
-
-    let name_span = name_span(lines[i], parts.name, ctx, i);
+    let name_span = name_span(&text, parts.name, ctx, i);
     ctx.record_token(
         TokenKind::Reference,
         TokenModifiers::NONE.with(TokenModifier::Declaration),
@@ -92,37 +71,76 @@ pub(super) fn try_parse_target(
         consumed,
         Node::Target {
             name: Named::new(TargetName::new(&name), ctx.record_name(name_span)),
-            destination,
-            block: ctx.record_block_lines(ctx.line_span(i, lines[i].trim_end())),
+            // Without a destination it is an internal target, labelling what
+            // follows; with one it leads to a URI or to another target.
+            destination: read_destination(&text[parts.destination..]),
+            block: None,
         },
     ))
 }
 
-/// Where the parts of a named target's line stand, as byte offsets into it.
+/// The lines of the target at `i` — its own and the indented ones below it,
+/// up to a blank one — and how many they are. docutils'
+/// `get_first_known_indented(until_blank=True)`.
+///
+/// They are joined by line breaks, which the scans below read as the blank a
+/// continuation line opens with anyway, so an offset still tells its line.
+fn target_block(lines: &[&str], i: usize) -> (usize, String) {
+    let continuation = lines[i + 1..]
+        .iter()
+        .take_while(|line| line.starts_with(' ') && !line.trim().is_empty());
+    let block: Vec<&str> = std::iter::once(&lines[i])
+        .chain(continuation)
+        .map(|line| line.trim_end())
+        .collect();
+    (block.len(), block.join("\n"))
+}
+
+/// Where the destination of the anonymous target `text` opens with begins,
+/// or `None` when `text` opens with no anonymous target's marker.
+fn anonymous_destination_start(text: &str) -> Option<usize> {
+    if let Some(rest) = text.strip_prefix(SHORT_ANONYMOUS_MARKER) {
+        return (rest.is_empty() || rest.starts_with([' ', '\n']))
+            .then_some(SHORT_ANONYMOUS_MARKER.len());
+    }
+    let from = MARKER.len() + text.strip_prefix(MARKER)?.starts_with('_').then_some(1)?;
+    name_colon_end(text, from)
+}
+
+/// The destination `raw` writes, or `None` when it writes none.
+fn read_destination(raw: &str) -> Option<LinkDestination> {
+    let destination = read_target_destination(raw);
+    (destination != LinkDestination::Uri(String::new())).then_some(destination)
+}
+
+/// Where the parts of a named target stand, as byte offsets into its text.
 #[derive(Debug, PartialEq, Eq)]
-struct NamedTargetLine {
+struct NamedTargetParts {
     /// The name as written, escapes included and backquotes excluded.
     name: Range<usize>,
     /// Just past the colon ending the name, where the destination begins.
     destination: usize,
 }
 
-/// Splits `line`, which opens with `.. _`, into its name and destination by
+/// Splits `block`, which opens with `.. _`, into its name and destination by
 /// docutils' grammar (`Body.explicit.patterns.target`): a backquoted phrase,
 /// or text up to a colon that is not escaped and is followed by whitespace or
 /// the end of the line. So `.. _py:mod: url` names `py:mod`, as do
-/// `.. _py\:mod: url` and `` .. _`py:mod`: url ``.
+/// `.. _py\:mod: url` and `` .. _`py:mod`: url ``. Either may wrap over the
+/// lines of `block`, but starts on the first one.
 ///
-/// The scan runs over the escaped text, whose offsets are the line's own.
+/// The scan runs over the escaped text, whose offsets are the block's own.
 /// Blanks after the `_` and before the colon are skipped, deliberately more
 /// lenient than docutils: it reads `.. _ name:` as a comment, silently
 /// discarding what was evidently meant as a label.
-fn split_named_target(line: &str) -> Option<NamedTargetLine> {
-    let escaped = EscapedText::new(line);
+fn split_named_target(block: &str) -> Option<NamedTargetParts> {
+    let escaped = EscapedText::new(block);
     let text = escaped.as_str();
     let after_marker = text.get(MARKER.len()..)?;
-    let start = MARKER.len() + (after_marker.len() - after_marker.trim_start().len());
-    if text[start..].starts_with('`') {
+    let start = MARKER.len() + after_marker.find(|c: char| c == '\n' || !c.is_whitespace())?;
+    if text[start..].starts_with('\n') {
+        None
+    } else if text[start..].starts_with('`') {
         split_backquoted_name(text, start + 1)
     } else {
         split_simple_name(text, start)
@@ -132,7 +150,7 @@ fn split_named_target(line: &str) -> Option<NamedTargetLine> {
 /// The name in backquotes opening at `open`, up to the earliest backquote
 /// that closes it: one ending a name that neither starts nor ends with a
 /// blank, nor ends in an escape, and is followed by the name's colon.
-fn split_backquoted_name(text: &str, open: usize) -> Option<NamedTargetLine> {
+fn split_backquoted_name(text: &str, open: usize) -> Option<NamedTargetParts> {
     if text[open..].starts_with(char::is_whitespace) {
         return None;
     }
@@ -142,7 +160,7 @@ fn split_backquoted_name(text: &str, open: usize) -> Option<NamedTargetLine> {
         .filter(|&close| close > open && ends_a_name(text, close))
         .find_map(|close| {
             let destination = name_colon_end(text, close + 1)?;
-            Some(NamedTargetLine {
+            Some(NamedTargetParts {
                 name: open..close,
                 destination,
             })
@@ -153,7 +171,7 @@ fn split_backquoted_name(text: &str, open: usize) -> Option<NamedTargetLine> {
 /// escaped and is followed by a blank or the end: one whose name, without
 /// the blanks before the colon, is not empty and ends in neither an escape
 /// nor an unescaped colon.
-fn split_simple_name(text: &str, start: usize) -> Option<NamedTargetLine> {
+fn split_simple_name(text: &str, start: usize) -> Option<NamedTargetParts> {
     text[start..]
         .match_indices(':')
         .map(|(offset, _)| start + offset)
@@ -161,7 +179,7 @@ fn split_simple_name(text: &str, start: usize) -> Option<NamedTargetLine> {
         .find_map(|colon| {
             let end = start + text[start..colon].trim_end().len();
             let ends_in_colon = text[start..end].ends_with(':') && !is_escaped_at(text, end - 1);
-            (end > start && ends_a_name(text, end) && !ends_in_colon).then_some(NamedTargetLine {
+            (end > start && ends_a_name(text, end) && !ends_in_colon).then_some(NamedTargetParts {
                 name: start..end,
                 destination: colon + 1,
             })
@@ -191,23 +209,27 @@ fn is_blank_or_end(rest: &str) -> bool {
 /// character index into it: just past the colon ending the target's name.
 /// `None` when `text` holds no named target.
 ///
-/// The same split the parser reads a target with, so an editor rewriting an
-/// alias target's destination rewrites what the parser read.
+/// `text` is the target as its file holds it, every line it wraps over
+/// included. The same split the parser reads a target with, so an editor
+/// rewriting an alias target's destination rewrites what the parser read.
 #[must_use]
 pub fn target_destination_start(text: &str) -> Option<usize> {
-    let line = text.lines().next()?;
-    let line = line.strip_suffix('\r').unwrap_or(line);
-    let parts = split_named_target(line)?;
-    Some(line[..parts.destination].chars().count())
+    let parts = split_named_target(text)?;
+    Some(text[..parts.destination].chars().count())
 }
 
-/// Exactly the characters `name` — a byte range of the trimmed line — takes
-/// on `line`, the `i`th.
-fn name_span(line: &str, name: Range<usize>, ctx: &ParseCtx<'_>, i: usize) -> Option<Span> {
-    let indent = line.len() - line.trim_start().len();
-    let start = line[..indent + name.start].chars().count();
-    let end = line[..indent + name.end].chars().count();
-    Some(ctx.position(i, start)?.to(ctx.position(i, end)?))
+/// Exactly the characters `name` — a byte range of `text`, a target's lines
+/// from the `i`th on — takes.
+fn name_span(text: &str, name: Range<usize>, ctx: &ParseCtx<'_>, i: usize) -> Option<Span> {
+    let place = |offset: usize| {
+        let before = &text[..offset];
+        let line_start = before.rfind('\n').map_or(0, |end| end + 1);
+        ctx.position(
+            i + before.matches('\n').count(),
+            before[line_start..].chars().count(),
+        )
+    };
+    Some(place(name.start)?.to(place(name.end)?))
 }
 
 #[cfg(test)]
@@ -256,14 +278,17 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_records_a_target_with_its_destination_on_the_next_line_at_its_name() {
+    fn test_parse_records_every_line_a_target_wraps_over() {
         // When
-        let (doc, map) = crate::parse_placed("test.rst", ".. _docs:\n   https://example.org\n");
+        let (doc, map) = crate::parse_placed(
+            "test.rst",
+            ".. _a long\n   name:\n   https://example.org\n\nText.\n",
+        );
 
         // Then
         assert_eq!(
             target_spans(&doc.nodes, &map),
-            vec![Some(Span::new(Position::new(1, 1), Position::new(1, 10)))]
+            vec![Some(Span::new(Position::new(1, 1), Position::new(3, 23)))]
         );
     }
 
@@ -448,6 +473,184 @@ mod tests {
         );
     }
 
+    /// The destination of every anonymous target `input` parses to.
+    fn anonymous_targets(input: &str) -> Vec<rinx_ast::LinkDestination> {
+        let parsed = parse_with_map("test.rst", input);
+        let mut found = Vec::new();
+        rinx_ast::walk_nodes(&parsed.document.nodes, &mut |node| {
+            if let Node::AnonymousTarget { destination } = node {
+                found.push(destination.clone());
+            }
+        });
+        found
+    }
+
+    /// A destination naming the target `name`.
+    fn alias(name: &str) -> rinx_ast::LinkDestination {
+        rinx_ast::LinkDestination::Name(rinx_ast::TargetName::new(name))
+    }
+
+    #[test]
+    fn test_parse_reads_a_name_wrapped_over_indented_lines() {
+        // Given — a plain name, a backquoted one, one whose colon stands
+        // alone on the last line, and one wrapped at an escaped blank
+        for (input, name) in [
+            (".. _a long\n   name: https://x.org\n", "a long name"),
+            (".. _`a: b\n c`: https://x.org\n", "a: b c"),
+            (".. _a\n b\n : https://x.org\n", "a b"),
+            (".. _a\\\n   b: https://x.org\n", "a b"),
+        ] {
+            // When / Then
+            assert_eq!(
+                targets(input),
+                vec![(name.to_string(), Some(uri("https://x.org")))],
+                "for {input:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_parse_ends_a_name_at_the_first_line_whose_colon_ends_it() {
+        // When / Then
+        assert_eq!(
+            targets(".. _a:\n   b: c\n"),
+            vec![("a".to_string(), Some(uri("b:c")))]
+        );
+    }
+
+    #[test]
+    fn test_parse_joins_a_uri_wrapped_over_indented_lines() {
+        // Given — started beside the name, below it, and with an escaped
+        // blank, the only one a URI keeps
+        for (input, expected) in [
+            (
+                ".. _b: https://x.org/very/\n   long/\n     path\n",
+                "https://x.org/very/long/path",
+            ),
+            (".. _b:\n   https://x.org/\n   path\n", "https://x.org/path"),
+            (".. _b: https://x.org/a\\\n   b\n", "https://x.org/a b"),
+        ] {
+            // When / Then
+            assert_eq!(
+                targets(input),
+                vec![("b".to_string(), Some(uri(expected)))],
+                "for {input:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_parse_joins_an_alias_wrapped_over_indented_lines() {
+        // When / Then
+        assert_eq!(
+            targets(".. _a: `the other\n   target`_\n"),
+            vec![("a".to_string(), Some(alias("the other target")))]
+        );
+        assert_eq!(
+            targets(".. _a:\n   other_\n"),
+            vec![("a".to_string(), Some(alias("other")))]
+        );
+    }
+
+    #[test]
+    fn test_parse_joins_an_anonymous_targets_destination() {
+        // Given — both ways to write one
+        for marker in [".. __:", "__"] {
+            // When / Then
+            assert_eq!(
+                anonymous_targets(&format!("{marker} https://x.org/\n   path\n")),
+                vec![uri("https://x.org/path")]
+            );
+            assert_eq!(
+                anonymous_targets(&format!("{marker}\n   https://x.org/\n   path\n")),
+                vec![uri("https://x.org/path")]
+            );
+            assert_eq!(
+                anonymous_targets(&format!("{marker} `the other\n   target`_\n")),
+                vec![alias("the other target")]
+            );
+        }
+    }
+
+    #[test]
+    fn test_parse_ends_a_target_at_a_blank_or_unindented_line() {
+        // Given — a block quote after a blank line, and a paragraph below
+        for input in [".. _a:\n\n   Quote.\n", ".. _a:\nText.\n"] {
+            // When
+            let parsed = parse_with_map("test.rst", input);
+
+            // Then
+            assert_eq!(targets(input), vec![("a".to_string(), None)]);
+            assert_eq!(parsed.document.nodes.len(), 2, "for {input:?}");
+        }
+    }
+
+    #[test]
+    fn test_parse_reads_consecutive_short_anonymous_targets() {
+        // When / Then
+        assert_eq!(
+            anonymous_targets("__ https://x.org\n__ other_\n"),
+            vec![uri("https://x.org"), alias("other")]
+        );
+    }
+
+    #[test]
+    fn test_parse_reads_no_short_anonymous_target_without_a_blank_or_a_destination() {
+        // When / Then
+        for input in [
+            "__init__ x\n",
+            "__\n",
+            "___ x\n",
+            "Text\n__ https://x.org\n",
+        ] {
+            assert!(anonymous_targets(input).is_empty(), "for {input:?}");
+        }
+    }
+
+    #[test]
+    fn test_parse_reports_an_anonymous_target_without_a_blank_after_its_colon() {
+        // When / Then
+        assert!(anonymous_targets(".. __:https://x.org\n").is_empty());
+        assert_eq!(malformed_lines(".. __:https://x.org\n"), vec![1]);
+    }
+
+    #[test]
+    fn test_parse_reports_a_wrapped_target_no_colon_ends_at_its_first_line() {
+        // When / Then
+        assert_eq!(
+            malformed_lines("Intro.\n\n.. _a\n   b\n\n   c: d\n"),
+            vec![3]
+        );
+        assert_eq!(malformed_lines(".. _\n   a: b\n"), vec![1]);
+    }
+
+    #[test]
+    fn test_parse_records_a_wrapped_name_from_its_first_to_its_last_character() {
+        // Given — inside a note's body, indented by three columns
+        let input = ".. note::\n\n   .. _a long\n      näme: https://x.org\n";
+
+        // When
+        let parsed = parse_with_map("test.rst", input);
+
+        // Then — `a` stands in column 8 of line 3, `e` in column 10 of line 4
+        assert_eq!(
+            name_spans(&parsed),
+            vec![Some(Span::new(Position::new(3, 8), Position::new(4, 11)))]
+        );
+    }
+
+    #[test]
+    fn test_parse_records_a_name_wrapped_in_a_list_item() {
+        // Given — the item's first line stands behind its marker
+        let parsed = parse_with_map("test.rst", "- .. _a\n     b:\n\n  Text.\n");
+
+        // When / Then
+        assert_eq!(
+            name_spans(&parsed),
+            vec![Some(Span::new(Position::new(1, 7), Position::new(2, 7)))]
+        );
+    }
+
     // --- split_named_target ---
 
     /// The name and destination `line` splits into, as text.
@@ -522,10 +725,54 @@ mod tests {
             Some(11)
         );
         assert_eq!(
-            super::target_destination_start(".. _é:x: other_\nmore"),
+            super::target_destination_start(".. _é:x: other_\n   more"),
             Some(8)
         );
+        assert_eq!(
+            super::target_destination_start(".. _a\n   b: other_"),
+            Some(11)
+        );
         assert_eq!(super::target_destination_start(".. _foo"), None);
+    }
+
+    // --- target_block ---
+
+    #[test]
+    fn test_target_block_takes_the_indented_lines_up_to_a_blank_one() {
+        // When / Then
+        assert_eq!(
+            super::target_block(&["x", ".. _a  ", "   b: c ", "", "   d"], 1),
+            (2, ".. _a\n   b: c".to_string())
+        );
+        assert_eq!(super::target_block(&["a", "b"], 0), (1, "a".to_string()));
+        assert_eq!(
+            super::target_block(&["a", " b"], 0),
+            (2, "a\n b".to_string())
+        );
+    }
+
+    // --- anonymous_destination_start ---
+
+    #[test]
+    fn test_anonymous_destination_start_stands_past_the_marker() {
+        // When / Then
+        assert_eq!(super::anonymous_destination_start(".. __: x"), Some(6));
+        assert_eq!(super::anonymous_destination_start(".. __ : x"), Some(7));
+        assert_eq!(super::anonymous_destination_start("__ x"), Some(2));
+        assert_eq!(super::anonymous_destination_start("__"), Some(2));
+        assert_eq!(super::anonymous_destination_start(".. __:x"), None);
+        assert_eq!(super::anonymous_destination_start("__x"), None);
+        assert_eq!(super::anonymous_destination_start(".. _a: x"), None);
+    }
+
+    // --- read_destination ---
+
+    #[test]
+    fn test_read_destination_is_none_when_nothing_is_written() {
+        // When / Then — an escape at the end protects nothing
+        assert_eq!(super::read_destination(" \n  "), None);
+        assert_eq!(super::read_destination(" \\"), None);
+        assert_eq!(super::read_destination(" x"), Some(uri("x")));
     }
 
     // --- helpers ---

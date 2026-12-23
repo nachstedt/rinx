@@ -100,7 +100,8 @@ Inline markup
          the line, so ``.. _py:mod: url`` names ``py:mod``, as do the escaped
          ``.. _py\:mod: url`` and the backquoted ``.. _`py: mod`: url``. A
          ``.. _`` line that is no target is reported as ``target.malformed``
-         and kept as a paragraph. Blanks after the ``_`` are allowed, where
+         and kept as a paragraph. The name and the destination may wrap onto
+         indented lines. Blanks after the ``_`` are allowed, where
          docutils silently reads the line as a comment.
        - A name one document gives two meanings — two labels, a label and a
          ``:name:``, or two different URLs — is reported as
