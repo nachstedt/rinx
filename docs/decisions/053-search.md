@@ -1,0 +1,315 @@
+# 53. Site search: a symbol index of our own, and Pagefind for full text
+
+## Status
+
+Accepted.
+
+## Context
+
+Sphinx sites have a search page and rinx sites have none, which anyone
+migrating notices at once. Readers of API documentation search in two ways:
+they type a name (`lru_cache`, `Popen`) and want its definition, or they type
+words (`logging to file`) and want the page explaining them.
+
+The numbers below come from CPython's documentation as rinx renders it (526
+pages, 58 MB of HTML), searched in headless Chrome. The queries and their
+expected pages are in `scripts/search_queries.json`: 14 names and 8 prose
+queries known while this was designed, and 23 written down later as a check
+against overfitting. "First" means the right page is the first row, "top five"
+that it is among the first five.
+
+What Sphinx does sets the scale. Its `searchindex.js` for CPython is one file
+of 3.7 MB (0.85 MB gzipped), which a browser loads whole before the first
+answer. It works from `file://`, since a `<script>` may be loaded there.
+
+## Decision
+
+### 1. Two searches in one list
+
+- **Names and titles** come from `search_symbols.js`, an index rinx writes
+  itself (§3). A classic `<script>` loads it, so it works from `file://`.
+- **Full text** comes from [Pagefind](https://pagefind.app) 1.6, a prebuilt,
+  checksummed binary run as a build tool, the way PlantUML is (ADR 012). It
+  needs a web server, because browsers refuse `fetch` and ES modules on
+  `file://`. There the dialog says that only names and titles are searched.
+
+Search is on by default, and `search = False` on `rinx_site` turns it off.
+
+Pagefind alone ranks names poorly: `getattr` and `dumps` don't reach the top
+five. The one other setting of its ranking options tried lifted the names in
+the top five to 13 but lowered those first to 7. A list of names, in turn,
+cannot answer prose. Together:
+
+| | names, first | names, top five | prose, first | prose, top five |
+|---|---|---|---|---|
+| Pagefind on the plain pages | 8/14 | 11/14 | 5/8 | 8/8 |
+| Pagefind with §4's attributes | 11/14 | 12/14 | 3/8 | 8/8 |
+| **symbols, then Pagefind with §4's attributes** | **14/14** | **14/14** | **4/8** | **8/8** |
+
+`dumps` is also `marshal.dumps` and `pickle.dumps`. Accepting those pages too
+gives the first two rows one more name in the top five and changes nothing
+else.
+
+The queries written down later, for the combined search:
+
+| | first | top five |
+|---|---|---|
+| names (4 before anything ran, 4 before the revision below) | 7/8 | 8/8 |
+| prose (4 and 5) | 7/9 | 8/9 |
+| a name with further words (6, before the revision) | 5/6 | 6/6 |
+
+The one query missing from the top five is `catching exceptions`, whose
+tutorial page says "handling". `Counter` finds `typing.Counter` before
+`collections.Counter`: both match equally well and the shorter name wins.
+
+The order of the match classes was revised once, after a first run gave 13/14:
+the heading "popen" in a release note stood above `subprocess.Popen`. A heading
+that is a name mentions the object, and the object's own entry defines it, so a
+name typed in its own case now precedes a title. The queries marked as written
+before the revision were chosen knowing of that failure, but not run before.
+
+### 2. How names are matched, and which stand above full text
+
+The query is trimmed; a trailing `(` or `()` and enclosing quotes or a leading
+`@` or `~` are dropped. A name's *components* are separated by `.`, `::` or
+whitespace, in the query too, so `path join` asks for `os.path.join`. A title's
+*words* are its runs of letters, digits and `_`, compared without case. Text
+with no such run (the glossary term `...`) is compared as it is.
+
+| Class | The query is | Example | |
+|---|---|---|---|
+| 0 | the full name | `os.path.join` | strong |
+| 1 | the full name but for case | `pyobject_malloc` | strong |
+| 2 | the name's last component or components | `Popen`, `Path.exists` | strong |
+| 3 | the whole title, if no other entry of that kind has it | `virtual environment` | strong |
+| 4 | the last components but for case | `popen` | strong |
+| 5 | the start of the name or of a later component | `lru_c`, `path ex` | weak |
+| 6 | the start of a title, or a whole title several entries share | `examples` | weak |
+| 7 | words in order, each starting a part of the name between `.`, `_` and `-`; or words in any order, each starting a word of the title | `lru cache` | weak |
+| 8 | anywhere inside | `malloc` | weak |
+
+Within a class the shorter name comes first, then pages, then the order of the
+file. Two entries leading to the same page and anchor are one result, in the
+better class. A query of one character is matched by classes 0 to 4 only.
+
+The list a reader sees is:
+
+1. at most **five** names above full text: the **strong** ones, or, if there is
+   none and the query is a single word, those of **class 5** — a name still
+   being typed;
+2. the full-text results;
+3. all remaining names.
+
+So several words put a name above full text only if they *are* that name or
+title, and names never take more than five rows there. A title shared
+by several entries is not strong because it says nothing about where to go:
+CPython has over 700 of them, such as "Examples" and one "json" per release note.
+
+### 3. The contract of `search_symbols.js`
+
+One UTF-8 file at the site root, holding a single call:
+
+```js
+rinxSearchSymbols({
+  "version": 1,
+  "kinds": [["term", "title"], ["function", "name"], ["C function", "name"],
+            ["Requirement", "name"], ["section", "title"]],
+  "pages": [["library/json.html", "json — JSON encoder and decoder"]],
+  "entries": [["json.dumps", 1, 0, "py:function:json.dumps"],
+              ["REQ_001", 3, 0, "entity-REQ_001", "Stop within 40 m"],
+              ["Basic Usage", 4, 0, "basic-usage"]]
+});
+```
+
+- **`version`** is 1. A script that finds another version offers full text only.
+- **`kinds`** is a list of `[label, style]`. The label is what the reader sees
+  beside a result. The style says how the text is matched: `"name"` (classes 0,
+  1, 2, 4, 5, 7, 8) or `"title"` (3, 6, 7, 8). The script knows no kind by
+  name, so a new object type or a project's own entity type needs no change
+  there. Only kinds with entries are listed, in this order:
+  1. `term`, a title;
+  2. the object types, names, in the order of `ObjectType`: a Python one by its
+     type (`function`), a C one with its language (`C function`), and `option`;
+  3. the entity types by name, names, labelled as the schema labels them;
+  4. `section`, a title;
+  5. `index entry`, a title.
+- **`pages`** is a list of `[path, title]`, one per document, sorted by path.
+  The path is that of the page below the site root, with `/` and *not*
+  percent-encoded. The title is plain text, or the path without `.html` where
+  the document has none. Every page is searchable by its title, as if it were
+  an entry labelled `page` with no anchor; it is not repeated in `entries`.
+  Pages no document is (`genindex.html`, `search.html`) are not listed.
+- **`entries`** is a list of `[name, kind, page, anchor]`, with `kind` and
+  `page` indexes into the lists above. The anchor is the element's `id` without
+  `#`, not percent-encoded and never empty. An **optional fifth** element is a
+  title, matched like one (its uniqueness counted within the kind) and shown
+  beside the name. Entries are sorted by kind, then name, page and anchor,
+  comparing strings by code point, and an entry equal to another is written
+  once.
+
+What becomes an entry:
+
+| | name | anchor | |
+|---|---|---|---|
+| object | the qualified name, as defined | `py:function:json.dumps` | |
+| option | the qualified name (`trace.--file`) | `std:cmdoption:trace.--file` | each spelling is an entry |
+| term | the term | `term-…` | |
+| entity | its id | the target's anchor | the fifth element is its title, if it has one |
+| section | the heading as plain text | its id | not the heading that is the page's title |
+| index entry | `primary`, or `primary; subentry` | `index-…` | see below |
+
+`genindex_entries` also holds what the other rows cover. Left out are therefore
+an entry whose page and anchor are those of an object or term; one whose text,
+ignoring case, is the title of its page or a section or term on it; and those a
+registry role (`:pep:`, `:rfc:`) makes, 1,740 on CPython, which say where a
+document is cited, not where it is explained. `see` and `seealso` entries lead
+nowhere and are left out as well. Labels are not entries: the reader never sees
+one, and what it marks has its own.
+
+Leaving out index entries altogether changes no score and saves 8 % of the
+file. They stay because an author who wrote `.. index:: garbage collection`
+said what readers will look for.
+
+**From an entry to a link.** The template gets
+`search = {script, root, page_href}`, each relative to the page as `css_path`
+is. `root` leads to the site root and **always ends in `/`**; for a page at the
+root it is `./`, never empty, since an empty reference means the page itself.
+The link is
+
+```js
+root + encodeURI(path).replace(/[?#]/g, encodeURIComponent)
+     + (anchor ? "#" + encodeURI(anchor) : "")
+```
+
+The site-root files are `search.js`, `search_symbols.js`, `search.html` (the
+full list, reading `?q=`) and `_search/`, Pagefind's bundle.
+
+For CPython the file has 20,181 entries and 524 pages: **1.29 MB, 225 KB
+gzipped**. Chrome fetches and evaluates it in 40 ms and prepares it in 30 ms;
+a query takes 7 ms (median) to 16 ms, scanning every entry. That is cheap
+enough to load it when the dialog first opens and to need no index structure.
+Writing `$` for the name inside an anchor, as `objects.inv` does, would save
+44 KB gzipped, and is not worth a rule both sides must get right.
+
+### 4. Full text: two attributes on each object
+
+A `<dt>` with an `id` names its object for Pagefind:
+
+```html
+<dt id="py:function:os.path.join" data-pagefind-title="os.path.join"
+    data-pagefind-index-attrs="data-pagefind-title">
+```
+
+`data-pagefind-title` makes the object a result of its own below its page, with
+its full name as title and a link to its anchor. `data-pagefind-index-attrs`
+puts the full name into the text, where the page only says `join(path, …)`. An
+excerpt can therefore start with it. The value is the qualified name the `id`
+ends in; a `<dt>` without an `id` gets neither attribute.
+
+**The script picks the sub-result to link to**: one whose title, ignoring case,
+is a word of the query or ends in `.` and that word, otherwise Pagefind's
+highest score. This matters more than any markup. For Pagefind alone, over all
+22 names, 6 names with further words and 17 prose queries:
+
+| Markup on `<dt>` | names, first | names, top five | right page links to the object | mixed, first | prose, first | page growth, raw | gzipped |
+|---|---|---|---|---|---|---|---|
+| none | 13 | 18 | 0 | 3 | 11 | | |
+| title only | 13 | 18 | 17 | 3 | 11 | 0.99 % | 1.06 % |
+| **title and indexed attribute** | 16 | 19 | 19 | 5 | 9 | **2.05 %** | **1.36 %** |
+| the same and `weight="10"` | 15 | 20 | 20 | 5 | 9 | 2.62 % | 1.53 % |
+| attribute "os.path.join join" on a weighted child | 16 | 20 | 20 | 5 | 8 | 3.38 % | 2.91 % |
+| the name as inserted text, weight 10 | 17 | 19 | 19 | 5 | 10 | visible text | |
+
+Without the script's rule, the bold row links to the object for 7 of the 22
+names and for none of the mixed queries.
+
+With the symbols on top all variants score alike on names and prose, except
+that inserted text loses one prose query from the top five. What the
+indexed attribute adds is the mixed query, such as `subprocess.run timeout`,
+which no name matches. Both attributes together cost 1.2 MB over all pages
+(90 KB gzipped).
+`data-pagefind-weight` is left out. Pagefind puts an indexed attribute into the
+*parent's* text, so a weight on the same element raises the signature's
+parameters and not the name.
+
+The attributes are on the published pages too. Keeping them out would mean
+rendering each body twice or editing the HTML afterwards, to save 1.4 %.
+
+### 5. Pagefind's bundle
+
+`_search/` keeps `pagefind.js`, `pagefind-worker.js`, `pagefind-entry.json`,
+`*.pf_meta`, `wasm.*.pagefind`, `index/` and `fragment/` (and `filter/`, should
+a page ever define one). The build deletes `pagefind-ui.*`,
+`pagefind-modular-ui.*`, `pagefind-component-ui.*` and `pagefind-highlight.js`,
+434 KB nobody loads; searching works without them.
+
+- `wasm.unknown.pagefind` must stay. English never loads it, but a language
+  Pagefind has no stemmer for loads nothing else, and fails without it.
+- `pagefind-worker.js` could go, since Pagefind falls back to the page's own
+  thread. It stays so that typing doesn't stutter.
+
+The script imports `new URL(root + "_search/pagefind.js", location.href)` and
+then sets one option before `init()`:
+
+```js
+await pagefind.options({ baseUrl: new URL(root, location.href).pathname });
+```
+
+`basePath` needs no setting, being derived from the address of `pagefind.js`.
+`baseUrl` does: Pagefind derives it only for a bundle named `pagefind/`, and
+otherwise assumes `/`, so below `/rinx/v1/` every link would miss the prefix. A
+relative `baseUrl` is mangled (`/../../library/…`). Result URLs come
+percent-encoded and are used as they are.
+
+`--keep-index-url` is passed, as `file://`-style links to `index.html` are what
+rinx writes everywhere. Two runs over the same input gave identical bytes.
+
+For CPython the bundle is 8.5 MB, and a search takes 50 ms (median) on a local
+server. A search loads only the parts it needs. Indexing takes 3 s.
+
+## Alternatives considered
+
+- **Linking the `pagefind` crate.** 90 new crates, among them `selectors`,
+  `cssparser` and `dtoa-short` (MPL-2.0) and `lol_html` (BSD-3-Clause), against
+  the rule that linked dependencies are MIT or Apache-2.0.
+- **MiniSearch**, in the browser over an index built beforehand. One index of
+  12.5 MB, 3.3 MB gzipped, loaded before the first answer — four times
+  Sphinx's. It had 9/14 names first and 14/14 in the top five, and 6/8 prose
+  queries first but 7/8 in the top five, judged by slightly looser expected
+  pages. Building it needs JavaScript in the
+  build, or a second implementation of its format.
+- **A full-text index of our own.** Works from `file://` if loaded by
+  `<script>`, but then it is one file, as Sphinx's is. Stemming for each
+  language, splitting into chunks, excerpts and ranking are what Pagefind
+  already is, and its results on prose left nothing to gain.
+- **Algolia DocSearch.** Not tested. It is a hosted service: it needs an
+  application per site, a crawler that reaches the published pages, and sends
+  every query to a third party. It cannot serve a private site, a pull-request
+  preview or a local build.
+- **Pagefind only**, with tuned markup or its ranking options. See the tables:
+  no variant reaches the combined result, and nothing works from `file://`.
+
+## Consequences
+
+- A published site grows: CPython from 58 MB of HTML to about 69 MB with the
+  bundle (8.5 MB), the symbols (1.3 MB) and the attributes (1.2 MB).
+- The search page and dialog are rinx's own code, as Pagefind's UI could not
+  show names first.
+- The ranking exists once, in `search.js`. The build only lists facts, so
+  changing the ranking invalidates no cached action but copying that file.
+- An index rebuilt after any change of a name or title is a cheap projection of
+  the project index, but Pagefind reads every page's body. That action is
+  behind a cache firewall: it sees bodies only, not templates or navigation.
+- `scripts/search_queries.json` lets a script measure later changes.
+
+## Limitations
+
+- Pagefind's plain binary doesn't split Chinese, Japanese or Korean text into
+  words. Its *extended* build does, and is larger. Names and titles are still
+  found there as substrings.
+- Pagefind drops whitespace from an `id`, so a full-text link to an option whose
+  name has some (`<file> ... <fileN>`) opens the page at its top. The symbol
+  index is not affected.
+- No synonyms (`catching` for `handling`) and no typing errors in names.
+- Highlighting matches on the opened page, search across versions or sites,
+  hosted or AI search, and search in the editor preview are left out.
