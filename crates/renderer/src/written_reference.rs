@@ -126,7 +126,10 @@ pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
                     InlineNode::Hyperlink {
                         target:
                             HyperlinkTarget::Reference(name)
-                            | HyperlinkTarget::Embedded(LinkDestination::Name(name)),
+                            | HyperlinkTarget::Embedded {
+                                destination: LinkDestination::Name(name),
+                                ..
+                            },
                         span,
                         ..
                     }

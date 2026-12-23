@@ -1,45 +1,303 @@
-//! Smart-typography substitution for plain prose text: `---` becomes an em
-//! dash, `--` an en dash, and `...` an ellipsis — mirroring docutils'
-//! `smartquotes` transform (on by default in Sphinx).
+//! Smart typography for prose: `---` becomes an em dash, `--` an en dash,
+//! `...` an ellipsis, and a straight quote the curly one its place asks for,
+//! as docutils' `smartquotes` transform (on by default in Sphinx) sets them.
+//!
+//! [`typeset_nodes`] sets one text block; [`apply_smart_typography`] one run
+//! of text in it. The quotes are English, as Sphinx's are unless its
+//! `language` says otherwise.
 
-/// Replaces `---`, `--`, and `...` runs in `text` with their typographic
-/// equivalents (em dash `—`, en dash `–`, ellipsis `…`).
+use rinx_ast::{HyperlinkTarget, InlineNode, LinkDestination, TargetName, inline_plain_text};
+
+use super::escapes::{MARKER, unescape};
+
+/// Sets the prose among `nodes`, a whole text block still holding its escape
+/// markers.
 ///
-/// Longer runs are matched first (`---` before `--`) so a triple hyphen
-/// isn't consumed as an en dash plus a leftover hyphen. Only applied to
-/// plain prose text — callers are responsible for excluding literal/code
-/// content, which should never pass through this function.
-#[must_use]
-pub(super) fn apply_smart_typography(text: &str) -> String {
-    let mut result = String::with_capacity(text.len());
-    let chars: Vec<char> = text.chars().collect();
-    let mut i = 0;
+/// A quote's direction depends on the character before it, which may stand in
+/// the node before: in ``"``a``"`` the second quote closes.
+pub(super) fn typeset_nodes(nodes: &mut [InlineNode]) {
+    let mut before = ' ';
+    for node in nodes {
+        // As written: a dash ending one node is a hyphen to the next.
+        let last = inline_plain_text(std::slice::from_ref(node))
+            .chars()
+            .next_back();
+        typeset_node(node, before);
+        before = last.unwrap_or(before);
+    }
+}
 
-    while i < chars.len() {
-        if chars[i] == '-' && chars.get(i + 1) == Some(&'-') && chars.get(i + 2) == Some(&'-') {
-            result.push('\u{2014}'); // em dash
-            i += 3;
-        } else if chars[i] == '-' && chars.get(i + 1) == Some(&'-') {
-            result.push('\u{2013}'); // en dash
-            i += 2;
-        } else if chars[i] == '.'
-            && chars.get(i + 1) == Some(&'.')
-            && chars.get(i + 2) == Some(&'.')
-        {
-            result.push('\u{2026}'); // ellipsis
-            i += 3;
-        } else {
-            result.push(chars[i]);
-            i += 1;
+/// Sets the text `node` shows when it is prose, `before` being the character
+/// shown ahead of it.
+///
+/// Every other text is code, or a name something else is looked up by. What a
+/// role shows as code in Sphinx (`:func:`, `:option:`, `:any:`, `:numref:`,
+/// `:download:`, `:program:`) stays as written.
+fn typeset_node(node: &mut InlineNode, before: char) {
+    match node {
+        InlineNode::Text(text)
+        | InlineNode::Emphasis(text)
+        | InlineNode::Strong(text)
+        | InlineNode::Script { text, .. }
+        | InlineNode::TitleReference(text)
+        | InlineNode::InternalTarget { text, .. }
+        | InlineNode::AnonymousReference { text, .. }
+        | InlineNode::IndexReference { title: text, .. }
+        | InlineNode::TermReference { display: text, .. }
+        | InlineNode::Reference {
+            display: Some(text),
+            ..
+        }
+        | InlineNode::DocReference {
+            display: Some(text),
+            ..
+        }
+        | InlineNode::RegistryReference {
+            display: Some(text),
+            ..
+        } => typeset(text, before),
+        // Without a title of its own it shows the entity's id.
+        InlineNode::EntityReference {
+            display, target, ..
+        } if display != target => typeset(display, before),
+        InlineNode::Hyperlink { text, target, .. } => match target {
+            HyperlinkTarget::Reference(_) => typeset(text, before),
+            HyperlinkTarget::Embedded { name, destination } => {
+                if !shows_uri(text, destination) {
+                    let written = TargetName::new(&unescape(text));
+                    typeset(text, before);
+                    // The text names a target too.
+                    *name = (TargetName::new(&unescape(text)) != written).then_some(written);
+                }
+            }
+        },
+        InlineNode::AnonymousHyperlink { text, target, .. } if !shows_uri(text, target) => {
+            typeset(text, before);
+        }
+        _ => {}
+    }
+}
+
+/// Whether `text` is the URI it links to. Sphinx sets it like prose, showing
+/// an address with a dash that is not in it; here it stays one to copy.
+fn shows_uri(text: &str, destination: &LinkDestination) -> bool {
+    matches!(destination, LinkDestination::Uri(uri) if *uri == unescape(text))
+}
+
+/// Replaces `text` by [`apply_smart_typography`]'s, when that could change it.
+fn typeset(text: &mut String, before: char) {
+    if text.contains(['-', '.', '"', '\'']) {
+        *text = apply_smart_typography(text, before);
+    }
+}
+
+/// One character of a text being set.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Glyph {
+    char: char,
+    /// Whether a backslash keeps it as it is written.
+    escaped: bool,
+}
+
+impl Glyph {
+    const fn plain(char: char) -> Self {
+        Self {
+            char,
+            escaped: false,
         }
     }
 
-    result
+    fn is(self, char: char) -> bool {
+        !self.escaped && self.char == char
+    }
+}
+
+/// `text`, still holding its escape markers, with dashes, ellipses and curly
+/// quotes; `before` is the character shown ahead of it.
+///
+/// An escaped character stays as written, its marker kept.
+fn apply_smart_typography(text: &str, before: char) -> String {
+    let mut glyphs = read_glyphs(text);
+    for (written, set) in [
+        ("---", '\u{2014}'),
+        ("--", '\u{2013}'),
+        ("...", '\u{2026}'),
+        (". . .", '\u{2026}'),
+    ] {
+        replace_run(&mut glyphs, written, set);
+    }
+    educate_quotes(&mut glyphs, before);
+    glyphs.into_iter().map(|glyph| glyph.char).collect()
+}
+
+/// The characters of `text`, each one smart typography reads marked as
+/// escaped after a marker. Any other counts as itself, as in docutils.
+fn read_glyphs(text: &str) -> Vec<Glyph> {
+    let mut marked = false;
+    text.chars()
+        .map(|char| {
+            let escaped = marked && matches!(char, '-' | '\\' | '\'' | '"' | '.' | '`');
+            marked = char == MARKER;
+            Glyph { char, escaped }
+        })
+        .collect()
+}
+
+/// Replaces every run of `glyphs` spelling `written`, none of it escaped, by
+/// `set`.
+fn replace_run(glyphs: &mut Vec<Glyph>, written: &str, set: char) {
+    let run: Vec<Glyph> = written.chars().map(Glyph::plain).collect();
+    let mut at = 0;
+    while at + run.len() <= glyphs.len() {
+        if glyphs[at..].starts_with(&run) {
+            glyphs.splice(at..at + run.len(), [Glyph::plain(set)]);
+        }
+        at += 1;
+    }
+}
+
+/// The two curly forms of a straight quote.
+#[derive(Clone, Copy)]
+struct QuotePair {
+    straight: char,
+    opening: char,
+    /// An apostrophe too, for the single quote.
+    closing: char,
+}
+
+const SINGLE: QuotePair = QuotePair {
+    straight: '\'',
+    opening: '\u{2018}',
+    closing: '\u{2019}',
+};
+
+const DOUBLE: QuotePair = QuotePair {
+    straight: '"',
+    opening: '\u{201C}',
+    closing: '\u{201D}',
+};
+
+/// Replaces the straight quotes of `glyphs`: docutils' `educateQuotes` for
+/// English, its substitutions grouped where the ones between see no
+/// difference. `before` is the character shown ahead.
+fn educate_quotes(glyphs: &mut [Glyph], before: char) {
+    open_adjacent_quotes(glyphs);
+    curl(glyphs, before, SINGLE, |_, next| {
+        starts_decade(next).then_some(false)
+    });
+    curl(glyphs, before, DOUBLE, |previous, next| {
+        closes_after_opener(previous, next).then_some(false)
+    });
+    curl(glyphs, before, SINGLE, |previous, next| {
+        let opens = !closes_after_opener(previous, next)
+            && (opens_word(previous, next) || is_whitespace(previous));
+        Some(opens)
+    });
+    curl(glyphs, before, DOUBLE, |previous, next| {
+        let closes =
+            !is_whitespace(previous) || next.first().is_some_and(|&next| is_whitespace(next));
+        Some(opens_word(previous, next) || !closes)
+    });
+}
+
+/// Opens both quotes of each `"'` and `'"` before a word: a quotation
+/// starting with another one.
+fn open_adjacent_quotes(glyphs: &mut [Glyph]) {
+    for (outer, inner) in [(DOUBLE, SINGLE), (SINGLE, DOUBLE)] {
+        for at in 2..glyphs.len() {
+            if glyphs[at - 2].is(outer.straight)
+                && glyphs[at - 1].is(inner.straight)
+                && is_word(glyphs[at])
+            {
+                glyphs[at - 2].char = outer.opening;
+                glyphs[at - 1].char = inner.opening;
+            }
+        }
+    }
+}
+
+/// Curls each straight quote of `pair` in `glyphs` that `opens` decides, from
+/// the glyph before it and those after it: `Some(true)` for an opening one,
+/// `Some(false)` for a closing one, `None` to leave it for later.
+///
+/// Every decision sees the glyphs as they were before the first one, as those
+/// of one regular-expression substitution do.
+fn curl(
+    glyphs: &mut [Glyph],
+    before: char,
+    pair: QuotePair,
+    opens: impl Fn(Glyph, &[Glyph]) -> Option<bool>,
+) {
+    let decided: Vec<(usize, bool)> = glyphs
+        .iter()
+        .enumerate()
+        .filter(|(_, glyph)| glyph.is(pair.straight))
+        .filter_map(|(at, _)| {
+            let previous = at
+                .checked_sub(1)
+                .map_or(Glyph::plain(before), |previous| glyphs[previous]);
+            Some((at, opens(previous, &glyphs[at + 1..])?))
+        })
+        .collect();
+    for (at, opens) in decided {
+        glyphs[at].char = if opens { pair.opening } else { pair.closing };
+    }
+}
+
+/// Whether a quote before `next` abbreviates a decade: `the '80s`.
+fn starts_decade(next: &[Glyph]) -> bool {
+    matches!(next, [tens, ones, s, ..]
+        if tens.char.is_ascii_digit() && ones.char.is_ascii_digit() && s.is('s'))
+}
+
+/// Whether a quote closes although an opening bracket or a dash is before it,
+/// since a blank follows, or a punctuation mark and a blank.
+fn closes_after_opener(previous: Glyph, next: &[Glyph]) -> bool {
+    is_opener(previous)
+        && match next {
+            [blank, ..] if blank.is(' ') => true,
+            [mark, blank, ..] => is_punctuation(*mark) && blank.is(' '),
+            _ => false,
+        }
+}
+
+/// Whether a quote opens the word or the punctuation after it, standing after
+/// a blank, an opening bracket or a dash.
+fn opens_word(previous: Glyph, next: &[Glyph]) -> bool {
+    (is_opener(previous)
+        || is_whitespace(previous)
+        || previous.is('\u{200B}')
+        || previous.is('\u{200C}'))
+        && next
+            .first()
+            .is_some_and(|&next| is_word(next) || is_punctuation(next))
+}
+
+/// Whether `glyph` is an opening bracket or a dash.
+fn is_opener(glyph: Glyph) -> bool {
+    !glyph.escaped && matches!(glyph.char, '[' | '(' | '{' | '-' | '\u{2013}' | '\u{2014}')
+}
+
+fn is_whitespace(glyph: Glyph) -> bool {
+    glyph.char.is_whitespace()
+}
+
+/// Whether `glyph` is a character of a word, as Python's `\w` reads one.
+fn is_word(glyph: Glyph) -> bool {
+    glyph.char.is_alphanumeric() || glyph.char == '_'
+}
+
+/// Whether `glyph` is in docutils' `punct` class, which holds the space but
+/// neither `&` nor a curly quote.
+fn is_punctuation(glyph: Glyph) -> bool {
+    !glyph.escaped
+        && (glyph.char == ' ' || (glyph.char.is_ascii_punctuation() && glyph.char != '&'))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_ast::ScriptPosition;
 
     #[test]
     fn test_apply_smart_typography_converts_triple_hyphen_to_em_dash() {
@@ -47,7 +305,7 @@ mod tests {
         let text = "wait---no";
 
         // When
-        let result = apply_smart_typography(text);
+        let result = apply_smart_typography(text, ' ');
 
         // Then
         assert_eq!(result, "wait\u{2014}no");
@@ -59,7 +317,7 @@ mod tests {
         let text = "pages 10--20";
 
         // When
-        let result = apply_smart_typography(text);
+        let result = apply_smart_typography(text, ' ');
 
         // Then
         assert_eq!(result, "pages 10\u{2013}20");
@@ -71,7 +329,7 @@ mod tests {
         let text = "Wait... what";
 
         // When
-        let result = apply_smart_typography(text);
+        let result = apply_smart_typography(text, ' ');
 
         // Then
         assert_eq!(result, "Wait\u{2026} what");
@@ -83,7 +341,7 @@ mod tests {
         let text = "well-known issue";
 
         // When
-        let result = apply_smart_typography(text);
+        let result = apply_smart_typography(text, ' ');
 
         // Then
         assert_eq!(result, "well-known issue");
@@ -95,7 +353,7 @@ mod tests {
         let text = "e.g. a file, or a.b pair";
 
         // When
-        let result = apply_smart_typography(text);
+        let result = apply_smart_typography(text, ' ');
 
         // Then
         assert_eq!(result, "e.g. a file, or a.b pair");
@@ -107,7 +365,7 @@ mod tests {
         let text = "a--b---c...d";
 
         // When
-        let result = apply_smart_typography(text);
+        let result = apply_smart_typography(text, ' ');
 
         // Then
         assert_eq!(result, "a\u{2013}b\u{2014}c\u{2026}d");
@@ -119,7 +377,7 @@ mod tests {
         let text = "---";
 
         // When
-        let result = apply_smart_typography(text);
+        let result = apply_smart_typography(text, ' ');
 
         // Then
         assert_eq!(result, "\u{2014}");
@@ -131,7 +389,7 @@ mod tests {
         let text = "----";
 
         // When
-        let result = apply_smart_typography(text);
+        let result = apply_smart_typography(text, ' ');
 
         // Then
         assert_eq!(result, "\u{2014}-");
@@ -139,6 +397,192 @@ mod tests {
 
     #[test]
     fn test_apply_smart_typography_empty_string_returns_empty() {
-        assert_eq!(apply_smart_typography(""), "");
+        assert_eq!(apply_smart_typography("", ' '), "");
+    }
+
+    /// `text`, written with its backslashes, set after a blank.
+    fn set(text: &str) -> String {
+        let escaped = crate::inline::escapes::EscapedText::new(text);
+        unescape(&apply_smart_typography(escaped.as_str(), ' '))
+    }
+
+    #[test]
+    fn test_apply_smart_typography_curls_quotes_as_docutils_does() {
+        // Given / When / Then — each checked against docutils 0.22's
+        // `educate_tokens(…, "qDe", "en")`
+        for (written, shown) in [
+            (r#""Quoted" text, it's here."#, "“Quoted” text, it’s here."),
+            (r#""'Both' of them""#, "“‘Both’ of them”"),
+            (r#"'"Both" of them'"#, "‘“Both” of them’"),
+            ("the '80s, the dogs' 'x'", "the ’80s, the dogs’ ‘x’"),
+            (r#"("a") ['b'] --"c"--"#, "(“a”) [‘b’] –“c”–"),
+            (r#"(" x (". y"#, "(” x (”. y"),
+            (r#"a " b ' c"#, "a “ b ‘ c"),
+            (r#"6" of 5'"#, "6” of 5’"),
+            (r#" "& ("&"#, " “& (”&"),
+        ] {
+            assert_eq!(set(written), shown, "{written}");
+        }
+    }
+
+    #[test]
+    fn test_apply_smart_typography_keeps_escaped_characters() {
+        // Given / When / Then
+        for (written, shown) in [
+            (r#"\"a\" it\'s"#, r#""a" it's"#),
+            (r"\... \-- \---", "... -- -\u{2013}"),
+            (r#"\-"a""#, "-”a”"),
+        ] {
+            assert_eq!(set(written), shown, "{written}");
+        }
+    }
+
+    #[test]
+    fn test_apply_smart_typography_reads_spaced_dots_as_an_ellipsis() {
+        assert_eq!(set("a . . . b"), "a \u{2026} b");
+    }
+
+    #[test]
+    fn test_apply_smart_typography_sees_the_character_before() {
+        // Given / When / Then
+        assert_eq!(apply_smart_typography("\"", 'a'), "”");
+        assert_eq!(apply_smart_typography("\"", ' '), "“");
+        assert_eq!(apply_smart_typography("'s", '"'), "’s");
+    }
+
+    #[test]
+    fn test_read_glyphs_marks_only_the_characters_typography_reads() {
+        // Given / When
+        let glyphs = read_glyphs("\0-\0(-");
+
+        // Then
+        let escaped: Vec<bool> = glyphs.iter().map(|glyph| glyph.escaped).collect();
+        assert_eq!(escaped, [false, true, false, false, false]);
+    }
+
+    #[test]
+    fn test_replace_run_replaces_from_the_left() {
+        // Given
+        let mut glyphs = read_glyphs("-----");
+
+        // When
+        replace_run(&mut glyphs, "---", '=');
+
+        // Then
+        assert_eq!(glyphs, read_glyphs("=--"));
+    }
+
+    #[test]
+    fn test_glyph_classes_hold_what_docutils_puts_in_them() {
+        // Given / When / Then
+        let every = |chars: &str, class: fn(Glyph) -> bool| {
+            chars.chars().all(|char| class(Glyph::plain(char)))
+        };
+        let none = |chars: &str, class: fn(Glyph) -> bool| {
+            !chars.chars().any(|char| class(Glyph::plain(char)))
+        };
+        assert!(every("[({-–—", is_opener) && none(")a \"", is_opener));
+        assert!(every("aé_1", is_word) && none("- '’", is_word));
+        assert!(every(" !\"'~", is_punctuation) && none("&a’…", is_punctuation));
+        assert!(every(" \n\u{A0}", is_whitespace) && none("a\u{200B}", is_whitespace));
+    }
+
+    #[test]
+    fn test_quote_rules_read_their_surroundings() {
+        // Given
+        let glyph = Glyph::plain;
+
+        // When / Then
+        assert!(starts_decade(&read_glyphs("80s")) && !starts_decade(&read_glyphs("8s")));
+        assert!(closes_after_opener(glyph('('), &read_glyphs(". ")));
+        assert!(!closes_after_opener(glyph('('), &read_glyphs("a ")));
+        assert!(!closes_after_opener(glyph('a'), &read_glyphs(" ")));
+        assert!(opens_word(glyph('\u{200B}'), &read_glyphs("a")));
+        assert!(!opens_word(glyph('a'), &read_glyphs("a")) && !opens_word(glyph(' '), &[]));
+    }
+
+    #[test]
+    fn test_curl_decides_over_the_glyphs_as_written() {
+        // Given
+        let mut glyphs = read_glyphs("''");
+
+        // When — a quote opens only when a straight one is next
+        curl(&mut glyphs, ' ', SINGLE, |_, next| {
+            next.first().map(|next| next.is('\''))
+        });
+
+        // Then
+        assert_eq!(glyphs, read_glyphs("‘'"));
+    }
+
+    #[test]
+    fn test_typeset_nodes_carries_the_context_across_nodes() {
+        // Given
+        let text = |text: &str| InlineNode::Text(text.to_string());
+        let literal = || InlineNode::Literal("it's".to_string());
+        let mut nodes = [text("\""), literal(), text("\" and '")];
+
+        // When
+        typeset_nodes(&mut nodes);
+
+        // Then
+        assert_eq!(nodes, [text("“"), literal(), text("” and ‘")]);
+    }
+
+    #[test]
+    fn test_typeset_node_typesets_prose_only() {
+        // Given
+        let text = || "it's 1--2".to_string();
+        let script = |text| InlineNode::Script {
+            position: ScriptPosition::Superscript,
+            text,
+            classes: Vec::new(),
+        };
+        let anonymous = |text| InlineNode::AnonymousReference { text, span: None };
+
+        // When / Then
+        for prose in [
+            InlineNode::Text,
+            InlineNode::Emphasis,
+            InlineNode::Strong,
+            InlineNode::TitleReference,
+            script,
+            anonymous,
+        ] {
+            let mut node = prose(text());
+            typeset_node(&mut node, ' ');
+            assert_eq!(node, prose("it’s 1–2".to_string()));
+        }
+        for code in [InlineNode::Literal, InlineNode::Program] {
+            let mut node = code(text());
+            typeset_node(&mut node, ' ');
+            assert_eq!(node, code(text()));
+        }
+    }
+
+    #[test]
+    fn test_typeset_node_keeps_the_name_of_an_embedded_target() {
+        // Given
+        let link = |text: &str, name: Option<&str>| InlineNode::Hyperlink {
+            text: text.to_string(),
+            target: HyperlinkTarget::Embedded {
+                name: name.map(TargetName::new),
+                destination: LinkDestination::Uri("https://e.com/a--b".to_string()),
+            },
+            span: None,
+        };
+
+        // When / Then — an address is shown as it is
+        for (mut node, set) in [
+            (link("It's", None), link("It’s", Some("it's"))),
+            (link("Plain", None), link("Plain", None)),
+            (
+                link("https://e.com/a--b", None),
+                link("https://e.com/a--b", None),
+            ),
+        ] {
+            typeset_node(&mut node, ' ');
+            assert_eq!(node, set);
+        }
     }
 }

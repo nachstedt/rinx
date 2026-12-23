@@ -39,7 +39,7 @@ pub(super) fn phrase_reference(phrase: &str, suffix: ReferenceSuffix) -> InlineN
     match (suffix, embedded) {
         (ReferenceSuffix::Named, Some((text, destination))) => InlineNode::Hyperlink {
             text,
-            target: HyperlinkTarget::Embedded(destination),
+            target: HyperlinkTarget::embedded(destination),
             span: None,
         },
         (ReferenceSuffix::Named, None) => InlineNode::Hyperlink {
@@ -99,7 +99,7 @@ mod tests {
             phrase_reference(phrase, ReferenceSuffix::Named),
             InlineNode::Hyperlink {
                 text: "Rust".to_string(),
-                target: HyperlinkTarget::Embedded(uri("https://rust-lang.org")),
+                target: HyperlinkTarget::embedded(uri("https://rust-lang.org")),
                 span: None,
             }
         );

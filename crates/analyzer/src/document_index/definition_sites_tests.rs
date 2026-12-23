@@ -40,6 +40,7 @@ fn sites_of(nodes: Vec<Node>, source_map: &SourceMap) -> DefinitionSites {
 /// A heading titled `title`, its line `span` recorded in `map`.
 fn heading(map: &mut SourceMap, level: u8, title: &str, span: Option<Span>) -> Node {
     Node::Heading {
+        name: None,
         level,
         text: vec![InlineNode::Text(title.to_string())],
         block: span.map(|span| map.record_block_lines(span)),

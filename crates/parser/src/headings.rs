@@ -1,4 +1,4 @@
-use super::inline::{SourceMap, parse_inline_text_mapped};
+use super::inline::{SourceMap, parse_titling_inline_text};
 use crate::blocks::field_marker::split_field_marker;
 use crate::blocks::{opens_marked_block, written_extent};
 use crate::context::{ParseCtx, SectionTitles};
@@ -417,7 +417,7 @@ pub(super) fn try_parse_heading(
         written_extent(lines, i, consumed, ctx),
     );
 
-    let text = parse_inline_text_mapped(
+    let (text, name) = parse_titling_inline_text(
         &text,
         ctx.default_domain,
         &SourceMap::single_line(
@@ -435,6 +435,7 @@ pub(super) fn try_parse_heading(
         consumed,
         Node::Heading {
             level,
+            name,
             text,
             block: ctx.record_block_lines(ctx.line_span(text_line, lines[text_line])),
         },

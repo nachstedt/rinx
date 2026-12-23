@@ -118,6 +118,8 @@ documents actually use:
 - ``rinx.toml``, with the project's name, version, root document and the
   other site settings ``conf.py`` sets.
 - ``rst_prolog.txt`` and ``rst_epilog.txt``, when ``conf.py`` sets them.
+- ``rinx_parser.toml``, when ``conf.py`` turns ``smartquotes`` off and there is
+  none yet.
 - ``entities.toml``, when the project uses sphinx-needs: its configuration,
   converted into an entity schema.
 - ``MODULE.bazel``: the dependency on rinx is added to the enclosing Bazel

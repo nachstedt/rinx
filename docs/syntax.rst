@@ -22,7 +22,11 @@ Supported:
 - Sections (underlined and overlined headings), paragraphs, transitions and
   comments.
 - Inline markup: emphasis, strong, inline literals, hyperlinks (named and
-  anonymous), backslash escapes, and smart quotes and dashes.
+  anonymous) and backslash escapes.
+- Smart typography, as in Sphinx: in prose, ``"quotes"`` and apostrophes become
+  curly, ``--`` and ``---`` an en and an em dash, and ``...`` an ellipsis. Code
+  and names stay as written, and a backslash keeps a single character:
+  ``\"``. ``smartquotes = false`` turns it off (see :ref:`parser-config`).
 - Inline internal targets, which make a phrase of a sentence something to link
   to, by its text within the page and with a titled ``:ref:`` from any page:
 

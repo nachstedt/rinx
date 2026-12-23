@@ -270,8 +270,8 @@ fn render_hyperlink_reference(
                 text,
                 &match target {
                     HyperlinkTarget::Reference(_) => target.clone(),
-                    HyperlinkTarget::Embedded(destination) => {
-                        HyperlinkTarget::Embedded(page_destination(destination, ctx))
+                    HyperlinkTarget::Embedded { destination, .. } => {
+                        HyperlinkTarget::embedded(page_destination(destination, ctx))
                     }
                 },
                 *span,

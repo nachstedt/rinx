@@ -92,6 +92,10 @@ pub struct Contents {
     /// possible without touching every parsed document.
     #[serde(default)]
     pub title: Option<Vec<InlineNode>>,
+    /// What the title is called, where its text does not say: see
+    /// [`written_name`](crate::written_name).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title_name: Option<String>,
     #[serde(default)]
     pub options: ContentsOptions,
 }
@@ -149,6 +153,7 @@ mod tests {
     fn test_contents_round_trips_through_json() {
         // Given
         let contents = Contents {
+            title_name: None,
             title: Some(vec![crate::InlineNode::Text("Overview".to_string())]),
             options: ContentsOptions {
                 depth: NonZeroUsize::new(2),

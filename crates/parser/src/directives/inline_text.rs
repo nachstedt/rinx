@@ -5,7 +5,7 @@
 use rinx_ast::InlineNode;
 
 use crate::context::ParseCtx;
-use crate::inline::{SourceMap, parse_inline_text_mapped};
+use crate::inline::{SourceMap, parse_inline_text_mapped, parse_titling_inline_text};
 
 use super::body::MarkerText;
 use super::invocation::DirectiveInvocation;
@@ -22,6 +22,20 @@ pub(in crate::directives) fn parse_inline_lines<'t>(
     lines: impl IntoIterator<Item = (usize, MarkerText<'t>)>,
     ctx: &ParseCtx<'_>,
 ) -> Option<Vec<InlineNode>> {
+    let (text, map) = joined_lines(lines)?;
+    Some(parse_inline_text_mapped(
+        &text,
+        ctx.default_domain,
+        &map,
+        ctx,
+    ))
+}
+
+/// `lines` joined as [`parse_inline_lines`] parses them, with where each was
+/// written, or `None` when they hold nothing but blanks.
+fn joined_lines<'t>(
+    lines: impl IntoIterator<Item = (usize, MarkerText<'t>)>,
+) -> Option<(String, SourceMap)> {
     let mut text = String::new();
     let mut map = SourceMap::none();
     for (index, line) in lines {
@@ -36,7 +50,7 @@ pub(in crate::directives) fn parse_inline_lines<'t>(
         map.push(text.len(), written_text, index, written.column);
         text.push_str(written_text);
     }
-    (!text.is_empty()).then(|| parse_inline_text_mapped(&text, ctx.default_domain, &map, ctx))
+    (!text.is_empty()).then_some((text, map))
 }
 
 /// Parses the whole argument of `invocation` as inline markup — the title of
@@ -44,11 +58,33 @@ pub(in crate::directives) fn parse_inline_lines<'t>(
 pub(in crate::directives) fn parse_title_argument(
     invocation: &DirectiveInvocation<'_, '_>,
 ) -> Option<Vec<InlineNode>> {
-    let lines = invocation.argument_lines.clone().map(|index| {
+    parse_inline_lines(argument_lines(invocation), &invocation.ctx)
+}
+
+/// [`parse_title_argument`] for a title its block's id is made of, also
+/// returning what it is called where its text does not say it (see
+/// [`rinx_ast::written_name`]).
+pub(in crate::directives) fn parse_naming_title_argument(
+    invocation: &DirectiveInvocation<'_, '_>,
+) -> Option<(Vec<InlineNode>, Option<String>)> {
+    let ctx = &invocation.ctx;
+    let (text, map) = joined_lines(argument_lines(invocation))?;
+    Some(parse_titling_inline_text(
+        &text,
+        ctx.default_domain,
+        &map,
+        ctx,
+    ))
+}
+
+/// The lines of the argument of `invocation`, each with its index.
+fn argument_lines<'i>(
+    invocation: &'i DirectiveInvocation<'_, '_>,
+) -> impl Iterator<Item = (usize, MarkerText<'i>)> {
+    invocation.argument_lines.clone().map(|index| {
         let text = invocation.lines[index].as_str();
         (index, MarkerText { text, column: 0 })
-    });
-    parse_inline_lines(lines, &invocation.ctx)
+    })
 }
 
 /// Parses the value of an option — a `:caption:` — as inline markup, or

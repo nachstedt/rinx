@@ -229,7 +229,8 @@ fn sphinx_project_at(directory: &Path, evaluations: &ConfEvaluations) -> Option<
 
 /// Reads the `rinx_parser.toml` beside a `conf.py` in `directory` into
 /// `reading`'s parse settings — what a Bazel library names as its
-/// `parse_config` — reporting a fault in it on `conf.py`. The file is
+/// `parse_config` — reporting a fault in it on `conf.py`. It replaces what
+/// `conf.py` set itself, as the build reads the file alone. The file is
 /// watched whether or not it exists, so creating one finds the project
 /// again.
 fn read_parser_config(directory: &Path, reading: &mut ConfReading) {
@@ -775,6 +776,25 @@ mod tests {
                 .contains(&root.join("rinx_parser.toml"))
         );
         assert_eq!(projects[0].findings, []);
+    }
+
+    #[test]
+    fn test_discover_projects_lets_the_parser_config_decide_over_conf_py() {
+        // Given — the build reads the file alone
+        let root = temp_tree(
+            "parser_config_smartquotes",
+            &[
+                ("conf.py", "smartquotes = False\n"),
+                ("rinx_parser.toml", ""),
+                ("index.rst", "x"),
+            ],
+        );
+
+        // When
+        let projects = discover_projects_with(&root, &ConfEvaluations::new(), Vec::new());
+
+        // Then
+        assert!(projects[0].model.settings.parse.config.smartquotes);
     }
 
     #[test]

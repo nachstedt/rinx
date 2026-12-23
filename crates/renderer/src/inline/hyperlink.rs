@@ -23,7 +23,9 @@ pub(super) fn render_inline_hyperlink(
     let text_escaped = html_escape::encode_text(text);
     let href = match target {
         HyperlinkTarget::Reference(name) => document_targets.href(name),
-        HyperlinkTarget::Embedded(destination) => document_targets.destination_href(destination),
+        HyperlinkTarget::Embedded { destination, .. } => {
+            document_targets.destination_href(destination)
+        }
     };
     if let Some(href) = href {
         let href_attr = html_escape::encode_double_quoted_attribute(href);
@@ -36,13 +38,17 @@ pub(super) fn render_inline_hyperlink(
     );
     let (kind, missing) = match target {
         HyperlinkTarget::Reference(name)
-        | HyperlinkTarget::Embedded(LinkDestination::Name(name)) => (
+        | HyperlinkTarget::Embedded {
+            destination: LinkDestination::Name(name),
+            ..
+        } => (
             BrokenLinkKind::missed_hyperlink(document_targets, name),
             name.as_str().to_string(),
         ),
-        HyperlinkTarget::Embedded(LinkDestination::Uri(uri)) => {
-            (BrokenLinkKind::Hyperlink, uri.clone())
-        }
+        HyperlinkTarget::Embedded {
+            destination: LinkDestination::Uri(uri),
+            ..
+        } => (BrokenLinkKind::Hyperlink, uri.clone()),
     };
     broken_links.push(BrokenLink {
         kind,
@@ -111,7 +117,7 @@ mod tests {
         // When
         let (html, _) = render(
             "Click here",
-            &HyperlinkTarget::Embedded(LinkDestination::Uri("https://example.com".to_string())),
+            &HyperlinkTarget::embedded(LinkDestination::Uri("https://example.com".to_string())),
             Vec::new(),
             &ProjectIndex::default(),
         );
@@ -125,7 +131,7 @@ mod tests {
         // When
         let (html, _) = render(
             "Email us",
-            &HyperlinkTarget::Embedded(LinkDestination::Uri(
+            &HyperlinkTarget::embedded(LinkDestination::Uri(
                 "mailto:hello@example.com".to_string(),
             )),
             Vec::new(),
@@ -212,6 +218,7 @@ mod tests {
     fn test_render_inline_hyperlink_section_title_of_this_document() {
         // Given
         let nodes = vec![Node::Heading {
+            name: None,
             level: 1,
             text: vec![rinx_ast::InlineNode::Text("Getting Started".to_string())],
             block: None,

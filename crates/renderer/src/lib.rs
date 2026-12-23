@@ -494,11 +494,13 @@ mod tests {
             "guide.rst".to_string(),
             vec![
                 Node::Heading {
+                    name: None,
                     level: 1,
                     text: vec![InlineNode::Text("Guide".to_string())],
                     block: None,
                 },
                 Node::Heading {
+                    name: None,
                     level: 2,
                     text: vec![InlineNode::Text("Install".to_string())],
                     block: None,
@@ -536,6 +538,7 @@ mod tests {
         let doc = Document::new(
             "guide.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 2,
                 text: vec![InlineNode::Text("Install".to_string())],
                 block: None,
@@ -567,6 +570,7 @@ mod tests {
         let doc = Document::new(
             "guide.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Guide".to_string())],
                 block: None,
@@ -600,12 +604,14 @@ mod tests {
             "test.rst".to_string(),
             vec![
                 Node::Heading {
+                    name: None,
                     level: 1,
                     text: vec![InlineNode::Text("Title".to_string())],
                     block: None,
                 },
                 Node::paragraph(vec![rinx_ast::InlineNode::Text("Paragraph".to_string())]),
                 Node::Heading {
+                    name: None,
                     level: 1,
                     text: vec![InlineNode::Text("Another Heading".to_string())],
                     block: None,
@@ -629,6 +635,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![
                     InlineNode::Text("The ".to_string()),
@@ -671,6 +678,7 @@ mod tests {
             "test.rst".to_string(),
             vec![
                 Node::Heading {
+                    name: None,
                     level: 1,
                     text: vec![InlineNode::Text("Title <script>".to_string())],
                     block: None,
@@ -695,6 +703,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Top".to_string())],
                 block: None,
@@ -714,6 +723,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 2,
                 text: vec![InlineNode::Text("Sub".to_string())],
                 block: None,
@@ -733,6 +743,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 6,
                 text: vec![InlineNode::Text("Deep".to_string())],
                 block: None,
@@ -752,6 +763,7 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 7,
                 text: vec![InlineNode::Text("VeryDeep".to_string())],
                 block: None,
@@ -1186,7 +1198,7 @@ Para.
             "test.rst".to_string(),
             vec![Node::paragraph(vec![rinx_ast::InlineNode::Hyperlink {
                 text: "Google".to_string(),
-                target: rinx_ast::HyperlinkTarget::Embedded(rinx_ast::LinkDestination::Uri(
+                target: rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
                     "https://google.com".to_string(),
                 )),
                 span: None,

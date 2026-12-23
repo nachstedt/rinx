@@ -109,6 +109,7 @@ These are the settings read:
 - ``source_suffix``: the suffixes of documents. Only reStructuredText's are read, so a Markdown suffix is reported, and a file under two suffixes is one document, the first by name.
 - ``exclude_patterns`` and ``include_patterns``: which files are documents, matched as Sphinx matches them. ``templates_path``, ``html_static_path`` and ``html_extra_path`` are excluded too, as Sphinx excludes them. An excluded file you open is still checked, but it is in no index and is not rendered.
 - ``default_role``: the role a bare `` `text` `` is read as.
+- ``smartquotes``: whether prose shows curly quotes, dashes and ellipses. A ``rinx_parser.toml`` beside ``conf.py`` decides instead when there is one (see below).
 - ``primary_domain``: ``py`` or ``c``. Any other domain, or ``None``, is reported, and ``py`` is used.
 - ``numfig``, ``numfig_secnum_depth`` and ``highlight_language``: how pages are rendered.
 - ``extensions``: how strictly the project's findings are reported (see below).

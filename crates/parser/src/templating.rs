@@ -293,10 +293,7 @@ mod tests {
         // Then it is parsed as the prose it literally is, and nothing is read
         assert_eq!(
             paragraphs(&document.nodes),
-            vec![
-                "{% set page=\"index.rst\" %}".to_string(),
-                "Body".to_string()
-            ]
+            vec!["{% set page=”index.rst” %}".to_string(), "Body".to_string()]
         );
         assert!(document.diagnostics.is_empty());
     }

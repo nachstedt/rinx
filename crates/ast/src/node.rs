@@ -19,6 +19,10 @@ use crate::target_name::TargetName;
 pub enum Node {
     Heading {
         level: u8,
+        /// What the title is called, where [`Self::Heading::text`] does not
+        /// say: see [`written_name`](crate::written_name).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        name: Option<String>,
         text: Vec<InlineNode>,
         /// The title's line, where an editor's outline and a definition
         /// lead, as the parse's source map records it

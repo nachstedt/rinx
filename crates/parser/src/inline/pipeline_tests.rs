@@ -67,7 +67,7 @@ fn test_parse_creates_embedded_uri_hyperlink_node() {
             InlineNode::Text("Check ".to_string()),
             InlineNode::Hyperlink {
                 text: "Google".to_string(),
-                target: rinx_ast::HyperlinkTarget::Embedded(rinx_ast::LinkDestination::Uri(
+                target: rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
                     "https://google.com".to_string()
                 )),
                 span: Some(at(1, 7, 37))
@@ -808,7 +808,7 @@ fn test_parse_paragraph_converts_triple_hyphen_to_em_dash() {
     assert_eq!(
         doc.nodes[0],
         Node::paragraph(vec![InlineNode::Text(
-            "wait\u{2014}no, that's wrong.".to_string()
+            "wait\u{2014}no, that\u{2019}s wrong.".to_string()
         )])
     );
 }
@@ -1141,7 +1141,7 @@ fn test_parse_reads_an_embedded_fragment_as_a_uri() {
     assert_eq!(text, "unnamed sections");
     assert_eq!(
         target,
-        rinx_ast::HyperlinkTarget::Embedded(rinx_ast::LinkDestination::Uri(
+        rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
             "#unnamed-sections".to_string()
         ))
     );
@@ -1162,7 +1162,7 @@ fn test_parse_reads_an_embedded_alias() {
     assert_eq!(text, "isolated");
     assert_eq!(
         target,
-        rinx_ast::HyperlinkTarget::Embedded(rinx_ast::LinkDestination::Name(
+        rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Name(
             rinx_ast::TargetName::new("interp-isolation")
         ))
     );
@@ -1184,7 +1184,7 @@ fn test_parse_reads_link_text_wrapped_over_a_line_break() {
     assert_eq!(text, "the general\ndecimal specification");
     assert_eq!(
         target,
-        rinx_ast::HyperlinkTarget::Embedded(rinx_ast::LinkDestination::Uri(
+        rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
             "https://speleotrove.com/decimal/".to_string()
         ))
     );
@@ -1219,7 +1219,7 @@ fn test_parse_reads_an_escaped_trailing_underscore_as_part_of_a_uri() {
     };
     assert_eq!(
         target,
-        rinx_ast::HyperlinkTarget::Embedded(rinx_ast::LinkDestination::Uri(
+        rinx_ast::HyperlinkTarget::embedded(rinx_ast::LinkDestination::Uri(
             "files/name_".to_string()
         ))
     );

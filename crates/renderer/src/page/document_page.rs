@@ -132,6 +132,7 @@ mod tests {
 
     fn heading(level: u8, text: &str) -> Node {
         Node::Heading {
+            name: None,
             level,
             text: vec![rinx_ast::InlineNode::Text(text.to_string())],
             block: None,

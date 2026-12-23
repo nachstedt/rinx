@@ -24,7 +24,7 @@
 //! the wrong kind still is.
 
 use rinx_ast::{Diagnostic, DiagnosticCode, Domain, Position, ResolvedLanguage, Span};
-use rinx_parser::{DefaultRole, ParseCtx, RejectParseFiles};
+use rinx_parser::{DefaultRole, ParseCtx, ParserConfig, RejectParseFiles};
 use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind, read_module};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -213,6 +213,7 @@ impl<'a> Reader<'a> {
                 default_role,
                 prolog: self.text("rst_prolog").map(Splice::unnamed),
                 epilog: self.text("rst_epilog").map(Splice::unnamed),
+                config: self.parser_config(),
                 ..ParseSettings::default()
             },
             numfig: self.boolean("numfig").unwrap_or(defaults.numfig),
@@ -359,6 +360,16 @@ impl<'a> Reader<'a> {
     /// `if prolog:` reads `rst_prolog`.
     fn text(&mut self, name: &str) -> Option<String> {
         self.string(name).filter(|text| !text.is_empty())
+    }
+
+    /// The parse configuration `conf.py` itself sets, which a
+    /// `rinx_parser.toml` beside it replaces.
+    fn parser_config(&mut self) -> ParserConfig {
+        let defaults = ParserConfig::default();
+        ParserConfig {
+            smartquotes: self.boolean("smartquotes").unwrap_or(defaults.smartquotes),
+            ..defaults
+        }
     }
 
     fn boolean(&mut self, name: &str) -> Option<bool> {
@@ -977,6 +988,18 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
         assert!(settings.numfig);
         assert_eq!(settings.numfig_secnum_depth, 2);
         assert_ne!(settings.highlight_language, ResolvedLanguage::default());
+    }
+
+    #[test]
+    fn test_read_sphinx_conf_reads_smartquotes() {
+        // When / Then
+        let smartquotes = |text| settings(text).parse.config.smartquotes;
+        assert!(smartquotes(""));
+        assert!(!smartquotes("smartquotes = False\n"));
+        assert_eq!(
+            findings("smartquotes = 'no'\n"),
+            [("conf.invalid-value", 1)]
+        );
     }
 
     #[test]

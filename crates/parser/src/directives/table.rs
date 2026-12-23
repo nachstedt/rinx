@@ -482,7 +482,7 @@ mod tests {
         assert!(matches!(
             &doc.nodes[0],
             Node::Directive { directive: Directive::Table { title, widths, header_rows, body_rows, .. }, .. }
-                if title.as_deref().map(rinx_ast::inline_plain_text).as_deref() == Some("Truth table for \"not\"")
+                if title.as_deref().map(rinx_ast::inline_plain_text).as_deref() == Some("Truth table for “not”")
                     && *widths == Some(TableWidths::Auto)
                     && header_rows.len() == 1
                     && body_rows.len() == 2

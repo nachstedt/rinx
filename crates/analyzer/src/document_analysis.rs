@@ -91,6 +91,7 @@ mod tests {
         let mut doc = Document::new(
             "notes.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Notes".to_string())],
                 block: None,
@@ -143,6 +144,7 @@ mod tests {
         let doc = Document::new(
             "notes.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Notes".to_string())],
                 block: Some(title),
@@ -177,6 +179,7 @@ mod tests {
         let retitled = Document::new(
             "notes.rst".to_string(),
             vec![Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Diary".to_string())],
                 block: None,

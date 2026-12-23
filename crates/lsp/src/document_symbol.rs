@@ -179,7 +179,10 @@ impl Outline<'_> {
         let mut open: Vec<(u8, OutlineSymbol)> = Vec::new();
         let mut roots: Vec<OutlineSymbol> = Vec::new();
         for node in &self.document.nodes {
-            if let Node::Heading { level, text, block } = node {
+            if let Node::Heading {
+                level, text, block, ..
+            } = node
+            {
                 let Some(title) = self.placed(self.block_lines(*block)) else {
                     continue;
                 };
@@ -451,6 +454,7 @@ mod tests {
     /// A heading titled `title`, its line `span` recorded in `source_map`.
     fn heading(source_map: &mut SourceMap, level: u8, title: &str, span: Option<Span>) -> Node {
         Node::Heading {
+            name: None,
             level,
             text: vec![InlineNode::Text(title.to_string())],
             block: span.map(|span| source_map.record_block_lines(span)),

@@ -5,7 +5,7 @@ use rinx_ast::{Contents, ContentsBacklinks, ContentsOptions, Directive, Named, T
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
-use super::inline_text::parse_title_argument;
+use super::inline_text::parse_naming_title_argument;
 use super::option_value::{ChoiceValue, Classes, DepthLimit};
 use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
 
@@ -97,8 +97,10 @@ pub(super) fn parse_contents(
     let ctx = &invocation.ctx;
     let options = parse_contents_options(&invocation.options, diagnostics, ctx);
 
+    let (title, title_name) = parse_naming_title_argument(invocation).unzip();
     Directive::Contents(Contents {
-        title: parse_title_argument(invocation),
+        title_name: title_name.flatten(),
+        title,
         options,
     })
 }
@@ -106,6 +108,21 @@ pub(super) fn parse_contents(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_parse_contents_keeps_the_written_name_of_its_title() {
+        // Given / When
+        let (contents, _) = parse_body("What's inside", &[]);
+
+        // Then
+        assert_eq!(contents.title_name.as_deref(), Some("What's inside"));
+        assert_eq!(
+            contents.title,
+            Some(vec![rinx_ast::InlineNode::Text(
+                "What\u{2019}s inside".to_string()
+            )])
+        );
+    }
     use rinx_ast::{Diagnostic, DiagnosticCode};
     use rinx_ast::{Domain, Node};
 

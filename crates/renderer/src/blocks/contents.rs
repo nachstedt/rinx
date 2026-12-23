@@ -22,7 +22,7 @@
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
-use rinx_ast::{Contents, ContentsBacklinks, InlineNode, Node, SectionId, inline_plain_text};
+use rinx_ast::{Contents, ContentsBacklinks, InlineNode, Node, SectionId, written_name};
 use rinx_index::OutlineSection;
 
 use crate::RenderCtx;
@@ -225,7 +225,11 @@ pub(crate) fn render_contents_directive(
     let default_title = [InlineNode::Text("Contents".to_string())];
     // Borrowed, never copied: an anonymous reference is known by its address.
     let title = contents.title.as_deref().unwrap_or(&default_title);
-    let anchor_id = resolve_anchor_id(contents, &inline_plain_text(title), ctx);
+    let anchor_id = resolve_anchor_id(
+        contents,
+        &written_name(contents.title_name.as_deref(), title),
+        ctx,
+    );
 
     let mut classes = String::from("contents topic");
     for class in &contents.options.classes {
@@ -259,6 +263,7 @@ mod tests {
 
     fn heading(level: u8, title: &str) -> Node {
         Node::Heading {
+            name: None,
             level,
             text: vec![InlineNode::Text(title.to_string())],
             block: None,
@@ -279,6 +284,7 @@ mod tests {
     /// every unrelated assertion.
     fn contents_without_backlinks(options: ContentsOptions) -> Node {
         Node::directive(Directive::Contents(Contents {
+            title_name: None,
             title: None,
             options: ContentsOptions {
                 backlinks: ContentsBacklinks::Off,
@@ -352,6 +358,7 @@ mod tests {
         // Given
         let nodes = vec![
             Node::directive(Directive::Contents(Contents {
+                title_name: None,
                 title: Some(vec![rinx_ast::InlineNode::Text(
                     "Table of Contents".to_string(),
                 )]),
@@ -490,6 +497,7 @@ mod tests {
         let nodes = vec![
             heading(1, "Advanced"),
             Node::directive(Directive::Contents(Contents {
+                title_name: None,
                 title: Some(vec![rinx_ast::InlineNode::Text(
                     "In this section".to_string(),
                 )]),
@@ -543,6 +551,7 @@ mod tests {
         // Given
         let nodes = vec![
             Node::directive(Directive::Contents(Contents {
+                title_name: None,
                 title: None,
                 options: ContentsOptions {
                     backlinks: ContentsBacklinks::Off,
@@ -573,6 +582,7 @@ mod tests {
         let nodes = vec![
             Node::directive(Directive::Contents(Contents::default())),
             Node::directive(Directive::Contents(Contents {
+                title_name: None,
                 title: None,
                 options: ContentsOptions {
                     backlinks: ContentsBacklinks::Off,
@@ -623,6 +633,7 @@ mod tests {
         // Given
         let nodes = vec![
             Node::directive(Directive::Contents(Contents {
+                title_name: None,
                 title: None,
                 options: ContentsOptions {
                     backlinks: ContentsBacklinks::Top,
@@ -650,6 +661,7 @@ mod tests {
         // Given
         let nodes = vec![
             Node::directive(Directive::Contents(Contents {
+                title_name: None,
                 title: None,
                 options: ContentsOptions {
                     name: Some(TargetName::new("main-toc").into()),
@@ -674,6 +686,7 @@ mod tests {
         // Given
         let nodes = vec![
             Node::directive(Directive::Contents(Contents {
+                title_name: None,
                 title: None,
                 options: ContentsOptions {
                     classes: vec!["wide".to_string()],

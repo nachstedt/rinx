@@ -218,13 +218,14 @@ mod tests {
     fn embedded(text: &str, destination: LinkDestination) -> Node {
         Node::paragraph(vec![InlineNode::Hyperlink {
             text: text.to_string(),
-            target: HyperlinkTarget::Embedded(destination),
+            target: HyperlinkTarget::embedded(destination),
             span: None,
         }])
     }
 
     fn heading(title: &str) -> Node {
         Node::Heading {
+            name: None,
             level: 1,
             text: vec![InlineNode::Text(title.to_string())],
             block: None,

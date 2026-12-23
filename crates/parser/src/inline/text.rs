@@ -19,7 +19,7 @@ use super::scan_ahead::Ahead;
 use super::simple_reference::{find_simple_reference, simple_reference_at};
 use super::source_map::SourceMap;
 use super::syntax::{internal_target_name, record_inline_syntax};
-use super::typography::apply_smart_typography;
+use super::typography::typeset_nodes;
 use crate::context::ParseCtx;
 
 /// Parses a plain text string into a list of [`InlineNode`]s, recording where
@@ -40,10 +40,7 @@ pub(crate) fn parse_inline_text_mapped(
     map: &SourceMap,
     ctx: &ParseCtx<'_>,
 ) -> Vec<InlineNode> {
-    scan_inline_text(raw_text, default_domain, map, ctx)
-        .into_iter()
-        .map(|node| unescape_node(typeset_node(node)))
-        .collect()
+    shown_nodes(scan_inline_text(raw_text, default_domain, map, ctx), ctx)
 }
 
 /// [`parse_inline_text_mapped`], also returning the text the nodes hold as it
@@ -59,11 +56,35 @@ pub(crate) fn parse_named_inline_text(
 ) -> (Vec<InlineNode>, String) {
     let scanned = scan_inline_text(raw_text, default_domain, map, ctx);
     let written: Vec<InlineNode> = scanned.iter().cloned().map(unescape_node).collect();
-    let shown = scanned
-        .into_iter()
-        .map(|node| unescape_node(typeset_node(node)))
-        .collect();
-    (shown, inline_plain_text(&written))
+    (shown_nodes(scanned, ctx), inline_plain_text(&written))
+}
+
+/// [`parse_inline_text_mapped`] for the text of a title, also returning what
+/// the title is called where its nodes do not say it (see
+/// [`rinx_ast::written_name`]): where a substitution or smart typography
+/// changes what it shows.
+pub(crate) fn parse_titling_inline_text(
+    raw_text: &str,
+    default_domain: Domain,
+    map: &SourceMap,
+    ctx: &ParseCtx<'_>,
+) -> (Vec<InlineNode>, Option<String>) {
+    let (nodes, name) = parse_named_inline_text(raw_text, default_domain, map, ctx);
+    let substituted = nodes
+        .iter()
+        .any(|node| matches!(node, InlineNode::SubstitutionReference { .. }));
+    let differs = substituted || inline_plain_text(&nodes) != name;
+    (nodes, differs.then_some(name))
+}
+
+/// The scanned nodes as the document holds them: their prose set in smart
+/// typography, unless the library's configuration turns it off, and their
+/// escape markers gone.
+fn shown_nodes(mut scanned: Vec<InlineNode>, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
+    if ctx.smartquotes() {
+        typeset_nodes(&mut scanned);
+    }
+    scanned.into_iter().map(unescape_node).collect()
 }
 
 /// The nodes of [`parse_inline_text_mapped`], their text still holding escape
@@ -281,22 +302,6 @@ struct RoleMatch {
     refusal: Option<RoleRefusal>,
 }
 
-/// Applies smart typography to the text of a node that is prose.
-///
-/// Every other text is code, or a name something else is looked up by.
-fn typeset_node(mut node: InlineNode) -> InlineNode {
-    if let InlineNode::Text(text)
-    | InlineNode::Emphasis(text)
-    | InlineNode::Strong(text)
-    | InlineNode::Script { text, .. }
-    | InlineNode::TitleReference(text)
-    | InlineNode::InternalTarget { text, .. } = &mut node
-    {
-        *text = apply_smart_typography(text);
-    }
-    node
-}
-
 /// Strips escape markers from every text field of a node on its way out of
 /// [`parse_inline_text_mapped`].
 ///
@@ -414,31 +419,44 @@ fn unescape_node(mut node: InlineNode) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::ScriptPosition;
+
+    /// The nodes and name of the title `raw`.
+    fn titled(raw: &str) -> (Vec<InlineNode>, Option<String>) {
+        parse_titling_inline_text(raw, Domain::Py, &SourceMap::none(), &ParseCtx::default())
+    }
 
     #[test]
-    fn test_typeset_node_typesets_prose_only() {
+    fn test_parse_titling_inline_text_names_a_title_showing_something_else() {
+        // Given / When / Then
+        for (raw, name) in [
+            ("*Plain* title", None),
+            ("What's *new*", Some("What's new")),
+            ("|new| title", Some("new title")),
+        ] {
+            assert_eq!(titled(raw).1.as_deref(), name, "{raw}");
+        }
+    }
+
+    #[test]
+    fn test_shown_nodes_leaves_the_text_as_written_when_configured() {
         // Given
-        let text = || "1--2".to_string();
-        let script = |text| InlineNode::Script {
-            position: ScriptPosition::Superscript,
-            text,
-            classes: Vec::new(),
+        let config = crate::ParserConfig {
+            smartquotes: false,
+            ..crate::ParserConfig::default()
         };
+        let plain = ParseCtx::default();
+        let off = plain.with_parser_config(&config);
+        let written = || vec![InlineNode::Text("it's 1--2\u{0}*".to_string())];
 
         // When / Then
-        for prose in [
-            InlineNode::Text,
-            InlineNode::Emphasis,
-            InlineNode::Strong,
-            InlineNode::TitleReference,
-            script,
-        ] {
-            assert_eq!(typeset_node(prose(text())), prose("1\u{2013}2".to_string()));
-        }
-        for code in [InlineNode::Literal, InlineNode::Program] {
-            assert_eq!(typeset_node(code(text())), code(text()));
-        }
+        assert_eq!(
+            shown_nodes(written(), &off),
+            [InlineNode::Text("it's 1--2*".to_string())]
+        );
+        assert_eq!(
+            shown_nodes(written(), &ParseCtx::default()),
+            [InlineNode::Text("it\u{2019}s 1\u{2013}2*".to_string())]
+        );
     }
 
     #[test]

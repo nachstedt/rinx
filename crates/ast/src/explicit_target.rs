@@ -300,10 +300,10 @@ fn inline_targets<'a>(inlines: &'a [InlineNode], targets: &mut Vec<ExplicitTarge
             }),
             InlineNode::Hyperlink {
                 text,
-                target: HyperlinkTarget::Embedded(destination),
+                target: HyperlinkTarget::Embedded { name, destination },
                 span,
             } => targets.push(ExplicitTarget {
-                name: TargetName::new(text),
+                name: name.clone().unwrap_or_else(|| TargetName::new(text)),
                 kind: ExplicitTargetKind::Destination(destination),
                 written: None,
                 site: TargetSite::Span(*span),
@@ -365,7 +365,7 @@ mod tests {
     fn embedded(text: &str, uri: &str) -> Node {
         Node::paragraph(vec![InlineNode::Hyperlink {
             text: text.to_string(),
-            target: HyperlinkTarget::Embedded(LinkDestination::Uri(uri.to_string())),
+            target: HyperlinkTarget::embedded(LinkDestination::Uri(uri.to_string())),
             span: None,
         }])
     }
