@@ -101,6 +101,11 @@ incompatible ways.
 
 ### Fixed
 
+- A `.. toctree::` inside another block, such as an admonition or a grid card,
+  now counts for the sidebar, the page order, section numbers and the strict
+  dependency check. Before, only its own list was shown.
+- `:local:` on a `.. contents::` inside another block lists the section around
+  it instead of the whole page.
 - The `:linenothreshold:` of `.. highlight::` also numbers the lines of `::`
   literal blocks and of the doctest directives, as in Sphinx.
 - A quoted `.. csv-table::` cell after a space, as in `Quince, "one, two"`, is

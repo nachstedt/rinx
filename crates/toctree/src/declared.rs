@@ -14,7 +14,7 @@
 use std::collections::BTreeSet;
 
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, DiagnosticSubject, Directive, Document, Node, UndeclaredEntry,
+    Diagnostic, DiagnosticCode, DiagnosticSubject, Document, UndeclaredEntry, collect_toctrees,
 };
 
 use crate::resolve::{UnmatchedKind, expand_toctree};
@@ -54,19 +54,11 @@ impl DeclaredDocuments {
 /// `declared`, at the entry.
 ///
 /// `self` and external links name no dependency and are skipped, which
-/// [`expand_toctree`] already does. Like the project index, only the
-/// document's top-level toctrees are read.
+/// [`expand_toctree`] already does.
 #[must_use]
 pub fn undeclared_toctree_entries(doc: &Document, declared: &DeclaredDocuments) -> Vec<Diagnostic> {
     let mut found = Vec::new();
-    for node in &doc.nodes {
-        let Node::Directive {
-            directive: Directive::Toctree(toctree),
-            ..
-        } = node
-        else {
-            continue;
-        };
+    for toctree in collect_toctrees(&doc.nodes) {
         let (_, unmatched) = expand_toctree(toctree, &doc.path, &declared.0);
         for entry in unmatched {
             let (code, message, needed) = match entry.kind {
@@ -102,8 +94,8 @@ pub fn undeclared_toctree_entries(doc: &Document, declared: &DeclaredDocuments) 
 mod tests {
     use super::*;
     use rinx_ast::{
-        DiagnosticSubject, Position, Span, TocEntry, Toctree, ToctreeFlag, ToctreeOptions,
-        UndeclaredEntry,
+        DiagnosticSubject, Directive, Node, Position, Span, TocEntry, Toctree, ToctreeFlag,
+        ToctreeOptions, UndeclaredEntry,
     };
 
     /// Where every entry of these tests is written.
@@ -193,6 +185,23 @@ mod tests {
             found[0].message
         );
         assert!(found[0].message.contains("`deps`"), "{}", found[0].message);
+    }
+
+    #[test]
+    fn test_reports_an_undeclared_entry_of_a_toctree_inside_a_box() {
+        // Given
+        let doc = Document::new(
+            "docs/index.rst".to_string(),
+            vec![Node::directive(Directive::SeeAlso {
+                body: index_with(toctree_of(&["team_a/index"])).nodes,
+            })],
+        );
+
+        // When
+        let found = undeclared_toctree_entries(&doc, &DeclaredDocuments::default());
+
+        // Then
+        assert_eq!(codes(&found), [DiagnosticCode::ToctreeUndeclaredDependency]);
     }
 
     #[test]

@@ -12,7 +12,7 @@
 //! section inside a directive body, so a heading nested in one is ordinary
 //! content — it is neither given an id nor listed in an outline.
 
-use rinx_ast::{DocumentAnchors, Node, SectionId, inline_plain_text};
+use rinx_ast::{DocumentAnchors, Node, SectionId, collect_toctrees, inline_plain_text};
 use rinx_index::{DocumentOutline, OutlineSection};
 
 /// Builds the outline of `nodes`, a document's top-level node list.
@@ -47,38 +47,35 @@ pub(super) fn build_document_outline(
     let mut toctree_sections: Vec<Option<SectionId>> = Vec::new();
 
     for (index, node) in nodes.iter().enumerate() {
-        match node {
-            Node::Heading { level, text, .. } => {
-                let Some(id) = ids.get(&index) else {
-                    continue;
-                };
+        if let Node::Heading { level, text, .. } = node {
+            let Some(id) = ids.get(&index) else {
+                continue;
+            };
 
-                while stack.last().is_some_and(|(open, _)| *open >= *level) {
-                    close_innermost(&mut stack, &mut roots);
-                }
+            while stack.last().is_some_and(|(open, _)| *open >= *level) {
+                close_innermost(&mut stack, &mut roots);
+            }
 
-                stack.push((
-                    *level,
-                    OutlineSection {
-                        title: inline_plain_text(text),
-                        id: id.clone(),
-                        children: Vec::new(),
-                    },
-                ));
-            }
-            // A toctree's entries belong where the directive was written —
-            // under the section enclosing it — because that is where Sphinx
-            // splices them into the document's own section tree. Recording the
-            // enclosing section here is what lets the renderer reproduce that
-            // without a second traversal.
-            Node::Directive {
-                directive: rinx_ast::Directive::Toctree(_),
-                ..
-            } => {
-                toctree_sections.push(stack.last().map(|(_, section)| section.id.clone()));
-            }
-            _ => {}
+            stack.push((
+                *level,
+                OutlineSection {
+                    title: inline_plain_text(text),
+                    id: id.clone(),
+                    children: Vec::new(),
+                },
+            ));
+            continue;
         }
+
+        // A toctree's entries belong where the directive was written —
+        // under the section enclosing it — because that is where Sphinx
+        // splices them into the document's own section tree. Recording the
+        // enclosing section here is what lets the renderer reproduce that
+        // without a second traversal. One inside a box belongs to the section
+        // the box is in.
+        let enclosing = stack.last().map(|(_, section)| section.id.clone());
+        let toctrees = collect_toctrees(std::slice::from_ref(node));
+        toctree_sections.extend(toctrees.iter().map(|_| enclosing.clone()));
     }
 
     while !stack.is_empty() {
@@ -221,6 +218,24 @@ mod tests {
         // Given — Sphinx splices the entries in where the directive sits, so a
         // toctree under "Advanced" lists its documents under Advanced.
         let nodes = vec![heading(1, "Guide"), heading(2, "Advanced"), toctree_node()];
+
+        // When
+        let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));
+
+        // Then
+        assert_eq!(
+            analysis.toctree_sections,
+            vec![Some(rinx_ast::SectionId::from_title("Advanced"))]
+        );
+    }
+
+    #[test]
+    fn test_toctree_inside_a_box_is_placed_under_the_section_of_the_box() {
+        // Given
+        let boxed = Node::directive(rinx_ast::Directive::SeeAlso {
+            body: vec![toctree_node()],
+        });
+        let nodes = vec![heading(1, "Guide"), heading(2, "Advanced"), boxed];
 
         // When
         let analysis = build_document_outline(&nodes, &DocumentAnchors::of(&nodes));

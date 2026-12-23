@@ -10,7 +10,7 @@ use std::fmt::Write as _;
 
 use super::admonitions::{render_admonition, render_seealso, render_version_change};
 use super::block_quote::render_block_quote;
-use super::contents::{ContentsPlacement, render_contents_directive};
+use super::contents::render_contents_directive;
 use super::data_table::{DataTableParams, render_data_table};
 use super::directive_error::render_directive_error;
 use super::doctest::{render_bare_doctest_block, render_doctest_block};
@@ -177,6 +177,9 @@ pub(crate) fn render_nodes_with_paragraph_class(
                     .flatten()
                     .cloned();
                 render_heading(html, *level, text, id.as_ref(), index == title_index, ctx);
+                if at_top_level {
+                    ctx.current_section = id;
+                }
             }
             Node::Paragraph {
                 content: inlines, ..
@@ -201,12 +204,7 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 let _ = writeln!(html, "<hr />");
             }
             Node::Directive { directive, .. } => {
-                let placement = ContentsPlacement {
-                    nodes,
-                    index,
-                    at_top_level,
-                };
-                render_directive(html, directive, placement, ctx);
+                render_directive(html, directive, ctx);
             }
             Node::BulletList { items, .. } => {
                 let _ = writeln!(html, "<ul>");
@@ -446,19 +444,14 @@ fn render_data_table_directive(html: &mut String, directive: &Directive, ctx: &m
     );
 }
 
-fn render_directive(
-    html: &mut String,
-    directive: &Directive,
-    placement: ContentsPlacement<'_>,
-    ctx: &mut RenderCtx<'_>,
-) {
+fn render_directive(html: &mut String, directive: &Directive, ctx: &mut RenderCtx<'_>) {
     // The `numfig` number of a captioned figure, table or code block; `None`
     // for every other directive.
     let number = ctx.numbering.caption_number(directive);
     match directive {
         Directive::Toctree(toctree) => render_toctree_directive(html, toctree, ctx),
         Directive::Contents(contents) => {
-            render_contents_directive(html, contents, placement, ctx);
+            render_contents_directive(html, contents, ctx);
         }
         Directive::CodeBlock(block) => {
             super::code_block::render_code_block_directive(html, block, number, ctx);

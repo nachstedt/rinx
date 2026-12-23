@@ -8,8 +8,8 @@
 //! by the analyzer from the exact same `DocumentAnchors` this
 //! render pass itself used for heading anchors (see `docs/decisions/005-toctree-model.md`
 //! §3). So no new indexing pass is needed; the only render-time work is
-//! finding the directive's *own* enclosing section for `:local:`, which is a
-//! plain backward scan over `nodes` — see [`enclosing_heading_id`].
+//! finding the directive's *own* enclosing section for `:local:`, which is
+//! `ctx.current_section`, whatever box the directive is written in.
 //!
 //! `:backlinks:` entries are written with their own dedicated `<ul>`/`<li>`
 //! writer ([`write_contents_list`]) rather than through `crate::nav`'s
@@ -19,10 +19,9 @@
 //! id and record, into `ctx.contents_backlinks`, where the heading it points
 //! at should link back to.
 
-use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
-use rinx_ast::{Contents, ContentsBacklinks, InlineNode, Node, SectionId, written_name};
+use rinx_ast::{Contents, ContentsBacklinks, InlineNode, SectionId, written_name};
 use rinx_index::OutlineSection;
 
 use crate::RenderCtx;
@@ -36,25 +35,6 @@ const fn within_depth(depth: usize, limit: Option<usize>) -> bool {
         Some(limit) => depth <= limit,
         None => true,
     }
-}
-
-/// The id of the top-level heading most closely preceding `nodes[before]`,
-/// which is that node's innermost enclosing section — headings nest by
-/// level, so the nearest preceding one at *any* level is always the
-/// innermost. `None` when nothing precedes it, i.e. the directive appears
-/// before the document's first heading.
-fn enclosing_heading_id(
-    nodes: &[Node],
-    before: usize,
-    section_ids: &BTreeMap<usize, SectionId>,
-) -> Option<SectionId> {
-    nodes[..before]
-        .iter()
-        .enumerate()
-        .rev()
-        .find(|(_, node)| matches!(node, Node::Heading { .. }))
-        .and_then(|(heading_index, _)| section_ids.get(&heading_index))
-        .cloned()
 }
 
 /// Finds the `OutlineSection` with the given `id` anywhere in `sections`,
@@ -167,23 +147,7 @@ fn write_contents_entry(
     }
 }
 
-/// Where a directive sits within its enclosing node list — what
-/// `.. contents::` needs to find its own enclosing section for `:local:`.
-/// Bundled the same way `DataTableParams`/`TableDirectiveParams` bundle their
-/// directives' many fields, so passing it through `render_directive` costs
-/// one parameter rather than three.
-#[derive(Clone, Copy)]
-pub(super) struct ContentsPlacement<'a> {
-    pub nodes: &'a [Node],
-    pub index: usize,
-    /// The answer `render_nodes` already computed before clearing
-    /// `ctx.at_top_level` for the duration of its node loop — see that
-    /// function's doc comment for why `ctx.at_top_level` itself cannot be
-    /// read here instead.
-    pub at_top_level: bool,
-}
-
-/// Renders a `.. contents::` at `placement.index` within `placement.nodes`.
+/// Renders a `.. contents::`.
 ///
 /// Renders nothing when the document has no sections at all, or — for
 /// `:local:` — when the enclosing section (if any) has no subsections: an
@@ -192,7 +156,6 @@ pub(super) struct ContentsPlacement<'a> {
 pub(crate) fn render_contents_directive(
     html: &mut String,
     contents: &Contents,
-    placement: ContentsPlacement<'_>,
     ctx: &mut RenderCtx<'_>,
 ) {
     let Some(outline) = ctx.index.document_outlines.get(ctx.original_doc_path) else {
@@ -200,16 +163,12 @@ pub(crate) fn render_contents_directive(
     };
 
     // `:local:` lists only the subsections of the section this directive is
-    // written in. Only a top-level directive has a meaningful "enclosing
-    // section" at all — one nested in a list item or admonition body falls
-    // back to the whole document, the same as a directive placed before the
-    // document's first heading.
-    let local_root = if contents.options.local && placement.at_top_level {
-        enclosing_heading_id(placement.nodes, placement.index, ctx.anchors.sections())
-            .and_then(|id| find_section(&outline.sections, &id))
-    } else {
-        None
-    };
+    // written in, or the whole document's before its first heading.
+    let local_root = ctx
+        .current_section
+        .as_ref()
+        .filter(|_| contents.options.local)
+        .and_then(|id| find_section(&outline.sections, id));
 
     let (root_sections, show_title) = match local_root {
         // `:local:` suppresses the *default* title, but an explicit one is
@@ -258,7 +217,7 @@ pub(crate) fn render_contents_directive(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{ContentsOptions, Directive, Document, InlineNode, TargetName};
+    use rinx_ast::{ContentsOptions, Directive, Document, InlineNode, Node, TargetName};
     use rinx_index::{DocumentOutline, ProjectIndex};
 
     fn heading(level: u8, title: &str) -> Node {
@@ -294,7 +253,7 @@ mod tests {
     }
 
     /// Renders `nodes` as a whole document (not just the one contents
-    /// directive), so `enclosing_heading_id`'s backward scan and
+    /// directive), so the section a heading opens and
     /// `heading`-rendered backlinks are exercised exactly as `render_nodes`
     /// runs them for real.
     fn render_document(nodes: Vec<Node>, outline: DocumentOutline) -> String {
@@ -467,6 +426,36 @@ mod tests {
         // checked as a link, since the heading itself legitimately says
         // "Advanced" too.
         assert!(!html.contains("href=\"#advanced\""), "{html}");
+    }
+
+    #[test]
+    fn test_render_contents_local_inside_a_box_lists_the_subsections_of_the_section_around_it() {
+        // Given
+        let boxed = Node::directive(Directive::SeeAlso {
+            body: vec![contents_without_backlinks(ContentsOptions {
+                local: true,
+                ..ContentsOptions::default()
+            })],
+        });
+        let nodes = vec![
+            heading(1, "Basics"),
+            heading(1, "Advanced"),
+            boxed,
+            heading(2, "Details"),
+        ];
+        let outline = DocumentOutline {
+            sections: vec![
+                section("Basics", vec![]),
+                section("Advanced", vec![section("Details", vec![])]),
+            ],
+        };
+
+        // When
+        let html = render_document(nodes, outline);
+
+        // Then
+        assert!(html.contains("<a href=\"#details\">Details</a>"), "{html}");
+        assert!(!html.contains("href=\"#basics\""), "{html}");
     }
 
     #[test]
@@ -730,34 +719,6 @@ mod tests {
 
         // Then
         assert!(found.is_none());
-    }
-
-    #[test]
-    fn test_enclosing_heading_id_finds_the_nearest_preceding_heading() {
-        // Given
-        let nodes = vec![heading(1, "Guide"), heading(2, "Setup")];
-        let mut section_ids = BTreeMap::new();
-        section_ids.insert(0, SectionId::from_title("Guide"));
-        section_ids.insert(1, SectionId::from_title("Setup"));
-
-        // When
-        let found = enclosing_heading_id(&nodes, 2, &section_ids);
-
-        // Then
-        assert_eq!(found, Some(SectionId::from_title("Setup")));
-    }
-
-    #[test]
-    fn test_enclosing_heading_id_is_none_before_any_heading() {
-        // Given
-        let nodes = vec![heading(1, "Guide")];
-        let section_ids = BTreeMap::new();
-
-        // When
-        let found = enclosing_heading_id(&nodes, 0, &section_ids);
-
-        // Then
-        assert_eq!(found, None);
     }
 
     #[test]
