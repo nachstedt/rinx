@@ -4,6 +4,7 @@ use anyhow::{Context, Result};
 use rinx_renderer::{self as renderer, config};
 use std::fs;
 
+use super::artifact_json::read_artifact;
 use super::cli_args::flag_value;
 
 pub(super) fn process_genindex(
@@ -11,8 +12,7 @@ pub(super) fn process_genindex(
     config: &config::SiteConfig,
     template_str: &str,
 ) -> Result<String> {
-    let index: rinx_index::ProjectIndex =
-        serde_json::from_str(index_json).context("Failed to deserialize Project Index")?;
+    let index: rinx_index::ProjectIndex = read_artifact(index_json, "Project Index")?;
     renderer::render_genindex(&index, config, template_str)
 }
 

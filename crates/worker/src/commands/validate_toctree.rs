@@ -11,6 +11,7 @@ use rinx_ast as ast;
 use rinx_toctree::{DeclaredDocuments, undeclared_toctree_entries};
 use std::fs;
 
+use super::artifact_json::read_artifact;
 use super::cli_args::{flag_value, flag_values_opt};
 use super::diagnostics::{WarningOrigin, format_error_diagnostic};
 
@@ -21,7 +22,7 @@ use super::diagnostics::{WarningOrigin, format_error_diagnostic};
 /// Fails when the JSON is no document, or naming every undeclared entry, one
 /// `error:` line each.
 fn process_validate_toctree(ast_json: &str, declared: &DeclaredDocuments) -> Result<()> {
-    let doc: ast::Document = serde_json::from_str(ast_json).context("Failed to deserialize AST")?;
+    let doc: ast::Document = read_artifact(ast_json, "AST")?;
     let undeclared = undeclared_toctree_entries(&doc, declared);
     if undeclared.is_empty() {
         return Ok(());

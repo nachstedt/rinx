@@ -201,7 +201,7 @@ macro_rules! inline_list_walker {
                 | Directive::SubstitutionDefinition(_)
                 | Directive::Unknown { .. }
                 | Directive::Malformed { .. }
-                | Directive::MalformedSubstitutionDefinition { .. } => {}
+                | Directive::RefusedSource { .. } => {}
             }
         }
     };

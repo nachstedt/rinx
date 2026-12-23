@@ -268,7 +268,7 @@ fn directive_target<'a>(
         | Directive::SubstitutionDefinition(_)
         | Directive::Unknown { .. }
         | Directive::Malformed { .. }
-        | Directive::MalformedSubstitutionDefinition { .. } => return,
+        | Directive::RefusedSource { .. } => return,
     };
     if let Some(name) = name {
         targets.push(internal(name, site));

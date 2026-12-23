@@ -15,6 +15,7 @@ use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::indent::{common_indent, indent_width, strip_indent};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
+use crate::nesting::MAX_NESTING;
 use rinx_ast::{Diagnostic, DiagnosticCode, InlineNode, LineBlockItem, Node};
 
 /// One line-block item as first collected, before indent inheritance and
@@ -84,7 +85,22 @@ pub(super) fn try_parse_line_block(
         ));
     }
 
-    let items = nest_line_block_items(resolve_indents(raw_items));
+    let mut too_deep = false;
+    let items = nest_line_block_items(
+        resolve_indents(raw_items),
+        ctx.nesting_left(),
+        &mut too_deep,
+    );
+    if too_deep {
+        diagnostics.push(Diagnostic::at(
+            DiagnosticCode::BlockDepthExceeded,
+            format!(
+                "line block nested more than {MAX_NESTING} deep; \
+                 the lines below that are shown at its deepest level"
+            ),
+            ctx.line_span(start_i, lines[start_i]),
+        ));
+    }
     Some((i - start_i, Node::LineBlock { items, block: None }))
 }
 
@@ -166,10 +182,25 @@ fn resolve_indents(raw_items: Vec<RawItem>) -> Vec<(usize, Vec<InlineNode>)> {
 /// consecutive run of more-indented items between them becomes one
 /// [`LineBlockItem::Nested`], itself grouped the same way — docutils'
 /// `nest_line_block_segment`.
-fn nest_line_block_items(items: Vec<(usize, Vec<InlineNode>)>) -> Vec<LineBlockItem> {
+///
+/// Items that would nest more than `levels` deep stay siblings, which
+/// `too_deep` is set for.
+fn nest_line_block_items(
+    items: Vec<(usize, Vec<InlineNode>)>,
+    levels: usize,
+    too_deep: &mut bool,
+) -> Vec<LineBlockItem> {
     let Some(least) = items.iter().map(|(indent, _)| *indent).min() else {
         return Vec::new();
     };
+
+    if levels == 0 {
+        *too_deep |= items.iter().any(|(indent, _)| *indent > least);
+        return items
+            .into_iter()
+            .map(|(_, content)| LineBlockItem::Line(content))
+            .collect();
+    }
 
     let mut result = Vec::new();
     let mut buffer = Vec::new();
@@ -180,13 +211,19 @@ fn nest_line_block_items(items: Vec<(usize, Vec<InlineNode>)>) -> Vec<LineBlockI
             if !buffer.is_empty() {
                 result.push(LineBlockItem::Nested(nest_line_block_items(
                     std::mem::take(&mut buffer),
+                    levels - 1,
+                    too_deep,
                 )));
             }
             result.push(LineBlockItem::Line(content));
         }
     }
     if !buffer.is_empty() {
-        result.push(LineBlockItem::Nested(nest_line_block_items(buffer)));
+        result.push(LineBlockItem::Nested(nest_line_block_items(
+            buffer,
+            levels - 1,
+            too_deep,
+        )));
     }
     result
 }
@@ -527,7 +564,7 @@ mod tests {
     #[test]
     fn test_nest_line_block_items_returns_empty_for_no_items() {
         // Given / When / Then
-        assert_eq!(nest_line_block_items(vec![]), vec![]);
+        assert_eq!(nest_line_block_items(vec![], 1, &mut false), vec![]);
     }
 
     #[test]
@@ -536,12 +573,44 @@ mod tests {
         let items = vec![(0, vec![]), (0, vec![])];
 
         // When
-        let nested = nest_line_block_items(items);
+        let nested = nest_line_block_items(items, 1, &mut false);
 
         // Then
         assert_eq!(
             nested,
             vec![LineBlockItem::Line(vec![]), LineBlockItem::Line(vec![])]
         );
+    }
+
+    #[test]
+    fn test_nest_line_block_items_keeps_items_past_the_last_level_as_siblings() {
+        // Given
+        let items = || vec![(0, vec![]), (1, vec![]), (2, vec![])];
+        let line = || LineBlockItem::Line(vec![]);
+
+        for (levels, expected, expected_too_deep) in [
+            (0, vec![line(), line(), line()], true),
+            (
+                1,
+                vec![line(), LineBlockItem::Nested(vec![line(), line()])],
+                true,
+            ),
+            (
+                2,
+                vec![
+                    line(),
+                    LineBlockItem::Nested(vec![line(), LineBlockItem::Nested(vec![line()])]),
+                ],
+                false,
+            ),
+        ] {
+            // When
+            let mut too_deep = false;
+            let nested = nest_line_block_items(items(), levels, &mut too_deep);
+
+            // Then
+            assert_eq!(nested, expected, "{levels}");
+            assert_eq!(too_deep, expected_too_deep, "{levels}");
+        }
     }
 }

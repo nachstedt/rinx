@@ -324,6 +324,10 @@ Block-level elements
    * - Literal blocks
      - ✅
      -
+   * - Blocks nested in each other
+     - ✅ ℹ️
+     - - At most 32 deep, an ``.. include::`` counting as one level; deeper
+         blocks are reported and shown as written.
    * - Block quotes and attributions
      - ✅ ℹ️
      - - An indented comment does not nest into a block quote.
@@ -1068,6 +1072,7 @@ Document structure
    * - Substitutions
      - 🔶
      - - ``raw`` substitutions are not supported.
+       - ``replace`` definitions refer to each other at most 32 deep.
        - ``date`` is refused: it would make the build depend on the clock.
        - A definition with only a blank out of place (``.. |a|replace:: x``) or
          with several paragraphs is reported as ``substitution.malformed``, as

@@ -326,6 +326,13 @@ diagnostic_codes! {
     /// no blank line in between.
     LineBlockEndsWithoutBlankLine => "line-block.ends-without-blank-line",
 
+    // --- Nesting -------------------------------------------------------------
+    /// Blocks nested more than 32 deep: lists, block quotes, table cells and
+    /// directives inside each other, each `.. include::` around them counting
+    /// as one. The blocks below that are shown as written, and the lines of a
+    /// line block at its deepest level.
+    BlockDepthExceeded => "block.depth-exceeded",
+
     // --- Directives, generally ---------------------------------------------
     /// A directive name this build does not recognize. Its body is never
     /// parsed, so everything inside it is lost to every later phase — which is
@@ -795,6 +802,9 @@ diagnostic_codes! {
     /// A `replace` substitution whose content refers back to itself, directly
     /// or through a chain of other substitutions.
     SubstitutionCircularReference => "substitution.circular-reference",
+    /// A chain of more than 32 `replace` substitutions, each holding a
+    /// reference to the next. The reference below that is shown as written.
+    SubstitutionDepthExceeded => "substitution.depth-exceeded",
     /// A `unicode` substitution's codepoint token was neither a decimal
     /// number, a recognized hexadecimal form, nor an XML character entity.
     SubstitutionInvalidUnicodeCode => "substitution.invalid-unicode-code",

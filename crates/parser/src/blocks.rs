@@ -47,6 +47,8 @@ mod letter_case_pipeline_tests;
 #[cfg(test)]
 mod marked_line_tests;
 #[cfg(test)]
+mod nesting_pipeline_tests;
+#[cfg(test)]
 mod pipeline_tests;
 #[cfg(test)]
 mod simple_name_pipeline_tests;

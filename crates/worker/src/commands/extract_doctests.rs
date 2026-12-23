@@ -6,6 +6,7 @@ use rinx::doctest_plan;
 use rinx_ast as ast;
 use std::fs;
 
+use super::artifact_json::read_artifact;
 use super::cli_args::flag_value;
 
 /// Deliberately cheap and deliberately *lossy*: the plan drops everything
@@ -13,7 +14,7 @@ use super::cli_args::flag_value;
 /// bytes unchanged — which is what stops Bazel from re-running the tests. See
 /// [`rinx::doctest_plan`] for the full reasoning.
 pub(super) fn process_extract_doctests(ast_json: &str) -> Result<String> {
-    let doc: ast::Document = serde_json::from_str(ast_json).context("Failed to deserialize AST")?;
+    let doc: ast::Document = read_artifact(ast_json, "AST")?;
     let plan = doctest_plan::build_doctest_plan(&doc)
         .map_err(|problems| anyhow!("Doctest extraction failed:\n{problems}"))?;
     serde_json::to_string(&plan).context("Serialization error")

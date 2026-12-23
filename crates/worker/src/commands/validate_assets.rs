@@ -32,6 +32,7 @@ use rinx_ast as ast;
 use std::fs;
 use std::path::Path;
 
+use super::artifact_json::read_artifact;
 use super::cli_args::{flag_value_opt, flag_values, flag_values_opt};
 use super::diagnostics::{WarningOrigin, format_error_diagnostic};
 
@@ -136,7 +137,7 @@ pub(super) fn process_validate_assets(
     }
 
     for json in ast_jsons {
-        let doc: ast::Document = serde_json::from_str(json).context("Failed to deserialize AST")?;
+        let doc: ast::Document = read_artifact(json, "AST")?;
         let origin = WarningOrigin::new(&doc.path, &doc.source_files);
         missing.extend(
             undeclared_assets(&doc, &bundles)

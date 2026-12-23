@@ -15,7 +15,7 @@
 use rinx_ast::Directive;
 
 /// Renders the error block for `Unknown`, `Malformed` and
-/// `MalformedSubstitutionDefinition`, or nothing for any other directive.
+/// `RefusedSource`, or nothing for any other directive.
 pub(super) fn render_directive_error(html: &mut String, directive: &Directive) {
     let (name, argument, body, message) = match directive {
         Directive::Unknown {
@@ -34,7 +34,7 @@ pub(super) fn render_directive_error(html: &mut String, directive: &Directive) {
             body,
             message,
         } => (name, argument, body, message.clone()),
-        Directive::MalformedSubstitutionDefinition { source, message } => {
+        Directive::RefusedSource { source, message } => {
             return render_error_block(html, message, Some(source));
         }
         _ => return,
@@ -134,7 +134,7 @@ mod tests {
     #[test]
     fn test_render_directive_error_quotes_a_malformed_substitution_definition_as_written() {
         // Given
-        let directive = Directive::MalformedSubstitutionDefinition {
+        let directive = Directive::RefusedSource {
             source: ".. |a| <text>".to_string(),
             message: "substitution definition 'a' empty or invalid".to_string(),
         };

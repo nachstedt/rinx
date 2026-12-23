@@ -540,7 +540,7 @@ fn render_directive(
         // quoting its source.
         directive @ (Directive::Unknown { .. }
         | Directive::Malformed { .. }
-        | Directive::MalformedSubstitutionDefinition { .. }) => {
+        | Directive::RefusedSource { .. }) => {
             render_directive_error(html, directive);
         }
         directive @ (Directive::PyCurrentModule { .. }

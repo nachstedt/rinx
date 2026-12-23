@@ -496,6 +496,17 @@ line-block.ends-without-blank-line
 A line block ended because a non-``|`` line followed it directly, with no blank
 line in between.
 
+block
+-----
+
+block.depth-exceeded
+~~~~~~~~~~~~~~~~~~~~
+
+Blocks nested more than 32 deep: lists, block quotes, table cells and
+directives inside each other, each ``.. include::`` around them counting as
+one. The blocks below that are shown as written, and the lines of a line block
+at its deepest level.
+
 directive
 ---------
 
@@ -1342,6 +1353,12 @@ substitution.circular-reference
 
 A ``replace`` substitution whose content refers back to itself, directly or
 through a chain of other substitutions.
+
+substitution.depth-exceeded
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A chain of more than 32 ``replace`` substitutions, each holding a reference to
+the next. The reference below that is shown as written.
 
 substitution.invalid-unicode-code
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

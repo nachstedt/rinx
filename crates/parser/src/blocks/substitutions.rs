@@ -26,6 +26,7 @@ use rinx_ast::{
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::normalized_substitution_name;
+use crate::nesting::MAX_NESTING;
 
 use rinx_ast::for_each_inline_list_mut;
 
@@ -129,7 +130,8 @@ fn rtrim_start_of(node: &mut InlineNode) {
 
 /// The content a resolved substitution definition contributes at its point
 /// of reference, memoized and cycle-checked so a `replace` chain referencing
-/// itself degrades instead of recursing forever.
+/// itself degrades instead of recursing forever, and one longer than
+/// [`MAX_NESTING`] instead of overflowing the stack.
 ///
 /// `visiting` names every definition currently being resolved somewhere up
 /// the call stack; a name already in it means this call was reached while
@@ -150,6 +152,19 @@ fn resolve_definition(
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::SubstitutionCircularReference,
             format!("substitution '{exact_name}' directly or indirectly refers to itself"),
+            ref_span,
+        ));
+        return vec![InlineNode::Text(format!("|{exact_name}|"))];
+    }
+
+    if visiting.len() > MAX_NESTING {
+        visiting.remove(exact_name);
+        diagnostics.push(Diagnostic::at(
+            DiagnosticCode::SubstitutionDepthExceeded,
+            format!(
+                "substitutions refer to each other more than {MAX_NESTING} deep; \
+                 '{exact_name}' was not replaced"
+            ),
             ref_span,
         ));
         return vec![InlineNode::Text(format!("|{exact_name}|"))];
@@ -640,5 +655,57 @@ mod tests {
                 InlineNode::Text("2.0".to_string())
             ]
         );
+    }
+
+    /// `|a0|` in a paragraph, and `links` definitions each holding a
+    /// reference to the next, the last of them text.
+    fn substitution_chain(links: usize) -> Vec<Node> {
+        let mut nodes = vec![Node::paragraph(vec![reference("a0")])];
+        nodes.extend((1..links).map(|next| {
+            replace_def(
+                &format!("a{}", next - 1),
+                vec![reference(&format!("a{next}"))],
+            )
+        }));
+        nodes.push(replace_def(
+            &format!("a{}", links - 1),
+            vec![InlineNode::Text("end".to_string())],
+        ));
+        nodes
+    }
+
+    #[test]
+    fn test_resolves_a_chain_as_long_as_the_limit_and_reports_a_longer_one() {
+        // Given
+        for (links, expected, codes) in [
+            (MAX_NESTING, "end".to_string(), vec![]),
+            (
+                MAX_NESTING + 1,
+                format!("|a{MAX_NESTING}|"),
+                vec![DiagnosticCode::SubstitutionDepthExceeded],
+            ),
+            // Enough to overflow the stack, were it followed.
+            (
+                50_000,
+                format!("|a{MAX_NESTING}|"),
+                vec![DiagnosticCode::SubstitutionDepthExceeded],
+            ),
+        ] {
+            let mut nodes = substitution_chain(links);
+            let mut diagnostics = Diagnostics::default();
+
+            // When
+            resolve_substitutions(&mut nodes[..], &mut diagnostics);
+
+            // Then
+            assert_eq!(
+                nodes[0],
+                Node::paragraph(vec![InlineNode::Text(expected)]),
+                "{links}"
+            );
+            let reported: Vec<_> = diagnostics.entries().iter().map(|d| d.code).collect();
+            assert!(reported.starts_with(&codes), "{links}: {reported:?}");
+            assert_eq!(reported.is_empty(), codes.is_empty(), "{links}");
+        }
     }
 }

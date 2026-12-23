@@ -62,6 +62,12 @@ incompatible ways.
 
 ### Fixed
 
+- Blocks nested several hundred levels deep no longer crash `rinx parse` or the
+  language server, nor does a long chain of substitutions. Blocks past 32
+  levels are reported as `block.depth-exceeded` and shown as written, and
+  substitutions as `substitution.depth-exceeded`.
+- A document with about 20 to 32 blocks inside each other builds. Before, it
+  was parsed and then failed the build with "recursion limit exceeded".
 - `.. include::` and `.. literalinclude::` search the end marker below the
   start marker, so one text may mark both ends, instead of refusing the
   selection. `.. literalinclude::`'s `:lines:` counts within the marked lines,

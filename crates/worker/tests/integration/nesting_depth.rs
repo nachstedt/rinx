@@ -1,0 +1,244 @@
+//! Markup nested without end through every phase of a build, on a stack
+//! smaller than any thread of `rinx` runs with.
+//!
+//! The parser bounds how deep blocks nest, and every later phase recurses
+//! over the tree relying on that. What a level costs differs with the
+//! construct and the phase, so each construct holding blocks is nested in
+//! itself here and taken through all of them. A stack that is too small
+//! aborts the test process, naming the thread after the construct.
+
+use rinx_ast::{Diagnostic, DiagnosticCode, Document, Domain};
+use rinx_entity::{EntitySchema, NoReservedNames, load_schema};
+use rinx_parser::ParseCtx;
+use serde::Deserialize;
+
+/// Three quarters of what a spawned thread gets, the language server's
+/// workers among them; the main thread has more.
+const STACK: usize = 1536 * 1024;
+
+/// More than the parser follows, whatever the construct.
+const LEVELS: usize = 60;
+
+/// `rinx`'s own bound on the JSON it reads back (`artifact_json.rs`).
+const MAX_JSON_NESTING: usize = 512;
+
+/// `text`, every line that is not blank indented by `columns`.
+fn indented(text: &str, columns: usize) -> String {
+    let margin = " ".repeat(columns);
+    let mut written = String::new();
+    for line in text.lines() {
+        if !line.is_empty() {
+            written.push_str(&margin);
+        }
+        written.push_str(line);
+        written.push('\n');
+    }
+    written
+}
+
+/// `text` beside and below `marker`.
+fn beside(marker: &str, text: &str) -> String {
+    let body = indented(text, marker.len());
+    format!("{marker}{}", &body[marker.len()..])
+}
+
+/// `text` as the content of the directive `marker` opens.
+fn directive(marker: &str, text: &str) -> String {
+    format!(".. {marker}\n\n{}", indented(text, 3))
+}
+
+/// The display width of the longest line of `text`.
+fn width(text: &str) -> usize {
+    text.lines().map(str::len).max().unwrap_or(0)
+}
+
+/// A grid table whose only cell holds `text`.
+fn grid_table(text: &str) -> String {
+    let width = width(text);
+    let border = format!("+{}+\n", "-".repeat(width));
+    let mut rows = String::new();
+    for line in text.lines() {
+        rows.push('|');
+        rows.push_str(line);
+        rows.push_str(&" ".repeat(width - line.len()));
+        rows.push_str("|\n");
+    }
+    format!("{border}{rows}{border}")
+}
+
+/// A simple table whose second column holds `text`.
+fn simple_table(text: &str) -> String {
+    let border = format!("==  {}\n", "=".repeat(width(text)));
+    format!("{border}{}{border}", beside("a   ", text))
+}
+
+/// Writes blocks inside one more construct.
+type Nest = fn(&str) -> String;
+
+/// Every construct whose content is blocks, under a name for its thread.
+const CONSTRUCTS: &[(&str, Nest)] = &[
+    ("bullet list", |text| beside("- ", text)),
+    ("enumerated list", |text| beside("1. ", text)),
+    ("option list", |text| beside("-a  ", text)),
+    ("definition list", |text| {
+        format!("term\n{}", indented(text, 2))
+    }),
+    ("block quote", |text| {
+        format!("Text.\n\n{}", indented(text, 1))
+    }),
+    ("grid table", grid_table),
+    ("simple table", simple_table),
+    ("admonition", |text| directive("note::", text)),
+    ("version change", |text| {
+        directive("versionadded:: 3.1", text)
+    }),
+    ("seealso", |text| directive("seealso::", text)),
+    ("dropdown", |text| directive("dropdown:: Title", text)),
+    ("grid", |text| {
+        directive("grid::", &directive("grid-item::", text))
+    }),
+    ("glossary", |text| {
+        directive("glossary::", &format!("term\n{}", indented(text, 2)))
+    }),
+    ("figure", |text| {
+        directive("figure:: a.png", &format!("Caption.\n\n{text}"))
+    }),
+    ("table directive", |text| {
+        directive("table:: Title", &grid_table(text))
+    }),
+    ("list-table", |text| {
+        directive("list-table::", &beside("* - ", text))
+    }),
+    ("python class", |text| directive("py:class:: A", text)),
+    ("python method", |text| {
+        directive("py:method:: A.b(c)", text)
+    }),
+    ("c function", |text| {
+        directive("c:function:: int f(int a)", text)
+    }),
+    ("option", |text| directive("option:: --a", text)),
+    ("if-builder", |text| directive("if-builder:: html", text)),
+    ("entity", |text| {
+        directive("req:: Title", &directive("rationale::", text))
+    }),
+    ("entity update", |text| {
+        directive("entity-update:: REQ", text)
+    }),
+];
+
+/// The schema the entity constructs above are read with.
+fn schema() -> EntitySchema {
+    load_schema(
+        r#"
+        [[entity_type]]
+        name = "req"
+        argument = { fields = ["title"] }
+
+          [[entity_type.attribute]]
+          name = "title"
+          type = "string"
+
+          [[entity_type.section]]
+          name = "rationale"
+        "#,
+        &NoReservedNames,
+    )
+    .expect("the test schema should load")
+}
+
+/// `levels` of the construct `nest` writes, inside each other.
+fn nested(nest: Nest, levels: usize) -> String {
+    (0..levels).fold("innermost\n".to_string(), |text, _| nest(&text))
+}
+
+/// Runs `work` on a thread called `name` with [`STACK`] bytes of stack.
+fn on_a_small_stack<T: Send + 'static>(name: &str, work: impl FnOnce() -> T + Send + 'static) -> T {
+    std::thread::Builder::new()
+        .name(name.to_string())
+        .stack_size(STACK)
+        .spawn(work)
+        .expect("a thread")
+        .join()
+        .unwrap_or_else(|_| panic!("{name} fails"))
+}
+
+/// What a build makes of one document.
+struct Built {
+    diagnostics: Vec<Diagnostic>,
+    html: String,
+    json_nesting: usize,
+}
+
+/// `text` taken through every phase of a build that walks a document.
+fn build(text: &str) -> Built {
+    let schema = schema();
+    let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
+    let parsed = rinx_parser::parse("deep.rst", text, &ctx);
+    let _ = rinx_analyzer::report_duplicate_definitions(&parsed.document, &parsed.source_map);
+    let json = serde_json::to_string(&parsed.document).expect("the document serializes");
+
+    let mut reader = serde_json::Deserializer::from_str(&json);
+    reader.disable_recursion_limit();
+    let read_back = Document::deserialize(&mut reader).expect("the `.ast` deserializes");
+    assert_eq!(read_back, parsed.document);
+    drop(parsed);
+
+    let documents = [read_back];
+    let settings = rinx_analyzer::IndexSettings::new("deep");
+    let index = rinx_analyzer::build_project_index_reporting(&documents, &settings, &schema).index;
+    let [document] = documents;
+    let _ = rinx::doctest_plan::build_doctest_plan(&document);
+    let html = rinx_renderer::render(&document, &index, "deep.rst").html;
+    Built {
+        diagnostics: document.diagnostics,
+        html,
+        json_nesting: json_nesting(&json),
+    }
+}
+
+/// How deep the objects and arrays of `json` nest, whose strings hold no
+/// brackets.
+fn json_nesting(json: &str) -> usize {
+    let mut depth = 0_usize;
+    json.chars()
+        .map(|character| {
+            match character {
+                '{' | '[' => depth += 1,
+                '}' | ']' => depth -= 1,
+                _ => {}
+            }
+            depth
+        })
+        .max()
+        .unwrap_or(0)
+}
+
+#[test]
+fn test_every_construct_nested_without_end_builds_to_a_page_showing_an_error() {
+    // Given
+    for (name, nest) in CONSTRUCTS {
+        let text = nested(*nest, LEVELS);
+
+        // When
+        let built = on_a_small_stack(name, move || build(&text));
+
+        // Then
+        let too_deep: Vec<_> = built
+            .diagnostics
+            .iter()
+            .filter(|diagnostic| diagnostic.code == DiagnosticCode::BlockDepthExceeded)
+            .map(|diagnostic| diagnostic.span)
+            .collect();
+        assert!(!too_deep.is_empty(), "{name}: {:?}", built.diagnostics);
+        for (at, span) in too_deep.iter().enumerate() {
+            assert!(!too_deep[..at].contains(span), "{name}: {span:?} twice");
+        }
+        assert!(built.html.contains("directive-error"), "{name}");
+        assert!(built.html.contains("innermost"), "{name}");
+        assert!(
+            built.json_nesting < MAX_JSON_NESTING,
+            "{name}: {}",
+            built.json_nesting
+        );
+    }
+}
