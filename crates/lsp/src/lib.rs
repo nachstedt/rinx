@@ -49,6 +49,7 @@ mod preview;
 mod preview_link;
 mod progress;
 mod project;
+mod published_docs;
 mod reference_at;
 mod references;
 mod rename;

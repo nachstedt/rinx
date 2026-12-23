@@ -212,6 +212,9 @@ incompatible ways.
 - In a Jinja-templated document, a diagram's template error is reported on the
   line it was written on even when an `{% include %}` renders lines into the
   diagram's body, rather than on a line counted from the body's first.
+- The language server's link from a diagnostic to its code's documentation, and
+  the project report's links to the compatibility page, open the published page
+  instead of a 404.
 
 ## [0.2.1] - 2026-12-14
 

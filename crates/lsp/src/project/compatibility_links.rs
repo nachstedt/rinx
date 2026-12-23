@@ -13,12 +13,10 @@ use std::sync::LazyLock;
 use serde::Deserialize;
 
 use super::extension_profile::ExtensionProfiles;
+use crate::published_docs::PublishedPage;
 
 /// The table this server was built with.
 const KNOWN_LINKS: &str = include_str!("compatibility_links.toml");
-
-/// The published compatibility page.
-const COMPATIBILITY_PAGE: &str = "https://nachstedt.github.io/rinx/latest/compatibility.html";
 
 /// The section a directive no row names would be listed in.
 const DIRECTIVES_SECTION: &str = "compatibility-directives";
@@ -41,7 +39,7 @@ impl CompatibilityLink<'_> {
     /// The link's address on the published page.
     #[must_use]
     pub fn url(&self) -> String {
-        format!("{COMPATIBILITY_PAGE}#{}", self.anchor)
+        PublishedPage::Compatibility.section_url(self.anchor)
     }
 }
 
@@ -375,7 +373,7 @@ mod tests {
         // When / Then
         assert_eq!(
             link.url(),
-            "https://nachstedt.github.io/rinx/latest/compatibility.html#compatibility-topic"
+            "https://nachstedt.github.io/rinx/latest/docs/compatibility.html#compatibility-topic"
         );
     }
 

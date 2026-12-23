@@ -377,7 +377,7 @@ mod tests {
                 count: 2,
                 provider: Some("sphinx.ext.autodoc".to_string()),
                 link: Some(
-                    "https://nachstedt.github.io/rinx/latest/compatibility.html#compatibility-autodoc"
+                    "https://nachstedt.github.io/rinx/latest/docs/compatibility.html#compatibility-autodoc"
                         .to_string()
                 ),
                 listed: true,
