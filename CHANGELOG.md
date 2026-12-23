@@ -454,6 +454,11 @@ incompatible ways.
   instead of a 404.
 - A highlighted code line that ends in a comment is no longer followed by an empty
   line.
+- Two equations of a page whose labels ask for one `id` (`a_b` and `a b`) no longer
+  share it, which led `:eq:` and `:any:` to the first for both: the later one is
+  `#equation-0`, `#equation-1`, …, and so is one whose label has no ASCII letter
+  or digit (`公式`, was `#equation-公式`). The permalink of an equation in a
+  copied `.. entity-update::` justification leads to the original.
 
 ## [0.2.1] - 2026-12-14
 

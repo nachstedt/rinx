@@ -119,7 +119,7 @@ mod visit;
 mod written_destinations;
 
 pub use admonition_kind::AdmonitionKind;
-pub use anchor_naming::{entity_anchor, entity_of_anchor, equation_anchor_id};
+pub use anchor_naming::{entity_anchor, entity_of_anchor};
 pub use asset_uri::AssetUri;
 pub use block_id::BlockId;
 pub use button_link::{ButtonFlag, ButtonLink, ButtonTarget, TextAlign};

@@ -504,7 +504,7 @@ mod tests {
         let mut index = ProjectIndex::default();
         index.equations.insert(
             TargetName::new("euler"),
-            rinx_index::EquationLocation::new("math.rst", 1),
+            rinx_index::EquationLocation::new("math.rst", 1, "equation-euler"),
         );
         let reference = InlineNode::EquationReference {
             label: "x".to_string(),

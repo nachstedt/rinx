@@ -460,7 +460,7 @@ mod tests {
         let mut index = ProjectIndex::default();
         index.equations.insert(
             TargetName::new("euler"),
-            EquationLocation::new("math.rst", 1),
+            EquationLocation::new("math.rst", 1, "equation-euler"),
         );
 
         // When
