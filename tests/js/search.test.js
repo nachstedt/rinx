@@ -1,0 +1,537 @@
+// Tests for assets/search.js's pure functions: `bazel test //tests/js:all`.
+"use strict";
+
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const search = require("./search.js");
+
+const KINDS = [
+  ["term", "title"],
+  ["function", "name"],
+  ["Requirement", "name"],
+  ["section", "title"],
+];
+const [TERM, FUNCTION, REQUIREMENT, SECTION] = KINDS.keys();
+
+// An index of the given entries; `pages` defaults to one no query here finds.
+function indexOf(entries, pages = [["p.html", "Zzz"]]) {
+  return search.prepareIndex({ version: 1, kinds: KINDS, pages, entries });
+}
+
+// An index of names, each with an anchor of its own.
+function indexOfNames(...names) {
+  return indexOf(names.map((name, position) => [name, FUNCTION, 0, `a${position}`]));
+}
+
+function found(index, typed) {
+  return search.findMatches(index, search.readQuery(typed)).map((match) => match.entry.name);
+}
+
+// The class the only entry of an index matches in, or null.
+function rankOf(entry, typed) {
+  const [match] = search.findMatches(indexOf([entry]), search.readQuery(typed));
+  return match ? match.rank : null;
+}
+
+function groups(index, typed) {
+  const { above, remaining } = search.searchNames(index, search.readQuery(typed));
+  return [above, remaining].map((entries) => entries.map((entry) => entry.name));
+}
+
+function marked(text, typed) {
+  return search
+    .markMatches(text, search.readQuery(typed))
+    .map((piece) => (piece.isMatch ? `[${piece.text}]` : piece.text))
+    .join("");
+}
+
+test("readQuery drops what surrounds a name in code and prose", () => {
+  // Given
+  const typed = [
+    "foo", "  foo ", "foo(", "foo()", "foo ( )", '"foo"', "'foo'", "“foo”", '"foo()"', "@foo", "~foo",
+    '"foo',
+  ];
+
+  // When
+  const texts = typed.map((text) => search.readQuery(text).text);
+
+  // Then
+  assert.deepEqual(texts, typed.map(() => "foo"));
+});
+
+test("readQuery keeps parentheses and quotes within the text", () => {
+  // Given / When / Then
+  assert.equal(search.readQuery("f(x) and g").text, "f(x) and g");
+  assert.equal(search.readQuery("don't").text, "don't");
+});
+
+test("readQuery separates components by dots, colons or spaces", () => {
+  // Given / When / Then
+  for (const typed of ["os.path.join", "os::path::join", "os path  join", ".os.path.join."]) {
+    assert.equal(search.readQuery(typed).name, "os.path.join", typed);
+  }
+});
+
+test("readQuery reads nothing from an empty query or lone punctuation around names", () => {
+  // Given / When / Then
+  for (const typed of ["", "   ", "()", '""', "@"]) {
+    assert.equal(search.readQuery(typed).text, "", typed);
+    assert.deepEqual(found(indexOfNames("foo"), typed), [], typed);
+  }
+});
+
+test("prepareIndex refuses a version it does not know", () => {
+  // Given
+  const data = { version: 2, names: "in another format" };
+
+  // When / Then
+  assert.equal(search.prepareIndex(data), null);
+});
+
+test("prepareIndex makes every page an entry without an anchor", () => {
+  // Given
+  const index = indexOf([], [["guide/a.html", "Getting started"]]);
+
+  // When
+  const [match] = search.findMatches(index, search.readQuery("getting started"));
+
+  // Then
+  assert.equal(match.entry.kind, "page");
+  assert.equal(match.entry.anchor, "");
+  assert.equal(match.entry.page.path, "guide/a.html");
+});
+
+test("the design's example of an index is found by every kind", () => {
+  // Given — docs/decisions/053-search.md, §3
+  const index = search.prepareIndex({
+    version: 1,
+    kinds: [
+      ["term", "title"], ["function", "name"], ["C function", "name"], ["Requirement", "name"],
+      ["section", "title"],
+    ],
+    pages: [["library/json.html", "json — JSON encoder and decoder"]],
+    entries: [
+      ["JSON object", 0, 0, "term-JSON-object"],
+      ["json.dumps", 1, 0, "py:function:json.dumps"],
+      ["PyJSON_Dumps", 2, 0, "c:function:PyJSON_Dumps"],
+      ["REQ_001", 3, 0, "entity-REQ_001", "Stop within 40 m"],
+      ["Basic Usage", 4, 0, "basic-usage"],
+    ],
+  });
+
+  // When
+  const kindOf = (typed) => search.findMatches(index, search.readQuery(typed))[0].entry.kind;
+
+  // Then
+  assert.equal(kindOf("json object"), "term");
+  assert.equal(kindOf("dumps"), "function");
+  assert.equal(kindOf("pyjson_dumps"), "C function");
+  assert.equal(kindOf("stop within 40 m"), "Requirement");
+  assert.equal(kindOf("usage"), "section");
+  assert.equal(kindOf("json encoder and"), "page");
+});
+
+test("a name matches in the classes of the design, best first", () => {
+  // Given
+  const cases = [
+    ["os.path.join", "os.path.join", 0],
+    ["PyObject_Malloc", "pyobject_malloc", 1],
+    ["subprocess.Popen", "Popen", 2],
+    ["pathlib.Path.exists", "Path.exists", 2],
+    ["os.path.join", "path join", 2],
+    ["std::vector::push_back", "vector::push_back", 2],
+    ["trace.--file", "--file", 2],
+    ["subprocess.Popen", "popen", 4],
+    ["functools.lru_cache", "lru_c", 5],
+    ["functools.lru_cache", "func", 5],
+    ["os.path.exists", "path ex", 5],
+    ["functools.lru_cache", "lru cache", 7],
+    ["functools.lru_cache", "cache", 7],
+    ["functools.lru_cache", "cache lru", null],
+    ["pymalloc_stats", "malloc", 8],
+    ["os.path.join", "split", null],
+  ];
+
+  // When / Then
+  for (const [name, typed, rank] of cases) {
+    assert.equal(rankOf([name, FUNCTION, 0, "a"], typed), rank, `${typed} in ${name}`);
+  }
+});
+
+test("a title matches in the classes of the design, best first", () => {
+  // Given
+  const cases = [
+    ["Virtual environment", "virtual ENVIRONMENT", 3],
+    ["Basic usage", "basic", 6],
+    ["Basic usage", "basic us", 6],
+    ["Basic usage of json", "json basic", 7],
+    ["Basic usage of json", "usage", 7],
+    ["Basic usage", "sage", 8],
+    ["Basic usage", "advanced", null],
+    ["Reading & writing", "reading writing", 3],
+  ];
+
+  // When / Then
+  for (const [title, typed, rank] of cases) {
+    assert.equal(rankOf([title, SECTION, 0, "a"], typed), rank, `${typed} in ${title}`);
+  }
+});
+
+test("the classes order the results", () => {
+  // Given — the index in the reverse of the expected order
+  const index = indexOf([
+    ["xpopenx", FUNCTION, 0, "inside"],
+    ["my_popen", FUNCTION, 0, "words"],
+    ["Popen objects", SECTION, 0, "title-prefix"],
+    ["popen_more", FUNCTION, 0, "name-prefix"],
+    ["a.POPEN", FUNCTION, 0, "last-ignoring-case"],
+    ["popen", TERM, 0, "whole-title"],
+    ["a.Popen", FUNCTION, 0, "last"],
+    ["POPEN", FUNCTION, 0, "full-ignoring-case"],
+    ["Popen", FUNCTION, 0, "full"],
+  ]);
+
+  // When
+  const matches = search.findMatches(index, search.readQuery("Popen"));
+
+  // Then
+  assert.deepEqual(matches.map((match) => match.rank), [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(matches.map((match) => match.entry.anchor), [
+    "full", "full-ignoring-case", "last", "whole-title", "last-ignoring-case", "name-prefix",
+    "title-prefix", "words", "inside",
+  ]);
+});
+
+test("a title several entries of a kind share is only a weak match", () => {
+  // Given — "Examples" twice as a section and once as a term
+  const index = indexOf([
+    ["Examples", SECTION, 0, "examples"],
+    ["examples", SECTION, 0, "examples-2"],
+    ["Examples", TERM, 0, "term-examples"],
+  ]);
+
+  // When
+  const matches = search.findMatches(index, search.readQuery("examples"));
+
+  // Then
+  assert.deepEqual(matches.map((match) => [match.entry.anchor, match.rank]), [
+    ["term-examples", 3],
+    ["examples", 6],
+    ["examples-2", 6],
+  ]);
+});
+
+test("an entity is found by its id and by its title", () => {
+  // Given
+  const entity = ["REQ_001", REQUIREMENT, 0, "entity-REQ_001", "Stop within 40 m"];
+
+  // When / Then
+  assert.equal(rankOf(entity, "REQ_001"), 0);
+  assert.equal(rankOf(entity, "stop within 40 m"), 3);
+  assert.equal(rankOf(entity, "stop"), 6);
+});
+
+test("within a class the shorter name wins, then a page, then the order of the index", () => {
+  // Given
+  const index = indexOf(
+    [
+      ["Logging guide", SECTION, 0, "long"],
+      ["Logging b", SECTION, 0, "b"],
+      ["Logging a", SECTION, 0, "a"],
+    ],
+    [["p.html", "Logging c"]],
+  );
+
+  // When / Then
+  assert.deepEqual(found(index, "logging"), ["Logging c", "Logging b", "Logging a", "Logging guide"]);
+});
+
+test("entries leading to one place are one result, in the better class", () => {
+  // Given
+  const index = indexOf([
+    ["trace.--count", FUNCTION, 0, "option"],
+    ["trace.-c", FUNCTION, 0, "option"],
+    ["json.-c", FUNCTION, 0, "other"],
+  ]);
+
+  // When / Then
+  assert.deepEqual(found(index, "-c"), ["json.-c", "trace.-c"]);
+});
+
+test("an object defined on two pages is found on both", () => {
+  // Given
+  const index = indexOf(
+    [
+      ["json.dumps", FUNCTION, 0, "py:function:json.dumps"],
+      ["json.dumps", FUNCTION, 1, "py:function:json.dumps"],
+    ],
+    [["library/json.html", "JSON"], ["old/json.html", "JSON (old)"]],
+  );
+
+  // When
+  const { above } = search.searchNames(index, search.readQuery("dumps"));
+
+  // Then
+  assert.deepEqual(
+    above.map((entry) => search.resultRow(entry, "./")).map((row) => [row.href, row.where]),
+    [
+      ["./library/json.html#py:function:json.dumps", "JSON"],
+      ["./old/json.html#py:function:json.dumps", "JSON (old)"],
+    ],
+  );
+});
+
+test("a query of one character finds only strong matches", () => {
+  // Given
+  const index = indexOf([
+    ["a.x", FUNCTION, 0, "last"],
+    ["xylophone", FUNCTION, 0, "prefix"],
+    ["X files", SECTION, 0, "title"],
+    ["X", SECTION, 0, "shared"],
+    ["x", SECTION, 0, "shared-2"],
+  ]);
+
+  // When / Then
+  assert.deepEqual(found(index, "x"), ["a.x"]);
+});
+
+test("a title without words is compared as it is", () => {
+  // Given
+  const index = indexOf([
+    ["...", TERM, 0, "term-..."],
+    [">>>", TERM, 0, "term-0"],
+  ]);
+
+  // When / Then
+  assert.deepEqual(found(index, "..."), ["..."]);
+  assert.deepEqual(found(index, ">>"), [">>>"]);
+});
+
+test("characters special to a regular expression or an object find only themselves", () => {
+  // Given
+  const index = indexOfNames("a.b", "operator[]", "constructor");
+
+  // When / Then
+  assert.deepEqual(found(index, ".*"), []);
+  assert.deepEqual(found(index, "[]"), ["operator[]"]);
+  assert.deepEqual(found(index, "__proto__"), []);
+  assert.deepEqual(found(index, "constructor"), ["constructor"]);
+});
+
+test("searchNames puts at most five strong matches above", () => {
+  // Given
+  const index = indexOfNames("a.run", "b.run", "c.run", "d.run", "e.run", "f.run", "runner");
+
+  // When
+  const [above, remaining] = groups(index, "run");
+
+  // Then
+  assert.deepEqual(above, ["a.run", "b.run", "c.run", "d.run", "e.run"]);
+  assert.deepEqual(remaining, ["f.run", "runner"]);
+});
+
+test("searchNames puts no weak match above when there is a strong one", () => {
+  // Given / When / Then
+  assert.deepEqual(groups(indexOfNames("a.run", "runner"), "run"), [["a.run"], ["runner"]]);
+});
+
+test("searchNames puts the start of a name above only for a single word", () => {
+  // Given
+  const index = indexOfNames("lru_cache", "os.path.exists", "my_lru");
+
+  // When / Then
+  assert.deepEqual(groups(index, "lru"), [["lru_cache"], ["my_lru"]]);
+  assert.deepEqual(groups(index, "path ex"), [[], ["os.path.exists"]]);
+});
+
+test("startPartsInOrder needs every word, in order", () => {
+  // Given / When / Then
+  assert.equal(search.startPartsInOrder(["lru", "ca"], "functools.lru_cache"), true);
+  assert.equal(search.startPartsInOrder(["ca", "lru"], "functools.lru_cache"), false);
+  assert.equal(search.startPartsInOrder(["lru", "lru"], "functools.lru_cache"), false);
+  assert.equal(search.startPartsInOrder([], "functools.lru_cache"), false);
+});
+
+test("linkTo encodes what an address cannot hold and keeps the rest", () => {
+  // Given
+  const cases = [
+    ["./", "index.html", "", "./index.html"],
+    ["../../", "library/json.html", "py:function:json.dumps", "../../library/json.html#py:function:json.dumps"],
+    ["./", "what?/c#.html", "", "./what%3F/c%23.html"],
+    ["./", "100% größe.html", "a b%", "./100%25%20gr%C3%B6%C3%9Fe.html#a%20b%25"],
+    ["./", "javascript:alert(1)", "", "./javascript:alert(1)"],
+  ];
+
+  // When / Then
+  for (const [root, path, anchor, link] of cases) {
+    assert.equal(search.linkTo(root, path, anchor), link);
+  }
+});
+
+test("resultsLink and withQuery carry a query through an address unchanged", () => {
+  // Given
+  const typed = "a&b=c #1 50% +ü";
+
+  // When
+  const link = new URL(search.resultsLink("../search.html", ` ${typed} `), "https://example.org/x/y.html");
+  const address = new URL(search.withQuery("https://example.org/search.html?q=old&n=1", typed));
+
+  // Then
+  assert.equal(link.pathname, "/search.html");
+  assert.equal(link.searchParams.get("q"), typed);
+  assert.equal(address.searchParams.get("q"), typed);
+  assert.equal(address.searchParams.get("n"), "1");
+});
+
+test("withQuery leaves no empty query behind", () => {
+  // Given / When / Then
+  assert.equal(search.withQuery("https://example.org/search.html?q=old", "  "), "https://example.org/search.html");
+});
+
+test("isSamePage sees through anchors, queries and shortened addresses", () => {
+  // Given
+  const base = "https://example.org/docs/";
+
+  // When / Then
+  assert.equal(search.isSamePage(`${base}a.html#x`, `${base}a.html?q=1#y`), true);
+  assert.equal(search.isSamePage(`${base}index.html#x`, base), true);
+  assert.equal(search.isSamePage(`${base}a.html`, `${base}a`), true);
+  assert.equal(search.isSamePage(`${base}a.html`, `${base}b.html`), false);
+  assert.equal(search.isSamePage("file:///s/a.html#x", "file:///s/a.html"), true);
+  assert.equal(search.isSamePage("file:///s/a.html", "file:///t/a.html"), false);
+});
+
+test("resultRow shows an entry's page by title and a page by its path", () => {
+  // Given
+  const [page, entity] = indexOf(
+    [["REQ_1", REQUIREMENT, 0, "entity-REQ_1", "Stop"]],
+    [["a/b.html", "Brakes"]],
+  ).entries;
+
+  // When / Then
+  assert.deepEqual(search.resultRow(entity, "../"), {
+    href: "../a/b.html#entity-REQ_1",
+    name: "REQ_1",
+    isCode: true,
+    title: "Stop",
+    kind: "Requirement",
+    where: "Brakes",
+  });
+  assert.deepEqual(search.resultRow(page, "./"), {
+    href: "./a/b.html",
+    name: "Brakes",
+    isCode: false,
+    title: "",
+    kind: "page",
+    where: "a/b.html",
+  });
+});
+
+test("markMatches marks the query as a whole, best at a word's edges", () => {
+  // Given
+  const cases = [
+    ["os.path.join", "path.join", "os.[path.join]"],
+    ["os.path.join", "path join", "os.[path.join]"],
+    ["pathlib.Path", "path", "pathlib.[Path]"],
+    ["functools.lru_cache", "lru_c", "functools.[lru_c]ache"],
+    ["pymalloc", "malloc", "py[malloc]"],
+    ["Größe", "größ", "[Größ]e"],
+  ];
+
+  // When / Then
+  for (const [text, typed, expected] of cases) {
+    assert.equal(marked(text, typed), expected);
+  }
+});
+
+test("markMatches marks each word where the text does not hold them together", () => {
+  // Given / When / Then
+  assert.equal(marked("Basic usage of json", "json basic"), "[Basic] usage of [json]");
+  assert.equal(marked("functools.lru_cache", "lru cache"), "functools.[lru]_[cache]");
+  assert.equal(marked("aaa", "aaa aa"), "[aaa]");
+  assert.equal(marked("something else", "xyz"), "something else");
+});
+
+test("markMatches keeps markup and special characters as text", () => {
+  // Given
+  const hostile = "<img src=x onerror=alert(1)>";
+
+  // When
+  const pieces = search.markMatches(hostile, search.readQuery("onerror"));
+
+  // Then
+  assert.equal(pieces.map((piece) => piece.text).join(""), hostile);
+  assert.equal(marked("a ... b", "..."), "a [...] b");
+  assert.equal(marked("a [x] b", ".*"), "a [x] b");
+  assert.equal(marked("İstanbul json", "json"), "İstanbul [json]");
+});
+
+test("statusText tells every state apart", () => {
+  // Given
+  const empty = search.readQuery("");
+  const query = search.readQuery("json");
+
+  // When / Then
+  assert.match(search.statusText("failed", empty, 0), /could not be loaded/);
+  assert.match(search.statusText("unsupported", query, 0), /does not fit/);
+  assert.match(search.statusText("loading", empty, 0), /Type a name/);
+  assert.match(search.statusText("loading", query, 0), /Loading/);
+  assert.match(search.statusText("ready", query, 0), /No name or title matches “json”/);
+  assert.equal(search.statusText("ready", query, 1), "1 result");
+  assert.equal(search.statusText("ready", query, 12), "12 results");
+});
+
+test("asksForSearch knows Ctrl+K, Cmd+K and the slash", () => {
+  // Given
+  const body = { tagName: "BODY" };
+  const field = { tagName: "INPUT", type: "text" };
+  const key = (name, more = {}) => ({
+    key: name, code: "", ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, ...more,
+  });
+  const cases = [
+    [key("k", { ctrlKey: true }), field, true],
+    [key("K", { metaKey: true }), body, true],
+    [key("л", { ctrlKey: true, code: "KeyK" }), body, true],
+    [key("t", { ctrlKey: true, code: "KeyK" }), body, false],
+    [key("K", { ctrlKey: true, shiftKey: true }), body, false],
+    [key("k", { ctrlKey: true, altKey: true }), body, false],
+    [key("k"), body, false],
+    [key("/"), body, true],
+    [key("/", { shiftKey: true }), body, true],
+    [key("/", { ctrlKey: true }), body, false],
+    [key("/", { altKey: true }), body, false],
+    [key("/"), field, false],
+  ];
+
+  // When / Then
+  for (const [event, target, expected] of cases) {
+    assert.equal(search.asksForSearch(event, target), expected, JSON.stringify([event, target]));
+  }
+});
+
+test("isTypedInto tells fields for text from other controls", () => {
+  // Given / When / Then
+  assert.equal(search.isTypedInto({ tagName: "TEXTAREA" }), true);
+  assert.equal(search.isTypedInto({ tagName: "SELECT" }), true);
+  assert.equal(search.isTypedInto({ tagName: "INPUT", type: "search" }), true);
+  assert.equal(search.isTypedInto({ tagName: "INPUT", type: "checkbox" }), false);
+  assert.equal(search.isTypedInto({ tagName: "DIV", isContentEditable: true }), true);
+  assert.equal(search.isTypedInto({ tagName: "A" }), false);
+  assert.equal(search.isTypedInto({}), false);
+});
+
+test("shortcutLabel names the key of the reader's system", () => {
+  // Given / When / Then
+  assert.equal(search.shortcutLabel("MacIntel"), "⌘K");
+  assert.equal(search.shortcutLabel("Linux x86_64"), "Ctrl K");
+});
+
+test("movedTo wraps around the list and ignores other keys", () => {
+  // Given / When / Then
+  assert.equal(search.movedTo("ArrowDown", 0, 3), 1);
+  assert.equal(search.movedTo("ArrowDown", 2, 3), 0);
+  assert.equal(search.movedTo("ArrowUp", 0, 3), 2);
+  assert.equal(search.movedTo("Home", 2, 3), 0);
+  assert.equal(search.movedTo("End", 0, 3), 2);
+  assert.equal(search.movedTo("a", 1, 3), null);
+});
