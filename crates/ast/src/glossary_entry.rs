@@ -59,6 +59,7 @@ pub struct GlossaryTerm {
     pub text: Vec<InlineNode>,
     /// The index key (`term : key`): the heading of the general index the
     /// term is filed under, instead of its first letter.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub index_key: Option<String>,
     /// The term's line, which a `:term:` reference's definition is, as the
     /// parse's source map records it (`docs/decisions/045-definition-spans.md`).
@@ -126,5 +127,24 @@ mod tests {
 
         // Then
         assert_eq!(entry, deserialized);
+    }
+
+    #[test]
+    fn test_glossary_term_writes_its_index_key_only_when_it_has_one() {
+        // Given
+        let plain = GlossaryTerm::unplaced("foo");
+        let keyed = GlossaryTerm {
+            index_key: Some("F".to_string()),
+            ..plain.clone()
+        };
+        for (term, written) in [(plain, false), (keyed, true)] {
+            // When
+            let json = serde_json::to_string(&term).unwrap();
+            let loaded: GlossaryTerm = serde_json::from_str(&json).unwrap();
+
+            // Then
+            assert_eq!(json.contains("index_key"), written, "{json}");
+            assert_eq!(loaded, term);
+        }
     }
 }
