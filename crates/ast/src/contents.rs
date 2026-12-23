@@ -36,10 +36,11 @@ impl ContentsBacklinks {
     }
 
     /// The backlinks kind an author spelled, or `None` when `value` is none
-    /// of the three docutils accepts. Exact inverse of [`Self::option_value`].
+    /// of the three docutils accepts, in any letter case, as its `choice` reads
+    /// one. Inverse of [`Self::option_value`].
     #[must_use]
     pub fn from_option_value(value: &str) -> Option<Self> {
-        match value {
+        match value.to_lowercase().as_str() {
             "entry" => Some(Self::Entry),
             "top" => Some(Self::Top),
             "none" => Some(Self::Off),

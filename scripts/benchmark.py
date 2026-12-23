@@ -71,9 +71,8 @@ RESULT_PATH = Path("benchmark_result.txt")
 # `rinx lsp --check` may show across CPython's documents, all open, before the
 # benchmark fails. Measured at 2564 when introduced — nearly all of them
 # directives CPython's own extensions add, or that rinx lacks — with a small
-# margin. Reporting unknown roles (#282) added 34, CPython's `:RFC:` and
-# `:PEP:`, whose names rinx reads case-sensitively; its own extensions' roles
-# are ignored (IGNORED_ROLES). Lower it as rinx implements what CPython uses.
+# margin. The roles of CPython's own extensions are ignored (IGNORED_ROLES).
+# Lower it as rinx implements what CPython uses.
 MAX_LSP_WARNINGS = 2640
 
 # The protocol's `DiagnosticSeverity`, as the summary names each.

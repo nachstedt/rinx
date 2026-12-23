@@ -29,7 +29,7 @@ use super::invocation::DirectiveInvocation;
 use super::options::{is_field_marker, record_option_names, scan_option_lines};
 use super::spec::{Arguments, DirectiveSpec};
 
-/// The directive written as `name` on `marker`, with `body` below it, read by
+/// The directive named `name` on `marker`, with `body` below it, read by
 /// `spec`.
 ///
 /// `source_body` is the body as written, for a node quoting it back; `ctx` is
@@ -48,8 +48,14 @@ pub(in crate::directives) fn read_directive_block<'a, 'c>(
     let block_ctx = ctx
         .hanging(marker.index, marker.argument.column, indent)
         .without_section_titles();
-    let split = split_block(&lines, spec);
+    let mut split = split_block(&lines, spec);
     record_option_names(&split.options, &block_ctx);
+    // docutils lowers an option's name.
+    for option in &mut split.options {
+        if let Some(spelling) = spec.option_spelling(&option.name) {
+            option.name = spelling.to_string();
+        }
+    }
     let arguments = read_arguments(
         &lines[split.arguments.clone()].join("\n"),
         spec.arguments,

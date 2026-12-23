@@ -4,7 +4,7 @@ use crate::inline::backquotes::backquoted_text;
 use crate::inline::regexes::TYPE_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
-use super::super::target::parse_domain_object_target;
+use super::super::target::{parse_domain_object_target, written_domain};
 
 /// The role this module reads, as the role table lists it.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
@@ -19,10 +19,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// (`type` is C-only, like `macro`/`struct`/`union`).
 pub(crate) fn handle_type_match(m_str: &str, default_domain: Domain) -> InlineNode {
     let caps = TYPE_ROLE_REGEX.captures(m_str).unwrap();
-    let domain = caps
-        .name("domain")
-        .and_then(|m| m.as_str().parse::<Domain>().ok())
-        .unwrap_or(default_domain);
+    let domain = written_domain(&caps, default_domain);
     match ObjectType::from_role_name(domain, "type") {
         Some(object_type) => {
             parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type)

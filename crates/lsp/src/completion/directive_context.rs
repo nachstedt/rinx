@@ -290,8 +290,9 @@ fn enclosing_directive(lines: &[&str], line: usize) -> Option<OptionBlock> {
         .copied()
         .collect();
     let id = others.iter().find_map(|text| {
-        let value = text.trim_start().strip_prefix(":id:")?;
-        (indent_of(text) == indent).then(|| value.trim().to_string())
+        let name = option_name(text, indent).filter(|name| name.eq_ignore_ascii_case("id"))?;
+        let value = text.trim_start().get(name.len() + "::".len()..)?;
+        Some(value.trim().to_string())
     });
     Some(OptionBlock {
         directive: marker(lines[marker_line])?,
@@ -353,7 +354,8 @@ pub fn identity_marker_line(lines: &[&str], line: usize) -> Option<usize> {
     if marker(text).is_some() {
         return Some(line);
     }
-    (option_name(text, indent_of(text)).as_deref() == Some("id"))
+    option_name(text, indent_of(text))
+        .is_some_and(|name| name.eq_ignore_ascii_case("id"))
         .then(|| marker_above(lines, line))
         .flatten()
 }

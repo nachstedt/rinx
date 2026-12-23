@@ -21,7 +21,7 @@ use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unk
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, EntityUpdate, EntityUpdateSource, FieldMutation,
-    FieldMutationMode, Span,
+    FieldMutationMode, Span, find_spelling,
 };
 
 use crate::context::ParseCtx;
@@ -161,6 +161,7 @@ fn read_field_mutation(
 ) -> Option<FieldMutation> {
     let span = ctx.line_span(line.line_index, &line.raw);
     let (field, mode) = split_mode(&line.name, &line.value);
+    let field = declared_spelling(&field, ctx);
 
     if PROTECTED_FIELDS.contains(&field.as_str()) {
         diagnostics.push(Diagnostic::at(
@@ -223,6 +224,22 @@ fn split_mode(name: &str, value: &str) -> (String, FieldMutationMode) {
         };
     }
     (name.to_string(), FieldMutationMode::Set(value.to_string()))
+}
+
+/// `field` as an identity field, the schema's fields or its sections spell it,
+/// when only the letter case differs, which docutils lowers.
+fn declared_spelling(field: &str, ctx: &ParseCtx<'_>) -> String {
+    let fields = ctx.schema.field_names();
+    let sections = ctx.schema.types().iter().flat_map(|entity_type| {
+        let names = entity_type.sections.iter();
+        names.map(|section| section.name.as_str())
+    });
+    let names = PROTECTED_FIELDS
+        .iter()
+        .copied()
+        .chain(fields.iter().map(String::as_str))
+        .chain(sections);
+    find_spelling(field, names).unwrap_or(field).to_string()
 }
 
 /// Whether `field` names a section any declared type carries — checked

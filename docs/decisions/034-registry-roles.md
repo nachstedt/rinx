@@ -105,7 +105,6 @@ the refusal pass (`rfc-reference.invalid-number`, in docutils' wording).
 
 - `rfc`, `cve`, `cwe` and `rfc-reference` are fixed role names, so a
   `.. role::` cannot claim them.
-- Role names stay case-sensitive, for the reason ADR-030 gives.
 - All four registries number their anchors after the document's `.. index::`
   anchors, as ADR-030 recorded for `:pep:`.
 - docutils' `rfc_references` setting, which turns bare "RFC 2822" text into

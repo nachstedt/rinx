@@ -1,6 +1,15 @@
 use crate::explicit_title::split_explicit_title;
 use crate::inline::escapes::unescape;
+use regex::Captures;
 use rinx_ast::{Domain, InlineNode, ObjectType, TargetSearchOrder};
+
+/// The domain the role `caps` matched is qualified with, in any letter case, or
+/// `default_domain` when it is written bare.
+pub(super) fn written_domain(caps: &Captures<'_>, default_domain: Domain) -> Domain {
+    caps.name("domain")
+        .and_then(|written| written.as_str().to_ascii_lowercase().parse().ok())
+        .unwrap_or(default_domain)
+}
 
 /// The name/display/link-behavior of a domain-object role target, after
 /// stripping the optional `!` (suppress link), `~` (shorten display to the

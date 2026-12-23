@@ -17,6 +17,8 @@
 //! that enum, so an option cannot be read without being listed here, nor
 //! listed without being read.
 
+use rinx_ast::find_spelling;
+
 /// One directive this build implements.
 ///
 /// A built-in directive's spec is a `DirectiveSpec<'static>` constant beside
@@ -47,6 +49,13 @@ pub struct DirectiveSpec<'a> {
 }
 
 impl<'a> DirectiveSpec<'a> {
+    /// The spelling the directive lists for the option written as `written`,
+    /// in any letter case, or `None` when it lists none.
+    #[must_use]
+    pub fn option_spelling(&self, written: &str) -> Option<&'a str> {
+        find_spelling(written, self.option_specs().flat_map(OptionSpec::names))
+    }
+
     /// Every option it takes, its own first.
     pub fn option_specs(&self) -> impl Iterator<Item = &'a OptionSpec<'a>> + use<'a> {
         self.options.iter()

@@ -80,10 +80,16 @@ impl IgnoredRoles {
         }
     }
 
-    /// Whether `name`, as a document wrote it, is ignored.
+    /// Whether `name`, as a document wrote it, is ignored: in any letter case,
+    /// as docutils reads a role's name.
     #[must_use]
     pub fn contains(&self, name: &str) -> bool {
-        self.0.contains(name)
+        self.0.contains(name) || {
+            let lowered = name.to_lowercase();
+            self.0
+                .iter()
+                .any(|ignored| ignored.to_lowercase() == lowered)
+        }
     }
 
     /// Every ignored role, in order.
@@ -215,13 +221,14 @@ mod tests {
     }
 
     #[test]
-    fn test_ignored_roles_contains_only_the_names_listed() {
+    fn test_ignored_roles_contains_the_names_listed_in_any_case() {
         // Given
-        let roles = IgnoredRoles::new(names(&["issue"])).expect("valid");
+        let roles = IgnoredRoles::new(names(&["issue", "Bug"])).expect("valid");
 
         // When / Then
         assert!(roles.contains("issue"));
-        assert!(!roles.contains("Issue"));
+        assert!(roles.contains("Issue"));
+        assert!(roles.contains("bug"));
         assert!(!roles.contains("gh"));
     }
 

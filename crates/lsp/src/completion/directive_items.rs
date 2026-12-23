@@ -20,12 +20,13 @@ use lsp_types::{
     Command, CompletionItem, CompletionItemKind, CompletionItemTag, CompletionTextEdit,
     Documentation, InsertTextFormat, InsertTextMode, TextEdit,
 };
-use rinx_ast::{Domain, EntityId, EntityUpdateSource, UpdateTarget};
+use rinx_ast::{Domain, EntityId, EntityUpdateSource, UpdateTarget, find_spelling};
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_parser::{
-    DirectiveSpec, EntitySpec, OptionSpec, OptionSupport, OptionValue, RelationTargets,
-    directive_spec, directive_specs, domain_directive_specs, substitution_directive_spec,
+    DirectiveSpec, EntitySpec, OptionSpec, OptionSupport, OptionValue, ParseCtx, RelationTargets,
+    directive_spec, directive_specs, directive_spelling, domain_directive_specs,
+    substitution_directive_spec,
 };
 
 use super::directive_context::{
@@ -165,9 +166,10 @@ fn with_value_option<R>(
         .map(EntitySpec::new)
         .collect();
     let spec = resolve(&context.directive, vocabulary, &entity_specs)?;
+    let written = spec.option_spelling(&context.option);
     if let Some(option) = spec
         .option_specs()
-        .find(|option| option.is_spelled(&context.option))
+        .find(|option| written.is_some_and(|written| option.is_spelled(written)))
     {
         let accepted = match option.value {
             OptionValue::EntityIds(targets) => vec![targets],
@@ -176,9 +178,13 @@ fn with_value_option<R>(
         return Some(answer(option, &accepted));
     }
     let fields = update_fields(&context.directive, &spec, vocabulary, &entity_specs);
+    let written = find_spelling(
+        &context.option,
+        fields.iter().flat_map(|field| field.option.names()),
+    )?;
     let field = fields
         .iter()
-        .find(|field| field.option.is_spelled(&context.option))?;
+        .find(|field| field.option.is_spelled(written))?;
     Some(answer(field.option, &field.target_types))
 }
 
@@ -193,13 +199,15 @@ fn resolve<'s>(
     if directive.in_substitution {
         return substitution_directive_spec(&directive.name).copied();
     }
-    directive_spec(&directive.name, vocabulary.domain)
+    let ctx = ParseCtx::with_domain(vocabulary.domain).with_schema(vocabulary.schema);
+    let name = directive_spelling(&directive.name, &ctx)?;
+    directive_spec(&name, vocabulary.domain)
         .copied()
         .or_else(|| {
             entity_specs
                 .iter()
                 .map(EntitySpec::spec)
-                .find(|spec| spec.names.contains(&directive.name.as_str()))
+                .find(|spec| spec.names.contains(&name.as_str()))
         })
 }
 
@@ -379,9 +387,12 @@ fn option_items(
         .map(|option| (option, false))
         .chain(further)
         .filter(|(option, _)| {
-            !option
-                .names()
-                .any(|name| context.written.iter().any(|written| written == name))
+            !option.names().any(|name| {
+                context
+                    .written
+                    .iter()
+                    .any(|written| written.to_lowercase() == name.to_lowercase())
+            })
         })
         .map(|(option, partial)| {
             let mut item = option_item(option, partial, context.closed, range);

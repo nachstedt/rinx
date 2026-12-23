@@ -123,10 +123,6 @@ argument.
 
 ### Deliberate deviations
 
-- **Role names are case-sensitive**, as for every built-in role (ADR-034):
-  `` `x`:Sub: `` and `.. default-role:: Any` are not recognized. A role
-  defined with `.. role::` is the exception, since its lookup ignores case
-  already.
 - **An unknown suffix role is left as written, unreported**, as an unknown
   prefix role already is. docutils reports both.
 - **An unknown `default_role` fails the build.** Sphinx warns and falls back.

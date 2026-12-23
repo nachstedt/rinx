@@ -1,5 +1,6 @@
 use std::collections::BTreeMap;
 
+use rinx_ast::find_spelling;
 use serde::Serialize;
 
 use crate::backlinks::{BacklinkSpec, BacklinkTable, derive_backlinks};
@@ -140,29 +141,30 @@ impl EntitySchema {
         self.types.iter().find(|t| t.name == name)
     }
 
-    /// Looks up a role by its spelling.
+    /// Looks up a role by its spelling, in any letter case, as docutils lowers
+    /// a role's name: see [`rinx_ast::find_spelling`].
     ///
     /// The built-in `:entity:` role resolves here without being declared, so a
     /// schema that names no roles is still linkable. A declared role of the
     /// same name wins, letting a project narrow it if it wants to.
     #[must_use]
     pub fn role(&self, name: &str) -> Option<RoleSpec> {
-        if let Some(declared) = self.roles.iter().find(|r| r.name == name) {
-            return Some(declared.clone());
-        }
-        if name == BUILTIN_ROLE {
-            return Some(RoleSpec::builtin());
-        }
-        None
+        let declared = self.roles.iter().map(|role| role.name.as_str());
+        let spelled = find_spelling(name, declared.chain([BUILTIN_ROLE]))?;
+        self.roles
+            .iter()
+            .find(|role| role.name == spelled)
+            .cloned()
+            .or_else(|| Some(RoleSpec::builtin()))
     }
 
     /// Whether a role of this name exists in any letter case — the built-in
     /// `:entity:` included.
     ///
-    /// Not a looser [`Self::role`]: a role reference is still matched by its
-    /// exact spelling. This answers the question a document's own
-    /// `.. role::` asks, whose names are case-insensitive, and which must not
-    /// define a role overlapping an entity role in any spelling.
+    /// Unlike [`Self::role`], true for a name several roles differ from in
+    /// letter case alone. This answers the question a document's own
+    /// `.. role::` asks, which must not define a role overlapping an entity
+    /// role in any spelling.
     #[must_use]
     pub fn has_role_ignoring_case(&self, name: &str) -> bool {
         name.eq_ignore_ascii_case(BUILTIN_ROLE)
@@ -320,10 +322,28 @@ mod tests {
         };
         let schema = EntitySchema::new(vec![bare_type("req")], vec![declared]).unwrap();
 
-        // When / Then — `role` would miss every spelling but `Req`
-        assert!(schema.role("req").is_none());
+        // When / Then
         assert!(schema.has_role_ignoring_case("req"));
         assert!(schema.has_role_ignoring_case("REQ"));
+    }
+
+    #[test]
+    fn test_role_answers_with_the_declared_role_in_any_case() {
+        // Given
+        let named = |name: &str| RoleSpec {
+            name: name.to_string(),
+            types: None,
+        };
+        let roles = vec![named("Req"), named("SPEC"), named("Spec")];
+        let schema = EntitySchema::new(vec![bare_type("req")], roles).unwrap();
+        let found = |written| schema.role(written).map(|role| role.name);
+
+        // When / Then — of two differing only in case, neither is picked
+        assert_eq!(found("REQ").as_deref(), Some("Req"));
+        assert_eq!(found("Entity").as_deref(), Some(BUILTIN_ROLE));
+        assert_eq!(found("Spec").as_deref(), Some("Spec"));
+        assert_eq!(found("spec"), None);
+        assert!(schema.has_role_ignoring_case("spec"));
     }
 
     #[test]

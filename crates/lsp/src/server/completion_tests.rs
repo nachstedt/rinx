@@ -812,3 +812,35 @@ fn test_completion_names_the_fragment_a_label_was_written_in() {
         ]
     );
 }
+
+#[test]
+fn test_completion_reads_names_in_any_letter_case() {
+    // Given — a directive, its option and a role, none in lower case
+    let options = labels_at(
+        "complete_option_any_case",
+        &[("index.rst", "")],
+        ("index.rst", ".. Image:: a.png\n   :Alt: A\n   :\n"),
+        (2, 4),
+    );
+    let values = labels_at(
+        "complete_value_any_case",
+        &[("index.rst", "")],
+        ("index.rst", ".. |logo| Image:: a.png\n   :Align: \n"),
+        (1, 11),
+    );
+    let documents = labels_at(
+        "complete_target_any_case",
+        &[("index.rst", ""), ("guide.rst", "Guide\n=====\n")],
+        ("index.rst", "See :Doc:`g\n"),
+        (0, 11),
+    );
+
+    // Then — `:alt:` is written already
+    assert!(options.iter().any(|label| label == "align"), "{options:?}");
+    assert!(!options.iter().any(|label| label == "alt"), "{options:?}");
+    assert!(values.iter().any(|label| label == "left"), "{values:?}");
+    assert!(
+        documents.iter().any(|label| label.contains("guide")),
+        "{documents:?}"
+    );
+}

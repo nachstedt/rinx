@@ -46,8 +46,8 @@ impl ButtonFlag {
 
     /// Reads an option name as a flag, or `None` when it names no flag.
     ///
-    /// Matched exactly rather than case-insensitively, unlike an option's
-    /// *value*: docutils matches option names as written.
+    /// Matched exactly: the directive reader has brought an option's name into
+    /// the letter case its spec lists it in.
     #[must_use]
     pub fn parse(name: &str) -> Option<Self> {
         Self::ALL.iter().copied().find(|flag| flag.as_str() == name)

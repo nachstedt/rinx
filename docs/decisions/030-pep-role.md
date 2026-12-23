@@ -94,8 +94,9 @@ will be) adds a variant, not a node and a pass.
   walkers and the render shape. It is left for its own change — made in
   ADR-034, together with `:cve:` and `:cwe:`.
 - docutils matches role names case-insensitively, so `:PEP:` reaches Sphinx's
-  role; here it does not. That is a property of every role, not this one, and
-  belongs in a change that introduces it for all of them.
+  role. Role names were case-sensitive here at first, as a property of every
+  role that belonged in a change of its own; they are matched ignoring case
+  now, like directive and option names (`rinx_ast::find_spelling`).
 - docutils' own `:pep-reference:` role, which Sphinx does not override and
   which renders without the index entry and the `<strong>`, is supported
   since ADR-033 by a node of its own.

@@ -2,10 +2,12 @@
 //!
 //! The rule: written in lower case and without everything that is no letter,
 //! digit or `:`, both names are the same. So a blank, `_` or stray character
-//! for a `-`, a character too many and a capital are forgiven — `code block`,
-//! `code_block`, `Code-Block`, `note-` and `py: function` — while a wrong,
+//! for a `-` and a character too many are forgiven — `code block`,
+//! `code_block`, `note-` and `py: function` — while a wrong,
 //! missing or swapped letter is not: prose ending in `::` must not come near
-//! a directive by accident.
+//! a directive by accident. A name differing in letter case alone is no
+//! mistake but that directive (see [`super::marker::directive_spelling`]),
+//! unless a schema declares several names differing so.
 
 use std::collections::BTreeSet;
 
@@ -45,7 +47,7 @@ fn letters_of(name: &str) -> String {
 /// Every name a directive may be written with where `ctx` stands: this
 /// build's, a domain's qualified and, where it is read so, bare, and those the
 /// project's schema declares.
-fn known_directive_names(ctx: &ParseCtx<'_>) -> BTreeSet<String> {
+pub(in crate::directives) fn known_directive_names(ctx: &ParseCtx<'_>) -> BTreeSet<String> {
     let plain = directive_specs()
         .flat_map(|spec| spec.names)
         .map(ToString::to_string);

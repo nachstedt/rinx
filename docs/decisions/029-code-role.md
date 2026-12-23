@@ -81,12 +81,11 @@ rather than defining a role that silently does nothing. docutils would let it
 replace the built-in role. The set of names is not a list: `is_fixed_role_name`
 asks the role table itself, so a role added later is reserved automatically.
 Entity roles are refused too, in any letter case
-(`EntitySchema::has_role_ignoring_case`), because a custom role's name is
-case-insensitive and an entity role's is not. Without that, a schema role
-spelled `Req` and a `.. role:: req(code)` would split the spellings between
-them without a warning. They are also asked *before* the custom table while
-scanning, so an entity role keeps its exact spelling even if a conflicting
-role somehow got defined.
+(`EntitySchema::has_role_ignoring_case`), because role names are
+case-insensitive. Without that, a schema role spelled `Req` and a
+`.. role:: req(code)` would compete for one name without a warning. They are
+also asked *before* the custom table while scanning, so an entity role wins
+even if a conflicting role somehow got defined.
 
 ### Only `code` as a base
 

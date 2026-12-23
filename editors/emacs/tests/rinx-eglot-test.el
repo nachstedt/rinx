@@ -42,6 +42,15 @@ WHAT names what is waited for in the failure."
   `(:textDocument (:uri ,(concat "file://" (expand-file-name buffer-file-name)))
     :position (:line ,line :character ,character)))
 
+(defun rinx-test--unanswered-p (result)
+  "Whether RESULT is empty, or a completion list that is empty so far.
+While the workspace scan runs, a completion of what it has yet to find is
+a list without items, marked incomplete for the client to ask again."
+  (or (seq-empty-p result)
+      (and (plistp result)
+           (eq (plist-get result :isIncomplete) t)
+           (seq-empty-p (plist-get result :items)))))
+
 (defun rinx-test--request (method params)
   "The server's answer to METHOD with PARAMS, asked again until it is not empty.
 The workspace scan may still be running when it is first asked."
@@ -49,7 +58,7 @@ The workspace scan may still be running when it is first asked."
    (format "an answer to %s" method)
    (lambda ()
      (let ((result (jsonrpc-request (eglot-current-server) method params)))
-       (and result (not (seq-empty-p result)) result)))))
+       (and (not (rinx-test--unanswered-p result)) result)))))
 
 (defmacro rinx-test--with-index (&rest body)
   "Run BODY in the fixture's index.rst, printing Eglot's events if it fails."

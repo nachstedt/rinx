@@ -240,7 +240,7 @@ pub fn directive_spec(
 /// substitution.
 #[must_use]
 pub fn substitution_directive_spec(name: &str) -> Option<&'static DirectiveSpec<'static>> {
-    (name == "image").then_some(&substitution::SUBSTITUTION_IMAGE_SPEC)
+    (name.to_lowercase() == "image").then_some(&substitution::SUBSTITUTION_IMAGE_SPEC)
 }
 
 /// Reports whether `name` is a directive this build already understands.

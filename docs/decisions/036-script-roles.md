@@ -60,9 +60,6 @@ base builds, so a derived script gets the same typography and unescaping as
 
 ### Deliberate deviations
 
-- **Role names are case-sensitive**, as for every built-in role here (see
-  ADR-034): `:Sub:` is not recognized. A `.. role::`'s base is the exception,
-  since that is matched ignoring case already.
 - **A section title is flattened to plain text in the navigation**, so
   ``CO\ :sub:`2` `` shows as `CO2` in the sidebar and the page `<title>`, as
   emphasis already does. Sphinx keeps the markup in its toctree. The heading

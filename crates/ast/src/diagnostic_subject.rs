@@ -15,11 +15,10 @@ use crate::domain::Domain;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum DiagnosticSubject {
-    /// A directive, by its name as written — domain prefix included, as in
-    /// `cpp:class`.
+    /// A directive, by the name docutils looks up: as written, in lower case,
+    /// domain prefix included, as in `cpp:class`.
     Directive(String),
-    /// An interpreted text role, by its name as written — domain prefix
-    /// included, as in `cpp:class`.
+    /// An interpreted text role, named likewise.
     Role(String),
     /// An option a directive takes in the reference implementation and not in
     /// this build, both by their names as written.
