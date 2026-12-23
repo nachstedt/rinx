@@ -235,15 +235,9 @@ pub(crate) fn render_nodes_with_paragraph_class(
             } => {
                 let resolved = language.resolve(&ctx.highlight_language);
                 let force = ctx.highlight_force;
-                super::code_block::render_code(
-                    html,
-                    content,
-                    &resolved,
-                    &super::code_block::CodeLayout::plain(),
-                    force,
-                    None,
-                    ctx,
-                );
+                let layout =
+                    super::code_block::CodeLayout::numbered_from(content, ctx.linenothreshold);
+                super::code_block::render_code(html, content, &resolved, &layout, force, None, ctx);
             }
             // A bare `>>>` block. Rendered like the `.. doctest::` directive
             // form, which is what Sphinx does — and, unlike the literal block

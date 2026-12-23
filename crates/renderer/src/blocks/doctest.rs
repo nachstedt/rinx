@@ -39,7 +39,9 @@ pub(crate) fn render_doctest_block(block: &DocTestBlock, ctx: &mut RenderCtx) ->
     };
 
     let mut html = String::new();
-    render_code_block(&mut html, &display_text(block), &language, ctx);
+    let display = display_text(block);
+    let layout = CodeLayout::numbered_from(&display, ctx.linenothreshold);
+    render_code_block(&mut html, &display, &language, &layout, ctx);
     Some(html)
 }
 
@@ -59,12 +61,19 @@ fn named_language(name: &str) -> ResolvedLanguage {
 /// Sphinx puts both in the `default` group and highlights both as a console
 /// session. The display derivation is therefore shared rather than restated,
 /// and the trim tri-state is `Unset` because a bare block carries no options of
-/// its own and so always follows the project default.
+/// its own and so always follows the project default. Only a `:linenothreshold:`
+/// passes it over, as in Sphinx.
 pub(crate) fn render_bare_doctest_block(content: &HashedContent, ctx: &mut RenderCtx) -> String {
     let display =
         maybe_strip_flag_comments(&strip_blankline_markers(content.body()), DocTestTrim::Unset);
     let mut html = String::new();
-    render_code_block(&mut html, &display, &named_language("pycon"), ctx);
+    render_code_block(
+        &mut html,
+        &display,
+        &named_language("pycon"),
+        &CodeLayout::plain(),
+        ctx,
+    );
     html
 }
 
@@ -77,21 +86,14 @@ fn render_code_block(
     html: &mut String,
     display: &str,
     language: &ResolvedLanguage,
+    layout: &CodeLayout<'_>,
     ctx: &mut RenderCtx,
 ) {
     // A doctest block has no options and no span of its own: its language is
     // decided by its kind, so there is nothing an author could have got wrong
     // and nowhere to point if the backend failed. `force` is therefore always
     // set, suppressing a diagnostic no document could act on.
-    render_code(
-        html,
-        display,
-        language,
-        &CodeLayout::plain(),
-        true,
-        None,
-        ctx,
-    );
+    render_code(html, display, language, layout, true, None, ctx);
 }
 
 /// Derives the text shown on the page from the block's verbatim body.
@@ -236,6 +238,37 @@ mod tests {
             "{html}"
         );
         assert!(html.contains("&gt;&gt;&gt; 1 + 1\n2"), "{html}");
+    }
+
+    #[test]
+    fn test_render_doctest_block_numbers_lines_past_the_linenothreshold() {
+        // Given
+        let block = interactive(">>> 1 + 1\n2", false, DocTestTrim::Unset);
+
+        // When
+        let html = with_ctx(|ctx| {
+            ctx.linenothreshold = std::num::NonZeroU32::new(2);
+            render_doctest_block(&block, ctx)
+        })
+        .expect("should render");
+
+        // Then
+        assert!(html.contains("<span class=\"linenos\">2</span>2"), "{html}");
+    }
+
+    #[test]
+    fn test_render_bare_doctest_block_ignores_the_linenothreshold() {
+        // Given
+        let content = HashedContent::new(">>> 1 + 1\n2".to_string());
+
+        // When
+        let html = with_ctx(|ctx| {
+            ctx.linenothreshold = std::num::NonZeroU32::new(2);
+            render_bare_doctest_block(&content, ctx)
+        });
+
+        // Then
+        assert!(!html.contains("linenos"), "{html}");
     }
 
     #[test]
