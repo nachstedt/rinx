@@ -1,5 +1,6 @@
 use rinx_ast::SectionId;
-use serde::{Deserialize, Serialize};
+use serde::de::IntoDeserializer;
+use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::BTreeMap;
 
 /// The `:numbered:` section numbers assigned within one document.
@@ -17,6 +18,7 @@ use std::collections::BTreeMap;
 pub struct DocumentNumbers {
     /// Section id → number components. The empty-id entry is the document's
     /// own number; use [`Self::document`] rather than spelling it out.
+    #[serde(deserialize_with = "numbers_by_section_id")]
     numbers: BTreeMap<String, Vec<usize>>,
     /// `.. sectnum::`'s `:prefix:`/`:suffix:`, wrapped around every number
     /// this document's numbers format to. Always empty for numbers assigned
@@ -29,6 +31,19 @@ pub struct DocumentNumbers {
 
 /// The reserved key under which a document's own number is stored.
 const DOCUMENT_KEY: &str = "";
+
+/// Reads the number map, refusing a key that is neither [`DOCUMENT_KEY`] nor
+/// a valid [`SectionId`]: the setters write no other, and no lookup could
+/// reach one.
+fn numbers_by_section_id<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<BTreeMap<String, Vec<usize>>, D::Error> {
+    let numbers = BTreeMap::<String, Vec<usize>>::deserialize(deserializer)?;
+    for key in numbers.keys().filter(|key| *key != DOCUMENT_KEY) {
+        SectionId::deserialize(key.as_str().into_deserializer())?;
+    }
+    Ok(numbers)
+}
 
 impl DocumentNumbers {
     /// The document's own number, as shown beside its title in a toctree.
@@ -171,6 +186,23 @@ mod tests {
 
         // Then
         assert_eq!(restored, numbers);
+    }
+
+    #[test]
+    fn test_deserialization_rejects_a_key_that_is_no_section_id() {
+        // Given — a key no lookup by `SectionId` could ever reach
+        let json = r#"{"numbers": {"": [3], "Deep Section": [3, 1]}}"#;
+
+        // When
+        let error = serde_json::from_str::<DocumentNumbers>(json).unwrap_err();
+
+        // Then
+        assert!(
+            error
+                .to_string()
+                .contains("section id \"Deep Section\" is not in normalized form"),
+            "{error}"
+        );
     }
 
     #[test]

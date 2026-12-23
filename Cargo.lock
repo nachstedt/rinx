@@ -1031,6 +1031,7 @@ dependencies = [
 name = "rinx_ast"
 version = "0.2.1"
 dependencies = [
+ "proptest",
  "rinx_cdecl",
  "rinx_filter",
  "rinx_inventory",

@@ -18,7 +18,7 @@ use std::path::Path;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 
 /// The media types an image may be embedded as, by file extension.
 ///
@@ -66,7 +66,11 @@ pub fn image_data_uri(path: &Path, bytes: &[u8]) -> Option<String> {
 /// byte-for-byte order: an unordered map would make the cache firewall leak,
 /// re-writing the file — and so re-rendering the page — whenever the hash seed
 /// changed.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+///
+/// Every key is in the form [`path_key`] gives it, which `Deserialize` checks:
+/// a lookup normalizes its path, so an image filed under any other spelling
+/// would silently not be embedded.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 #[serde(transparent)]
 pub struct EmbeddedAssets(BTreeMap<String, String>);
 
@@ -98,6 +102,18 @@ impl EmbeddedAssets {
     #[must_use]
     pub fn len(&self) -> usize {
         self.0.len()
+    }
+}
+
+impl<'de> Deserialize<'de> for EmbeddedAssets {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let assets = BTreeMap::<String, String>::deserialize(deserializer)?;
+        match assets.keys().find(|key| path_key(Path::new(key)) != **key) {
+            Some(path) => Err(serde::de::Error::custom(format!(
+                "asset path {path:?} is not in normalized form"
+            ))),
+            None => Ok(Self(assets)),
+        }
     }
 }
 
@@ -250,6 +266,46 @@ mod tests {
 
         // Then — no wrapper object, so the sidecar reads as what it is
         assert_eq!(json, r#"{"logo.svg":"data:image/svg+xml;base64,AAA"}"#);
+    }
+
+    #[test]
+    fn test_deserialization_rejects_a_path_no_lookup_reaches() {
+        // Given
+        for path in ["images//logo.svg", "images/./logo.svg", "images/"] {
+            let json = format!(r#"{{"{path}":"data:image/svg+xml;base64,AAA"}}"#);
+
+            // When
+            let error = serde_json::from_str::<EmbeddedAssets>(&json).unwrap_err();
+
+            // Then
+            assert!(
+                error
+                    .to_string()
+                    .contains(&format!("asset path {path:?} is not in normalized form")),
+                "for {path:?}: {error}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_path_key_is_idempotent() {
+        // Given
+        for path in [
+            "logo.svg",
+            "./logo.svg",
+            "../shared//logo.svg",
+            "a/./b/",
+            "/srv/logo.svg",
+            "",
+        ] {
+            let once = path_key(Path::new(path));
+
+            // When
+            let twice = path_key(Path::new(&once));
+
+            // Then
+            assert_eq!(twice, once, "for {path:?}");
+        }
     }
 
     #[test]
