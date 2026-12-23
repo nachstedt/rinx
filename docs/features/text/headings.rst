@@ -118,5 +118,5 @@ Differences from Sphinx
 See also
 --------
 
-- :doc:`../structure/contents/index`, to list the headings on the page.
-- :doc:`../structure/sectnum/index`, to number them.
+- :doc:`../structure/contents`, to list the headings on the page.
+- :doc:`../structure/sectnum`, to number them.

@@ -47,7 +47,7 @@ check(libraries["//docs/features/problems/ignored_roles:docs"]["parse_config"] =
 check(libraries["//docs/entities:docs"]["entity_schema"] == {"source": "docs/entities/entities.toml"},
       "the entities library's schema is not recorded")
 check(libraries["//docs/features/structure/jinja:docs"]["jinja"], "the jinja library is not recorded as templated")
-check("docs/features/shared/parameters.rst" in libraries["//docs/features:features"]["parse_data"],
+check("docs/features/shared/picking_rules.rst" in libraries["//docs/features:features"]["parse_data"],
       "the features library's parse_data is not recorded")
 check(set(libraries["//docs/features:features"]["generated_parse_data"]) ==
       {"docs/features/data/generated_harvest.csv", "docs/features/structure/generated/generated_note.rst"},

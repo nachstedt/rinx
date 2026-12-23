@@ -45,7 +45,7 @@ echo "=== Testing a :glob: that matches no declared dependency ==="
 # an input) is what forces the parse and validation actions to re-run.
 cp docs/features/structure/toctree/index.rst docs/features/structure/toctree/index.rst.bak
 
-sed -i.tmp 's/   globbed_\*/   no_such_prefix_*/' docs/features/structure/toctree/index.rst
+sed -i.tmp 's/   variety_\*/   no_such_prefix_*/' docs/features/structure/toctree/index.rst
 rm -f docs/features/structure/toctree/index.rst.tmp
 
 if OUTPUT=$($BAZEL build //docs:site 2>&1); then

@@ -45,8 +45,7 @@ include = ["*.py", "*.pyi"]
 per-file-target-version = { "scripts/doctest_runner*.py" = "py39", "crates/lsp/src/project/conf_dump.py" = "py39", "scripts/conf_dump_test.py" = "py39" }
 
 [tool.ruff.format]
-# `docs/features/structure/includes.rst` quotes these by line number (`:lines: 7-11`) and by
-# marker comment, so the formatter's blank lines would move the excerpts.
+# `docs/features/code/literalinclude.rst` quotes these by line number and by marker comment, so the formatter's blank lines would move the excerpts.
 exclude = ["docs/features/shared/*.py"]
 
 [tool.ruff.lint]

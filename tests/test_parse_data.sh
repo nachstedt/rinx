@@ -129,7 +129,7 @@ fi
 echo "SUCCESS: The generated document links and is linked like any other."
 
 expect_failure_without "$ROOT_BUILD"   "data/fruits.csv"       "$CSV_DOC"     "csv-table :file:"
-expect_failure_without "$ROOT_BUILD"   "shared/parameters.rst" "$INCLUDE_DOC" "include source"
+expect_failure_without "$ROOT_BUILD"   "shared/picking_rules.rst" "$INCLUDE_DOC" "include source"
 expect_failure_without "$ROOT_BUILD"   "shared/press.py"       "$LITERAL_DOC" "literalinclude source"
 expect_failure_without "$ROOT_BUILD"   "//docs/features/structure/generated:generated_note.rst" "$INCLUDE_DOC" "generated include source"
 expect_failure_without "$ENTITY_BUILD" "needs.json"            "$IMPORT_DOC"  "needimport source"

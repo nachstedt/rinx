@@ -1,70 +1,91 @@
-Includes
-========
+.. _includes:
 
-``.. include::`` splices another file of reStructuredText into this one, parsed
-as if it had been typed here. To show a source file verbatim, see
-:doc:`../code/literalinclude`.
+Text from another file
+======================
 
-It reads its file **while parsing**, so under Bazel the file has to be
-declared in the library's ``parse_data`` attribute. A file that is included
-must *not* also appear in ``srcs``, or it would be published as a page of its
-own as well as being spliced in here.
+``.. include::`` puts the text of another file in its place, as if you had
+written it there.
 
-Including reStructuredText
---------------------------
+.. rst-example::
 
-The whole of a fragment, parsed in place:
+   .. include:: ../shared/picking_rules.rst
 
-.. include:: ../shared/parameters.rst
+The path is relative to the page. For a program or a configuration file, use
+:doc:`literalinclude <../code/literalinclude>`.
 
-Selecting part of a fragment
-----------------------------
+**Bazel setup:** list the file in ``parse_data``, and not in ``srcs``, or it
+becomes a page as well:
 
-The same fragment carries ``BEGIN``/``END`` markers, so a document can take
-just the part it wants. Note that the markers themselves stay out:
+.. code-block:: python
 
-.. include:: ../shared/parameters.rst
-   :start-after: BEGIN PARAMETERS
-   :end-before: END PARAMETERS
+   rinx_library(
+       name = "orchard",
+       srcs = ["index.rst"],
+       parse_data = ["shared/picking_rules.rst"],
+   )
 
-docutils' ``:start-line:``/``:end-line:`` select by index instead. They are
-0-based and the end is exclusive — the one place in reStructuredText that
-counts from zero. A negative index counts from the end of the file:
+A part of the file
+------------------
 
-.. include:: ../shared/parameters.rst
-   :start-line: 5
-   :end-line: 7
+Mark the part with comments, which the page does not show, and name their text:
 
-.. include:: ../shared/parameters.rst
-   :start-line: -2
+.. rst-example::
 
-Including a generated file
---------------------------
+   .. include:: ../shared/picking_rules.rst
+      :start-after: START RULES
+      :end-before: END RULES
 
-A file a Bazel rule generates is declared in ``parse_data`` and named like any
-other, by its path in the workspace, whichever package generates it:
+You can count lines instead. The first line is 0, the end is not included, and
+negative numbers count from the end of the file:
 
-.. include:: generated/generated_note.rst
+.. rst-example::
 
-Including a file verbatim
+   .. include:: ../shared/picking_rules.rst
+      :start-line: 6
+      :end-line: 8
+
+   .. include:: ../shared/picking_rules.rst
+      :start-line: -1
+
+A file that a rule writes
 -------------------------
 
-``:literal:`` shows the fragment's own markup rather than interpreting it,
-and ``:code:`` does the same with a language for highlighting:
+It is included like any other, from the place where it would be if it were in
+the workspace:
 
-.. include:: ../shared/parameters.rst
-   :code: rst
-   :start-after: BEGIN PARAMETERS
-   :end-before: .. END PARAMETERS
+.. rst-example::
 
-A marker is cut out at its very characters and the rest of its line is kept,
-hence the ``..`` in the end marker above.
+   .. include:: generated/generated_note.rst
 
-``:number-lines:`` numbers the lines of either, from the number given if any.
-It counts the lines shown, so an excerpt names the number of its first line:
+The text as it is
+-----------------
 
-.. include:: ../shared/parameters.rst
-   :literal:
-   :number-lines: 8
-   :start-line: 7
-   :end-line: 16
+``:literal:`` shows the text of the file without reading its markup. ``:code:``
+adds the colours of a language. ``:number-lines:`` numbers the lines, from the
+number you give:
+
+.. rst-example::
+
+   .. include:: ../shared/picking_rules.rst
+      :code: rst
+      :start-line: 4
+      :end-line: 11
+      :number-lines: 5
+
+Other options for this are ``:tab-width:``, ``:class:`` and ``:name:``.
+
+Differences from Sphinx
+-----------------------
+
+- Options that select nothing are reported, and so are ``:code:`` and
+  ``:literal:`` together.
+- ``:number-lines:`` starts at 1 or higher.
+- ``:parser:`` is not supported, and ``:encoding:`` only takes UTF-8.
+- Files may include each other 16 levels deep. All files that a page includes
+  may have 16 MiB together.
+
+See also
+--------
+
+- :doc:`rst_prolog/index`, for text that all pages need.
+- :doc:`../text/substitutions`, for a few words.

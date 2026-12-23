@@ -17,8 +17,8 @@ set -euo pipefail
 BAZEL=${BAZEL:-bazel}
 
 BUILD_FILE=docs/features/structure/jinja/BUILD.bazel
-DOC=docs/features/structure/jinja/loops.rst
-PAGE=bazel-bin/docs/site_site_out/docs/features/structure/jinja/loops.html
+DOC=docs/features/structure/jinja/index.rst
+PAGE=bazel-bin/docs/site_site_out/docs/features/structure/jinja/index.html
 
 restore() {
     for f in "$BUILD_FILE" "$DOC"; do
@@ -44,7 +44,7 @@ else
     exit 1
 fi
 
-if ! grep -q "release 0.1" "$PAGE"; then
+if ! grep -q "harvest of 2031" "$PAGE"; then
     echo "ERROR: the shared header was not rendered into $PAGE."
     exit 1
 fi
@@ -53,7 +53,7 @@ echo "SUCCESS: the shared header reached the page."
 echo "=== Testing an undeclared template ==="
 cp "$BUILD_FILE" "$BUILD_FILE.bak"
 cp "$DOC" "$DOC.bak"
-sed -i.tmp '\|parse_data = \["_templates/page_header.rst"\],|d' "$BUILD_FILE"
+sed -i.tmp '\|parse_data = \["_templates/box.rst"\],|d' "$BUILD_FILE"
 if grep -q "parse_data = " "$BUILD_FILE"; then
     echo "ERROR: failed to remove parse_data from $BUILD_FILE; the test would not prove anything."
     exit 1
@@ -77,7 +77,7 @@ if ! $BAZEL build //docs:site > /dev/null 2>&1; then
     echo "ERROR: Build failed; without the opt-in the markup is ordinary text and must still build."
     exit 1
 fi
-if ! grep -q "{% for name, purpose in" "$PAGE"; then
+if ! grep -q "{% for month, fruit in" "$PAGE"; then
     echo "ERROR: without 'jinja = True' the markup should have rendered as the text it is."
     exit 1
 fi

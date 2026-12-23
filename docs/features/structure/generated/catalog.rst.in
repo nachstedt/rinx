@@ -3,8 +3,8 @@
 Fruit catalog
 =============
 
-This catalog lists @COUNT@ fruits. Its number was filled in by the genrule that
-wrote this page, which belongs to :doc:`index`.
+This catalog lists @COUNT@ fruits. The rule that wrote this page
+filled in the number. It belongs to :doc:`index`.
 
 .. image:: fruit.svg
    :alt: A fruit
