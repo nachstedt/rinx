@@ -810,6 +810,47 @@ details.admonition[open] summary {
   margin-bottom: 1rem;
 }
 
+/* ── Examples (`.. rst-example::`) ─────────────────────────────────── */
+
+/* One frame around both halves: the source above, what it renders to below.
+   The class names are sphinx-immaterial's. */
+.document .results {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.document .results > div[class^="highlight-"],
+.document .results > div[class^="highlight-"] > .highlight.hl-code {
+  margin-bottom: 0;
+}
+
+.document .results > div[class^="highlight-"] > .highlight.hl-code {
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  box-shadow: none;
+}
+
+/* Below a caption the code no longer reaches the frame's upper corners. */
+.document .results > div[class^="highlight-"] > .code-block-caption + .highlight.hl-code {
+  border-radius: 0;
+}
+
+.document .results > .results-prefix {
+  padding: 0.75rem 1.25rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* A flow root, so a floated figure in the result stays inside the frame. */
+.document .results > .result {
+  display: flow-root;
+  padding: 1rem 1.25rem;
+}
+
+.document .results > .result > :first-child { margin-top: 0; }
+.document .results > .result > :last-child { margin-bottom: 0; }
+
 /* ── Dropdowns (sphinx-design's `.. dropdown::`) ────────────────────── */
 
 /* The class names below are sphinx-design's, so a page written for that

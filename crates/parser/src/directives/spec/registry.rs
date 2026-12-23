@@ -18,7 +18,7 @@ use crate::directives::{
     admonitions, button_link, code_block, contents, data_table, default_role, doctest, dropdown,
     entity_bar, entity_flow, entity_pie, entity_sequence, entity_table, entity_update, glossary,
     grid, if_builder, image, include, index_directive, math, needimport, needservice, role,
-    sectnum, substitution, table, toctree, uml,
+    rst_example, sectnum, substitution, table, toctree, uml,
 };
 use rinx_ast::{Domain, Node};
 
@@ -151,6 +151,9 @@ const DIRECTIVES: &[RegisteredDirective] = &[
     entry(&doctest::TEST_SETUP_SPEC, doctest::interpret_doctest),
     // sphinx-design's `.. dropdown::`.
     entry(&dropdown::SPEC, dropdown::interpret_dropdown),
+    // sphinx-immaterial's `.. rst-example::`, sphinx-toolbox's
+    // `.. rest-example::`.
+    entry(&rst_example::SPEC, rst_example::interpret_rst_example),
     // sphinx-design's `.. grid::`.
     entry(&grid::GRID_SPEC, grid::interpret_grid),
     // sphinx-design's `.. grid-item::`.

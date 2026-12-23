@@ -140,6 +140,7 @@ fn test_e2e_anonymous_targets_pair_with_their_references_in_every_container() {
             format!(".. figure:: a.png\n\n   Caption.\n\n{}", indented(3)),
         ),
         ("dropdown", directive(".. dropdown:: Title")),
+        ("rst-example", directive(".. rst-example:: Title")),
         (
             "grid item",
             format!(".. grid:: 1\n\n   .. grid-item::\n\n{}", indented(6)),

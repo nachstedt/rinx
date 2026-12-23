@@ -177,6 +177,10 @@ anchor = "compatibility-needs-other"
 extensions = ["sphinx_needs"]
 
 [[row]]
+anchor = "compatibility-rst-example"
+extensions = ["sphinx_immaterial.theme_result"]
+
+[[row]]
 anchor = "compatibility-sphinx-tabs"
 extensions = ["sphinx_tabs.tabs"]
 

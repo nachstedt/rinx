@@ -208,6 +208,14 @@ available. rinx has no ``extensions =`` setting.
 - **sphinxcontrib-plantuml:** ``.. uml::`` and ``.. plantuml::``, with
   ``diagrams = True`` on the library.
 - **sphinx-simplepdf:** ``.. if-builder::``.
+- **sphinx-immaterial:** ``.. rst-example::``, which shows reStructuredText as
+  its source and as what it renders to, also under sphinx-toolbox's name
+  ``.. rest-example::``:
+
+  .. rst-example::
+
+     .. tip:: Written once, shown twice.
+
 - Jinja-templated sources, which a Sphinx project gets from a ``source-read``
   hook, with ``jinja = True`` on the library.
 

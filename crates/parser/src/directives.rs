@@ -92,6 +92,7 @@ mod option_value;
 mod options;
 mod reader;
 mod role;
+mod rst_example;
 mod scope;
 mod sectnum;
 mod spec;

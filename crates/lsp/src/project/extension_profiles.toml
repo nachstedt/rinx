@@ -151,6 +151,13 @@ directives = ["bibliography", "footbibliography"]
 roles = ["cite", "cite:p", "cite:t", "footcite", "footcite:p", "footcite:t"]
 
 [[extension]]
+name = "sphinx_immaterial.theme_result"
+directives = ["myst-example"]
+
+[[extension]]
+name = "sphinx_toolbox.rest_example"
+
+[[extension]]
 name = "sphinxext.opengraph"
 
 [[extension]]

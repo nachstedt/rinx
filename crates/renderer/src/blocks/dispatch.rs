@@ -507,6 +507,9 @@ fn render_directive(
         Directive::Dropdown(dropdown) => {
             super::dropdown::render_dropdown(html, dropdown, ctx);
         }
+        Directive::RstExample(example) => {
+            super::rst_example::render_rst_example(html, example, number, ctx);
+        }
         Directive::ButtonLink(button) => {
             super::button_link::render_button_link(html, button, ctx);
         }

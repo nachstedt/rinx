@@ -750,6 +750,14 @@ always available, and its name cannot be used by an entity schema.
          stay sections.
        - An unknown builder name warns.
        - An empty selected body warns.
+   * - .. _compatibility-rst-example:
+
+       ``.. rst-example::`` (sphinx-immaterial), also as
+       ``.. rest-example::`` (sphinx-toolbox)
+     - ✅ ℹ️
+     - - Either name takes the options of both, except ``:tab-width:``.
+       - ``.. myst-example::`` is not supported.
+       - The other directives and roles of both extensions are not supported.
    * - .. _compatibility-simplepdf:
 
        ``.. ifinclude::``, ``.. pdfinclude::`` (sphinx-simplepdf)
