@@ -2,15 +2,17 @@
 //! client serves the file system at, within its workspace folders, and
 //! embedded as a `data:` address when the client serves no folder holding
 //! one — an image beyond the opened folder, or one a Bazel build generated
-//! under its execution root.
+//! under its execution root. For a client serving no files, the images a
+//! document embeds itself are read here too.
 
-use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use rinx_renderer::{ImageLocator, image_data_uri, image_media_type};
+use rinx_ast::Document;
+use rinx_renderer::{EmbeddedAssets, ImageLocator, image_data_uri, image_media_type};
 
+use crate::project::BundledFiles;
 use crate::uri::file_uri;
 
 /// Where a client serves the file system: under the address
@@ -44,26 +46,23 @@ impl<'a> ResourceRoot<'a> {
     }
 }
 
-/// Locates a page's images where they lie on the disk: linked as the client
-/// serves them, else embedded from their bytes.
-pub(crate) struct SourceImages<'a> {
-    pub(crate) resources: ResourceRoot<'a>,
+/// The files of the images a project's pages show.
+#[derive(Clone, Copy)]
+pub(crate) struct ImageFiles<'a> {
     pub(crate) source_root: &'a Path,
-    /// Where each image the build generates lies, by its path from the
-    /// source root.
-    pub(crate) locations: Option<&'a BTreeMap<PathBuf, PathBuf>>,
-    /// Reads the bytes of an image the client does not serve.
-    pub(crate) read_image: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
-    /// Reads when an image the client serves was last modified.
-    pub(crate) image_modified: &'a dyn Fn(&Path) -> io::Result<SystemTime>,
+    /// The images the site bundles, and where each one the build generates
+    /// lies, when the build declares them.
+    pub(crate) bundled: Option<&'a BundledFiles>,
+    /// Reads the bytes of an image to embed.
+    pub(crate) read: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
 }
 
-impl SourceImages<'_> {
+impl ImageFiles<'_> {
     /// The file of the image at `resolved`, a path from the source root:
     /// where the build generated it, else under the source root.
     fn file_of(&self, resolved: &Path) -> PathBuf {
-        self.locations
-            .and_then(|locations| locations.get(resolved))
+        self.bundled
+            .and_then(|bundled| bundled.locations.get(resolved))
             .cloned()
             .unwrap_or_else(|| self.source_root.join(resolved))
     }
@@ -73,9 +72,35 @@ impl SourceImages<'_> {
     /// as.
     fn embedded(&self, file: &Path) -> Option<String> {
         image_media_type(file)?;
-        let bytes = (self.read_image)(file).ok()?;
+        let bytes = (self.read)(file).ok()?;
         image_data_uri(file, &bytes)
     }
+
+    /// The bytes of each image `document` shows with `:loading: embed`, as
+    /// the build's embed action inlines them: of those the site bundles, or
+    /// of any when no build declares them. One that cannot be embedded is
+    /// left out, so the page links it.
+    pub(crate) fn embedded_assets(&self, document: &Document) -> EmbeddedAssets {
+        let mut assets = EmbeddedAssets::new();
+        for path in rinx_analyzer::embedded_image_paths(document) {
+            let available = self
+                .bundled
+                .is_none_or(|bundled| bundled.images.contains(&path));
+            if available && let Some(data_uri) = self.embedded(&self.file_of(&path)) {
+                assets.insert(&path, data_uri);
+            }
+        }
+        assets
+    }
+}
+
+/// Locates a page's images where they lie on the disk: linked as the client
+/// serves them, else embedded from their bytes.
+pub(crate) struct SourceImages<'a> {
+    pub(crate) resources: ResourceRoot<'a>,
+    pub(crate) files: ImageFiles<'a>,
+    /// Reads when an image the client serves was last modified.
+    pub(crate) image_modified: &'a dyn Fn(&Path) -> io::Result<SystemTime>,
 }
 
 /// `href` with a query naming when its file was `modified`, so the client
@@ -94,16 +119,17 @@ fn versioned(href: String, modified: io::Result<SystemTime>) -> String {
 
 impl ImageLocator for SourceImages<'_> {
     fn image_href(&self, resolved: &Path) -> Option<String> {
-        let file = self.file_of(resolved);
+        let file = self.files.file_of(resolved);
         match self.resources.href(&file) {
             Some(href) => Some(versioned(href, (self.image_modified)(&file))),
-            None => self.embedded(&file),
+            None => self.files.embedded(&file),
         }
     }
 }
 
 #[cfg(test)]
 mod tests {
+    use std::collections::{BTreeMap, BTreeSet};
     use std::time::Duration;
 
     use super::*;
@@ -153,95 +179,145 @@ mod tests {
         Err(io::Error::new(io::ErrorKind::NotFound, "not found"))
     }
 
-    /// The images of a source root `/work/docs`, served within `folders`,
-    /// generated where `locations` say, the file `/work/docs/logo.png`
-    /// holding `PNG` and every other unreadable, no modification time known.
+    /// The image files of a source root `/work/docs`, bundled as `bundled`
+    /// says and read with `read`.
+    fn files_of<'a>(
+        bundled: Option<&'a BundledFiles>,
+        read: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
+    ) -> ImageFiles<'a> {
+        ImageFiles {
+            source_root: Path::new("/work/docs"),
+            bundled,
+            read,
+        }
+    }
+
+    /// The images of a source root `/work/docs`, served within `folders` and
+    /// read with `read`, no modification time known.
     fn images_of<'a>(
         folders: &'a [PathBuf],
-        locations: Option<&'a BTreeMap<PathBuf, PathBuf>>,
-        read_image: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
+        read: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
     ) -> SourceImages<'a> {
         SourceImages {
             resources: ResourceRoot::new("https://webview", folders),
-            source_root: Path::new("/work/docs"),
-            locations,
-            read_image,
+            files: files_of(None, read),
             image_modified: &no_modified,
         }
     }
 
     #[test]
-    fn test_source_images_find_an_image_under_the_source_root() {
+    fn test_image_files_find_an_image_under_the_source_root() {
         // Given
-        let folders = [];
         let read = one_image("/work/docs/logo.png", b"PNG");
-        let images = images_of(&folders, None, &read);
+        let files = files_of(None, &read);
 
         // When
-        let file = images.file_of(Path::new("img/logo.png"));
+        let file = files.file_of(Path::new("img/logo.png"));
 
         // Then
         assert_eq!(file, PathBuf::from("/work/docs/img/logo.png"));
     }
 
     #[test]
-    fn test_source_images_find_a_generated_image_where_the_build_wrote_it() {
+    fn test_image_files_find_a_generated_image_where_the_build_wrote_it() {
         // Given
-        let folders = [];
         let read = one_image("/work/docs/logo.png", b"PNG");
-        let locations = BTreeMap::from([(
-            PathBuf::from("img/chart.svg"),
-            PathBuf::from("/exec/bazel-out/k8/bin/img/chart.svg"),
-        )]);
-        let images = images_of(&folders, Some(&locations), &read);
+        let bundled = BundledFiles {
+            locations: BTreeMap::from([(
+                PathBuf::from("img/chart.svg"),
+                PathBuf::from("/exec/bazel-out/k8/bin/img/chart.svg"),
+            )]),
+            ..BundledFiles::default()
+        };
+        let files = files_of(Some(&bundled), &read);
 
         // When
-        let file = images.file_of(Path::new("img/chart.svg"));
+        let file = files.file_of(Path::new("img/chart.svg"));
 
         // Then
         assert_eq!(file, PathBuf::from("/exec/bazel-out/k8/bin/img/chart.svg"));
     }
 
     #[test]
-    fn test_source_images_embed_a_file_they_can_read() {
+    fn test_image_files_embed_a_file_they_can_read() {
         // Given
-        let folders = [];
         let read = one_image("/work/docs/logo.png", b"PNG");
-        let images = images_of(&folders, None, &read);
+        let files = files_of(None, &read);
 
         // When
-        let embedded = images.embedded(Path::new("/work/docs/logo.png"));
+        let embedded = files.embedded(Path::new("/work/docs/logo.png"));
 
         // Then — `PNG` is `UE5H` in base64
         assert_eq!(embedded.as_deref(), Some("data:image/png;base64,UE5H"));
     }
 
     #[test]
-    fn test_source_images_embed_no_file_they_cannot_read() {
+    fn test_image_files_embed_no_file_they_cannot_read() {
         // Given
-        let folders = [];
         let read = one_image("/work/docs/logo.png", b"PNG");
-        let images = images_of(&folders, None, &read);
+        let files = files_of(None, &read);
 
         // When
-        let embedded = images.embedded(Path::new("/work/docs/other.png"));
+        let embedded = files.embedded(Path::new("/work/docs/other.png"));
 
         // Then
         assert_eq!(embedded, None);
     }
 
     #[test]
-    fn test_source_images_embed_no_file_of_an_unknown_type() {
+    fn test_image_files_embed_no_file_of_an_unknown_type() {
         // Given — readable, but no browser is told what it is
-        let folders = [];
         let read = one_image("/work/docs/logo.tiff", b"TIFF");
-        let images = images_of(&folders, None, &read);
+        let files = files_of(None, &read);
 
         // When
-        let embedded = images.embedded(Path::new("/work/docs/logo.tiff"));
+        let embedded = files.embedded(Path::new("/work/docs/logo.tiff"));
 
         // Then
         assert_eq!(embedded, None);
+    }
+
+    /// A document at the source root embedding `logo.png` and `gone.png`, and
+    /// linking `linked.png`.
+    fn embedding_document() -> Document {
+        let text = ".. image:: logo.png\n   :loading: embed\n\n\
+                    .. image:: gone.png\n   :loading: embed\n\n\
+                    .. image:: linked.png\n";
+        rinx_parser::parse("index.rst", text, &rinx_parser::ParseCtx::default()).document
+    }
+
+    #[test]
+    fn test_image_files_embed_the_readable_images_a_document_embeds() {
+        // Given — no build declares which images there are
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let files = files_of(None, &read);
+
+        // When
+        let assets = files.embedded_assets(&embedding_document());
+
+        // Then
+        assert_eq!(assets.len(), 1);
+        assert_eq!(
+            assets.get(Path::new("logo.png")),
+            Some("data:image/png;base64,UE5H")
+        );
+    }
+
+    #[test]
+    fn test_image_files_embed_only_the_images_the_site_bundles() {
+        // Given — `logo.png` lies on the disk, but no library declares it
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let bundled = BundledFiles {
+            images: BTreeSet::from([PathBuf::from("gone.png")]),
+            ..BundledFiles::default()
+        };
+        let files = files_of(Some(&bundled), &read);
+
+        // When
+        let assets = files.embedded_assets(&embedding_document());
+
+        // Then
+        assert!(assets.is_empty(), "{assets:?}");
     }
 
     #[test]
@@ -249,7 +325,7 @@ mod tests {
         // Given
         let folders = [PathBuf::from("/work/docs/guide")];
         let read = one_image("/work/docs/logo.png", b"PNG");
-        let images = images_of(&folders, None, &read);
+        let images = images_of(&folders, &read);
 
         // When
         let href = images.image_href(Path::new("logo.png"));
@@ -263,7 +339,7 @@ mod tests {
         // Given
         let folders = [PathBuf::from("/work")];
         let read = one_image("/work/docs/logo.png", b"PNG");
-        let images = images_of(&folders, None, &read);
+        let images = images_of(&folders, &read);
 
         // When
         let href = images.image_href(Path::new("img/logo.png"));
@@ -283,7 +359,7 @@ mod tests {
         let modified = |_: &Path| Ok(SystemTime::UNIX_EPOCH + Duration::from_millis(1500));
         let images = SourceImages {
             image_modified: &modified,
-            ..images_of(&folders, None, &read)
+            ..images_of(&folders, &read)
         };
 
         // When

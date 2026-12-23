@@ -2,7 +2,7 @@
 //! open document's latest parse and its project's current index.
 
 use super::bazel_manifest_tests::{
-    answer, bazel_workspace, library, manifest_requests, scanned_with,
+    answer, bazel_workspace, library, manifest, manifest_requests, scanned_with,
 };
 use super::bazel_manifests::ManifestSource;
 use super::test_support::*;
@@ -322,6 +322,42 @@ fn test_preview_draws_a_bazel_site_with_its_own_template() {
     assert_eq!(
         page_of(&response),
         format!("<h1>Home</h1>|https://webview{stylesheet_path}")
+    );
+}
+
+#[test]
+fn test_preview_embeds_a_bazel_sites_image_without_a_resource_root() {
+    // Given — an image the document's library declares
+    let text = "Home\n====\n\n.. image:: logo.svg\n   :loading: embed\n";
+    let manifest = manifest(
+        "//:site",
+        vec![library(
+            "//:docs",
+            &["index.rst"],
+            &serde_json::json!({"images": ["logo.svg"]}),
+        )],
+    );
+    let workspace = bazel_workspace(
+        "preview_bazel_embed",
+        &[
+            ("index.rst", text),
+            ("logo.svg", "<svg/>"),
+            ("site.lsp_manifest.json", &manifest),
+        ],
+    );
+    let (mut state, messages) = scanned_with(&workspace, ManifestSource::AskClient);
+    let request = &manifest_requests(&messages)[0];
+    state.on_response(&answer(&workspace, request, &["site.lsp_manifest.json"]));
+    handle_notification(&mut state, workspace.open("index.rst", text));
+
+    // When
+    let response = handle_request(&mut state, preview(workspace.uri("index.rst")));
+
+    // Then — the file's bytes, as the build's embed action inlines them
+    let page = page_of(&response);
+    assert!(
+        page.contains("src=\"data:image/svg+xml;base64,PHN2Zy8+\""),
+        "{page}"
     );
 }
 

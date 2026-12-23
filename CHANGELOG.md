@@ -127,6 +127,9 @@ incompatible ways.
   drawing it missing.
 - The editor preview shows an image edited on the disk at once, rather than
   the copy the webview cached until the page was loaded again.
+- A `rinx/preview` request without a `resourceRoot`, as a client other than
+  VS Code may send, embeds a `:loading: embed` image's bytes in the page, as the
+  build does, instead of drawing it blank or linking it.
 - The language server no longer reports `image.embed-unavailable` for a
   `:loading: embed` image whose file exists in a project without a Bazel
   manifest, such as a Sphinx project; a missing file is still reported.

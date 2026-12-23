@@ -753,7 +753,7 @@ fn with_stylesheet_named(page: &str) -> String {
 #[test]
 fn test_the_preview_draws_the_page_the_build_writes() {
     // Given a folder of two documents, the root's toctree naming the other,
-    // which links back by label
+    // which links back by label and embeds an image
     let project =
         std::env::temp_dir().join(format!("rinx_lsp_parity_preview_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&project);
@@ -765,9 +765,11 @@ fn test_the_preview_draws_the_page_the_build_writes() {
     .expect("index.rst");
     std::fs::write(
         project.join("guide.rst"),
-        "Guide\n=====\n\nBack to :ref:`home`.\n\nSection\n-------\n",
+        "Guide\n=====\n\nBack to :ref:`home`.\n\nSection\n-------\n\n\
+         .. image:: logo.svg\n   :loading: embed\n",
     )
     .expect("guide.rst");
+    std::fs::write(project.join("logo.svg"), "<svg/>").expect("logo.svg");
     std::fs::write(project.join("rinx.toml"), "").expect("rinx.toml");
     let template = repository_root().join("templates/default.html");
     let template = template.to_str().expect("a UTF-8 path");
@@ -800,6 +802,16 @@ fn test_the_preview_draws_the_page_the_build_writes() {
     rinx(
         &project,
         &[
+            "embed_assets",
+            "--input",
+            "guide.ast",
+            "--output",
+            "guide.embeds.json",
+        ],
+    );
+    rinx(
+        &project,
+        &[
             "render",
             "--input",
             "guide.ast",
@@ -811,12 +823,20 @@ fn test_the_preview_draws_the_page_the_build_writes() {
             "guide.html",
             "--config",
             "rinx.toml",
+            "--embeds",
+            "guide.embeds.json",
             "--template",
             template,
         ],
     );
     let built = std::fs::read_to_string(project.join("guide.html")).expect("the built page");
-    for generated in ["index.ast", "guide.ast", "project.index", "guide.html"] {
+    for generated in [
+        "index.ast",
+        "guide.ast",
+        "project.index",
+        "guide.embeds.json",
+        "guide.html",
+    ] {
         std::fs::remove_file(project.join(generated)).expect("a generated file");
     }
     let previewed = previewed_page(&project, "guide.rst");
@@ -826,6 +846,10 @@ fn test_the_preview_draws_the_page_the_build_writes() {
     assert!(
         built.contains("<span class=\"section-number\">1.1. </span>Section"),
         "the section numbers are drawn: {built}"
+    );
+    assert!(
+        built.contains("src=\"data:image/svg+xml;base64,"),
+        "the image is embedded: {built}"
     );
     assert_eq!(
         with_stylesheet_named(&previewed),

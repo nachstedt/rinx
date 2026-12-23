@@ -17,9 +17,8 @@ use rinx_renderer::config::SiteConfig;
 use rinx_renderer::{DiagramPictures, EmbeddedAssets, ImageLocator, PageAssets};
 use serde::{Deserialize, Serialize};
 
-use super::resources::{ResourceRoot, SourceImages};
+use super::resources::{ImageFiles, ResourceRoot, SourceImages};
 use crate::project::{BundledFiles, DEFAULT_ROOT_DOC, PageFile, Presentation};
-use crate::render::embeddable_images;
 
 /// The request rendering a document's page.
 pub const PREVIEW_METHOD: &str = "rinx/preview";
@@ -32,7 +31,8 @@ pub struct PreviewParams {
     pub text_document: TextDocumentIdentifier,
     /// The address the client serves the file system's root under, such as
     /// a VS Code webview's `asWebviewUri(file:///)`; a file's address is this
-    /// followed by its path. Without one, the stylesheet is embedded.
+    /// followed by its path. Without one, the stylesheet is embedded, as is
+    /// each `:loading: embed` image.
     #[serde(default)]
     pub resource_root: Option<String>,
     /// Whether each block names the 0-based line it was written on, as
@@ -67,7 +67,8 @@ pub struct PreviewSettings<'a> {
     pub source_root: &'a Path,
     /// Where the client serves files, when it does.
     pub resources: Option<ResourceRoot<'a>>,
-    /// Reads the bytes of an image the client does not serve, to embed it.
+    /// Reads the bytes of an image to embed: one the client does not serve,
+    /// or, when it serves none, one the document embeds.
     pub read_image: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
     /// Reads when an image the client serves was last modified, to version
     /// its address.
@@ -149,19 +150,21 @@ pub fn render_preview(
         path,
         error: error.to_string(),
     })?;
+    let files = ImageFiles {
+        source_root: settings.source_root,
+        bundled: settings.bundled,
+        read: settings.read_image,
+    };
     // Served, an image is linked where it lies, `:loading: embed` included,
-    // or embedded from its own bytes when the client serves no folder of it:
-    // the table `embeddable_images` fills for the findings would draw an
-    // embedded one blank.
-    let embeddable = match settings.resources {
+    // or embedded from its own bytes when the client serves no folder of it.
+    // Otherwise only the images the build embeds are.
+    let embedded = match settings.resources {
         Some(_) => EmbeddedAssets::new(),
-        None => embeddable_images(settings.bundled),
+        None => files.embedded_assets(document),
     };
     let images = settings.resources.map(|resources| SourceImages {
         resources,
-        source_root: settings.source_root,
-        locations: settings.bundled.map(|bundled| &bundled.locations),
-        read_image: settings.read_image,
+        files,
         image_modified: settings.image_modified,
     });
     let output = rinx_renderer::render_with_page_assets(
@@ -170,7 +173,7 @@ pub fn render_preview(
         &document.path,
         settings.config,
         PageAssets {
-            embedded: &embeddable,
+            embedded: &embedded,
             images: images.as_ref().map(|images| images as &dyn ImageLocator),
             // A webview given a resource root draws each diagram itself; a
             // page without one is the build's own.
@@ -203,7 +206,7 @@ pub fn render_preview(
 
 /// The page of `document` as the only document of a project with the
 /// build's defaults — for a document in no project. Its file lies outside
-/// every workspace folder, so no client serves its images.
+/// every workspace folder, so no client serves its images, and none is read.
 ///
 /// # Errors
 ///
@@ -279,6 +282,8 @@ fn stylesheet_href(
 
 #[cfg(test)]
 mod tests {
+    use std::collections::BTreeSet;
+
     use super::*;
 
     const DOCUMENT: &str = "Guide\n=====\n\nSee :doc:`setup`.\n";
@@ -387,6 +392,31 @@ mod tests {
             bundled,
             source_root: Path::new("/work"),
             resources: Some(ResourceRoot::new("https://webview/", folders)),
+            read_image: &image_disk(images),
+            image_modified: &no_modification_time,
+            source_lines: None,
+        };
+        render_preview(&document, &index, &settings, &disk(&[])).unwrap()
+    }
+
+    /// The page of `index.rst` holding `text`, in a project whose source
+    /// root is `/work` and which bundles `bundled`, for a client serving no
+    /// files, reading the images `images`.
+    fn unserved_preview(
+        text: &str,
+        bundled: Option<&BundledFiles>,
+        images: &[(&str, &[u8])],
+    ) -> String {
+        let document =
+            rinx_parser::parse("index.rst", text, &rinx_parser::ParseCtx::default()).document;
+        let index = index_of(&[("index.rst", text)]);
+        let settings = PreviewSettings {
+            config: &SiteConfig::default(),
+            schema: &EntitySchema::empty(),
+            presentation: &Presentation::default(),
+            bundled,
+            source_root: Path::new("/work"),
+            resources: None,
             read_image: &image_disk(images),
             image_modified: &no_modification_time,
             source_lines: None,
@@ -714,6 +744,87 @@ mod tests {
 
         // Then
         assert!(page.contains("src=\"../_images/guide/logo.png\""), "{page}");
+    }
+
+    const EMBEDDING: &str = "Intro\n=====\n\n.. image:: logo.png\n   :loading: embed\n";
+
+    /// A site bundling the image `logo.png`, generated at `written` if at all.
+    fn bundling_logo(written: Option<&str>) -> BundledFiles {
+        BundledFiles {
+            images: BTreeSet::from([PathBuf::from("logo.png")]),
+            locations: written
+                .map(|file| (PathBuf::from("logo.png"), PathBuf::from(file)))
+                .into_iter()
+                .collect(),
+            ..BundledFiles::default()
+        }
+    }
+
+    #[test]
+    fn test_render_preview_embeds_a_bundled_images_bytes_without_a_resource_root() {
+        // Given — as the build's embed action inlines the file
+        let bundled = bundling_logo(None);
+
+        // When
+        let page = unserved_preview(EMBEDDING, Some(&bundled), &[("/work/logo.png", b"PNG")]);
+
+        // Then — `PNG` is `UE5H` in base64
+        assert!(
+            page.contains("src=\"data:image/png;base64,UE5H\""),
+            "{page}"
+        );
+    }
+
+    #[test]
+    fn test_render_preview_embeds_a_generated_images_bytes_without_a_resource_root() {
+        // Given — the image exists only under the execution root
+        let written = "/exec/bazel-out/k8-fastbuild/bin/logo.png";
+        let bundled = bundling_logo(Some(written));
+
+        // When
+        let page = unserved_preview(EMBEDDING, Some(&bundled), &[(written, b"PNG")]);
+
+        // Then
+        assert!(
+            page.contains("src=\"data:image/png;base64,UE5H\""),
+            "{page}"
+        );
+    }
+
+    #[test]
+    fn test_render_preview_embeds_an_image_on_disk_when_no_build_declares_any() {
+        // Given / When — a Sphinx project, whose images lie in its source tree
+        let page = unserved_preview(EMBEDDING, None, &[("/work/logo.png", b"PNG")]);
+
+        // Then
+        assert!(
+            page.contains("src=\"data:image/png;base64,UE5H\""),
+            "{page}"
+        );
+    }
+
+    #[test]
+    fn test_render_preview_links_a_bundled_image_it_cannot_read_without_a_resource_root() {
+        // Given — a generated image the build has not written yet
+        let bundled = bundling_logo(Some("/exec/bazel-out/k8-fastbuild/bin/logo.png"));
+
+        // When
+        let page = unserved_preview(EMBEDDING, Some(&bundled), &[]);
+
+        // Then — what the build links when it has no bytes to embed
+        assert!(page.contains("src=\"_images/logo.png\""), "{page}");
+    }
+
+    #[test]
+    fn test_render_preview_links_an_undeclared_image_without_a_resource_root() {
+        // Given — a file the build's embed action is not given
+        let bundled = BundledFiles::default();
+
+        // When
+        let page = unserved_preview(EMBEDDING, Some(&bundled), &[("/work/logo.png", b"PNG")]);
+
+        // Then
+        assert!(page.contains("src=\"_images/logo.png\""), "{page}");
     }
 
     #[test]

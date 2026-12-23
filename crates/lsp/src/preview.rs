@@ -22,7 +22,8 @@
 //! client serves no folder of is out of its reach, so it is embedded as a
 //! `data:` address instead; only an image the server cannot read links into
 //! `_images/`, drawn missing. Without a `resourceRoot` the page is the
-//! build's own.
+//! build's own: an image links into `_images/`, and a `:loading: embed` one is
+//! embedded from its bytes, as the build's embed action does (ADR-007).
 //!
 //! `page` renders the page; `resources` says where it finds each file.
 
