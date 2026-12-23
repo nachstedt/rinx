@@ -114,12 +114,12 @@ older `main/` back.
 
 ### 3. Previews are built unprivileged and published privileged
 
-This is GitHub's recommended split for pull requests from forks. `ci.yml`
-already builds both sites on a pull request, with a read-only token. It now
-also uploads them, with the pull request's number, as an artifact. A separate
-workflow triggered by `workflow_run` downloads that artifact and publishes it.
-It holds write permissions, but it never checks out or runs the pull request's
-code; it only copies static files.
+This is GitHub's recommended split for pull requests from forks. `ci.yml`,
+which `pull-request.yml` calls, already builds both sites on a pull request,
+with a read-only token. It now also uploads them, with the pull request's
+number, as an artifact. A separate workflow triggered by `workflow_run`
+downloads that artifact and publishes it. It holds write permissions, but it
+never checks out or runs the pull request's code; it only copies static files.
 
 The cleanup is a daily sweep, not a reaction to a pull request closing. It
 first used `pull_request_target`, which GitHub's default Actions policy has
@@ -129,8 +129,8 @@ code and takes nothing from any pull request, only the list of open ones, from
 which it removes every other `pr/<N>/`. A preview therefore outlives its pull
 request by up to a day, and a cleanup that failed is caught up on the next run.
 
-On a pull request from a fork, CI runs the fork's own `ci.yml`, so the
-artifact is entirely the fork's to choose. The files are acceptable: they are
+On a pull request from a fork, CI runs the fork's own workflow files, so
+the artifact is entirely the fork's to choose. The files are acceptable: they are
 what a preview is. The pull-request number is not, since it decides which
 directory is written. The publisher therefore publishes only when that pull
 request is open and its head is exactly the commit CI built. A fork cannot

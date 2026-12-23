@@ -1,15 +1,15 @@
 # Every check a pull request must pass. The jobs are independent and start
-# together; `ci-ok` folds their results into the one check the "main
-# gatekeeper" ruleset requires, so adding a job never needs a ruleset edit.
+# together; `ci-ok` folds their results into one. pull-request.yml calls this
+# workflow for a pull request and reports the one check the "main gatekeeper"
+# ruleset requires, so adding a job never needs a ruleset edit.
 name: CI
 
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-  # release.yaml runs the full CI again on the tagged commit before releasing,
-  # and nightly.yml runs it on main every night, both with macOS.
+  # pull-request.yml runs it for a pull request, release.yaml again on the
+  # tagged commit before releasing, and nightly.yml on main every night, the
+  # latter two with macOS.
   workflow_call:
     inputs:
       # GitHub's macOS arm64 runners are too scarce to gate every push: their
@@ -25,9 +25,9 @@ permissions:
   contents: read
 
 # A newer push to a pull request supersedes its running checks; runs on main
-# and on a release tag always finish. Called by nightly.yml or release.yaml,
-# `github.workflow` is the caller's name, so the nightly run on main never
-# queues behind, or displaces, a push's.
+# and on a release tag always finish. In a called run `github.workflow` is the
+# caller's name, so the nightly run on main never queues behind, or displaces,
+# a push's. pull-request.yml keeps two runs for one commit from meeting here.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -869,9 +869,9 @@ jobs:
     - name: Run the Helix test
       run: editors/run-tests.sh helix
 
-  # The one check the ruleset requires. `always()` makes it report even when a
-  # job it needs failed or was skipped, which would otherwise leave it pending
-  # and the pull request blocked without a reason.
+  # Folds every job into one result. `always()` makes it report even when a job
+  # it needs failed or was skipped, and so fail a calling workflow for a job
+  # that was skipped too.
   ci-ok:
     name: CI result
     if: always()

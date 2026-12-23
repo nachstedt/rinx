@@ -16,7 +16,7 @@ name: Pages preview
 
 on:
   workflow_run:
-    workflows: [ CI ]
+    workflows: [ Pull request ]
     types: [ completed ]
 
 permissions: {}

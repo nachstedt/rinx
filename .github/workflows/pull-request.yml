@@ -1,0 +1,97 @@
+# Runs the full CI (ci.yml) on a pull request, once per commit, and reports the
+# one check the "main gatekeeper" ruleset requires, `CI result`.
+#
+# GitHub often starts two runs for one commit of a stacked pull request: on
+# opening it, and on a push that also moves the branch below. A cancelled run
+# reports its required check as failed, and GitHub counts the check of the
+# newest run, which may be the cancelled one. So runs for one commit never
+# cancel each other. The second waits for the first, and tests nothing again
+# when that one passed.
+name: Pull request
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+permissions: {}
+
+# Runs for one commit queue up. A run for another commit is in another group;
+# ci.yml's own group, one per pull request, lets it cancel the checks of the
+# commit it supersedes.
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: false
+
+jobs:
+  # What is left to do for this commit:
+  #
+  #   passed      an earlier run tested the same merge commit, and passed
+  #   superseded  the pull request has a newer commit, whose checks this run
+  #               would cancel
+  #   test        anything else, an earlier run that failed or was cancelled
+  #               included
+  #
+  # The commit alone does not decide `passed`: when the base has moved, the
+  # same commit merges into something untested. The runs API names the merge
+  # commit only as the one a run took its reusable workflows from. Reopening a
+  # pull request always tests it again.
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      pull-requests: read
+    outputs:
+      verdict: ${{ steps.plan.outputs.verdict }}
+    steps:
+    - name: Look for an earlier run and a newer commit
+      id: plan
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ACTION: ${{ github.event.action }}
+        NUMBER: ${{ github.event.pull_request.number }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq .head.sha)
+        passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pull-request.yml/runs?event=pull_request&head_sha=$HEAD_SHA&per_page=100" \
+          | jq --arg merge "$GITHUB_SHA" --arg self "$GITHUB_RUN_ID" '
+              any(.workflow_runs[];
+                (.id | tostring) != $self and .conclusion == "success"
+                and any(.referenced_workflows[]?; .sha == $merge))')
+        if [ "$head" != "$HEAD_SHA" ]; then
+          verdict=superseded
+        elif [ "$passed" = true ] && [ "$ACTION" != reopened ]; then
+          verdict=passed
+        else
+          verdict=test
+        fi
+        echo "::notice::$ACTION, merge commit $GITHUB_SHA: $verdict"
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+
+  # Also runs when `plan` failed: testing once too often is the safe side.
+  checks:
+    name: Checks
+    needs: plan
+    if: ${{ !cancelled() && !contains(fromJSON('["passed", "superseded"]'), needs.plan.outputs.verdict) }}
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  # The ruleset requires this name. `always()`, because GitHub counts a skipped
+  # required check as passed: a run that was cancelled or superseded must fail
+  # here instead.
+  result:
+    name: CI result
+    if: always()
+    needs: [plan, checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - name: Require the checks to have passed, here or in an earlier run
+      env:
+        VERDICT: ${{ needs.plan.outputs.verdict }}
+        CHECKS: ${{ needs.checks.result }}
+      run: |
+        echo "plan: $VERDICT, checks: $CHECKS"
+        [ "$CHECKS" = success ] || [ "$VERDICT" = passed ]
