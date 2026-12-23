@@ -678,6 +678,25 @@ diagnostic_codes! {
     /// defines twice. Neither definition is reached by `:term:` until one is
     /// removed.
     GlossaryDuplicateTerm => "glossary.duplicate-term",
+    /// A `.. glossary::` term directly below the definition of the one before
+    /// it. Sphinx's "glossary term must be preceded by empty line". It is read
+    /// as a term all the same.
+    GlossaryNoBlankLine => "glossary.no-blank-line",
+    /// A `.. glossary::` term below another one and a blank line, where the
+    /// first has no definition. Sphinx's "glossary terms must not be separated
+    /// by empty lines". Both terms share the definition that follows, so a
+    /// term whose definition is missing gets the next one's.
+    GlossarySeparatedTerms => "glossary.separated-terms",
+    /// Indented text in a `.. glossary::` above its first term. Sphinx's
+    /// "glossary seems to be misformatted, check indentation", which drops the
+    /// text. Here it is shown, as a definition without a term.
+    GlossaryDefinitionWithoutTerm => "glossary.definition-without-term",
+    /// A directive, target or substitution definition between the entries of a
+    /// `.. glossary::`, which holds only terms and definitions. Sphinx drops
+    /// it, and the lines indented below it, without a word, as it does a
+    /// comment. It is dropped here too. Indent it to make it part of a
+    /// definition, or move it out of the glossary.
+    GlossaryDroppedMarkup => "glossary.dropped-markup",
     /// A domain object (a function, class, option, …) another document
     /// describes too, or its own document describes twice. Neither
     /// description is a target until all but one are marked `:no-index:`, as

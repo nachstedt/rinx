@@ -18,6 +18,9 @@ This page demonstrates the ``.. glossary::`` directive and the ``:term:`` role.
       The directory containing the ``conf.py`` (or ``rinx.toml``)
       file. Multiple terms can share the same definition.
 
+   .. A comment between the entries is not shown. Neither is a commented-out
+      entry.
+
    ``conf.py`` *file*
       A term may hold inline markup. It is named by its text alone, so
       :term:`conf.py file` links here.

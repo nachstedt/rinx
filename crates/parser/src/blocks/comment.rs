@@ -30,27 +30,27 @@ pub(super) fn try_parse_comment(
     i: usize,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
-    let line = lines[i].trim_end();
-    let trimmed = line.trim();
-
-    // RST explicit markup start: exactly ".." or ".. " (dot dot space).
-    // Three or more dots (e.g. "...") are NOT an explicit markup start.
-    if trimmed != ".." && !trimmed.starts_with(".. ") {
-        return None;
-    }
-    if opens_directive(line, ctx) {
-        return None;
-    }
-    if opens_target(trimmed) {
+    if !opens_comment(lines[i], ctx) {
         return None;
     }
 
     let body_lines = if is_empty_comment(lines, i) {
         0
     } else {
-        collect_directive_body(lines, i + 1, indent_width(line)).consumed
+        collect_directive_body(lines, i + 1, indent_width(lines[i])).consumed
     };
     Some((1 + body_lines, Node::Comment))
+}
+
+/// Whether `line` opens a comment: explicit markup that is no directive,
+/// target or substitution definition, well-formed or not.
+pub(crate) fn opens_comment(line: &str, ctx: &ParseCtx<'_>) -> bool {
+    let trimmed = line.trim();
+    // RST explicit markup start: exactly ".." or ".. " (dot dot space).
+    // Three or more dots (e.g. "...") are NOT an explicit markup start.
+    (trimmed == ".." || trimmed.starts_with(".. "))
+        && !opens_directive(line.trim_end(), ctx)
+        && !opens_target(trimmed)
 }
 
 /// Whether `lines[i]` is a comment without any text: a `..` alone on its line,
@@ -129,6 +129,18 @@ mod tests {
     use rinx_ast::Domain;
 
     // --- try_parse_comment unit tests ---
+
+    #[test]
+    fn test_opens_comment_leaves_other_markup_and_text_alone() {
+        // Given / When / Then
+        let ctx = ParseCtx::default();
+        for line in ["..", ".. ", ".. text", "  .. text", ".. noqa: a"] {
+            assert!(opens_comment(line, &ctx), "{line:?}");
+        }
+        for line in ["...", "..text", "text", ".. note::", ".. _a:", ".. |a| b"] {
+            assert!(!opens_comment(line, &ctx), "{line:?}");
+        }
+    }
 
     #[test]
     fn test_try_parse_comment_returns_none_for_plain_text() {
