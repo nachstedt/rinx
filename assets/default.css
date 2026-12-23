@@ -519,6 +519,12 @@ tbody.modindex-group:has(.modindex-toggle:not(:checked)) tr.modindex-submodule {
   border-color: transparent;
 }
 
+/* Code that is a link, such as a download or a function's name, has the colour
+   of a link. */
+.document a code:where(:not(.hl-code)) {
+  color: var(--primary);
+}
+
 .document pre {
   background: #0f172a;
   color: #f8fafc;
@@ -1436,6 +1442,13 @@ figcaption > p:first-child {
   color: var(--text);
 }
 
+/* `:figwidth: image`: the caption asks for no width of its own, so the figure
+   is as wide as the picture and the caption wraps below it. */
+figure[style*="fit-content"] > figcaption {
+  width: 0;
+  min-width: 100%;
+}
+
 /* Everything after a figure's caption. Set back to body colour and weight so
    a legend reads as prose rather than as a continuation of the caption. */
 figcaption .legend {
@@ -1505,6 +1518,11 @@ figure.align-center {
   border: 1px solid var(--border);
   text-align: center;
   transition: transform 0.3s ease;
+}
+
+.plantuml-diagram > :last-child,
+.plantuml-diagram > :last-child > :last-child {
+  margin-bottom: 0;
 }
 
 .plantuml-diagram:hover {
@@ -2248,6 +2266,11 @@ math {
     "Noto Sans Math", math;
   font-size: 1.05em;
 }
+
+/* The spacing browsers give rows, columns and fractions, which the reset above
+   takes away. The columns of `aligned` override it inline. */
+mtd { padding: 0.5ex 0.4em; }
+mfrac { padding-inline: 1px; }
 
 div.math .eqno {
   /* The number sits at the right margin, as in a printed paper. */
