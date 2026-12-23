@@ -1251,6 +1251,17 @@ substitution.undefined
 A ``|name|`` reference matching no substitution definition, in this document or
 case-insensitively.
 
+substitution.malformed
+~~~~~~~~~~~~~~~~~~~~~~
+
+A ``.. |name|`` line that is no well-formed substitution definition: no ``|``
+directly after the name and before a blank ends it (``.. |name``), no directive
+follows it (``.. |name| text``), or its ``replace`` holds no text or a second
+paragraph. docutils' "malformed substitution definition" and "Substitution
+definition empty or invalid". The source stays on the page or, when only a
+blank is out of place (``.. |name|replace:: text``) or a paragraph too many,
+the name is defined all the same.
+
 substitution.duplicate-definition
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

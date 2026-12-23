@@ -23,7 +23,7 @@ use super::mistyped::probably_meant;
 use super::reader::read_directive_block;
 use super::scope::{parse_scope_directive, resolve_scope_directive};
 use super::spec::registered_directive;
-use super::substitution::{parse_substitution_definition, split_substitution_marker};
+use super::substitution::try_parse_substitution_definition;
 use rinx_ast::{Directive, Node};
 
 /// Parses the directive whose marker is `lines[i]`, returning the lines it
@@ -66,6 +66,14 @@ fn read_directive(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Vec<Node>)> {
+    // Asked first, as in docutils: a definition's marker, `.. |name| inner::`,
+    // is no directive name at all.
+    if let Some((consumed, directive)) =
+        try_parse_substitution_definition(lines, i, diagnostics, ctx)
+    {
+        return Some((consumed, vec![Node::directive(directive)]));
+    }
+
     let line = lines[i].trim_end();
     let marker = read_directive_marker(line, ctx)?;
     let name = marker.name.to_string();
@@ -175,8 +183,8 @@ struct VocabularyDirective<'a, 'c> {
 }
 
 /// Parses a directive the table has no entry for: one whose meaning depends
-/// on more than its name — a substitution definition, an entity section the
-/// schema declares — or else an unknown one.
+/// on more than its name — an entity section the schema declares — or else an
+/// unknown one.
 ///
 /// Falls back to [`Directive::Unknown`] — reported as `directive.unknown` and
 /// drawn as a visible error block, and what the benchmark counts as an
@@ -192,16 +200,6 @@ fn parse_vocabulary_directive(
         body_lines,
         ctx: body_ctx,
     } = directive;
-    if let Some(node) = try_parse_substitution_definition(
-        name,
-        argument,
-        span,
-        body_lines,
-        state.diagnostics,
-        body_ctx,
-    ) {
-        return node;
-    }
     if let Some(node) = try_parse_entity_section(
         name,
         argument,
@@ -221,29 +219,6 @@ fn parse_vocabulary_directive(
         state.diagnostics,
     );
     Node::directive(directive)
-}
-
-/// Recognizes and parses a substitution definition's marker, `.. |name|
-/// inner::`, which is not a directive name at all.
-fn try_parse_substitution_definition(
-    name: &str,
-    argument: &str,
-    directive_span: Option<rinx_ast::Span>,
-    body_lines: &[&str],
-    diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
-) -> Option<Node> {
-    let (sub_name, inner) = split_substitution_marker(name)?;
-    let directive = parse_substitution_definition(
-        sub_name,
-        inner,
-        argument,
-        directive_span,
-        body_lines,
-        diagnostics,
-        ctx,
-    )?;
-    Some(Node::directive(directive))
 }
 
 /// Where in the source a directive marker sits, and the lines it may claim.

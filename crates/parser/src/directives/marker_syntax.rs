@@ -4,12 +4,12 @@
 //! Recorded once, where a marker is recognized, so a directive the build
 //! does not know folds and is coloured like any other.
 
+use crate::blocks::span_in_block;
 use crate::context::ParseCtx;
-use rinx_ast::{BlockKind, TokenKind, TokenModifier, TokenModifiers};
+use rinx_ast::{BlockKind, TokenKind, TokenModifiers};
 
 use super::body::DirectiveBody;
 use super::marker::DirectiveMarker;
-use super::substitution::split_substitution_marker;
 
 /// Records the directive whose marker is `line`, split into `marker`, at index
 /// `index` of the slice `ctx` positions, with `body` below it.
@@ -20,40 +20,27 @@ pub(in crate::directives) fn record_marker_syntax(
     body: &DirectiveBody<'_>,
     ctx: &ParseCtx<'_>,
 ) {
+    record_directive_block(line, index, body, ctx);
+    ctx.record_token(
+        TokenKind::Directive,
+        TokenModifiers::NONE,
+        span_in_block(line, marker.name_start..marker.end, ctx, index),
+    );
+}
+
+/// Records the lines a directive or substitution definition takes: `line`, at
+/// index `index` of the slice `ctx` positions, and `body` below it.
+pub(in crate::directives) fn record_directive_block(
+    line: &str,
+    index: usize,
+    body: &DirectiveBody<'_>,
+    ctx: &ParseCtx<'_>,
+) {
     let last = match body.lines.last() {
         Some(text) => (index + body.first_line_offset + body.lines.len(), *text),
         None => (index, line),
     };
     ctx.record_block(BlockKind::Directive, ctx.lines_span(index, last.0, last.1));
-    let name = marker.name;
-    let column = line[..marker.name_start].chars().count();
-    let end = line[..marker.end].chars().count();
-    let token = |kind, modifiers, start: usize, end: usize| {
-        let span = ctx
-            .position(index, start)
-            .zip(ctx.position(index, end))
-            .map(|(start, end)| start.to(end));
-        ctx.record_token(kind, modifiers, span);
-    };
-    let declared = TokenModifiers::NONE.with(TokenModifier::Declaration);
-    match substitution_split(name) {
-        Some(inner_offset) => {
-            // `|name|` is the substitution defined, the rest the directive
-            // defining it.
-            let bars = name[..inner_offset].trim_end().chars().count();
-            token(TokenKind::Substitution, declared, column, column + bars);
-            let inner = column + name[..inner_offset].chars().count();
-            token(TokenKind::Directive, TokenModifiers::NONE, inner, end);
-        }
-        None => token(TokenKind::Directive, TokenModifiers::NONE, column, end),
-    }
-}
-
-/// Where the directive's name starts within a substitution definition's
-/// `|name| directive`, or `None` when `name` is no such marker.
-fn substitution_split(name: &str) -> Option<usize> {
-    let (_, inner) = split_substitution_marker(name)?;
-    Some(name.len() - inner.len())
 }
 
 #[cfg(test)]
@@ -75,13 +62,6 @@ mod tests {
         let marker = read_directive_marker(lines[0], &ctx).unwrap();
         record_marker_syntax(lines[0], 0, &marker, &body, &ctx);
         recorder.into_source_map().syntax
-    }
-
-    #[test]
-    fn test_substitution_split_finds_the_inner_directive() {
-        // Given / When / Then
-        assert_eq!(substitution_split("|name| replace"), Some(7));
-        assert_eq!(substitution_split("note"), None);
     }
 
     #[test]
@@ -123,28 +103,23 @@ mod tests {
     }
 
     #[test]
-    fn test_record_marker_syntax_splits_a_substitution_definition() {
+    fn test_record_directive_block_records_no_token() {
         // Given
-        let lines = [".. |name| replace:: text"];
+        let lines = [".. |a| text", "   more"];
+        let base = ParseCtx::with_domain(Domain::Py);
+        let recorder = SyntaxRecorder::default();
+        let ctx = base.with_syntax_recorder(&recorder);
+        let body = super::super::body::collect_directive_body(&lines, 1, 0);
 
         // When
-        let table = recorded(&lines);
+        record_directive_block(lines[0], 0, &body, &ctx);
 
         // Then
+        let table = recorder.into_source_map().syntax;
         assert_eq!(
-            table.tokens,
-            vec![
-                SyntaxToken {
-                    kind: TokenKind::Substitution,
-                    modifiers: TokenModifiers::NONE.with(TokenModifier::Declaration),
-                    span: span(1, 4, 10),
-                },
-                SyntaxToken {
-                    kind: TokenKind::Directive,
-                    modifiers: TokenModifiers::NONE,
-                    span: span(1, 11, 20),
-                },
-            ]
+            table.blocks[0].lines,
+            Span::new(Position::new(1, 1), Position::new(2, 8))
         );
+        assert_eq!(table.tokens, []);
     }
 }

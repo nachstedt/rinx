@@ -12,6 +12,7 @@
 //! line whose name was evidently meant for a directive — `.. code block::`,
 //! see [`super::mistyped`] — which is reported as an unknown one.
 
+use crate::blocks::explicit_markup_text;
 use crate::context::ParseCtx;
 use crate::inline::is_simple_reference_name;
 
@@ -20,13 +21,12 @@ use super::entity_section::declares_section_anywhere;
 use super::mistyped::probably_meant;
 use super::scope::resolve_scope_directive;
 use super::spec::registered_directive;
-use super::substitution::closing_bar;
+use super::substitution::opens_substitution_definition;
 
 /// A directive marker, as the parts of its line.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::directives) struct DirectiveMarker<'t> {
-    /// The name as written, without its `::` — for a substitution definition
-    /// the whole `|name| directive`.
+    /// The name as written, without its `::`.
     pub(in crate::directives) name: &'t str,
     /// The byte offset of the line `name` starts at.
     pub(in crate::directives) name_start: usize,
@@ -34,9 +34,10 @@ pub(in crate::directives) struct DirectiveMarker<'t> {
     pub(in crate::directives) end: usize,
 }
 
-/// Whether `line` is the marker of a directive or a substitution definition.
+/// Whether `line` is the marker of a directive or opens a substitution
+/// definition, well-formed or not.
 pub(crate) fn opens_directive(line: &str, ctx: &ParseCtx<'_>) -> bool {
-    read_directive_marker(line, ctx).is_some()
+    opens_substitution_definition(line) || read_directive_marker(line, ctx).is_some()
 }
 
 /// The directive marker `line` is, or `None` when it is none.
@@ -45,38 +46,24 @@ pub(in crate::directives) fn read_directive_marker<'t>(
     ctx: &ParseCtx<'_>,
 ) -> Option<DirectiveMarker<'t>> {
     let marker = split_marker(line)?;
-    let is_marker = opens_substitution(marker.name)
-        || is_marker_by_its_shape(line, &marker)
+    let is_marker = is_marker_by_its_shape(line, &marker)
         || is_known_directive(marker.name, ctx)
         || (is_blank_or_end(&line[marker.end..]) && !probably_meant(marker.name, ctx).is_empty());
     is_marker.then_some(marker)
 }
 
 /// Splits `line`, `.. name::`, at the first `::` after its name, whatever the
-/// name is. A substitution's own name may hold a `::` as any other text.
+/// name is.
 fn split_marker(line: &str) -> Option<DirectiveMarker<'_>> {
-    let dots = line.len() - line.trim_start().len();
-    let after_dots = line[dots..].strip_prefix(".. ")?;
-    let written = after_dots.trim_start();
+    let written = explicit_markup_text(line)?;
     let name_start = line.len() - written.len();
-    let searched_from = written
-        .strip_prefix('|')
-        .and_then(closing_bar)
-        .map_or(0, |bar| bar + "||".len());
-    let colons = searched_from + written[searched_from..].find("::")?;
+    let colons = written.find("::")?;
     let name = written[..colons].trim_end();
     (!name.is_empty()).then_some(DirectiveMarker {
         name,
         name_start,
         end: name_start + colons + "::".len(),
     })
-}
-
-/// Whether `name` starts with a substitution's `|name`, which no blank follows
-/// the bar of.
-fn opens_substitution(name: &str) -> bool {
-    name.strip_prefix('|')
-        .is_some_and(|rest| !rest.starts_with(char::is_whitespace))
 }
 
 /// Whether `marker`, read from `line`, has the shape of docutils' directive
@@ -144,6 +131,7 @@ mod tests {
             ".. [1] see:: this",
             ".. ::",
             ".. | a::",
+            ".. |a| replace::",
             "...note::",
             "note::",
         ] {
@@ -162,26 +150,6 @@ mod tests {
     }
 
     #[test]
-    fn test_read_directive_marker_passes_over_colons_in_a_substitutions_name() {
-        // Given
-        let line = ".. |a::b| replace:: x";
-
-        // When
-        let marker = read_directive_marker(line, &ParseCtx::with_domain(Domain::Py));
-
-        // Then
-        assert_eq!(
-            marker,
-            Some(DirectiveMarker {
-                name: "|a::b| replace",
-                name_start: 3,
-                end: 19,
-            })
-        );
-        assert_eq!(name(".. |a::b| text"), None);
-    }
-
-    #[test]
     fn test_split_marker_splits_whatever_the_name_is() {
         // Given / When / Then
         assert_eq!(
@@ -193,15 +161,6 @@ mod tests {
             })
         );
         assert_eq!(split_marker(".. no colons"), None);
-    }
-
-    #[test]
-    fn test_opens_substitution_needs_text_right_after_the_bar() {
-        // Given / When / Then
-        assert!(opens_substitution("|a| replace"));
-        assert!(opens_substitution("|a"));
-        assert!(!opens_substitution("| a| replace"));
-        assert!(!opens_substitution("note"));
     }
 
     #[test]
@@ -254,6 +213,7 @@ mod tests {
 
         // When / Then
         assert!(opens_directive(".. note::", &ctx));
+        assert!(opens_directive(".. |a| text", &ctx));
         assert!(!opens_directive(".. note", &ctx));
     }
 }

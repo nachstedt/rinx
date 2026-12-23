@@ -231,7 +231,8 @@ macro_rules! child_walker {
                 | Directive::StdProgram { .. }
                 | Directive::SubstitutionDefinition(_)
                 | Directive::Unknown { .. }
-                | Directive::Malformed { .. } => {}
+                | Directive::Malformed { .. }
+                | Directive::MalformedSubstitutionDefinition { .. } => {}
             }
         }
     };

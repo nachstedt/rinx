@@ -25,6 +25,7 @@ use rinx_ast::{
 };
 
 use crate::diagnostics::Diagnostics;
+use crate::directives::normalized_substitution_name;
 
 use rinx_ast::for_each_inline_list_mut;
 
@@ -43,7 +44,8 @@ impl Definitions {
     /// when exactly one exists. Two definitions differing only in case are
     /// deliberately left unresolvable rather than guessing between them.
     fn resolve_name(&self, written: &str) -> Option<&str> {
-        if let Some((exact, _)) = self.exact.get_key_value(written) {
+        let written = normalized_substitution_name(written);
+        if let Some((exact, _)) = self.exact.get_key_value(&written) {
             return Some(exact.as_str());
         }
         match self.by_lowercase.get(&written.to_lowercase()) {

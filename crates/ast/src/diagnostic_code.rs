@@ -736,6 +736,15 @@ diagnostic_codes! {
     /// A `|name|` reference matching no substitution definition, in this
     /// document or case-insensitively.
     SubstitutionUndefined => "substitution.undefined",
+    /// A `.. |name|` line that is no well-formed substitution definition: no
+    /// `|` directly after the name and before a blank ends it (`.. |name`), no
+    /// directive follows it (`.. |name| text`), or its `replace` holds no
+    /// text or a second paragraph. docutils' "malformed substitution
+    /// definition" and "Substitution definition empty or invalid". The source
+    /// stays on the page or, when only a blank is out of place
+    /// (`.. |name|replace:: text`) or a paragraph too many, the name is
+    /// defined all the same.
+    SubstitutionMalformed => "substitution.malformed",
     /// The same substitution name defined more than once. The first
     /// definition wins; the rest are reported and ignored.
     SubstitutionDuplicateDefinition => "substitution.duplicate-definition",

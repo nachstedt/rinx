@@ -4,6 +4,9 @@ use crate::directives::opens_directive;
 use crate::indent::indent_width;
 use rinx_ast::{DiagnosticCode, Node, SuppressionCodes};
 
+use super::explicit_markup::explicit_markup_text;
+use super::target::opens_target;
+
 /// Tries to parse an RST comment starting at line `i`.
 ///
 /// A comment is any RST explicit markup block that is not a directive, target, or
@@ -38,8 +41,7 @@ pub(super) fn try_parse_comment(
     if opens_directive(line, ctx) {
         return None;
     }
-    // Targets start with ".. _".
-    if trimmed.starts_with(".. _") {
+    if opens_target(trimmed) {
         return None;
     }
 
@@ -67,7 +69,7 @@ const NOQA: &str = "noqa";
 /// author's prose comment cannot become one by accident.
 pub(super) fn parse_noqa_comment(line: &str) -> Option<NoqaComment> {
     let trimmed = line.trim();
-    let rest = trimmed.strip_prefix(".. ")?.trim_start();
+    let rest = explicit_markup_text(trimmed)?;
     let payload = match rest.strip_prefix(NOQA)? {
         // `.. noqa` on its own.
         "" => "",

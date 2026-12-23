@@ -8,16 +8,18 @@
 use std::ops::Range;
 
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, LinkDestination, Named, Node, Span, TargetName, TokenKind,
-    TokenModifier, TokenModifiers,
+    Diagnostic, DiagnosticCode, LinkDestination, Named, Node, TargetName, TokenKind, TokenModifier,
+    TokenModifiers,
 };
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::inline::{EscapedText, is_escaped_at, read_target_destination, unescape};
 
-/// The marker every named target opens with.
-const MARKER: &str = ".. _";
+use super::explicit_markup::{explicit_markup_text, span_in_block};
+
+/// What opens a target after the `.. ` of its explicit markup.
+const MARKER: char = '_';
 
 /// The marker the short form of an anonymous target opens with.
 const SHORT_ANONYMOUS_MARKER: &str = "__";
@@ -34,10 +36,7 @@ pub(super) fn try_parse_target(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
-    if ![MARKER, SHORT_ANONYMOUS_MARKER]
-        .iter()
-        .any(|marker| lines[i].starts_with(marker))
-    {
+    if !opens_target(lines[i]) && !lines[i].starts_with(SHORT_ANONYMOUS_MARKER) {
         return None;
     }
     let (consumed, text) = target_block(lines, i);
@@ -47,7 +46,7 @@ pub(super) fn try_parse_target(
     {
         return Some((consumed, Node::AnonymousTarget { destination }));
     }
-    if !text.starts_with(MARKER) {
+    if !opens_target(&text) {
         return None;
     }
 
@@ -61,7 +60,7 @@ pub(super) fn try_parse_target(
     };
     let name = unescape(&EscapedText::new(&text).as_str()[parts.name.clone()]);
 
-    let name_span = name_span(&text, parts.name, ctx, i);
+    let name_span = span_in_block(&text, parts.name, ctx, i);
     ctx.record_token(
         TokenKind::Reference,
         TokenModifiers::NONE.with(TokenModifier::Declaration),
@@ -77,6 +76,18 @@ pub(super) fn try_parse_target(
             block: None,
         },
     ))
+}
+
+/// Whether `line` opens a target by its `.. _`, well-formed or not.
+pub(super) fn opens_target(line: &str) -> bool {
+    marker_end(line).is_some()
+}
+
+/// Just past the `.. _` that `text` opens with, however many spaces it
+/// holds, or `None` when `text` opens otherwise.
+fn marker_end(text: &str) -> Option<usize> {
+    let rest = explicit_markup_text(text)?.strip_prefix(MARKER)?;
+    Some(text.len() - rest.len())
 }
 
 /// The lines of the target at `i` — its own and the indented ones below it,
@@ -103,8 +114,8 @@ fn anonymous_destination_start(text: &str) -> Option<usize> {
         return (rest.is_empty() || rest.starts_with([' ', '\n']))
             .then_some(SHORT_ANONYMOUS_MARKER.len());
     }
-    let from = MARKER.len() + text.strip_prefix(MARKER)?.starts_with('_').then_some(1)?;
-    name_colon_end(text, from)
+    let after_marker = text[marker_end(text)?..].strip_prefix(MARKER)?;
+    name_colon_end(text, text.len() - after_marker.len())
 }
 
 /// The destination `raw` writes, or `None` when it writes none.
@@ -136,8 +147,8 @@ struct NamedTargetParts {
 fn split_named_target(block: &str) -> Option<NamedTargetParts> {
     let escaped = EscapedText::new(block);
     let text = escaped.as_str();
-    let after_marker = text.get(MARKER.len()..)?;
-    let start = MARKER.len() + after_marker.find(|c: char| c == '\n' || !c.is_whitespace())?;
+    let marker_end = marker_end(text)?;
+    let start = marker_end + text[marker_end..].find(|c: char| c == '\n' || !c.is_whitespace())?;
     if text[start..].starts_with('\n') {
         None
     } else if text[start..].starts_with('`') {
@@ -216,20 +227,6 @@ fn is_blank_or_end(rest: &str) -> bool {
 pub fn target_destination_start(text: &str) -> Option<usize> {
     let parts = split_named_target(text)?;
     Some(text[..parts.destination].chars().count())
-}
-
-/// Exactly the characters `name` — a byte range of `text`, a target's lines
-/// from the `i`th on — takes.
-fn name_span(text: &str, name: Range<usize>, ctx: &ParseCtx<'_>, i: usize) -> Option<Span> {
-    let place = |offset: usize| {
-        let before = &text[..offset];
-        let line_start = before.rfind('\n').map_or(0, |end| end + 1);
-        ctx.position(
-            i + before.matches('\n').count(),
-            before[line_start..].chars().count(),
-        )
-    };
-    Some(place(name.start)?.to(place(name.end)?))
 }
 
 #[cfg(test)]

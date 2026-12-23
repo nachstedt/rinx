@@ -534,7 +534,9 @@ fn render_directive(
         // failure that must never be silent: it takes everything written
         // inside it off the page, so it is drawn as a visible error block
         // quoting its source.
-        directive @ (Directive::Unknown { .. } | Directive::Malformed { .. }) => {
+        directive @ (Directive::Unknown { .. }
+        | Directive::Malformed { .. }
+        | Directive::MalformedSubstitutionDefinition { .. }) => {
             render_directive_error(html, directive);
         }
         directive @ (Directive::PyCurrentModule { .. }

@@ -436,6 +436,16 @@ pub enum Directive {
     /// before their definition. See [`SubstitutionDefinition`] for why only
     /// three of docutils' five substitution-only directives are modelled.
     SubstitutionDefinition(SubstitutionDefinition),
+    /// A `.. |name` line that writes no substitution definition: its name is
+    /// not ended by a bar, or no directive follows it.
+    ///
+    /// Kept apart from [`Self::Malformed`], whose source is put together from
+    /// a directive's name and argument: this one has neither, so `source`
+    /// holds its lines as written. `message` is the parse-time diagnostic's.
+    MalformedSubstitutionDefinition {
+        source: String,
+        message: String,
+    },
 }
 
 #[cfg(test)]
