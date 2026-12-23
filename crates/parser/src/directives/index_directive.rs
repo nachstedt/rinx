@@ -23,7 +23,7 @@
 //! formatted string literal` use a literal `!` character as part of the
 //! indexed text itself.
 //!
-//! `single:`'s value/subentry split on `;` (`parse_single_value`) has the
+//! `single:`'s value/subentry split on `;` (`split_single_index_value`) has the
 //! same "don't split on a delimiter that's part of the literal indexed
 //! text" concern, one level down: `single: ; (semicolon)`
 //! (`Doc/library/os.rst`) indexes a literal semicolon, so splitting

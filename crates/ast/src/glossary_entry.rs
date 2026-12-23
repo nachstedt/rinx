@@ -53,6 +53,9 @@ pub struct GlossaryTerm {
     pub name: String,
     /// The term as shown, its index key (`term : key`) stripped.
     pub text: Vec<InlineNode>,
+    /// The index key (`term : key`): the heading of the general index the
+    /// term is filed under, instead of its first letter.
+    pub index_key: Option<String>,
     /// The term's line, which a `:term:` reference's definition is, as the
     /// parse's source map records it (`docs/decisions/045-definition-spans.md`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -68,6 +71,7 @@ impl GlossaryTerm {
         Self {
             text: vec![InlineNode::Text(name.clone())],
             name,
+            index_key: None,
             block: None,
         }
     }
@@ -110,6 +114,7 @@ mod tests {
                         InlineNode::Emphasis("É".to_string()),
                         InlineNode::Text(" \u{2013} B\u{2026}".to_string()),
                     ],
+                    index_key: None,
                     block: None,
                 },
                 GlossaryTerm::unplaced("a"),

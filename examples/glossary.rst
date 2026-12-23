@@ -25,6 +25,10 @@ This page demonstrates the ``.. glossary::`` directive and the ``:term:`` role.
       A term may hold inline markup. It is named by its text alone, so
       :term:`conf.py file` links here.
 
+   7-bit clean : S
+      Every term is listed in the general index. This one is found under
+      *S*, its index key, instead of among the symbols.
+
 Sorted Glossary
 ---------------
 

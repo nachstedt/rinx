@@ -67,6 +67,7 @@ fn index_name(
     index.genindex_entries.push(GenIndexEntry {
         primary: format!("{qualified_name} ({})", obj.object_type().as_str()),
         subentry: None,
+        index_key: None,
         main: false,
         doc_path: doc_path.to_string(),
         anchor,

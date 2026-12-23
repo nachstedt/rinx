@@ -215,24 +215,28 @@ fn find_entries(
 
 /// Parses the term `line`, the line `index` of the glossary's body.
 fn parse_term(line: &str, index: usize, ctx: &ParseCtx<'_>) -> GlossaryTerm {
-    let written = without_index_key(line);
+    let (written, index_key) = split_index_key(line);
     let map = SourceMap::single_line(written, index, 0);
     let (text, name) = parse_named_inline_text(written, ctx.default_domain, &map, ctx);
     GlossaryTerm {
         name,
         text,
+        index_key: index_key.map(str::to_string),
         block: ctx.record_block_lines(ctx.line_span(index, line.trim_end())),
     }
 }
 
-/// `line` up to the ` : ` its index key follows, as Sphinx splits it: before
-/// markup is read, so one inside a literal counts too. The key only says
-/// which letter of the general index a term is filed under, where this build
-/// lists no terms.
-fn without_index_key(line: &str) -> &str {
+/// Splits `line` at the first ` : ` into the term and its index key, as Sphinx
+/// does: before markup is read, so one inside a literal counts too. What a
+/// second ` : ` separates is dropped, as there.
+fn split_index_key(line: &str) -> (&str, Option<&str>) {
     let line = line.trim_end();
-    line.split_once(" : ")
-        .map_or(line, |(term, _)| term.trim_end())
+    let Some((term, rest)) = line.split_once(" : ") else {
+        return (line, None);
+    };
+    let rest = rest.trim_start();
+    let key = rest.split_once(" : ").map_or(rest, |(key, _)| key);
+    (term.trim_end(), Some(key.trim_end()))
 }
 
 directive_options! {
@@ -386,27 +390,29 @@ mod tests {
     }
 
     #[test]
-    fn test_without_index_key_ends_the_term_at_a_colon_between_blanks() {
+    fn test_split_index_key_splits_at_colons_between_blanks() {
         // Given / When / Then
-        for (line, term) in [
-            ("term", "term"),
-            ("term : t", "term"),
-            ("term  :  t : u", "term"),
-            ("term :", "term :"),
-            ("a: b", "a: b"),
-            ("std::x :y", "std::x :y"),
+        for (line, split) in [
+            ("term", ("term", None)),
+            ("term : t", ("term", Some("t"))),
+            ("term  :  t : u", ("term", Some("t"))),
+            ("term : t u:v  ", ("term", Some("t u:v"))),
+            ("term :", ("term :", None)),
+            ("a: b", ("a: b", None)),
+            ("std::x :y", ("std::x :y", None)),
         ] {
-            assert_eq!(without_index_key(line), term, "{line:?}");
+            assert_eq!(split_index_key(line), split, "{line:?}");
         }
     }
 
     #[test]
-    fn test_parse_term_keeps_the_markup_beside_the_name() {
+    fn test_parse_term_keeps_the_markup_and_the_index_key_beside_the_name() {
         // Given / When
         let term = parse_term("*big* a -- b : key", 0, &ParseCtx::default());
 
         // Then
         assert_eq!(term.name, "big a -- b");
+        assert_eq!(term.index_key.as_deref(), Some("key"));
         assert_eq!(
             term.text,
             [

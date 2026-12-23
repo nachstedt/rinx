@@ -4,8 +4,9 @@ Index Entries
 This page demonstrates the ``.. index::`` directive and the ``:index:`` role,
 which add entries to the site-wide general index (``genindex.html``, linked
 from the sidebar).
-Domain objects (see the Domains page) are automatically added to the same
-index — nothing extra is needed for those.
+Domain objects (see the Domains page) and glossary terms (see the Glossary
+page) are automatically added to the same index — nothing extra is needed for
+those.
 
 Single Entries
 ---------------

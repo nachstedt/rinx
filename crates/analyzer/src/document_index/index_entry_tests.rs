@@ -182,6 +182,7 @@ fn test_analyze_registers_a_genindex_entry_for_a_pep_role() {
         vec![GenIndexEntry {
             primary: "Python Enhancement Proposals".to_string(),
             subentry: Some("PEP 8#naming".to_string()),
+            index_key: None,
             main: false,
             doc_path: "guide.rst".to_string(),
             anchor: "index-3".to_string(),
@@ -325,6 +326,7 @@ fn test_analyze_registers_an_index_role_entries_at_its_anchor() {
         vec![GenIndexEntry {
             primary: "loop".to_string(),
             subentry: Some("statement".to_string()),
+            index_key: None,
             main: true,
             doc_path: "guide.rst".to_string(),
             anchor: "index-4".to_string(),
@@ -363,8 +365,12 @@ fn test_analyze_finds_an_index_role_in_a_glossary_definition() {
     let index = analyze(&doc);
 
     // Then
-    assert_eq!(index.genindex_entries.len(), 1);
-    assert_eq!(index.genindex_entries[0].anchor, "index-0");
+    let anchors: Vec<&str> = index
+        .genindex_entries
+        .iter()
+        .map(|entry| entry.anchor.as_str())
+        .collect();
+    assert_eq!(anchors, ["term-term", "index-0"]);
 }
 
 #[test]
@@ -381,4 +387,47 @@ fn test_analyze_registers_nothing_for_an_index_role_whose_entry_was_refused() {
     // Then
     assert!(index.genindex_entries.is_empty());
     assert!(index.genindex_redirects.is_empty());
+}
+
+#[test]
+fn test_analyze_lists_a_glossary_term_as_a_main_entry() {
+    // Given — a term with an index key, one Sphinx splits, and a nameless one
+    let doc = Document::new(
+        "guide.rst".to_string(),
+        vec![Node::directive(Directive::Glossary {
+            entries: vec![rinx_ast::GlossaryEntry {
+                terms: vec![
+                    rinx_ast::GlossaryTerm {
+                        index_key: Some("k".to_string()),
+                        ..rinx_ast::GlossaryTerm::unplaced("Big Term")
+                    },
+                    rinx_ast::GlossaryTerm::unplaced("loop; endless"),
+                    rinx_ast::GlossaryTerm::unplaced(""),
+                ],
+                definition: vec![],
+            }],
+            sorted: false,
+        })],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then
+    let entry =
+        |primary: &str, subentry: Option<&str>, key: Option<&str>, anchor: &str| GenIndexEntry {
+            primary: primary.to_string(),
+            subentry: subentry.map(str::to_string),
+            index_key: key.map(str::to_string),
+            main: true,
+            doc_path: "guide.rst".to_string(),
+            anchor: anchor.to_string(),
+        };
+    assert_eq!(
+        index.genindex_entries,
+        [
+            entry("Big Term", None, Some("k"), "term-big-term"),
+            entry("loop", Some("endless"), None, "term-loop;-endless"),
+        ]
+    );
 }

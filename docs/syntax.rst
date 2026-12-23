@@ -151,7 +151,8 @@ Supported:
 - ``.. math::``, rendered to MathML at build time.
 - ``.. glossary::`` and ``.. index::``, whose ``see:`` and ``seealso:``
   entries the general index lists as an unlinked "see …" or "see also …"
-  under their term.
+  under their term. A glossary's terms are listed there too, each under its
+  first letter or the index key written after it, as in ``term : key``.
 - The ``:index:`` role, which indexes the place it is written and shows its
   text there: ``:index:`interpreter``` is one ``single`` entry — commas
   included, and with ``;`` nesting a subentry — and a leading ``!`` marks it

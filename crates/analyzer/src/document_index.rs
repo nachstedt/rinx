@@ -218,6 +218,7 @@ fn index_genindex_entries(
             } => index.genindex_entries.push(GenIndexEntry {
                 primary: primary.clone(),
                 subentry: subentry.clone(),
+                index_key: None,
                 main: *main,
                 doc_path: doc_path.to_string(),
                 anchor: id.to_string(),
@@ -256,6 +257,7 @@ fn index_inline_index_entries(nodes: &[Node], doc_path: &str, index: &mut Projec
                 } => index.genindex_entries.push(GenIndexEntry {
                     primary: target.registry().index_group().to_string(),
                     subentry: Some(target.display_text()),
+                    index_key: None,
                     main: false,
                     doc_path: doc_path.to_string(),
                     anchor: index_id.clone(),
@@ -364,7 +366,8 @@ fn index_node(
     }
 }
 
-/// Records every term of a glossary, and where each was written.
+/// Records every term of a glossary, where each was written, and its entry in
+/// the general index: Sphinx's `('single', term, id, 'main', index_key)`.
 fn index_glossary(
     entries: &[rinx_ast::GlossaryEntry],
     doc_path: &str,
@@ -378,6 +381,19 @@ fn index_glossary(
             .insert(name.clone(), doc_path.to_string());
         let lines = spans.block_lines(term.block);
         spans.record(DefinitionKey::Term(name), lines);
+        // Nothing to list, which Sphinx reports as an invalid entry.
+        if term.name.trim().is_empty() {
+            continue;
+        }
+        let (primary, subentry) = rinx_ast::split_single_index_value(&term.name);
+        index.genindex_entries.push(GenIndexEntry {
+            primary,
+            subentry,
+            index_key: term.index_key.clone(),
+            main: true,
+            doc_path: doc_path.to_string(),
+            anchor: rinx_ast::term_id(&term.name),
+        });
     }
 }
 
