@@ -8,7 +8,7 @@
 # Four directives read files at parse time, and each is checked here:
 #   - `.. csv-table::` with `:file:`   (docs/features/tables/csv_table.rst)
 #   - `.. include::`                   (docs/features/structure/includes.rst)
-#   - `.. literalinclude::`            (docs/features/structure/includes.rst)
+#   - `.. literalinclude::`            (docs/features/code/literalinclude.rst)
 #   - `.. needimport::`                (docs/entities/imported.rst)
 #
 # The last one lives in a different package, which is why the BUILD file to
@@ -30,11 +30,12 @@ ROOT_BUILD=docs/features/BUILD.bazel
 ENTITY_BUILD=docs/entities/BUILD.bazel
 CSV_DOC=docs/features/tables/csv_table.rst
 INCLUDE_DOC=docs/features/structure/includes.rst
+LITERAL_DOC=docs/features/code/literalinclude.rst
 IMPORT_DOC=docs/entities/imported.rst
 
 # Every file this run has copied aside, so a failure at any point puts the
 # working tree back exactly as it found it.
-EDITED=("$ROOT_BUILD" "$ENTITY_BUILD" "$CSV_DOC" "$INCLUDE_DOC" "$IMPORT_DOC")
+EDITED=("$ROOT_BUILD" "$ENTITY_BUILD" "$CSV_DOC" "$INCLUDE_DOC" "$LITERAL_DOC" "$IMPORT_DOC")
 
 restore() {
     for f in "${EDITED[@]}"; do
@@ -104,8 +105,9 @@ echo "=== Testing generated parse_data is read ==="
 SITE_OUT=$(dirname "$($BAZEL cquery --output=files //docs:site 2>/dev/null | grep '/docs/features/index\.html$')")
 expect_on_page tables/csv_table.html "Quince"
 expect_on_page structure/includes.html "This note was <em>generated</em> in another package."
-expect_on_page structure/includes.html "Quince, Golden"
-if grep -l "bazel-out" "$SITE_OUT/tables/csv_table.html" "$SITE_OUT/structure/includes.html"; then
+expect_on_page code/literalinclude.html "Quince, Golden"
+if grep -l "bazel-out" "$SITE_OUT/tables/csv_table.html" "$SITE_OUT/structure/includes.html" \
+    "$SITE_OUT/code/literalinclude.html"; then
     echo "ERROR: the pages above name the output directory."
     exit 1
 fi
@@ -128,7 +130,7 @@ echo "SUCCESS: The generated document links and is linked like any other."
 
 expect_failure_without "$ROOT_BUILD"   "data/fruits.csv"       "$CSV_DOC"     "csv-table :file:"
 expect_failure_without "$ROOT_BUILD"   "shared/parameters.rst" "$INCLUDE_DOC" "include source"
-expect_failure_without "$ROOT_BUILD"   "shared/greeter.py"     "$INCLUDE_DOC" "literalinclude source"
+expect_failure_without "$ROOT_BUILD"   "shared/press.py"       "$LITERAL_DOC" "literalinclude source"
 expect_failure_without "$ROOT_BUILD"   "//docs/features/structure/generated:generated_note.rst" "$INCLUDE_DOC" "generated include source"
 expect_failure_without "$ENTITY_BUILD" "needs.json"            "$IMPORT_DOC"  "needimport source"
 

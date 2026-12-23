@@ -872,7 +872,8 @@ details.admonition[open] summary {
 }
 
 .document .results > .result > :first-child { margin-top: 0; }
-.document .results > .result > :last-child { margin-bottom: 0; }
+.document .results > .result > :last-child,
+.document .results > .result > [class^="highlight-"]:last-child > .highlight.hl-code { margin-bottom: 0; }
 
 /* ── Dropdowns (sphinx-design's `.. dropdown::`) ────────────────────── */
 

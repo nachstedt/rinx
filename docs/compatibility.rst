@@ -326,7 +326,7 @@ Block-level elements
    * - Option lists
      - ✅
      -
-   * - Literal blocks
+   * - :doc:`Literal blocks <features/code/literal_blocks>`
      - ✅
      -
    * - Blocks nested in each other
@@ -398,16 +398,14 @@ Directives
    * - ``.. toctree::``
      - 🔶
      - - ``:class:`` is not supported.
-   * - ``.. code-block::``
+   * - :doc:`Code blocks <features/code/code_blocks>` (``.. code-block::``)
      - ✅ ℹ️
-     - - Session and traceback languages (``pycon``, ``console``, ``pytb``,
-         …) render unhighlighted.
-       - A few grammars (e.g. ``powershell``) fall back to plain text with
-         ``code-block.highlight-failed``.
-   * - ``.. code::``
+     - - Other grammars than Pygments'; sessions and tracebacks are not
+         highlighted.
+   * - :doc:`features/code/code_blocks` (``.. code::``)
      - ✅
      -
-   * - ``.. highlight::``
+   * - :ref:`highlight-directive` (``.. highlight::``)
      - ✅ ℹ️
      - - Applies to the rest of the document, not just the enclosing block.
    * - ``.. index::``
@@ -455,23 +453,18 @@ Directives
        - Includes nest at most 16 deep, and files included repeatedly add up to
          at most 16 MiB.
        - The file must be declared in ``parse_data``, and not in ``srcs``.
-   * - ``.. literalinclude::``
+   * - :doc:`Code from a file <features/code/literalinclude>`
+       (``.. literalinclude::``)
      - ✅ ℹ️
-     - - ``:pyobject:`` is refused; use ``:start-after:``/``:end-before:``.
-       - ``:dedent:`` removes only whitespace, never text.
-       - ``:lineno-match:`` is refused with a discontinuous ``:lines:``.
-       - Of two options that contradict each other, one is reported and
-         ignored, where Sphinx shows nothing.
-       - The path a ``:caption:`` without a value shows is never read as
-         markup.
-       - ``:encoding:`` is UTF-8 only.
+     - - ``:pyobject:`` is not supported.
        - The file must be declared in ``parse_data``.
-   * - ``sphinx.ext.doctest`` directives (``.. doctest::``,
-       ``.. testcode::``, …)
+   * - :doc:`Tested examples <features/code/doctests>`
+       (``sphinx.ext.doctest``: ``.. doctest::``, ``.. testcode::``,
+       ``.. testoutput::``, ``.. testsetup::``, ``.. testcleanup::``)
      - ✅ ℹ️
-     - - Executed by the opt-in ``rinx_doctest_tests`` target, not by the
-         site build (see :ref:`rules`).
-   * - Doctest blocks (``>>>`` without a directive)
+     - - Run by a Bazel test, not by the site build.
+   * - :doc:`Doctest blocks <features/code/doctests>` (``>>>`` without a
+       directive)
      - ✅
      -
    * - ``.. contents::``
@@ -745,12 +738,11 @@ always available, and its name cannot be used by an entity schema.
        - An empty selected body warns.
    * - .. _compatibility-rst-example:
 
-       ``.. rst-example::`` (sphinx-immaterial), also as
-       ``.. rest-example::`` (sphinx-toolbox)
+       :doc:`features/code/rst_example` (``.. rst-example::`` of
+       sphinx-immaterial, ``.. rest-example::`` of sphinx-toolbox)
      - ✅ ℹ️
-     - - Either name takes the options of both, except ``:tab-width:``.
-       - ``.. myst-example::`` is not supported.
-       - The other directives and roles of both extensions are not supported.
+     - - ``:tab-width:``, ``.. myst-example::``, and the other directives and
+         roles of both extensions, are not supported.
    * - .. _compatibility-simplepdf:
 
        ``.. ifinclude::``, ``.. pdfinclude::`` (sphinx-simplepdf)
