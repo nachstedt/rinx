@@ -132,7 +132,9 @@ details of a single construct belong in its ADR.
 
 ## Build, examples and documentation
 
-- Add examples for every variant of a new feature to the example project, declaring new `.rst` files in their `BUILD.bazel` `srcs`.
+- Give every new feature a page under `docs/features/` with an example of each variant, and a row in the overview of supported features.
+- Show an example's source beside its result.
+- Take over the name an established Sphinx extension already uses for a directive.
 - Derive a target's inputs from the targets it depends on rather than repeating them; give data a target reads its own attribute, named after when the build reads it.
 - Pay only for what you use: when Bazel cannot know before running actions whether a feature is used, make it a per-library opt-in, and a feature that declares no action of its own needs none.
 - An opt-in is only honest if forgetting it fails loudly at the line that needed it, naming the switch.
@@ -172,7 +174,7 @@ details of a single construct belong in its ADR.
 
 ## Workflow and commits
 
-- After every code change, run `cargo clippy --workspace --tests` (fixing warnings rather than suppressing them), `cargo fmt`, and `bazel build //examples:site`.
+- After every code change, run `cargo clippy --workspace --tests` (fixing warnings rather than suppressing them), `cargo fmt`, and `bazel build //docs:site //examples:site`.
 - Do not commit unless explicitly asked.
 - Until the first stable release, choose the right behaviour over compatibility: changed URLs, output, rules and options need no fallback for the old form.
 - Give every commit a conventional-commit subject and a body summarizing what it does and the notable decisions behind it.

@@ -19,9 +19,9 @@ set -euo pipefail
 # is installed; override with BAZEL=... to pin a specific one.
 BAZEL=${BAZEL:-bazel}
 
-SITE_BUILD=examples/BUILD.bazel
-LIB_BUILD=examples/entities/BUILD.bazel
-DOC=examples/entities/requirements.rst
+SITE_BUILD=docs/BUILD.bazel
+LIB_BUILD=docs/entities/BUILD.bazel
+DOC=docs/entities/requirements.rst
 
 restore() {
     for f in "$SITE_BUILD" "$LIB_BUILD" "$DOC"; do
@@ -40,8 +40,8 @@ force_reparse() {
 }
 
 echo "=== Baseline: the site builds and renders the entities ==="
-"$BAZEL" build //examples:site > /dev/null 2>&1
-RENDERED=$("$BAZEL" info bazel-bin)/examples/site_site_out/examples/entities/requirements.html
+"$BAZEL" build //docs:site > /dev/null 2>&1
+RENDERED=$("$BAZEL" info bazel-bin)/docs/site_site_out/docs/entities/requirements.html
 if ! grep -q 'class="entity entity-req"' "$RENDERED"; then
     echo "FAIL: baseline site does not render an entity"
     exit 1
@@ -63,7 +63,7 @@ force_reparse "$DOC"
 # `--keep_going` because this asserts on a diagnostic from *one* render action
 # while several fail: without it Bazel stops at whichever failed first, and
 # which one that is depends on the cache and on scheduling.
-OUTPUT=$("$BAZEL" build --keep_going //examples:site 2>&1 || true)
+OUTPUT=$("$BAZEL" build --keep_going //docs:site 2>&1 || true)
 if ! echo "$OUTPUT" | grep -q "entity.unknown-target"; then
     echo "FAIL: dropping the library's entity_schema did not break the entity references"
     echo "$OUTPUT" | tail -20
@@ -77,12 +77,12 @@ mv "$DOC.bak" "$DOC"
 echo
 echo "=== 2. Dropping entity_schema from the site ==="
 cp "$SITE_BUILD" "$SITE_BUILD.bak"
-grep -v 'entity_schema = "//examples/entities:entities.toml",' "$SITE_BUILD" > "$SITE_BUILD.tmp"
+grep -v 'entity_schema = "//docs/entities:entities.toml",' "$SITE_BUILD" > "$SITE_BUILD.tmp"
 mv "$SITE_BUILD.tmp" "$SITE_BUILD"
 
 # The index action re-runs because its own arguments changed, so no forced
 # edit is needed here.
-OUTPUT=$("$BAZEL" build //examples:site 2>&1 || true)
+OUTPUT=$("$BAZEL" build //docs:site 2>&1 || true)
 if ! echo "$OUTPUT" | grep -q "entity.schema-mismatch"; then
     echo "FAIL: the site indexed documents parsed against another schema without saying so"
     echo "$OUTPUT" | tail -20
@@ -94,7 +94,7 @@ mv "$SITE_BUILD.bak" "$SITE_BUILD"
 
 echo
 echo "=== Restoring and rebuilding ==="
-"$BAZEL" build //examples:site > /dev/null 2>&1
+"$BAZEL" build //docs:site > /dev/null 2>&1
 echo "PASS: the site builds again"
 echo
 echo "All entity_schema tests passed."

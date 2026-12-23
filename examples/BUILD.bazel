@@ -1,179 +1,31 @@
 """
-Top-level example site.
+A small multi-team project: two teams' libraries, assembled into one site.
 
-Assembles the documentation from team_a and team_b into a single HTML site.
+Every feature has a page of its own under `docs/features/`; this shows how a
+project of several packages fits together.
 
-  bazel build //examples:site          # build the full example site
+  bazel build //examples:site          # build the full site
   bazel build //examples/team_a:docs   # build team_a in isolation
 """
 
-load("@rinx//:defs.bzl", "rinx_doctest_tests", "rinx_library", "rinx_site")
+load("@rinx//:defs.bzl", "rinx_library", "rinx_site")
 
 rinx_library(
     name = "root_docs",
-    srcs = [
-        "index.rst",
-        "headings.rst",
-        "hyperlinks.rst",
-        "admonitions.rst",
-        "inline_roles.rst",
-        "any_role.rst",
-        "doc_role.rst",
-        "doc_role_untitled.rst",
-        "numref.rst",
-        "downloads.rst",
-        "version_changes.rst",
-        "seealso.rst",
-        "literal_blocks.rst",
-        "code_blocks.rst",
-        "glossary.rst",
-        "definition_lists.rst",
-        "enumerated_lists.rst",
-        "option_lists.rst",
-        "block_quotes.rst",
-        "line_blocks.rst",
-        "comments.rst",
-        "domains.rst",
-        "current_module.rst",
-        "transitions.rst",
-        "typography.rst",
-        "escapes.rst",
-        "tables.rst",
-        "simple_tables.rst",
-        "list_table.rst",
-        "csv_table.rst",
-        "table_directive.rst",
-        "math.rst",
-        "code_role.rst",
-        "registry_roles.rst",
-        "images.rst",
-        "figures.rst",
-        "index_entries.rst",
-        "noqa.rst",
-        "if_builder.rst",
-        "rst_example.rst",
-        "unknown_directives.rst",
-        "includes.rst",
-        "substitutions.rst",
-    ],
-    # Files the *parser* reads. `csv_table.rst` reads the CSV via
-    # `.. csv-table:: :file:`; `includes.rst` splices the other three in via
-    # `.. include::` and `.. literalinclude::`. Declaring them here is what
-    # puts them in the parse action's sandbox — see `rules/library.bzl`.
-    #
-    # `shared/parameters.rst` is deliberately absent from `srcs` above: it is
-    # spliced into `includes.rst`, and listing it as a source would publish it
-    # as a page of its own as well.
-    #
-    # `data/generated_harvest.csv` is written by the genrule below, and
-    # `//examples/team_a:generated_note.rst` by one of another package: a file
-    # a rule generates is declared like any other.
-    parse_data = [
-        "data/fruits.csv",
-        "data/generated_harvest.csv",
-        "//examples/team_a:generated_note.rst",
-        "shared/parameters.rst",
-        "shared/greeter.py",
-        "shared/greeter_before.py",
-    ],
-    # `images.rst` and `figures.rst` show this via `.. image::`/`.. figure::`.
-    # Declaring it here is what copies it into the site's `_images/` directory
-    # and what lets a `:loading: embed` image read its bytes — see
-    # `rules/library.bzl`.
-    #
-    # `data/generated_logo.svg` is written by the genrule below: an image a
-    # rule generates is declared like any other.
-    images = [
-        "data/generated_logo.svg",
-        "data/logo.svg",
-    ],
-    # `downloads.rst` links these with `:download:`. Declaring them here is
-    # what copies them into the site's `_downloads/` directory; nothing else
-    # reads them, so editing one re-renders no page. Two are declared in
-    # another attribute as well — each attribute answers its own question.
-    downloads = [
-        "data/fruits.csv",
-        "data/logo.svg",
-        "shared/greeter.py",
-    ],
+    srcs = ["index.rst"],
+    # The libraries owning the documents `index.rst`'s toctree names.
     deps = [
-        # `index.rst`'s toctree pulls in `doctests`, so the library owning it
-        # has to be a declared dep.
-        ":doctest_docs",
-        "//examples/entities:docs",
-        "//examples/toctree:docs",
-        "//examples/contents:docs",
-        "//examples/default_role:docs",
-        "//examples/ignored_roles:docs",
-        "//examples/smartquotes_off:docs",
-        "//examples/function_parentheses_off:docs",
-        "//examples/rst_prolog:docs",
-        "//examples/sectnum:docs",
-        "//examples/dropdown:docs",
-        "//examples/generated:docs",
-        "//examples/grid:docs",
-        "//examples/button_link:docs",
-        "//examples/intersphinx:docs",
-        "//examples/jinja:docs",
         "//examples/team_a:docs",
         "//examples/team_b:docs",
     ],
 )
 
-# The only document in this project with executable content, kept in its own
-# library so it is the only one a `bazel test` re-runs. Doctests are tested per
-# library, so splitting the library is how you narrow what a code edit
-# invalidates.
-rinx_library(
-    name = "doctest_docs",
-    srcs = ["doctests.rst"],
-)
-
-# Building the site never reaches this target, so no Python toolchain is needed
-# to produce HTML.
-rinx_doctest_tests(
-    name = "doctest_docs_doctests",
-    lib = ":doctest_docs",
-)
-
 rinx_site(
     name = "site",
     config = "rinx.toml",
-    # The same schema `//examples/entities:docs` was parsed against: the index
-    # action derives back-links from its relations, and each render action
-    # reads its labels.
-    entity_schema = "//examples/entities:entities.toml",
-    entity_templates = ["//examples/entities:entity_audit_event.html"],
     strict_links = True,
-    # Write the Python Module Index (Sphinx's `html_domain_indices`); see
-    # `examples/domains.rst`. Off by default, since a site without Python has
-    # no use for one.
-    domain_indices = ["py-modindex"],
-    # Other sites this one links into — Sphinx's intersphinx. A reference no
-    # document here defines is looked up in these, in this order; see
-    # `examples/intersphinx/index.rst`.
-    inventories = ["//examples/intersphinx:python"],
-    # `//examples/intersphinx:sibling_site` links into this site through the
-    # objects.inv it writes.
-    visibility = ["//examples/intersphinx:__pkg__"],
     # Only the root library. Every other library reaches the site transitively
-    # through `root_docs`'s toctree deps — `RinxInfo.ast_files` is a
-    # depset that carries its deps' ASTs along.
+    # through `root_docs`'s toctree deps: `RinxInfo.ast_files` is a depset that
+    # carries its deps' ASTs along.
     deps = [":root_docs"],
-)
-
-# The image `images.rst` shows as one a rule generated.
-genrule(
-    name = "generated_logo",
-    srcs = ["data/logo.svg"],
-    outs = ["data/generated_logo.svg"],
-    cmd = "cp $< $@",
-)
-
-# The table `csv_table.rst` reads as one a rule generated.
-genrule(
-    name = "generated_harvest",
-    srcs = ["data/fruits.csv"],
-    outs = ["data/generated_harvest.csv"],
-    cmd = "(cat $< && echo 'Quince, Golden') > $@",
 )

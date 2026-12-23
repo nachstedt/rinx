@@ -13,38 +13,40 @@ BAZEL_BIN=$($BAZEL info bazel-bin 2>/dev/null)
 SIBLING_PAGE="$BAZEL_BIN/examples/intersphinx/sibling_site_site_out/examples/intersphinx/sibling/index.html"
 
 echo "=== Testing baseline builds succeed and write/read inventories ==="
-if ! $BAZEL build //examples:site //examples/intersphinx:sibling_site > /dev/null 2>&1; then
+if ! $BAZEL build //docs:site //examples/intersphinx:sibling_site > /dev/null 2>&1; then
     echo "ERROR: Baseline build failed unexpectedly."
     exit 1
 fi
-if [ ! -f "$BAZEL_BIN/examples/site_site_out/objects.inv" ]; then
-    echo "ERROR: //examples:site wrote no objects.inv."
+if [ ! -f "$BAZEL_BIN/docs/site_site_out/objects.inv" ]; then
+    echo "ERROR: //docs:site wrote no objects.inv."
     exit 1
 fi
-if ! grep -q 'class="reference external" href="[./]*site_site_out/examples/index.html#home-index"' "$SIBLING_PAGE"; then
-    echo "ERROR: the sibling site does not link into //examples:site through its inventory."
+if ! grep -q 'class="reference external" href="[./]*docs/site_site_out/docs/index.html#home"' "$SIBLING_PAGE"; then
+    echo "ERROR: the sibling site does not link into //docs:site through its inventory."
     exit 1
 fi
-if ! grep -q 'class="reference external" href="[./]*site_site_out/examples/domains.html#py:class:Greeter"[^>]*><code class="xref any' "$SIBLING_PAGE"; then
+if ! grep -q 'class="reference external" href="[./]*docs/site_site_out/docs/features/domains/domains.html#py:class:Greeter"[^>]*><code class="xref any' "$SIBLING_PAGE"; then
     echo "ERROR: the sibling site's :any: does not resolve through the inventory."
     exit 1
 fi
-if ! grep -q 'class="reference external" href="[./]*site_site_out/examples/doc_role.html"[^>]*>The :doc: Role</a>' "$SIBLING_PAGE"; then
+if ! grep -q 'class="reference external" href="[./]*docs/site_site_out/docs/features/links/doc_role.html"[^>]*>The :doc: Role</a>' "$SIBLING_PAGE"; then
     echo "ERROR: the sibling site's :external:doc: does not resolve through the inventory."
     exit 1
 fi
 echo "SUCCESS: objects.inv written, and the sibling site links through it, :any: and :doc: included."
 
 cp examples/intersphinx/BUILD.bazel examples/intersphinx/BUILD.bazel.bak
+cp docs/features/links/intersphinx/BUILD.bazel docs/features/links/intersphinx/BUILD.bazel.bak
 restore() {
     mv examples/intersphinx/BUILD.bazel.bak examples/intersphinx/BUILD.bazel
+    mv docs/features/links/intersphinx/BUILD.bazel.bak docs/features/links/intersphinx/BUILD.bazel
 }
 trap restore EXIT
 
 echo "=== Testing a missing inventory declaration breaks the links ==="
 # Removing the declaration changes the index action's command line, so Bazel
 # re-runs it and every render; the sibling site builds with strict_links.
-sed -i.tmp '/inventories = \[":examples_site"\],/d' examples/intersphinx/BUILD.bazel
+sed -i.tmp '/inventories = \[":rinx_docs"\],/d' examples/intersphinx/BUILD.bazel
 rm -f examples/intersphinx/BUILD.bazel.tmp
 if OUTPUT=$($BAZEL build //examples/intersphinx:sibling_site 2>&1); then
     echo "ERROR: Build succeeded but should have FAILED: its references have nowhere to resolve."
@@ -59,9 +61,9 @@ echo "SUCCESS: Without the declaration the references are broken links."
 cp examples/intersphinx/BUILD.bazel.bak examples/intersphinx/BUILD.bazel
 
 echo "=== Testing a file that is no inventory fails the build ==="
-sed -i.tmp 's|src = "python.inv",|src = "README.md",|' examples/intersphinx/BUILD.bazel
-rm -f examples/intersphinx/BUILD.bazel.tmp
-if OUTPUT=$($BAZEL build //examples:site 2>&1); then
+sed -i.tmp 's|src = "python.inv",|src = "README.md",|' docs/features/links/intersphinx/BUILD.bazel
+rm -f docs/features/links/intersphinx/BUILD.bazel.tmp
+if OUTPUT=$($BAZEL build //docs:site 2>&1); then
     echo "ERROR: Build succeeded but should have FAILED on a malformed inventory."
     exit 1
 fi

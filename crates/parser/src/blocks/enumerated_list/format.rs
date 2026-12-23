@@ -187,7 +187,7 @@ pub(super) fn is_enumerated_list_item(
 /// bits") renders as an empty `<li>` and the reader never sees it. Per this
 /// repo's rule about not reproducing a reference implementation's information
 /// loss, such a line stays prose instead. Do not "simplify" this back to
-/// returning `true`: `examples/tables.rst` regresses immediately.
+/// returning `true`: `docs/features/tables/tables.rst` regresses immediately.
 ///
 /// Blank lines are skipped before judging, so `1.` + blank + indented body is
 /// still a list.

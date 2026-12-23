@@ -58,7 +58,8 @@ fi
 restore
 trap - EXIT
 
-ENTITY_BUILD_FILE=examples/entities/BUILD.bazel
+ENTITY_BUILD_FILE=docs/entities/BUILD.bazel
+TARGET=//docs:site
 cp "$ENTITY_BUILD_FILE" "$ENTITY_BUILD_FILE.bak"
 restore_entities() { mv "$ENTITY_BUILD_FILE.bak" "$ENTITY_BUILD_FILE"; }
 trap restore_entities EXIT

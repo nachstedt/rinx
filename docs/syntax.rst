@@ -5,8 +5,8 @@ Supported syntax
 
 rinx implements the parts of reStructuredText and Sphinx that documentation
 projects use most, and grows from there. This page is an overview;
-:ref:`compatibility` lists every construct with its deviations. The `example site <../example-site/examples/index.html>`__ shows each construct
-rendered.
+:ref:`compatibility` lists every construct with its deviations.
+:ref:`features` shows each construct rendered.
 
 A construct rinx does not know is never dropped silently. An unknown directive
 is reported as a warning and drawn as a visible error block quoting its source.

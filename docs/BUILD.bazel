@@ -1,7 +1,7 @@
 """rinx's own documentation site, built by rinx.
 
 Deployed to GitHub Pages by .github/workflows/pages.yml, together with the
-example site under examples/. The architecture decision records (decisions/)
+small multi-team project under examples/. The architecture decision records (decisions/)
 and the developer notes (dev/) stay Markdown for GitHub to render, and the site
 links to them there.
 """
@@ -29,11 +29,31 @@ rinx_library(
         "//editors/helix:languages.toml",
         "//editors/neovim:rinx.lua",
     ],
+    deps = [
+        "//docs/entities:docs",
+        "//docs/features",
+    ],
 )
 
 rinx_site(
     name = "site",
     config = "rinx.toml",
+    # Write the Python Module Index (Sphinx's `html_domain_indices`); see
+    # `features/domains/domains.rst`. Off by default, since a site without
+    # Python has no use for one.
+    domain_indices = ["py-modindex"],
+    # The same schema `//docs/entities:docs` was parsed against: the index
+    # action derives back-links from its relations, and each render action
+    # reads its labels.
+    entity_schema = "//docs/entities:entities.toml",
+    entity_templates = ["//docs/entities:entity_audit_event.html"],
+    # Other sites this one links into, Sphinx's intersphinx. A reference no
+    # document here defines is looked up in these; see
+    # `features/links/intersphinx/index.rst`.
+    inventories = ["//docs/features/links/intersphinx:python"],
     strict_links = True,
+    # `//examples/intersphinx:sibling_site` links into this site through the
+    # objects.inv it writes.
+    visibility = ["//examples/intersphinx:__pkg__"],
     deps = [":docs"],
 )

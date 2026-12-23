@@ -7,7 +7,7 @@ Everything marked `dev_dependency = True` below serves only this repository's
 own examples, tests and scripts, and is invisible to such a user.
 
   bazel build //:rinx                  # build the binary
-  bazel build //examples:site          # build the full example site
+  bazel build //examples:site          # build the example multi-team site
   bazel build //examples/team_a:docs   # build team_a in isolation
 """
 

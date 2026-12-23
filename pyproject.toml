@@ -1,5 +1,5 @@
 # The Python tooling for rinx's scripts (`scripts/`) and example code
-# (`examples/shared/`). Nothing here is built or published: the scripts are
+# (`docs/features/shared/`). Nothing here is built or published: the scripts are
 # stdlib-only at runtime — `doctest_runner.py` runs inside users' `py_test`s
 # and `publish_crates.py` under a bare `python3` in the release workflow — so
 # every dependency below is development tooling. See docs/dev/python.md.
@@ -45,9 +45,9 @@ include = ["*.py", "*.pyi"]
 per-file-target-version = { "scripts/doctest_runner*.py" = "py39", "crates/lsp/src/project/conf_dump.py" = "py39", "scripts/conf_dump_test.py" = "py39" }
 
 [tool.ruff.format]
-# `examples/includes.rst` quotes these by line number (`:lines: 7-11`) and by
+# `docs/features/structure/includes.rst` quotes these by line number (`:lines: 7-11`) and by
 # marker comment, so the formatter's blank lines would move the excerpts.
-exclude = ["examples/shared/*.py"]
+exclude = ["docs/features/shared/*.py"]
 
 [tool.ruff.lint]
 # Everything, with each exception argued below, so a rule new to ruff applies
@@ -101,7 +101,7 @@ ignore = [
 # Documentation examples: `includes.rst` quotes them by line and by marker
 # comment, which reads as commented-out code, and they are meant to look like
 # a reader's own code rather than this repository's.
-"examples/shared/*.py" = ["ERA001", "D103"]
+"docs/features/shared/*.py" = ["ERA001", "D103"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "pep257"

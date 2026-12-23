@@ -196,7 +196,7 @@ It is deliberately *not* a throughput measurement. 39 documents will not stress 
 Why this corpus
 ---------------
 
-The entity feature exists mostly to replace sphinx-needs, and until this benchmark existed it was exercised only by ``examples/entities/`` — a schema we wrote ourselves against documents we wrote ourselves, which cannot tell us what a real sphinx-needs project writes.
+The entity feature exists mostly to replace sphinx-needs, and until this benchmark existed it was exercised only by ``docs/entities/`` — a schema we wrote ourselves against documents we wrote ourselves, which cannot tell us what a real sphinx-needs project writes.
 
 Three public corpora were considered:
 

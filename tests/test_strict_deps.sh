@@ -43,23 +43,23 @@ echo "=== Testing a :glob: that matches no declared dependency ==="
 # expanded against the whole project later, so a pattern reaching nothing
 # declared still fails the build. Editing the source file (rather than removing
 # an input) is what forces the parse and validation actions to re-run.
-cp examples/toctree/index.rst examples/toctree/index.rst.bak
+cp docs/features/structure/toctree/index.rst docs/features/structure/toctree/index.rst.bak
 
-sed -i.tmp 's/   globbed_\*/   no_such_prefix_*/' examples/toctree/index.rst
-rm -f examples/toctree/index.rst.tmp
+sed -i.tmp 's/   globbed_\*/   no_such_prefix_*/' docs/features/structure/toctree/index.rst
+rm -f docs/features/structure/toctree/index.rst.tmp
 
-if OUTPUT=$($BAZEL build //examples:site 2>&1); then
+if OUTPUT=$($BAZEL build //docs:site 2>&1); then
     echo "ERROR: Build succeeded but it should have FAILED: the glob matches no declared dependency."
-    mv examples/toctree/index.rst.bak examples/toctree/index.rst
+    mv docs/features/structure/toctree/index.rst.bak docs/features/structure/toctree/index.rst
     exit 1
 elif echo "$OUTPUT" | grep -q "toctree.glob-matches-no-dependency"; then
     echo "SUCCESS: Build failed as expected, reporting toctree.glob-matches-no-dependency."
 else
     echo "ERROR: Build failed, but not with toctree.glob-matches-no-dependency:"
     echo "$OUTPUT" | tail -20
-    mv examples/toctree/index.rst.bak examples/toctree/index.rst
+    mv docs/features/structure/toctree/index.rst.bak docs/features/structure/toctree/index.rst
     exit 1
 fi
 
-mv examples/toctree/index.rst.bak examples/toctree/index.rst
+mv docs/features/structure/toctree/index.rst.bak docs/features/structure/toctree/index.rst
 exit 0

@@ -93,7 +93,7 @@ fn test_every_corpus_document_reads_back_from_its_ast_as_it_was_parsed() {
 #[test]
 fn test_an_included_fragment_reads_back_with_its_file_table() {
     // Given the example document that includes fragments
-    let including = repository_root().join("examples/includes.rst");
+    let including = repository_root().join("docs/features/structure/includes.rst");
 
     // When
     let (parsed, read_back) = parsed_and_read_back(&including);
