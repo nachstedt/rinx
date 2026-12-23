@@ -20,3 +20,12 @@ normally; the comment itself is invisible.
 ..
 
 That last bare ``..`` with no body at all is also a valid comment.
+
+An empty comment takes no text after a blank line, which starts a block quote
+where the indentation alone would continue the list above it:
+
+- A list item.
+
+..
+
+  A block quote, not part of the item.

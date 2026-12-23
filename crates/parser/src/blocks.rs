@@ -54,6 +54,7 @@ mod tab_stop_pipeline_tests;
 mod text_end_pipeline_tests;
 
 pub(crate) use block_marker::opens_marked_block;
+pub(crate) use comment::is_empty_comment;
 pub use dispatch::{Parsed, PrefixParse, parse, parse_prefix};
 pub(crate) use dispatch::{parse_blocks, written_extent};
 #[cfg(test)]

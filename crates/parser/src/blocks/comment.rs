@@ -21,8 +21,8 @@ use super::target::opens_target;
 /// Three comment forms are recognised:
 ///
 /// - `.. inline text` — optional indented continuation body may follow
-/// - `..` (bare) followed by an indented body
-/// - `..` (bare) with no body at all
+/// - `..` (bare) directly followed by an indented body
+/// - `..` (bare) with no body at all, see [`is_empty_comment`]
 ///
 /// The comment body is consumed but discarded; only [`Node::Comment`] is returned.
 pub(super) fn try_parse_comment(
@@ -45,11 +45,24 @@ pub(super) fn try_parse_comment(
         return None;
     }
 
-    // Consume the intro line and any indented body that follows.
-    let body = collect_directive_body(lines, i + 1, indent_width(line));
-    let consumed = 1 + body.consumed;
+    let body_lines = if is_empty_comment(lines, i) {
+        0
+    } else {
+        collect_directive_body(lines, i + 1, indent_width(line)).consumed
+    };
+    Some((1 + body_lines, Node::Comment))
+}
 
-    Some((consumed, Node::Comment))
+/// Whether `lines[i]` is a comment without any text: a `..` alone on its line,
+/// with no indented line directly below it.
+///
+/// An indented block after a blank line is not its text but a block of its
+/// own, docutils' "tiny but practical wart" (`Body.comment`): an author ends a
+/// list with an empty comment to start a block quote after it.
+pub(crate) fn is_empty_comment(lines: &[&str], i: usize) -> bool {
+    let is_text =
+        |below: &&str| !below.trim().is_empty() && indent_width(below) > indent_width(lines[i]);
+    lines[i].trim() == ".." && !lines.get(i + 1).is_some_and(is_text)
 }
 
 /// The `.. noqa:` prefix, written as an RST comment so that real Sphinx —
@@ -249,12 +262,43 @@ mod tests {
         // Then
         assert_eq!(result, Some((3, Node::Comment)));
     }
+
+    #[test]
+    fn test_is_empty_comment_needs_a_bare_marker_and_no_indented_line_below() {
+        // Given / When / Then
+        for lines in [
+            &[".."][..],
+            &["..", "", "   a"],
+            &["..", "a"],
+            &["  ..", "  a"],
+        ] {
+            assert!(is_empty_comment(lines, 0), "{lines:?}");
+        }
+        for lines in [&["..", "   a"][..], &[".. a"], &["..."], &["a"]] {
+            assert!(!is_empty_comment(lines, 0), "{lines:?}");
+        }
+    }
+
+    #[test]
+    fn test_try_parse_comment_leaves_the_block_below_an_empty_comment_alone() {
+        // Given / When / Then — docutils looks only at the next line
+        for (lines, expected) in [
+            (["..", "", "   Quoted."], 1),
+            (["..  ", "   ", "   Quoted."], 1),
+            (["   ..", "", "      Quoted."], 1),
+            ([".. text", "", "   more text"], 3),
+            (["..", "   text", "   more text"], 3),
+        ] {
+            let found = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
+            assert_eq!(found, Some((expected, Node::Comment)), "{lines:?}");
+        }
+    }
 }
 
 #[cfg(test)]
 mod integration_tests {
     use crate::parse_document;
-    use rinx_ast::{InlineNode, Node, Position, Span};
+    use rinx_ast::{Child, InlineNode, Node, Position, Span, for_each_child};
 
     // --- Comment integration tests ---
 
@@ -282,13 +326,70 @@ mod integration_tests {
 
     #[test]
     fn test_parse_multiline_comment_produces_single_comment_node() {
-        // Given — bare `..` followed by indented body
-        let input = "..\n\n   This is a multi-line\n   comment body.";
+        // Given — bare `..` directly followed by an indented body
+        let input = "..\n   This is a multi-line\n   comment body.";
         // When
         let doc = parse_document("test.rst", input);
         // Then — still just one Comment node; body is discarded
         assert_eq!(doc.nodes.len(), 1);
         assert_eq!(doc.nodes[0], Node::Comment);
+    }
+
+    /// Whether `nodes` are an empty comment and a block quote of one
+    /// paragraph reading `Quoted.`.
+    fn are_comment_and_quote(nodes: &[Node]) -> bool {
+        matches!(nodes, [Node::Comment, Node::BlockQuote { content, .. }]
+            if matches!(&content[..], [Node::Paragraph { content, .. }]
+                if content[..] == [InlineNode::Text("Quoted.".to_string())]))
+    }
+
+    #[test]
+    fn test_parse_block_quote_after_an_empty_comment() {
+        // Given / When
+        let doc = parse_document("test.rst", "..\n\n   Quoted.\n");
+
+        // Then
+        assert!(are_comment_and_quote(&doc.nodes), "{:?}", doc.nodes);
+        assert_eq!(doc.diagnostics, []);
+    }
+
+    #[test]
+    fn test_parse_empty_comment_separates_a_list_from_a_block_quote() {
+        // Given / When
+        let doc = parse_document("test.rst", "- item\n\n..\n\n  Quoted.\n");
+
+        // Then
+        assert!(are_comment_and_quote(&doc.nodes[1..]), "{:?}", doc.nodes);
+    }
+
+    #[test]
+    fn test_parse_block_quote_after_an_empty_comment_in_a_list_item() {
+        // Given — below the item's text, and beside its marker
+        for input in ["- item\n\n  ..\n\n     Quoted.\n", "- ..\n\n     Quoted.\n"] {
+            // When
+            let doc = parse_document("test.rst", input);
+
+            // Then
+            let [Node::BulletList { items, .. }] = &doc.nodes[..] else {
+                panic!("expected one list, got {:?}", doc.nodes);
+            };
+            let content = &items[0].nodes;
+            let from_comment = &content[content.len() - 2..];
+            assert!(are_comment_and_quote(from_comment), "{content:?}");
+        }
+    }
+
+    #[test]
+    fn test_parse_block_quote_after_an_empty_comment_in_a_directive() {
+        // Given / When
+        let doc = parse_document("test.rst", ".. note::\n\n   ..\n\n      Quoted.\n");
+
+        // Then
+        let mut found = false;
+        for_each_child(&doc.nodes[0], &mut |child| {
+            found |= matches!(child, Child::Nodes(body) if are_comment_and_quote(body));
+        });
+        assert!(found, "{:?}", doc.nodes);
     }
 
     #[test]
@@ -568,6 +669,16 @@ mod noqa_tests {
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].start_line, 3);
         assert!(found[0].end_line >= 5, "{:?}", found[0]);
+    }
+
+    #[test]
+    fn test_a_suppression_reaches_a_block_quote_over_an_empty_comment() {
+        // Given — the suppression alone would take the quote for its own text
+        let found = suppressions(".. noqa: link.broken-ref\n\n..\n\n   Quoted.\n");
+
+        // Then
+        assert_eq!(found.len(), 1);
+        assert_eq!((found[0].start_line, found[0].end_line), (5, 5));
     }
 
     #[test]

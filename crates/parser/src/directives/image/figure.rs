@@ -12,7 +12,7 @@ use crate::directives::option_value::Classes;
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{Directive, Figure, FigureWidth, InlineNode, Node};
 
-use crate::blocks::parse_blocks;
+use crate::blocks::{is_empty_comment, parse_blocks};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::malformed_node;
@@ -87,16 +87,6 @@ struct FigureBody {
     legend: Vec<Node>,
 }
 
-/// Whether `line` is the empty comment docutils reads as "this figure has a
-/// legend but no caption".
-///
-/// Exactly `..` and nothing else: a `.. ` with text after it is an ordinary
-/// comment, and a `.. name::` is a directive, neither of which suppresses the
-/// caption.
-fn is_empty_comment(line: &str) -> bool {
-    line.trim() == ".."
-}
-
 /// Splits a figure's body into its caption and its legend.
 ///
 /// `lines` are the body's lines with the option block already removed, and
@@ -116,22 +106,20 @@ fn split_caption_and_legend(
         };
     };
 
-    // An empty comment suppresses the caption, so everything below it is
-    // legend. It is dropped rather than parsed: leaving a `Node::Comment` in
-    // the legend would be a node docutils' own tree does not have.
-    if is_empty_comment(&lines[first_content]) {
-        let legend_start = first_content + 1;
-        let legend_lines: Vec<&str> = lines[legend_start..].iter().map(String::as_str).collect();
-        let legend_ctx = ctx.nested(legend_start, 0);
-        return FigureBody {
-            caption: None,
-            legend: parse_blocks(&legend_lines, adornment_order, diagnostics, &legend_ctx),
-        };
-    }
-
     let content_lines: Vec<&str> = lines[first_content..].iter().map(String::as_str).collect();
     let content_ctx = ctx.nested(first_content, 0);
     let mut nodes = parse_blocks(&content_lines, adornment_order, diagnostics, &content_ctx);
+
+    // An empty comment suppresses the caption, so everything below it is
+    // legend. It is dropped rather than kept: a `Node::Comment` in the legend
+    // would be a node docutils' own tree does not have.
+    if is_empty_comment(&content_lines, 0) {
+        nodes.remove(0);
+        return FigureBody {
+            caption: None,
+            legend: nodes,
+        };
+    }
 
     // Only a *paragraph* becomes the caption. A body opening with a list or a
     // table is all legend, which is docutils' rule and not an approximation of
@@ -352,6 +340,38 @@ mod tests {
     }
 
     #[test]
+    fn test_a_block_quote_after_an_empty_comment_is_legend() {
+        // Given
+        let body = ["   ..", "", "      Quoted."];
+
+        // When
+        let (directive, _) = parse("logo.png", &body);
+
+        // Then
+        let figure = figure_of(&directive);
+        assert_eq!(figure.caption, None);
+        assert!(matches!(figure.legend[..], [Node::BlockQuote { .. }]));
+    }
+
+    #[test]
+    fn test_the_text_of_a_comment_with_a_bare_marker_is_no_legend() {
+        // Given
+        let body = ["   ..", "      A comment.", "", "   Legend."];
+
+        // When
+        let (directive, _) = parse("logo.png", &body);
+
+        // Then
+        let figure = figure_of(&directive);
+        assert_eq!(figure.caption, None);
+        assert!(
+            matches!(figure.legend[..], [Node::Comment, Node::Paragraph { .. }]),
+            "{:?}",
+            figure.legend
+        );
+    }
+
+    #[test]
     fn test_a_body_starting_with_a_list_is_all_legend() {
         // Given — docutils only promotes a *paragraph* to a caption
         let body = ["   - one", "   - two"];
@@ -557,14 +577,5 @@ mod tests {
             })
             .expect("the :ref: role must carry a span");
         assert_eq!(span.start.line, expected_line);
-    }
-
-    #[test]
-    fn test_is_empty_comment_accepts_only_a_bare_marker() {
-        // Given / When / Then
-        assert!(is_empty_comment(".."));
-        assert!(is_empty_comment("  ..  "));
-        assert!(!is_empty_comment(".. a comment"));
-        assert!(!is_empty_comment(".. note::"));
     }
 }
