@@ -133,11 +133,10 @@ Inline markup
    * - :ref:`Backslash escapes <backslash-escapes>`
      - ✅
      -
-   * - ``:math:`` role
+   * - :doc:`Formulas <features/media/math>` in a sentence (``:math:``)
      - ✅ ℹ️
-     - - Rendered to MathML at build time, not by MathJax in the browser.
-       - Stretchy brackets need a locally installed math font.
-   * - ``:eq:`` role
+     - - MathML made by the build, not MathJax in the browser.
+   * - :doc:`Links to equations <features/media/math>` (``:eq:``)
      - ✅
      -
    * - .. _compatibility-math-numref:
@@ -163,14 +162,10 @@ Inline markup
          named ``….rst`` and finds nothing.
        - An unknown document is drawn as a broken link and reported as
          ``link.broken-doc``; Sphinx shows the target as plain text.
-   * - ``:download:`` role
+   * - :doc:`features/media/downloads` (``:download:``)
      - ✅ ℹ️
-     - - A file keeps its path from the Bazel workspace root under
-         ``_downloads/``; Sphinx copies it to ``_downloads/<hash>/<name>``.
-       - A leading ``/`` resolves from the Bazel workspace root, as
-         ``:doc:``'s does.
-       - A file not declared in the library's ``downloads`` fails the build
-         as ``download.undeclared``; Sphinx warns and shows the text unlinked.
+     - - The file must be declared in ``downloads``.
+       - It keeps its path under ``_downloads/``.
    * - ``:numref:`` role
      - ✅ ℹ️
      - - A title Sphinx could not apply, such as one with no ``%s`` or
@@ -414,18 +409,14 @@ Directives
        ``.. versionremoved::``
      - ❌
      -
-   * - ``.. image::``
+   * - :doc:`features/media/images` (``.. image::``)
      - ✅ ℹ️
-     - - A ``:scale:`` without ``:width:`` or ``:height:`` is dropped with
-         ``image.scale-no-dimensions``.
-       - ``:loading: embed`` on an external URL links it instead.
+     - - The file must be declared in ``images``.
+       - ``:scale:`` needs a ``:width:`` or ``:height:``.
        - The ``logo.*`` wildcard is not supported.
-       - Images keep their source path under ``_images/`` instead of being
-         flattened.
-   * - ``.. figure::``
+   * - :doc:`features/media/figures` (``.. figure::``)
      - ✅ ℹ️
      - - As ``.. image::``.
-       - ``:figwidth: image`` becomes CSS ``width: fit-content``.
    * - ``.. include::``
      - ✅ ℹ️
      - - ``:parser:`` is not supported.
@@ -460,17 +451,9 @@ Directives
        - ``:start: 0`` is refused.
        - An unset ``:suffix:`` is empty, not a non-breaking space.
        - ``:prefix:`` and ``:suffix:`` are trimmed of whitespace.
-   * - ``.. math::``
+   * - :doc:`Equations <features/media/math>` (``.. math::``)
      - 🔶
-     - - Multi-line equations use ``aligned`` instead of ``split`` (same
-         layout).
-       - ``math_number_all`` and ``math_numfig`` are not supported: only
-         labelled equations are numbered, per document.
-       - Under ``:nowrap:``, environments such as ``align`` restart their
-         count in every directive.
-       - An equation whose ``id`` another equation of the page has (``a_b``
-         and ``a b``), or whose label leaves nothing for one, is numbered
-         ``equation-0``, ``equation-1``, …; Sphinx writes one ``id`` twice.
+     - - ``math_number_all`` and ``math_numfig`` are not supported.
    * - .. _compatibility-autodoc:
 
        autodoc (``.. automodule::``, ``.. autofunction::``, …)
@@ -687,22 +670,16 @@ always available, and its name cannot be used by an entity schema.
    * - Dynamic functions (``[[copy('id')]]``, sphinx-needs)
      - ❌
      -
-   * - ``.. uml::`` / ``.. plantuml::`` (sphinxcontrib-plantuml)
+   * - :doc:`features/media/diagrams` (``.. uml::`` / ``.. plantuml::`` of
+       sphinxcontrib-plantuml)
      - ✅ ℹ️
      - - Needs ``diagrams = True`` on the library.
-       - Laid out by the ELK engine bundled in PlantUML, never a Graphviz
-         ``dot`` on the host, so layouts differ from a Sphinx build's.
-       - Text is measured with the DejaVu fonts the build brings, never the
-         host's, whatever font a diagram names, so a Linux host needs no fonts
-         installed.
-       - ``:scale:`` without ``:width:`` warns.
-       - ``:save:``, ``:alt:``, ``:height:``, ``:max-width:``,
-         ``:html_format:`` and ``:latex_format:`` are refused.
-       - ``:config:`` names a preamble in ``rinx.toml``'s ``[uml_configs]``.
+       - ``:alt:``, ``:height:``, ``:max-width:``, ``:html_format:`` and
+         ``:latex_format:`` are not supported.
    * - ``.. needuml::`` / ``.. needarch::`` (sphinx-needs), as
        ``.. entity-diagram::`` / ``.. entity-arch::``
      - ✅ ℹ️
-     - - As ``.. uml::``.
+     - - As ``.. uml::``. ``:save:`` is not supported.
        - ``imports()`` takes an explicit id.
    * - ``.. if-builder::`` (sphinx-simplepdf)
      - ✅ ℹ️

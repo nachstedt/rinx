@@ -32,8 +32,7 @@ Supported:
      A changed `cache key`_ runs the action again; see
      :ref:`what it covers <cache key>`.
 - Drawn tables, list tables and CSV tables: :ref:`features-tables`.
-- ``.. include::``, ``.. image::``, ``.. figure::``, ``.. contents::`` and
-  ``.. sectnum::``. Substitutions and roles every page shares can live in a
+- ``.. include::``, ``.. contents::`` and ``.. sectnum::``. Substitutions and roles every page shares can live in a
   library's ``rst_prolog`` or ``rst_epilog`` file, which is parsed with each
   document (see :ref:`rules`).
 
@@ -49,18 +48,13 @@ Supported:
 
 - ``.. toctree::`` (including ``:glob:``, ``:numbered:``, ``:maxdepth:`` and
   ``:hidden:``), with navigation, previous/next links and the general index.
-- The ``:ref:``, ``:doc:`` and ``:term:`` roles, ``:math:``
-  and ``:eq:``, and ``:any:``, which searches labels, documents, terms, options,
+- The ``:ref:``, ``:doc:`` and ``:term:`` roles, and ``:any:``, which searches labels, documents, terms, options,
   equations and domain objects at once and reports a target naming several
   of them as ``link.ambiguous-any`` rather than guessing. A ``:doc:`` names a
   page relative to the one it is written on (``:doc:`../install```), or from
   the Bazel workspace root with a leading ``/`` (``:doc:`/docs/install```), as
   a toctree entry does.
-- The ``:download:`` role, which links a file and copies it into the site's
-  ``_downloads/`` directory. The file is named as a ``:doc:`` target is,
-  relative to the page or from the workspace root with a leading ``/``, and is
-  declared in the library's ``downloads`` attribute (see :ref:`rules`); a URL
-  is linked as written and never copied.
+- Images, figures, diagrams, math and downloads: :ref:`features-media`.
 - The ``:numref:`` role, which links a figure, table, code block or section
   and shows its number: ``Fig. 2``, ``Table 1.3``. Figures, tables and code
   blocks are numbered only when the site sets ``numfig = true`` (see
@@ -106,7 +100,6 @@ Supported:
 - Admonitions, ``.. seealso::`` and version changes: :ref:`features-boxes`.
 - Literal blocks, code blocks, code from a file and tested examples:
   :ref:`features-code`.
-- ``.. math::``, rendered to MathML at build time.
 - ``.. glossary::`` and ``.. index::``, whose ``see:`` and ``seealso:``
   entries the general index lists as an unlinked "see …" or "see also …"
   under their term. A glossary's terms are listed there too, each under its
@@ -149,8 +142,8 @@ available. rinx has no ``extensions =`` setting.
 - **sphinx-needs:** project-defined entities with ``needtable``,
   ``needflow``, ``needsequence``, ``needpie``, ``needbar``, ``needimport`` and
   ``needextend``, under their own names and rinx's. See :ref:`entities`.
-- **sphinxcontrib-plantuml:** ``.. uml::`` and ``.. plantuml::``, with
-  ``diagrams = True`` on the library.
+- **sphinxcontrib-plantuml:** ``.. uml::`` and ``.. plantuml::``:
+  :doc:`diagrams <features/media/diagrams>`.
 - **sphinx-simplepdf:** ``.. if-builder::``.
 - **sphinx-immaterial** and **sphinx-toolbox:** ``.. rst-example::``, which shows
   :doc:`reStructuredText and its result <features/code/rst_example>`.

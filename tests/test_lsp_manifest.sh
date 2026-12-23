@@ -52,7 +52,7 @@ check("docs/features/shared/parameters.rst" in libraries["//docs/features:featur
 check(set(libraries["//docs/features:features"]["generated_parse_data"]) ==
       {"docs/features/data/generated_harvest.csv", "docs/features/structure/generated/generated_note.rst"},
       "the features library's generated parse_data is not located")
-check(set(libraries["//docs/features:features"]["generated_images"]) == {"docs/features/data/generated_logo.svg"},
+check(set(libraries["//docs/features:features"]["generated_images"]) == {"docs/features/data/generated_apple.svg"},
       "the features library's generated image is not located")
 generated_docs = [src["generated"] for src in libraries["//docs/features/structure/generated:docs"]["srcs"] if "generated" in src]
 check(len(generated_docs) == 1 and generated_docs[0].endswith("/bin/docs/features/structure/generated/catalog.rst"),

@@ -1334,3 +1334,27 @@ fn test_a_rubric_titles_its_name_and_the_target_above_it() {
         );
     }
 }
+
+#[test]
+fn test_a_diagram_caption_titles_its_name() {
+    // Given
+    let mut uml = rinx_ast::Uml::new(rinx_ast::UmlSource::PlantUml, "A -> B".to_string());
+    uml.name = Some(TargetName::new("retry-flow").into());
+    uml.caption = Some(vec![InlineNode::Text("Trying again".to_string())]);
+    let doc = Document::new(
+        "test.rst".to_string(),
+        vec![Node::directive(Directive::Uml(Box::new(uml)))],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then
+    assert_eq!(
+        index
+            .target_titles
+            .get(&TargetName::new("retry-flow"))
+            .map(String::as_str),
+        Some("Trying again")
+    );
+}
