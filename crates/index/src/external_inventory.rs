@@ -22,8 +22,10 @@ pub struct ExternalInventory {
     pub base_url: String,
     pub project: String,
     pub version: String,
-    /// Every target, by type and then by [`lookup_key`].
-    pub targets: BTreeMap<EntryType, BTreeMap<String, ExternalTarget>>,
+    /// Every target, by type and then by [`lookup_key`]. Several share a key
+    /// where the inventory lists a label or a term in more than one case, in
+    /// its order.
+    pub targets: BTreeMap<EntryType, BTreeMap<String, Vec<ExternalTarget>>>,
 }
 
 /// One target of an [`ExternalInventory`].
@@ -51,18 +53,22 @@ impl ExternalInventory {
     /// entry.
     #[must_use]
     pub fn new(name: InventoryName, base_url: String, inventory: Inventory) -> Self {
-        let mut targets: BTreeMap<EntryType, BTreeMap<String, ExternalTarget>> = BTreeMap::new();
+        let mut targets: BTreeMap<EntryType, BTreeMap<String, Vec<ExternalTarget>>> =
+            BTreeMap::new();
         for entry in inventory.entries {
             let key = lookup_key(&entry.entry_type, &entry.name);
-            targets
+            let listed = targets
                 .entry(entry.entry_type)
                 .or_default()
                 .entry(key)
-                .or_insert(ExternalTarget {
+                .or_default();
+            if listed.iter().all(|target| target.name != entry.name) {
+                listed.push(ExternalTarget {
                     name: entry.name,
                     uri: entry.uri,
                     display_name: entry.display_name,
                 });
+            }
         }
         Self {
             name,
@@ -74,12 +80,21 @@ impl ExternalInventory {
     }
 
     /// The target of type `entry_type` (`py:class`) named `name`, if listed.
+    ///
+    /// A label or a term listed in several cases is the one spelled `name`,
+    /// else the first, as intersphinx searches: which of them a site means is
+    /// not this one's to settle, and its order does not depend on the build.
     #[must_use]
     pub fn lookup(&self, entry_type: &str, name: &str) -> Option<&ExternalTarget> {
         let entry_type = EntryType::new(entry_type).ok()?;
-        self.targets
+        let listed = self
+            .targets
             .get(&entry_type)?
-            .get(&lookup_key(&entry_type, name))
+            .get(&lookup_key(&entry_type, name))?;
+        listed
+            .iter()
+            .find(|target| target.name == name)
+            .or_else(|| listed.first())
     }
 
     /// The href a page at `doc_path` links `target` by.
@@ -125,7 +140,7 @@ impl ExternalInventory {
             .map(|name| TargetName::new(name).as_str().to_string())
             .collect();
         for (entry_type, targets) in &mut self.targets {
-            targets.retain(|key, target| match entry_type.as_str() {
+            targets.retain(|key, listed| match entry_type.as_str() {
                 "std:label" | "std:term" => normalized.contains(key),
                 // `program.option`, reached from an `:option:` written bare
                 // under that program's `.. program::`.
@@ -135,7 +150,7 @@ impl ExternalInventory {
                             .match_indices('.')
                             .any(|(dot, _)| written.contains(&key[dot + 1..]))
                 }
-                _ => written.contains(&target.name),
+                _ => listed.iter().any(|target| written.contains(&target.name)),
             });
         }
         self.targets.retain(|_, targets| !targets.is_empty());
@@ -259,6 +274,25 @@ mod tests {
             inventory.lookup("py:module", "m").unwrap().uri,
             "first.html"
         );
+    }
+
+    #[test]
+    fn test_lookup_prefers_the_exact_spelling_then_the_first_listed() {
+        // Given
+        let inventory = ExternalInventory::new(
+            InventoryName::new("x").unwrap(),
+            String::new(),
+            inventory(&[
+                ("GIL", "std:term", "g.html#term-GIL", None),
+                ("Gil", "std:term", "g.html#term-Gil", None),
+            ]),
+        );
+        let uri = |name: &str| inventory.lookup("std:term", name).map(|t| t.uri.as_str());
+
+        // When / Then
+        assert_eq!(uri("GIL"), Some("g.html#term-GIL"));
+        assert_eq!(uri("Gil"), Some("g.html#term-Gil"));
+        assert_eq!(uri("gil"), Some("g.html#term-GIL"));
     }
 
     fn written(names: &[&str]) -> BTreeSet<String> {

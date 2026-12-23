@@ -19,6 +19,7 @@ mod entity_update;
 mod entity_update_justification;
 mod generated_files;
 mod glossary_general_index;
+mod glossary_term_ids;
 mod glossary_term_markup;
 mod inline_targets;
 mod lsp;

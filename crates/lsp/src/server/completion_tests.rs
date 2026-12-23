@@ -674,7 +674,7 @@ fn test_completion_names_an_option_of_the_ambient_program_alone() {
 #[test]
 fn test_completion_lists_glossary_terms_and_equations() {
     // Given
-    let glossary = ".. glossary::\n\n   widget\n      A thing.\n\n.. math::\n   :label: euler\n\n   e^{i\\pi} = -1\n";
+    let glossary = ".. glossary::\n\n   Widget\n      A thing.\n\n.. math::\n   :label: euler\n\n   e^{i\\pi} = -1\n";
 
     // When
     let terms = targets_at(
@@ -693,7 +693,7 @@ fn test_completion_lists_glossary_terms_and_equations() {
     // Then
     assert_eq!(
         terms.first().map(|(label, _)| label.as_str()),
-        Some("widget")
+        Some("Widget")
     );
     assert_eq!(
         equations.first().map(|(label, _)| label.as_str()),

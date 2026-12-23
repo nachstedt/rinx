@@ -3,8 +3,11 @@ use crate::{
     AliasedTarget, DefinitionKey, DocumentNumbers, DocumentOutline, DocumentToctree, DomainIndex,
     ElementNumbers, EntityFieldHistory, EntityRecord, EntityUpdateRecord, EquationLocation,
     ExternalInventory, GenIndexEntry, GenIndexRedirect, ModuleEntry, NumberingStep, NumrefTarget,
+    TermLocation,
 };
-use rinx_ast::{AttributeValue, EntityId, ObjectName, ObjectType, SectnumOptions, TargetName};
+use rinx_ast::{
+    AttributeValue, EntityId, ObjectName, ObjectType, SectnumOptions, TargetName, TermName,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -92,9 +95,12 @@ pub struct ProjectIndex {
     /// it merges — see [`DocumentOutline`].
     #[serde(default)]
     pub document_outlines: BTreeMap<String, DocumentOutline>,
-    /// Maps normalized glossary term names to the document path containing their definition.
+    /// Where each glossary term is defined, by its name as its glossary
+    /// spells it: Sphinx's inventory, general index and first lookup keep the
+    /// case. A `:term:` may be written in another, so look one up through
+    /// [`Self::find_term`].
     #[serde(default)]
-    pub glossary_terms: BTreeMap<TargetName, String>,
+    pub glossary_terms: BTreeMap<TermName, TermLocation>,
     /// Maps a domain object's qualified name (e.g. `xmlrpc.client.fault`) to
     /// every object type it's been defined under and the document path
     /// containing that `Directive::DomainObject` definition. Keyed by name
@@ -341,7 +347,7 @@ impl ProjectIndex {
             &mut contested.glossary_terms,
             other.glossary_terms,
             incoming.glossary_terms,
-            String::as_str,
+            |location| location.doc_path.as_str(),
         );
         merge_claims(
             &mut self.equations,
@@ -773,12 +779,16 @@ mod tests {
     fn test_merge_combines_glossary_terms_from_two_documents() {
         // Given
         let mut idx1 = ProjectIndex::default();
-        idx1.glossary_terms
-            .insert(TargetName::new("foo"), "glossary_a.rst".to_string());
+        idx1.glossary_terms.insert(
+            TermName::new("foo"),
+            TermLocation::new("glossary_a.rst", "term-foo"),
+        );
 
         let mut idx2 = ProjectIndex::default();
-        idx2.glossary_terms
-            .insert(TargetName::new("bar"), "glossary_b.rst".to_string());
+        idx2.glossary_terms.insert(
+            TermName::new("bar"),
+            TermLocation::new("glossary_b.rst", "term-bar"),
+        );
 
         // When
         idx1.merge(idx2);
@@ -786,19 +796,23 @@ mod tests {
         // Then
         assert_eq!(idx1.ambiguous_definitions, AmbiguousDefinitions::default());
         assert_eq!(idx1.glossary_terms.len(), 2);
-        assert!(idx1.glossary_terms.contains_key(&TargetName::new("foo")));
-        assert!(idx1.glossary_terms.contains_key(&TargetName::new("bar")));
+        assert!(idx1.glossary_terms.contains_key(&TermName::new("foo")));
+        assert!(idx1.glossary_terms.contains_key(&TermName::new("bar")));
     }
 
     #[test]
     fn test_merge_contests_a_glossary_term_two_documents_define() {
         // Given
         let mut idx1 = ProjectIndex::default();
-        idx1.glossary_terms
-            .insert(TargetName::new("environment"), "glossary.rst".to_string());
+        idx1.glossary_terms.insert(
+            TermName::new("environment"),
+            TermLocation::new("glossary.rst", "term-environment"),
+        );
         let mut idx2 = ProjectIndex::default();
-        idx2.glossary_terms
-            .insert(TargetName::new("environment"), "other.rst".to_string());
+        idx2.glossary_terms.insert(
+            TermName::new("environment"),
+            TermLocation::new("other.rst", "term-environment"),
+        );
 
         // When
         idx1.merge(idx2);
@@ -806,7 +820,7 @@ mod tests {
         // Then — neither definition wins.
         assert!(idx1.glossary_terms.is_empty());
         assert_eq!(
-            idx1.ambiguous_definitions.glossary_terms[&TargetName::new("environment")],
+            idx1.ambiguous_definitions.glossary_terms[&TermName::new("environment")],
             BTreeSet::from(["glossary.rst".to_string(), "other.rst".to_string()])
         );
     }
@@ -1161,20 +1175,25 @@ mod tests {
     }
 
     #[test]
-    fn test_merge_duplicate_detection_is_case_insensitive() {
-        // Given — "Environment" and "environment" should collide
+    fn test_merge_keeps_two_terms_differing_only_in_case() {
+        // Given
         let mut idx1 = ProjectIndex::default();
-        idx1.glossary_terms
-            .insert(TargetName::new("Environment"), "a.rst".to_string());
+        idx1.glossary_terms.insert(
+            TermName::new("Environment"),
+            TermLocation::new("a.rst", "term-Environment"),
+        );
         let mut idx2 = ProjectIndex::default();
-        idx2.glossary_terms
-            .insert(TargetName::new("environment"), "b.rst".to_string());
+        idx2.glossary_terms.insert(
+            TermName::new("environment"),
+            TermLocation::new("b.rst", "term-environment"),
+        );
 
         // When
         idx1.merge(idx2);
 
         // Then
-        assert_eq!(idx1.ambiguous_definitions.glossary_terms.len(), 1);
+        assert_eq!(idx1.glossary_terms.len(), 2);
+        assert!(idx1.ambiguous_definitions.is_empty());
     }
     #[test]
     fn test_project_index_round_trips_through_json() {
@@ -1195,9 +1214,10 @@ mod tests {
                 section: None,
             }],
         );
-        index
-            .glossary_terms
-            .insert(TargetName::new("environment"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("environment"),
+            TermLocation::new("glossary.rst", "term-environment"),
+        );
         index.insert_domain_object(ObjectType::Py(PyObjectType::Function), "greet", "api.rst");
         index.genindex_entries.push(GenIndexEntry {
             primary: "greet (function)".to_string(),

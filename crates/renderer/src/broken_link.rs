@@ -73,6 +73,13 @@ pub enum BrokenLinkKind {
     /// of them. Carries the claiming documents, which is where the fix is;
     /// each definition is also reported there, under its family's code.
     AmbiguousTarget { documents: Vec<String> },
+    /// A `:term:` written in a case no term has, while several terms match it
+    /// without: deliberately unresolved, as an ambiguous domain-object
+    /// reference is (real Sphinx links the last one it read).
+    AmbiguousTermReference {
+        /// The terms, as their glossaries spell them.
+        candidates: Vec<String>,
+    },
     /// A `:numref:` whose label names nothing a number is given to — no
     /// label at all, or one on a paragraph or an uncaptioned code block.
     NumberReference,
@@ -136,7 +143,9 @@ impl BrokenLinkKind {
             Self::DocReference => DiagnosticCode::LinkBrokenDoc,
             Self::AnyReference => DiagnosticCode::LinkBrokenAny,
             Self::AmbiguousAnyReference { .. } => DiagnosticCode::LinkAmbiguousAny,
-            Self::AmbiguousTarget { .. } => DiagnosticCode::LinkAmbiguousTarget,
+            Self::AmbiguousTarget { .. } | Self::AmbiguousTermReference { .. } => {
+                DiagnosticCode::LinkAmbiguousTarget
+            }
             Self::UnknownInventory(_) => DiagnosticCode::LinkUnknownInventory,
             Self::NumberReference => DiagnosticCode::LinkBrokenNumref,
             Self::NumberingDisabled => DiagnosticCode::NumrefDisabled,
@@ -181,6 +190,7 @@ impl BrokenLinkKind {
             Self::AnyReference => "any reference",
             Self::AmbiguousAnyReference { .. } => "ambiguous any reference",
             Self::AmbiguousTarget { .. } => "ambiguous target",
+            Self::AmbiguousTermReference { .. } => "ambiguous term",
             Self::UnknownInventory(_) => "reference into an undeclared inventory",
             Self::NumberReference
             | Self::NumberingDisabled
@@ -252,6 +262,9 @@ impl BrokenLinkKind {
             ),
             Self::AmbiguousAnyReference { candidates } => {
                 format!(" (could be {})", candidates.join(" or "))
+            }
+            Self::AmbiguousTermReference { candidates } => {
+                format!(" (could be '{}')", candidates.join("' or '"))
             }
             // One claimant is a document defining the name twice itself.
             Self::AmbiguousTarget { documents } => match documents.as_slice() {

@@ -28,6 +28,8 @@ mod module_entry;
 mod project_index;
 mod section_numbers;
 mod special_page;
+mod term_location;
+mod term_lookup;
 
 pub use aliased_target::AliasedTarget;
 pub use ambiguous_definitions::AmbiguousDefinitions;
@@ -56,3 +58,5 @@ pub use module_entry::ModuleEntry;
 pub use project_index::ProjectIndex;
 pub use section_numbers::DocumentNumbers;
 pub use special_page::SpecialPage;
+pub use term_location::TermLocation;
+pub use term_lookup::TermLookup;

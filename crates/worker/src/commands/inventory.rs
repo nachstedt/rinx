@@ -3,7 +3,7 @@
 //!
 //! The inventory is a projection of the [`ProjectIndex`] and nothing more:
 //! every entry's URI is built by the very function the renderer uses for a
-//! link to the same target (`relative_doc_href`, `term_id`,
+//! link to the same target (`relative_doc_href`,
 //! `domain_object_anchor`), so an entry cannot point somewhere a page's
 //! own link would not.
 
@@ -116,20 +116,16 @@ fn label_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
         .collect()
 }
 
-/// One `std:term` per glossary term.
+/// One `std:term` per glossary term, named as its glossary spells it.
 fn term_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
     index
         .glossary_terms
         .iter()
-        .map(|(term, doc_path)| InventoryEntry {
+        .map(|(term, location)| InventoryEntry {
             name: term.as_str().to_string(),
             entry_type: entry_type("std:term"),
             priority: HIDDEN_FROM_SEARCH,
-            uri: format!(
-                "{}#{}",
-                page_uri(doc_path),
-                rinx_ast::term_id(term.as_str())
-            ),
+            uri: format!("{}#{}", page_uri(&location.doc_path), location.anchor),
             display_name: None,
         })
         .collect()
@@ -219,7 +215,8 @@ fn entry_type(raw: &str) -> EntryType {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{CObjectType, StdObjectType, TargetName};
+    use rinx_ast::{CObjectType, StdObjectType, TargetName, TermName};
+    use rinx_index::TermLocation;
     use rinx_inventory::read_inventory;
 
     fn find<'a>(inventory: &'a Inventory, entry_type: &str, name: &str) -> &'a InventoryEntry {
@@ -327,16 +324,17 @@ mod tests {
     fn test_build_inventory_lists_a_term_at_its_glossary_anchor() {
         // Given
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("build step"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("GIL"),
+            TermLocation::new("glossary.rst", "term-GIL"),
+        );
 
         // When
         let inventory = build_inventory(&index, "Demo", "1.0");
 
         // Then
-        let entry = find(&inventory, "std:term", "build step");
-        assert_eq!(entry.uri, "glossary.html#term-build-step");
+        let entry = find(&inventory, "std:term", "GIL");
+        assert_eq!(entry.uri, "glossary.html#term-GIL");
     }
 
     #[test]

@@ -1,4 +1,4 @@
-use rinx_ast::{EntityId, ObjectName, ObjectType, TargetName};
+use rinx_ast::{EntityId, ObjectName, ObjectType, TargetName, TermName};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -20,7 +20,7 @@ pub struct AmbiguousDefinitions {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub targets: BTreeMap<TargetName, BTreeSet<String>>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub glossary_terms: BTreeMap<TargetName, BTreeSet<String>>,
+    pub glossary_terms: BTreeMap<TermName, BTreeSet<String>>,
     /// Domain objects, by qualified name and then object type: a function and
     /// a class of one name are two definitions, not a contest.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]

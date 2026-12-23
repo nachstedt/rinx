@@ -197,7 +197,7 @@ fn inventory_candidates(
             continue;
         }
         let kind = entry_kind(entry_type.as_str());
-        for target in targets.values() {
+        for target in targets.values().flatten() {
             let mut forms = written_forms(entry_type.as_str(), &target.name);
             if !matches!(selector, InventorySelector::Named(_)) {
                 forms.push(format!("{}:{}", inventory.name.as_str(), target.name));

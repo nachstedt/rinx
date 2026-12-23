@@ -86,7 +86,7 @@ fn test_e2e_any_resolves_every_kind_of_target_the_way_its_own_role_does() {
         "{html}"
     );
     assert!(
-        html.contains("#term-widget\"><span class=\"xref any std std-term\">"),
+        html.contains("#term-Widget\"><span class=\"xref any std std-term\">"),
         "{html}"
     );
     assert!(html.contains(">--verbose</code>"), "{html}");

@@ -23,9 +23,8 @@ pub(super) fn render_glossary(
     let _ = writeln!(html, "<dl class=\"glossary\">");
     for entry in entries {
         for term in &entry.terms {
-            let id = rinx_ast::term_id(&term.name);
-            if ctx.claim_anchor_id(&id) {
-                let id_attr = html_escape::encode_double_quoted_attribute(&id);
+            if let Some(id) = ctx.claim_term_id(&term.name) {
+                let id_attr = html_escape::encode_double_quoted_attribute(id);
                 let _ = write!(html, "  <dt id=\"{id_attr}\">");
             } else {
                 let _ = write!(html, "  <dt>");
@@ -50,8 +49,8 @@ pub(super) fn render_index_anchor(html: &mut String, id: &str) {
 
 #[cfg(test)]
 mod tests {
-    use rinx_ast::{Directive, Document, InlineNode, Node, TargetName};
-    use rinx_index::ProjectIndex;
+    use rinx_ast::{Directive, Document, InlineNode, Node, TermName};
+    use rinx_index::{ProjectIndex, TermLocation};
 
     fn render_doc(doc: &Document) -> String {
         let index = ProjectIndex::default();
@@ -191,9 +190,10 @@ mod tests {
             }])],
         );
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("environment"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("environment"),
+            TermLocation::new("glossary.rst", "term-environment"),
+        );
 
         // When
         let result = crate::render(&doc, &index, &doc.path).html;
@@ -216,9 +216,10 @@ mod tests {
             }])],
         );
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("environment"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("environment"),
+            TermLocation::new("glossary.rst", "term-environment"),
+        );
 
         // When
         let result = crate::render(&doc, &index, &doc.path).html;
@@ -261,9 +262,10 @@ mod tests {
             }])],
         );
         let mut index = ProjectIndex::default();
-        index
-            .glossary_terms
-            .insert(TargetName::new("foo"), "glossary.rst".to_string());
+        index.glossary_terms.insert(
+            TermName::new("foo"),
+            TermLocation::new("glossary.rst", "term-foo"),
+        );
 
         // When
         let result = crate::render(&doc, &index, &doc.path).html;

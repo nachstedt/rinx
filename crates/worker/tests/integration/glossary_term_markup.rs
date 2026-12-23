@@ -30,7 +30,7 @@ fn glossary(terms: &[&str], below: &str) -> String {
 #[test]
 fn test_a_term_shows_its_markup_and_is_named_without_it() {
     // Given — each term, its `id`, what it shows and its name, as Sphinx has
-    // them (its `id` aside, which rinx makes its own way)
+    // them
     for (term, id, shown, name) in [
         (
             "*big* term",
@@ -38,13 +38,8 @@ fn test_a_term_shows_its_markup_and_is_named_without_it() {
             "<em>big</em> term",
             "big term",
         ),
-        (r"\*args", "term-*args", "*args", "*args"),
-        (
-            "range -- of",
-            "term-range----of",
-            "range – of",
-            "range -- of",
-        ),
+        (r"\*args", "term-args", "*args", "*args"),
+        ("range -- of", "term-range-of", "range – of", "range -- of"),
         (
             "|product| key",
             "term-product-key",

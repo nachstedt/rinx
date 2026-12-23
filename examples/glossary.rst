@@ -29,6 +29,17 @@ This page demonstrates the ``.. glossary::`` directive and the ``:term:`` role.
       Every term is listed in the general index. This one is found under
       *S*, its index key, instead of among the symbols.
 
+   CSS
+      A term keeps its case, on the page and in ``objects.inv``. A reference
+      finds it in any case: :term:`css`.
+
+   Make
+      The build tool. It is another term than :term:`make`, since a reference
+      looks for the exact spelling first.
+
+   make
+      To build a target with :term:`Make`.
+
 Sorted Glossary
 ---------------
 

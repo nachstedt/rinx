@@ -187,8 +187,8 @@ mod tests {
     use std::collections::BTreeSet;
 
     use super::*;
-    use rinx_ast::{EntityId, ObjectName};
-    use rinx_index::{EntityRecord, EquationLocation};
+    use rinx_ast::{EntityId, ObjectName, TermName};
+    use rinx_index::{EntityRecord, EquationLocation, TermLocation};
 
     /// The `(line, code, message)` of every warning
     /// [`report_duplicate_definitions`] gives `source`, parsed as `page.rst`.
@@ -335,14 +335,14 @@ mod tests {
     #[test]
     fn test_contest_duplicates_takes_each_family_out_of_its_map() {
         // Given
-        let term = TargetName::new("foo");
+        let term = TermName::new("foo");
         let label = TargetName::new("eq1");
         let name = ObjectName::new("pkg");
         let module = ObjectType::Py(PyObjectType::Module);
         let mut index = ProjectIndex::default();
         index
             .glossary_terms
-            .insert(term.clone(), "page.rst".to_string());
+            .insert(term.clone(), TermLocation::new("page.rst", "term-foo"));
         index.equations.insert(
             label.clone(),
             EquationLocation::new("page.rst".to_string(), 1),

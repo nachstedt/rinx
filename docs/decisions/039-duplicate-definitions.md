@@ -38,7 +38,8 @@ signatures split into junk names, external targets indexed project-wide
    document already holding the key *replaces* it: that is a fresh analysis
    of the same document (the live preview), not a second claimant. A domain
    object is keyed by name and object type, so a function and a class of one
-   name do not contest each other.
+   name do not contest each other, and neither do two glossary terms that
+   differ in case (ADR 051).
 2. **Every claimant is warned, each naming the others**, under a code naming
    the construct: `target.duplicate-name`, `glossary.duplicate-term`,
    `object.duplicate-description` (advising `:no-index:`, as Sphinx does),

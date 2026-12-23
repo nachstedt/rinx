@@ -10,11 +10,13 @@
 //! Sections, labels and `:name:`s are handed ids in document order, as in
 //! docutils. The ids of definitions that a reader predicts from what they
 //! define — `term-…`, `equation-…`, `entity-…` — and of index entries
-//! (`index-0`) are fixed: a section or label whose own id would be one of
+//! (`index-0`) come first: a section or label whose own id would be one of
 //! them gives way, wherever it is written. docutils would let a section
 //! written first keep it, moving the term or leaving the page with the
-//! equation's id twice; keeping these fixed instead means a link to one needs
-//! nothing but its name.
+//! equation's id twice; this way a link to an equation or an entity needs
+//! nothing but its name, and a term's id depends on the terms alone. Those
+//! can ask for one id (`C` and `C++`), so they are numbered among themselves,
+//! as Sphinx numbers them, and the index records the outcome.
 //!
 //! A domain object's id (`py:function:run`) is left out: its colons keep it
 //! apart from every section's.
@@ -25,12 +27,12 @@ use crate::anchor_naming::{entity_anchor, equation_anchor_id};
 use crate::chained_targets::ChainedTargets;
 use crate::directive::Directive;
 use crate::explicit_target::{ExplicitTargetKind, explicit_targets_among};
-use crate::glossary_entry::term_id;
 use crate::inline_lists::for_each_inline_list;
 use crate::inline_node::{InlineNode, written_name};
 use crate::node::Node;
 use crate::section_id::{AnchorIdAllocator, SectionId, section_slug};
 use crate::target_name::TargetName;
+use crate::term_name::TermName;
 use crate::visit::walk_nodes;
 
 /// Which `id` each section, label, `:name:` and inline target of a document
@@ -42,6 +44,8 @@ pub struct DocumentAnchors {
     sections: BTreeMap<usize, SectionId>,
     /// The id of every label, `:name:` and inline target.
     targets: BTreeMap<TargetName, String>,
+    /// The id of every glossary term.
+    terms: BTreeMap<TermName, String>,
     /// The labels whose id the section below them carries.
     on_section: BTreeSet<TargetName>,
     /// The labels chained to a target with a destination, which no place in
@@ -65,7 +69,7 @@ impl DocumentAnchors {
     #[must_use]
     pub fn of(nodes: &[Node]) -> Self {
         let mut anchors = Self::default();
-        reserve_fixed_ids(nodes, &mut anchors.allocator);
+        anchors.take_definition_ids(nodes);
         let chained = ChainedTargets::of(nodes);
         // The labels standing directly above the node at hand.
         let mut labels_above: Vec<TargetName> = Vec::new();
@@ -120,6 +124,14 @@ impl DocumentAnchors {
         self.targets.get(name).map_or(name.as_str(), String::as_str)
     }
 
+    /// The id the glossary term `name` carries, or `None` for a term this
+    /// document does not define. A term defined twice has one, its first
+    /// definition's.
+    #[must_use]
+    pub fn term(&self, name: &TermName) -> Option<&str> {
+        self.terms.get(name).map(String::as_str)
+    }
+
     /// Whether the label `name` needs an anchor of its own: not when the
     /// section below it carries its id, nor when it leads where the target
     /// below it does.
@@ -134,6 +146,49 @@ impl DocumentAnchors {
     #[must_use]
     pub fn allocator(&self) -> AnchorIdAllocator {
         self.allocator.clone()
+    }
+
+    /// Takes the ids that follow from what a definition anywhere in `nodes` is
+    /// called, a glossary term's among them, and those the parser numbered its
+    /// index entries with.
+    fn take_definition_ids(&mut self, nodes: &[Node]) {
+        let Self {
+            allocator, terms, ..
+        } = self;
+        walk_nodes(nodes, &mut |node| {
+            let Node::Directive { directive, .. } = node else {
+                return;
+            };
+            match directive {
+                Directive::Glossary { entries, .. } => {
+                    for term in entries.iter().flat_map(|entry| &entry.terms) {
+                        if !terms.contains_key(&term.name) {
+                            terms.insert(term.name.clone(), allocator.allocate_term(&term.name));
+                        }
+                    }
+                }
+                // A `:nowrap:` equation is written without an id.
+                Directive::Math {
+                    label: Some(label),
+                    nowrap: false,
+                    ..
+                } => allocator.reserve(equation_anchor_id(label.value())),
+                Directive::Entity(entity) => {
+                    allocator.reserve(entity_anchor(entity.id.value().as_str()));
+                }
+                Directive::Index { id, .. } => allocator.reserve(id),
+                _ => {}
+            }
+        });
+        for_each_inline_list(nodes, &mut |inlines| {
+            for inline in inlines {
+                if let InlineNode::RegistryReference { index_id, .. }
+                | InlineNode::IndexReference { index_id, .. } = inline
+                {
+                    allocator.reserve(index_id);
+                }
+            }
+        });
     }
 
     /// The id for the next section, titled `title` and standing directly
@@ -189,43 +244,6 @@ impl DocumentAnchors {
 #[must_use]
 pub fn allocate_section_ids(nodes: &[Node]) -> BTreeMap<usize, SectionId> {
     DocumentAnchors::of(nodes).sections
-}
-
-/// Takes the ids that follow from what a definition anywhere in `nodes` is
-/// called, and those the parser numbered its index entries with.
-fn reserve_fixed_ids(nodes: &[Node], allocator: &mut AnchorIdAllocator) {
-    walk_nodes(nodes, &mut |node| {
-        let Node::Directive { directive, .. } = node else {
-            return;
-        };
-        match directive {
-            Directive::Glossary { entries, .. } => {
-                for term in entries.iter().flat_map(|entry| &entry.terms) {
-                    allocator.reserve(term_id(&term.name));
-                }
-            }
-            // A `:nowrap:` equation is written without an id.
-            Directive::Math {
-                label: Some(label),
-                nowrap: false,
-                ..
-            } => allocator.reserve(equation_anchor_id(label.value())),
-            Directive::Entity(entity) => {
-                allocator.reserve(entity_anchor(entity.id.value().as_str()));
-            }
-            Directive::Index { id, .. } => allocator.reserve(id),
-            _ => {}
-        }
-    });
-    for_each_inline_list(nodes, &mut |inlines| {
-        for inline in inlines {
-            if let InlineNode::RegistryReference { index_id, .. }
-            | InlineNode::IndexReference { index_id, .. } = inline
-            {
-                allocator.reserve(index_id);
-            }
-        }
-    });
 }
 
 #[cfg(test)]
@@ -549,6 +567,36 @@ mod tests {
                 "index-1-1"
             ]
         );
+    }
+
+    #[test]
+    fn test_term_ids_depend_on_the_terms_of_the_page_alone() {
+        // Given — a section and a label written first, two terms asking for
+        // one id, and one of them defined again
+        let nodes = vec![
+            heading("Term 0"),
+            label("term-0"),
+            Node::directive(Directive::Glossary {
+                entries: ["C", "C++", "GIL", "C++"]
+                    .map(|name| GlossaryEntry {
+                        terms: vec![GlossaryTerm::unplaced(name)],
+                        definition: Vec::new(),
+                    })
+                    .into(),
+                sorted: false,
+            }),
+        ];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then
+        let id = |name: &str| anchors.term(&TermName::new(name)).map(str::to_string);
+        assert_eq!(id("C").as_deref(), Some("term-C"));
+        assert_eq!(id("C++").as_deref(), Some("term-0"));
+        assert_eq!(id("GIL").as_deref(), Some("term-GIL"));
+        assert_eq!(id("gil"), None);
+        assert_eq!(section_ids(&nodes), ["term-0-1"]);
     }
 
     #[test]

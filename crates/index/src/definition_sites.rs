@@ -10,7 +10,7 @@
 
 use std::collections::BTreeMap;
 
-use rinx_ast::{EntityId, ObjectName, ObjectType, Position, SectionId, TargetName};
+use rinx_ast::{EntityId, ObjectName, ObjectType, Position, SectionId, TargetName, TermName};
 
 /// What a definition is, as the index names it: the key a lookup by the
 /// index's own maps arrives with.
@@ -20,7 +20,7 @@ pub enum DefinitionKey {
     /// [`crate::ProjectIndex::targets`].
     Label(TargetName),
     /// A glossary term — a key of [`crate::ProjectIndex::glossary_terms`].
-    Term(TargetName),
+    Term(TermName),
     /// A domain object of one type — a key of
     /// [`crate::ProjectIndex::domain_objects`] and one of its types.
     Object(ObjectType, ObjectName),
@@ -111,7 +111,7 @@ mod tests {
             Some(&site(3))
         );
         assert_eq!(
-            sites.get(&DefinitionKey::Term(TargetName::new("install"))),
+            sites.get(&DefinitionKey::Term(TermName::new("install"))),
             None
         );
     }

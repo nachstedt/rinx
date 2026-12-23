@@ -5,8 +5,8 @@
 
 use super::*;
 use rinx_ast::{
-    DescriptionFlags, DomainObjectBody, GlossaryEntry, GlossaryTerm, InlineNode, NonEmptyVector,
-    ObjectName, ObjectType, OptionListItem, OptionSpec, PyObjectType,
+    DescriptionFlags, DocumentAnchors, DomainObjectBody, GlossaryEntry, GlossaryTerm, InlineNode,
+    NonEmptyVector, ObjectName, ObjectType, OptionListItem, OptionSpec, PyObjectType, TermName,
 };
 
 /// A `.. py:data:: name` with no body.
@@ -102,7 +102,7 @@ fn test_analyze_indexes_a_domain_object_inside_a_glossary_definition() {
     let index = analyze(&doc);
 
     // Then — the term and the object it defines are both indexed.
-    assert!(index.glossary_terms.contains_key(&TargetName::new("term")));
+    assert!(index.glossary_terms.contains_key(&TermName::new("term")));
     assert_eq!(
         py_data_document(&index, "IN_GLOSSARY"),
         Some(&"page.rst".to_string())
@@ -171,7 +171,14 @@ fn test_index_node_records_what_a_node_itself_defines() {
     let mut spans = DefinitionSpans::new(None);
 
     // When
-    index_node(&nodes[0], "page.rst", &mut index, &mut spans, &scopes);
+    index_node(
+        &nodes[0],
+        "page.rst",
+        &mut index,
+        &mut spans,
+        &scopes,
+        &DocumentAnchors::of(&nodes),
+    );
 
     // Then
     assert_eq!(
@@ -189,7 +196,14 @@ fn test_index_node_leaves_a_containers_children_to_index_nodes() {
     let mut spans = DefinitionSpans::new(None);
 
     // When
-    index_node(&nodes[0], "page.rst", &mut index, &mut spans, &scopes);
+    index_node(
+        &nodes[0],
+        "page.rst",
+        &mut index,
+        &mut spans,
+        &scopes,
+        &DocumentAnchors::of(&nodes),
+    );
 
     // Then
     assert!(index.domain_objects.is_empty());
