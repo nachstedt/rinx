@@ -10,6 +10,7 @@ use crate::image::ImageOptions;
 use crate::index_entry::{IndexEntry, InvalidIndexEntry};
 use crate::inventory_selector::InventorySelector;
 use crate::link_destination::{HyperlinkTarget, LinkDestination};
+use crate::named::Named;
 use crate::number_format::NumberFormat;
 use crate::registry_target::{Registry, RegistryTarget};
 use crate::script_position::ScriptPosition;
@@ -77,6 +78,7 @@ pub enum NumberReferenceRefusal {
 }
 use crate::object_type::ObjectType;
 use crate::span::Span;
+use crate::target_name::TargetName;
 use crate::target_search_order::TargetSearchOrder;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -144,6 +146,16 @@ pub enum InlineNode {
     /// Plain text, as docutils' generic roles give it: never parsed for
     /// nested markup and never split into a title.
     TitleReference(String),
+    /// An inline internal target, `` _`text` ``: text that is a target of its
+    /// document, as what follows a `.. _text:` is, and carries its anchor.
+    ///
+    /// `text` is prose, set in smart typography; `name` is what it was
+    /// written as, which references name it by, with the id of its
+    /// characters.
+    InternalTarget {
+        text: String,
+        name: Named<TargetName>,
+    },
     /// An inline cross-reference produced by the term role, linking to a glossary entry.
     ///
     /// The `display` field is the visible link text and `term` is the glossary key.
@@ -619,6 +631,7 @@ pub fn inline_plain_text(nodes: &[InlineNode]) -> String {
                 | InlineNode::Program(text)
                 | InlineNode::Script { text, .. }
                 | InlineNode::TitleReference(text)
+                | InlineNode::InternalTarget { text, .. }
                 | InlineNode::Code { text, .. }
                 | InlineNode::AnonymousReference { text, .. }
                 | InlineNode::RefusedRole { text, .. }

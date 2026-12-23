@@ -121,6 +121,23 @@ Internal References
 
 Of course, standard internal references still work: :ref:`home-index`.
 
+Inline Targets
+--------------
+
+A target can also be a phrase of a sentence: _`this very phrase` is one, written
+as its text in backquotes with an underscore before them. `This very phrase`_
+links it, as does an embedded alias, `the phrase above <this very phrase_>`_,
+and ``:ref:`` reaches it from any page when given a title:
+:ref:`the same phrase <this very phrase>`.
+
+Another target may lead to it, as phrase_ does:
+
+.. _phrase: `this very phrase`_
+
+- An inline target works wherever inline markup does, such as _`in a list`.
+
+`In a list`_ links that one. A quoted start-string, (_`), stays text.
+
 Anonymous Hyperlinks
 ====================
 

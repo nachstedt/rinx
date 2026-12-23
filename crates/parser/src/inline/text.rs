@@ -3,7 +3,7 @@
 //! markers off the nodes on the way out.
 
 use regex::Regex;
-use rinx_ast::{Domain, InlineNode, RoleRefusal, inline_plain_text};
+use rinx_ast::{Domain, InlineNode, Named, RoleRefusal, inline_plain_text};
 
 use super::anchored::{AnchoredPatterns, RoleOpening};
 use super::dispatch::handle_inline_match;
@@ -18,7 +18,7 @@ use super::regexes::{Reads, scan_patterns};
 use super::scan_ahead::Ahead;
 use super::simple_reference::{find_simple_reference, simple_reference_at};
 use super::source_map::SourceMap;
-use super::syntax::record_inline_syntax;
+use super::syntax::{internal_target_name, record_inline_syntax};
 use super::typography::apply_smart_typography;
 use crate::context::ParseCtx;
 
@@ -93,7 +93,7 @@ fn scan_inline_text(
         let Some((start, end, candidate)) = earliest else {
             break;
         };
-        let node = match candidate {
+        let mut node = match candidate {
             Candidate::Markup(InlineMarkup::Text) => {
                 from = end;
                 continue;
@@ -121,6 +121,11 @@ fn scan_inline_text(
             inlines.push(InlineNode::Text(
                 paragraph_text[text_start..start].to_string(),
             ));
+        }
+        if let InlineNode::InternalTarget { name, .. } = &mut node {
+            let written = internal_target_name(&paragraph_text[start..end]);
+            let span = map.span(start + written.start, start + written.end, ctx);
+            *name = Named::new(name.value().clone(), ctx.record_name(span));
         }
         record_inline_syntax(&paragraph_text[start..end], &node, start, map, ctx);
         let span = map.span(start, end, ctx);
@@ -284,7 +289,8 @@ fn typeset_node(mut node: InlineNode) -> InlineNode {
     | InlineNode::Emphasis(text)
     | InlineNode::Strong(text)
     | InlineNode::Script { text, .. }
-    | InlineNode::TitleReference(text) = &mut node
+    | InlineNode::TitleReference(text)
+    | InlineNode::InternalTarget { text, .. } = &mut node
     {
         *text = apply_smart_typography(text);
     }
@@ -321,6 +327,8 @@ fn unescape_node(mut node: InlineNode) -> InlineNode {
         | InlineNode::Program(text)
         | InlineNode::Script { text, .. }
         | InlineNode::TitleReference(text)
+        // The name was unescaped while it was read, before typography.
+        | InlineNode::InternalTarget { text, .. }
         // Unlike an inline literal, `:code:` is interpreted text: Sphinx's
         // `code_role` is handed it escaped, so `\*` shows `*` and `\\` a
         // single backslash.

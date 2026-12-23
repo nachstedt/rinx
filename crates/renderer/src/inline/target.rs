@@ -75,6 +75,7 @@ pub(crate) fn reference_target(
         | InlineNode::Program(_)
         | InlineNode::Script { .. }
         | InlineNode::TitleReference(_)
+        | InlineNode::InternalTarget { .. }
         | InlineNode::Hyperlink { .. }
         | InlineNode::AnonymousReference { .. }
         | InlineNode::AnonymousHyperlink { .. }

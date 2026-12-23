@@ -71,8 +71,8 @@ signatures split into junk names, external targets indexed project-wide
 - The serialized index gains a field only when something is contested.
 - Within one document, an explicit target name defined twice defines
   nothing either (#260). `rinx_ast::duplicate_explicit_targets` decides which
-  names that is for every phase — a label, a `:name:`, an entity id, an
-  external target and an embedded `` `text <url>`_ `` share docutils' one
+  names that is for every phase — a label, an inline target, a `:name:`, an
+  entity id, an external target and an embedded `` `text <url>`_ `` share docutils' one
   namespace, and one URL repeated under one name is no clash. The parse
   reports `target.duplicate-name` at each later definition, where the
   editor shows it; the analysis records the name as contested with its

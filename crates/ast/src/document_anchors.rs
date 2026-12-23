@@ -33,13 +33,14 @@ use crate::section_id::{AnchorIdAllocator, SectionId, section_slug};
 use crate::target_name::TargetName;
 use crate::visit::walk_nodes;
 
-/// Which `id` each section, label and `:name:` of a document carries.
+/// Which `id` each section, label, `:name:` and inline target of a document
+/// carries.
 #[derive(Debug, Clone, Default)]
 pub struct DocumentAnchors {
     /// The id of every top-level heading, keyed by its index in the
     /// document's node list.
     sections: BTreeMap<usize, SectionId>,
-    /// The id of every label and `:name:`.
+    /// The id of every label, `:name:` and inline target.
     targets: BTreeMap<TargetName, String>,
     /// The labels whose id the section below them carries.
     on_section: BTreeSet<TargetName>,
@@ -69,11 +70,13 @@ impl DocumentAnchors {
         // The labels standing directly above the node at hand.
         let mut labels_above: Vec<TargetName> = Vec::new();
         for (index, node) in nodes.iter().enumerate() {
+            // Before the section itself: docutils names the inline targets
+            // of a title while it reads it.
+            let named = anchors.name_targets(node, &chained);
             if let Node::Heading { text, .. } = node {
                 let id = anchors.name_section(&inline_plain_text(text), &labels_above);
                 anchors.sections.insert(index, id);
             }
-            let named = anchors.name_targets(node, &chained);
             if node.hands_targets_on() {
                 labels_above.extend(named);
             } else {
@@ -108,9 +111,9 @@ impl DocumentAnchors {
         by_title
     }
 
-    /// The id the label or `:name:` `name` carries — for a name this document
-    /// does not define, the name itself, which is what a label's id is unless
-    /// something else took it. An entity's id is [`entity_anchor`]'s.
+    /// The id the label, `:name:` or inline target `name` carries — for a name
+    /// this document does not define, the name itself, which is what a label's
+    /// id is unless something else took it. An entity's id is [`entity_anchor`]'s.
     #[must_use]
     pub fn target<'a>(&'a self, name: &'a TargetName) -> &'a str {
         self.targets.get(name).map_or(name.as_str(), String::as_str)
@@ -152,21 +155,26 @@ impl DocumentAnchors {
         }
     }
 
-    /// Hands out the ids of the labels and `:name:`s `node` and everything
-    /// nested in it define, returning the names given one now.
+    /// Hands out the ids of the labels, `:name:`s and inline targets `node`
+    /// and everything nested in it define, returning the names given one now.
     fn name_targets(&mut self, node: &Node, chained: &ChainedTargets<'_>) -> Vec<TargetName> {
         let mut named = Vec::new();
         for target in explicit_targets_among(std::slice::from_ref(node), chained) {
-            if matches!(target.kind, ExplicitTargetKind::Chained(_)) {
-                self.chained.insert(target.name);
-                continue;
-            }
-            if target.kind != ExplicitTargetKind::Internal
-                || self.targets.contains_key(&target.name)
-            {
-                continue;
-            }
-            let id = self.allocator.allocate(target.name.as_str());
+            let name = target.name.as_str();
+            let id = match target.kind {
+                ExplicitTargetKind::Chained(_) => {
+                    self.chained.insert(target.name);
+                    continue;
+                }
+                ExplicitTargetKind::Entity | ExplicitTargetKind::Destination(_) => continue,
+                ExplicitTargetKind::Internal | ExplicitTargetKind::Inline
+                    if self.targets.contains_key(&target.name) =>
+                {
+                    continue;
+                }
+                ExplicitTargetKind::Internal => self.allocator.allocate(name),
+                ExplicitTargetKind::Inline => self.allocator.allocate_inline_target(name),
+            };
             self.targets.insert(target.name.clone(), id);
             named.push(target.name);
         }
@@ -555,5 +563,34 @@ mod tests {
         assert_eq!(allocator.allocate("contents"), "contents-1");
         assert_eq!(allocator.allocate("guide"), "guide-1");
         assert_eq!(allocator.allocate("equation-e"), "equation-e-1");
+    }
+
+    #[test]
+    fn test_an_inline_target_takes_its_id_before_the_section_it_titles() {
+        // Given
+        let inline = |text: &str| InlineNode::InternalTarget {
+            text: text.to_string(),
+            name: TargetName::new(text).into(),
+        };
+        let nodes = vec![
+            Node::Heading {
+                level: 2,
+                text: vec![inline("The Setup")],
+                block: None,
+            },
+            Node::paragraph(vec![inline("the setup"), inline("the  set-up!")]),
+        ];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then — spelled as docutils spells an id; the name written again
+        // keeps its first
+        assert_eq!(anchors.target(&TargetName::new("the setup")), "the-setup");
+        assert_eq!(
+            anchors.target(&TargetName::new("the set-up!")),
+            "the-set-up"
+        );
+        assert_eq!(anchors.sections()[&0].as_str(), "the-setup-1");
     }
 }

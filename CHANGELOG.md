@@ -37,9 +37,12 @@ incompatible ways.
   for a name two documents define, it defines nothing: references to it
   report `link.ambiguous-target` instead of linking the last definition, and
   the page writes its anchor `id` only once.
+- Inline internal targets: ``_`text` `` shows its text and makes it a target,
+  which `` `text`_ `` and a titled `:ref:` link to, as in docutils. It was shown
+  as written, without a warning.
 - `emphasis.unclosed`, `strong.unclosed`, `literal.unclosed`,
-  `interpreted.unclosed` and `substitution.unclosed` warn about a
-  start-string no end-string closes (`*foo`, ``` ``foo ```, `|foo`), as
+  `interpreted.unclosed`, `target.unclosed` and `substitution.unclosed` warn
+  about a start-string no end-string closes (`*foo`, ``` ``foo ```, `|foo`), as
   docutils does. The text after it, and after any other inline construct, is
   read as if it started there, so `|*x*` and `*foo_` hold emphasis and a
   reference, and `*x*:sup:`2`` a role.

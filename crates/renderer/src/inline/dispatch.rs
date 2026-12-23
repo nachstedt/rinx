@@ -19,6 +19,7 @@ use super::domain_object_reference::{
 use super::download_reference::{DownloadRef, render_inline_download_reference};
 use super::hyperlink::render_inline_hyperlink;
 use super::index_reference::render_inline_index_reference;
+use super::internal_target::render_internal_target;
 use super::math::{render_equation_reference, render_inline_math};
 use super::number_reference::render_number_reference_node;
 use super::option_reference::render_inline_option_reference;
@@ -59,15 +60,9 @@ pub(crate) fn render_inline(
         rinx_ast::InlineNode::Text(text) => {
             let _ = write!(html, "{}", html_escape::encode_text(text));
         }
-        rinx_ast::InlineNode::Emphasis(text) => {
-            let _ = write!(html, "<em>{}</em>", html_escape::encode_text(text));
-        }
-        rinx_ast::InlineNode::Strong(text) => {
-            let _ = write!(html, "<strong>{}</strong>", html_escape::encode_text(text));
-        }
-        rinx_ast::InlineNode::Literal(text) => {
-            let _ = write!(html, "<code>{}</code>", html_escape::encode_text(text));
-        }
+        rinx_ast::InlineNode::Emphasis(text) => render_plain_element(html, "em", text),
+        rinx_ast::InlineNode::Strong(text) => render_plain_element(html, "strong", text),
+        rinx_ast::InlineNode::Literal(text) => render_plain_element(html, "code", text),
         rinx_ast::InlineNode::Program(text) => {
             let _ = write!(
                 html,
@@ -81,8 +76,9 @@ pub(crate) fn render_inline(
             classes,
         } => render_inline_script(html, *position, text, classes),
         // docutils' HTML writers and Sphinx's alike draw a title as `<cite>`.
-        rinx_ast::InlineNode::TitleReference(text) => {
-            let _ = write!(html, "<cite>{}</cite>", html_escape::encode_text(text));
+        rinx_ast::InlineNode::TitleReference(text) => render_plain_element(html, "cite", text),
+        rinx_ast::InlineNode::InternalTarget { text, name } => {
+            render_internal_target(html, text, ctx.claim_target_id(Some(name.value())));
         }
         // Self-contained despite carrying a span: rendering an equation needs
         // the math backend, not the index.
@@ -180,6 +176,11 @@ pub(crate) fn render_inline(
             render_cross_reference(html, inline, ctx);
         }
     }
+}
+
+/// Renders `text` as the element `tag`, which has no attributes.
+fn render_plain_element(html: &mut String, tag: &str, text: &str) {
+    let _ = write!(html, "<{tag}>{}</{tag}>", html_escape::encode_text(text));
 }
 
 /// Renders the roles linking a numbered document in a registry outside the
@@ -400,7 +401,8 @@ fn render_cross_reference(
         | rinx_ast::InlineNode::DownloadReference { .. }
         | rinx_ast::InlineNode::Program(_)
         | rinx_ast::InlineNode::Script { .. }
-        | rinx_ast::InlineNode::TitleReference(_) => {
+        | rinx_ast::InlineNode::TitleReference(_)
+        | rinx_ast::InlineNode::InternalTarget { .. } => {
             unreachable!("render_inline routes only cross-reference variants here")
         }
     }
@@ -555,6 +557,18 @@ fn render_domain_object(html: &mut String, inline: &rinx_ast::InlineNode, ctx: &
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_render_plain_element_escapes_its_text() {
+        // Given
+        let mut html = String::new();
+
+        // When
+        render_plain_element(&mut html, "em", "a < b");
+
+        // Then
+        assert_eq!(html, "<em>a &lt; b</em>");
+    }
 
     #[test]
     fn test_render_refused_role_shows_a_numref_unlinked() {

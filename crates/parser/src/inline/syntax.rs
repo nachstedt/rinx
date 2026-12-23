@@ -1,6 +1,6 @@
 //! Recording the names an inline construct writes, for an editor colouring
 //! them — see [`rinx_ast::SyntaxTable`]: a role's `:name:`, what a reference
-//! leads to, a `|substitution|`.
+//! leads to, the name an inline target defines, a `|substitution|`.
 //!
 //! Read off the text the scan matched, once it knows what node the match
 //! made, so only a construct the scan read as a role or reference is
@@ -8,7 +8,7 @@
 
 use std::ops::Range;
 
-use rinx_ast::{InlineNode, TokenKind, TokenModifiers};
+use rinx_ast::{InlineNode, TokenKind, TokenModifier, TokenModifiers};
 
 use super::backquotes::backquotes;
 use super::source_map::SourceMap;
@@ -32,7 +32,13 @@ pub(super) fn record_inline_syntax(
                 ctx.record_ignored_role(name, span);
             }
         }
-        ctx.record_token(kind, TokenModifiers::NONE, span);
+        let modifiers = match node {
+            InlineNode::InternalTarget { .. } => {
+                TokenModifiers::NONE.with(TokenModifier::Declaration)
+            }
+            _ => TokenModifiers::NONE,
+        };
+        ctx.record_token(kind, modifiers, span);
     }
 }
 
@@ -40,6 +46,9 @@ pub(super) fn record_inline_syntax(
 fn inline_tokens(matched: &str, node: &InlineNode) -> Vec<(TokenKind, Range<usize>)> {
     if matches!(node, InlineNode::SubstitutionReference { .. }) {
         return vec![(TokenKind::Substitution, substitution_range(matched))];
+    }
+    if matches!(node, InlineNode::InternalTarget { .. }) {
+        return vec![(TokenKind::Reference, internal_target_name(matched))];
     }
     let mut tokens = Vec::new();
     let Some((open, close)) = backquotes(matched) else {
@@ -72,6 +81,12 @@ fn inline_tokens(matched: &str, node: &InlineNode) -> Vec<(TokenKind, Range<usiz
         tokens.push((TokenKind::Role, close + 1..matched.len()));
     }
     tokens
+}
+
+/// The name in `matched`, an inline internal target: what stands between its
+/// `` _` `` and its closing backquote.
+pub(super) fn internal_target_name(matched: &str) -> Range<usize> {
+    "_`".len()..matched.len() - "`".len()
 }
 
 /// A substitution's `|name|`, without the `_` or `__` that makes it a
@@ -141,6 +156,26 @@ mod tests {
             found,
             vec![(TokenKind::Role, 1, 6), (TokenKind::Reference, 18, 23)]
         );
+    }
+
+    #[test]
+    fn test_an_inline_target_records_its_name_as_a_declaration() {
+        // When
+        let map = crate::blocks::parse_source_map("test.rst", "An _`inline spot` here.");
+
+        // Then
+        let [token] = map.syntax.tokens.as_slice() else {
+            panic!("{:?}", map.syntax.tokens);
+        };
+        assert_eq!(token.kind, TokenKind::Reference);
+        assert!(token.modifiers.contains(TokenModifier::Declaration));
+        assert_eq!((token.span.start.column, token.span.end.column), (6, 17));
+    }
+
+    #[test]
+    fn test_internal_target_name_is_what_the_backquotes_hold() {
+        // When / Then
+        assert_eq!(internal_target_name("_`ab`"), 2..4);
     }
 
     #[test]
