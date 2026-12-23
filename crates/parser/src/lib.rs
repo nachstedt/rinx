@@ -16,6 +16,7 @@ pub(crate) mod parser_config;
 pub(crate) mod syntax_recorder;
 pub(crate) mod tab_expansion;
 pub(crate) mod templating;
+pub(crate) mod vertical_whitespace;
 pub(crate) mod width;
 
 pub use blocks::{Parsed, PrefixParse, parse, parse_prefix, target_destination_start};

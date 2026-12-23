@@ -9,6 +9,7 @@ use crate::document_roles::{DocumentRoles, RolesInForce};
 use crate::headings::{Adornment, detect_adornment, try_parse_heading};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
 use crate::syntax_recorder::SyntaxRecorder;
+use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 use rinx_ast::{
     BlockKind, CodeLanguage, Diagnostic, DiagnosticCode, Document, Node, Span, SuppressionCodes,
     SuppressionSite,
@@ -188,6 +189,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     };
     let ctx = templated_ctx.as_ref().unwrap_or(ctx);
 
+    let input = vertical_whitespace_as_spaces(input);
     let all_lines: Vec<&str> = input.lines().collect();
     // The document's leading field list is metadata, not content: consuming it
     // here keeps it out of the block parser, where it would otherwise render as
