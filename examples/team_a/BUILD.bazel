@@ -1,14 +1,17 @@
-"""Team A documentation library."""
-
 load("@rinx//:defs.bzl", "rinx_library")
 
 rinx_library(
     name = "docs",
     srcs = glob(["*.rst"]),
-    deps = [],
+    # This team writes C: a `.. function::` is one of C.
     default_domain = "c",
-    # `index.rst` draws PlantUML diagrams, and diagram compilation is opt-in
-    # per library — without this the parse fails, naming the attribute.
+    # And it draws diagrams, which Team B does not pay for.
     diagrams = True,
     visibility = ["//visibility:public"],
+)
+
+# Shown in the documentation, by docs/rules.rst.
+exports_files(
+    ["BUILD.bazel"],
+    visibility = ["//docs:__pkg__"],
 )

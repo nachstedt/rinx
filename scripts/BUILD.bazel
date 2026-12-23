@@ -18,7 +18,7 @@ py_library(
     imports = ["."],
 )
 
-# The CPython benchmark: general RST coverage. See docs/benchmark.rst.
+# The CPython benchmark: general RST coverage. See docs/dev/benchmarking.md.
 py_binary(
     name = "benchmark",
     srcs = [

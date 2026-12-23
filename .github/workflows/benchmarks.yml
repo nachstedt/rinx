@@ -1,4 +1,4 @@
-# Builds the two benchmark corpora (docs/benchmark.rst) — CPython's
+# Builds the two benchmark corpora (docs/dev/benchmarking.md) — CPython's
 # documentation and useblocks' sphinx-needs demo — and uploads their rendered
 # sites as the `benchmarks` artifact, which the Pages workflows publish under
 # benchmarks/ of main/, each pr/<N>/ and the newest release

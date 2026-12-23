@@ -1,19 +1,9 @@
-"""
-A small multi-team project: two teams' libraries, assembled into one site.
-
-Every feature has a page of its own under `docs/features/`; this shows how a
-project of several packages fits together.
-
-  bazel build //examples:site          # build the full site
-  bazel build //examples/team_a:docs   # build team_a in isolation
-"""
-
 load("@rinx//:defs.bzl", "rinx_library", "rinx_site")
 
 rinx_library(
     name = "root_docs",
     srcs = ["index.rst"],
-    # The libraries owning the documents `index.rst`'s toctree names.
+    # The toctree of index.rst leads into these.
     deps = [
         "//examples/team_a:docs",
         "//examples/team_b:docs",
@@ -24,8 +14,12 @@ rinx_site(
     name = "site",
     config = "rinx.toml",
     strict_links = True,
-    # Only the root library. Every other library reaches the site transitively
-    # through `root_docs`'s toctree deps: `RinxInfo.ast_files` is a depset that
-    # carries its deps' ASTs along.
+    # The libraries of the teams come along with this one.
     deps = [":root_docs"],
+)
+
+# Shown in the documentation, by docs/rules.rst.
+exports_files(
+    ["BUILD.bazel"],
+    visibility = ["//docs:__pkg__"],
 )

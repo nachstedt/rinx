@@ -142,10 +142,8 @@ Where to go next
 - :ref:`rules` lists every attribute of the four rules. Among them are
   ``parse_data`` for the files ``.. include::`` reads, ``images``,
   ``diagrams = True`` for PlantUML, and doctests.
-- :ref:`syntax` lists which reStructuredText and Sphinx constructs rinx
-  understands.
-- To split documentation between teams, give each team a ``rinx_library`` and
-  list it in the ``deps`` of the library whose toctree includes it. The
-  `example site <../example-site/examples/index.html>`__ is built exactly that way.
+- :ref:`features` shows everything you can write, and :ref:`compatibility` lists
+  it all in one table.
+- :ref:`Several teams, one site <several-teams>` splits a project between teams.
 - To give the site its own name and look, use the site's ``config``,
   ``template`` and ``css`` attributes.

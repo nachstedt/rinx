@@ -2,7 +2,7 @@
 
 Clones a pinned CPython release, builds its `Doc/` tree with rinx in a
 generated Bazel workspace, times the build, and reports what the corpus uses
-that rinx does not support. See docs/benchmark.rst.
+that rinx does not support. See docs/dev/benchmarking.md.
 """
 
 import argparse

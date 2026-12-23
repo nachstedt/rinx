@@ -1,20 +1,16 @@
 .. _team-b-index:
 
-Team B: Infrastructure Guide
-============================
+Team B: Keeping it running
+==========================
 
-This guide covers the infrastructure components maintained by Team B.
+We look after the machines.
 
-Overview
---------
+When something is slow
+----------------------
 
-The infrastructure layer handles deployment, monitoring, and scaling
-of all services across the platform.
+#. Look at the dashboard.
+#. Look at what was changed last.
+#. Undo that.
 
-Configuration
--------------
-
-All configuration is managed via environment variables and checked into
-the infra repository under the config directory.
-
-See also :ref:`home-index`, :ref:`team-a-index`, and :ref:`team-b-index`.
+It is never the network. If the :ref:`login <login-flow>` fails, ask
+:ref:`Team A <team-a-index>`.
