@@ -4,7 +4,7 @@
 use rinx_ast::{Domain, InlineNode, InventorySelector};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::regexes::REF_REGEX;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:ref:`, also spelled `:std:ref:`.
@@ -19,8 +19,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// Whether the label exists, and the title it shows when no explicit title is written, are
 /// decided while rendering.
 pub(crate) fn handle_ref_match(m_str: &str) -> InlineNode {
-    let caps = REF_REGEX.captures(m_str).unwrap();
-    let (display, target) = split_optional_title(&caps["target"]);
+    let (display, target) = split_optional_title(backquoted_text(m_str));
     InlineNode::Reference {
         display,
         target,

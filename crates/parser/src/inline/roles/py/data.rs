@@ -1,6 +1,7 @@
 use regex::Captures;
 use rinx_ast::{Domain, InlineNode, ObjectType};
 
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::regexes::{C_MEMBER_ROLE_REGEX, PY_DATA_ROLE_REGEX};
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
@@ -61,7 +62,7 @@ fn data_reference(caps: &Captures<'_>, m_str: &str, default_domain: Domain) -> I
         .unwrap_or(default_domain);
     match ObjectType::from_role_name(domain, &caps["role"]) {
         Some(object_type) => {
-            parse_domain_object_target(&caps["name"], domain).into_inline_node(object_type)
+            parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type)
         }
         None => InlineNode::Text(m_str.to_string()),
     }

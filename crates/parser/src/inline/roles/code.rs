@@ -10,7 +10,7 @@
 
 use rinx_ast::{InlineNode, ResolvedLanguage};
 
-use crate::inline::regexes::CODE_ROLE_REGEX;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:code:`. No `:external:` prefix and no domain: it is markup, not a
@@ -26,9 +26,8 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// Builds the `InlineNode` for a matched `:code:` role: unhighlighted, with
 /// no classes of its own.
 pub(crate) fn handle_code_match(m_str: &str) -> InlineNode {
-    let caps = CODE_ROLE_REGEX.captures(m_str).unwrap();
     InlineNode::Code {
-        text: caps["code"].to_string(),
+        text: backquoted_text(m_str).to_string(),
         language: ResolvedLanguage::None,
         classes: Vec::new(),
         span: None,

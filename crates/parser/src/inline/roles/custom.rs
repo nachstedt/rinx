@@ -9,6 +9,7 @@ use rinx_ast::InlineNode;
 
 use super::script::script_node;
 use crate::document_roles::{CodeRole, CustomRole, DocumentRoles};
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::regexes::NAMED_ROLE_REGEX;
 
 /// Builds the `InlineNode` for a role the document defined with `.. role::`,
@@ -21,7 +22,7 @@ pub(crate) fn handle_custom_role_match(
     let caps = NAMED_ROLE_REGEX
         .captures(m_str)
         .expect("the caller matched this text with this regex");
-    let text = &caps["target"];
+    let text = backquoted_text(m_str);
     Some(match roles?.lookup(&caps["role"])? {
         CustomRole::Code(CodeRole { language, classes }) => InlineNode::Code {
             text: text.to_string(),

@@ -9,7 +9,7 @@
 
 use rinx_ast::InlineNode;
 
-use crate::inline::regexes::TITLE_REFERENCE_ROLE_REGEX;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 use crate::inline::typography::apply_smart_typography;
 
@@ -25,8 +25,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// Builds the `InlineNode` for a matched `:title-reference:`, `:title:` or
 /// `:t:` role.
 pub(crate) fn handle_title_reference_match(m_str: &str) -> InlineNode {
-    let caps = TITLE_REFERENCE_ROLE_REGEX.captures(m_str).unwrap();
-    title_reference_node(&caps["text"])
+    title_reference_node(backquoted_text(m_str))
 }
 
 /// The node a title — written with its role or as bare interpreted text —

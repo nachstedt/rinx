@@ -3,7 +3,7 @@
 use rinx_ast::{Domain, InlineNode, InventorySelector};
 
 use crate::explicit_title::split_display_and_target;
-use crate::inline::regexes::TERM_ROLE_REGEX;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:term:`, also spelled `:std:term:`.
@@ -17,8 +17,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// Builds the `InlineNode` for a matched `:term:` (or `:std:term:`) role. Whether a glossary
 /// defines the term is decided while rendering.
 pub(crate) fn handle_term_match(m_str: &str) -> InlineNode {
-    let caps = TERM_ROLE_REGEX.captures(m_str).unwrap();
-    let (display, term) = split_display_and_target(&caps["content"]);
+    let (display, term) = split_display_and_target(backquoted_text(m_str));
     InlineNode::TermReference {
         display,
         term,

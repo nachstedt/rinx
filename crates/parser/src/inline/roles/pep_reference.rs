@@ -7,8 +7,8 @@
 
 use rinx_ast::{DocutilsPepNumber, InlineNode, RoleRefusal};
 
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::escapes::unescape;
-use crate::inline::regexes::PEP_REFERENCE_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// docutils' `:pep-reference:`, `:pep:`'s plain sibling. No `:external:`
@@ -27,8 +27,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// refused like any other text that is not a number from 0 to 9999, and
 /// becomes an [`InlineNode::RefusedRole`] showing the role's source.
 pub(crate) fn handle_pep_reference_match(m_str: &str) -> InlineNode {
-    let caps = PEP_REFERENCE_ROLE_REGEX.captures(m_str).unwrap();
-    let target = unescape(&caps["target"]);
+    let target = unescape(backquoted_text(m_str));
     match DocutilsPepNumber::parse(&target) {
         Ok(number) => InlineNode::DocutilsPepReference { number, span: None },
         Err(_) => InlineNode::RefusedRole {

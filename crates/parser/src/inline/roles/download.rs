@@ -11,7 +11,7 @@
 use rinx_ast::{AssetUri, InlineNode};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::regexes::DOWNLOAD_ROLE_REGEX;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:download:`. No `:external:` prefix: it names a file this site serves,
@@ -30,8 +30,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// `!`. The target is otherwise kept as written, relative or `/`-absolute,
 /// because resolving it needs the referencing document's path.
 pub(crate) fn handle_download_match(m_str: &str) -> InlineNode {
-    let caps = DOWNLOAD_ROLE_REGEX.captures(m_str).unwrap();
-    let content = &caps["target"];
+    let content = backquoted_text(m_str);
     if let Some(text) = content.strip_prefix('!') {
         return InlineNode::DownloadReference {
             display: None,

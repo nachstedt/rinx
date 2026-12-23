@@ -73,6 +73,16 @@ incompatible ways.
 - A start-string between an opening and its matching closing bracket or
   quote, as in `"*"` or `(*)`, opens no inline markup, as in docutils, so
   `"*" and *a*` no longer emphasizes `" and *a`.
+- The backquote ending a role's text or a phrase reference must be followed by
+  whitespace or punctuation and not follow whitespace, as in docutils. So
+  ``:sub:`2`s`` and `` `name`_s`` report `interpreted.unclosed` instead of
+  closing inside a word, and a role's text may hold a backquote that closes
+  nothing, such as an escaped one.
+- A role or reference that is reported and shown as its source keeps the
+  source's backslashes, as in docutils.
+- An embedded URI ending in an underscore (`` `x <https://x.org/a_>`_ ``) is no
+  longer read as the name of a target, and an email address given as a link's
+  destination becomes a `mailto:` link, as in docutils.
 - An explicit target's name ends at a colon followed by a blank, and may be
   escaped or backquoted, as in docutils: `.. _py:mod: url` names `py:mod`
   rather than `py`, so `py:mod_` links to it. `target.malformed` warns at a

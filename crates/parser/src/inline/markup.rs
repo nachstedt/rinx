@@ -185,6 +185,12 @@ impl Closes {
             interpreted: find_interpreted_closes(text),
         }
     }
+
+    /// Every backquote that closes interpreted text or a phrase reference —
+    /// see [`find_interpreted_closes`].
+    pub(super) fn interpreted(&self) -> &[(usize, Trailer, usize)] {
+        &self.interpreted
+    }
 }
 
 /// The earliest construct, or start-string read as text or refused, in
@@ -248,8 +254,7 @@ pub(super) fn inline_markup_at(
         StartString::Interpreted => match try_match_interpreted(text, from, i, &closes.interpreted)
         {
             Some(found) => Some(found),
-            // Closed, but by a hyperlink reference's backquote, or after a
-            // role: the role table reads those.
+            // Closed, but after a role: the role table reads that.
             None if closes_interpreted_text(text, i, &closes.interpreted) => return None,
             None => None,
         },
@@ -586,13 +591,12 @@ mod tests {
     }
 
     #[test]
-    fn test_find_inline_markup_leaves_a_closed_role_and_a_phrase_reference_alone() {
-        // Given / When / Then — the role table reads both
+    fn test_find_inline_markup_leaves_a_closed_role_alone() {
+        // Given / When / Then — the role table reads it
         assert_eq!(
             find_inline_markup(":r:`x`", 0, &Closes::find(":r:`x`")),
             None
         );
-        assert_eq!(find_inline_markup("`x`_", 0, &Closes::find("`x`_")), None);
     }
 
     #[test]

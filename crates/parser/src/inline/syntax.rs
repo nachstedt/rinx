@@ -10,6 +10,7 @@ use std::ops::Range;
 
 use rinx_ast::{InlineNode, TokenKind, TokenModifiers};
 
+use super::backquotes::backquotes;
 use super::source_map::SourceMap;
 use crate::context::ParseCtx;
 use crate::explicit_title::role_target_range;
@@ -71,14 +72,6 @@ fn inline_tokens(matched: &str, node: &InlineNode) -> Vec<(TokenKind, Range<usiz
         tokens.push((TokenKind::Role, close + 1..matched.len()));
     }
     tokens
-}
-
-/// The byte offsets of the first and last backquote of `matched`, when it
-/// holds two.
-fn backquotes(matched: &str) -> Option<(usize, usize)> {
-    let open = matched.find('`')?;
-    let close = matched.rfind('`')?;
-    (close > open).then_some((open, close))
 }
 
 /// A substitution's `|name|`, without the `_` or `__` that makes it a
@@ -227,12 +220,5 @@ mod tests {
     fn test_substitution_range_drops_a_reference_underscore() {
         // When / Then
         assert_eq!(substitution_range("|logo|__"), 0..6);
-    }
-
-    #[test]
-    fn test_backquotes_needs_two() {
-        // When / Then
-        assert_eq!(backquotes("a`b`c"), Some((1, 3)));
-        assert_eq!(backquotes("a`b"), None);
     }
 }

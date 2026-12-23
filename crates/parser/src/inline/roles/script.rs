@@ -10,6 +10,7 @@
 
 use rinx_ast::{InlineNode, ScriptPosition};
 
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::regexes::SCRIPT_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 use crate::inline::typography::apply_smart_typography;
@@ -30,7 +31,7 @@ pub(crate) fn handle_script_match(m_str: &str) -> InlineNode {
     let caps = SCRIPT_ROLE_REGEX.captures(m_str).unwrap();
     let position = ScriptPosition::from_role_name(&caps["role"])
         .expect("the regex matches only the four script role names");
-    script_node(position, &caps["text"], Vec::new())
+    script_node(position, backquoted_text(m_str), Vec::new())
 }
 
 /// The node a script role — built in or derived with `.. role::` — shows

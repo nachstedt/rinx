@@ -1,5 +1,6 @@
 use rinx_ast::{Domain, InlineNode, ObjectType};
 
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::regexes::FUNC_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
@@ -20,7 +21,7 @@ pub(crate) fn handle_func_match(m_str: &str, default_domain: Domain) -> InlineNo
         .name("domain")
         .and_then(|m| m.as_str().parse::<Domain>().ok())
         .unwrap_or(default_domain);
-    let target = parse_domain_object_target(&caps["name"], domain);
+    let target = parse_domain_object_target(backquoted_text(m_str), domain);
     // Both domains currently define "func", so this always resolves.
     let object_type =
         ObjectType::from_role_name(domain, "func").expect("every domain defines a 'func' role");
