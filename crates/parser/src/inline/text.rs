@@ -70,11 +70,15 @@ pub(crate) fn parse_titling_inline_text(
     ctx: &ParseCtx<'_>,
 ) -> (Vec<InlineNode>, Option<String>) {
     let (nodes, name) = parse_named_inline_text(raw_text, default_domain, map, ctx);
-    let substituted = nodes
-        .iter()
-        .any(|node| matches!(node, InlineNode::SubstitutionReference { .. }));
-    let differs = substituted || inline_plain_text(&nodes) != name;
+    let differs = has_substitution(&nodes) || inline_plain_text(&nodes) != name;
     (nodes, differs.then_some(name))
+}
+
+/// Whether what `nodes` show depends on a substitution's definition.
+pub(crate) fn has_substitution(nodes: &[InlineNode]) -> bool {
+    nodes
+        .iter()
+        .any(|node| matches!(node, InlineNode::SubstitutionReference { .. }))
 }
 
 /// The scanned nodes as the document holds them: their prose set in smart
@@ -457,6 +461,16 @@ mod tests {
             shown_nodes(written(), &ParseCtx::default()),
             [InlineNode::Text("it\u{2019}s 1\u{2013}2*".to_string())]
         );
+    }
+
+    #[test]
+    fn test_has_substitution_finds_a_reference_among_other_nodes() {
+        // Given / When / Then
+        for (raw, expected) in [("a *b* |c|", true), ("a *b* ``|c|``", false), ("", false)] {
+            let ctx = ParseCtx::default();
+            let nodes = parse_inline_text_mapped(raw, Domain::Py, &SourceMap::none(), &ctx);
+            assert_eq!(has_substitution(&nodes), expected, "{raw}");
+        }
     }
 
     #[test]

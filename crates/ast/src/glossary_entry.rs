@@ -1,3 +1,5 @@
+use std::borrow::Cow;
+
 use serde::{Deserialize, Serialize};
 
 use unicode_normalization::UnicodeNormalization;
@@ -20,28 +22,22 @@ pub struct GlossaryEntry {
 }
 
 impl GlossaryEntry {
-    /// What `:sorted:` orders the entries by: the first term as shown,
-    /// lowercased and decomposed, so an accented letter follows its base.
+    /// What `:sorted:` orders the entries by: the first term, lowercased and
+    /// decomposed, so an accented letter follows its base.
     ///
-    /// Sphinx sorts before smart typography, so its dashes, ellipses and
-    /// quotes are spelled out again: `a -- b` precedes `a b`, though a dash
-    /// follows every letter.
+    /// Sphinx sorts before smart typography, as it names terms: `a -- b`
+    /// precedes `a b`, though a dash follows every letter. So a term counts by
+    /// its name, unless it is [`GlossaryTerm::sorted_as_shown`]. The dashes,
+    /// ellipses and quotes typography made in such a term do count as shown,
+    /// unlike in Sphinx.
     #[must_use]
     pub fn sort_key(&self) -> String {
-        let shown = self
-            .terms
-            .first()
-            .map(|term| inline_plain_text(&term.text))
-            .unwrap_or_default();
-        shown
-            .replace('\u{2014}', "---")
-            .replace('\u{2013}', "--")
-            .replace('\u{2026}', "...")
-            .replace(['\u{2018}', '\u{2019}'], "'")
-            .replace(['\u{201C}', '\u{201D}'], "\"")
-            .to_lowercase()
-            .nfd()
-            .collect()
+        let text = match self.terms.first() {
+            Some(term) if term.sorted_as_shown => Cow::Owned(inline_plain_text(&term.text)),
+            Some(term) => Cow::Borrowed(term.name.as_str()),
+            None => Cow::Borrowed(""),
+        };
+        text.to_lowercase().nfd().collect()
     }
 }
 
@@ -57,6 +53,12 @@ pub struct GlossaryTerm {
     pub name: TermName,
     /// The term as shown, its index key (`term : key`) stripped.
     pub text: Vec<InlineNode>,
+    /// Whether a `:sorted:` glossary orders the term by [`Self::text`] rather
+    /// than by [`Self::name`], which says something else than the author
+    /// wrote: it calls a substitution by its name, not its content, and makes
+    /// one space of several or of a non-breaking one.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub sorted_as_shown: bool,
     /// The index key (`term : key`): the heading of the general index the
     /// term is filed under, instead of its first letter.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -75,6 +77,7 @@ impl GlossaryTerm {
         Self {
             text: vec![InlineNode::Text(name.to_string())],
             name: TermName::new(name),
+            sorted_as_shown: false,
             index_key: None,
             block: None,
         }
@@ -86,28 +89,35 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_sort_key_folds_the_first_term_as_shown() {
-        // Given
-        let entry = GlossaryEntry {
-            terms: vec![
-                GlossaryTerm {
-                    name: TermName::new("x"),
-                    text: vec![
-                        InlineNode::Emphasis("É".to_string()),
-                        InlineNode::Text(
-                            " \u{2013} B\u{2026} \u{201C}it\u{2019}s\u{201D}".to_string(),
-                        ),
-                    ],
-                    index_key: None,
-                    block: None,
-                },
-                GlossaryTerm::unplaced("a"),
+    fn test_sort_key_folds_the_first_term() {
+        // Given — a term shown as something else than it is called
+        let named = GlossaryTerm {
+            text: vec![
+                InlineNode::Emphasis("Ü".to_string()),
+                InlineNode::Text(" – x".to_string()),
             ],
-            definition: vec![],
+            ..GlossaryTerm::unplaced("É -- B… “it's”")
         };
+        let shown = GlossaryTerm {
+            sorted_as_shown: true,
+            ..named.clone()
+        };
+        for (terms, key) in [
+            (
+                vec![named, GlossaryTerm::unplaced("a")],
+                "e\u{301} -- b… “it's”",
+            ),
+            (vec![shown], "u\u{308} – x"),
+            (vec![], ""),
+        ] {
+            let entry = GlossaryEntry {
+                terms,
+                definition: vec![],
+            };
 
-        // When / Then
-        assert_eq!(entry.sort_key(), "e\u{301} -- b... \"it's\"");
+            // When / Then
+            assert_eq!(entry.sort_key(), key);
+        }
     }
 
     #[test]
@@ -130,20 +140,22 @@ mod tests {
     }
 
     #[test]
-    fn test_glossary_term_writes_its_index_key_only_when_it_has_one() {
+    fn test_glossary_term_writes_what_few_terms_have_only_when_it_has_it() {
         // Given
         let plain = GlossaryTerm::unplaced("foo");
-        let keyed = GlossaryTerm {
+        let full = GlossaryTerm {
             index_key: Some("F".to_string()),
+            sorted_as_shown: true,
             ..plain.clone()
         };
-        for (term, written) in [(plain, false), (keyed, true)] {
+        for (term, written) in [(plain, false), (full, true)] {
             // When
             let json = serde_json::to_string(&term).unwrap();
             let loaded: GlossaryTerm = serde_json::from_str(&json).unwrap();
 
             // Then
             assert_eq!(json.contains("index_key"), written, "{json}");
+            assert_eq!(json.contains("sorted_as_shown"), written, "{json}");
             assert_eq!(loaded, term);
         }
     }
