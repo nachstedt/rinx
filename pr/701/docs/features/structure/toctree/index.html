@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toctree Directives — rinx</title>
+  <link rel="stylesheet" href="../../../../default.css">
+  <script defer src="../../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="../index.html">Structure</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Structure"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="../includes.html">Includes</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="../if_builder.html">Conditional content by builder</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current">
+            <a href="index.html">Toctree Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="../contents/index.html">Contents Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="../sectnum/index.html">Sectnum Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="../rst_prolog/index.html">Prolog and Epilog</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="../jinja/index.html">🧩 Templated Sources</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="../generated/index.html">Generated documents</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../if_builder.html">&larr; Conditional content by builder</a>
+        <a class="next" href="entry_forms.html">Entry Forms &rarr;</a>
+      </nav>
+      
+      <a id="toctree-index"></a>
+<h1 id="toctree-directives">Toctree Directives</h1>
+<p>Every <code>.. toctree::</code> option and entry form, so the rendered site exercises
+each of them.</p>
+<p>The toctree below uses an explicit <code>:caption:</code>, an <code>Explicit Title &lt;target&gt;</code>
+entry, a <code>self</code> entry pointing back at this page, and an external link — none
+of which name a document the way a plain entry does.</p>
+<p class="caption"><span class="caption-text">Entry forms</span></p>
+<ul>
+  <li class="current"><a href="index.html">Overview of this page</a></li>
+  <li><a href="entry_forms.html">Entry Forms</a>
+<ul>
+  <li><a href="entry_forms.html#relative-and-absolute">Relative and absolute</a></li>
+  <li><a href="entry_forms.html#nested-sections">Nested sections</a></li>
+</ul>
+  </li>
+  <li><a href="titles_only.html">Renamed in the sidebar</a>
+<ul>
+  <li><a href="titles_only.html#first-section">First Section</a></li>
+  <li><a href="titles_only.html#second-section">Second Section</a></li>
+</ul>
+  </li>
+  <li><a class="reference external" href="https://www.sphinx-doc.org/">https://www.sphinx-doc.org/</a></li>
+</ul>
+<p>This page sits in a subdirectory, so the page <a class="reference internal" href="../../links/references.html"><span class="doc">Links to pages and sections</span></a> is
+<code>../../links/references</code> from here.</p>
+<h2 id="numbering">Numbering</h2>
+<p><code>:numbered:</code> numbers everything it reaches, across document boundaries, and
+the numbers appear both here and as prefixes on the target pages’ headings.
+The third chapter also writes its own <code>.. sectnum::</code>, which this toctree’s
+numbering overrides entirely — see that page for why.</p>
+<p class="caption"><span class="caption-text">Numbered chapters</span></p>
+<ul>
+  <li><a href="numbered_one.html"><span class="section-number">1. </span>First Numbered Chapter</a>
+<ul>
+  <li><a href="numbered_one.html#installing"><span class="section-number">1.1. </span>Installing</a>
+<ul>
+  <li><a href="numbered_one.html#from-source"><span class="section-number">1.1.1. </span>From Source</a></li>
+</ul>
+  </li>
+  <li><a href="numbered_one.html#configuring"><span class="section-number">1.2. </span>Configuring</a></li>
+</ul>
+  </li>
+  <li><a href="numbered_two.html"><span class="section-number">2. </span>Second Numbered Chapter</a>
+<ul>
+  <li><a href="numbered_two.html#usage"><span class="section-number">2.1. </span>Usage</a></li>
+</ul>
+  </li>
+  <li><a href="sectnum_ignored.html"><span class="section-number">3. </span>Third Numbered Chapter</a>
+<ul>
+  <li><a href="sectnum_ignored.html#configuring"><span class="section-number">3.1. </span>Configuring</a></li>
+</ul>
+  </li>
+</ul>
+<h2 id="depth-limits">Depth limits</h2>
+<p>The same two documents again, at <code>:maxdepth: 1</code> — proving two toctrees in one
+document render differently, which they could not before.</p>
+<ul>
+  <li><a href="titles_only.html">Titles Only</a></li>
+  <li><a href="entry_forms.html">Entry Forms</a></li>
+</ul>
+<p><code>:titlesonly:</code> drops the section entries instead of limiting their depth.</p>
+<ul>
+  <li><a href="titles_only.html">Titles Only</a></li>
+</ul>
+<h2 id="globs-and-ordering">Globs and ordering</h2>
+<p><code>:glob:</code> expands a pattern against the project’s documents, sorted; a <code>*</code>
+does not cross a <code>/</code>. <code>:reversed:</code> flips the order after expansion.</p>
+<ul>
+  <li><a href="globbed_beta.html">Globbed Beta</a></li>
+  <li><a href="globbed_alpha.html">Globbed Alpha</a></li>
+</ul>
+<h2 id="hidden">Hidden</h2>
+<p>A <code>:hidden:</code> toctree renders nothing here but still contributes to the
+sidebar, the reading order and the section numbering. Its <code>:name:</code> makes it a
+reference target: <a href="index.html#hidden-toc">hidden-toc</a>.</p>
+<a id="hidden-toc"></a>
+<p><code>orphan.rst</code> is deliberately listed by <em>no</em> toctree, and says so with an
+<code>:orphan:</code> field of its own — removing that field is what makes the build
+warn about it.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../if_builder.html">&larr; Conditional content by builder</a>
+        <a class="next" href="entry_forms.html">Entry Forms &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

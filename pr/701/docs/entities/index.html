@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entities — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1 current has-children">
+            <a href="index.html">Entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="requirements.html">Requirements</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="audit_events.html">Audit events</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html">Listing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="charts.html">Charting the graph</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="imported.html">Importing from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="entity_update.html">Updating entities after the fact</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="diagrams.html">Diagrams over the entity graph</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../entities.html">&larr; Entities</a>
+        <a class="next" href="requirements.html">Requirements &rarr;</a>
+      </nav>
+      
+      <h1 id="entities">Entities</h1>
+<p>A project declares its own entity types in a schema file, and the build then
+treats them as first-class constructs: parsed, validated, indexed
+project-wide, cross-referenceable and rendered. See <code>entities.toml</code> beside
+this document for the meta-model these pages use.</p>
+<ul>
+  <li><a href="requirements.html">Requirements</a>
+<ul>
+  <li><a href="requirements.html#an-entity-with-every-kind-of-declaration">An entity with every kind of declaration</a></li>
+  <li><a href="requirements.html#attribute-defaults-and-a-generated-id">Attribute defaults and a generated id</a></li>
+  <li><a href="requirements.html#specifications-and-implementations">Specifications and implementations</a></li>
+  <li><a href="requirements.html#a-one-directional-relation-and-a-required-one">A one-directional relation and a required one</a></li>
+  <li><a href="requirements.html#referring-to-entities-from-prose">Referring to entities from prose</a></li>
+</ul>
+  </li>
+  <li><a href="audit_events.html">Audit events</a></li>
+  <li><a href="tables.html">Listing entities</a>
+<ul>
+  <li><a href="tables.html#every-entity-in-the-project">Every entity in the project</a></li>
+  <li><a href="tables.html#choosing-columns">Choosing columns</a></li>
+  <li><a href="tables.html#filtering">Filtering</a></li>
+  <li><a href="tables.html#sorting-and-layout">Sorting and layout</a></li>
+</ul>
+  </li>
+  <li><a href="charts.html">Charting the graph</a>
+<ul>
+  <li><a href="charts.html#counting-by-type">Counting by type</a></li>
+  <li><a href="charts.html#a-legend-and-colours-of-your-own">A legend and colours of your own</a></li>
+  <li><a href="charts.html#scoping-a-whole-chart-once">Scoping a whole chart once</a></li>
+  <li><a href="charts.html#numbers-written-outright">Numbers written outright</a></li>
+  <li><a href="charts.html#bar-charts">Bar charts</a></li>
+  <li><a href="charts.html#when-nothing-matches">When nothing matches</a></li>
+</ul>
+  </li>
+  <li><a href="imported.html">Importing from sphinx-needs</a>
+<ul>
+  <li><a href="imported.html#importing-a-whole-file">Importing a whole file</a></li>
+  <li><a href="imported.html#imported-entities-are-ordinary-entities">Imported entities are ordinary entities</a></li>
+  <li><a href="imported.html#importing-by-name">Importing by name</a></li>
+  <li><a href="imported.html#choosing-a-version">Choosing a version</a></li>
+  <li><a href="imported.html#narrowing-what-is-imported">Narrowing what is imported</a></li>
+  <li><a href="imported.html#ids-the-project-does-not-own">Ids the project does not own</a></li>
+  <li><a href="imported.html#tagging-an-import">Tagging an import</a></li>
+  <li><a href="imported.html#what-is-not-supported">What is not supported</a></li>
+</ul>
+  </li>
+  <li><a href="entity_update.html">Updating entities after the fact</a>
+<ul>
+  <li><a href="entity_update.html#targeting-a-single-id-appending-and-removing-a-tag">Targeting a single id, appending and removing a tag</a></li>
+  <li><a href="entity_update.html#targeting-a-filter-setting-a-field-on-every-match-at-once">Targeting a filter, setting a field on every match at once</a></li>
+  <li><a href="entity_update.html#appending-and-removing-a-relation-target">Appending and removing a relation target</a></li>
+  <li><a href="entity_update.html#a-target-matching-nothing">A target matching nothing</a></li>
+  <li><a href="entity_update.html#rejected-mutations">Rejected mutations</a></li>
+  <li><a href="entity_update.html#a-conflicting-pair">A conflicting pair</a></li>
+</ul>
+  </li>
+  <li><a href="diagrams.html">Diagrams over the entity graph</a>
+<ul>
+  <li><a href="diagrams.html#drawing-what-a-filter-selects">Drawing what a filter selects</a></li>
+  <li><a href="diagrams.html#reading-one-entity-s-fields">Reading one entity’s fields</a></li>
+  <li><a href="diagrams.html#extra-values">Extra values</a></li>
+  <li><a href="diagrams.html#an-architecture-diagram-inside-an-entity">An architecture diagram inside an entity</a></li>
+  <li><a href="diagrams.html#importing-another-entity-s-diagram">Importing another entity’s diagram</a></li>
+  <li><a href="diagrams.html#named-plantuml-preambles">Named PlantUML preambles</a></li>
+  <li><a href="diagrams.html#flowcharts-of-the-graph-itself">Flowcharts of the graph itself</a></li>
+  <li><a href="diagrams.html#sequence-diagrams-of-the-graph">Sequence diagrams of the graph</a></li>
+</ul>
+  </li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../entities.html">&larr; Entities</a>
+        <a class="next" href="requirements.html">Requirements &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
