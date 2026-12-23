@@ -231,13 +231,21 @@ incompatible ways.
 - A form feed or vertical tab in a document or an included fragment is read as
   a space, as in docutils, so `-` or `..` followed by one opens a list item or
   a directive.
+- A tab in a document or an included fragment reaches the next multiple of
+  eight columns, as in docutils, instead of counting as one: `-`, `1.` or `..`
+  may be followed by one, it separates a simple table's columns, and text
+  indented by tabs lines up with text indented by spaces. Literal and code
+  blocks, and a file shown with `:literal:` or `:code:`, show spaces for it.
+  Warnings and the editor still count the file's own characters.
+- `:tab-width:` of zero or less drops the tabs, as in docutils and Sphinx;
+  only `.. include::` with `:literal:` or `:code:` keeps them for a negative
+  width.
 - A warning inside a file included with `:tab-width:` names the column in the
   file rather than in its tab-expanded text, so the editor underlines the
   right characters.
 - `.. include::` searches `:start-after:` and `:end-before:` in the file as it
-  is written and expands tabs to `:tab-width:` afterwards, as docutils does, so
-  a marker holding a tab is found. A marker spelling the expanded spaces no
-  longer matches a tab.
+  is written and expands tabs to `:tab-width:` afterwards, as docutils does. A
+  marker spelling the expanded spaces no longer matches a tab.
 - `.. literalinclude::` applies `:tab-width:` to both files of a `:diff:`, as
   Sphinx does.
 - A label one document defines twice no longer links to its last definition:

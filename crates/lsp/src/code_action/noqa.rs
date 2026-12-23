@@ -102,21 +102,24 @@ fn innermost_site<'s>(
 }
 
 /// Whether a comment can be written before `site`'s block: on its first line
-/// of `text`, only spaces stand before the block's column, and the block
-/// starts there.
+/// of `text`, only spaces and tabs stand before the block's column, and the
+/// block starts there.
 fn is_written_before(site: &SuppressionSite, text: &str) -> bool {
     let Some(line) = line_of(text, site.block.start.line) else {
         return false;
     };
     let indent = column_index(site.block.start.column);
     let mut characters = line.chars();
-    characters.by_ref().take(indent).all(|c| c == ' ')
+    characters
+        .by_ref()
+        .take(indent)
+        .all(|c| c == ' ' || c == '\t')
         && characters.next().is_some_and(|c| !c.is_whitespace())
 }
 
 /// The edit making a comment before `site`'s block name `code`: adding it to
-/// the listed `.. noqa:` already there, or writing one, at the block's own
-/// indentation, followed by the blank line ending it.
+/// the listed `.. noqa:` already there, or writing one, behind the block's own
+/// indentation as it is written, tabs included, followed by the blank line ending it.
 fn suppression_edit(
     site: &SuppressionSite,
     code: DiagnosticCode,
@@ -136,7 +139,10 @@ fn suppression_edit(
         ));
     }
     let at = lsp_types::Position::new(site.block.start.line.checked_sub(1)?, 0);
-    let indent = " ".repeat(column_index(site.block.start.column));
+    let indent: String = line_of(text, site.block.start.line)?
+        .chars()
+        .take(column_index(site.block.start.column))
+        .collect();
     Some(TextEdit::new(
         Range::new(at, at),
         format!("{indent}.. noqa: {}\n\n", code.as_str()),
@@ -267,6 +273,21 @@ mod tests {
         assert_eq!(
             applied(text, &fixes[0]),
             ".. note::\n\n   First.\n\n   .. noqa: link.broken-ref\n\n   See :ref:`x`.\n"
+        );
+    }
+
+    #[test]
+    fn test_a_finding_behind_tabs_is_suppressed_behind_the_same_tabs() {
+        // Given
+        let text = ".. note::\n\n\tFirst.\n\n\tSee :ref:`x`.\n";
+
+        // When
+        let fixes = fixes_for(text, 5);
+
+        // Then
+        assert_eq!(
+            applied(text, &fixes[0]),
+            ".. note::\n\n\tFirst.\n\n\t.. noqa: link.broken-ref\n\n\tSee :ref:`x`.\n"
         );
     }
 
@@ -427,7 +448,7 @@ mod tests {
     }
 
     #[test]
-    fn test_is_written_before_needs_only_spaces_before_the_block() {
+    fn test_is_written_before_needs_only_blanks_before_the_block() {
         // Given
         let site = |column| SuppressionSite {
             block: Span::new(Position::new(1, column), Position::new(1, column)),
@@ -436,6 +457,7 @@ mod tests {
 
         // When / Then
         assert!(is_written_before(&site(3), "  Text."));
+        assert!(is_written_before(&site(2), "\tText."));
         assert!(!is_written_before(&site(3), "- Text."));
         assert!(!is_written_before(&site(1), "   Quoted."));
     }

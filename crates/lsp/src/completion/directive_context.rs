@@ -10,6 +10,8 @@
 
 use std::ops::Range;
 
+use rinx_parser::indent_columns;
+
 /// What the cursor is completing in a directive.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DirectiveContext {
@@ -139,6 +141,12 @@ fn is_name_char(c: char) -> bool {
     c.is_alphanumeric() || "-_.:+".contains(c)
 }
 
+/// Whether `c` separates a marker from what follows it: a space, or a tab,
+/// which the parser reads as spaces.
+fn is_blank(c: char) -> bool {
+    c == ' ' || c == '\t'
+}
+
 /// Whether `c` may be part of an option's name.
 fn is_option_char(c: char) -> bool {
     c.is_alphanumeric() || "-_.".contains(c)
@@ -167,7 +175,7 @@ fn name_at(chars: &[char], cursor: usize) -> Option<NameContext> {
                 closed: false,
             });
     }
-    if chars.get(dots_end) != Some(&' ') || cursor <= dots_end {
+    if !chars.get(dots_end).is_some_and(|&c| is_blank(c)) || cursor <= dots_end {
         return None;
     }
     let start = dots_end + 1;
@@ -280,10 +288,10 @@ struct OptionBlock {
 /// comes between it and any marker above.
 fn enclosing_directive(lines: &[&str], line: usize) -> Option<OptionBlock> {
     let marker_line = marker_above(lines, line)?;
-    let indent = indent_of(lines[line]);
+    let indent = indent_columns(lines[line]);
     let below = lines[line + 1..]
         .iter()
-        .take_while(|below| !below.trim().is_empty() && indent_of(below) >= indent);
+        .take_while(|below| !below.trim().is_empty() && indent_columns(below) >= indent);
     let others: Vec<&str> = lines[marker_line + 1..line]
         .iter()
         .chain(below)
@@ -307,13 +315,13 @@ fn enclosing_directive(lines: &[&str], line: usize) -> Option<OptionBlock> {
 /// The line of the marker whose option block holds line `line` of `lines`,
 /// by the rule of [`enclosing_directive`].
 fn marker_above(lines: &[&str], line: usize) -> Option<usize> {
-    let indent = indent_of(lines[line]);
+    let indent = indent_columns(lines[line]);
     for above in (0..line).rev() {
         let text = lines[above];
         if text.trim().is_empty() {
             return None;
         }
-        if indent_of(text) < indent {
+        if indent_columns(text) < indent {
             return marker(text).map(|_| above);
         }
     }
@@ -331,7 +339,7 @@ pub fn on_option_marker(lines: &[&str], line: usize, cursor: usize) -> bool {
         return false;
     };
     let chars: Vec<char> = text.chars().collect();
-    let indent = indent_of(text);
+    let indent = chars.iter().take_while(|c| c.is_whitespace()).count();
     if indent == 0 || chars.get(indent) != Some(&':') || cursor <= indent {
         return false;
     }
@@ -354,7 +362,7 @@ pub fn identity_marker_line(lines: &[&str], line: usize) -> Option<usize> {
     if marker(text).is_some() {
         return Some(line);
     }
-    option_name(text, indent_of(text))
+    option_name(text, indent_columns(text))
         .is_some_and(|name| name.eq_ignore_ascii_case("id"))
         .then(|| marker_above(lines, line))
         .flatten()
@@ -405,14 +413,9 @@ pub fn list_item_at(context: &ValueContext) -> (Range<usize>, Vec<&str>) {
     )
 }
 
-/// How many characters of indentation `line` has.
-fn indent_of(line: &str) -> usize {
-    line.chars().take_while(|c| c.is_whitespace()).count()
-}
-
 /// The name of the option `line` opens at `indent`, if it opens one there.
 fn option_name(line: &str, indent: usize) -> Option<String> {
-    if indent_of(line) != indent {
+    if indent_columns(line) != indent {
         return None;
     }
     let field = line.trim_start().strip_prefix(':')?;
@@ -423,7 +426,10 @@ fn option_name(line: &str, indent: usize) -> Option<String> {
 /// The directive `line` is the marker of: `.. name:: argument`, or a
 /// substitution definition's `.. |name| name:: argument`.
 fn marker(line: &str) -> Option<WrittenDirective> {
-    let rest = line.trim_start().strip_prefix(".. ")?;
+    let rest = line
+        .trim_start()
+        .strip_prefix("..")?
+        .strip_prefix(is_blank)?;
     let substitution = rest.strip_prefix('|');
     let rest = match substitution {
         Some(substitution) => substitution.split_once('|')?.1.trim_start(),

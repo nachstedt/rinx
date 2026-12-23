@@ -601,3 +601,20 @@ fn test_rename_refuses_a_label_conf_py_s_prolog_uses() {
         )
     );
 }
+
+#[test]
+fn test_rename_rewrites_exactly_the_names_behind_tabs() {
+    // Given a definition and two uses, each behind a tab
+    let notes =
+        "..\t_install:\n\nInstalling\n==========\n\n-\tSee\t:ref:`install`.\n\n\tOr install_ it.\n";
+    let (workspace, mut state) = server_over("rename_tabs", &[], notes);
+
+    // When — from the use on the sixth line
+    let texts_after = renamed(&workspace, &mut state, 5, 13, "setup");
+
+    // Then
+    assert_eq!(
+        texts_after,
+        texts(&[("notes.rst", &notes.replace("install", "setup"))])
+    );
+}

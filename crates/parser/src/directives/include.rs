@@ -36,7 +36,7 @@ use crate::directives::options::{
 use crate::headings::Adornment;
 
 use super::code_block::{Selection, check_encoding};
-use crate::tab_expansion::{TabExpansion, expand_tabs};
+use crate::tab_expansion::{TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 
 /// The directive name, used throughout this module's diagnostics.
@@ -166,15 +166,21 @@ pub(in crate::directives) fn parse_include(
     let Some((selected, first_line)) = select(&options, &file.text, diagnostics, span) else {
         return vec![contributed_nothing(argument, body_lines)];
     };
+    let shown = options.literal || options.code.is_some();
+    // docutils keeps the tabs of a file shown under a negative width; one it
+    // parses has them expanded whatever the width.
+    if shown && options.tab_width.is_some_and(i32::is_negative) {
+        return vec![Node::directive(as_code_block(&options, &selected, span))];
+    }
+    let width = options
+        .tab_width
+        .map_or(TabWidth::DEFAULT, TabWidth::from_option);
     // The tabs' places are kept, so a position inside the fragment is still
     // told in the file's own characters.
-    let TabExpansion { text, columns } = match options.tab_width {
-        Some(width) => expand_tabs(&selected, width).moved_down(first_line - 1),
-        None => TabExpansion::unchanged(selected),
-    };
-
-    if options.literal || options.code.is_some() {
-        return vec![Node::directive(as_code_block(&options, &text, span))];
+    let expansion = expand_tabs(&selected, width).moved_down(first_line - 1);
+    if shown {
+        let block = as_code_block(&options, &expansion.text, span);
+        return vec![Node::directive(block)];
     }
 
     // The included text is parsed under a context that starts again at line 1
@@ -191,11 +197,11 @@ pub(in crate::directives) fn parse_include(
     });
     let mut stack: Vec<String> = ctx.include_stack().to_vec();
     stack.push(file.id.clone());
-    let included_ctx = ctx
+    let file_ctx = ctx
         .included(file_id, &file.id, &stack)
-        .nested(first_line - 1, 0)
-        .with_tab_columns(&columns);
-    let text = vertical_whitespace_as_spaces(&text);
+        .nested(first_line - 1, 0);
+    let included_ctx = file_ctx.with_tab_columns(&expansion.columns);
+    let text = vertical_whitespace_as_spaces(&expansion.text);
     let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, adornment_order, diagnostics, &included_ctx)
 }
@@ -292,7 +298,7 @@ directive_options! {
         /// `:end-line:`.
         EndLine(usize) => (["end-line"], IncludeInvalidLineRange, "The line the inclusion stops before, counted from zero."),
         /// `:tab-width:`.
-        TabWidth(i32) => (["tab-width"], IncludeInvalidTabWidth, "How many spaces a tab expands to."),
+        TabWidth(i32) => (["tab-width"], IncludeInvalidTabWidth, "How many columns apart the tab stops are; 8 unless written."),
         _ => (["parser"], Text, "The parser the file is read with."),
     }
 }
@@ -1053,20 +1059,15 @@ mod tests {
     const TABBED_MARKERS: &str = "skip\tthis\nBE\tGIN\n\n\t|nosub|\n\nE\tND\nrest\n";
 
     #[test]
-    fn test_text_bounds_are_searched_in_the_file_as_written_before_tabs_expand() {
-        // Given markers holding the file's own tab, with a `:tab-width:`
+    fn test_a_marker_written_with_a_tab_is_not_found_in_a_tabbed_file() {
+        // Given a marker whose tab is expanded with the document's others
         let document = parse_document(
             &[("tab.rst", TABBED_MARKERS)],
-            ".. include:: tab.rst\n   :tab-width: 4\n   :start-after: BE\tGIN\n   \
-             :end-before: E\tND\n",
+            ".. include:: tab.rst\n   :tab-width: 4\n   :start-after: BE\tGIN\n",
         );
 
-        // Then — both are found, and only the undefined substitution between
-        // them is reported
-        assert_eq!(
-            codes(&document),
-            vec![DiagnosticCode::SubstitutionUndefined]
-        );
+        // Then — the file is searched as it is written, as in docutils
+        assert_eq!(codes(&document), vec![DiagnosticCode::IncludeTextNotFound]);
     }
 
     #[test]
@@ -1086,7 +1087,8 @@ mod tests {
         // Given a selection found by text, starting below two tabbed lines
         let document = parse_document(
             &[("tab.rst", TABBED_MARKERS)],
-            ".. include:: tab.rst\n   :tab-width: 4\n   :start-after: BE\tGIN\n",
+            ".. include:: tab.rst\n   :tab-width: 4\n   :start-after: GIN\n   \
+             :end-before: ND\n",
         );
 
         // When
@@ -1107,7 +1109,7 @@ mod tests {
         let document = parse_document(
             &[("tab.rst", "BE\tGIN\na\tb\nE\tND\n")],
             ".. include:: tab.rst\n   :literal:\n   :tab-width: 4\n   \
-             :start-after: BE\tGIN\n   :end-before: E\tND\n",
+             :start-after: GIN\n   :end-before: ND\n",
         );
 
         // Then
@@ -1119,6 +1121,65 @@ mod tests {
             panic!("expected a code block, got {:?}", document.nodes);
         };
         assert_eq!(block.content, "a   b");
+    }
+
+    /// The content of the code block `document` starts with.
+    fn code_block_content(document: &rinx_ast::Document) -> &str {
+        let Some(Node::Directive {
+            directive: Directive::CodeBlock(block),
+            ..
+        }) = document.nodes.first()
+        else {
+            panic!("expected a code block, got {:?}", document.nodes);
+        };
+        &block.content
+    }
+
+    #[test]
+    fn test_a_fragments_tabs_reach_stops_of_eight_columns_without_a_tab_width() {
+        // Given
+        let document = parse_document(&[("tab.rst", "1.\t|nosub|\n")], ".. include:: tab.rst\n");
+
+        // Then — a list, and the warning at characters 4 to 10 of the file
+        assert!(matches!(document.nodes[0], Node::EnumeratedList { .. }));
+        let span = document.diagnostics[0].span.expect("positioned");
+        assert_eq!((span.start.column, span.end.column), (4, 11));
+    }
+
+    #[test]
+    fn test_a_parsed_fragment_loses_its_tabs_under_a_width_of_zero_or_less() {
+        for width in ["0", "-1"] {
+            // Given / When
+            let document = parse_document(
+                &[("tab.rst", "a\tb |nosub|\n")],
+                &format!(".. include:: tab.rst\n   :tab-width: {width}\n"),
+            );
+
+            // Then — as in docutils, and columns are still the file's
+            assert!(paragraphs(&document.nodes)[0].starts_with("ab "));
+            let span = document.diagnostics[0].span.expect("positioned");
+            assert_eq!((span.start.column, span.end.column), (5, 12));
+        }
+    }
+
+    #[test]
+    fn test_a_shown_file_keeps_its_tabs_only_under_a_negative_width() {
+        for option in [":literal:", ":code: text"] {
+            for (width, expected) in [
+                ("", "a       b"),
+                ("   :tab-width: 0\n", "ab"),
+                ("   :tab-width: -1\n", "a\tb"),
+            ] {
+                // Given / When
+                let document = parse_document(
+                    &[("tab.txt", "a\tb\n")],
+                    &format!(".. include:: tab.txt\n   {option}\n{width}"),
+                );
+
+                // Then
+                assert_eq!(code_block_content(&document), expected);
+            }
+        }
     }
 
     #[test]

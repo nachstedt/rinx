@@ -251,10 +251,50 @@ fn test_option_name_reads_a_field_marker_at_the_indent() {
 }
 
 #[test]
-fn test_indent_of_counts_leading_whitespace() {
+fn test_is_blank_is_a_space_or_a_tab() {
     // When / Then
-    assert_eq!(indent_of("   x"), 3);
-    assert_eq!(indent_of("x"), 0);
+    assert!(is_blank(' '));
+    assert!(is_blank('\t'));
+    assert!(!is_blank('a'));
+}
+
+#[test]
+fn test_directive_at_completes_a_name_after_the_dots_and_a_tab() {
+    // When / Then
+    assert_eq!(at_marker("..\tno|"), Some(name("no", 3..5, false)));
+}
+
+#[test]
+fn test_directive_at_reads_an_option_block_indented_by_tabs_and_spaces() {
+    // When — a tab and eight spaces indent alike
+    let context = at_marker("..\ttoctree::\n        :maxdepth: 2\n\t:ca|");
+
+    // Then
+    let Some(DirectiveContext::Option(option)) = context else {
+        panic!("an option context, not {context:?}");
+    };
+    assert_eq!(option.directive, written("toctree", ""));
+    assert_eq!(option.replace, 2..4);
+    assert_eq!(option.written, ["maxdepth"]);
+}
+
+#[test]
+fn test_directive_at_finds_the_marker_a_tab_reaches_past() {
+    // When — one tab reaches further than the marker's three spaces
+    let context = at_marker("   .. toctree::\n\t:ca|");
+
+    // Then
+    assert!(matches!(context, Some(DirectiveContext::Option(_))));
+}
+
+#[test]
+fn test_on_option_marker_counts_characters_behind_a_tab() {
+    // Given
+    let lines = [".. image:: a.png", "\t:alt: A"];
+
+    // When / Then
+    assert!(on_option_marker(&lines, 1, 6));
+    assert!(!on_option_marker(&lines, 1, 7));
 }
 
 #[test]

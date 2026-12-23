@@ -4,12 +4,25 @@
 //! bodies deciding what belongs to them. Deliberately knows nothing about
 //! any particular construct.
 
+use crate::tab_expansion::{TabWidth, expand_tabs};
+
 /// Counts the leading whitespace characters on a line, char-based (not
 /// byte-based) so it doesn't panic on multi-byte characters near the
 /// indentation boundary. Chars are the unit every indentation-sensitive
 /// construct measures in.
 pub(crate) fn indent_width(line: &str) -> usize {
     line.chars().take_while(|c| c.is_whitespace()).count()
+}
+
+/// How far a line of a document is indented, in the columns the parser
+/// measures: a tab reaches the next tab stop.
+///
+/// For an editor reading the lines around the cursor as they are written; the
+/// parser's own lines have had their tabs expanded already.
+#[must_use]
+pub fn indent_columns(line: &str) -> usize {
+    let indentation = &line[..line.len() - line.trim_start().len()];
+    indent_width(&expand_tabs(indentation, TabWidth::DEFAULT).text)
 }
 
 /// Drops the first `indent_chars` *characters* of `s`, yielding `""` when the
@@ -77,6 +90,15 @@ pub(crate) fn strip_common_indent(body_lines: &[&str]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_indent_columns_counts_a_tab_up_to_its_stop() {
+        // Given / When / Then
+        assert_eq!(indent_columns("   a\tb"), 3);
+        assert_eq!(indent_columns("\ta"), 8);
+        assert_eq!(indent_columns("  \t a"), 9);
+        assert_eq!(indent_columns("a"), 0);
+    }
 
     #[test]
     fn test_strip_common_indent_removes_the_shared_leading_whitespace() {

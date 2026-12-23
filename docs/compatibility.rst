@@ -355,6 +355,8 @@ Tables
      - - ``:url:`` is not supported: the build never fetches.
        - ``:encoding:`` is UTF-8 only.
        - ``:delim:``, ``:quote:`` and ``:escape:`` must be ASCII.
+       - ``:delim: tab`` also splits content written in the document; docutils
+         expands its tabs to spaces first and makes one column of it.
        - A ``:file:`` must be declared in ``parse_data``.
 
 .. _compatibility-directives:
