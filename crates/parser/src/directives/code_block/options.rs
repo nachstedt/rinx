@@ -367,7 +367,7 @@ mod tests {
 
 /// A `:number-lines:`: line numbers, from the number given if any.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct LineNumbering(Option<NonZeroU32>);
+pub(in crate::directives) struct LineNumbering(pub(in crate::directives) Option<NonZeroU32>);
 
 impl OptionValueType for LineNumbering {
     const VALUE: OptionValue<'static> = OptionValue::Integer;

@@ -63,6 +63,15 @@ and ``:code:`` does the same with a language for highlighting:
 A marker is cut out at its very characters and the rest of its line is kept,
 hence the ``..`` in the end marker above.
 
+``:number-lines:`` numbers the lines of either, from the number given if any.
+It counts the lines shown, so an excerpt names the number of its first line:
+
+.. include:: shared/parameters.rst
+   :literal:
+   :number-lines: 8
+   :start-line: 7
+   :end-line: 16
+
 Including source files
 ----------------------
 

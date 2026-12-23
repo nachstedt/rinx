@@ -37,7 +37,7 @@ use crate::directives::options::{
 use crate::headings::Adornment;
 use crate::include_stack::{IncludedPart, find_include_cycle};
 
-use super::code_block::{Clip, ClippedText, check_encoding};
+use super::code_block::{Clip, ClippedText, LineNumbering, check_encoding};
 use crate::tab_expansion::{TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 
@@ -68,7 +68,7 @@ struct IncludeOptions {
     tab_width: Option<i32>,
     literal: bool,
     code: Option<String>,
-    number_lines: bool,
+    number_lines: Option<LineNumbering>,
     classes: Vec<String>,
     name: Option<Named<TargetName>>,
     clip: Clip,
@@ -278,8 +278,8 @@ fn as_code_block(options: &IncludeOptions, content: &str, span: Option<Span>) ->
         caption: None,
         name: options.name.clone(),
         classes: options.classes.clone(),
-        linenos: options.number_lines,
-        lineno_start: None,
+        linenos: options.number_lines.is_some(),
+        lineno_start: options.number_lines.and_then(|numbering| numbering.0),
         emphasize_lines: Vec::new(),
         force: false,
         span,
@@ -296,7 +296,7 @@ directive_options! {
         /// `:code:`.
         Code(String) => (["code"], "Shows the file as a code block, in the language given."),
         /// `:number-lines:`.
-        NumberLines => (["number-lines"], Integer, "Numbers the lines of a code block, from the number given if any."),
+        NumberLines(LineNumbering) => (["number-lines"], CodeBlockInvalidInteger, "Numbers the lines of a code block, from the number given if any."),
         /// `:class:`.
         Class(Classes) => (["class"], "Classes for a literal or code block."),
         /// `:name:`.
@@ -331,7 +331,7 @@ fn parse_options(
             IncludeOption::Encoding(encoding) => options.encoding = Some(encoding),
             IncludeOption::Literal => options.literal = true,
             IncludeOption::Code(language) => options.code = Some(language),
-            IncludeOption::NumberLines => options.number_lines = true,
+            IncludeOption::NumberLines(numbering) => options.number_lines = Some(numbering),
             IncludeOption::Class(classes) => options.classes = classes.0,
             IncludeOption::Name(name) => options.name = Some(name),
             IncludeOption::StartAfter(text) => options.clip.start_after = Some(text.0),
@@ -383,6 +383,7 @@ mod tests {
     use crate::context::{LoadedFile, ParseFileLoader};
     use rinx_ast::{Domain, FileId, InlineNode};
     use std::collections::HashMap;
+    use std::num::NonZeroU32;
 
     /// An in-memory stand-in for the worker's filesystem loader.
     ///
@@ -1227,6 +1228,93 @@ mod tests {
             panic!("expected a code block, got {:?}", document.nodes);
         };
         assert!(block.linenos);
+    }
+
+    /// The code block a file shown under `options` becomes, with the codes
+    /// reported for it.
+    fn shown_with(options: &str) -> (CodeBlock, Vec<DiagnosticCode>) {
+        let document = parse_document(
+            &[("shared.txt", "one\ntwo\nthree\n")],
+            &format!(".. include:: shared.txt\n{options}"),
+        );
+        let Some(Node::Directive {
+            directive: Directive::CodeBlock(block),
+            ..
+        }) = document.nodes.first()
+        else {
+            panic!("expected a code block, got {:?}", document.nodes);
+        };
+        (block.clone(), codes(&document))
+    }
+
+    #[test]
+    fn test_number_lines_gives_the_first_line_shown_its_number() {
+        // Given a file shown either way, whole or in part
+        for shown in [
+            "   :literal:\n",
+            "   :code:\n",
+            "   :code: python\n",
+            "   :literal:\n   :start-line: 1\n",
+            "   :literal:\n   :start-after: one\n",
+        ] {
+            // When
+            let (block, codes) = shown_with(&format!("{shown}   :number-lines: 5\n"));
+
+            // Then — counted from the number written, not from the file's lines
+            assert_eq!(codes, vec![], "{shown}");
+            assert!(block.linenos, "{shown}");
+            assert_eq!(block.lineno_start, NonZeroU32::new(5), "{shown}");
+        }
+    }
+
+    #[test]
+    fn test_number_lines_without_a_value_names_no_first_number() {
+        // Given / When
+        let (block, codes) = shown_with("   :code: python\n   :number-lines:\n");
+
+        // Then
+        assert_eq!(codes, vec![]);
+        assert!(block.linenos);
+        assert_eq!(block.lineno_start, None);
+    }
+
+    #[test]
+    fn test_number_lines_that_is_no_positive_integer_is_reported() {
+        for value in ["five", "0", "-3", "1.5"] {
+            // Given / When
+            let (block, codes) = shown_with(&format!("   :literal:\n   :number-lines: {value}\n"));
+
+            // Then — as on a `.. code::`, and the file is still shown
+            assert_eq!(
+                codes,
+                vec![DiagnosticCode::CodeBlockInvalidInteger],
+                "{value}"
+            );
+            assert!(!block.linenos, "{value}");
+            assert_eq!(block.content, "one\ntwo\nthree", "{value}");
+        }
+    }
+
+    #[test]
+    fn test_number_lines_on_a_parsed_include_is_checked_but_changes_nothing() {
+        // Given / When
+        let parse = |value: &str| {
+            parse_document(
+                &[("shared.rst", "Text.\n")],
+                &format!(".. include:: shared.rst\n   :number-lines: {value}\n"),
+            )
+        };
+        let (valid, invalid) = (parse("5"), parse("five"));
+
+        // Then
+        assert_eq!(codes(&valid), vec![]);
+        assert_eq!(
+            codes(&invalid),
+            vec![DiagnosticCode::CodeBlockInvalidInteger]
+        );
+        for document in [valid, invalid] {
+            assert_eq!(paragraphs(&document.nodes), vec!["Text.".to_string()]);
+        }
     }
 
     #[test]

@@ -454,6 +454,8 @@ Directives
        - ``:encoding:`` is UTF-8 only.
        - Options that select nothing are reported, as is ``:code:`` beside
          ``:literal:``.
+       - ``:number-lines:`` must be positive; zero or a negative number is
+         reported.
        - Includes nest at most 16 deep, and files included repeatedly add up to
          at most 16 MiB.
        - The file must be declared in ``parse_data``, and not in ``srcs``.

@@ -463,6 +463,9 @@ incompatible ways.
   `.. _docs: install_`) is refused, saying why, rather than renaming the label
   the alias leads to. Rename Symbol now also works on a `:name:`, `:id:` or
   `:label:` option, where editors that ask first were told nothing is named.
+- `:number-lines:` on an `.. include::` numbers the lines from the number given,
+  rather than always from 1, and a value that is no positive integer is
+  reported as `code-block.invalid-integer`.
 
 ## [0.2.1] - 2026-12-14
 
