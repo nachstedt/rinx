@@ -29,11 +29,14 @@ just the part it wants. Note that the markers themselves stay out:
 
 docutils' ``:start-line:``/``:end-line:`` select by index instead. They are
 0-based and the end is exclusive — the one place in reStructuredText that
-counts from zero:
+counts from zero. A negative index counts from the end of the file:
 
 .. include:: shared/parameters.rst
    :start-line: 5
    :end-line: 7
+
+.. include:: shared/parameters.rst
+   :start-line: -2
 
 Including a file verbatim
 -------------------------
@@ -44,7 +47,10 @@ and ``:code:`` does the same with a language for highlighting:
 .. include:: shared/parameters.rst
    :code: rst
    :start-after: BEGIN PARAMETERS
-   :end-before: END PARAMETERS
+   :end-before: .. END PARAMETERS
+
+A marker is cut out at its very characters and the rest of its line is kept,
+hence the ``..`` in the end marker above.
 
 Including source files
 ----------------------
@@ -86,7 +92,32 @@ thing, since they survive an edit above them:
    :language: python
    :start-after: # [greet]
    :end-before: # [/greet]
-   :dedent: 0
+
+The end marker is searched below the start marker, so one marker may serve for
+both ends. ``:start-at:`` and ``:end-at:`` keep the marker's own line:
+
+.. literalinclude:: shared/greeter.py
+   :language: python
+   :start-at: def
+   :end-before: def
+
+``:lines:`` beside markers counts within the lines they select, and
+``:lineno-match:`` still numbers by the file:
+
+.. literalinclude:: shared/greeter.py
+   :language: python
+   :start-at: def greet
+   :end-at: return
+   :lines: 1,2
+   :lineno-match:
+
+Selected lines keep their indentation unless ``:dedent:`` removes it:
+
+.. literalinclude:: shared/greeter.py
+   :language: python
+   :start-at: line =
+   :end-at: return
+   :dedent:
 
 Framing the excerpt
 ~~~~~~~~~~~~~~~~~~~

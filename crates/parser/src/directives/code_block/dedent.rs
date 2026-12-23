@@ -9,7 +9,7 @@ use crate::context::ParseCtx;
 use crate::directives::option_value::OptionValueType;
 use crate::directives::options::OptionLine;
 use crate::directives::spec::OptionValue;
-use crate::indent::strip_common_indent;
+use crate::indent::{indent_width, strip_common_indent, strip_indent};
 
 /// What a `:dedent:` asked for.
 ///
@@ -51,34 +51,46 @@ pub(super) fn apply_dedent(body: &[&str], dedent: Option<Dedent>) -> String {
     match dedent {
         None | Some(Dedent::Full) => strip_common_indent(body),
         Some(Dedent::Columns(columns)) => {
-            let stripped: Vec<String> = body
-                .iter()
-                .map(|line| {
-                    let leading = line
-                        .chars()
-                        .take_while(|c| c.is_whitespace() && *c != '\n')
-                        .count();
-                    let cut = leading.min(columns);
-                    line.chars().skip(cut).collect()
-                })
-                .collect();
-            trim_blank_edges(&stripped)
+            trim_blank_edges(&strip_columns(body, columns)).join("\n")
         }
     }
 }
 
-/// Drops leading and trailing blank lines and joins the rest, matching what
-/// [`strip_common_indent`] does so both `:dedent:` paths agree.
-fn trim_blank_edges(lines: &[String]) -> String {
+/// Applies `:dedent:` to `text`, the lines a `.. literalinclude::` selected.
+///
+/// Unlike a block's body, they carry no indentation of the document's, so
+/// without the option they keep theirs; and a blank line at either edge is one
+/// that was selected, which `:lineno-match:` and `:emphasize-lines:` count.
+pub(super) fn dedent_selected_lines(text: String, dedent: Option<Dedent>) -> String {
+    let Some(dedent) = dedent else {
+        return text;
+    };
+    let lines: Vec<&str> = text.split('\n').collect();
+    match dedent {
+        Dedent::Full => strip_common_indent(&lines),
+        Dedent::Columns(columns) => strip_columns(&lines, columns).join("\n"),
+    }
+}
+
+/// The lines without up to `columns` characters of their leading whitespace.
+fn strip_columns<'t>(lines: &[&'t str], columns: usize) -> Vec<&'t str> {
+    lines
+        .iter()
+        .map(|line| strip_indent(line, indent_width(line).min(columns)))
+        .collect()
+}
+
+/// The lines without the blank ones at either edge.
+fn trim_blank_edges<'a, 't>(lines: &'a [&'t str]) -> &'a [&'t str] {
     let start = lines.iter().position(|line| !line.trim().is_empty());
     let Some(start) = start else {
-        return String::new();
+        return &[];
     };
     let end = lines
         .iter()
         .rposition(|line| !line.trim().is_empty())
         .unwrap_or(start);
-    lines[start..=end].join("\n")
+    &lines[start..=end]
 }
 
 #[cfg(test)]
@@ -165,5 +177,45 @@ mod tests {
 
         // Then
         assert_eq!(content, "");
+    }
+
+    #[test]
+    fn test_dedent_selected_lines_keeps_them_as_they_are_without_the_option() {
+        // Given
+        let text = "\n    a\n\n".to_string();
+
+        // When / Then
+        assert_eq!(dedent_selected_lines(text.clone(), None), text);
+    }
+
+    #[test]
+    fn test_dedent_selected_lines_keeps_blank_edges() {
+        // Given
+        let text = "\n    a\n      b\n\n";
+
+        // When / Then
+        for (dedent, expected) in [
+            (Dedent::Full, "\na\n  b\n\n"),
+            (Dedent::Columns(2), "\n  a\n    b\n\n"),
+            (Dedent::Columns(0), text),
+        ] {
+            assert_eq!(
+                dedent_selected_lines(text.to_string(), Some(dedent)),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn test_strip_columns_takes_whitespace_only() {
+        // Given / When / Then
+        assert_eq!(strip_columns(&["   a", " b", ""], 2), vec![" a", "b", ""]);
+    }
+
+    #[test]
+    fn test_trim_blank_edges_keeps_the_blank_lines_between() {
+        // Given / When / Then
+        assert_eq!(trim_blank_edges(&["", "a", " ", "b", " "]), ["a", " ", "b"]);
+        assert!(trim_blank_edges(&["", " "]).is_empty());
     }
 }

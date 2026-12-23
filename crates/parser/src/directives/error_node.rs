@@ -72,7 +72,7 @@ pub(in crate::directives) fn malformed_directive(
 
 /// Builds the same degraded node *without* reporting, for a directive whose
 /// reason was already reported by a shared checker that returns only
-/// success/failure (`check_encoding`, `select`) and so cannot hand its wording
+/// success/failure (`check_encoding`, `Clip::apply`) and so cannot hand its wording
 /// back.
 ///
 /// Prefer [`malformed_directive`] wherever the reason is in hand: it makes the

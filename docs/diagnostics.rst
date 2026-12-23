@@ -974,13 +974,15 @@ include.text-not-found
 ~~~~~~~~~~~~~~~~~~~~~~
 
 A ``:start-after:``, ``:end-before:``, ``:start-at:`` or ``:end-at:`` whose
-text appears nowhere in the file, so the selection could not be made.
+text is not in the file, or an end marker that is not below the start marker,
+so the selection could not be made.
 
 include.invalid-line-range
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A ``:start-line:``/``:end-line:``/``:lines:`` naming a range the file does not
-have, or one that ends before it begins.
+have, or one that ends before it begins. ``:lines:`` counts within the part any
+markers select, and the lines that do exist are still shown.
 
 include.empty-selection
 ~~~~~~~~~~~~~~~~~~~~~~~

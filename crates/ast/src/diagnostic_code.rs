@@ -581,10 +581,12 @@ diagnostic_codes! {
     /// the same way, and the fix is different.
     IncludeDepthExceeded => "include.depth-exceeded",
     /// A `:start-after:`, `:end-before:`, `:start-at:` or `:end-at:` whose
-    /// text appears nowhere in the file, so the selection could not be made.
+    /// text is not in the file, or an end marker that is not below the start
+    /// marker, so the selection could not be made.
     IncludeTextNotFound => "include.text-not-found",
     /// A `:start-line:`/`:end-line:`/`:lines:` naming a range the file does
-    /// not have, or one that ends before it begins.
+    /// not have, or one that ends before it begins. `:lines:` counts within the
+    /// part any markers select, and the lines that do exist are still shown.
     IncludeInvalidLineRange => "include.invalid-line-range",
     /// Selection options that between them select nothing, so the directive
     /// would silently contribute an empty block.

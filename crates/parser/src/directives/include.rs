@@ -35,7 +35,7 @@ use crate::directives::options::{
 };
 use crate::headings::Adornment;
 
-use super::code_block::{Selection, check_encoding};
+use super::code_block::{Clip, ClippedText, check_encoding};
 use crate::tab_expansion::{TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 
@@ -61,7 +61,7 @@ struct IncludeOptions {
     number_lines: bool,
     classes: Vec<String>,
     name: Option<Named<TargetName>>,
-    selection: Selection,
+    clip: Clip,
 }
 
 /// This directive's entry in the table of directives this build implements.
@@ -163,21 +163,26 @@ pub(in crate::directives) fn parse_include(
     // The file is searched as it was written and only the selected part's tabs
     // are expanded, in docutils' order: a marker is compared with the file's
     // own tabs. Sphinx's `.. literalinclude::` does it the other way round.
-    let Some((selected, first_line)) = select(&options, &file.text, diagnostics, span) else {
+    let Some(ClippedText {
+        text: selected,
+        lines_above,
+        characters_before,
+    }) = options.clip.apply(&file.text, DIRECTIVE, diagnostics, span)
+    else {
         return vec![contributed_nothing(argument, body_lines)];
     };
     let shown = options.literal || options.code.is_some();
     // docutils keeps the tabs of a file shown under a negative width; one it
     // parses has them expanded whatever the width.
     if shown && options.tab_width.is_some_and(i32::is_negative) {
-        return vec![Node::directive(as_code_block(&options, &selected, span))];
+        return vec![Node::directive(as_code_block(&options, selected, span))];
     }
     let width = options
         .tab_width
         .map_or(TabWidth::DEFAULT, TabWidth::from_option);
     // The tabs' places are kept, so a position inside the fragment is still
     // told in the file's own characters.
-    let expansion = expand_tabs(&selected, width).moved_down(first_line - 1);
+    let expansion = expand_tabs(selected, width).moved_to(lines_above, characters_before);
     if shown {
         let block = as_code_block(&options, &expansion.text, span);
         return vec![Node::directive(block)];
@@ -199,7 +204,7 @@ pub(in crate::directives) fn parse_include(
     stack.push(file.id.clone());
     let file_ctx = ctx
         .included(file_id, &file.id, &stack)
-        .nested(first_line - 1, 0);
+        .nested(lines_above, 0);
     let included_ctx = file_ctx.with_tab_columns(&expansion.columns);
     let text = vertical_whitespace_as_spaces(&expansion.text);
     let lines: Vec<&str> = text.lines().collect();
@@ -222,46 +227,26 @@ fn closes_a_cycle(ctx: &ParseCtx<'_>, id: &str) -> Option<String> {
     Some(chain.join(" -> "))
 }
 
-/// Applies the selection options, or returns the whole file when none were
-/// written, together with the 1-based line of the file the result starts at.
-///
-/// An include's selection options all select one contiguous run, so the first
-/// line is always known; the fallback to line 1 only guards against a future
-/// option that is not.
-fn select(
-    options: &IncludeOptions,
-    text: &str,
-    diagnostics: &mut Diagnostics,
-    span: Option<Span>,
-) -> Option<(String, usize)> {
-    if options.selection.is_empty() {
-        return Some((text.to_string(), 1));
-    }
-    options
-        .selection
-        .apply(text, DIRECTIVE, diagnostics, span)
-        .map(|selected| {
-            let first_line = selected
-                .first_line
-                .map_or(1, |line| usize::try_from(line.get()).unwrap_or(1));
-            (selected.text, first_line)
-        })
-}
-
 /// The node a `:literal:` or `:code:` include produces: the file's text shown
 /// verbatim rather than parsed as reStructuredText.
 ///
 /// Both lower to the same [`Directive::CodeBlock`] `.. literalinclude::` does,
 /// which is what they are — docutils simply spells the same intent as an
 /// option on `.. include::` rather than as a directive of its own.
+///
+/// Leading blank lines, such as the rest of a `.. BEGIN` marker's line, are
+/// dropped only from code in a named language, where docutils' highlighter
+/// does so.
 fn as_code_block(options: &IncludeOptions, content: &str, span: Option<Span>) -> Directive {
+    let language = options.code.as_deref().filter(|name| !name.is_empty());
+    let content = if language.is_some() {
+        content.trim_start_matches('\n')
+    } else {
+        content
+    };
     Directive::CodeBlock(CodeBlock {
         source: CodeBlockSource::LiteralInclude,
-        language: options
-            .code
-            .as_deref()
-            .filter(|name| !name.is_empty())
-            .map_or(CodeLanguage::Inherit, CodeLanguage::parse),
+        language: language.map_or(CodeLanguage::Inherit, CodeLanguage::parse),
         content: content.trim_end_matches('\n').to_string(),
         caption: None,
         name: options.name.clone(),
@@ -290,13 +275,13 @@ directive_options! {
         /// `:name:`.
         Name(Named<TargetName>) => (["name"], "A label to reference a literal or code block by."),
         /// `:start-after:`.
-        StartAfter(String) => (["start-after"], "Includes the file from below the first line holding this text."),
+        StartAfter(String) => (["start-after"], "Includes the file from right after the first place holding this text."),
         /// `:end-before:`.
-        EndBefore(String) => (["end-before"], "Includes the file up to above the first line holding this text."),
+        EndBefore(String) => (["end-before"], "Includes the file up to the next place holding this text."),
         /// `:start-line:`.
-        StartLine(usize) => (["start-line"], IncludeInvalidLineRange, "The first line included, counted from zero."),
+        StartLine(i32) => (["start-line"], IncludeInvalidLineRange, "The first line included, counted from zero, or from the end if negative."),
         /// `:end-line:`.
-        EndLine(usize) => (["end-line"], IncludeInvalidLineRange, "The line the inclusion stops before, counted from zero."),
+        EndLine(i32) => (["end-line"], IncludeInvalidLineRange, "The line the inclusion stops before, counted from zero, or from the end if negative."),
         /// `:tab-width:`.
         TabWidth(i32) => (["tab-width"], IncludeInvalidTabWidth, "How many columns apart the tab stops are; 8 unless written."),
         _ => (["parser"], Text, "The parser the file is read with."),
@@ -321,10 +306,10 @@ fn parse_options(
             IncludeOption::NumberLines => options.number_lines = true,
             IncludeOption::Class(classes) => options.classes = classes.0,
             IncludeOption::Name(name) => options.name = Some(name),
-            IncludeOption::StartAfter(text) => options.selection.start_after = Some(text),
-            IncludeOption::EndBefore(text) => options.selection.end_before = Some(text),
-            IncludeOption::StartLine(index) => options.selection.start_line = Some(index),
-            IncludeOption::EndLine(index) => options.selection.end_line = Some(index),
+            IncludeOption::StartAfter(text) => options.clip.start_after = Some(text),
+            IncludeOption::EndBefore(text) => options.clip.end_before = Some(text),
+            IncludeOption::StartLine(index) => options.clip.start_line = Some(index),
+            IncludeOption::EndLine(index) => options.clip.end_line = Some(index),
             IncludeOption::TabWidth(width) => options.tab_width = Some(width),
         }
     }
@@ -353,7 +338,7 @@ fn malformed(
 }
 
 /// The degraded node for an include whose reason a shared checker
-/// (`check_encoding`, `select`) has already reported — see
+/// (`check_encoding`, [`Clip::apply`]) has already reported — see
 /// [`malformed_node`]'s own doc comment for why this second spelling exists.
 fn contributed_nothing(argument: &str, body_lines: &[&str]) -> Node {
     Node::directive(malformed_node(
@@ -873,6 +858,100 @@ mod tests {
         assert_eq!(paragraphs(&document.nodes), vec!["Keep me.".to_string()]);
     }
 
+    /// The first node of `document`, which must be a code block.
+    fn first_code_block(document: &rinx_ast::Document) -> &CodeBlock {
+        let Some(Node::Directive {
+            directive: Directive::CodeBlock(block),
+            ..
+        }) = document.nodes.first()
+        else {
+            panic!("expected a code block, got {:?}", document.nodes);
+        };
+        block
+    }
+
+    #[test]
+    fn test_the_end_marker_is_searched_below_the_start_marker() {
+        // Given a file holding the same marker twice
+        let document = parse_document(
+            &[(
+                "twice.rst",
+                "intro\n.. MARK\n\nWanted.\n\n.. MARK\n\nrest\n",
+            )],
+            ".. include:: twice.rst\n   :start-after: MARK\n   :end-before: .. MARK\n",
+        );
+
+        // Then
+        assert_eq!(codes(&document), vec![]);
+        assert_eq!(paragraphs(&document.nodes), vec!["Wanted.".to_string()]);
+    }
+
+    #[test]
+    fn test_markers_inside_a_line_keep_the_text_beside_them() {
+        // Given markers with text on both sides
+        let document = parse_document(
+            &[("inline.rst", "skip (BEGIN)keep this(END) skip\n")],
+            ".. include:: inline.rst\n   :start-after: (BEGIN)\n   :end-before: (END)\n",
+        );
+
+        // Then
+        assert_eq!(codes(&document), vec![]);
+        assert_eq!(paragraphs(&document.nodes), vec!["keep this".to_string()]);
+    }
+
+    #[test]
+    fn test_a_diagnostic_beside_a_start_marker_reports_its_file_column() {
+        // Given a warning on the marker's own line, behind a tab, and one below
+        let document = parse_document(
+            &[("inline.rst", "skip\n(BEGIN)a\t|no|\n|no|\n")],
+            ".. include:: inline.rst\n   :start-after: (BEGIN)\n",
+        );
+
+        // When
+        let positions: Vec<_> = document
+            .diagnostics
+            .iter()
+            .filter_map(|diagnostic| diagnostic.span)
+            .map(|span| (span.start.line, span.start.column))
+            .collect();
+
+        // Then
+        assert_eq!(positions, vec![(2, 10), (3, 1)]);
+    }
+
+    #[test]
+    fn test_a_negative_line_counts_from_the_end() {
+        // Given / When
+        let document = parse_document(
+            &[("shared.rst", "one\n\ntwo\n\nthree\n")],
+            ".. include:: shared.rst\n   :start-line: -3\n   :end-line: -1\n",
+        );
+
+        // Then
+        assert_eq!(codes(&document), vec![]);
+        assert_eq!(paragraphs(&document.nodes), vec!["two".to_string()]);
+    }
+
+    #[test]
+    fn test_a_literal_include_shows_the_rest_of_the_marker_lines() {
+        // Given
+        let files = [("f.rst", ".. BEGIN\n\nText.\n\n.. END\n")];
+
+        // When
+        let literal = parse_document(
+            &files,
+            ".. include:: f.rst\n   :literal:\n   :start-after: BEGIN\n   :end-before: END\n",
+        );
+        let code = parse_document(
+            &files,
+            ".. include:: f.rst\n   :code: rst\n   :start-after: BEGIN\n   :end-before: END\n",
+        );
+
+        // Then as docutils, whose highlighter drops leading blank lines
+        assert_eq!(first_code_block(&literal).content, "\n\nText.\n\n.. ");
+        assert_eq!(first_code_block(&code).content, "Text.\n\n.. ");
+    }
+
     #[test]
     fn test_start_line_and_end_line_are_zero_based() {
         // Given docutils' 0-based, end-exclusive pair
@@ -1120,7 +1199,7 @@ mod tests {
         else {
             panic!("expected a code block, got {:?}", document.nodes);
         };
-        assert_eq!(block.content, "a   b");
+        assert_eq!(block.content, "\na   b\nE   ");
     }
 
     /// The content of the code block `document` starts with.

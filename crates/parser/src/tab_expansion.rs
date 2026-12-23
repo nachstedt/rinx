@@ -52,9 +52,10 @@ pub(crate) struct TabExpansion<'t> {
 }
 
 impl TabExpansion<'_> {
-    /// The same expansion, its tabs keyed by the lines of the file the text was
-    /// taken from, where `lines_above` lines stand above it.
-    pub(crate) fn moved_down(self, lines_above: usize) -> Self {
+    /// The same expansion, telling places in the file the text was taken from,
+    /// where `lines_above` lines stand above it and `characters_before`
+    /// characters before it on its first line.
+    pub(crate) fn moved_to(self, lines_above: usize, characters_before: usize) -> Self {
         let lines_above = u32::try_from(lines_above).unwrap_or(u32::MAX);
         Self {
             text: self.text,
@@ -65,6 +66,8 @@ impl TabExpansion<'_> {
                     .into_iter()
                     .map(|(line, tabs)| (line.saturating_add(lines_above), tabs))
                     .collect(),
+                first_line: lines_above.saturating_add(1),
+                characters_before: u32::try_from(characters_before).unwrap_or(u32::MAX),
             },
         }
     }
@@ -79,13 +82,18 @@ struct ExpandedTab {
 }
 
 /// Where the tabs of an expanded text stood, keyed by 1-based line — of the
-/// text, or of the file it was selected from after [`TabExpansion::moved_down`].
+/// text, or of the file it was selected from after [`TabExpansion::moved_to`].
 ///
 /// Built only by [`expand_tabs`], so its spans always agree with the text it
-/// expanded. A line with no tab has no entry and maps every column to itself.
+/// expanded. A line with no tab has no entry and maps every column to itself,
+/// but for what stands before the text on its first line.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub(crate) struct TabColumns {
     lines: BTreeMap<u32, Vec<ExpandedTab>>,
+    /// The line the text starts on.
+    first_line: u32,
+    /// The characters of the file's `first_line` before the text.
+    characters_before: u32,
 }
 
 impl TabColumns {
@@ -95,6 +103,16 @@ impl TabColumns {
     /// A column inside a tab's padding is the tab itself, since that is the
     /// character the author wrote there.
     pub(crate) fn file_column(&self, line: u32, column: u32) -> u32 {
+        let before = if line == self.first_line {
+            self.characters_before
+        } else {
+            0
+        };
+        self.text_column(line, column).saturating_add(before)
+    }
+
+    /// [`Self::file_column`], counted from where the text starts on its line.
+    fn text_column(&self, line: u32, column: u32) -> u32 {
         let Some(tabs) = self.lines.get(&line) else {
             return column;
         };
@@ -289,15 +307,26 @@ mod tests {
     }
 
     #[test]
-    fn test_moved_down_keys_the_tabs_by_the_files_lines() {
+    fn test_moved_to_keys_the_tabs_by_the_files_lines() {
         // Given a text taken from below two lines of its file
-        let expansion = expand_tabs("\tx", TabWidth(8)).moved_down(2);
+        let expansion = expand_tabs("\tx", TabWidth(8)).moved_to(2, 0);
 
         // When / Then — its first line is the file's third, and only that one
         // holds a tab
         assert_eq!(expansion.text, "        x");
         assert_eq!(expansion.columns.file_column(3, 9), 2);
         assert_eq!(expansion.columns.file_column(1, 9), 9);
+    }
+
+    #[test]
+    fn test_moved_to_counts_the_characters_before_the_first_line_only() {
+        // Given a text taken from behind four characters of its file's line 3
+        let columns = expand_tabs("a\tb\nc", TabWidth(8)).moved_to(2, 4).columns;
+
+        // When / Then
+        assert_eq!(columns.file_column(3, 1), 5);
+        assert_eq!(columns.file_column(3, 9), 7);
+        assert_eq!(columns.file_column(4, 1), 1);
     }
 
     #[test]
