@@ -1,4 +1,4 @@
-use rinx_ast::{IndexEntry, IndexEntryType, InvalidIndexEntry};
+use rinx_ast::{IndexEntry, IndexEntryType, InvalidIndexEntry, split_single_index_value};
 
 /// Strips a leading `!` (the "main entry" marker) from a trimmed entry.
 ///
@@ -11,25 +11,6 @@ pub(crate) fn strip_main_prefix(entry: &str) -> (&str, bool) {
     entry
         .strip_prefix('!')
         .map_or((entry, false), |rest| (rest.trim_start(), true))
-}
-
-/// Splits a `single:` value into its primary term and an optional subentry,
-/// on the first `;` — but only if *both* resulting parts are non-empty
-/// after trimming (mirrors real Sphinx's `_split_into`, which falls back to
-/// treating the whole value as one literal, unsplit primary otherwise).
-/// Without this check, a value that legitimately starts with a literal `;`
-/// character (real `CPython` usage: `single: ; (semicolon)`,
-/// `Doc/library/os.rst`) would split into a bogus empty primary and a
-/// `"(semicolon)"` subentry instead of indexing the semicolon itself.
-fn parse_single_value(value: &str) -> (String, Option<String>) {
-    if let Some((primary, subentry)) = value.split_once(';') {
-        let primary = primary.trim();
-        let subentry = subentry.trim();
-        if !primary.is_empty() && !subentry.is_empty() {
-            return (primary.to_string(), Some(subentry.to_string()));
-        }
-    }
-    (value.trim().to_string(), None)
 }
 
 /// Splits a `pair:` value into its two `;`-separated parts.
@@ -126,7 +107,7 @@ pub(crate) fn parse_typed_entry(
 ) -> Result<Vec<IndexEntry>, InvalidIndexEntry> {
     let entries = match entry_type {
         IndexEntryType::Single => (!value.trim().is_empty()).then(|| {
-            let (primary, subentry) = parse_single_value(value);
+            let (primary, subentry) = split_single_index_value(value);
             vec![IndexEntry::Term {
                 primary,
                 subentry,
@@ -177,80 +158,6 @@ mod tests {
         // Then
         assert_eq!(stripped, "single: Python");
         assert!(!main);
-    }
-
-    #[test]
-    fn test_parse_single_value_without_subentry() {
-        // Given
-        let value = "execution";
-
-        // When
-        let (primary, subentry) = parse_single_value(value);
-
-        // Then
-        assert_eq!(primary, "execution");
-        assert_eq!(subentry, None);
-    }
-
-    #[test]
-    fn test_parse_single_value_with_subentry() {
-        // Given
-        let value = "execution; context";
-
-        // When
-        let (primary, subentry) = parse_single_value(value);
-
-        // Then
-        assert_eq!(primary, "execution");
-        assert_eq!(subentry, Some("context".to_string()));
-    }
-
-    #[test]
-    fn test_parse_single_value_preserves_literal_bang_in_value() {
-        // Given — real Sphinx: `single: ! (exclamation); in formatted
-        // string literal` indexes a literal "!" character, not a main-entry
-        // marker (the marker, if present, would already have been stripped
-        // from the *whole entry* before this point).
-        let value = "! (exclamation); in formatted string literal";
-
-        // When
-        let (primary, subentry) = parse_single_value(value);
-
-        // Then
-        assert_eq!(primary, "! (exclamation)");
-        assert_eq!(subentry, Some("in formatted string literal".to_string()));
-    }
-
-    #[test]
-    fn test_parse_single_value_leaves_leading_semicolon_unsplit() {
-        // Given — real CPython usage (Doc/library/os.rst): `single: ;
-        // (semicolon)` indexes the literal semicolon character. Splitting
-        // on the first `;` would produce a bogus empty primary — real
-        // Sphinx's `_split_into` requires *both* resulting parts to be
-        // non-empty, falling back to the whole value as one unsplit
-        // primary otherwise.
-        let value = "; (semicolon)";
-
-        // When
-        let (primary, subentry) = parse_single_value(value);
-
-        // Then
-        assert_eq!(primary, "; (semicolon)");
-        assert_eq!(subentry, None);
-    }
-
-    #[test]
-    fn test_parse_single_value_leaves_trailing_semicolon_unsplit() {
-        // Given — a trailing `;` with no subentry text after it would also
-        // produce an empty part on the subentry side; same fallback applies.
-        let value = "foo;";
-
-        // When
-        let (primary, subentry) = parse_single_value(value);
-
-        // Then
-        assert_eq!(primary, "foo;");
-        assert_eq!(subentry, None);
     }
 
     #[test]

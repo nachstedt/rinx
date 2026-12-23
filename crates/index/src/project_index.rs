@@ -1088,6 +1088,7 @@ mod tests {
         idx1.genindex_entries.push(GenIndexEntry {
             primary: "foo".to_string(),
             subentry: None,
+            index_key: None,
             main: false,
             doc_path: "a.rst".to_string(),
             anchor: "index-0".to_string(),
@@ -1097,6 +1098,7 @@ mod tests {
         idx2.genindex_entries.push(GenIndexEntry {
             primary: "foo".to_string(),
             subentry: None,
+            index_key: None,
             main: false,
             doc_path: "b.rst".to_string(),
             anchor: "index-0".to_string(),
@@ -1124,6 +1126,7 @@ mod tests {
         with_entry.genindex_entries.push(GenIndexEntry {
             primary: "foo".to_string(),
             subentry: None,
+            index_key: None,
             main: false,
             doc_path: "a.rst".to_string(),
             anchor: "index-0".to_string(),
@@ -1198,6 +1201,7 @@ mod tests {
         index.genindex_entries.push(GenIndexEntry {
             primary: "greet (function)".to_string(),
             subentry: None,
+            index_key: None,
             main: false,
             doc_path: "api.rst".to_string(),
             anchor: "py:function:greet".to_string(),

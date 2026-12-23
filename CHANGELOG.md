@@ -83,6 +83,12 @@ incompatible ways.
   `` :term:`big term` `` finds `*big* term`, whose anchor is `term-big-term`. An
   index key (`term : key`) is no longer shown as part of the term. An anonymous
   reference in a `:sorted:` glossary takes its own target.
+- The terms of a `.. glossary::` are listed in the general index, as main
+  entries linking to the term, and an index key (`term : key`) is the heading a
+  term is filed under, as in Sphinx.
+- The general index files a term starting with a non-ASCII letter under that
+  letter, without its accent, and one starting with `_` under `_`, as Sphinx
+  does, instead of under "Symbols", and puts the main entries of a term first.
 - A comment between the entries of a `.. glossary::` is no longer shown as a
   term, and a `.. noqa:` there covers the entry below it.
 - Blocks nested several hundred levels deep no longer crash `rinx parse` or the

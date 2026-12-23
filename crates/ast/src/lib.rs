@@ -174,7 +174,7 @@ pub use image::{
     Length, LengthOrPercentage, LengthUnit, Percentage, scaled_width,
 };
 pub use include_site::IncludeSite;
-pub use index_entry::{IndexEntry, IndexEntryType, InvalidIndexEntry};
+pub use index_entry::{IndexEntry, IndexEntryType, InvalidIndexEntry, split_single_index_value};
 pub use inline_lists::{for_each_inline_list, for_each_inline_list_mut};
 pub use inline_node::{InlineNode, NumberReferenceRefusal, RoleRefusal, inline_plain_text};
 pub use inventory_selector::InventorySelector;

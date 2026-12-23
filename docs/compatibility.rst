@@ -967,10 +967,8 @@ Standard (``std``)
      - ✅
      -
    * - ``.. glossary::`` and ``:term:``
-     - 🔶
-     - - Terms are not listed in the general index, so a term's index key
-         (``term : key``) has no effect.
-       - A directive or target between the entries is reported
+     - ✅ ℹ️
+     - - A directive or target between the entries is reported
          (``glossary.dropped-markup``), which Sphinx drops without a word, and
          text above the first term is shown.
    * - .. _compatibility-envvar:

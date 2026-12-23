@@ -1172,6 +1172,7 @@ dependencies = [
  "syntect",
  "toml",
  "two-face",
+ "unicode-normalization",
 ]
 
 [[package]]
