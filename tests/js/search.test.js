@@ -48,7 +48,7 @@ function marked(text, typed) {
 test("readQuery drops what surrounds a name in code and prose", () => {
   // Given
   const typed = [
-    "foo", "  foo ", "foo(", "foo()", "foo ( )", '"foo"', "'foo'", "“foo”", '"foo()"', "@foo", "~foo",
+    "foo", "  foo ", "foo(", "foo()", "foo ( )", '"foo"', "'foo'", "“foo”", '"foo()"', "@foo", "~foo", "~~foo",
     '"foo',
   ];
 
@@ -169,12 +169,119 @@ test("a title matches in the classes of the design, best first", () => {
     ["Basic usage", "sage", 8],
     ["Basic usage", "advanced", null],
     ["Reading & writing", "reading writing", 3],
+    ["Input and output", "input/output", 7],
+    ["Input/output", "input output", 3],
+    ["json — JSON encoder", "json - json enc", 6],
+    ["What’s new", "what's new", 3],
+    ["İstanbul guide", "İstanbul", 6],
+    ["İstanbul guide", "stanbul", 8],
+    ["हम नदी दल", "हिन्दी", null],
   ];
 
   // When / Then
   for (const [title, typed, rank] of cases) {
     assert.equal(rankOf([title, SECTION, 0, "a"], typed), rank, `${typed} in ${title}`);
   }
+});
+
+test("a query with a symbol matches a title only by its very text", () => {
+  // Given
+  const cases = [
+    ["C++", "c++", 3],
+    ["C++ API", "C++", 6],
+    ["Extending with C++", "C++", 8],
+    ["Cats", "C++", null],
+    ["C", "C++", null],
+    ["C#", "c#", 3],
+    ["**; operator", "**", 6],
+    [":= (colon equals)", ":=", 6],
+    ["annotation; ->", "->", 8],
+    ["!=; operator", "!=", 6],
+    ["//; operator", "//", 6],
+    ["Reading & writing", "reading  & writing", 3],
+    ["Reading and writing", "reading & writing", null],
+    ["The --no-cache option", "--no-cache", 8],
+    ["No cache", "--no-cache", null],
+  ];
+
+  // When / Then
+  for (const [title, typed, rank] of cases) {
+    assert.equal(rankOf([title, SECTION, 0, "a"], typed), rank, `${typed} in ${title}`);
+  }
+});
+
+test("isLiteral sees symbols, but not the punctuation of names and prose", () => {
+  // Given
+  const literal = ["C++", "c++ api", ":=", "->", "a -> b", "...", "--file", "operator()", "*args", "std:", "a & b"];
+  const words = ["C", "input/output", "a+b", "os.path", ".a.", "std::string", "::a", "std::", "json, xml",
+    "what's", "lru-cache", "a - b", "json — json", "__init__", "हिन्दी"];
+
+  // When / Then
+  for (const text of literal) {
+    assert.equal(search.isLiteral(text), true, text);
+  }
+  for (const text of words) {
+    assert.equal(search.isLiteral(text), false, text);
+  }
+});
+
+test("titles differing in a symbol don't make each other weak", () => {
+  // Given
+  const index = indexOf([
+    ["C++", SECTION, 0, "cpp"],
+    ["C#", SECTION, 0, "csharp"],
+    ["C", SECTION, 0, "c"],
+  ]);
+
+  // When / Then
+  assert.deepEqual(groups(index, "C++"), [["C++"], []]);
+  assert.deepEqual(groups(index, "C#"), [["C#"], []]);
+  assert.equal(groups(index, "c")[0][0], "C");
+});
+
+test("a title is unique within its kind, whatever the kinds are called", () => {
+  // Given — an entity type labelled as the terms and one labelled as the pages
+  const index = search.prepareIndex({
+    version: 1,
+    kinds: [["term", "title"], ["term", "name"], ["page", "name"]],
+    pages: [["p.html", "Braking"]],
+    entries: [
+      ["Brake", 0, 0, "term-Brake"],
+      ["Braking", 0, 0, "term-Braking"],
+      ["R1", 1, 0, "entity-R1", "Brake"],
+      ["P1", 2, 0, "entity-P1", "Braking"],
+    ],
+  });
+  const ranks = (typed) =>
+    search.findMatches(index, search.readQuery(typed)).map((match) => match.rank);
+
+  // When / Then
+  assert.deepEqual(ranks("brake"), [3, 3]);
+  assert.deepEqual(ranks("braking"), [3, 3, 3]);
+});
+
+test("a call operator is found with its parentheses", () => {
+  // Given
+  const index = indexOfNames("Foo::operator()", "Foo::operator+", "my_operator");
+
+  // When / Then
+  assert.deepEqual(found(index, "Foo::operator()"), ["Foo::operator()"]);
+  assert.deepEqual(found(index, "operator()"), ["Foo::operator()"]);
+  assert.deepEqual(found(index, "operator("), ["Foo::operator()"]);
+  assert.deepEqual(found(index, "operator()()"), ["Foo::operator()"]);
+  assert.deepEqual(found(index, "my_operator()"), ["my_operator"]);
+});
+
+test("the words of an option and a single colon belong to the name", () => {
+  // Given
+  const index = indexOfNames("pip.--no-cache-dir", "a:b");
+
+  // When / Then
+  assert.deepEqual(groups(index, "--no-cache"), [["pip.--no-cache-dir"], []]);
+  assert.equal(rankOf(["pip.--no-cache-dir", FUNCTION, 0, "a"], "no-dir"), 7);
+  assert.equal(rankOf(["pip.--no-cache-dir", FUNCTION, 0, "a"], "cache dir"), 7);
+  assert.equal(rankOf(["a:b", FUNCTION, 0, "a"], "b"), null);
+  assert.equal(rankOf(["a:b", FUNCTION, 0, "a"], "a::b"), null);
 });
 
 test("the classes order the results", () => {
@@ -293,6 +400,7 @@ test("a query of one character finds only strong matches", () => {
 
   // When / Then
   assert.deepEqual(found(index, "x"), ["a.x"]);
+  assert.deepEqual(found(index, "x."), ["a.x"]);
 });
 
 test("a title without words is compared as it is", () => {
@@ -305,6 +413,8 @@ test("a title without words is compared as it is", () => {
   // When / Then
   assert.deepEqual(found(index, "..."), ["..."]);
   assert.deepEqual(found(index, ">>"), [">>>"]);
+  assert.deepEqual(found(index, ".."), ["..."]);
+  assert.deepEqual(found(index, "."), []);
 });
 
 test("characters special to a regular expression or an object find only themselves", () => {
@@ -328,6 +438,27 @@ test("searchNames puts at most five strong matches above", () => {
   // Then
   assert.deepEqual(above, ["a.run", "b.run", "c.run", "d.run", "e.run"]);
   assert.deepEqual(remaining, ["f.run", "runner"]);
+});
+
+test("searchNames puts the last component above in any case, even of one character", () => {
+  // Given
+  const index = indexOfNames("subprocess.Popen", "popen_more", "math.E");
+
+  // When / Then
+  assert.deepEqual(groups(index, "popen"), [["subprocess.Popen"], ["popen_more"]]);
+  assert.deepEqual(groups(index, "e"), [["math.E"], []]);
+});
+
+test("searchNames lifts no title for a single word starting it", () => {
+  // Given
+  const index = indexOf([
+    ["logging_more", FUNCTION, 0, "name"],
+    ["Logging guide", SECTION, 0, "title"],
+  ]);
+
+  // When / Then
+  assert.deepEqual(groups(index, "logging"), [["logging_more"], ["Logging guide"]]);
+  assert.deepEqual(groups(index, "logging g"), [[], ["Logging guide"]]);
 });
 
 test("searchNames puts no weak match above when there is a strong one", () => {
@@ -435,6 +566,7 @@ test("markMatches marks the query as a whole, best at a word's edges", () => {
     ["pathlib.Path", "path", "pathlib.[Path]"],
     ["functools.lru_cache", "lru_c", "functools.[lru_c]ache"],
     ["pymalloc", "malloc", "py[malloc]"],
+    ["xlru my_lru", "lru", "xlru my_[lru]"],
     ["Größe", "größ", "[Größ]e"],
   ];
 
@@ -450,6 +582,33 @@ test("markMatches marks each word where the text does not hold them together", (
   assert.equal(marked("functools.lru_cache", "lru cache"), "functools.[lru]_[cache]");
   assert.equal(marked("aaa", "aaa aa"), "[aaa]");
   assert.equal(marked("something else", "xyz"), "something else");
+});
+
+test("markMatches marks symbols with the word they belong to", () => {
+  // Given
+  const cases = [
+    ["C and C++", "C++", "C and [C++]"],
+    ["Foo::operator+", "operator+", "Foo::[operator+]"],
+    ["Foo::operator()", "operator()", "Foo::[operator()]"],
+    ["trace.--file", "--file", "trace.[--file]"],
+    ["**; operator", "**", "[**]; operator"],
+    ["a.b+c", "b+", "a.[b+]c"],
+    ["os.path.join", "os::path", "[os.path].join"],
+    ["i++ ++j", "++", "i[++] ++j"],
+    ["b+c b+", "b+", "[b+]c b+"],
+  ];
+
+  // When / Then
+  for (const [text, typed, expected] of cases) {
+    assert.equal(marked(text, typed), expected);
+  }
+});
+
+test("markMatches knows letters that change length in lower case, and combining marks", () => {
+  // Given / When / Then
+  assert.equal(marked("The İstanbul guide", "İstanbul"), "The [İstanbul] guide");
+  assert.equal(marked("The İstanbul guide", "guide İstanbul"), "The [İstanbul] [guide]");
+  assert.equal(marked("हिन्दी भाषा", "भाषा हिन्दी"), "[हिन्दी] [भाषा]");
 });
 
 test("markMatches keeps markup and special characters as text", () => {
@@ -495,6 +654,7 @@ test("asksForSearch knows Ctrl+K, Cmd+K and the slash", () => {
     [key("t", { ctrlKey: true, code: "KeyK" }), body, false],
     [key("K", { ctrlKey: true, shiftKey: true }), body, false],
     [key("k", { ctrlKey: true, altKey: true }), body, false],
+    [key("k", { ctrlKey: true, metaKey: true }), body, false],
     [key("k"), body, false],
     [key("/"), body, true],
     [key("/", { shiftKey: true }), body, true],

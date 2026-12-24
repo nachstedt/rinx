@@ -38,26 +38,48 @@
     return text.split(/::|[.\s]+/).filter(Boolean).join(".");
   }
 
-  // The runs of letters, digits and `_` in a text, in lower case.
+  // The words of a text: runs of letters, digits, combining marks and `_`.
   function wordsOf(text) {
-    return text.toLowerCase().split(/[^\p{L}\p{N}_]+/u).filter(Boolean);
+    return text.split(/[^\p{L}\p{N}\p{M}_]+/u).filter(Boolean);
   }
 
-  // What a title is compared by: its words, or the text itself where it has
-  // none, as the glossary term `...` does.
-  function titleKey(text) {
-    return wordsOf(text).join(" ") || text.trim().toLowerCase();
+  // A text as titles are compared as a whole: without case and line breaks.
+  function plain(text) {
+    return text.trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  // Whether a query is about its symbols, as `C++`, `:=` and `a -> b` are, so
+  // that its words alone would find something else. Symbols between two words
+  // (`input/output`) and the punctuation of names and prose say nothing.
+  function isLiteral(text) {
+    if (wordsOf(text).length === 0) {
+      return true;
+    }
+    const symbols = text
+      .replace(/::|[\s.,"'“”‘’]+/g, " ")
+      // A dash standing alone, as in `json — JSON encoder`.
+      .replace(/ \p{Pd}(?= |$)/gu, " ")
+      .replace(/([\p{L}\p{N}\p{M}_])[^\p{L}\p{N}\p{M}_ ]+(?=[\p{L}\p{N}\p{M}_])/gu, "$1");
+    return /[^\p{L}\p{N}\p{M}_ ]/u.test(symbols);
+  }
+
+  // Drops the parentheses of a call, which `operator()` has as its name.
+  function withoutCall(text) {
+    return /(^|[^\p{L}\p{N}\p{M}_])operator\(\)?$/u.test(text)
+      ? text
+      : text.replace(/\s*\(\s*\)?$/, "");
   }
 
   // What was typed, without what surrounds a name in code and prose (`"…"`,
   // `…()`, `@…`, `~…`), in every form an entry is compared with.
   function readQuery(typed) {
-    const text = typed
+    const unquoted = typed
       .trim()
       .replace(/^["'“”‘’]+|["'“”‘’]+$/g, "")
-      .replace(/^[@~]+/, "")
-      .replace(/\s*\(\s*\)?$/, "")
-      .trim();
+      .replace(/^[@~]+/, "");
+    const text = withoutCall(unquoted).trim();
+    const literal = isLiteral(text);
+    const words = wordsOf(text).map((word) => word.toLowerCase());
     const name = dotted(text);
     const lowerName = name.toLowerCase();
     return {
@@ -65,8 +87,9 @@
       name,
       lowerName,
       nameParts: lowerName.split(/[._-]+/).filter(Boolean),
-      title: titleKey(text),
-      words: wordsOf(text),
+      isLiteral: literal,
+      title: literal ? plain(text) : words.join(" "),
+      words,
       isOneWord: !/\s/.test(text),
       isOneCharacter: [...(name || text)].length === 1,
     };
@@ -81,10 +104,11 @@
     }
     const entries = [];
     const titleCounts = new Map();
-    function add(name, kind, style, page, anchor, title) {
+    // `kindId` tells kinds apart, which may be labelled alike.
+    function add(name, kindId, kind, style, page, anchor, title) {
       const entry = {
         name, title, kind, style, page, anchor,
-        dotted: "", lowerDotted: "", titleKey: "", titleId: "",
+        dotted: "", lowerDotted: "", titleText: "", titleWords: "", titleId: "",
       };
       if (style === "name") {
         entry.dotted = dotted(name);
@@ -92,19 +116,20 @@
       }
       const heading = style === "title" ? name : title;
       if (heading) {
-        entry.titleKey = titleKey(heading);
-        entry.titleId = `${kind}\n${entry.titleKey}`;
+        entry.titleText = plain(heading);
+        entry.titleWords = wordsOf(heading).join(" ").toLowerCase();
+        entry.titleId = `${kindId}\n${entry.titleText}`;
         titleCounts.set(entry.titleId, (titleCounts.get(entry.titleId) || 0) + 1);
       }
       entries.push(entry);
     }
     const pages = data.pages.map(([path, title]) => ({ path, title }));
     for (const page of pages) {
-      add(page.title, "page", "title", page, "", undefined);
+      add(page.title, -1, "page", "title", page, "", undefined);
     }
     for (const [name, kind, page, anchor, title] of data.entries) {
       const [label, style] = data.kinds[kind];
-      add(name, label, style, pages[page], anchor, title);
+      add(name, kind, label, style, pages[page], anchor, title);
     }
     return { entries, titleCounts };
   }
@@ -148,23 +173,26 @@
     return startPartsInOrder(query.nameParts, entry.lowerDotted) ? WORDS : INSIDE;
   }
 
+  // A literal query is looked for in a title as it is written, any other by
+  // its words, whatever stands between them.
   function titleClass(entry, query, titleCounts) {
-    if (!query.title || !entry.titleKey) {
+    if (!entry.titleText || !query.title) {
       return NO_MATCH;
     }
-    if (entry.titleKey === query.title) {
+    const title = query.isLiteral ? entry.titleText : entry.titleWords;
+    if (title === query.title) {
       return titleCounts.get(entry.titleId) === 1 ? WHOLE_TITLE : TITLE_PREFIX;
     }
-    if (entry.titleKey.startsWith(query.title)) {
+    if (title.startsWith(query.title)) {
       return TITLE_PREFIX;
     }
-    if (query.words.length > 0) {
-      const words = entry.titleKey.split(" ");
-      if (query.words.every((asked) => words.some((word) => word.startsWith(asked)))) {
+    if (!query.isLiteral) {
+      const words = title.split(" ");
+      if (query.words.every((part) => words.some((word) => word.startsWith(part)))) {
         return WORDS;
       }
     }
-    return entry.titleKey.includes(query.title) ? INSIDE : NO_MATCH;
+    return title.includes(query.title) ? INSIDE : NO_MATCH;
   }
 
   // The class an entry matches in, by its name or by its title.
@@ -255,17 +283,17 @@
     };
   }
 
-  // `text` cut into `{text, isMatch}` pieces, the matching ones being the
-  // query as a whole or, where the text doesn't have it, each of its words.
+  // `text` cut into `{text, isMatch}` pieces, the matching ones being the query
+  // as it was typed, else its words with anything between them, else each word.
   function markMatches(text, query) {
     const escape = (part) => part.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
-    const between = "[^\\p{L}\\p{N}_]+";
-    const whole = query.words.map(escape).join(between) || escape(query.text);
-    const ranges = [findRange(text, whole)].filter(Boolean);
-    if (ranges.length === 0) {
-      const words = query.words.flatMap((word) => word.split("_")).filter(Boolean);
-      ranges.push(...words.map((word) => findRange(text, escape(word))).filter(Boolean));
-    }
+    // As typed, since lower case may be longer: `İ` becomes two characters.
+    const words = wordsOf(query.text).map(escape);
+    const parts = words.flatMap((word) => word.split("_")).filter(Boolean);
+    const whole =
+      findRange(text, escape(query.text)) ||
+      findRange(text, words.join("[^\\p{L}\\p{N}\\p{M}_]+"));
+    const ranges = whole ? [whole] : parts.map((part) => findRange(text, part)).filter(Boolean);
     ranges.sort((a, b) => a.start - b.start);
     const pieces = [];
     let done = 0;
@@ -281,18 +309,20 @@
   }
 
   // Where `pattern` matches, ignoring case: best as a whole word, then at the
-  // start of one, then anywhere. Null if nowhere, or for an empty pattern.
+  // start of one, then anywhere. An end of the pattern that is a symbol has no
+  // word to be the edge of. Null if nowhere, or for an empty pattern.
   function findRange(text, pattern) {
     if (!pattern) {
       return null;
     }
     // A group rather than a lookbehind, which older browsers can't parse.
-    const start = "(^|[^\\p{L}\\p{N}])";
-    for (const [before, after] of [[start, "(?![\\p{L}\\p{N}])"], [start, ""], ["()", ""]]) {
-      const match = new RegExp(`${before}(${pattern})${after}`, "iu").exec(text);
+    const before = /^[\p{L}\p{N}]/u.test(pattern) ? "(^|[^\\p{L}\\p{N}\\p{M}])" : "()";
+    const after = /[\p{L}\p{N}\p{M}]$/u.test(pattern) ? "(?![\\p{L}\\p{N}\\p{M}])" : "";
+    for (const [from, to] of [[before, after], [before, ""], ["()", ""]]) {
+      const match = new RegExp(`${from}(${pattern})${to}`, "iu").exec(text);
       if (match) {
-        const from = match.index + match[1].length;
-        return { start: from, end: from + match[2].length };
+        const start = match.index + match[1].length;
+        return { start, end: start + match[2].length };
       }
     }
     return null;
@@ -489,6 +519,8 @@
       id: "rinx_search_options",
       className: "search-options",
       role: "listbox",
+      // Or Tab stops at it where it scrolls, and no key works there.
+      tabIndex: -1,
       "aria-label": "Results",
     });
     const dialog = element(
@@ -693,17 +725,7 @@
     };
   }
 
-  function start() {
-    const container = document.querySelector(".search[data-root][data-page]");
-    if (!container) {
-      return;
-    }
-    const { root, page } = container.dataset;
-    const symbols = symbolIndex(root);
-    const resultsContainer = document.querySelector("[data-search-page]");
-    const openSearch = resultsContainer
-      ? fillSearchPage(resultsContainer, root, symbols)
-      : createDialog(root, page, symbols);
+  function drawButton(container, openSearch) {
     const button = element(
       "button",
       { type: "button", className: "search-button", "aria-keyshortcuts": "Control+K Meta+K /" },
@@ -713,6 +735,23 @@
     button.addEventListener("click", openSearch);
     container.append(button);
     container.hidden = false;
+  }
+
+  function start() {
+    const field = document.querySelector(".search[data-root][data-page]");
+    const resultsContainer = document.querySelector("[data-search-page]");
+    // The search page works without the template's element as well.
+    const { root, page } = { ...field?.dataset, ...resultsContainer?.dataset };
+    if (!root) {
+      return;
+    }
+    const symbols = symbolIndex(root);
+    const openSearch = resultsContainer
+      ? fillSearchPage(resultsContainer, root, symbols)
+      : createDialog(root, page, symbols);
+    if (field) {
+      drawButton(field, openSearch);
+    }
     document.addEventListener("keydown", (event) => {
       if (!event.defaultPrevented && asksForSearch(event, event.target)) {
         event.preventDefault();
@@ -723,6 +762,7 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
+      isLiteral,
       readQuery,
       prepareIndex,
       startPartsInOrder,

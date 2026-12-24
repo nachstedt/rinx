@@ -70,18 +70,28 @@ before the revision were chosen knowing of that failure, but not run before.
 
 ### 2. How names are matched, and which stand above full text
 
-The query is trimmed; a trailing `(` or `()` and enclosing quotes or a leading
-`@` or `~` are dropped. A name's *components* are separated by `.`, `::` or
-whitespace, in the query too, so `path join` asks for `os.path.join`. A title's
-*words* are its runs of letters, digits and `_`, compared without case. Text
-with no such run (the glossary term `...`) is compared as it is.
+The query is trimmed; enclosing quotes, a leading `@` or `~`, and a trailing `(`
+or `()` are dropped, except after the word `operator`: `Foo::operator()` is a
+name. A name's *components* are separated by `.`, `::` or whitespace, in the
+query too, so `path join` asks for `os.path.join`. A title's *words* are its
+runs of letters, digits, combining marks and `_`, compared without case.
+
+A query about symbols is compared with titles **literally**: its text, but for
+case and the width of whitespace, must be the title (class 3 or 6), start it (6)
+or be inside it (8), and class 7 doesn't apply. By words, `C++` would be `c` and
+match every title with a word in "c", and `:=` would be nothing. A query is
+literal if it has no word at all (`**`, `...`), or a symbol that is not directly
+between two word characters. Symbols are all characters but those of words,
+whitespace, `.`, `::`, commas, quotes, and a dash standing alone. So `C++`,
+`->`, `a & b` and `--no-cache` are literal; `input/output`, `lru-cache` and
+`json — JSON encoder` are not. Names are matched the same way in either case.
 
 | Class | The query is | Example | |
 |---|---|---|---|
 | 0 | the full name | `os.path.join` | strong |
 | 1 | the full name but for case | `pyobject_malloc` | strong |
 | 2 | the name's last component or components | `Popen`, `Path.exists` | strong |
-| 3 | the whole title, if no other entry of that kind has it | `virtual environment` | strong |
+| 3 | the whole title, if no other entry of that kind has the same one but for case | `virtual environment` | strong |
 | 4 | the last components but for case | `popen` | strong |
 | 5 | the start of the name or of a later component | `lru_c`, `path ex` | weak |
 | 6 | the start of a title, or a whole title several entries share | `examples` | weak |
@@ -91,6 +101,11 @@ with no such run (the glossary term `...`) is compared as it is.
 Within a class the shorter name comes first, then pages, then the order of the
 file. Two entries leading to the same page and anchor are one result, in the
 better class. A query of one character is matched by classes 0 to 4 only.
+
+Whether a title is shared goes by its text and not its words, so "C", "C++" and
+"C#" are three titles. Kinds are told apart by their place in `kinds`, not their
+label, which a project's entity type may share with `term`. `C` then finds all
+three in class 3, the shortest first.
 
 The list a reader sees is:
 
