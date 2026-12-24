@@ -111,8 +111,9 @@ says so.
 Another language
 ----------------
 
-To find other forms of a word, the search must know the language of your pages. Set
-it in the :ref:`configuration of the site <site-config>`:
+To find other forms of a word, the search must know the language of your pages. It
+takes them for English unless you set another in the :ref:`configuration of the
+site <site-config>`:
 
 .. code-block:: toml
 

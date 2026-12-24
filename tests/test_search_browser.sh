@@ -8,7 +8,8 @@ set -euo pipefail
 
 # Resolve from PATH rather than hardcoding an install location.
 BAZEL=${BAZEL:-$(command -v bazel)}
-CHROME=${CHROME:-$(command -v google-chrome || command -v chromium || true)}
+CHROME=${CHROME:-$(command -v google-chrome || command -v google-chrome-stable ||
+    command -v chromium || command -v chromium-browser || true)}
 
 if [ -z "$CHROME" ]; then
     echo "ERROR: this test needs Google Chrome or Chromium: neither google-chrome"

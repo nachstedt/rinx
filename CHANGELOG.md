@@ -17,12 +17,7 @@ incompatible ways.
   their full text, with excerpts. The full text needs a web server; a site
   opened from disk is searched by name only. A page starting with `:no-search:`
   or `:nosearch:` is left out, but for the objects it defines.
-  `search = False` on `rinx_site` turns the search off, which a site needs on
-  platforms other than Linux and macOS, or if the workspace's root has a
-  `search.rst` or a directory `_search` of documents. The label `search` now
-  leads to the search page, so where a site documents something of that name,
-  such as a function or a term, `` :any:`search` `` is ambiguous: write the role
-  of what is meant, such as `:py:func:` or `:term:`.
+  `search = False` on `rinx_site` turns the search off.
 - `language` in `rinx.toml`, Sphinx's setting of that name: the `lang` of every
   page, also given to templates, and the language whose word forms the search
   knows. `rinx init --from-sphinx` and the language server take it from
@@ -85,6 +80,13 @@ incompatible ways.
 
 ### Changed
 
+- As every site now has a search, some need a change. A site built on a platform
+  other than Linux and macOS needs `search = False`, and so does one whose
+  workspace has a `search.rst` or a directory `_search` of documents in its
+  root, unless these are renamed. The label `search` now leads to the search
+  page, so where a site documents something of that name, such as a function or
+  a term, `` :any:`search` `` is ambiguous: write the role of what is meant,
+  such as `:py:func:` or `:term:`.
 - Straight quotes and apostrophes in prose become curly ones (`“Quoted” text,
   it’s here`), as Sphinx shows them by default. Hyperlinks and the titles of
   `:ref:`, `:doc:`, `:term:`, `:index:` and `:pep:` take part in smart

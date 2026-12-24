@@ -1,11 +1,12 @@
 // Drives headless Chrome over the DevTools protocol, with Node.js alone.
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 // Long enough for a busy machine: only a failing test waits for all of it.
 const TIMEOUT_MS = 10_000;
+const START_TIMEOUT_MS = 60_000;
 const POLL_MS = 20;
 
 const CTRL = 2;
@@ -15,8 +16,8 @@ const KEYS = {
 };
 
 // Runs `probe` until it returns something true, which is returned.
-async function until(what, probe) {
-  const end = Date.now() + TIMEOUT_MS;
+async function until(what, probe, timeout = TIMEOUT_MS) {
+  const end = Date.now() + timeout;
   for (;;) {
     const value = await probe();
     if (value) {
@@ -82,7 +83,7 @@ export class Browser {
   #lastId = 0;
 
   // Starts the Chrome at `executable`, with a profile of its own.
-  static async launch(executable) {
+  static async launch(executable, timeout = START_TIMEOUT_MS) {
     const browser = new Browser();
     browser.profile = await mkdtemp(join(tmpdir(), "rinx-search-"));
     browser.process = spawn(
@@ -99,31 +100,46 @@ export class Browser {
       ],
       { stdio: ["ignore", "ignore", "pipe"] },
     );
-    // It would outlive this process, however that ends.
+    // It would outlive this process otherwise, but for a signal ending both.
     process.once("exit", () => browser.process.kill());
+    browser.ended = new Promise((resolve) => {
+      browser.process.once("error", (error) => resolve(error.message));
+      // Not "exit", after which there may be more to read.
+      browser.process.once("close", (status) => resolve(`it ended with status ${status}`));
+    });
+    try {
+      await browser.#connect(await browser.#address(executable, timeout));
+    } catch (error) {
+      // A Chrome left running would keep this process from ending.
+      await browser.close();
+      throw error;
+    }
+    return browser;
+  }
+
+  // The address to connect to, which Chrome prints. It is also in a file of the
+  // profile, but Ubuntu's Chromium has a `/tmp` of its own.
+  async #address(executable, timeout) {
     let said = "";
     let end = null;
-    browser.process.stderr.on("data", (data) => (said += data));
-    browser.process.once("error", (error) => (end = error.message));
-    browser.process.once("exit", (status) => (end ??= `it ended with status ${status}`));
-
-    // Chrome writes the port it chose, and the path to connect to.
-    const [port, path] = await until("Chrome to start", async () => {
+    this.process.stderr.on("data", (data) => (said += data));
+    this.ended.then((reason) => (end = reason));
+    return until("Chrome to start", () => {
       if (end) {
         throw new Error(`Chrome (${executable}) does not start: ${end}\n${said}`);
       }
-      const written = await readFile(join(browser.profile, "DevToolsActivePort"), "utf8").catch(() => "");
-      const lines = written.split("\n");
-      return lines.length > 1 && lines;
-    });
-    browser.socket = new WebSocket(`ws://127.0.0.1:${port}${path}`);
-    browser.socket.onmessage = ({ data }) => browser.#receive(JSON.parse(data));
-    browser.socket.onclose = () => browser.#abandon();
+      return /^DevTools listening on (ws:\S+)\s/m.exec(said)?.[1];
+    }, timeout);
+  }
+
+  async #connect(address) {
+    this.socket = new WebSocket(address);
+    this.socket.onmessage = ({ data }) => this.#receive(JSON.parse(data));
+    this.socket.onclose = () => this.#abandon();
     await new Promise((resolve, reject) => {
-      browser.socket.onopen = resolve;
-      browser.socket.onerror = () => reject(new Error("cannot connect to Chrome"));
+      this.socket.onopen = resolve;
+      this.socket.onerror = () => reject(new Error("cannot connect to Chrome"));
     });
-    return browser;
   }
 
   #receive({ id, result, error, method, params, sessionId }) {
@@ -149,6 +165,10 @@ export class Browser {
   }
 
   send(method, params = {}, sessionId = undefined) {
+    // Sending to a closed socket is no error, and has no answer.
+    if (this.socket?.readyState !== WebSocket.OPEN) {
+      return Promise.reject(new Error("Chrome is gone"));
+    }
     const id = ++this.#lastId;
     return new Promise((resolve, reject) => {
       this.#pending.set(id, { resolve, reject });
@@ -169,9 +189,8 @@ export class Browser {
   }
 
   async close() {
-    const ended = new Promise((resolve) => this.process.once("exit", resolve));
-    await this.send("Browser.close").catch(() => this.process.kill());
-    await ended;
+    await this.send("Browser.close").catch(() => this.process.kill("SIGKILL"));
+    await this.ended;
     // Its helpers may still write to it for a moment.
     await rm(this.profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }

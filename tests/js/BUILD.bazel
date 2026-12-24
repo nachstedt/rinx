@@ -48,6 +48,14 @@ js_test(
     entry_point = "version_switcher.test.js",
 )
 
+# What drives the browser, tested with stand-ins for it.
+js_test(
+    name = "chrome_test",
+    data = ["chrome.mjs"],
+    size = "small",
+    entry_point = "chrome.test.mjs",
+)
+
 js_binary(
     name = "search_browser",
     testonly = True,
