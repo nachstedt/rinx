@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Built-in Functions — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -450,7 +452,7 @@ are always available.  They are listed here in alphabetical order.</p>
 </tbody>
 </table>
 <dl class="py function">
-  <dt id="py:function:abs"><code class="sig-name">abs(number, /)</code></dt>
+  <dt id="py:function:abs" data-pagefind-title="abs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">abs(number, /)</code></dt>
   <dd><p>Return the absolute value of a number.  The argument may be an
 integer, a floating-point number, or an object implementing
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__abs__"><code class="xref py method docutils literal">__abs__()</code></a>.
@@ -458,7 +460,7 @@ If the argument is a complex number, its magnitude is returned.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:aiter"><code class="sig-name">aiter(async_iterable, /)</code></dt>
+  <dt id="py:function:aiter" data-pagefind-title="aiter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">aiter(async_iterable, /)</code></dt>
   <dd><p>Return an <a class="reference internal" href="../glossary.html#term-asynchronous-iterator"><span class="xref std std-term">asynchronous iterator</span></a> for an <a class="reference internal" href="../glossary.html#term-asynchronous-iterable"><span class="xref std std-term">asynchronous iterable</span></a>.
 Equivalent to calling <code>x.__aiter__()</code>.</p>
 <p>Note: Unlike <a class="reference internal" href="functions.html#py:function:iter"><code class="xref py function docutils literal">iter()</code></a>, <a class="reference internal" href="functions.html#py:function:aiter"><code class="xref py function docutils literal">aiter()</code></a> has no 2-argument variant.</p>
@@ -468,7 +470,7 @@ Equivalent to calling <code>x.__aiter__()</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:all"><code class="sig-name">all(iterable, /)</code></dt>
+  <dt id="py:function:all" data-pagefind-title="all" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">all(iterable, /)</code></dt>
   <dd><p>Return <code>True</code> if all elements of the <em>iterable</em> are true (or if the iterable
 is empty).  Equivalent to:</p>
 <div class="highlight hl-code"><pre>
@@ -498,7 +500,7 @@ is empty).  Equivalent to:</p>
    .. versionadded:: 3.10</pre>
 </div>
 <dl class="py function">
-  <dt id="py:function:any"><code class="sig-name">any(iterable, /)</code></dt>
+  <dt id="py:function:any" data-pagefind-title="any" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">any(iterable, /)</code></dt>
   <dd><p>Return <code>True</code> if any element of the <em>iterable</em> is true.  If the iterable
 is empty, return <code>False</code>.  Equivalent to:</p>
 <div class="highlight hl-code"><pre>
@@ -510,7 +512,7 @@ is empty, return <code>False</code>.  Equivalent to:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ascii"><code class="sig-name">ascii(object, /)</code></dt>
+  <dt id="py:function:ascii" data-pagefind-title="ascii" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ascii(object, /)</code></dt>
   <dd><p>As <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>, return a string containing a printable representation of an
 object, but escape the non-ASCII characters in the string returned by
 <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> using <code>\x</code>, <code>\u</code>, or <code>\U</code> escapes.  This generates a string
@@ -518,7 +520,7 @@ similar to that returned by <a class="reference internal" href="functions.html#p
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:bin"><code class="sig-name">bin(integer, /)</code></dt>
+  <dt id="py:function:bin" data-pagefind-title="bin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bin(integer, /)</code></dt>
   <dd><p>Convert an integer number to a binary string prefixed with “0b”. The result
 is a valid Python expression. If <em>integer</em> is not a Python <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object, it
 has to define an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method that returns an integer. Some
@@ -542,7 +544,7 @@ examples:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:bool"><em class="property">class</em> <code class="sig-name">bool(object=False, /)</code></dt>
+  <dt id="py:class:bool" data-pagefind-title="bool" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">bool(object=False, /)</code></dt>
   <dd><p>Return a Boolean value, i.e. one of <code>True</code> or <code>False</code>.  The argument
 is converted using the standard <a href="stdtypes.html#truth">truth testing procedure</a>.
 If the argument is false
@@ -558,7 +560,7 @@ It cannot be subclassed further.  Its only instances are <code>False</code> and
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:breakpoint"><code class="sig-name">breakpoint(*args, **kws)</code></dt>
+  <dt id="py:function:breakpoint" data-pagefind-title="breakpoint" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">breakpoint(*args, **kws)</code></dt>
   <dd><p>This function drops you into the debugger at the call site.  Specifically,
 it calls <a class="reference internal" href="sys.html#py:function:sys.breakpointhook"><code class="xref py function docutils literal">sys.breakpointhook()</code></a>, passing <code>args</code> and <code>kws</code> straight
 through.  By default, <code>sys.breakpointhook()</code> calls
@@ -627,7 +629,7 @@ indexing and slicing behavior.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:callable"><code class="sig-name">callable(object, /)</code></dt>
+  <dt id="py:function:callable" data-pagefind-title="callable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">callable(object, /)</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the <em>object</em> argument appears callable,
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if not.  If this returns <code>True</code>, it is still possible that a
 call fails, but if it is <code>False</code>, calling <em>object</em> will never succeed.
@@ -641,7 +643,7 @@ in Python 3.2.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:chr"><code class="sig-name">chr(codepoint, /)</code></dt>
+  <dt id="py:function:chr" data-pagefind-title="chr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">chr(codepoint, /)</code></dt>
   <dd><p>Return the string representing a character with the specified Unicode code point.
 For example, <code>chr(97)</code> returns the string <code>'a'</code>, while
 <code>chr(8364)</code> returns the string <code>'€'</code>. This is the inverse of <a class="reference internal" href="functions.html#py:function:ord"><code class="xref py function docutils literal">ord()</code></a>.</p>
@@ -650,7 +652,7 @@ base 16).  <a class="reference internal" href="exceptions.html#py:exception:Valu
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:classmethod"><code class="sig-name">@classmethod</code></dt>
+  <dt id="py:function:classmethod" data-pagefind-title="classmethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@classmethod</code></dt>
   <dd><p>Transform a method into a class method.</p>
 <p>A class method receives the class as an implicit first argument, just like an
 instance method receives the instance. To declare a class method, use this
@@ -690,7 +692,7 @@ attribute.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:compile"><code class="sig-name">compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1)</code></dt>
+  <dt id="py:function:compile" data-pagefind-title="compile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1)</code></dt>
   <dd><p>Compile the <em>source</em> into a code or AST object.  Code objects can be executed
 by <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> or <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>.  <em>source</em> can either be a normal string, a
 byte string, or an AST object.  Refer to the <a class="reference internal" href="ast.html#py:module:ast" title="ast: Abstract Syntax Tree classes and manipulation."><code class="xref py module docutils literal">ast</code></a> module documentation
@@ -768,7 +770,7 @@ support for top-level <code>await</code>, <code>async for</code>, and <code>asyn
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:complex"><em class="property">class</em> <code class="sig-name">complex(number=0, /)</code></dt>
+  <dt id="py:class:complex" data-pagefind-title="complex" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">complex(number=0, /)</code></dt>
   <dt><em class="property">class</em> <code class="sig-name">complex(string, /)</code></dt>
   <dt><em class="property">class</em> <code class="sig-name">complex(real=0, imag=0)</code></dt>
   <dd><p>Convert a single string or number to a complex number, or create a
@@ -848,7 +850,7 @@ deprecated; it should only be passed as a single positional argument.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:delattr"><code class="sig-name">delattr(object, name, /)</code></dt>
+  <dt id="py:function:delattr" data-pagefind-title="delattr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">delattr(object, name, /)</code></dt>
   <dd><p>This is a relative of <a class="reference internal" href="functions.html#py:function:setattr"><code class="xref py function docutils literal">setattr()</code></a>.  The arguments are an object and a
 string.  The string must be the name of one of the object’s attributes.  The
 function deletes the named attribute, provided the object allows it.  For
@@ -868,7 +870,7 @@ See <a class="reference internal" href="stdtypes.html#py:class:dict"><code class
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dir"><code class="sig-name">dir()</code></dt>
+  <dt id="py:function:dir" data-pagefind-title="dir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dir()</code></dt>
   <dt><code class="sig-name">dir(object, /)</code></dt>
   <dd><p>Without arguments, return the list of names in the current local scope.  With an
 argument, attempt to return a list of valid attributes for that object.</p>
@@ -929,7 +931,7 @@ class.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:divmod"><code class="sig-name">divmod(a, b, /)</code></dt>
+  <dt id="py:function:divmod" data-pagefind-title="divmod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">divmod(a, b, /)</code></dt>
   <dd><p>Take two (non-complex) numbers as arguments and return a pair of numbers
 consisting of their quotient and remainder when using integer division.  With
 mixed operand types, the rules for binary arithmetic operators apply.  For
@@ -941,7 +943,7 @@ close to <em>a</em>, if <code>a % b</code> is non-zero it has the same sign as <
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:enumerate"><code class="sig-name">enumerate(iterable, start=0)</code></dt>
+  <dt id="py:function:enumerate" data-pagefind-title="enumerate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enumerate(iterable, start=0)</code></dt>
   <dd><p>Return an enumerate object. <em>iterable</em> must be a sequence, an
 <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a>, or some other object which supports iteration.
 The <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__()</code></a> method of the iterator returned by
@@ -966,7 +968,7 @@ defaults to 0) and the values obtained from iterating over <em>iterable</em>.</p
 </dl>
 <a id="func-eval"></a>
 <dl class="py function">
-  <dt id="py:function:eval"><code class="sig-name">eval(source, /, globals=None, locals=None)</code></dt>
+  <dt id="py:function:eval" data-pagefind-title="eval" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">eval(source, /, globals=None, locals=None)</code></dt>
   <dd><dl>
 <dt>:param source:</dt>
 <dd><p>A Python expression.</p>
@@ -1046,7 +1048,7 @@ described for the <a class="reference internal" href="functions.html#py:function
 </dl>
 <span id="index-1"></span>
 <dl class="py function">
-  <dt id="py:function:exec"><code class="sig-name">exec(source, /, globals=None, locals=None, *, closure=None)</code></dt>
+  <dt id="py:function:exec" data-pagefind-title="exec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exec(source, /, globals=None, locals=None, *, closure=None)</code></dt>
   <dd><div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>This function executes arbitrary code. Calling it with
@@ -1122,7 +1124,7 @@ described for the <a class="reference internal" href="functions.html#py:function
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:filter"><code class="sig-name">filter(function, iterable, /)</code></dt>
+  <dt id="py:function:filter" data-pagefind-title="filter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filter(function, iterable, /)</code></dt>
   <dd><p>Construct an iterator from those elements of <em>iterable</em> for which <em>function</em>
 is true.  <em>iterable</em> may be either a sequence, a container which
 supports iteration, or an iterator.  If <em>function</em> is <code>None</code>, the identity
@@ -1137,7 +1139,7 @@ elements of <em>iterable</em> for which <em>function</em> is false.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:float"><em class="property">class</em> <code class="sig-name">float(number=0.0, /)</code></dt>
+  <dt id="py:class:float" data-pagefind-title="float" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">float(number=0.0, /)</code></dt>
   <dt><em class="property">class</em> <code class="sig-name">float(string, /)</code></dt>
   <dd><span id="index-2"></span>
 <p>Return a floating-point number constructed from a number or a string.</p>
@@ -1203,7 +1205,7 @@ to <a class="reference internal" href="../reference/datamodel.html#py:method:obj
 </dl>
 <span id="index-3"></span>
 <dl class="py function">
-  <dt id="py:function:format"><code class="sig-name">format(value, format_spec="", /)</code></dt>
+  <dt id="py:function:format" data-pagefind-title="format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">format(value, format_spec="", /)</code></dt>
   <dd><p>Convert a <em>value</em> to a “formatted” representation, as controlled by
 <em>format_spec</em>.  The interpretation of <em>format_spec</em> will depend on the type
 of the <em>value</em> argument; however, there is a standard formatting syntax that
@@ -1235,7 +1237,7 @@ module.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:getattr"><code class="sig-name">getattr(object, name, /)</code></dt>
+  <dt id="py:function:getattr" data-pagefind-title="getattr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getattr(object, name, /)</code></dt>
   <dt><code class="sig-name">getattr(object, name, default, /)</code></dt>
   <dd><p>Return the value of the named attribute of <em>object</em>.  <em>name</em> must be a string.
 If the string is the name of one of the object’s attributes, the result is the
@@ -1253,14 +1255,14 @@ compilation time, one must manually mangle a private attribute’s
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:globals"><code class="sig-name">globals()</code></dt>
+  <dt id="py:function:globals" data-pagefind-title="globals" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">globals()</code></dt>
   <dd><p>Return the dictionary implementing the current module namespace. For code within
 functions, this is set when the function is defined and remains the same
 regardless of where the function is called.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:hasattr"><code class="sig-name">hasattr(object, name, /)</code></dt>
+  <dt id="py:function:hasattr" data-pagefind-title="hasattr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hasattr(object, name, /)</code></dt>
   <dd><p>The arguments are an object and a string.  The result is <code>True</code> if the
 string is the name of one of the object’s attributes, <code>False</code> if not. (This
 is implemented by calling <code>getattr(object, name)</code> and seeing whether it
@@ -1268,7 +1270,7 @@ raises an <a class="reference internal" href="exceptions.html#py:exception:Attri
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:hash"><code class="sig-name">hash(object, /)</code></dt>
+  <dt id="py:function:hash" data-pagefind-title="hash" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash(object, /)</code></dt>
   <dd><p>Return the hash value of the object (if it has one).  Hash values are
 integers.  They are used to quickly compare dictionary keys during a
 dictionary lookup.  Numeric values that compare equal have the same hash
@@ -1282,7 +1284,7 @@ truncates the return value based on the bit width of the host machine.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:help"><code class="sig-name">help()</code></dt>
+  <dt id="py:function:help" data-pagefind-title="help" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">help()</code></dt>
   <dt><code class="sig-name">help(request)</code></dt>
   <dd><p>Invoke the built-in help system.  (This function is intended for interactive
 use.)  If no argument is given, the interactive help system starts on the
@@ -1303,7 +1305,7 @@ signatures for callables are now more comprehensive and consistent.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:hex"><code class="sig-name">hex(integer, /)</code></dt>
+  <dt id="py:function:hex" data-pagefind-title="hex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hex(integer, /)</code></dt>
   <dd><p>Convert an integer number to a lowercase hexadecimal string prefixed with
 “0x”. If <em>integer</em> is not a Python <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object, it has to define an
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method that returns an integer. Some examples:</p>
@@ -1336,7 +1338,7 @@ integer using a base of 16.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:id"><code class="sig-name">id(object, /)</code></dt>
+  <dt id="py:function:id" data-pagefind-title="id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">id(object, /)</code></dt>
   <dd><p>Return the “identity” of an object.  This is an integer which
 is guaranteed to be unique and constant for this object during its lifetime.
 Two objects with non-overlapping lifetimes may have the same <a class="reference internal" href="functions.html#py:function:id"><code class="xref py function docutils literal">id()</code></a>
@@ -1352,7 +1354,7 @@ value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:input"><code class="sig-name">input()</code></dt>
+  <dt id="py:function:input" data-pagefind-title="input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">input()</code></dt>
   <dt><code class="sig-name">input(prompt, /)</code></dt>
   <dd><p>If the <em>prompt</em> argument is present, it is written to standard output without
 a trailing newline.  The function then reads a line from input, converts it
@@ -1382,7 +1384,7 @@ to provide elaborate line editing and history features.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:int"><em class="property">class</em> <code class="sig-name">int(number=0, /)</code></dt>
+  <dt id="py:class:int" data-pagefind-title="int" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">int(number=0, /)</code></dt>
   <dt><em class="property">class</em> <code class="sig-name">int(string, /, base=10)</code></dt>
   <dd><p>Return an integer object constructed from a number or a string, or return
 <code>0</code> if no arguments are given.</p>
@@ -1454,7 +1456,7 @@ See the <a href="stdtypes.html#int-max-str-digits">integer string conversion len
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:isinstance"><code class="sig-name">isinstance(object, classinfo, /)</code></dt>
+  <dt id="py:function:isinstance" data-pagefind-title="isinstance" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isinstance(object, classinfo, /)</code></dt>
   <dd><p>Return <code>True</code> if the <em>object</em> argument is an instance of the <em>classinfo</em>
 argument, or of a (direct, indirect, or <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">virtual</span></a>) subclass thereof.  If <em>object</em> is not
 an object of the given type, the function always returns <code>False</code>.
@@ -1471,7 +1473,7 @@ raised for an invalid type if an earlier check succeeds.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:issubclass"><code class="sig-name">issubclass(class, classinfo, /)</code></dt>
+  <dt id="py:function:issubclass" data-pagefind-title="issubclass" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">issubclass(class, classinfo, /)</code></dt>
   <dd><p>Return <code>True</code> if <em>class</em> is a subclass (direct, indirect, or <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">virtual</span></a>) of <em>classinfo</em>.  A
 class is considered a subclass of itself. <em>classinfo</em> may be a tuple of class
 objects (or recursively, other such tuples)
@@ -1485,7 +1487,7 @@ exception is raised.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:iter"><code class="sig-name">iter(iterable, /)</code></dt>
+  <dt id="py:function:iter" data-pagefind-title="iter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iter(iterable, /)</code></dt>
   <dt><code class="sig-name">iter(callable, sentinel, /)</code></dt>
   <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> object.  The first argument is interpreted very
 differently depending on the presence of the second argument. Without a
@@ -1512,7 +1514,7 @@ database file until the end of file is reached:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:len"><code class="sig-name">len(object, /)</code></dt>
+  <dt id="py:function:len" data-pagefind-title="len" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">len(object, /)</code></dt>
   <dd><p>Return the length (the number of items) of an object.  The argument may be a
 sequence (such as a string, bytes, tuple, list, or range) or a collection
 (such as a dictionary, set, or frozen set).</p>
@@ -1533,7 +1535,7 @@ sequence type, as documented in <a href="stdtypes.html#typesseq-list">Lists</a> 
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:locals"><code class="sig-name">locals()</code></dt>
+  <dt id="py:function:locals" data-pagefind-title="locals" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locals()</code></dt>
   <dd><p>Return a mapping object representing the current local symbol table, with
 variable names as the keys, and their currently bound references as the
 values.</p>
@@ -1581,7 +1583,7 @@ unchanged from previous versions.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:map"><code class="sig-name">map(function, iterable, /, *iterables, strict=False)</code></dt>
+  <dt id="py:function:map" data-pagefind-title="map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">map(function, iterable, /, *iterables, strict=False)</code></dt>
   <dd><p>Return an iterator that applies <em>function</em> to every item of <em>iterable</em>,
 yielding the results.  If additional <em>iterables</em> arguments are passed,
 <em>function</em> must take that many arguments and is applied to the items from all
@@ -1597,7 +1599,7 @@ see <a class="reference internal" href="itertools.html#py:function:itertools.sta
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:max"><code class="sig-name">max(iterable, /, *, key=None)</code></dt>
+  <dt id="py:function:max" data-pagefind-title="max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">max(iterable, /, *, key=None)</code></dt>
   <dt><code class="sig-name">max(iterable, /, *, default, key=None)</code></dt>
   <dt><code class="sig-name">max(arg1, arg2, /, *args, key=None)</code></dt>
   <dd><p>Return the largest item in an iterable or the largest of two or more
@@ -1633,7 +1635,7 @@ such as <code>sorted(iterable, key=keyfunc, reverse=True)[0]</code> and
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:min"><code class="sig-name">min(iterable, /, *, key=None)</code></dt>
+  <dt id="py:function:min" data-pagefind-title="min" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">min(iterable, /, *, key=None)</code></dt>
   <dt><code class="sig-name">min(iterable, /, *, default, key=None)</code></dt>
   <dt><code class="sig-name">min(arg1, arg2, /, *args, key=None)</code></dt>
   <dd><p>Return the smallest item in an iterable or the smallest of two or more
@@ -1662,7 +1664,7 @@ iterable, key=keyfunc)</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:next"><code class="sig-name">next(iterator, /)</code></dt>
+  <dt id="py:function:next" data-pagefind-title="next" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">next(iterator, /)</code></dt>
   <dt><code class="sig-name">next(iterator, default, /)</code></dt>
   <dd><p>Retrieve the next item from the <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> by calling its
 <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__()</code></a> method.  If <em>default</em> is given, it is returned
@@ -1670,7 +1672,7 @@ if the iterator is exhausted, otherwise <a class="reference internal" href="exce
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:object"><em class="property">class</em> <code class="sig-name">object()</code></dt>
+  <dt id="py:class:object" data-pagefind-title="object" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">object()</code></dt>
   <dd><p>This is the ultimate base class of all other classes. It has methods
 that are common to all instances of Python classes. When the constructor
 is called, it returns a new featureless object. The constructor does not
@@ -1684,7 +1686,7 @@ attributes, so you can’t assign arbitrary attributes to an instance of
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:oct"><code class="sig-name">oct(integer, /)</code></dt>
+  <dt id="py:function:oct" data-pagefind-title="oct" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">oct(integer, /)</code></dt>
   <dd><p>Convert an integer number to an octal string prefixed with “0o”.  The result
 is a valid Python expression. If <em>integer</em> is not a Python <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object, it
 has to define an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> method that returns an integer. For
@@ -1712,7 +1714,7 @@ example:</p>
 </dl>
 <span id="index-4"></span>
 <dl class="py function">
-  <dt id="py:function:open"><code class="sig-name">open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)</code></dt>
+  <dt id="py:function:open" data-pagefind-title="open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)</code></dt>
   <dd><p>Open <em>file</em> and return a corresponding <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.  If the file
 cannot be opened, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised. See
 <a href="../tutorial/inputoutput.html#tut-files">Reading and Writing Files</a> for more examples of how to use this function.</p>
@@ -1977,7 +1979,7 @@ exception, the function now retries the system call instead of raising an
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ord"><code class="sig-name">ord(character, /)</code></dt>
+  <dt id="py:function:ord" data-pagefind-title="ord" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ord(character, /)</code></dt>
   <dd><p>Return the ordinal value of a character.</p>
 <p>If the argument is a one-character string, return the Unicode code point
 of that character.  For example,
@@ -1989,7 +1991,7 @@ For example, <code>ord(b'a')</code> returns the integer <code>97</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pow"><code class="sig-name">pow(base, exp, mod=None)</code></dt>
+  <dt id="py:function:pow" data-pagefind-title="pow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pow(base, exp, mod=None)</code></dt>
   <dd><p>Return <em>base</em> to the power <em>exp</em>; if <em>mod</em> is present, return <em>base</em> to the
 power <em>exp</em>, modulo <em>mod</em> (computed more efficiently than
 <code>pow(base, exp) % mod</code>). The two-argument form <code>pow(base, exp)</code> is
@@ -2030,7 +2032,7 @@ supported.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:print"><code class="sig-name">print(*objects, sep=' ', end='\n', file=None, flush=False)</code></dt>
+  <dt id="py:function:print" data-pagefind-title="print" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">print(*objects, sep=' ', end='\n', file=None, flush=False)</code></dt>
   <dd><p>Print <em>objects</em> to the text stream <em>file</em>, separated by <em>sep</em> and followed
 by <em>end</em>.  <em>sep</em>, <em>end</em>, <em>file</em>, and <em>flush</em>, if present, must be given as keyword
 arguments.</p>
@@ -2052,7 +2054,7 @@ However, if <em>flush</em> is true, the stream is forcibly flushed.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:property"><em class="property">class</em> <code class="sig-name">property(fget=None, fset=None, fdel=None, doc=None)</code></dt>
+  <dt id="py:class:property" data-pagefind-title="property" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">property(fget=None, fset=None, fdel=None, doc=None)</code></dt>
   <dd><p>Return a property attribute.</p>
 <p><em>fget</em> is a function for getting an attribute value.  <em>fset</em> is a function
 for setting an attribute value. <em>fdel</em> is a function for deleting an attribute
@@ -2091,15 +2093,15 @@ create read-only properties easily using <a href="#" class="broken-link"><code c
 for a read-only attribute with the same name, and it sets the docstring for
 <em>voltage</em> to “Get the current voltage.”</p>
 <dl class="py function">
-  <dt id="py:function:property.getter"><code class="sig-name">@property.getter</code></dt>
+  <dt id="py:function:property.getter" data-pagefind-title="property.getter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@property.getter</code></dt>
   <dd></dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:property.setter"><code class="sig-name">@property.setter</code></dt>
+  <dt id="py:function:property.setter" data-pagefind-title="property.setter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@property.setter</code></dt>
   <dd></dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:property.deleter"><code class="sig-name">@property.deleter</code></dt>
+  <dt id="py:function:property.deleter" data-pagefind-title="property.deleter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@property.deleter</code></dt>
   <dd><p>A property object has <code>getter</code>, <code>setter</code>,
 and <code>deleter</code> methods usable as decorators that create a
 copy of the property with the corresponding accessor function set to the
@@ -2133,7 +2135,7 @@ case.)</p>
 <p>The docstrings of property objects are now writeable.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:property.__name__"><code class="sig-name">__name__</code></dt>
+  <dt id="py:attribute:property.__name__" data-pagefind-title="property.__name__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__name__</code></dt>
   <dd><p>Attribute holding the name of the property. The name of the property
 can be changed at runtime.</p>
 <div class="versionadded">
@@ -2152,7 +2154,7 @@ sequence type, as documented in <a href="stdtypes.html#typesseq-range">Ranges</a
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:repr"><code class="sig-name">repr(object, /)</code></dt>
+  <dt id="py:function:repr" data-pagefind-title="repr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">repr(object, /)</code></dt>
   <dd><p>Return a string containing a printable representation of an object.  For many
 types, this function makes an attempt to return a string that would yield an
 object with the same value when passed to <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>; otherwise, the
@@ -2175,7 +2177,7 @@ If <a class="reference internal" href="sys.html#py:function:sys.displayhook"><co
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:reversed"><code class="sig-name">reversed(object, /)</code></dt>
+  <dt id="py:function:reversed" data-pagefind-title="reversed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reversed(object, /)</code></dt>
   <dd><p>Return a reverse <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a>.  The argument must be an object which has
 a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__reversed__"><code class="xref py method docutils literal">__reversed__()</code></a> method or supports the sequence protocol (the
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__len__"><code class="xref py method docutils literal">__len__()</code></a> method and the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a> method
@@ -2183,7 +2185,7 @@ with integer arguments starting at <code>0</code>).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:round"><code class="sig-name">round(number, ndigits=None)</code></dt>
+  <dt id="py:function:round" data-pagefind-title="round" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">round(number, ndigits=None)</code></dt>
   <dd><p>Return <em>number</em> rounded to <em>ndigits</em> precision after the decimal
 point.  If <em>ndigits</em> is omitted or is <code>None</code>, it returns the
 nearest integer to its input.</p>
@@ -2219,7 +2221,7 @@ module.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:setattr"><code class="sig-name">setattr(object, name, value, /)</code></dt>
+  <dt id="py:function:setattr" data-pagefind-title="setattr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setattr(object, name, value, /)</code></dt>
   <dd><p>This is the counterpart of <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr()</code></a>.  The arguments are an object, a
 string, and an arbitrary value.  The string may name an existing attribute or a
 new attribute.  The function assigns the value to the attribute, provided the
@@ -2240,7 +2242,7 @@ compilation time, one must manually mangle a private attribute’s
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:slice"><em class="property">class</em> <code class="sig-name">slice(stop, /)</code></dt>
+  <dt id="py:class:slice" data-pagefind-title="slice" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">slice(stop, /)</code></dt>
   <dt><em class="property">class</em> <code class="sig-name">slice(start, stop, step=None, /)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-slice"><span class="xref std std-term">slice</span></a> object representing the set of indices specified by
 <code>range(start, stop, step)</code>.  The <em>start</em> and <em>step</em> arguments default to
@@ -2250,15 +2252,15 @@ compilation time, one must manually mangle a private attribute’s
 values (or their default).  They have no other explicit functionality;
 however, they are used by NumPy and other third-party packages.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:slice.start"><code class="sig-name">slice.start</code></dt>
+  <dt id="py:attribute:slice.start" data-pagefind-title="slice.start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">slice.start</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:slice.stop"><code class="sig-name">slice.stop</code></dt>
+  <dt id="py:attribute:slice.stop" data-pagefind-title="slice.stop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">slice.stop</code></dt>
   <dd></dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:slice.step"><code class="sig-name">slice.step</code></dt>
+  <dt id="py:attribute:slice.step" data-pagefind-title="slice.step" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">slice.step</code></dt>
   <dd></dd>
 </dl>
 <p>Slice objects are also generated when extended indexing syntax is used.  For
@@ -2273,7 +2275,7 @@ example: <code>a[start:stop:step]</code> or <code>a[start:stop, i]</code>.  See
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sorted"><code class="sig-name">sorted(iterable, /, *, key=None, reverse=False)</code></dt>
+  <dt id="py:function:sorted" data-pagefind-title="sorted" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sorted(iterable, /, *, key=None, reverse=False)</code></dt>
   <dd><p>Return a new sorted list from the items in <em>iterable</em>.</p>
 <p>Has two optional arguments which must be specified as keyword arguments.</p>
 <p><em>key</em> specifies a function of one argument that is used to extract a comparison
@@ -2298,7 +2300,7 @@ the reflected <a class="reference internal" href="../reference/datamodel.html#py
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:staticmethod"><code class="sig-name">@staticmethod</code></dt>
+  <dt id="py:function:staticmethod" data-pagefind-title="staticmethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@staticmethod</code></dt>
   <dd><p>Transform a method into a static method.</p>
 <p>A static method does not receive an implicit first argument. To declare a static
 method, use this idiom:</p>
@@ -2350,7 +2352,7 @@ about strings, see <a href="stdtypes.html#textseq">Text Sequence Type — str</a
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sum"><code class="sig-name">sum(iterable, /, start=0)</code></dt>
+  <dt id="py:function:sum" data-pagefind-title="sum" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sum(iterable, /, start=0)</code></dt>
   <dd><p>Sums <em>start</em> and the items of an <em>iterable</em> from left to right and returns the
 total.  The <em>iterable</em>’s items are normally numbers, and the start value is not
 allowed to be a string.</p>
@@ -2376,7 +2378,7 @@ using same algorithm as for summation of floats.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:super"><em class="property">class</em> <code class="sig-name">super()</code></dt>
+  <dt id="py:class:super" data-pagefind-title="super" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">super()</code></dt>
   <dt><em class="property">class</em> <code class="sig-name">super(type, object_or_type=None, /)</code></dt>
   <dd><p>Return a proxy object that delegates method calls to a parent or sibling
 class of <em>type</em>.  This is useful for accessing inherited methods that have
@@ -2453,7 +2455,7 @@ sequence type, as documented in <a href="stdtypes.html#typesseq-tuple">Tuples</a
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:type"><em class="property">class</em> <code class="sig-name">type(object, /)</code></dt>
+  <dt id="py:class:type" data-pagefind-title="type" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">type(object, /)</code></dt>
   <dt><em class="property">class</em> <code class="sig-name">type(name, bases, dict, /, **kwargs)</code></dt>
   <dd><span id="index-9"></span>
 <p>With one argument, return the type of an <em>object</em>.  The return value is a
@@ -2497,7 +2499,7 @@ longer use the one-argument form to get the type of an object.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:vars"><code class="sig-name">vars()</code></dt>
+  <dt id="py:function:vars" data-pagefind-title="vars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">vars()</code></dt>
   <dt><code class="sig-name">vars(object, /)</code></dt>
   <dd><p>Return the <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute for a module, class, instance,
 or any other object with a <code class="xref py attribute docutils literal">__dict__</code> attribute.</p>
@@ -2517,7 +2519,7 @@ updated as described for the <a class="reference internal" href="functions.html#
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zip"><code class="sig-name">zip(*iterables, strict=False)</code></dt>
+  <dt id="py:function:zip" data-pagefind-title="zip" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">zip(*iterables, strict=False)</code></dt>
   <dd><p>Iterate over several iterables in parallel, producing tuples with an item
 from each one.</p>
 <p>Example:</p>
@@ -2605,7 +2607,7 @@ list:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:__import__"><code class="sig-name">__import__(name, globals=None, locals=None, fromlist=(), level=0)</code></dt>
+  <dt id="py:function:__import__" data-pagefind-title="__import__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__import__(name, globals=None, locals=None, fromlist=(), level=0)</code></dt>
   <dd><span id="index-10"></span>
 <div class="admonition note">
   <p class="admonition-title">Note</p>

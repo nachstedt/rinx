@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bytes Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -274,44 +276,44 @@
 called with a non-bytes parameter.</p>
 <span id="index-0"></span>
 <dl class="c type">
-  <dt id="c:type:PyBytesObject"><code class="sig-name">PyBytesObject</code></dt>
+  <dt id="c:type:PyBytesObject" data-pagefind-title="PyBytesObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBytesObject</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python bytes object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyBytes_Type"><code class="sig-name">PyTypeObject PyBytes_Type</code></dt>
+  <dt id="c:member:PyBytes_Type" data-pagefind-title="PyBytes_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyBytes_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python bytes type; it
 is the same object as <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_Check"><code class="sig-name">int PyBytes_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_Check" data-pagefind-title="PyBytes_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyBytes_Check(PyObject *o)</code></dt>
   <dd><p>Return true if the object <em>o</em> is a bytes object or an instance of a subtype
 of the bytes type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_CheckExact"><code class="sig-name">int PyBytes_CheckExact(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_CheckExact" data-pagefind-title="PyBytes_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyBytes_CheckExact(PyObject *o)</code></dt>
   <dd><p>Return true if the object <em>o</em> is a bytes object, but not an instance of a
 subtype of the bytes type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_FromString"><code class="sig-name">PyObject* PyBytes_FromString(const char *v)</code></dt>
+  <dt id="c:function:PyBytes_FromString" data-pagefind-title="PyBytes_FromString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyBytes_FromString(const char *v)</code></dt>
   <dd><p>Return a new bytes object with a copy of the string <em>v</em> as value on success,
 and <code>NULL</code> on failure.  The parameter <em>v</em> must not be <code>NULL</code>; it will not be
 checked.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_FromStringAndSize"><code class="sig-name">PyObject* PyBytes_FromStringAndSize(const char *v, Py_ssize_t len)</code></dt>
+  <dt id="c:function:PyBytes_FromStringAndSize" data-pagefind-title="PyBytes_FromStringAndSize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyBytes_FromStringAndSize(const char *v, Py_ssize_t len)</code></dt>
   <dd><p>Return a new bytes object with a copy of the string <em>v</em> as value and length
 <em>len</em> on success, and <code>NULL</code> on failure.  If <em>v</em> is <code>NULL</code>, the contents of
 the bytes object are uninitialized.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_FromFormat"><code class="sig-name">PyObject* PyBytes_FromFormat(const char *format, ...)</code></dt>
+  <dt id="c:function:PyBytes_FromFormat" data-pagefind-title="PyBytes_FromFormat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyBytes_FromFormat(const char *format, ...)</code></dt>
   <dd><p>Take a C <a href="#" class="broken-link"><code class="xref c function docutils literal">printf()</code></a>-style <em>format</em> string and a variable number of
 arguments, calculate the size of the resulting Python bytes object and return
 a bytes object with the values formatted into it.  The variable arguments
@@ -452,29 +454,29 @@ copied as-is to the result object, and any extra arguments discarded.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_FromFormatV"><code class="sig-name">PyObject* PyBytes_FromFormatV(const char *format, va_list vargs)</code></dt>
+  <dt id="c:function:PyBytes_FromFormatV" data-pagefind-title="PyBytes_FromFormatV" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyBytes_FromFormatV(const char *format, va_list vargs)</code></dt>
   <dd><p>Identical to <a class="reference internal" href="bytes.html#c:function:PyBytes_FromFormat"><code class="xref c function docutils literal">PyBytes_FromFormat()</code></a> except that it takes exactly two
 arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_FromObject"><code class="sig-name">PyObject* PyBytes_FromObject(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_FromObject" data-pagefind-title="PyBytes_FromObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyBytes_FromObject(PyObject *o)</code></dt>
   <dd><p>Return the bytes representation of object <em>o</em> that implements the buffer
 protocol.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_Size"><code class="sig-name">Py_ssize_t PyBytes_Size(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_Size" data-pagefind-title="PyBytes_Size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyBytes_Size(PyObject *o)</code></dt>
   <dd><p>Return the length of the bytes in bytes object <em>o</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_GET_SIZE"><code class="sig-name">Py_ssize_t PyBytes_GET_SIZE(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_GET_SIZE" data-pagefind-title="PyBytes_GET_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyBytes_GET_SIZE(PyObject *o)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:PyBytes_Size"><code class="xref c function docutils literal">PyBytes_Size()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_AsString"><code class="sig-name">char* PyBytes_AsString(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_AsString" data-pagefind-title="PyBytes_AsString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">char* PyBytes_AsString(PyObject *o)</code></dt>
   <dd><p>Return a pointer to the contents of <em>o</em>.  The pointer
 refers to the internal buffer of <em>o</em>, which consists of <code>len(o) + 1</code>
 bytes.  The last byte in the buffer is always null, regardless of
@@ -486,12 +488,12 @@ and raises <a class="reference internal" href="../library/exceptions.html#py:exc
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_AS_STRING"><code class="sig-name">char* PyBytes_AS_STRING(PyObject *string)</code></dt>
+  <dt id="c:function:PyBytes_AS_STRING" data-pagefind-title="PyBytes_AS_STRING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">char* PyBytes_AS_STRING(PyObject *string)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:PyBytes_AsString"><code class="xref c function docutils literal">PyBytes_AsString()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_AsStringAndSize"><code class="sig-name">int PyBytes_AsStringAndSize(PyObject *obj, char **buffer, Py_ssize_t *length)</code></dt>
+  <dt id="c:function:PyBytes_AsStringAndSize" data-pagefind-title="PyBytes_AsStringAndSize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyBytes_AsStringAndSize(PyObject *obj, char **buffer, Py_ssize_t *length)</code></dt>
   <dd><p>Return the null-terminated contents of the object <em>obj</em>
 through the output variables <em>buffer</em> and <em>length</em>.
 Returns <code>0</code> on success.</p>
@@ -512,7 +514,7 @@ encountered in the bytes object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_Concat"><code class="sig-name">void PyBytes_Concat(PyObject **bytes, PyObject *newpart)</code></dt>
+  <dt id="c:function:PyBytes_Concat" data-pagefind-title="PyBytes_Concat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyBytes_Concat(PyObject **bytes, PyObject *newpart)</code></dt>
   <dd><p>Create a new bytes object in <em>*bytes</em> containing the contents of <em>newpart</em>
 appended to <em>bytes</em>; the caller will own the new reference.  The reference to
 the old value of <em>bytes</em> will be stolen.  If the new object cannot be
@@ -521,14 +523,14 @@ of <em>*bytes</em> will be set to <code>NULL</code>; the appropriate exception w
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_ConcatAndDel"><code class="sig-name">void PyBytes_ConcatAndDel(PyObject **bytes, PyObject *newpart)</code></dt>
+  <dt id="c:function:PyBytes_ConcatAndDel" data-pagefind-title="PyBytes_ConcatAndDel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyBytes_ConcatAndDel(PyObject **bytes, PyObject *newpart)</code></dt>
   <dd><p>Create a new bytes object in <em>*bytes</em> containing the contents of <em>newpart</em>
 appended to <em>bytes</em>.  This version releases the <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>
 to <em>newpart</em> (i.e. decrements its reference count).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_Join"><code class="sig-name">PyObject* PyBytes_Join(PyObject *sep, PyObject *iterable)</code></dt>
+  <dt id="c:function:PyBytes_Join" data-pagefind-title="PyBytes_Join" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyBytes_Join(PyObject *sep, PyObject *iterable)</code></dt>
   <dd><p>Similar to <code>sep.join(iterable)</code> in Python.</p>
 <p><em>sep</em> must be Python <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.
 (Note that <a class="reference internal" href="unicode.html#c:function:PyUnicode_Join"><code class="xref c function docutils literal">PyUnicode_Join()</code></a> accepts <code>NULL</code> separator and treats
@@ -544,7 +546,7 @@ On error, set an exception and return <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_PyBytes_Resize"><code class="sig-name">int _PyBytes_Resize(PyObject **bytes, Py_ssize_t newsize)</code></dt>
+  <dt id="c:function:_PyBytes_Resize" data-pagefind-title="_PyBytes_Resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int _PyBytes_Resize(PyObject **bytes, Py_ssize_t newsize)</code></dt>
   <dd><p>Resize a bytes object. <em>newsize</em> will be the new length of the bytes object.
 You can think of it as creating a new bytes object and destroying the old
 one, only more efficiently.
@@ -558,7 +560,7 @@ returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_Repr"><code class="sig-name">PyObject *PyBytes_Repr(PyObject *bytes, int smartquotes)</code></dt>
+  <dt id="c:function:PyBytes_Repr" data-pagefind-title="PyBytes_Repr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyBytes_Repr(PyObject *bytes, int smartquotes)</code></dt>
   <dd><p>Get the string representation of <em>bytes</em>. This function is currently used to
 implement <code class="xref py method docutils literal">bytes.__repr__()</code> in Python.</p>
 <p>This function does not do type checking; it is undefined behavior to pass
@@ -574,7 +576,7 @@ returns <code>NULL</code> with an exception set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBytes_DecodeEscape"><code class="sig-name">PyObject *PyBytes_DecodeEscape(const char *s, Py_ssize_t len, const char *errors, Py_ssize_t unicode, const char *recode_encoding)</code></dt>
+  <dt id="c:function:PyBytes_DecodeEscape" data-pagefind-title="PyBytes_DecodeEscape" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyBytes_DecodeEscape(const char *s, Py_ssize_t len, const char *errors, Py_ssize_t unicode, const char *recode_encoding)</code></dt>
   <dd><p>Unescape a backslash-escaped string <em>s</em>. <em>s</em> must not be <code>NULL</code>.
 <em>len</em> must be the size of <em>s</em>.</p>
 <p><em>errors</em> must be one of <code>"strict"</code>, <code>"replace"</code>, or <code>"ignore"</code>. If

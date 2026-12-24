@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Type Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -269,37 +271,37 @@
 <h1 id="type-objects">Type Objects</h1>
 <span id="index-0"></span>
 <dl class="c type">
-  <dt id="c:type:PyTypeObject"><code class="sig-name">PyTypeObject</code></dt>
+  <dt id="c:type:PyTypeObject" data-pagefind-title="PyTypeObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject</code></dt>
   <dd><p>The C structure of the objects used to describe built-in types.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyType_Type"><code class="sig-name">PyTypeObject PyType_Type</code></dt>
+  <dt id="c:member:PyType_Type" data-pagefind-title="PyType_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyType_Type</code></dt>
   <dd><p>This is the type object for type objects; it is the same object as
 <a class="reference internal" href="../library/functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_Check"><code class="sig-name">int PyType_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyType_Check" data-pagefind-title="PyType_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_Check(PyObject *o)</code></dt>
   <dd><p>Return non-zero if the object <em>o</em> is a type object, including instances of
 types derived from the standard type object.  Return 0 in all other cases.
 This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_CheckExact"><code class="sig-name">int PyType_CheckExact(PyObject *o)</code></dt>
+  <dt id="c:function:PyType_CheckExact" data-pagefind-title="PyType_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_CheckExact(PyObject *o)</code></dt>
   <dd><p>Return non-zero if the object <em>o</em> is a type object, but not a subtype of
 the standard type object.  Return 0 in all other cases.  This function
 always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_ClearCache"><code class="sig-name">unsigned int PyType_ClearCache()</code></dt>
+  <dt id="c:function:PyType_ClearCache" data-pagefind-title="PyType_ClearCache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned int PyType_ClearCache()</code></dt>
   <dd><p>Clear the internal lookup cache. Return the current version tag.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetFlags"><code class="sig-name">unsigned long PyType_GetFlags(PyTypeObject* type)</code></dt>
+  <dt id="c:function:PyType_GetFlags" data-pagefind-title="PyType_GetFlags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long PyType_GetFlags(PyTypeObject* type)</code></dt>
   <dd><p>Return the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_flags"><code class="xref c member docutils literal">tp_flags</code></a> member of <em>type</em>. This function is primarily
 meant for use with <code>Py_LIMITED_API</code>; the individual flag bits are
 guaranteed to be stable across Python releases, but access to
@@ -314,7 +316,7 @@ guaranteed to be stable across Python releases, but access to
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetDict"><code class="sig-name">PyObject* PyType_GetDict(PyTypeObject* type)</code></dt>
+  <dt id="c:function:PyType_GetDict" data-pagefind-title="PyType_GetDict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GetDict(PyTypeObject* type)</code></dt>
   <dd><p>Return the type object’s internal namespace, which is otherwise only
 exposed via a read-only proxy (<a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__dict__"><code class="xref py attribute docutils literal">cls.__dict__</code></a>).
 This is a
@@ -331,14 +333,14 @@ directly or indirectly, when setting up their own types.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_Modified"><code class="sig-name">void PyType_Modified(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_Modified" data-pagefind-title="PyType_Modified" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyType_Modified(PyTypeObject *type)</code></dt>
   <dd><p>Invalidate the internal lookup cache for the type and all of its
 subtypes.  This function must be called after any manual
 modification of the attributes or base classes of the type.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_AddWatcher"><code class="sig-name">int PyType_AddWatcher(PyType_WatchCallback callback)</code></dt>
+  <dt id="c:function:PyType_AddWatcher" data-pagefind-title="PyType_AddWatcher" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_AddWatcher(PyType_WatchCallback callback)</code></dt>
   <dd><p>Register <em>callback</em> as a type watcher. Return a non-negative integer ID
 which must be passed to future calls to <a class="reference internal" href="type.html#c:function:PyType_Watch"><code class="xref c function docutils literal">PyType_Watch()</code></a>. In case of
 error (e.g. no more watcher IDs available), return <code>-1</code> and set an
@@ -351,7 +353,7 @@ so it must be called at start up (before spawning the first thread).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_ClearWatcher"><code class="sig-name">int PyType_ClearWatcher(int watcher_id)</code></dt>
+  <dt id="c:function:PyType_ClearWatcher" data-pagefind-title="PyType_ClearWatcher" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_ClearWatcher(int watcher_id)</code></dt>
   <dd><p>Clear watcher identified by <em>watcher_id</em> (previously returned from
 <a class="reference internal" href="type.html#c:function:PyType_AddWatcher"><code class="xref c function docutils literal">PyType_AddWatcher()</code></a>). Return <code>0</code> on success, <code>-1</code> on error (e.g.
 if <em>watcher_id</em> was never registered.)</p>
@@ -364,7 +366,7 @@ that was not returned to it by a previous call to
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_Watch"><code class="sig-name">int PyType_Watch(int watcher_id, PyObject *type)</code></dt>
+  <dt id="c:function:PyType_Watch" data-pagefind-title="PyType_Watch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_Watch(int watcher_id, PyObject *type)</code></dt>
   <dd><p>Mark <em>type</em> as watched. The callback granted <em>watcher_id</em> by
 <a class="reference internal" href="type.html#c:function:PyType_AddWatcher"><code class="xref c function docutils literal">PyType_AddWatcher()</code></a> will be called whenever
 <a class="reference internal" href="type.html#c:function:PyType_Modified"><code class="xref c function docutils literal">PyType_Modified()</code></a> reports a change to <em>type</em>. (The callback may be
@@ -379,7 +381,7 @@ not returned to it by a previous call to <a class="reference internal" href="typ
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_Unwatch"><code class="sig-name">int PyType_Unwatch(int watcher_id, PyObject *type)</code></dt>
+  <dt id="c:function:PyType_Unwatch" data-pagefind-title="PyType_Unwatch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_Unwatch(int watcher_id, PyObject *type)</code></dt>
   <dd><p>Mark <em>type</em> as not watched. This undoes a previous call to
 <a class="reference internal" href="type.html#c:function:PyType_Watch"><code class="xref c function docutils literal">PyType_Watch()</code></a>. <em>type</em> must not be <code>NULL</code>.</p>
 <p>An extension should never call this function with a <em>watcher_id</em> that was
@@ -392,7 +394,7 @@ not returned to it by a previous call to <a class="reference internal" href="typ
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyType_WatchCallback"><code class="sig-name">int (*PyType_WatchCallback)(PyObject *type)</code></dt>
+  <dt id="c:type:PyType_WatchCallback" data-pagefind-title="PyType_WatchCallback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*PyType_WatchCallback)(PyObject *type)</code></dt>
   <dd><p>Type of a type-watcher callback function.</p>
 <p>The callback must not modify <em>type</em> or cause <a class="reference internal" href="type.html#c:function:PyType_Modified"><code class="xref c function docutils literal">PyType_Modified()</code></a> to be
 called on <em>type</em> or any type in its MRO; violating this rule could cause
@@ -403,13 +405,13 @@ infinite recursion.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_HasFeature"><code class="sig-name">int PyType_HasFeature(PyTypeObject *o, int feature)</code></dt>
+  <dt id="c:function:PyType_HasFeature" data-pagefind-title="PyType_HasFeature" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_HasFeature(PyTypeObject *o, int feature)</code></dt>
   <dd><p>Return non-zero if the type object <em>o</em> sets the feature <em>feature</em>.
 Type features are denoted by single bit flags.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_FastSubclass"><code class="sig-name">int PyType_FastSubclass(PyTypeObject *type, int flag)</code></dt>
+  <dt id="c:function:PyType_FastSubclass" data-pagefind-title="PyType_FastSubclass" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_FastSubclass(PyTypeObject *type, int flag)</code></dt>
   <dd><p>Return non-zero if the type object <em>type</em> sets the subclass flag <em>flag</em>.
 Subclass flags are denoted by
 <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_LONG_SUBCLASS"><code class="xref c macro docutils literal">Py_TPFLAGS_*_SUBCLASS</code></a>.
@@ -422,13 +424,13 @@ This function is used by many <code>_Check</code> functions for common types.</p
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_IS_GC"><code class="sig-name">int PyType_IS_GC(PyTypeObject *o)</code></dt>
+  <dt id="c:function:PyType_IS_GC" data-pagefind-title="PyType_IS_GC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_IS_GC(PyTypeObject *o)</code></dt>
   <dd><p>Return true if the type object includes support for the cycle detector; this
 tests the type flag <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_IsSubtype"><code class="sig-name">int PyType_IsSubtype(PyTypeObject *a, PyTypeObject *b)</code></dt>
+  <dt id="c:function:PyType_IsSubtype" data-pagefind-title="PyType_IsSubtype" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_IsSubtype(PyTypeObject *a, PyTypeObject *b)</code></dt>
   <dd><p>Return true if <em>a</em> is a subtype of <em>b</em>.</p>
 <p>This function only checks for actual subtypes, which means that
 <a class="reference internal" href="../reference/datamodel.html#py:method:type.__subclasscheck__"><code class="xref py method docutils literal">__subclasscheck__()</code></a> is not called on <em>b</em>.  Call
@@ -437,7 +439,7 @@ would do.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GenericAlloc"><code class="sig-name">PyObject* PyType_GenericAlloc(PyTypeObject *type, Py_ssize_t nitems)</code></dt>
+  <dt id="c:function:PyType_GenericAlloc" data-pagefind-title="PyType_GenericAlloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GenericAlloc(PyTypeObject *type, Py_ssize_t nitems)</code></dt>
   <dd><p>Generic handler for the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot of a type
 object.  Uses Python’s default memory allocation mechanism to allocate memory
 for a new instance, zeros the memory, then initializes the memory as if by
@@ -456,14 +458,14 @@ before initialization) and should be paired with <a class="reference internal" h
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GenericNew"><code class="sig-name">PyObject* PyType_GenericNew(PyTypeObject *type, PyObject *args, PyObject *kwds)</code></dt>
+  <dt id="c:function:PyType_GenericNew" data-pagefind-title="PyType_GenericNew" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GenericNew(PyTypeObject *type, PyObject *args, PyObject *kwds)</code></dt>
   <dd><p>Generic handler for the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a> slot of a type
 object.  Creates a new instance using the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_alloc"><code class="xref c member docutils literal">tp_alloc</code></a> slot and returns the resulting object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_Ready"><code class="sig-name">int PyType_Ready(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_Ready" data-pagefind-title="PyType_Ready" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_Ready(PyTypeObject *type)</code></dt>
   <dd><p>Finalize a type object.  This should be called on all type objects to finish
 their initialization.  This function is responsible for adding inherited slots
 from a type’s base class.  Return <code>0</code> on success, or return <code>-1</code> and sets an
@@ -481,7 +483,7 @@ GC protocol itself by at least implementing the
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetName"><code class="sig-name">PyObject* PyType_GetName(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_GetName" data-pagefind-title="PyType_GetName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GetName(PyTypeObject *type)</code></dt>
   <dd><p>Return the type’s name. Equivalent to getting the type’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__name__"><code class="xref py attribute docutils literal">__name__</code></a> attribute.</p>
 <div class="versionadded">
@@ -490,7 +492,7 @@ GC protocol itself by at least implementing the
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetQualName"><code class="sig-name">PyObject* PyType_GetQualName(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_GetQualName" data-pagefind-title="PyType_GetQualName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GetQualName(PyTypeObject *type)</code></dt>
   <dd><p>Return the type’s qualified name. Equivalent to getting the
 type’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__qualname__"><code class="xref py attribute docutils literal">__qualname__</code></a> attribute.</p>
 <div class="versionadded">
@@ -499,7 +501,7 @@ type’s <a class="reference internal" href="../reference/datamodel.html#py:attr
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetFullyQualifiedName"><code class="sig-name">PyObject* PyType_GetFullyQualifiedName(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_GetFullyQualifiedName" data-pagefind-title="PyType_GetFullyQualifiedName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GetFullyQualifiedName(PyTypeObject *type)</code></dt>
   <dd><p>Return the type’s fully qualified name. Equivalent to
 <code>f"{type.__module__}.{type.__qualname__}"</code>, or <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__qualname__"><code class="xref py attribute docutils literal">type.__qualname__</code></a>
 if <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__module__"><code class="xref py attribute docutils literal">type.__module__</code></a> is not a string or is equal to <code>"builtins"</code>.</p>
@@ -509,7 +511,7 @@ if <a class="reference internal" href="../reference/datamodel.html#py:attribute:
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetModuleName"><code class="sig-name">PyObject* PyType_GetModuleName(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_GetModuleName" data-pagefind-title="PyType_GetModuleName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GetModuleName(PyTypeObject *type)</code></dt>
   <dd><p>Return the type’s module name. Equivalent to getting the
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__module__"><code class="xref py attribute docutils literal">type.__module__</code></a> attribute.</p>
 <div class="versionadded">
@@ -518,7 +520,7 @@ if <a class="reference internal" href="../reference/datamodel.html#py:attribute:
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetSlot"><code class="sig-name">void* PyType_GetSlot(PyTypeObject *type, int slot)</code></dt>
+  <dt id="c:function:PyType_GetSlot" data-pagefind-title="PyType_GetSlot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyType_GetSlot(PyTypeObject *type, int slot)</code></dt>
   <dd><p>Return the function pointer stored in the given slot. If the
 result is <code>NULL</code>, this indicates that either the slot is <code>NULL</code>,
 or that the function was called with invalid parameters.
@@ -536,7 +538,7 @@ Previously, it was limited to <a href="typeobj.html#heap-types">heap types</a>.<
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetModule"><code class="sig-name">PyObject* PyType_GetModule(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_GetModule" data-pagefind-title="PyType_GetModule" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GetModule(PyTypeObject *type)</code></dt>
   <dd><p>Return the module object associated with the given type when the type was
 created using <a class="reference internal" href="type.html#c:function:PyType_FromModuleAndSpec"><code class="xref c function docutils literal">PyType_FromModuleAndSpec()</code></a>.</p>
 <p>If no module is associated with the given type, sets <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py class docutils literal">TypeError</code></a>
@@ -555,7 +557,7 @@ be used.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetModuleState"><code class="sig-name">void* PyType_GetModuleState(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_GetModuleState" data-pagefind-title="PyType_GetModuleState" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyType_GetModuleState(PyTypeObject *type)</code></dt>
   <dd><p>Return the state of the module object associated with the given type.
 This is a shortcut for calling <a class="reference internal" href="module.html#c:function:PyModule_GetState"><code class="xref c function docutils literal">PyModule_GetState()</code></a> on the result
 of <a class="reference internal" href="type.html#c:function:PyType_GetModule"><code class="xref c function docutils literal">PyType_GetModule()</code></a>.</p>
@@ -569,7 +571,7 @@ returns <code>NULL</code> without setting an exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetModuleByDef"><code class="sig-name">PyObject* PyType_GetModuleByDef(PyTypeObject *type, struct PyModuleDef *def)</code></dt>
+  <dt id="c:function:PyType_GetModuleByDef" data-pagefind-title="PyType_GetModuleByDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_GetModuleByDef(PyTypeObject *type, struct PyModuleDef *def)</code></dt>
   <dd><p>Find the first superclass whose module was created from
 the given <a class="reference internal" href="module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a> <em>def</em>, and return that module.</p>
 <p>If no module is found, raises a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py class docutils literal">TypeError</code></a> and returns <code>NULL</code>.</p>
@@ -587,7 +589,7 @@ Do not release it with <a class="reference internal" href="refcounting.html#c:fu
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_GetBaseByToken"><code class="sig-name">int PyType_GetBaseByToken(PyTypeObject *type, void *token, PyTypeObject **result)</code></dt>
+  <dt id="c:function:PyType_GetBaseByToken" data-pagefind-title="PyType_GetBaseByToken" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_GetBaseByToken(PyTypeObject *type, void *token, PyTypeObject **result)</code></dt>
   <dd><p>Find the first superclass in <em>type</em>’s <a class="reference internal" href="../glossary.html#term-method-resolution-order"><span class="xref std std-term">method resolution order</span></a> whose
 <a class="reference internal" href="type.html#c:macro:Py_tp_token"><code class="xref c macro docutils literal">Py_tp_token</code></a> token is equal to the given one.</p>
 <ul>
@@ -609,7 +611,7 @@ Use this if you need only the return value.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Type_AssignVersionTag"><code class="sig-name">int PyUnstable_Type_AssignVersionTag(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyUnstable_Type_AssignVersionTag" data-pagefind-title="PyUnstable_Type_AssignVersionTag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnstable_Type_AssignVersionTag(PyTypeObject *type)</code></dt>
   <dd><p>Attempt to assign a version tag to the given type.</p>
 <p>Returns 1 if the type already had a valid version tag or a new one was
 assigned, or 0 if a new tag could not be assigned.</p>
@@ -619,7 +621,7 @@ assigned, or 0 if a new tag could not be assigned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_SUPPORTS_WEAKREFS"><code class="sig-name">int PyType_SUPPORTS_WEAKREFS(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_SUPPORTS_WEAKREFS" data-pagefind-title="PyType_SUPPORTS_WEAKREFS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_SUPPORTS_WEAKREFS(PyTypeObject *type)</code></dt>
   <dd><p>Return true if instances of <em>type</em> support creating weak references, false
 otherwise. This function always succeeds. <em>type</em> must not be <code>NULL</code>.</p>
 <div class="admonition seealso">
@@ -637,7 +639,7 @@ otherwise. This function always succeeds. <em>type</em> must not be <code>NULL</
 <p>The following functions and structs are used to create
 <a href="typeobj.html#heap-types">heap types</a>.</p>
 <dl class="c function">
-  <dt id="c:function:PyType_FromMetaclass"><code class="sig-name">PyObject* PyType_FromMetaclass(PyTypeObject *metaclass, PyObject *module, PyType_Spec *spec, PyObject *bases)</code></dt>
+  <dt id="c:function:PyType_FromMetaclass" data-pagefind-title="PyType_FromMetaclass" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_FromMetaclass(PyTypeObject *metaclass, PyObject *module, PyType_Spec *spec, PyObject *bases)</code></dt>
   <dd><p>Create and return a <a href="typeobj.html#heap-types">heap type</a> from the <em>spec</em>
 (see <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HEAPTYPE"><code class="xref c macro docutils literal">Py_TPFLAGS_HEAPTYPE</code></a>).</p>
 <p>The metaclass <em>metaclass</em> is used to construct the resulting type object.
@@ -680,7 +682,7 @@ Specifically:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_FromModuleAndSpec"><code class="sig-name">PyObject* PyType_FromModuleAndSpec(PyObject *module, PyType_Spec *spec, PyObject *bases)</code></dt>
+  <dt id="c:function:PyType_FromModuleAndSpec" data-pagefind-title="PyType_FromModuleAndSpec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_FromModuleAndSpec(PyObject *module, PyType_Spec *spec, PyObject *bases)</code></dt>
   <dd><p>Equivalent to <code>PyType_FromMetaclass(NULL, module, spec, bases)</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -707,7 +709,7 @@ Creating classes whose metaclass overrides
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_FromSpecWithBases"><code class="sig-name">PyObject* PyType_FromSpecWithBases(PyType_Spec *spec, PyObject *bases)</code></dt>
+  <dt id="c:function:PyType_FromSpecWithBases" data-pagefind-title="PyType_FromSpecWithBases" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_FromSpecWithBases(PyType_Spec *spec, PyObject *bases)</code></dt>
   <dd><p>Equivalent to <code>PyType_FromMetaclass(NULL, NULL, spec, bases)</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -729,7 +731,7 @@ Creating classes whose metaclass overrides
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_FromSpec"><code class="sig-name">PyObject* PyType_FromSpec(PyType_Spec *spec)</code></dt>
+  <dt id="c:function:PyType_FromSpec" data-pagefind-title="PyType_FromSpec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyType_FromSpec(PyType_Spec *spec)</code></dt>
   <dd><p>Equivalent to <code>PyType_FromMetaclass(NULL, NULL, spec, NULL)</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
@@ -749,7 +751,7 @@ Creating classes whose metaclass overrides
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyType_Freeze"><code class="sig-name">int PyType_Freeze(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyType_Freeze" data-pagefind-title="PyType_Freeze" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyType_Freeze(PyTypeObject *type)</code></dt>
   <dd><p>Make a type immutable: set the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_IMMUTABLETYPE"><code class="xref c macro docutils literal">Py_TPFLAGS_IMMUTABLETYPE</code></a> flag.</p>
 <p>All base classes of <em>type</em> must be immutable.</p>
 <p>On success, return <code>0</code>.
@@ -773,15 +775,15 @@ instances must not be created before the type is made immutable.</p>
    &lt;span id='c.PyType_Spec.PyType_Spec.slots'&gt;&lt;/span&gt;</pre>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyType_Spec"><code class="sig-name">PyType_Spec</code></dt>
+  <dt id="c:type:PyType_Spec" data-pagefind-title="PyType_Spec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyType_Spec</code></dt>
   <dd><p>Structure defining a type’s behavior.</p>
 <dl class="c member">
-  <dt id="c:member:PyType_Spec.name"><code class="sig-name">const char* name</code></dt>
+  <dt id="c:member:PyType_Spec.name" data-pagefind-title="PyType_Spec.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* name</code></dt>
   <dd><p>Name of the type, used to set <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_name"><code class="xref c member docutils literal">PyTypeObject.tp_name</code></a>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyType_Spec.basicsize"><code class="sig-name">int basicsize</code></dt>
+  <dt id="c:member:PyType_Spec.basicsize" data-pagefind-title="PyType_Spec.basicsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int basicsize</code></dt>
   <dd><p>If positive, specifies the size of the instance in bytes.
 It is used to set <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_basicsize"><code class="xref c member docutils literal">PyTypeObject.tp_basicsize</code></a>.</p>
 <p>If zero, specifies that <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_basicsize"><code class="xref c member docutils literal">tp_basicsize</code></a>
@@ -800,7 +802,7 @@ requirements.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyType_Spec.itemsize"><code class="sig-name">int itemsize</code></dt>
+  <dt id="c:member:PyType_Spec.itemsize" data-pagefind-title="PyType_Spec.itemsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int itemsize</code></dt>
   <dd><p>Size of one element of a variable-size type, in bytes.
 Used to set <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_itemsize"><code class="xref c member docutils literal">PyTypeObject.tp_itemsize</code></a>.
 See <code>tp_itemsize</code> documentation for caveats.</p>
@@ -827,14 +829,14 @@ directly.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyType_Spec.flags"><code class="sig-name">unsigned int flags</code></dt>
+  <dt id="c:member:PyType_Spec.flags" data-pagefind-title="PyType_Spec.flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned int flags</code></dt>
   <dd><p>Type flags, used to set <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_flags"><code class="xref c member docutils literal">PyTypeObject.tp_flags</code></a>.</p>
 <p>If the <code>Py_TPFLAGS_HEAPTYPE</code> flag is not set,
 <a class="reference internal" href="type.html#c:function:PyType_FromSpecWithBases"><code class="xref c function docutils literal">PyType_FromSpecWithBases()</code></a> sets it automatically.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyType_Spec.slots"><code class="sig-name">PyType_Slot *slots</code></dt>
+  <dt id="c:member:PyType_Spec.slots" data-pagefind-title="PyType_Spec.slots" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyType_Slot *slots</code></dt>
   <dd><p>Array of <a class="reference internal" href="type.html#c:type:PyType_Slot"><code class="xref c type docutils literal">PyType_Slot</code></a> structures.
 Terminated by the special slot value <code>{0, NULL}</code>.</p>
 <p>Each slot ID should be specified at most once.</p>
@@ -851,11 +853,11 @@ Terminated by the special slot value <code>{0, NULL}</code>.</p>
    &lt;span id='c.PyType_Slot.PyType_Slot.pfunc'&gt;&lt;/span&gt;</pre>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyType_Slot"><code class="sig-name">PyType_Slot</code></dt>
+  <dt id="c:type:PyType_Slot" data-pagefind-title="PyType_Slot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyType_Slot</code></dt>
   <dd><p>Structure defining optional functionality of a type, containing a slot ID
 and a value pointer.</p>
 <dl class="c member">
-  <dt id="c:member:PyType_Slot.slot"><code class="sig-name">int slot</code></dt>
+  <dt id="c:member:PyType_Slot.slot" data-pagefind-title="PyType_Slot.slot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int slot</code></dt>
   <dd><p>A slot ID.</p>
 <p>Slot IDs are named like the field names of the structures
 <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a>, <a class="reference internal" href="typeobj.html#c:type:PyNumberMethods"><code class="xref c type docutils literal">PyNumberMethods</code></a>,
@@ -927,7 +929,7 @@ for details.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyType_Slot.pfunc"><code class="sig-name">void *pfunc</code></dt>
+  <dt id="c:member:PyType_Slot.pfunc" data-pagefind-title="PyType_Slot.pfunc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void *pfunc</code></dt>
   <dd><p>The desired value of the slot. In most cases, this is a pointer
 to a function.</p>
 <p><em>pfunc</em> values may not be <code>NULL</code>, except for the following slots:</p>
@@ -943,7 +945,7 @@ rather than <code>NULL</code>)</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_tp_token"><code class="sig-name">Py_tp_token</code></dt>
+  <dt id="c:macro:Py_tp_token" data-pagefind-title="Py_tp_token" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_tp_token</code></dt>
   <dd><p>A <a class="reference internal" href="type.html#c:member:PyType_Slot.slot"><code class="xref c member docutils literal">slot</code></a> that records a static memory layout ID
 for a class.</p>
 <p>If the <a class="reference internal" href="type.html#c:type:PyType_Spec"><code class="xref c type docutils literal">PyType_Spec</code></a> of the class is statically
@@ -971,7 +973,7 @@ use <a class="reference internal" href="type.html#c:function:PyType_GetSlot"><co
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="c macro">
-  <dt id="c:macro:Py_TP_USE_SPEC"><code class="sig-name">Py_TP_USE_SPEC</code></dt>
+  <dt id="c:macro:Py_TP_USE_SPEC" data-pagefind-title="Py_TP_USE_SPEC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TP_USE_SPEC</code></dt>
   <dd><p>Used as a value with <a class="reference internal" href="type.html#c:macro:Py_tp_token"><code class="xref c member docutils literal">Py_tp_token</code></a> to set the token to the
 class’s <a class="reference internal" href="type.html#c:type:PyType_Spec"><code class="xref c type docutils literal">PyType_Spec</code></a>.
 Expands to <code>NULL</code>.</p>

@@ -6,6 +6,7 @@
   <title>Supported features — rinx</title>
   <link rel="stylesheet" href="../default.css">
   <script defer src="../version_switcher.js"></script>
+  <script defer src="../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -14,6 +15,7 @@
         <h2 class="project-name">rinx</h2>
         
         <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../" data-page="../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
       </div>
@@ -641,7 +643,8 @@ which the language server shows as information in a Sphinx project.</p>
 </td>
 <td><ul>
 <li><p>Only a document’s leading field list, which may stand below comments
-and targets, is read, and only <code>:orphan:</code> is interpreted.</p>
+and targets, is read, and only <code>:orphan:</code> and <code>:no-search:</code>
+(<code>:nosearch:</code>) are interpreted.</p>
 </li>
 <li><p>Field lists are shown as text, and so are a leading <code>:abstract:</code> and
 <code>:dedication:</code>, which docutils makes topics of.</p>
@@ -2130,6 +2133,34 @@ are refused.</p>
 </td>
 <td><ul>
 <li><p>Own markup, not Sphinx’s.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/search.html"><span class="doc">Search page</span></a> (<code>search.html</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Opened from disk, a site finds names and titles only.</p>
+</li>
+<li><p>The class <code>no-search</code>, which leaves out a part of a page, has no
+effect.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Language of the site (<code>language</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Set in <code>rinx.toml</code>: the pages’ <code>lang</code> and the search’s word forms.</p>
+</li>
+<li><p>Labels such as “Note” stay English, and no translations
+(<code>locale_dirs</code>) are read.</p>
 </li>
 </ul>
 </td>

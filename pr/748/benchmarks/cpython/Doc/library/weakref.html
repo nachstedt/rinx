@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>weakref — Weak references — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -421,7 +423,7 @@
       <a id="mod-weakref"></a>
 <h1 id="weakref-weak-references"><a class="reference internal" href="weakref.html#py:module:weakref" title="weakref: Support for weak references and weak dictionaries."><code class="xref py module docutils literal">weakref</code></a> — Weak references</h1>
 <dl class="py module">
-  <dt id="py:module:weakref"><code class="sig-name">weakref</code></dt>
+  <dt id="py:module:weakref" data-pagefind-title="weakref" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">weakref</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -511,7 +513,7 @@ disabled unless a <code>'__weakref__'</code> string is also present in the seque
 strings in the <code>__slots__</code> declaration.
 See <a href="../reference/datamodel.html#slots">__slots__ documentation</a> for details.</p>
 <dl class="py class">
-  <dt id="py:class:weakref.ref"><em class="property">class</em> <code class="sig-name">ref(object[, callback])</code></dt>
+  <dt id="py:class:weakref.ref" data-pagefind-title="weakref.ref" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ref(object[, callback])</code></dt>
   <dd><p>Return a weak reference to <em>object</em>.  The original object can be retrieved by
 calling the reference object if the referent is still alive; if the referent is
 no longer alive, calling the reference object will cause <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> to be
@@ -535,7 +537,7 @@ referents (regardless of the <em>callback</em>).  If either referent has been de
 the references are equal only if the reference objects are the same object.</p>
 <p>This is a subclassable type rather than a factory function.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:weakref.ref.__callback__"><code class="sig-name">__callback__</code></dt>
+  <dt id="py:attribute:weakref.ref.__callback__" data-pagefind-title="weakref.ref.__callback__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__callback__</code></dt>
   <dd><p>This read-only attribute returns the callback currently associated to the
 weakref.  If there is no callback or if the referent of the weakref is
 no longer alive then this attribute will have value <code>None</code>.</p>
@@ -548,7 +550,7 @@ no longer alive then this attribute will have value <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:weakref.proxy"><code class="sig-name">proxy(object[, callback])</code></dt>
+  <dt id="py:function:weakref.proxy" data-pagefind-title="weakref.proxy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">proxy(object[, callback])</code></dt>
   <dd><p>Return a proxy to <em>object</em> which uses a weak reference.  This supports use of
 the proxy in most contexts instead of requiring the explicit dereferencing used
 with weak reference objects.  The returned object will have a type of either
@@ -567,17 +569,17 @@ multiplication operators <code>@</code> and <code>@=</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:weakref.getweakrefcount"><code class="sig-name">getweakrefcount(object)</code></dt>
+  <dt id="py:function:weakref.getweakrefcount" data-pagefind-title="weakref.getweakrefcount" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getweakrefcount(object)</code></dt>
   <dd><p>Return the number of weak references and proxies which refer to <em>object</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:weakref.getweakrefs"><code class="sig-name">getweakrefs(object)</code></dt>
+  <dt id="py:function:weakref.getweakrefs" data-pagefind-title="weakref.getweakrefs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getweakrefs(object)</code></dt>
   <dd><p>Return a list of all weak reference and proxy objects which refer to <em>object</em>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:weakref.WeakKeyDictionary"><em class="property">class</em> <code class="sig-name">WeakKeyDictionary([dict])</code></dt>
+  <dt id="py:class:weakref.WeakKeyDictionary" data-pagefind-title="weakref.WeakKeyDictionary" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">WeakKeyDictionary([dict])</code></dt>
   <dd><p>Mapping class that references keys weakly.  Entries in the dictionary will be
 discarded when there is no longer a strong reference to the key.  This can be
 used to associate additional data with an object owned by other parts of an
@@ -618,12 +620,12 @@ needs to be checked before being used.  This can be used to avoid creating
 references that will cause the garbage collector to keep the keys around longer
 than needed.</p>
 <dl class="py method">
-  <dt id="py:method:weakref.WeakKeyDictionary.keyrefs"><code class="sig-name">WeakKeyDictionary.keyrefs()</code></dt>
+  <dt id="py:method:weakref.WeakKeyDictionary.keyrefs" data-pagefind-title="weakref.WeakKeyDictionary.keyrefs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">WeakKeyDictionary.keyrefs()</code></dt>
   <dd><p>Return an iterable of the weak references to the keys.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:weakref.WeakValueDictionary"><em class="property">class</em> <code class="sig-name">WeakValueDictionary([dict])</code></dt>
+  <dt id="py:class:weakref.WeakValueDictionary" data-pagefind-title="weakref.WeakValueDictionary" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">WeakValueDictionary([dict])</code></dt>
   <dd><p>Mapping class that references values weakly.  Entries in the dictionary will be
 discarded when no strong reference to the value exists any more.</p>
 <div class="versionchanged">
@@ -635,18 +637,18 @@ discarded when no strong reference to the value exists any more.</p>
 <p><a class="reference internal" href="weakref.html#py:class:weakref.WeakValueDictionary"><code class="xref py class docutils literal">WeakValueDictionary</code></a> objects have an additional method that has the
 same issues as the <a class="reference internal" href="weakref.html#py:method:weakref.WeakKeyDictionary.keyrefs"><code class="xref py method docutils literal">WeakKeyDictionary.keyrefs()</code></a> method.</p>
 <dl class="py method">
-  <dt id="py:method:weakref.WeakValueDictionary.valuerefs"><code class="sig-name">WeakValueDictionary.valuerefs()</code></dt>
+  <dt id="py:method:weakref.WeakValueDictionary.valuerefs" data-pagefind-title="weakref.WeakValueDictionary.valuerefs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">WeakValueDictionary.valuerefs()</code></dt>
   <dd><p>Return an iterable of the weak references to the values.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:weakref.WeakSet"><em class="property">class</em> <code class="sig-name">WeakSet([elements])</code></dt>
+  <dt id="py:class:weakref.WeakSet" data-pagefind-title="weakref.WeakSet" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">WeakSet([elements])</code></dt>
   <dd><p>Set class that keeps weak references to its elements.  An element will be
 discarded when no strong reference to it exists any more.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:weakref.WeakMethod"><em class="property">class</em> <code class="sig-name">WeakMethod(method[, callback])</code></dt>
+  <dt id="py:class:weakref.WeakMethod" data-pagefind-title="weakref.WeakMethod" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">WeakMethod(method[, callback])</code></dt>
   <dd><p>A custom <a class="reference internal" href="weakref.html#py:class:weakref.ref"><code class="xref py class docutils literal">ref</code></a> subclass which simulates a weak reference to a bound
 method (i.e., a method defined on a class and looked up on an instance).
 Since a bound method is ephemeral, a standard weak reference cannot keep
@@ -677,7 +679,7 @@ method until either the object or the original function dies:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:weakref.finalize"><em class="property">class</em> <code class="sig-name">finalize(obj, func, /, *args, **kwargs)</code></dt>
+  <dt id="py:class:weakref.finalize" data-pagefind-title="weakref.finalize" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">finalize(obj, func, /, *args, **kwargs)</code></dt>
   <dd><p>Return a callable finalizer object which will be called when <em>obj</em>
 is garbage collected. Unlike an ordinary weak reference, a finalizer
 will always survive until the reference object is collected, greatly
@@ -698,32 +700,32 @@ are called in reverse order of creation.</p>
 the <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">interpreter shutdown</span></a> when module globals are liable to have
 been replaced by <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:weakref.finalize.__call__"><code class="sig-name">__call__()</code></dt>
+  <dt id="py:method:weakref.finalize.__call__" data-pagefind-title="weakref.finalize.__call__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__call__()</code></dt>
   <dd><p>If <em>self</em> is alive then mark it as dead and return the result of
 calling <code>func(*args, **kwargs)</code>.  If <em>self</em> is dead then return
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:weakref.finalize.detach"><code class="sig-name">detach()</code></dt>
+  <dt id="py:method:weakref.finalize.detach" data-pagefind-title="weakref.finalize.detach" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">detach()</code></dt>
   <dd><p>If <em>self</em> is alive then mark it as dead and return the tuple
 <code>(obj, func, args, kwargs)</code>.  If <em>self</em> is dead then return
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:weakref.finalize.peek"><code class="sig-name">peek()</code></dt>
+  <dt id="py:method:weakref.finalize.peek" data-pagefind-title="weakref.finalize.peek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">peek()</code></dt>
   <dd><p>If <em>self</em> is alive then return the tuple <code>(obj, func, args,
 kwargs)</code>.  If <em>self</em> is dead then return <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:weakref.finalize.alive"><code class="sig-name">alive</code></dt>
+  <dt id="py:attribute:weakref.finalize.alive" data-pagefind-title="weakref.finalize.alive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">alive</code></dt>
   <dd><p>Property which is true if the finalizer is alive, false otherwise.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:weakref.finalize.atexit"><code class="sig-name">atexit</code></dt>
+  <dt id="py:attribute:weakref.finalize.atexit" data-pagefind-title="weakref.finalize.atexit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">atexit</code></dt>
   <dd><p>A writable boolean property which by default is true.  When the
 program exits, it calls all remaining live finalizers for which
 <a class="reference internal" href="weakref.html#py:attribute:weakref.finalize.atexit"><code class="xref py attribute docutils literal">atexit</code></a> is true.  They are called in reverse order of
@@ -743,22 +745,22 @@ particular, <em>func</em> should not be a bound method of <em>obj</em>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:weakref.ReferenceType"><code class="sig-name">ReferenceType</code></dt>
+  <dt id="py:data:weakref.ReferenceType" data-pagefind-title="weakref.ReferenceType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ReferenceType</code></dt>
   <dd><p>The type object for weak references objects.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:weakref.ProxyType"><code class="sig-name">ProxyType</code></dt>
+  <dt id="py:data:weakref.ProxyType" data-pagefind-title="weakref.ProxyType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ProxyType</code></dt>
   <dd><p>The type object for proxies of objects which are not callable.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:weakref.CallableProxyType"><code class="sig-name">CallableProxyType</code></dt>
+  <dt id="py:data:weakref.CallableProxyType" data-pagefind-title="weakref.CallableProxyType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CallableProxyType</code></dt>
   <dd><p>The type object for proxies of callable objects.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:weakref.ProxyTypes"><code class="sig-name">ProxyTypes</code></dt>
+  <dt id="py:data:weakref.ProxyTypes" data-pagefind-title="weakref.ProxyTypes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ProxyTypes</code></dt>
   <dd><p>Sequence containing all the type objects for proxies.  This can make it simpler
 to test if an object is a proxy without being dependent on naming both proxy
 types.</p>

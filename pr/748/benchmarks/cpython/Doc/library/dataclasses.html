@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>dataclasses — Data Classes — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -455,7 +457,7 @@
       
       <h1 id="dataclasses-data-classes"><code class="xref py module docutils literal">dataclasses</code> — Data Classes</h1>
 <dl class="py module">
-  <dt id="py:module:dataclasses"><code class="sig-name">dataclasses</code></dt>
+  <dt id="py:module:dataclasses" data-pagefind-title="dataclasses" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dataclasses</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -499,7 +501,7 @@ directly specified in the <code class="xref py class docutils literal">Inventory
 </div>
 <h2 id="module-contents">Module contents</h2>
 <dl class="py function">
-  <dt id="py:function:dataclasses.dataclass"><code class="sig-name">@dataclass(*, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False)</code></dt>
+  <dt id="py:function:dataclasses.dataclass" data-pagefind-title="dataclasses.dataclass" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@dataclass(*, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False)</code></dt>
   <dd><p>This function is a <a class="reference internal" href="../glossary.html#term-decorator"><span class="xref std std-term">decorator</span></a> that is used to add generated
 <a class="reference internal" href="../glossary.html#term-special-method"><span class="xref std std-term">special methods</span></a> to classes, as described below.</p>
 <p>The <code>@dataclass</code> decorator examines the class to find
@@ -693,7 +695,7 @@ occurs in a single class, or as a result of class inheritance.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dataclasses.field"><code class="sig-name">field(*, default=MISSING, default_factory=MISSING, init=True, repr=True, hash=None, compare=True, metadata=None, kw_only=MISSING, doc=None)</code></dt>
+  <dt id="py:function:dataclasses.field" data-pagefind-title="dataclasses.field" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">field(*, default=MISSING, default_factory=MISSING, init=True, repr=True, hash=None, compare=True, metadata=None, kw_only=MISSING, doc=None)</code></dt>
   <dd><p>For common and simple use cases, no other functionality is
 required.  There are, however, some dataclass features that
 require additional per-field information.  To satisfy this need for
@@ -794,7 +796,7 @@ after:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:dataclasses.Field"><em class="property">class</em> <code class="sig-name">Field</code></dt>
+  <dt id="py:class:dataclasses.Field" data-pagefind-title="dataclasses.Field" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Field</code></dt>
   <dd><p><code class="xref py class docutils literal">Field</code> objects describe each defined field. These objects
 are created internally, and are returned by the <a class="reference internal" href="dataclasses.html#py:function:dataclasses.fields"><code class="xref py function docutils literal">fields()</code></a>
 module-level method (see below).  Users should never instantiate a
@@ -814,7 +816,7 @@ inspected or relied on.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:dataclasses.InitVar"><em class="property">class</em> <code class="sig-name">InitVar</code></dt>
+  <dt id="py:class:dataclasses.InitVar" data-pagefind-title="dataclasses.InitVar" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">InitVar</code></dt>
   <dd><p><code>InitVar[T]</code> type annotations describe variables that are <a href="dataclasses.html#dataclasses-init-only-variables">init-only</a>. Fields annotated with <code class="xref py class docutils literal">InitVar</code>
 are considered pseudo-fields, and thus are neither returned by the
 <a class="reference internal" href="dataclasses.html#py:function:dataclasses.fields"><code class="xref py function docutils literal">fields()</code></a> function nor used in any way except adding them as
@@ -823,7 +825,7 @@ parameters to <a class="reference internal" href="../reference/datamodel.html#py
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dataclasses.fields"><code class="sig-name">fields(class_or_instance)</code></dt>
+  <dt id="py:function:dataclasses.fields" data-pagefind-title="dataclasses.fields" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fields(class_or_instance)</code></dt>
   <dd><p>Returns a tuple of <a class="reference internal" href="dataclasses.html#py:class:dataclasses.Field"><code class="xref py class docutils literal">Field</code></a> objects that define the fields for this
 dataclass.  Accepts either a dataclass, or an instance of a dataclass.
 Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if not passed a dataclass or instance of one.
@@ -831,7 +833,7 @@ Does not return pseudo-fields which are <code>ClassVar</code> or <code>InitVar</
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dataclasses.asdict"><code class="sig-name">asdict(obj, *, dict_factory=dict)</code></dt>
+  <dt id="py:function:dataclasses.asdict" data-pagefind-title="dataclasses.asdict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">asdict(obj, *, dict_factory=dict)</code></dt>
   <dd><p>Converts the dataclass <em>obj</em> to a dict (by using the
 factory function <em>dict_factory</em>).  Each dataclass is converted
 to a dict of its fields, as <code>name: value</code> pairs.  dataclasses, dicts,
@@ -861,7 +863,7 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dataclasses.astuple"><code class="sig-name">astuple(obj, *, tuple_factory=tuple)</code></dt>
+  <dt id="py:function:dataclasses.astuple" data-pagefind-title="dataclasses.astuple" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">astuple(obj, *, tuple_factory=tuple)</code></dt>
   <dd><p>Converts the dataclass <em>obj</em> to a tuple (by using the
 factory function <em>tuple_factory</em>).  Each dataclass is converted
 to a tuple of its field values.  dataclasses, dicts, lists, and
@@ -879,7 +881,7 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dataclasses.make_dataclass"><code class="sig-name">make_dataclass(cls_name, fields, *, bases=(), namespace=None, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False, module=None, decorator=dataclass)</code></dt>
+  <dt id="py:function:dataclasses.make_dataclass" data-pagefind-title="dataclasses.make_dataclass" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_dataclass(cls_name, fields, *, bases=(), namespace=None, init=True, repr=True, eq=True, order=False, unsafe_hash=False, frozen=False, match_args=True, kw_only=False, slots=False, weakref_slot=False, module=None, decorator=dataclass)</code></dt>
   <dd><p>Creates a new dataclass with name <em>cls_name</em>, fields as defined
 in <em>fields</em>, base classes as given in <em>bases</em>, and initialized
 with a namespace as given in <em>namespace</em>.  <em>fields</em> is an
@@ -924,7 +926,7 @@ example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dataclasses.replace"><code class="sig-name">replace(obj, /, **changes)</code></dt>
+  <dt id="py:function:dataclasses.replace" data-pagefind-title="dataclasses.replace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">replace(obj, /, **changes)</code></dt>
   <dd><p>Creates a new object of the same type as <em>obj</em>, replacing
 fields with values from <em>changes</em>.  If <em>obj</em> is not a Data
 Class, raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.  If keys in <em>changes</em> are not
@@ -950,7 +952,7 @@ copying.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:dataclasses.is_dataclass"><code class="sig-name">is_dataclass(obj)</code></dt>
+  <dt id="py:function:dataclasses.is_dataclass" data-pagefind-title="dataclasses.is_dataclass" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_dataclass(obj)</code></dt>
   <dd><p>Return <code>True</code> if its parameter is a dataclass (including subclasses of a
 dataclass) or an instance of one, otherwise return <code>False</code>.</p>
 <p>If you need to know if a class is an instance of a dataclass (and
@@ -962,12 +964,12 @@ isinstance(obj, type)</code>:</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:dataclasses.MISSING"><code class="sig-name">MISSING</code></dt>
+  <dt id="py:data:dataclasses.MISSING" data-pagefind-title="dataclasses.MISSING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MISSING</code></dt>
   <dd><p>A sentinel value signifying a missing default or default_factory.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:dataclasses.KW_ONLY"><code class="sig-name">KW_ONLY</code></dt>
+  <dt id="py:data:dataclasses.KW_ONLY" data-pagefind-title="dataclasses.KW_ONLY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KW_ONLY</code></dt>
   <dd><p>A sentinel value used as a type annotation.  Any fields after a
 pseudo-field with the type of <code class="xref py data docutils literal">KW_ONLY</code> are marked as
 keyword-only fields.  Note that a pseudo-field of type
@@ -994,7 +996,7 @@ field whose type is <code class="xref py data docutils literal">KW_ONLY</code>.<
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:dataclasses.FrozenInstanceError"><em class="property">exception</em> <code class="sig-name">FrozenInstanceError</code></dt>
+  <dt id="py:exception:dataclasses.FrozenInstanceError" data-pagefind-title="dataclasses.FrozenInstanceError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">FrozenInstanceError</code></dt>
   <dd><p>Raised when an implicitly defined <a class="reference internal" href="../reference/datamodel.html#py:method:object.__setattr__"><code class="xref py method docutils literal">__setattr__()</code></a> or
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delattr__"><code class="xref py method docutils literal">__delattr__()</code></a> is called on a dataclass which was defined with
 <code>frozen=True</code>. It is a subclass of <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
@@ -1002,7 +1004,7 @@ field whose type is <code class="xref py data docutils literal">KW_ONLY</code>.<
 </dl>
 <h2 id="post-init-processing">Post-init processing</h2>
 <dl class="py function">
-  <dt id="py:function:dataclasses.__post_init__"><code class="sig-name">__post_init__()</code></dt>
+  <dt id="py:function:dataclasses.__post_init__" data-pagefind-title="dataclasses.__post_init__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__post_init__()</code></dt>
   <dd><p>When defined on the class, it will be called by the generated
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__()</code></a>, normally as <code class="xref py method docutils literal">self.__post_init__()</code>.
 However, if any <code>InitVar</code> fields are defined, they will also be

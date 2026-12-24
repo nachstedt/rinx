@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>xml.dom.minidom — Minimal DOM implementation — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -405,7 +407,7 @@
       
       <h1 id="xml-dom-minidom-minimal-dom-implementation"><code class="xref py module docutils literal">xml.dom.minidom</code> — Minimal DOM implementation</h1>
 <dl class="py module">
-  <dt id="py:module:xml.dom.minidom"><code class="sig-name">xml.dom.minidom</code></dt>
+  <dt id="py:module:xml.dom.minidom" data-pagefind-title="xml.dom.minidom" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">xml.dom.minidom</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -445,7 +447,7 @@ not already proficient with the DOM should consider using the
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">dom3</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">parseString</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&lt;myxml&gt;Some data&lt;empty/&gt; some more data&lt;/myxml&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The <a class="reference internal" href="xml.dom.minidom.html#py:function:xml.dom.minidom.parse"><code class="xref py function docutils literal">parse()</code></a> function can take either a filename or an open file object.</p>
 <dl class="py function">
-  <dt id="py:function:xml.dom.minidom.parse"><code class="sig-name">parse(filename_or_file, parser=None, bufsize=None)</code></dt>
+  <dt id="py:function:xml.dom.minidom.parse" data-pagefind-title="xml.dom.minidom.parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse(filename_or_file, parser=None, bufsize=None)</code></dt>
   <dd><p>Return a <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> from the given input. <em>filename_or_file</em> may be
 either a file name, or a file-like object. <em>parser</em>, if given, must be a SAX2
 parser object. This function will change the document handler of the parser and
@@ -456,7 +458,7 @@ resolver) must have been done in advance.</p>
 <p>If you have XML in a string, you can use the <a class="reference internal" href="xml.dom.minidom.html#py:function:xml.dom.minidom.parseString"><code class="xref py function docutils literal">parseString()</code></a> function
 instead:</p>
 <dl class="py function">
-  <dt id="py:function:xml.dom.minidom.parseString"><code class="sig-name">parseString(string, parser=None)</code></dt>
+  <dt id="py:function:xml.dom.minidom.parseString" data-pagefind-title="xml.dom.minidom.parseString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parseString(string, parser=None)</code></dt>
   <dd><p>Return a <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> that represents the <em>string</em>. This method creates an
 <a class="reference internal" href="io.html#py:class:io.StringIO"><code class="xref py class docutils literal">io.StringIO</code></a> object for the string and passes that on to <a class="reference internal" href="xml.dom.minidom.html#py:function:xml.dom.minidom.parse"><code class="xref py function docutils literal">parse()</code></a>.</p>
 </dd>
@@ -511,7 +513,7 @@ eventually take care of the objects in the tree.</p>
 module documentation.  This section lists the differences between the API and
 <a class="reference internal" href="xml.dom.minidom.html#py:module:xml.dom.minidom" title="xml.dom.minidom: Minimal Document Object Model (DOM) implementation."><code class="xref py module docutils literal">xml.dom.minidom</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:xml.dom.minidom.Node.unlink"><code class="sig-name">Node.unlink()</code></dt>
+  <dt id="py:method:xml.dom.minidom.Node.unlink" data-pagefind-title="xml.dom.minidom.Node.unlink" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Node.unlink()</code></dt>
   <dd><p>Break internal references within the DOM so that it will be garbage collected on
 versions of Python without cyclic GC.  Even when cyclic GC is available, using
 this can make large amounts of memory available sooner, so calling this on DOM
@@ -527,7 +529,7 @@ statement. The following code will automatically unlink <em>dom</em> when the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.minidom.Node.writexml"><code class="sig-name">Node.writexml(writer, indent="", addindent="", newl="", encoding=None, standalone=None)</code></dt>
+  <dt id="py:method:xml.dom.minidom.Node.writexml" data-pagefind-title="xml.dom.minidom.Node.writexml" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Node.writexml(writer, indent="", addindent="", newl="", encoding=None, standalone=None)</code></dt>
   <dd><p>Write XML to the writer object.  The writer receives texts but not bytes as input,
 it should have a <a href="#" class="broken-link"><code class="xref py method docutils literal">write()</code></a> method which matches that of the file object
 interface.  The <em>indent</em> parameter is the indentation of the current node.
@@ -554,7 +556,7 @@ by the user.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.minidom.Node.toxml"><code class="sig-name">Node.toxml(encoding=None, standalone=None)</code></dt>
+  <dt id="py:method:xml.dom.minidom.Node.toxml" data-pagefind-title="xml.dom.minidom.Node.toxml" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Node.toxml(encoding=None, standalone=None)</code></dt>
   <dd><p>Return a string or byte string containing the XML represented by
 the DOM node.</p>
 <p>With an explicit <em>encoding</em> [1]_ argument, the result is a byte
@@ -576,7 +578,7 @@ by the user.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.minidom.Node.toprettyxml"><code class="sig-name">Node.toprettyxml(indent="\t", newl="\n", encoding=None, standalone=None)</code></dt>
+  <dt id="py:method:xml.dom.minidom.Node.toprettyxml" data-pagefind-title="xml.dom.minidom.Node.toprettyxml" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Node.toprettyxml(indent="\t", newl="\n", encoding=None, standalone=None)</code></dt>
   <dd><p>Return a pretty-printed version of the document. <em>indent</em> specifies the
 indentation string and defaults to a tabulator; <em>newl</em> specifies the string
 emitted at the end of each line and defaults to <code>\n</code>.</p>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>zoneinfo — IANA time zone support — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -430,7 +432,7 @@
       
       <h1 id="zoneinfo-iana-time-zone-support"><code class="xref py module docutils literal">zoneinfo</code> — IANA time zone support</h1>
 <dl class="py module">
-  <dt id="py:module:zoneinfo"><code class="sig-name">zoneinfo</code></dt>
+  <dt id="py:module:zoneinfo" data-pagefind-title="zoneinfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">zoneinfo</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -587,7 +589,7 @@ though it is reasonable to use it in test functions that require the use of a
 specific time zone path (or require disabling access to the system time zones).</p>
 <h2 id="the-zoneinfo-class">The <code>ZoneInfo</code> class</h2>
 <dl class="py class">
-  <dt id="py:class:zoneinfo.ZoneInfo"><em class="property">class</em> <code class="sig-name">ZoneInfo(key)</code></dt>
+  <dt id="py:class:zoneinfo.ZoneInfo" data-pagefind-title="zoneinfo.ZoneInfo" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ZoneInfo(key)</code></dt>
   <dd><p>A concrete <a class="reference internal" href="datetime.html#py:class:datetime.tzinfo"><code class="xref py class docutils literal">datetime.tzinfo</code></a> subclass that represents an IANA time
 zone specified by the string <code>key</code>. Calls to the primary constructor will
 always return objects that compare identically; put another way, barring
@@ -608,7 +610,7 @@ non-conforming key is passed.</p>
 </dl>
 <p>The <code>ZoneInfo</code> class has two alternate constructors:</p>
 <dl class="py method">
-  <dt id="py:method:zoneinfo.ZoneInfo.from_file"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.from_file(file_obj, /, key=None)</code></dt>
+  <dt id="py:method:zoneinfo.ZoneInfo.from_file" data-pagefind-title="zoneinfo.ZoneInfo.from_file" data-pagefind-index-attrs="data-pagefind-title"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.from_file(file_obj, /, key=None)</code></dt>
   <dd><p>Constructs a <code>ZoneInfo</code> object from a file-like object returning bytes
 (e.g. a file opened in binary mode or an <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> object).
 Unlike the primary constructor, this always constructs a new object.</p>
@@ -618,7 +620,7 @@ Unlike the primary constructor, this always constructs a new object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zoneinfo.ZoneInfo.no_cache"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.no_cache(key)</code></dt>
+  <dt id="py:method:zoneinfo.ZoneInfo.no_cache" data-pagefind-title="zoneinfo.ZoneInfo.no_cache" data-pagefind-index-attrs="data-pagefind-title"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.no_cache(key)</code></dt>
   <dd><p>An alternate constructor that bypasses the constructor’s cache. It is
 identical to the primary constructor, but returns a new object on each
 call. This is most likely to be useful for testing or demonstration
@@ -635,7 +637,7 @@ surprising ways, only use it if you know that you need to.</p>
 </dl>
 <p>The following class methods are also available:</p>
 <dl class="py method">
-  <dt id="py:method:zoneinfo.ZoneInfo.clear_cache"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.clear_cache(*, only_keys=None)</code></dt>
+  <dt id="py:method:zoneinfo.ZoneInfo.clear_cache" data-pagefind-title="zoneinfo.ZoneInfo.clear_cache" data-pagefind-index-attrs="data-pagefind-title"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.clear_cache(*, only_keys=None)</code></dt>
   <dd><p>A method for invalidating the cache on the <code>ZoneInfo</code> class. If no
 arguments are passed, all caches are invalidated and the next call to
 the primary constructor for each key will return a new instance.</p>
@@ -653,7 +655,7 @@ need to.</p>
 </dl>
 <p>The class has one attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:zoneinfo.ZoneInfo.key"><code class="sig-name">ZoneInfo.key</code></dt>
+  <dt id="py:attribute:zoneinfo.ZoneInfo.key" data-pagefind-title="zoneinfo.ZoneInfo.key" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ZoneInfo.key</code></dt>
   <dd><p>This is a read-only <a class="reference internal" href="../glossary.html#term-attribute"><span class="xref std std-term">attribute</span></a> that returns the value of <code>key</code>
 passed to the constructor, which should be a lookup key in the IANA time
 zone database (e.g. <code>America/New_York</code>, <code>Europe/Paris</code> or
@@ -737,7 +739,7 @@ are made about the consistency of results when unpickling a <code>ZoneInfo</code
 pickled in an environment with a different version of the time zone data.</p>
 <h2 id="functions">Functions</h2>
 <dl class="py function">
-  <dt id="py:function:zoneinfo.available_timezones"><code class="sig-name">available_timezones()</code></dt>
+  <dt id="py:function:zoneinfo.available_timezones" data-pagefind-title="zoneinfo.available_timezones" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">available_timezones()</code></dt>
   <dd><p>Get a set containing all the valid keys for IANA time zones available
 anywhere on the time zone path. This is recalculated on every call to the
 function.</p>
@@ -760,7 +762,7 @@ strings. See also the cautionary note on <a class="reference internal" href="zon
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zoneinfo.reset_tzpath"><code class="sig-name">reset_tzpath(to=None)</code></dt>
+  <dt id="py:function:zoneinfo.reset_tzpath" data-pagefind-title="zoneinfo.reset_tzpath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset_tzpath(to=None)</code></dt>
   <dd><p>Sets or resets the time zone search path (<a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a>) for the module.
 When called with no arguments, <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> is set to the default value.</p>
 <p>Calling <code>reset_tzpath</code> will not invalidate the <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> cache,
@@ -774,7 +776,7 @@ is passed.</p>
 </dl>
 <h2 id="globals">Globals</h2>
 <dl class="py data">
-  <dt id="py:data:zoneinfo.TZPATH"><code class="sig-name">TZPATH</code></dt>
+  <dt id="py:data:zoneinfo.TZPATH" data-pagefind-title="zoneinfo.TZPATH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TZPATH</code></dt>
   <dd><p>A read-only sequence representing the time zone search path – when
 constructing a <code>ZoneInfo</code> from a key, the key is joined to each entry in
 the <code>TZPATH</code>, and the first file found is used.</p>
@@ -790,14 +792,14 @@ assigning a long-lived variable to <code>zoneinfo.TZPATH</code>.</p>
 </dl>
 <h2 id="exceptions-and-warnings">Exceptions and warnings</h2>
 <dl class="py exception">
-  <dt id="py:exception:zoneinfo.ZoneInfoNotFoundError"><em class="property">exception</em> <code class="sig-name">ZoneInfoNotFoundError</code></dt>
+  <dt id="py:exception:zoneinfo.ZoneInfoNotFoundError" data-pagefind-title="zoneinfo.ZoneInfoNotFoundError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ZoneInfoNotFoundError</code></dt>
   <dd><p>Raised when construction of a <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> object fails because the
 specified key could not be found on the system. This is a subclass of
 <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:zoneinfo.InvalidTZPathWarning"><em class="property">exception</em> <code class="sig-name">InvalidTZPathWarning</code></dt>
+  <dt id="py:exception:zoneinfo.InvalidTZPathWarning" data-pagefind-title="zoneinfo.InvalidTZPathWarning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidTZPathWarning</code></dt>
   <dd><p>Raised when :envvar:`PYTHONTZPATH` contains an invalid component that will
 be filtered out, such as a relative path.</p>
 </dd>

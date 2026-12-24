@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>multiprocessing — Process-based parallelism — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -400,7 +402,7 @@
       
       <h1 id="multiprocessing-process-based-parallelism"><code class="xref py module docutils literal">multiprocessing</code> — Process-based parallelism</h1>
 <dl class="py module">
-  <dt id="py:module:multiprocessing"><code class="sig-name">multiprocessing</code></dt>
+  <dt id="py:module:multiprocessing" data-pagefind-title="multiprocessing" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiprocessing</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/multiprocessing/`</p>
@@ -871,7 +873,7 @@ stop the parent process somehow.)</p>
 <a class="reference internal" href="threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module.</p>
 <h3 id="process-and-exceptions"><a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a> and exceptions</h3>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.Process"><em class="property">class</em> <code class="sig-name">Process(group=None, target=None, name=None, args=(), kwargs={}, *, daemon=None)</code></dt>
+  <dt id="py:class:multiprocessing.Process" data-pagefind-title="multiprocessing.Process" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Process(group=None, target=None, name=None, args=(), kwargs={}, *, daemon=None)</code></dt>
   <dd><p>Process objects represent activity that is run in a separate process. The
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a> class has equivalents of all the methods of
 <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a>.</p>
@@ -926,7 +928,7 @@ See also 132898.</p>
 <p>Added the <em>daemon</em> parameter.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Process.run"><code class="sig-name">run()</code></dt>
+  <dt id="py:method:multiprocessing.Process.run" data-pagefind-title="multiprocessing.Process.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run()</code></dt>
   <dd><p>Method representing the process’s activity.</p>
 <p>You may override this method in a subclass.  The standard <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run()</code></a>
 method invokes the callable object passed to the object’s constructor as
@@ -946,14 +948,14 @@ achieves the same effect.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Process.start"><code class="sig-name">start()</code></dt>
+  <dt id="py:method:multiprocessing.Process.start" data-pagefind-title="multiprocessing.Process.start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start()</code></dt>
   <dd><p>Start the process’s activity.</p>
 <p>This must be called at most once per process object.  It arranges for the
 object’s <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run()</code></a> method to be invoked in a separate process.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Process.join"><code class="sig-name">join([timeout])</code></dt>
+  <dt id="py:method:multiprocessing.Process.join" data-pagefind-title="multiprocessing.Process.join" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">join([timeout])</code></dt>
   <dd><p>If the optional argument <em>timeout</em> is <code>None</code> (the default), the method
 blocks until the process whose <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.join"><code class="xref py method docutils literal">join()</code></a> method is called terminates.
 If <em>timeout</em> is a positive number, it blocks at most <em>timeout</em> seconds.
@@ -966,7 +968,7 @@ an error to attempt to join a process before it has been started.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.Process.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:multiprocessing.Process.name" data-pagefind-title="multiprocessing.Process.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The process’s name.  The name is a string used for identification purposes
 only.  It has no semantics.  Multiple processes may be given the same
 name.</p>
@@ -977,14 +979,14 @@ each N<sub>k</sub> is the N-th child of its parent.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Process.is_alive"><code class="sig-name">is_alive</code></dt>
+  <dt id="py:method:multiprocessing.Process.is_alive" data-pagefind-title="multiprocessing.Process.is_alive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_alive</code></dt>
   <dd><p>Return whether the process is alive.</p>
 <p>Roughly, a process object is alive from the moment the <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.start"><code class="xref py method docutils literal">start()</code></a>
 method returns until the child process terminates.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.Process.daemon"><code class="sig-name">daemon</code></dt>
+  <dt id="py:attribute:multiprocessing.Process.daemon" data-pagefind-title="multiprocessing.Process.daemon" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">daemon</code></dt>
   <dd><p>The process’s daemon flag, a Boolean value.  This must be set before
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.start"><code class="xref py method docutils literal">start()</code></a> is called.</p>
 <p>The initial value is inherited from the creating process.</p>
@@ -1000,13 +1002,13 @@ terminated (and not joined) if non-daemonic processes have exited.</p>
 <p>In addition to the  <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a> API, <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a> objects
 also support the following attributes and methods:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.Process.pid"><code class="sig-name">pid</code></dt>
+  <dt id="py:attribute:multiprocessing.Process.pid" data-pagefind-title="multiprocessing.Process.pid" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pid</code></dt>
   <dd><p>Return the process ID.  Before the process is spawned, this will be
 <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.Process.exitcode"><code class="sig-name">exitcode</code></dt>
+  <dt id="py:attribute:multiprocessing.Process.exitcode" data-pagefind-title="multiprocessing.Process.exitcode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exitcode</code></dt>
   <dd><p>The child’s exit code.  This will be <code>None</code> if the process has not yet
 terminated.</p>
 <p>If the child’s <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.run"><code class="xref py method docutils literal">run()</code></a> method returned normally, the exit code
@@ -1018,7 +1020,7 @@ signal <em>N</em>, the exit code will be the negative value <em>-N</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.Process.authkey"><code class="sig-name">authkey</code></dt>
+  <dt id="py:attribute:multiprocessing.Process.authkey" data-pagefind-title="multiprocessing.Process.authkey" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">authkey</code></dt>
   <dd><p>The process’s authentication key (a byte string).</p>
 <p>When <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> is initialized the main process is assigned a
 random string using <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom()</code></a>.</p>
@@ -1029,7 +1031,7 @@ setting <a class="reference internal" href="multiprocessing.html#py:attribute:mu
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.Process.sentinel"><code class="sig-name">sentinel</code></dt>
+  <dt id="py:attribute:multiprocessing.Process.sentinel" data-pagefind-title="multiprocessing.Process.sentinel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sentinel</code></dt>
   <dd><p>A numeric handle of a system object which will become “ready” when
 the process ends.</p>
 <p>You can use this value if you want to wait on several events at
@@ -1044,7 +1046,7 @@ a file descriptor usable with primitives from the <a class="reference internal" 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Process.interrupt"><code class="sig-name">interrupt()</code></dt>
+  <dt id="py:method:multiprocessing.Process.interrupt" data-pagefind-title="multiprocessing.Process.interrupt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">interrupt()</code></dt>
   <dd><p>Terminate the process. Works on POSIX using the <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">SIGINT</code></a> signal.
 Behavior on Windows is undefined.</p>
 <p>By default, this terminates the child process by raising <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>.
@@ -1062,7 +1064,7 @@ uncaught exception was raised in the child process. To have a different
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Process.terminate"><code class="sig-name">terminate()</code></dt>
+  <dt id="py:method:multiprocessing.Process.terminate" data-pagefind-title="multiprocessing.Process.terminate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">terminate()</code></dt>
   <dd><p>Terminate the process.  On POSIX this is done using the <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> signal;
 on Windows <code class="xref c function docutils literal">TerminateProcess()</code> is used.  Note that exit handlers and
 finally clauses, etc., will not be executed.</p>
@@ -1079,7 +1081,7 @@ cause other processes to deadlock.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Process.kill"><code class="sig-name">kill()</code></dt>
+  <dt id="py:method:multiprocessing.Process.kill" data-pagefind-title="multiprocessing.Process.kill" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">kill()</code></dt>
   <dd><p>Same as <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.terminate"><code class="xref py method docutils literal">terminate()</code></a> but using the <code>SIGKILL</code> signal on POSIX.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -1087,7 +1089,7 @@ cause other processes to deadlock.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Process.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:multiprocessing.Process.close" data-pagefind-title="multiprocessing.Process.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a> object, releasing all resources associated
 with it.  <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised if the underlying process
 is still running.  Once <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.close"><code class="xref py method docutils literal">close()</code></a> returns successfully, most
@@ -1120,12 +1122,12 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:multiprocessing.ProcessError"><em class="property">exception</em> <code class="sig-name">ProcessError</code></dt>
+  <dt id="py:exception:multiprocessing.ProcessError" data-pagefind-title="multiprocessing.ProcessError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ProcessError</code></dt>
   <dd><p>The base class of all <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> exceptions.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:multiprocessing.BufferTooShort"><em class="property">exception</em> <code class="sig-name">BufferTooShort</code></dt>
+  <dt id="py:exception:multiprocessing.BufferTooShort" data-pagefind-title="multiprocessing.BufferTooShort" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BufferTooShort</code></dt>
   <dd><p>Exception raised by <a href="#" class="broken-link"><code class="xref py method docutils literal">Connection.recv_bytes_into()</code></a> when the supplied
 buffer object is too small for the message read.</p>
 <p>If <code>e</code> is an instance of <a class="reference internal" href="multiprocessing.html#py:exception:multiprocessing.BufferTooShort"><code class="xref py exception docutils literal">BufferTooShort</code></a> then <code>e.args[0]</code> will give
@@ -1133,12 +1135,12 @@ the message as a byte string.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:multiprocessing.AuthenticationError"><em class="property">exception</em> <code class="sig-name">AuthenticationError</code></dt>
+  <dt id="py:exception:multiprocessing.AuthenticationError" data-pagefind-title="multiprocessing.AuthenticationError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">AuthenticationError</code></dt>
   <dd><p>Raised when there is an authentication error.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:multiprocessing.TimeoutError"><em class="property">exception</em> <code class="sig-name">TimeoutError</code></dt>
+  <dt id="py:exception:multiprocessing.TimeoutError" data-pagefind-title="multiprocessing.TimeoutError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">TimeoutError</code></dt>
   <dd><p>Raised by methods with a timeout when the timeout expires.</p>
 </dd>
 </dl>
@@ -1214,7 +1216,7 @@ process may hang on exit when it tries to join all its non-daemonic children.</p
 <p>For an example of the usage of queues for interprocess communication see
 <a href="multiprocessing.html#multiprocessing-examples">Examples</a>.</p>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.Pipe"><code class="sig-name">Pipe(duplex=True)</code></dt>
+  <dt id="py:function:multiprocessing.Pipe" data-pagefind-title="multiprocessing.Pipe" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pipe(duplex=True)</code></dt>
   <dd><p>Returns a pair <code>(conn1, conn2)</code> of
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.connection.Connection"><code class="xref py class docutils literal">Connection</code></a> objects representing the
 ends of a pipe.</p>
@@ -1227,7 +1229,7 @@ messages.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.Queue"><em class="property">class</em> <code class="sig-name">Queue([maxsize])</code></dt>
+  <dt id="py:class:multiprocessing.Queue" data-pagefind-title="multiprocessing.Queue" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Queue([maxsize])</code></dt>
   <dd><p>Returns a process shared queue implemented using a pipe and a few
 locks/semaphores.  When a process first puts an item on the queue a feeder
 thread is started which transfers objects from a buffer into the pipe.</p>
@@ -1236,7 +1238,7 @@ standard library’s <a class="reference internal" href="queue.html#py:module:qu
 <p><a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">Queue</code></a> implements all the methods of <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> except for
 <a class="reference internal" href="queue.html#py:method:queue.Queue.task_done"><code class="xref py method docutils literal">task_done()</code></a> and <a class="reference internal" href="queue.html#py:method:queue.Queue.join"><code class="xref py method docutils literal">join()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.qsize"><code class="sig-name">qsize()</code></dt>
+  <dt id="py:method:multiprocessing.Queue.qsize" data-pagefind-title="multiprocessing.Queue.qsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">qsize()</code></dt>
   <dd><p>Return the approximate size of the queue.  Because of
 multithreading/multiprocessing semantics, this number is not reliable.</p>
 <p>Note that this may raise <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> on platforms like
@@ -1244,20 +1246,20 @@ macOS where <code>sem_getvalue()</code> is not implemented.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.empty"><code class="sig-name">empty()</code></dt>
+  <dt id="py:method:multiprocessing.Queue.empty" data-pagefind-title="multiprocessing.Queue.empty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">empty()</code></dt>
   <dd><p>Return <code>True</code> if the queue is empty, <code>False</code> otherwise.  Because of
 multithreading/multiprocessing semantics, this is not reliable.</p>
 <p>May raise an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> on closed queues. (not guaranteed)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.full"><code class="sig-name">full()</code></dt>
+  <dt id="py:method:multiprocessing.Queue.full" data-pagefind-title="multiprocessing.Queue.full" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">full()</code></dt>
   <dd><p>Return <code>True</code> if the queue is full, <code>False</code> otherwise.  Because of
 multithreading/multiprocessing semantics, this is not reliable.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.put"><code class="sig-name">put(obj[, block[, timeout]])</code></dt>
+  <dt id="py:method:multiprocessing.Queue.put" data-pagefind-title="multiprocessing.Queue.put" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">put(obj[, block[, timeout]])</code></dt>
   <dd><p>Put obj into the queue.  If the optional argument <em>block</em> is <code>True</code>
 (the default) and <em>timeout</em> is <code>None</code> (the default), block if necessary until
 a free slot is available.  If <em>timeout</em> is a positive number, it blocks at
@@ -1274,12 +1276,12 @@ ignored in that case).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.put_nowait"><code class="sig-name">put_nowait(obj)</code></dt>
+  <dt id="py:method:multiprocessing.Queue.put_nowait" data-pagefind-title="multiprocessing.Queue.put_nowait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">put_nowait(obj)</code></dt>
   <dd><p>Equivalent to <code>put(obj, False)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.get"><code class="sig-name">get([block[, timeout]])</code></dt>
+  <dt id="py:method:multiprocessing.Queue.get" data-pagefind-title="multiprocessing.Queue.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get([block[, timeout]])</code></dt>
   <dd><p>Remove and return an item from the queue.  If optional args <em>block</em> is
 <code>True</code> (the default) and <em>timeout</em> is <code>None</code> (the default), block if
 necessary until an item is available.  If <em>timeout</em> is a positive number,
@@ -1295,7 +1297,7 @@ exception if no item was available within that time.  Otherwise (block is
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.get_nowait"><code class="sig-name">get_nowait()</code></dt>
+  <dt id="py:method:multiprocessing.Queue.get_nowait" data-pagefind-title="multiprocessing.Queue.get_nowait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_nowait()</code></dt>
   <dd><p>Equivalent to <code>get(False)</code>.</p>
 </dd>
 </dl>
@@ -1303,7 +1305,7 @@ exception if no item was available within that time.  Otherwise (block is
 <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a>.  These methods are usually unnecessary for most
 code:</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:multiprocessing.Queue.close" data-pagefind-title="multiprocessing.Queue.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the queue: release internal resources.</p>
 <p>A queue must not be used anymore after it is closed. For example,
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.get"><code class="xref py method docutils literal">get()</code></a>, <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.put"><code class="xref py method docutils literal">put()</code></a> and <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.empty"><code class="xref py method docutils literal">empty()</code></a>
@@ -1314,7 +1316,7 @@ collected.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.join_thread"><code class="sig-name">join_thread()</code></dt>
+  <dt id="py:method:multiprocessing.Queue.join_thread" data-pagefind-title="multiprocessing.Queue.join_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">join_thread()</code></dt>
   <dd><p>Join the background thread.  This can only be used after <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.close"><code class="xref py method docutils literal">close()</code></a> has
 been called.  It blocks until the background thread exits, ensuring that
 all data in the buffer has been flushed to the pipe.</p>
@@ -1324,7 +1326,7 @@ will attempt to join the queue’s background thread.  The process can call
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Queue.cancel_join_thread"><code class="sig-name">cancel_join_thread()</code></dt>
+  <dt id="py:method:multiprocessing.Queue.cancel_join_thread" data-pagefind-title="multiprocessing.Queue.cancel_join_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancel_join_thread()</code></dt>
   <dd><p>Prevent <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.join_thread"><code class="xref py method docutils literal">join_thread()</code></a> from blocking.  In particular, this prevents
 the background thread from being joined automatically when the process
 exits – see <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.join_thread"><code class="xref py method docutils literal">join_thread()</code></a>.</p>
@@ -1348,10 +1350,10 @@ of the specialized queue types listed below.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.SimpleQueue"><em class="property">class</em> <code class="sig-name">SimpleQueue()</code></dt>
+  <dt id="py:class:multiprocessing.SimpleQueue" data-pagefind-title="multiprocessing.SimpleQueue" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SimpleQueue()</code></dt>
   <dd><p>It is a simplified <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">Queue</code></a> type, very close to a locked <a href="#" class="broken-link"><code class="xref py class docutils literal">Pipe</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.SimpleQueue.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:multiprocessing.SimpleQueue.close" data-pagefind-title="multiprocessing.SimpleQueue.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the queue: release internal resources.</p>
 <p>A queue must not be used anymore after it is closed. For example,
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.SimpleQueue.get"><code class="xref py method docutils literal">get()</code></a>, <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.SimpleQueue.put"><code class="xref py method docutils literal">put()</code></a> and <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.SimpleQueue.empty"><code class="xref py method docutils literal">empty()</code></a> methods must no longer be
@@ -1362,29 +1364,29 @@ called.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.SimpleQueue.empty"><code class="sig-name">empty()</code></dt>
+  <dt id="py:method:multiprocessing.SimpleQueue.empty" data-pagefind-title="multiprocessing.SimpleQueue.empty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">empty()</code></dt>
   <dd><p>Return <code>True</code> if the queue is empty, <code>False</code> otherwise.</p>
 <p>Always raises an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the SimpleQueue is closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.SimpleQueue.get"><code class="sig-name">get()</code></dt>
+  <dt id="py:method:multiprocessing.SimpleQueue.get" data-pagefind-title="multiprocessing.SimpleQueue.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get()</code></dt>
   <dd><p>Remove and return an item from the queue.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.SimpleQueue.put"><code class="sig-name">put(item)</code></dt>
+  <dt id="py:method:multiprocessing.SimpleQueue.put" data-pagefind-title="multiprocessing.SimpleQueue.put" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">put(item)</code></dt>
   <dd><p>Put <em>item</em> into the queue.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.JoinableQueue"><em class="property">class</em> <code class="sig-name">JoinableQueue([maxsize])</code></dt>
+  <dt id="py:class:multiprocessing.JoinableQueue" data-pagefind-title="multiprocessing.JoinableQueue" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">JoinableQueue([maxsize])</code></dt>
   <dd><p><a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.JoinableQueue"><code class="xref py class docutils literal">JoinableQueue</code></a>, a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">Queue</code></a> subclass, is a queue which
 additionally has <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.JoinableQueue.task_done"><code class="xref py method docutils literal">task_done()</code></a> and <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.JoinableQueue.join"><code class="xref py method docutils literal">join()</code></a> methods.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.JoinableQueue.task_done"><code class="sig-name">task_done()</code></dt>
+  <dt id="py:method:multiprocessing.JoinableQueue.task_done" data-pagefind-title="multiprocessing.JoinableQueue.task_done" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">task_done()</code></dt>
   <dd><p>Indicate that a formerly enqueued task is complete. Used by queue
 consumers.  For each <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Queue.get"><code class="xref py method docutils literal">get()</code></a> used to fetch a task, a subsequent
 call to <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.JoinableQueue.task_done"><code class="xref py method docutils literal">task_done()</code></a> tells the queue that the processing on the task
@@ -1397,7 +1399,7 @@ placed in the queue.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.JoinableQueue.join"><code class="sig-name">join()</code></dt>
+  <dt id="py:method:multiprocessing.JoinableQueue.join" data-pagefind-title="multiprocessing.JoinableQueue.join" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">join()</code></dt>
   <dd><p>Block until all items in the queue have been gotten and processed.</p>
 <p>The count of unfinished tasks goes up whenever an item is added to the
 queue.  The count goes down whenever a consumer calls
@@ -1410,14 +1412,14 @@ it is complete.  When the count of unfinished tasks drops to zero,
 </dl>
 <h3 id="miscellaneous">Miscellaneous</h3>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.active_children"><code class="sig-name">active_children()</code></dt>
+  <dt id="py:function:multiprocessing.active_children" data-pagefind-title="multiprocessing.active_children" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">active_children()</code></dt>
   <dd><p>Return list of all live children of the current process.</p>
 <p>Calling this has the side effect of “joining” any processes which have
 already finished.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.cpu_count"><code class="sig-name">cpu_count()</code></dt>
+  <dt id="py:function:multiprocessing.cpu_count" data-pagefind-title="multiprocessing.cpu_count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cpu_count()</code></dt>
   <dd><p>Return the number of CPUs in the system.</p>
 <p>This number is not equivalent to the number of CPUs the current process can
 use.  The number of usable CPUs can be obtained with
@@ -1438,13 +1440,13 @@ merely a wrapper around the <a class="reference internal" href="os.html#py:modul
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.current_process"><code class="sig-name">current_process()</code></dt>
+  <dt id="py:function:multiprocessing.current_process" data-pagefind-title="multiprocessing.current_process" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">current_process()</code></dt>
   <dd><p>Return the <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a> object corresponding to the current process.</p>
 <p>An analogue of <a class="reference internal" href="threading.html#py:function:threading.current_thread"><code class="xref py function docutils literal">threading.current_thread()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.parent_process"><code class="sig-name">parent_process()</code></dt>
+  <dt id="py:function:multiprocessing.parent_process" data-pagefind-title="multiprocessing.parent_process" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parent_process()</code></dt>
   <dd><p>Return the <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a> object corresponding to the parent process of
 the <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.current_process"><code class="xref py function docutils literal">current_process()</code></a>. For the main process, <code>parent_process</code> will
 be <code>None</code>.</p>
@@ -1454,7 +1456,7 @@ be <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.freeze_support"><code class="sig-name">freeze_support()</code></dt>
+  <dt id="py:function:multiprocessing.freeze_support" data-pagefind-title="multiprocessing.freeze_support" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">freeze_support()</code></dt>
   <dd><p>Add support for when a program which uses <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> has been
 frozen to produce an executable.  (Has been tested with <strong>py2exe</strong>,
 <strong>PyInstaller</strong> and <strong>cx_Freeze</strong>.)</p>
@@ -1478,7 +1480,7 @@ has no effect.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.get_all_start_methods"><code class="sig-name">get_all_start_methods()</code></dt>
+  <dt id="py:function:multiprocessing.get_all_start_methods" data-pagefind-title="multiprocessing.get_all_start_methods" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_all_start_methods()</code></dt>
   <dd><p>Returns a list of the supported start methods, the first of which
 is the default.  The possible start methods are <code>'fork'</code>,
 <code>'spawn'</code> and <code>'forkserver'</code>.  Not all platforms support all
@@ -1489,7 +1491,7 @@ methods.  See <a href="multiprocessing.html#multiprocessing-start-methods">Conte
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.get_context"><code class="sig-name">get_context(method=None)</code></dt>
+  <dt id="py:function:multiprocessing.get_context" data-pagefind-title="multiprocessing.get_context" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_context(method=None)</code></dt>
   <dd><p>Return a context object which has the same attributes as the
 <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> module.</p>
 <p>If <em>method</em> is <code>None</code> then the default context is returned. Note that if
@@ -1504,7 +1506,7 @@ start method is not available.  See <a href="multiprocessing.html#multiprocessin
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.get_start_method"><code class="sig-name">get_start_method(allow_none=False)</code></dt>
+  <dt id="py:function:multiprocessing.get_start_method" data-pagefind-title="multiprocessing.get_start_method" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_start_method(allow_none=False)</code></dt>
   <dd><p>Return the name of start method used for starting processes.</p>
 <p>If the global start method has not been set and <em>allow_none</em> is
 <code>False</code>, then the start method is set to the default and the name
@@ -1524,7 +1526,7 @@ subprocess. See 33725.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.set_executable"><code class="sig-name">set_executable(executable)</code></dt>
+  <dt id="py:function:multiprocessing.set_executable" data-pagefind-title="multiprocessing.set_executable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_executable(executable)</code></dt>
   <dd><p>Set the path of the Python interpreter to use when starting a child process.
 (By default <a class="reference internal" href="sys.html#py:data:sys.executable"><code class="xref py data docutils literal">sys.executable</code></a> is used).  Embedders will probably need to
 do some thing like</p>
@@ -1542,7 +1544,7 @@ do some thing like</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.set_forkserver_preload"><code class="sig-name">set_forkserver_preload(module_names)</code></dt>
+  <dt id="py:function:multiprocessing.set_forkserver_preload" data-pagefind-title="multiprocessing.set_forkserver_preload" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_forkserver_preload(module_names)</code></dt>
   <dd><p>Set a list of module names for the forkserver main process to attempt to
 import so that their already imported state is inherited by forked
 processes. Any <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> when doing so is silently ignored.
@@ -1558,7 +1560,7 @@ See <a href="multiprocessing.html#multiprocessing-start-methods">Contexts and st
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.set_start_method"><code class="sig-name">set_start_method(method, force=False)</code></dt>
+  <dt id="py:function:multiprocessing.set_start_method" data-pagefind-title="multiprocessing.set_start_method" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_start_method(method, force=False)</code></dt>
   <dd><p>Set the method which should be used to start child processes.
 The <em>method</em> argument can be <code>'fork'</code>, <code>'spawn'</code> or <code>'forkserver'</code>.
 Raises <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if the start method has already been set and <em>force</em>
@@ -1588,9 +1590,9 @@ strings.  They can be thought of as message oriented connected sockets.</p>
 <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.Pipe"><code class="xref py function docutils literal">Pipe</code></a> – see also
 <a href="multiprocessing.html#multiprocessing-listeners-clients">Listeners and Clients</a>.</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.connection.Connection"><em class="property">class</em> <code class="sig-name">Connection</code></dt>
+  <dt id="py:class:multiprocessing.connection.Connection" data-pagefind-title="multiprocessing.connection.Connection" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Connection</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Connection.send"><code class="sig-name">send(obj)</code></dt>
+  <dt id="py:method:multiprocessing.connection.Connection.send" data-pagefind-title="multiprocessing.connection.Connection.send" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">send(obj)</code></dt>
   <dd><p>Send an object to the other end of the connection which should be read
 using <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.connection.Connection.recv"><code class="xref py method docutils literal">recv()</code></a>.</p>
 <p>The object must be picklable.  Very large pickles (approximately 32 MiB+,
@@ -1598,7 +1600,7 @@ though it depends on the OS) may raise a <a class="reference internal" href="exc
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Connection.recv"><code class="sig-name">recv()</code></dt>
+  <dt id="py:method:multiprocessing.connection.Connection.recv" data-pagefind-title="multiprocessing.connection.Connection.recv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">recv()</code></dt>
   <dd><p>Return an object sent from the other end of the connection using
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.connection.Connection.send"><code class="xref py method docutils literal">send()</code></a>.  Blocks until there is something to receive.  Raises
 <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a> if there is nothing left to receive
@@ -1606,18 +1608,18 @@ and the other end was closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Connection.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:multiprocessing.connection.Connection.fileno" data-pagefind-title="multiprocessing.connection.Connection.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileno()</code></dt>
   <dd><p>Return the file descriptor or handle used by the connection.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Connection.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:multiprocessing.connection.Connection.close" data-pagefind-title="multiprocessing.connection.Connection.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the connection.</p>
 <p>This is called automatically when the connection is garbage collected.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Connection.poll"><code class="sig-name">poll([timeout])</code></dt>
+  <dt id="py:method:multiprocessing.connection.Connection.poll" data-pagefind-title="multiprocessing.connection.Connection.poll" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">poll([timeout])</code></dt>
   <dd><p>Return whether there is any data available to be read.</p>
 <p>If <em>timeout</em> is not specified then it will return immediately.  If
 <em>timeout</em> is a number then this specifies the maximum time in seconds to
@@ -1627,7 +1629,7 @@ using <a class="reference internal" href="multiprocessing.html#py:function:multi
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Connection.send_bytes"><code class="sig-name">send_bytes(buffer[, offset[, size]])</code></dt>
+  <dt id="py:method:multiprocessing.connection.Connection.send_bytes" data-pagefind-title="multiprocessing.connection.Connection.send_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">send_bytes(buffer[, offset[, size]])</code></dt>
   <dd><p>Send byte data from a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> as a complete message.</p>
 <p>If <em>offset</em> is given then data is read from that position in <em>buffer</em>.  If
 <em>size</em> is given then that many bytes will be read from buffer.  Very large
@@ -1636,7 +1638,7 @@ buffers (approximately 32 MiB+, though it depends on the OS) may raise a
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Connection.recv_bytes"><code class="sig-name">recv_bytes([maxlength])</code></dt>
+  <dt id="py:method:multiprocessing.connection.Connection.recv_bytes" data-pagefind-title="multiprocessing.connection.Connection.recv_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">recv_bytes([maxlength])</code></dt>
   <dd><p>Return a complete message of byte data sent from the other end of the
 connection as a string.  Blocks until there is something to receive.
 Raises <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a> if there is nothing left
@@ -1652,7 +1654,7 @@ alias of <a class="reference internal" href="exceptions.html#py:exception:OSErro
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Connection.recv_bytes_into"><code class="sig-name">recv_bytes_into(buffer[, offset])</code></dt>
+  <dt id="py:method:multiprocessing.connection.Connection.recv_bytes_into" data-pagefind-title="multiprocessing.connection.Connection.recv_bytes_into" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">recv_bytes_into(buffer[, offset])</code></dt>
   <dd><p>Read into <em>buffer</em> a complete message of byte data sent from the other end
 of the connection and return the number of bytes in the message.  Blocks
 until there is something to receive.  Raises
@@ -1719,7 +1721,7 @@ program as they are in a multithreaded program.  See the documentation for
 <p>Note that one can also create synchronization primitives by using a manager
 object – see <a href="multiprocessing.html#multiprocessing-managers">Managers</a>.</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.Barrier"><em class="property">class</em> <code class="sig-name">Barrier(parties[, action[, timeout]])</code></dt>
+  <dt id="py:class:multiprocessing.Barrier" data-pagefind-title="multiprocessing.Barrier" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Barrier(parties[, action[, timeout]])</code></dt>
   <dd><p>A barrier object: a clone of <a class="reference internal" href="threading.html#py:class:threading.Barrier"><code class="xref py class docutils literal">threading.Barrier</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -1727,13 +1729,13 @@ object – see <a href="multiprocessing.html#multiprocessing-managers">Managers<
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.BoundedSemaphore"><em class="property">class</em> <code class="sig-name">BoundedSemaphore([value])</code></dt>
+  <dt id="py:class:multiprocessing.BoundedSemaphore" data-pagefind-title="multiprocessing.BoundedSemaphore" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BoundedSemaphore([value])</code></dt>
   <dd><p>A bounded semaphore object: a close analog of
 <a class="reference internal" href="threading.html#py:class:threading.BoundedSemaphore"><code class="xref py class docutils literal">threading.BoundedSemaphore</code></a>.</p>
 <p>A solitary difference from its close analog exists: its <code>acquire</code> method’s
 first argument is named <em>block</em>, as is consistent with <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.BoundedSemaphore.locked"><code class="sig-name">locked()</code></dt>
+  <dt id="py:method:multiprocessing.BoundedSemaphore.locked" data-pagefind-title="multiprocessing.BoundedSemaphore.locked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locked()</code></dt>
   <dd><p>Return a boolean indicating whether this object is locked right now.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1748,7 +1750,7 @@ first argument is named <em>block</em>, as is consistent with <a class="referenc
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.Condition"><em class="property">class</em> <code class="sig-name">Condition([lock])</code></dt>
+  <dt id="py:class:multiprocessing.Condition" data-pagefind-title="multiprocessing.Condition" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Condition([lock])</code></dt>
   <dd><p>A condition variable: an alias for <a class="reference internal" href="threading.html#py:class:threading.Condition"><code class="xref py class docutils literal">threading.Condition</code></a>.</p>
 <p>If <em>lock</em> is specified then it should be a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Lock"><code class="xref py class docutils literal">Lock</code></a> or <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.RLock"><code class="xref py class docutils literal">RLock</code></a>
 object from <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a>.</p>
@@ -1759,12 +1761,12 @@ object from <a class="reference internal" href="multiprocessing.html#py:module:m
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.Event"><em class="property">class</em> <code class="sig-name">Event()</code></dt>
+  <dt id="py:class:multiprocessing.Event" data-pagefind-title="multiprocessing.Event" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Event()</code></dt>
   <dd><p>A clone of <a class="reference internal" href="threading.html#py:class:threading.Event"><code class="xref py class docutils literal">threading.Event</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.Lock"><em class="property">class</em> <code class="sig-name">Lock()</code></dt>
+  <dt id="py:class:multiprocessing.Lock" data-pagefind-title="multiprocessing.Lock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Lock()</code></dt>
   <dd><p>A non-recursive lock object: a close analog of <a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a>.
 Once a process or thread has acquired a lock, subsequent attempts to
 acquire it from any process or thread will block until it is released;
@@ -1778,7 +1780,7 @@ default context.</p>
 <p><a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Lock"><code class="xref py class docutils literal">Lock</code></a> supports the <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> protocol and thus may be
 used in :keyword:`with` statements.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Lock.acquire"><code class="sig-name">acquire(block=True, timeout=None)</code></dt>
+  <dt id="py:method:multiprocessing.Lock.acquire" data-pagefind-title="multiprocessing.Lock.acquire" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">acquire(block=True, timeout=None)</code></dt>
   <dd><p>Acquire a lock, blocking or non-blocking.</p>
 <p>With the <em>block</em> argument set to <code>True</code> (the default), the method call
 will block until the lock is in an unlocked state, then set it to locked
@@ -1801,7 +1803,7 @@ the timeout period has elapsed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Lock.release"><code class="sig-name">release()</code></dt>
+  <dt id="py:method:multiprocessing.Lock.release" data-pagefind-title="multiprocessing.Lock.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">release()</code></dt>
   <dd><p>Release a lock.  This can be called from any process or thread, not only
 the process or thread which originally acquired the lock.</p>
 <p>Behavior is the same as in <a class="reference internal" href="threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">threading.Lock.release()</code></a> except that
@@ -1809,7 +1811,7 @@ when invoked on an unlocked lock, a <a class="reference internal" href="exceptio
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Lock.locked"><code class="sig-name">locked()</code></dt>
+  <dt id="py:method:multiprocessing.Lock.locked" data-pagefind-title="multiprocessing.Lock.locked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locked()</code></dt>
   <dd><p>Return a boolean indicating whether this object is locked right now.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1819,7 +1821,7 @@ when invoked on an unlocked lock, a <a class="reference internal" href="exceptio
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.RLock"><em class="property">class</em> <code class="sig-name">RLock()</code></dt>
+  <dt id="py:class:multiprocessing.RLock" data-pagefind-title="multiprocessing.RLock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">RLock()</code></dt>
   <dd><p>A recursive lock object: a close analog of <a class="reference internal" href="threading.html#py:class:threading.RLock"><code class="xref py class docutils literal">threading.RLock</code></a>.  A
 recursive lock must be released by the process or thread that acquired it.
 Once a process or thread has acquired a recursive lock, the same process
@@ -1831,7 +1833,7 @@ default context.</p>
 <p><a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.RLock"><code class="xref py class docutils literal">RLock</code></a> supports the <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> protocol and thus may be
 used in :keyword:`with` statements.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.RLock.acquire"><code class="sig-name">acquire(block=True, timeout=None)</code></dt>
+  <dt id="py:method:multiprocessing.RLock.acquire" data-pagefind-title="multiprocessing.RLock.acquire" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">acquire(block=True, timeout=None)</code></dt>
   <dd><p>Acquire a lock, blocking or non-blocking.</p>
 <p>When invoked with the <em>block</em> argument set to <code>True</code>, block until the
 lock is in an unlocked state (not owned by any process or thread) unless
@@ -1855,7 +1857,7 @@ differ from the implemented behaviors in <a class="reference internal" href="thr
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.RLock.release"><code class="sig-name">release()</code></dt>
+  <dt id="py:method:multiprocessing.RLock.release" data-pagefind-title="multiprocessing.RLock.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">release()</code></dt>
   <dd><p>Release a lock, decrementing the recursion level.  If after the
 decrement the recursion level is zero, reset the lock to unlocked (not
 owned by any process or thread) and if any other processes or threads
@@ -1871,7 +1873,7 @@ differs from the implemented behavior in <a class="reference internal" href="thr
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.RLock.locked"><code class="sig-name">locked()</code></dt>
+  <dt id="py:method:multiprocessing.RLock.locked" data-pagefind-title="multiprocessing.RLock.locked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locked()</code></dt>
   <dd><p>Return a boolean indicating whether this object is locked right now.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1881,19 +1883,19 @@ differs from the implemented behavior in <a class="reference internal" href="thr
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.Semaphore"><em class="property">class</em> <code class="sig-name">Semaphore([value])</code></dt>
+  <dt id="py:class:multiprocessing.Semaphore" data-pagefind-title="multiprocessing.Semaphore" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Semaphore([value])</code></dt>
   <dd><p>A semaphore object: a close analog of <a class="reference internal" href="threading.html#py:class:threading.Semaphore"><code class="xref py class docutils literal">threading.Semaphore</code></a>.</p>
 <p>A solitary difference from its close analog exists: its <code>acquire</code> method’s
 first argument is named <em>block</em>, as is consistent with <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Semaphore.get_value"><code class="sig-name">get_value()</code></dt>
+  <dt id="py:method:multiprocessing.Semaphore.get_value" data-pagefind-title="multiprocessing.Semaphore.get_value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_value()</code></dt>
   <dd><p>Return the current value of semaphore.</p>
 <p>Note that this may raise <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> on platforms like
 macOS where <code>sem_getvalue()</code> is not implemented.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.Semaphore.locked"><code class="sig-name">locked()</code></dt>
+  <dt id="py:method:multiprocessing.Semaphore.locked" data-pagefind-title="multiprocessing.Semaphore.locked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locked()</code></dt>
   <dd><p>Return a boolean indicating whether this object is locked right now.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1919,7 +1921,7 @@ import it will result in an <a class="reference internal" href="exceptions.html#
 <p>It is possible to create shared objects using shared memory which can be
 inherited by child processes.</p>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.Value"><code class="sig-name">Value(typecode_or_type, *args, lock=True)</code></dt>
+  <dt id="py:function:multiprocessing.Value" data-pagefind-title="multiprocessing.Value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Value(typecode_or_type, *args, lock=True)</code></dt>
   <dd><p>Return a <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> object allocated from shared memory.  By default the
 return value is actually a synchronized wrapper for the object.  The object
 itself can be accessed via the <em>value</em> attribute of a <a href="#" class="broken-link"><code class="xref py class docutils literal">Value</code></a>.</p>
@@ -1946,7 +1948,7 @@ you can instead do</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.Array"><code class="sig-name">Array(typecode_or_type, size_or_initializer, *, lock=True)</code></dt>
+  <dt id="py:function:multiprocessing.Array" data-pagefind-title="multiprocessing.Array" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Array(typecode_or_type, size_or_initializer, *, lock=True)</code></dt>
   <dd><p>Return a ctypes array allocated from shared memory.  By default the return
 value is actually a synchronized wrapper for the array.</p>
 <p><em>typecode_or_type</em> determines the type of the elements of the returned array:
@@ -1968,7 +1970,7 @@ attributes which allow one to use it to store and retrieve strings.</p>
 </dl>
 <h4 id="the-multiprocessing-sharedctypes-module">The <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing.sharedctypes" title="multiprocessing.sharedctypes: Allocate ctypes objects from shared memory."><code class="xref py module docutils literal">multiprocessing.sharedctypes</code></a> module</h4>
 <dl class="py module">
-  <dt id="py:module:multiprocessing.sharedctypes"><code class="sig-name">multiprocessing.sharedctypes</code></dt>
+  <dt id="py:module:multiprocessing.sharedctypes" data-pagefind-title="multiprocessing.sharedctypes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiprocessing.sharedctypes</code></dt>
   <dd></dd>
 </dl>
 <p>The <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing.sharedctypes" title="multiprocessing.sharedctypes: Allocate ctypes objects from shared memory."><code class="xref py module docutils literal">multiprocessing.sharedctypes</code></a> module provides functions for allocating
@@ -1983,7 +1985,7 @@ process and trying to dereference the pointer from the second process may
 cause a crash.</p>
 </div>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.sharedctypes.RawArray"><code class="sig-name">RawArray(typecode_or_type, size_or_initializer)</code></dt>
+  <dt id="py:function:multiprocessing.sharedctypes.RawArray" data-pagefind-title="multiprocessing.sharedctypes.RawArray" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">RawArray(typecode_or_type, size_or_initializer)</code></dt>
   <dd><p>Return a ctypes array allocated from shared memory.</p>
 <p><em>typecode_or_type</em> determines the type of the elements of the returned array:
 it is either a ctypes type or a one character typecode of the kind used by
@@ -1997,7 +1999,7 @@ using a lock.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.sharedctypes.RawValue"><code class="sig-name">RawValue(typecode_or_type, *args)</code></dt>
+  <dt id="py:function:multiprocessing.sharedctypes.RawValue" data-pagefind-title="multiprocessing.sharedctypes.RawValue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">RawValue(typecode_or_type, *args)</code></dt>
   <dd><p>Return a ctypes object allocated from shared memory.</p>
 <p><em>typecode_or_type</em> determines the type of the returned object: it is either a
 ctypes type or a one character typecode of the kind used by the <a class="reference internal" href="array.html#py:module:array" title="array: Space efficient arrays of uniformly typed numeric values."><code class="xref py module docutils literal">array</code></a>
@@ -2011,7 +2013,7 @@ documentation for <a class="reference internal" href="ctypes.html#py:module:ctyp
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.sharedctypes.Array"><code class="sig-name">Array(typecode_or_type, size_or_initializer, *, lock=True)</code></dt>
+  <dt id="py:function:multiprocessing.sharedctypes.Array" data-pagefind-title="multiprocessing.sharedctypes.Array" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Array(typecode_or_type, size_or_initializer, *, lock=True)</code></dt>
   <dd><p>The same as <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.sharedctypes.RawArray"><code class="xref py function docutils literal">RawArray()</code></a> except that depending on the value of <em>lock</em> a
 process-safe synchronization wrapper may be returned instead of a raw ctypes
 array.</p>
@@ -2026,7 +2028,7 @@ automatically protected by a lock, so it will not necessarily be
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.sharedctypes.Value"><code class="sig-name">Value(typecode_or_type, *args, lock=True)</code></dt>
+  <dt id="py:function:multiprocessing.sharedctypes.Value" data-pagefind-title="multiprocessing.sharedctypes.Value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Value(typecode_or_type, *args, lock=True)</code></dt>
   <dd><p>The same as <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.sharedctypes.RawValue"><code class="xref py function docutils literal">RawValue()</code></a> except that depending on the value of <em>lock</em> a
 process-safe synchronization wrapper may be returned instead of a raw ctypes
 object.</p>
@@ -2040,13 +2042,13 @@ automatically protected by a lock, so it will not necessarily be
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.sharedctypes.copy"><code class="sig-name">copy(obj)</code></dt>
+  <dt id="py:function:multiprocessing.sharedctypes.copy" data-pagefind-title="multiprocessing.sharedctypes.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy(obj)</code></dt>
   <dd><p>Return a ctypes object allocated from shared memory which is a copy of the
 ctypes object <em>obj</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.sharedctypes.synchronized"><code class="sig-name">synchronized(obj[, lock])</code></dt>
+  <dt id="py:function:multiprocessing.sharedctypes.synchronized" data-pagefind-title="multiprocessing.sharedctypes.synchronized" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">synchronized(obj[, lock])</code></dt>
   <dd><p>Return a process-safe wrapper object for a ctypes object which uses <em>lock</em> to
 synchronize access.  If <em>lock</em> is <code>None</code> (the default) then a
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.RLock"><code class="xref py class docutils literal">multiprocessing.RLock</code></a> object is created automatically.</p>
@@ -2157,7 +2159,7 @@ different machines. A manager object controls a server process which manages
 <em>shared objects</em>.  Other processes can access the shared objects by using
 proxies.</p>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.Manager"><code class="sig-name">multiprocessing.Manager()</code></dt>
+  <dt id="py:function:multiprocessing.Manager" data-pagefind-title="multiprocessing.Manager" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiprocessing.Manager()</code></dt>
   <dd><p>Returns a started <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.SyncManager"><code class="xref py class docutils literal">SyncManager</code></a> object which
 can be used for sharing objects between processes.  The returned manager
 object corresponds to a spawned child process and has methods which will
@@ -2165,14 +2167,14 @@ create shared objects and return corresponding proxies.</p>
 </dd>
 </dl>
 <dl class="py module">
-  <dt id="py:module:multiprocessing.managers"><code class="sig-name">multiprocessing.managers</code></dt>
+  <dt id="py:module:multiprocessing.managers" data-pagefind-title="multiprocessing.managers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiprocessing.managers</code></dt>
   <dd></dd>
 </dl>
 <p>Manager processes will be shutdown as soon as they are garbage collected or
 their parent process exits.  The manager classes are defined in the
 <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing.managers" title="multiprocessing.managers: Share data between process with shared objects."><code class="xref py module docutils literal">multiprocessing.managers</code></a> module:</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.managers.BaseManager"><em class="property">class</em> <code class="sig-name">BaseManager(address=None, authkey=None, serializer='pickle', ctx=None, *, shutdown_timeout=1.0)</code></dt>
+  <dt id="py:class:multiprocessing.managers.BaseManager" data-pagefind-title="multiprocessing.managers.BaseManager" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BaseManager(address=None, authkey=None, serializer='pickle', ctx=None, *, shutdown_timeout=1.0)</code></dt>
   <dd><p>Create a BaseManager object.</p>
 <p>Once created one should call <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.start"><code class="xref py method docutils literal">start()</code></a> or <code>get_server().serve_forever()</code> to ensure
 that the manager object refers to a started manager process.</p>
@@ -2195,13 +2197,13 @@ also times out, the process is killed.</p>
 <p>Added the <em>shutdown_timeout</em> parameter.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseManager.start"><code class="sig-name">start([initializer[, initargs]])</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseManager.start" data-pagefind-title="multiprocessing.managers.BaseManager.start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start([initializer[, initargs]])</code></dt>
   <dd><p>Start a subprocess to start the manager.  If <em>initializer</em> is not <code>None</code>
 then the subprocess will call <code>initializer(*initargs)</code> when it starts.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseManager.get_server"><code class="sig-name">get_server()</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseManager.get_server" data-pagefind-title="multiprocessing.managers.BaseManager.get_server" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_server()</code></dt>
   <dd><p>Returns a <a href="#" class="broken-link"><code class="xref py class docutils literal">Server</code></a> object which represents the actual server under
 the control of the Manager. The <a href="#" class="broken-link"><code class="xref py class docutils literal">Server</code></a> object supports the
 <a href="#" class="broken-link"><code class="xref py method docutils literal">serve_forever()</code></a> method:</p>
@@ -2214,7 +2216,7 @@ the control of the Manager. The <a href="#" class="broken-link"><code class="xre
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseManager.connect"><code class="sig-name">connect()</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseManager.connect" data-pagefind-title="multiprocessing.managers.BaseManager.connect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">connect()</code></dt>
   <dd><p>Connect a local manager object to a remote manager process:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">multiprocessing</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">managers</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">BaseManager</span></span></span>
@@ -2223,14 +2225,14 @@ the control of the Manager. The <a href="#" class="broken-link"><code class="xre
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseManager.shutdown"><code class="sig-name">shutdown()</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseManager.shutdown" data-pagefind-title="multiprocessing.managers.BaseManager.shutdown" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shutdown()</code></dt>
   <dd><p>Stop the process used by the manager.  This is only available if
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.start"><code class="xref py method docutils literal">start()</code></a> has been used to start the server process.</p>
 <p>This can be called multiple times.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseManager.register"><code class="sig-name">register(typeid[, callable[, proxytype[, exposed[, method_to_typeid[, create_method]]]]])</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseManager.register" data-pagefind-title="multiprocessing.managers.BaseManager.register" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register(typeid[, callable[, proxytype[, exposed[, method_to_typeid[, create_method]]]]])</code></dt>
   <dd><p>A classmethod which can be used for registering a type or callable with
 the manager class.</p>
 <p><em>typeid</em> is a “type identifier” which is used to identify a particular
@@ -2264,7 +2266,7 @@ shared object and return a proxy for it.  By default it is <code>True</code>.</p
 </dl>
 <p><a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">BaseManager</code></a> instances also have one read-only property:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.managers.BaseManager.address"><code class="sig-name">address</code></dt>
+  <dt id="py:attribute:multiprocessing.managers.BaseManager.address" data-pagefind-title="multiprocessing.managers.BaseManager.address" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">address</code></dt>
   <dd><p>The address used by the manager.</p>
 </dd>
 </dl>
@@ -2280,7 +2282,7 @@ manager’s server process if it was not already started.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.managers.SyncManager"><em class="property">class</em> <code class="sig-name">SyncManager</code></dt>
+  <dt id="py:class:multiprocessing.managers.SyncManager" data-pagefind-title="multiprocessing.managers.SyncManager" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SyncManager</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">BaseManager</code></a> which can be used for the synchronization
 of processes.  Objects of this type are returned by
 <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.Manager"><code class="xref py function docutils literal">multiprocessing.Manager()</code></a>.</p>
@@ -2288,7 +2290,7 @@ of processes.  Objects of this type are returned by
 number of commonly used data types to be synchronized across processes.
 This notably includes shared lists and dictionaries.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Barrier"><code class="sig-name">Barrier(parties[, action[, timeout]])</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Barrier" data-pagefind-title="multiprocessing.managers.SyncManager.Barrier" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Barrier(parties[, action[, timeout]])</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="threading.html#py:class:threading.Barrier"><code class="xref py class docutils literal">threading.Barrier</code></a> object and return a
 proxy for it.</p>
 <div class="versionadded">
@@ -2297,13 +2299,13 @@ proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.BoundedSemaphore"><code class="sig-name">BoundedSemaphore([value])</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.BoundedSemaphore" data-pagefind-title="multiprocessing.managers.SyncManager.BoundedSemaphore" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BoundedSemaphore([value])</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="threading.html#py:class:threading.BoundedSemaphore"><code class="xref py class docutils literal">threading.BoundedSemaphore</code></a> object and return a
 proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Condition"><code class="sig-name">Condition([lock])</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Condition" data-pagefind-title="multiprocessing.managers.SyncManager.Condition" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Condition([lock])</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="threading.html#py:class:threading.Condition"><code class="xref py class docutils literal">threading.Condition</code></a> object and return a proxy for
 it.</p>
 <p>If <em>lock</em> is supplied then it should be a proxy for a
@@ -2315,62 +2317,62 @@ it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Event"><code class="sig-name">Event()</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Event" data-pagefind-title="multiprocessing.managers.SyncManager.Event" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Event()</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="threading.html#py:class:threading.Event"><code class="xref py class docutils literal">threading.Event</code></a> object and return a proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Lock"><code class="sig-name">Lock()</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Lock" data-pagefind-title="multiprocessing.managers.SyncManager.Lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Lock()</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a> object and return a proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Namespace"><code class="sig-name">Namespace()</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Namespace" data-pagefind-title="multiprocessing.managers.SyncManager.Namespace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Namespace()</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.Namespace"><code class="xref py class docutils literal">Namespace</code></a> object and return a proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Queue"><code class="sig-name">Queue([maxsize])</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Queue" data-pagefind-title="multiprocessing.managers.SyncManager.Queue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Queue([maxsize])</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> object and return a proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.RLock"><code class="sig-name">RLock()</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.RLock" data-pagefind-title="multiprocessing.managers.SyncManager.RLock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">RLock()</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="threading.html#py:class:threading.RLock"><code class="xref py class docutils literal">threading.RLock</code></a> object and return a proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Semaphore"><code class="sig-name">Semaphore([value])</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Semaphore" data-pagefind-title="multiprocessing.managers.SyncManager.Semaphore" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Semaphore([value])</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="threading.html#py:class:threading.Semaphore"><code class="xref py class docutils literal">threading.Semaphore</code></a> object and return a proxy for
 it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Array"><code class="sig-name">Array(typecode, sequence)</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Array" data-pagefind-title="multiprocessing.managers.SyncManager.Array" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Array(typecode, sequence)</code></dt>
   <dd><p>Create an array and return a proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.Value"><code class="sig-name">Value(typecode, value)</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.Value" data-pagefind-title="multiprocessing.managers.SyncManager.Value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Value(typecode, value)</code></dt>
   <dd><p>Create an object with a writable <code>value</code> attribute and return a proxy
 for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.dict"><code class="sig-name">dict()</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.dict" data-pagefind-title="multiprocessing.managers.SyncManager.dict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dict()</code></dt>
   <dt><code class="sig-name">dict(mapping)</code></dt>
   <dt><code class="sig-name">dict(sequence)</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> object and return a proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.list"><code class="sig-name">list()</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.list" data-pagefind-title="multiprocessing.managers.SyncManager.list" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">list()</code></dt>
   <dt><code class="sig-name">list(sequence)</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> object and return a proxy for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.SyncManager.set"><code class="sig-name">set()</code></dt>
+  <dt id="py:method:multiprocessing.managers.SyncManager.set" data-pagefind-title="multiprocessing.managers.SyncManager.set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set()</code></dt>
   <dt><code class="sig-name">set(sequence)</code></dt>
   <dt><code class="sig-name">set(mapping)</code></dt>
   <dd><p>Create a shared <a class="reference internal" href="stdtypes.html#py:class:set"><code class="xref py class docutils literal">set</code></a> object and return a proxy for it.</p>
@@ -2389,7 +2391,7 @@ which will all be managed and synchronized by the <a class="reference internal" 
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.managers.Namespace"><em class="property">class</em> <code class="sig-name">Namespace</code></dt>
+  <dt id="py:class:multiprocessing.managers.Namespace" data-pagefind-title="multiprocessing.managers.Namespace" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Namespace</code></dt>
   <dd><p>A type that can register with <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.SyncManager"><code class="xref py class docutils literal">SyncManager</code></a>.</p>
 <p>A namespace object has no public methods, but does have writable attributes.
 Its representation shows the values of its attributes.</p>
@@ -2563,10 +2565,10 @@ False</pre></div>
 <p>One should just use a copy of the referent instead when making comparisons.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.managers.BaseProxy"><em class="property">class</em> <code class="sig-name">BaseProxy</code></dt>
+  <dt id="py:class:multiprocessing.managers.BaseProxy" data-pagefind-title="multiprocessing.managers.BaseProxy" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BaseProxy</code></dt>
   <dd><p>Proxy objects are instances of subclasses of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseProxy"><code class="xref py class docutils literal">BaseProxy</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseProxy._callmethod"><code class="sig-name">_callmethod(methodname[, args[, kwds]])</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseProxy._callmethod" data-pagefind-title="multiprocessing.managers.BaseProxy._callmethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_callmethod(methodname[, args[, kwds]])</code></dt>
   <dd><p>Call and return the result of a method of the proxy’s referent.</p>
 <p>If <code>proxy</code> is a proxy whose referent is <code>obj</code> then the expression</p>
 <div class="highlight hl-code"><pre>
@@ -2598,18 +2600,18 @@ IndexError: list index out of range</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseProxy._getvalue"><code class="sig-name">_getvalue()</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseProxy._getvalue" data-pagefind-title="multiprocessing.managers.BaseProxy._getvalue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_getvalue()</code></dt>
   <dd><p>Return a copy of the referent.</p>
 <p>If the referent is unpicklable then this will raise an exception.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseProxy.__repr__"><code class="sig-name">__repr__</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseProxy.__repr__" data-pagefind-title="multiprocessing.managers.BaseProxy.__repr__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__repr__</code></dt>
   <dd><p>Return a representation of the proxy object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.BaseProxy.__str__"><code class="sig-name">__str__</code></dt>
+  <dt id="py:method:multiprocessing.managers.BaseProxy.__str__" data-pagefind-title="multiprocessing.managers.BaseProxy.__str__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__str__</code></dt>
   <dd><p>Return the representation of the referent.</p>
 </dd>
 </dl>
@@ -2622,13 +2624,13 @@ deregisters itself from the manager which owns its referent.</p>
 any proxies referring to it.</p>
 <h3 id="process-pools">Process Pools</h3>
 <dl class="py module">
-  <dt id="py:module:multiprocessing.pool"><code class="sig-name">multiprocessing.pool</code></dt>
+  <dt id="py:module:multiprocessing.pool" data-pagefind-title="multiprocessing.pool" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiprocessing.pool</code></dt>
   <dd></dd>
 </dl>
 <p>One can create a pool of processes which will carry out tasks submitted to it
 with the <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.Pool"><code class="xref py class docutils literal">Pool</code></a> class.</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.pool.Pool"><em class="property">class</em> <code class="sig-name">Pool([processes[, initializer[, initargs[, maxtasksperchild [, context]]]]])</code></dt>
+  <dt id="py:class:multiprocessing.pool.Pool" data-pagefind-title="multiprocessing.pool.Pool" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Pool([processes[, initializer[, initargs[, maxtasksperchild [, context]]]]])</code></dt>
   <dd><p>A process pool object which controls a pool of worker processes to which jobs
 can be submitted.  It supports asynchronous results with timeouts and
 callbacks and has a parallel map implementation.</p>
@@ -2681,7 +2683,7 @@ process spawned to replace the old one. The <em>maxtasksperchild</em>
 argument to the <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.Pool"><code class="xref py class docutils literal">Pool</code></a> exposes this ability to the end user.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.apply"><code class="sig-name">apply(func[, args[, kwds]])</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.apply" data-pagefind-title="multiprocessing.pool.Pool.apply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">apply(func[, args[, kwds]])</code></dt>
   <dd><p>Call <em>func</em> with arguments <em>args</em> and keyword arguments <em>kwds</em>.  It blocks
 until the result is ready. Given this blocks, <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.apply_async"><code class="xref py method docutils literal">apply_async()</code></a> is
 better suited for performing work in parallel. Additionally, <em>func</em>
@@ -2689,7 +2691,7 @@ is only executed in one of the workers of the pool.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.apply_async"><code class="sig-name">apply_async(func[, args[, kwds[, callback[, error_callback]]]])</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.apply_async" data-pagefind-title="multiprocessing.pool.Pool.apply_async" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">apply_async(func[, args[, kwds[, callback[, error_callback]]]])</code></dt>
   <dd><p>A variant of the <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.apply"><code class="xref py method docutils literal">apply()</code></a> method which returns a
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.AsyncResult"><code class="xref py class docutils literal">AsyncResult</code></a> object.</p>
 <p>If <em>callback</em> is specified then it should be a callable which accepts a
@@ -2704,7 +2706,7 @@ handles the results will get blocked.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.map"><code class="sig-name">map(func, iterable[, chunksize])</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.map" data-pagefind-title="multiprocessing.pool.Pool.map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">map(func, iterable[, chunksize])</code></dt>
   <dd><p>A parallel equivalent of the <a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map()</code></a> built-in function (it supports only
 one <em>iterable</em> argument though, for multiple iterables see <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.starmap"><code class="xref py method docutils literal">starmap()</code></a>).
 It blocks until the result is ready.</p>
@@ -2717,7 +2719,7 @@ option for better efficiency.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.map_async"><code class="sig-name">map_async(func, iterable[, chunksize[, callback[, error_callback]]])</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.map_async" data-pagefind-title="multiprocessing.pool.Pool.map_async" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">map_async(func, iterable[, chunksize[, callback[, error_callback]]])</code></dt>
   <dd><p>A variant of the <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.map"><code class="xref py method docutils literal">map()</code></a> method which returns a
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.AsyncResult"><code class="xref py class docutils literal">AsyncResult</code></a> object.</p>
 <p>If <em>callback</em> is specified then it should be a callable which accepts a
@@ -2732,7 +2734,7 @@ handles the results will get blocked.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.imap"><code class="sig-name">imap(func, iterable[, chunksize])</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.imap" data-pagefind-title="multiprocessing.pool.Pool.imap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">imap(func, iterable[, chunksize])</code></dt>
   <dd><p>A lazier version of <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.map"><code class="xref py method docutils literal">map()</code></a>.</p>
 <p>The <em>chunksize</em> argument is the same as the one used by the <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.map"><code class="xref py method docutils literal">map()</code></a>
 method.  For very long iterables using a large value for <em>chunksize</em> can
@@ -2745,14 +2747,14 @@ result cannot be returned within <em>timeout</em> seconds.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.imap_unordered"><code class="sig-name">imap_unordered(func, iterable[, chunksize])</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.imap_unordered" data-pagefind-title="multiprocessing.pool.Pool.imap_unordered" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">imap_unordered(func, iterable[, chunksize])</code></dt>
   <dd><p>The same as <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.imap"><code class="xref py method docutils literal">imap()</code></a> except that the ordering of the results from the
 returned iterator should be considered arbitrary.  (Only when there is
 only one worker process is the order guaranteed to be “correct”.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.starmap"><code class="sig-name">starmap(func, iterable[, chunksize])</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.starmap" data-pagefind-title="multiprocessing.pool.Pool.starmap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">starmap(func, iterable[, chunksize])</code></dt>
   <dd><p>Like <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.map"><code class="xref py method docutils literal">map()</code></a> except that the
 elements of the <em>iterable</em> are expected to be iterables that are
 unpacked as arguments.</p>
@@ -2764,7 +2766,7 @@ func(3,4)]</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.starmap_async"><code class="sig-name">starmap_async(func, iterable[, chunksize[, callback[, error_callback]]])</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.starmap_async" data-pagefind-title="multiprocessing.pool.Pool.starmap_async" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">starmap_async(func, iterable[, chunksize[, callback[, error_callback]]])</code></dt>
   <dd><p>A combination of <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.starmap"><code class="xref py method docutils literal">starmap()</code></a> and <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.map_async"><code class="xref py method docutils literal">map_async()</code></a> that iterates over
 <em>iterable</em> of iterables and calls <em>func</em> with the iterables unpacked.
 Returns a result object.</p>
@@ -2774,20 +2776,20 @@ Returns a result object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.close" data-pagefind-title="multiprocessing.pool.Pool.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Prevents any more tasks from being submitted to the pool.  Once all the
 tasks have been completed the worker processes will exit.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.terminate"><code class="sig-name">terminate()</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.terminate" data-pagefind-title="multiprocessing.pool.Pool.terminate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">terminate()</code></dt>
   <dd><p>Stops the worker processes immediately without completing outstanding
 work.  When the pool object is garbage collected <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.terminate"><code class="xref py method docutils literal">terminate()</code></a> will be
 called immediately.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.Pool.join"><code class="sig-name">join()</code></dt>
+  <dt id="py:method:multiprocessing.pool.Pool.join" data-pagefind-title="multiprocessing.pool.Pool.join" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">join()</code></dt>
   <dd><p>Wait for the worker processes to exit.  One must call <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.close"><code class="xref py method docutils literal">close()</code></a> or
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.terminate"><code class="xref py method docutils literal">terminate()</code></a> before using <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.join"><code class="xref py method docutils literal">join()</code></a>.</p>
 </dd>
@@ -2801,11 +2803,11 @@ pool object, and <a class="reference internal" href="stdtypes.html#py:method:con
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.pool.AsyncResult"><em class="property">class</em> <code class="sig-name">AsyncResult</code></dt>
+  <dt id="py:class:multiprocessing.pool.AsyncResult" data-pagefind-title="multiprocessing.pool.AsyncResult" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">AsyncResult</code></dt>
   <dd><p>The class of the result returned by <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.apply_async"><code class="xref py method docutils literal">Pool.apply_async()</code></a> and
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.pool.Pool.map_async"><code class="xref py method docutils literal">Pool.map_async()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.AsyncResult.get"><code class="sig-name">get([timeout])</code></dt>
+  <dt id="py:method:multiprocessing.pool.AsyncResult.get" data-pagefind-title="multiprocessing.pool.AsyncResult.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get([timeout])</code></dt>
   <dd><p>Return the result when it arrives.  If <em>timeout</em> is not <code>None</code> and the
 result does not arrive within <em>timeout</em> seconds then
 <a class="reference internal" href="multiprocessing.html#py:exception:multiprocessing.TimeoutError"><code class="xref py exception docutils literal">multiprocessing.TimeoutError</code></a> is raised.  If the remote call raised
@@ -2813,17 +2815,17 @@ an exception then that exception will be reraised by <a class="reference interna
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.AsyncResult.wait"><code class="sig-name">wait([timeout])</code></dt>
+  <dt id="py:method:multiprocessing.pool.AsyncResult.wait" data-pagefind-title="multiprocessing.pool.AsyncResult.wait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait([timeout])</code></dt>
   <dd><p>Wait until the result is available or until <em>timeout</em> seconds pass.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.AsyncResult.ready"><code class="sig-name">ready()</code></dt>
+  <dt id="py:method:multiprocessing.pool.AsyncResult.ready" data-pagefind-title="multiprocessing.pool.AsyncResult.ready" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ready()</code></dt>
   <dd><p>Return whether the call has completed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.pool.AsyncResult.successful"><code class="sig-name">successful()</code></dt>
+  <dt id="py:method:multiprocessing.pool.AsyncResult.successful" data-pagefind-title="multiprocessing.pool.AsyncResult.successful" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">successful()</code></dt>
   <dd><p>Return whether the call completed without raising an exception.  Will
 raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if the result is not ready.</p>
 <div class="versionchanged">
@@ -2860,7 +2862,7 @@ raise <a class="reference internal" href="exceptions.html#py:exception:ValueErro
 <a id="multiprocessing-listeners-clients"></a>
 <h3 id="listeners-and-clients">Listeners and Clients</h3>
 <dl class="py module">
-  <dt id="py:module:multiprocessing.connection"><code class="sig-name">multiprocessing.connection</code></dt>
+  <dt id="py:module:multiprocessing.connection" data-pagefind-title="multiprocessing.connection" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiprocessing.connection</code></dt>
   <dd></dd>
 </dl>
 <p>Usually message passing between processes is done using queues or by using
@@ -2872,7 +2874,7 @@ with sockets or Windows named pipes.  It also has support for <em>digest
 authentication</em> using the <a class="reference internal" href="hmac.html#py:module:hmac" title="hmac: Keyed-Hashing for Message Authentication (HMAC) implementation"><code class="xref py module docutils literal">hmac</code></a> module, and for polling
 multiple connections at the same time.</p>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.connection.deliver_challenge"><code class="sig-name">deliver_challenge(connection, authkey)</code></dt>
+  <dt id="py:function:multiprocessing.connection.deliver_challenge" data-pagefind-title="multiprocessing.connection.deliver_challenge" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">deliver_challenge(connection, authkey)</code></dt>
   <dd><p>Send a randomly generated message to the other end of the connection and wait
 for a reply.</p>
 <p>If the reply matches the digest of the message using <em>authkey</em> as the key
@@ -2881,7 +2883,7 @@ then a welcome message is sent to the other end of the connection.  Otherwise
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.connection.answer_challenge"><code class="sig-name">answer_challenge(connection, authkey)</code></dt>
+  <dt id="py:function:multiprocessing.connection.answer_challenge" data-pagefind-title="multiprocessing.connection.answer_challenge" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">answer_challenge(connection, authkey)</code></dt>
   <dd><p>Receive a message, calculate the digest of the message using <em>authkey</em> as the
 key, and then send the digest back.</p>
 <p>If a welcome message is not received, then
@@ -2889,7 +2891,7 @@ key, and then send the digest back.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.connection.Client"><code class="sig-name">Client(address[, family[, authkey]])</code></dt>
+  <dt id="py:function:multiprocessing.connection.Client" data-pagefind-title="multiprocessing.connection.Client" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Client(address[, family[, authkey]])</code></dt>
   <dd><p>Attempt to set up a connection to the listener which is using address
 <em>address</em>, returning a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.connection.Connection"><code class="xref py class docutils literal">Connection</code></a>.</p>
 <p>The type of the connection is determined by <em>family</em> argument, but this can
@@ -2903,7 +2905,7 @@ See <a href="multiprocessing.html#multiprocessing-auth-keys">Authentication keys
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.connection.Listener"><em class="property">class</em> <code class="sig-name">Listener([address[, family[, backlog[, authkey]]]])</code></dt>
+  <dt id="py:class:multiprocessing.connection.Listener" data-pagefind-title="multiprocessing.connection.Listener" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Listener([address[, family[, backlog[, authkey]]]])</code></dt>
   <dd><p>A wrapper for a bound socket or Windows named pipe which is ‘listening’ for
 connections.</p>
 <p><em>address</em> is the address to be used by the bound socket or named pipe of the
@@ -2933,7 +2935,7 @@ authentication is done if <em>authkey</em> is <code>None</code>.
 <a class="reference internal" href="multiprocessing.html#py:exception:multiprocessing.AuthenticationError"><code class="xref py exception docutils literal">AuthenticationError</code></a> is raised if authentication fails.
 See <a href="multiprocessing.html#multiprocessing-auth-keys">Authentication keys</a>.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Listener.accept"><code class="sig-name">accept()</code></dt>
+  <dt id="py:method:multiprocessing.connection.Listener.accept" data-pagefind-title="multiprocessing.connection.Listener.accept" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">accept()</code></dt>
   <dd><p>Accept a connection on the bound socket or named pipe of the listener
 object and return a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.connection.Connection"><code class="xref py class docutils literal">Connection</code></a> object.
 If authentication is attempted and fails, then
@@ -2941,7 +2943,7 @@ If authentication is attempted and fails, then
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.connection.Listener.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:multiprocessing.connection.Listener.close" data-pagefind-title="multiprocessing.connection.Listener.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the bound socket or named pipe of the listener object.  This is
 called automatically when the listener is garbage collected.  However it
 is advisable to call it explicitly.</p>
@@ -2949,12 +2951,12 @@ is advisable to call it explicitly.</p>
 </dl>
 <p>Listener objects have the following read-only properties:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.connection.Listener.address"><code class="sig-name">address</code></dt>
+  <dt id="py:attribute:multiprocessing.connection.Listener.address" data-pagefind-title="multiprocessing.connection.Listener.address" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">address</code></dt>
   <dd><p>The address which is being used by the Listener object.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.connection.Listener.last_accepted"><code class="sig-name">last_accepted</code></dt>
+  <dt id="py:attribute:multiprocessing.connection.Listener.last_accepted" data-pagefind-title="multiprocessing.connection.Listener.last_accepted" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">last_accepted</code></dt>
   <dd><p>The address from which the last accepted connection came.  If this is
 unavailable then it is <code>None</code>.</p>
 </dd>
@@ -2968,7 +2970,7 @@ listener object, and <a class="reference internal" href="stdtypes.html#py:method
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.connection.wait"><code class="sig-name">wait(object_list, timeout=None)</code></dt>
+  <dt id="py:function:multiprocessing.connection.wait" data-pagefind-title="multiprocessing.connection.wait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait(object_list, timeout=None)</code></dt>
   <dd><p>Wait till an object in <em>object_list</em> is ready.  Returns the list of
 those objects in <em>object_list</em> which are ready.  If <em>timeout</em> is a
 float then the call blocks for at most that many seconds.  If
@@ -3113,7 +3115,7 @@ between themselves.</p>
 package does not use process shared locks so it is possible (depending on the
 handler type) for messages from different processes to get mixed up.</p>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.get_logger"><code class="sig-name">get_logger()</code></dt>
+  <dt id="py:function:multiprocessing.get_logger" data-pagefind-title="multiprocessing.get_logger" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_logger()</code></dt>
   <dd><p>Returns the logger used by <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a>.  If necessary, a new one
 will be created.</p>
 <p>When first created the logger has level <a class="reference internal" href="logging.html#py:data:logging.NOTSET"><code class="xref py data docutils literal">logging.NOTSET</code></a> and no
@@ -3125,7 +3127,7 @@ inherited.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:multiprocessing.log_to_stderr"><code class="sig-name">log_to_stderr(level=None)</code></dt>
+  <dt id="py:function:multiprocessing.log_to_stderr" data-pagefind-title="multiprocessing.log_to_stderr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">log_to_stderr(level=None)</code></dt>
   <dd><p>This function performs a call to <a class="reference internal" href="multiprocessing.html#py:function:multiprocessing.get_logger"><code class="xref py function docutils literal">get_logger()</code></a> but in addition to
 returning the logger created by get_logger, it adds a handler which sends
 output to <a class="reference internal" href="sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a> using format
@@ -3150,7 +3152,7 @@ You can modify <code>levelname</code> of the logger by passing a <code>level</co
 <p>For a full table of logging levels, see the <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> module.</p>
 <h3 id="the-multiprocessing-dummy-module">The <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing.dummy" title="multiprocessing.dummy: Dumb wrapper around threading."><code class="xref py module docutils literal">multiprocessing.dummy</code></a> module</h3>
 <dl class="py module">
-  <dt id="py:module:multiprocessing.dummy"><code class="sig-name">multiprocessing.dummy</code></dt>
+  <dt id="py:module:multiprocessing.dummy" data-pagefind-title="multiprocessing.dummy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiprocessing.dummy</code></dt>
   <dd></dd>
 </dl>
 <p><a class="reference internal" href="multiprocessing.html#py:module:multiprocessing.dummy" title="multiprocessing.dummy: Dumb wrapper around threading."><code class="xref py module docutils literal">multiprocessing.dummy</code></a> replicates the API of <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> but is
@@ -3160,7 +3162,7 @@ returns an instance of <a class="reference internal" href="multiprocessing.html#
 <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.Pool"><code class="xref py class docutils literal">Pool</code></a> that supports all the same method calls but uses a pool of
 worker threads rather than worker processes.</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.pool.ThreadPool"><em class="property">class</em> <code class="sig-name">ThreadPool([processes[, initializer[, initargs]]])</code></dt>
+  <dt id="py:class:multiprocessing.pool.ThreadPool" data-pagefind-title="multiprocessing.pool.ThreadPool" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ThreadPool([processes[, initializer[, initargs]]])</code></dt>
   <dd><p>A thread pool object which controls a pool of worker threads to which jobs
 can be submitted.  <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.ThreadPool"><code class="xref py class docutils literal">ThreadPool</code></a> instances are fully interface
 compatible with <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.pool.Pool"><code class="xref py class docutils literal">Pool</code></a> instances, and their resources must also be

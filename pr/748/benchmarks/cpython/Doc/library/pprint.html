@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>pprint — Data pretty printer — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -415,7 +417,7 @@
       
       <h1 id="pprint-data-pretty-printer"><code class="xref py module docutils literal">pprint</code> — Data pretty printer</h1>
 <dl class="py module">
-  <dt id="py:module:pprint"><code class="sig-name">pprint</code></dt>
+  <dt id="py:module:pprint" data-pagefind-title="pprint" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pprint</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -448,7 +450,7 @@ adjustable by the <em>width</em> parameter defaulting to 80 characters.</p>
 <a id="pprint-functions"></a>
 <h2 id="functions">Functions</h2>
 <dl class="py function">
-  <dt id="py:function:pprint.pp"><code class="sig-name">pp(object, stream=None, indent=1, width=80, depth=None, *, compact=False, sort_dicts=False, underscore_numbers=False)</code></dt>
+  <dt id="py:function:pprint.pp" data-pagefind-title="pprint.pp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pp(object, stream=None, indent=1, width=80, depth=None, *, compact=False, sort_dicts=False, underscore_numbers=False)</code></dt>
   <dd><p>Prints the formatted representation of <em>object</em>, followed by a newline.
 This function may be used in the interactive interpreter
 instead of the <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a> function for inspecting values.
@@ -518,14 +520,14 @@ otherwise underscores are not displayed (the default).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pprint.pprint"><code class="sig-name">pprint(object, stream=None, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
+  <dt id="py:function:pprint.pprint" data-pagefind-title="pprint.pprint" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pprint(object, stream=None, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
   <dd><p>Alias for <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp()</code></a> with <em>sort_dicts</em> set to <code>True</code> by default,
 which would automatically sort the dictionaries’ keys,
 you might want to use <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp()</code></a> instead where it is <code>False</code> by default.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pprint.pformat"><code class="sig-name">pformat(object, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
+  <dt id="py:function:pprint.pformat" data-pagefind-title="pprint.pformat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pformat(object, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
   <dd><p>Return the formatted representation of <em>object</em> as a string.  <em>indent</em>,
 <em>width</em>, <em>depth</em>, <em>compact</em>, <em>sort_dicts</em> and <em>underscore_numbers</em> are
 passed to the <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> constructor as formatting parameters
@@ -533,7 +535,7 @@ and their meanings are as described in the documentation above.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pprint.isreadable"><code class="sig-name">isreadable(object)</code></dt>
+  <dt id="py:function:pprint.isreadable" data-pagefind-title="pprint.isreadable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isreadable(object)</code></dt>
   <dd><span id="index-0"></span>
 <p>Determine if the formatted representation of <em>object</em> is “readable”, or can be
 used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>.  This always returns <code>False</code>
@@ -546,14 +548,14 @@ False</pre></div>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pprint.isrecursive"><code class="sig-name">isrecursive(object)</code></dt>
+  <dt id="py:function:pprint.isrecursive" data-pagefind-title="pprint.isrecursive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isrecursive(object)</code></dt>
   <dd><p>Determine if <em>object</em> requires a recursive representation.  This function is
 subject to the same limitations as noted in <a class="reference internal" href="pprint.html#py:function:pprint.saferepr"><code class="xref py function docutils literal">saferepr()</code></a> below and may raise an
 <a class="reference internal" href="exceptions.html#py:exception:RecursionError"><code class="xref py exception docutils literal">RecursionError</code></a> if it fails to detect a recursive object.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pprint.saferepr"><code class="sig-name">saferepr(object)</code></dt>
+  <dt id="py:function:pprint.saferepr" data-pagefind-title="pprint.saferepr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">saferepr(object)</code></dt>
   <dd><p>Return a string representation of <em>object</em>, protected against recursion in
 some common data structures, namely instances of <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>, <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>
 and <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> or subclasses whose <code>__repr__</code> has not been overridden.  If the
@@ -568,7 +570,7 @@ representation is not otherwise formatted.</p>
 <h2 id="prettyprinter-objects">PrettyPrinter Objects</h2>
 <span id="index-1"></span>
 <dl class="py class">
-  <dt id="py:class:pprint.PrettyPrinter"><em class="property">class</em> <code class="sig-name">PrettyPrinter(indent=1, width=80, depth=None, stream=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
+  <dt id="py:class:pprint.PrettyPrinter" data-pagefind-title="pprint.PrettyPrinter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">PrettyPrinter(indent=1, width=80, depth=None, stream=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
   <dd><p>Construct a <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> instance.</p>
 <p>Arguments have the same meaning as for <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp()</code></a>.
 Note that they are in a different order, and that <em>sort_dicts</em> defaults to <code>True</code>.</p>
@@ -615,13 +617,13 @@ Note that they are in a different order, and that <em>sort_dicts</em> defaults t
 </dl>
 <p><a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> instances have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:pprint.PrettyPrinter.pformat"><code class="sig-name">PrettyPrinter.pformat(object)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.pformat" data-pagefind-title="pprint.PrettyPrinter.pformat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PrettyPrinter.pformat(object)</code></dt>
   <dd><p>Return the formatted representation of <em>object</em>.  This takes into account the
 options passed to the <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> constructor.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pprint.PrettyPrinter.pprint"><code class="sig-name">PrettyPrinter.pprint(object)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.pprint" data-pagefind-title="pprint.PrettyPrinter.pprint" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PrettyPrinter.pprint(object)</code></dt>
   <dd><p>Print the formatted representation of <em>object</em> on the configured stream,
 followed by a newline.</p>
 </dd>
@@ -631,7 +633,7 @@ functions of the same names.  Using these methods on an instance is slightly
 more efficient since new <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> objects don’t need to be
 created.</p>
 <dl class="py method">
-  <dt id="py:method:pprint.PrettyPrinter.isreadable"><code class="sig-name">PrettyPrinter.isreadable(object)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.isreadable" data-pagefind-title="pprint.PrettyPrinter.isreadable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PrettyPrinter.isreadable(object)</code></dt>
   <dd><span id="index-2"></span>
 <p>Determine if the formatted representation of the object is “readable,” or can be
 used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>.  Note that this returns
@@ -641,7 +643,7 @@ returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pprint.PrettyPrinter.isrecursive"><code class="sig-name">PrettyPrinter.isrecursive(object)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.isrecursive" data-pagefind-title="pprint.PrettyPrinter.isrecursive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PrettyPrinter.isrecursive(object)</code></dt>
   <dd><p>Determine if the object requires a recursive representation.</p>
 </dd>
 </dl>
@@ -649,7 +651,7 @@ returns <code>False</code>.</p>
 are converted to strings.  The default implementation uses the internals of the
 <a class="reference internal" href="pprint.html#py:function:pprint.saferepr"><code class="xref py function docutils literal">saferepr()</code></a> implementation.</p>
 <dl class="py method">
-  <dt id="py:method:pprint.PrettyPrinter.format"><code class="sig-name">PrettyPrinter.format(object, context, maxlevels, level)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.format" data-pagefind-title="pprint.PrettyPrinter.format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PrettyPrinter.format(object, context, maxlevels, level)</code></dt>
   <dd><p>Returns three values: the formatted version of <em>object</em> as a string, a flag
 indicating whether the result is readable, and a flag indicating whether
 recursion was detected.  The first argument is the object to be presented.  The

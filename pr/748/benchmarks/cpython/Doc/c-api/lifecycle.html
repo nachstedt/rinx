@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Object Life Cycle — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -492,7 +494,7 @@ needed to destroy a cyclic isolate; this may change in a future version.</p>
 <h2 id="functions">Functions</h2>
 <p>To allocate and free memory, see <a href="allocation.html#allocating-objects">Allocating Objects on the Heap</a>.</p>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallFinalizer"><code class="sig-name">void PyObject_CallFinalizer(PyObject *op)</code></dt>
+  <dt id="c:function:PyObject_CallFinalizer" data-pagefind-title="PyObject_CallFinalizer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyObject_CallFinalizer(PyObject *op)</code></dt>
   <dd><p>Finalizes the object as described in <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a>.
 Call this function (or <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizerFromDealloc"><code class="xref c function docutils literal">PyObject_CallFinalizerFromDealloc()</code></a>) instead
 of calling <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> directly because this
@@ -503,7 +505,7 @@ change in the future.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CallFinalizerFromDealloc"><code class="sig-name">int PyObject_CallFinalizerFromDealloc(PyObject *op)</code></dt>
+  <dt id="c:function:PyObject_CallFinalizerFromDealloc" data-pagefind-title="PyObject_CallFinalizerFromDealloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyObject_CallFinalizerFromDealloc(PyObject *op)</code></dt>
   <dd><p>Same as <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizer"><code class="xref c function docutils literal">PyObject_CallFinalizer()</code></a> but meant to be called at the
 beginning of the object’s destructor (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>).
 There must not be any references to the object.  If the object’s finalizer

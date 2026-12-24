@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>String conversion and formatting — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -272,13 +274,13 @@
 <h1 id="string-conversion-and-formatting">String conversion and formatting</h1>
 <p>Functions for number conversion and formatted string output.</p>
 <dl class="c function">
-  <dt id="c:function:PyOS_snprintf"><code class="sig-name">int PyOS_snprintf(char *str, size_t size,  const char *format, ...)</code></dt>
+  <dt id="c:function:PyOS_snprintf" data-pagefind-title="PyOS_snprintf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyOS_snprintf(char *str, size_t size,  const char *format, ...)</code></dt>
   <dd><p>Output not more than <em>size</em> bytes to <em>str</em> according to the format string
 <em>format</em> and the extra arguments. See the Unix man page :manpage:`snprintf(3)`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyOS_vsnprintf"><code class="sig-name">int PyOS_vsnprintf(char *str, size_t size, const char *format, va_list va)</code></dt>
+  <dt id="c:function:PyOS_vsnprintf" data-pagefind-title="PyOS_vsnprintf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyOS_vsnprintf(char *str, size_t size, const char *format, va_list va)</code></dt>
   <dd><p>Output not more than <em>size</em> bytes to <em>str</em> according to the format string
 <em>format</em> and the variable argument list <em>va</em>. Unix man page
 :manpage:`vsnprintf(3)`.</p>
@@ -310,7 +312,7 @@ depends on the underlying platform.</p>
 </ul>
 <p>The following functions provide locale-independent string to number conversions.</p>
 <dl class="c function">
-  <dt id="c:function:PyOS_strtoul"><code class="sig-name">unsigned long PyOS_strtoul(const char *str, char **ptr, int base)</code></dt>
+  <dt id="c:function:PyOS_strtoul" data-pagefind-title="PyOS_strtoul" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned long PyOS_strtoul(const char *str, char **ptr, int base)</code></dt>
   <dd><p>Convert the initial part of the string in <code>str</code> to an :c:expr:`unsigned
 long` value according to the given <code>base</code>, which must be between <code>2</code> and
 <code>36</code> inclusive, or be the special value <code>0</code>.</p>
@@ -330,7 +332,7 @@ is returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyOS_strtol"><code class="sig-name">long PyOS_strtol(const char *str, char **ptr, int base)</code></dt>
+  <dt id="c:function:PyOS_strtol" data-pagefind-title="PyOS_strtol" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">long PyOS_strtol(const char *str, char **ptr, int base)</code></dt>
   <dd><p>Convert the initial part of the string in <code>str</code> to an :c:expr:`long` value
 according to the given <code>base</code>, which must be between <code>2</code> and <code>36</code>
 inclusive, or be the special value <code>0</code>.</p>
@@ -343,7 +345,7 @@ and <a href="#" class="broken-link"><code class="xref c macro docutils literal">
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyOS_string_to_double"><code class="sig-name">double PyOS_string_to_double(const char *s, char **endptr, PyObject *overflow_exception)</code></dt>
+  <dt id="c:function:PyOS_string_to_double" data-pagefind-title="PyOS_string_to_double" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyOS_string_to_double(const char *s, char **endptr, PyObject *overflow_exception)</code></dt>
   <dd><p>Convert a string <code>s</code> to a :c:expr:`double`, raising a Python
 exception on failure.  The set of accepted strings corresponds to
 the set of strings accepted by Python’s <a href="#" class="broken-link"><code class="xref py function docutils literal">float()</code></a> constructor,
@@ -374,7 +376,7 @@ return <code>-1.0</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyOS_double_to_string"><code class="sig-name">char* PyOS_double_to_string(double val, char format_code, int precision, int flags, int *ptype)</code></dt>
+  <dt id="c:function:PyOS_double_to_string" data-pagefind-title="PyOS_double_to_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">char* PyOS_double_to_string(double val, char format_code, int precision, int flags, int *ptype)</code></dt>
   <dd><p>Convert a :c:expr:`double` <em>val</em> to a string using supplied
 <em>format_code</em>, <em>precision</em>, and <em>flags</em>.</p>
 <p><em>format_code</em> must be one of <code>'e'</code>, <code>'E'</code>, <code>'f'</code>, <code>'F'</code>,
@@ -383,25 +385,25 @@ must be 0 and is ignored.  The <code>'r'</code> format code specifies the
 standard <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> format.</p>
 <p><em>flags</em> can be zero or more of the following values or-ed together:</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_DTSF_SIGN"><code class="sig-name">Py_DTSF_SIGN</code></dt>
+  <dt id="c:macro:Py_DTSF_SIGN" data-pagefind-title="Py_DTSF_SIGN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_DTSF_SIGN</code></dt>
   <dd><p>Always precede the returned string with a sign
 character, even if <em>val</em> is non-negative.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_DTSF_ADD_DOT_0"><code class="sig-name">Py_DTSF_ADD_DOT_0</code></dt>
+  <dt id="c:macro:Py_DTSF_ADD_DOT_0" data-pagefind-title="Py_DTSF_ADD_DOT_0" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_DTSF_ADD_DOT_0</code></dt>
   <dd><p>Ensure that the returned string will not look like an integer.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_DTSF_ALT"><code class="sig-name">Py_DTSF_ALT</code></dt>
+  <dt id="c:macro:Py_DTSF_ALT" data-pagefind-title="Py_DTSF_ALT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_DTSF_ALT</code></dt>
   <dd><p>Apply “alternate” formatting rules.
 See the documentation for the <a class="reference internal" href="conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf()</code></a> <code>'#'</code> specifier for
 details.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_DTSF_NO_NEG_0"><code class="sig-name">Py_DTSF_NO_NEG_0</code></dt>
+  <dt id="c:macro:Py_DTSF_NO_NEG_0" data-pagefind-title="Py_DTSF_NO_NEG_0" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_DTSF_NO_NEG_0</code></dt>
   <dd><p>Negative zero is converted to positive zero.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -420,8 +422,8 @@ returned string by calling <a class="reference internal" href="memory.html#c:fun
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyOS_mystricmp"><code class="sig-name">int PyOS_mystricmp(const char *str1, const char *str2)</code></dt>
-  <dt id="c:function:PyOS_mystrnicmp"><code class="sig-name">int PyOS_mystrnicmp(const char *str1, const char *str2, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyOS_mystricmp" data-pagefind-title="PyOS_mystricmp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyOS_mystricmp(const char *str1, const char *str2)</code></dt>
+  <dt id="c:function:PyOS_mystrnicmp" data-pagefind-title="PyOS_mystrnicmp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyOS_mystrnicmp(const char *str1, const char *str2, Py_ssize_t size)</code></dt>
   <dd><p>Case insensitive comparison of strings. These functions work almost
 identically to <code class="xref c function docutils literal">strcmp()</code> and <code class="xref c function docutils literal">strncmp()</code> (respectively),
 except that they ignore the case of ASCII characters.</p>
@@ -434,8 +436,8 @@ of the string, as if NUL was present at the index given by <em>size</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyOS_stricmp"><code class="sig-name">int PyOS_stricmp(const char *str1, const char *str2)</code></dt>
-  <dt id="c:function:PyOS_strnicmp"><code class="sig-name">int PyOS_strnicmp(const char *str1, const char *str2, Py_ssize_t  size)</code></dt>
+  <dt id="c:function:PyOS_stricmp" data-pagefind-title="PyOS_stricmp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyOS_stricmp(const char *str1, const char *str2)</code></dt>
+  <dt id="c:function:PyOS_strnicmp" data-pagefind-title="PyOS_strnicmp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyOS_strnicmp(const char *str1, const char *str2, Py_ssize_t  size)</code></dt>
   <dd><p>Case insensitive comparison of strings.</p>
 <p>On Windows, these are aliases of <code class="xref c function docutils literal">stricmp()</code> and <code class="xref c function docutils literal">strnicmp()</code>,
 respectively.</p>
@@ -448,49 +450,49 @@ respectively.</p>
 <code>ctype.h</code>) character classification and conversion.
 The argument must be a signed or unsigned :c:expr:`char`.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_ISALNUM"><code class="sig-name">Py_ISALNUM(c)</code></dt>
+  <dt id="c:macro:Py_ISALNUM" data-pagefind-title="Py_ISALNUM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ISALNUM(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is an alphanumeric character.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_ISALPHA"><code class="sig-name">Py_ISALPHA(c)</code></dt>
+  <dt id="c:macro:Py_ISALPHA" data-pagefind-title="Py_ISALPHA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ISALPHA(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is an alphabetic character (<code>a-z</code> and <code>A-Z</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_ISDIGIT"><code class="sig-name">Py_ISDIGIT(c)</code></dt>
+  <dt id="c:macro:Py_ISDIGIT" data-pagefind-title="Py_ISDIGIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ISDIGIT(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is a decimal digit (<code>0-9</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_ISLOWER"><code class="sig-name">Py_ISLOWER(c)</code></dt>
+  <dt id="c:macro:Py_ISLOWER" data-pagefind-title="Py_ISLOWER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ISLOWER(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is a lowercase ASCII letter (<code>a-z</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_ISUPPER"><code class="sig-name">Py_ISUPPER(c)</code></dt>
+  <dt id="c:macro:Py_ISUPPER" data-pagefind-title="Py_ISUPPER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ISUPPER(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is an uppercase ASCII letter (<code>A-Z</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_ISSPACE"><code class="sig-name">Py_ISSPACE(c)</code></dt>
+  <dt id="c:macro:Py_ISSPACE" data-pagefind-title="Py_ISSPACE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ISSPACE(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is a whitespace character (space, tab,
 carriage return, newline, vertical tab, or form feed).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_ISXDIGIT"><code class="sig-name">Py_ISXDIGIT(c)</code></dt>
+  <dt id="c:macro:Py_ISXDIGIT" data-pagefind-title="Py_ISXDIGIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ISXDIGIT(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is a hexadecimal digit (<code>0-9</code>, <code>a-f</code>, and
 <code>A-F</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TOLOWER"><code class="sig-name">Py_TOLOWER(c)</code></dt>
+  <dt id="c:macro:Py_TOLOWER" data-pagefind-title="Py_TOLOWER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TOLOWER(c)</code></dt>
   <dd><p>Return the lowercase equivalent of the character <em>c</em>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_TOUPPER"><code class="sig-name">Py_TOUPPER(c)</code></dt>
+  <dt id="c:macro:Py_TOUPPER" data-pagefind-title="Py_TOUPPER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_TOUPPER(c)</code></dt>
   <dd><p>Return the uppercase equivalent of the character <em>c</em>.</p>
 </dd>
 </dl>

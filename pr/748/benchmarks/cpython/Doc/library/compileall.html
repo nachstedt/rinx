@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>compileall — Byte-compile Python libraries — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -390,7 +392,7 @@
       
       <h1 id="compileall-byte-compile-python-libraries"><code class="xref py module docutils literal">compileall</code> — Byte-compile Python libraries</h1>
 <dl class="py module">
-  <dt id="py:module:compileall"><code class="sig-name">compileall</code></dt>
+  <dt id="py:module:compileall" data-pagefind-title="compileall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compileall</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/compileall.py`</p>
@@ -412,32 +414,32 @@ have write permission to the library directories.</p>
 <p>This module can work as a script (using <strong class="program">python -m compileall</strong>) to
 compile Python sources.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.directory ..."><code class="sig-name">directory ...</code></dt>
-  <dt id="std:cmdoption:compileall.file ..."><code class="sig-name">file ...</code></dt>
+  <dt id="std:cmdoption:compileall.directory ..." data-pagefind-title="compileall.directory ..." data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">directory ...</code></dt>
+  <dt id="std:cmdoption:compileall.file ..." data-pagefind-title="compileall.file ..." data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">file ...</code></dt>
   <dd><p>Positional arguments are files to compile or directories that contain
 source files, traversed recursively.  If no argument is given, behave as if
 the command line was :samp:`-l {&lt;directories from sys.path&gt;}`.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-l"><code class="sig-name">-l</code></dt>
+  <dt id="std:cmdoption:compileall.-l" data-pagefind-title="compileall.-l" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-l</code></dt>
   <dd><p>Do not recurse into subdirectories, only compile source code files directly
 contained in the named or implied directories.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-f"><code class="sig-name">-f</code></dt>
+  <dt id="std:cmdoption:compileall.-f" data-pagefind-title="compileall.-f" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-f</code></dt>
   <dd><p>Force rebuild even if timestamps are up-to-date.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-q"><code class="sig-name">-q</code></dt>
+  <dt id="std:cmdoption:compileall.-q" data-pagefind-title="compileall.-q" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-q</code></dt>
   <dd><p>Do not print the list of files compiled. If passed once, error messages will
 still be printed. If passed twice (<code>-qq</code>), all output is suppressed.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-d"><code class="sig-name">-d destdir</code></dt>
+  <dt id="std:cmdoption:compileall.-d" data-pagefind-title="compileall.-d" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-d destdir</code></dt>
   <dd><p>Directory prepended to the path to each file being compiled.  This will
 appear in compilation time tracebacks, and is also compiled in to the
 byte-code file, where it will be used in tracebacks and other messages in
@@ -446,34 +448,34 @@ executed.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-s"><code class="sig-name">-s strip_prefix</code></dt>
+  <dt id="std:cmdoption:compileall.-s" data-pagefind-title="compileall.-s" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-s strip_prefix</code></dt>
   <dd><p>Remove the given prefix from paths recorded in the <code>.pyc</code> files.
 Paths are made relative to the prefix.</p>
 <p>This option can be used with <code>-p</code> but not with <code>-d</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-p"><code class="sig-name">-p prepend_prefix</code></dt>
+  <dt id="std:cmdoption:compileall.-p" data-pagefind-title="compileall.-p" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-p prepend_prefix</code></dt>
   <dd><p>Prepend the given prefix to paths recorded in the <code>.pyc</code> files.
 Use <code>-p /</code> to make the paths absolute.</p>
 <p>This option can be used with <code>-s</code> but not with <code>-d</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-x"><code class="sig-name">-x regex</code></dt>
+  <dt id="std:cmdoption:compileall.-x" data-pagefind-title="compileall.-x" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-x regex</code></dt>
   <dd><p>regex is used to search the full path to each file considered for
 compilation, and if the regex produces a match, the file is skipped.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-i"><code class="sig-name">-i list</code></dt>
+  <dt id="std:cmdoption:compileall.-i" data-pagefind-title="compileall.-i" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-i list</code></dt>
   <dd><p>Read the file <code>list</code> and add each line that it contains to the list of
 files and directories to compile.  If <code>list</code> is <code>-</code>, read lines from
 <code>stdin</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-b"><code class="sig-name">-b</code></dt>
+  <dt id="std:cmdoption:compileall.-b" data-pagefind-title="compileall.-b" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-b</code></dt>
   <dd><p>Write the byte-code files to their legacy locations and names, which may
 overwrite byte-code files created by another version of Python.  The default
 is to write files to their <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-3147/"><strong>PEP 3147</strong></a> locations and names, which allows
@@ -481,7 +483,7 @@ byte-code files from multiple versions of Python to coexist.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-r"><code class="sig-name">-r</code></dt>
+  <dt id="std:cmdoption:compileall.-r" data-pagefind-title="compileall.-r" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-r</code></dt>
   <dd><p>Control the maximum recursion level for subdirectories.
 If this is given, then <code>-l</code> option will not be taken into account.
 <strong class="program">python -m compileall &lt;directory&gt; -r 0</strong> is equivalent to
@@ -489,14 +491,14 @@ If this is given, then <code>-l</code> option will not be taken into account.
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-j"><code class="sig-name">-j N</code></dt>
+  <dt id="std:cmdoption:compileall.-j" data-pagefind-title="compileall.-j" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-j N</code></dt>
   <dd><p>Use <em>N</em> workers to compile the files within the given directory.
 If <code>0</code> is used, then the result of <a class="reference internal" href="os.html#py:function:os.process_cpu_count"><code class="xref py function docutils literal">os.process_cpu_count()</code></a>
 will be used.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.--invalidation-mode"><code class="sig-name">--invalidation-mode [timestamp|checked-hash|unchecked-hash]</code></dt>
+  <dt id="std:cmdoption:compileall.--invalidation-mode" data-pagefind-title="compileall.--invalidation-mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--invalidation-mode [timestamp|checked-hash|unchecked-hash]</code></dt>
   <dd><p>Control how the generated byte-code files are invalidated at runtime.
 The <code>timestamp</code> value, means that <code>.pyc</code> files with the source timestamp
 and size embedded will be generated. The <code>checked-hash</code> and
@@ -510,19 +512,19 @@ environment variable is set.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-o"><code class="sig-name">-o level</code></dt>
+  <dt id="std:cmdoption:compileall.-o" data-pagefind-title="compileall.-o" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-o level</code></dt>
   <dd><p>Compile with the given optimization level. May be used multiple times
 to compile for multiple levels at a time (for example,
 <code>compileall -o 1 -o 2</code>).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.-e"><code class="sig-name">-e dir</code></dt>
+  <dt id="std:cmdoption:compileall.-e" data-pagefind-title="compileall.-e" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-e dir</code></dt>
   <dd><p>Ignore symlinks pointing outside the given directory.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:compileall.--hardlink-dupes"><code class="sig-name">--hardlink-dupes</code></dt>
+  <dt id="std:cmdoption:compileall.--hardlink-dupes" data-pagefind-title="compileall.--hardlink-dupes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--hardlink-dupes</code></dt>
   <dd><p>If two <code>.pyc</code> files with different optimization level have
 the same content, use hard links to consolidate duplicate files.</p>
 </dd>
@@ -557,7 +559,7 @@ run with the same <a class="reference internal" href="sys.html#py:data:sys.pycac
 runtime.</p>
 <h2 id="public-functions">Public functions</h2>
 <dl class="py function">
-  <dt id="py:function:compileall.compile_dir"><code class="sig-name">compile_dir(dir, maxlevels=sys.getrecursionlimit(), ddir=None, force=False, rx=None, quiet=0, legacy=False, optimize=-1, workers=1, invalidation_mode=None, *, stripdir=None, prependdir=None, limit_sl_dest=None, hardlink_dupes=False)</code></dt>
+  <dt id="py:function:compileall.compile_dir" data-pagefind-title="compileall.compile_dir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compile_dir(dir, maxlevels=sys.getrecursionlimit(), ddir=None, force=False, rx=None, quiet=0, legacy=False, optimize=-1, workers=1, invalidation_mode=None, *, stripdir=None, prependdir=None, limit_sl_dest=None, hardlink_dupes=False)</code></dt>
   <dd><p>Recursively descend the directory tree named by <em>dir</em>, compiling all :file:`.py`
 files along the way. Return a true value if all the files compiled successfully,
 and a false value otherwise.</p>
@@ -640,7 +642,7 @@ Default value of <em>maxlevels</em> was changed from <code>10</code> to <code>sy
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:compileall.compile_file"><code class="sig-name">compile_file(fullname, ddir=None, force=False, rx=None, quiet=0, legacy=False, optimize=-1, invalidation_mode=None, *, stripdir=None, prependdir=None, limit_sl_dest=None, hardlink_dupes=False)</code></dt>
+  <dt id="py:function:compileall.compile_file" data-pagefind-title="compileall.compile_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compile_file(fullname, ddir=None, force=False, rx=None, quiet=0, legacy=False, optimize=-1, invalidation_mode=None, *, stripdir=None, prependdir=None, limit_sl_dest=None, hardlink_dupes=False)</code></dt>
   <dd><p>Compile the file with path <em>fullname</em>. Return a true value if the file
 compiled successfully, and a false value otherwise.</p>
 <p>If <em>ddir</em> is given, it is prepended to the path to the file being compiled
@@ -698,7 +700,7 @@ no matter what the value of <em>optimize</em> is.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:compileall.compile_path"><code class="sig-name">compile_path(skip_curdir=True, maxlevels=0, force=False, quiet=0, legacy=False, optimize=-1, invalidation_mode=None)</code></dt>
+  <dt id="py:function:compileall.compile_path" data-pagefind-title="compileall.compile_path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compile_path(skip_curdir=True, maxlevels=0, force=False, quiet=0, legacy=False, optimize=-1, invalidation_mode=None)</code></dt>
   <dd><p>Byte-compile all the :file:`.py` files found along <code>sys.path</code>. Return a
 true value if all the files compiled successfully, and a false value otherwise.</p>
 <p>If <em>skip_curdir</em> is true (the default), the current directory is not included
