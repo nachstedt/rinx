@@ -2,9 +2,9 @@
 
 rinx is Rust, but a handful of Python scripts live in `scripts/`: the two
 benchmarks (`benchmark.py`, `benchmark_entities.py`, sharing
-`benchmark_common.py`), the crates.io publisher
-(`publish_crates.py`), the GitHub Pages publisher (`publish_pages.py`) and
-the doctest runner (`doctest_runner.py`). The examples in `docs/features/shared/`
+`benchmark_common.py`), the search's score (`search_quality.py`), the crates.io
+publisher (`publish_crates.py`), the GitHub Pages publisher
+(`publish_pages.py`) and the doctest runner (`doctest_runner.py`). The examples in `docs/features/shared/`
 are Python too.
 
 ## Tooling

@@ -12,7 +12,9 @@ py_library(
         "benchmark_common.py",
         "benchmark_entities.py",
         "benchmark_warmup.py",
+        "search_quality.py",
     ],
+    data = [":search_quality_data"],
     # Add this package dir to sys.path so `import benchmark` resolves as a
     # top-level module (both for the binaries and the tests).
     imports = ["."],
@@ -24,10 +26,32 @@ py_binary(
     srcs = [
         "benchmark.py",
         "benchmark_common.py",
+        "search_quality.py",
     ],
+    data = [":search_quality_data"],
     # `import benchmark_common` has to resolve as a top-level module, the same
     # way it does for benchmark_lib's tests.
     imports = ["."],
+)
+
+# Scores the search of a built site; the CPython benchmark does so for its own.
+py_binary(
+    name = "search_quality",
+    srcs = [
+        "benchmark_common.py",
+        "search_quality.py",
+    ],
+    data = [":search_quality_data"],
+    imports = ["."],
+)
+
+# What search_quality.py reads beside itself.
+filegroup(
+    name = "search_quality_data",
+    srcs = [
+        "search_quality_driver.html",
+        "search_queries.json",
+    ],
 )
 
 # The sphinx-needs benchmark: entity-model coverage. Shares the plumbing in

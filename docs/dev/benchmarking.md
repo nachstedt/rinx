@@ -54,7 +54,8 @@ bazel run //scripts:benchmark
 3. **Warm-up build**: A second, one-document site (`bench_warmup/`, generated beside `Doc/`) is built first. Its only purpose is to compile the `rinx` binary and resolve the Rust, Java and Python toolchains *before* the clock starts on the documentation build — see "Rendering Time" below for why this is a separate build rather than a `bazel build @rinx//:rinx`.
 4. **Execution**: After migrating `Doc/`, the script runs `bazel build //Doc:site`. This triggers `rinx` to parse, validate, and render every `.rst` file into HTML in parallel. The build currently succeeds outright against CPython's docs — toctree validation passes and HTML is produced for every page.
 5. **Language server**: Once the build has succeeded, the script runs `rinx lsp --check Doc/` with the binary the build ran — found by `bazel cquery` among the warm-up site's dependencies, since it is built in the exec configuration. That is the language server driven in-process: it reads `Doc/conf.py` as an editor opening `Doc/` would, opens every document the project indexes, renders each one, and prints, as JSON, what it would show for every file, and each project's `analysis`: what its documents wrote that this build does not support. The script counts what is shown by severity for the summary, and the warnings by code for the full report; every construct tally below comes from that `analysis`, so the count exists once and reads the project as an editor does.
-6. **Analysis**: The script writes the language server's tallies as frequency maps, beside the domain-object warnings the build wrote, into its report.
+6. **Search**: It runs the queries of `scripts/search_queries.json` on the built site in headless Chrome, if there is one (see "8. Search Quality" below).
+7. **Analysis**: The script writes the language server's tallies as frequency maps, beside the domain-object warnings the build wrote and the search's score, into its report.
 
 #### Why the version is pinned
 
@@ -160,6 +161,15 @@ The summary's *Language server* line counts what `rinx lsp --check` showed acros
 More warnings than `MAX_LSP_WARNINGS` fail the run. When a change implements something CPython uses, the count drops: lower the constant with it, so the gain cannot quietly be given back.
 
 Apart from that bar, the benchmark exits 0: it reports and prunes, but never gates the build on new warnings.
+
+#### 8. Search Quality
+The summary's *Search* lines say how often the site's search has the right page first, and in the top five, for the queries of `scripts/search_queries.json`: one line for each set of queries, as the file's `about` explains, with names (`api`), a name with further words (`mixed`) and anything else (`prose`) counted apart. `benchmark_result.txt` has the table, and lists each query whose page was not first. The score never fails the run. What it was while the ranking was designed is in `docs/decisions/053-search.md`.
+
+`scripts/search_quality.py` measures it on the site's own `search.html` in headless Chrome, so through the `search.js` and the index the site ships. It takes `google-chrome` or `chromium` from `PATH`, or what `CHROME` names; GitHub's Ubuntu runners have the former. Without one, the summary says that the search was not measured. A site already built can be measured alone, which is the way to compare two versions of `assets/search.js`: copy the file into the site and run
+
+```bash
+bazel run //scripts:search_quality -- /path/to/site --json /path/to/score.json
+```
 
 ## Benchmarking the entity model
 

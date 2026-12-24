@@ -2,7 +2,8 @@
 
 Clones a pinned CPython release, builds its `Doc/` tree with rinx in a
 generated Bazel workspace, times the build, and reports what the corpus uses
-that rinx does not support. See docs/dev/benchmarking.md.
+that rinx does not support, and how well the site's search finds what readers
+look for. See docs/dev/benchmarking.md.
 """
 
 import argparse
@@ -17,6 +18,7 @@ from pathlib import Path
 from typing import Any, TextIO
 
 import benchmark_common
+import search_quality
 from benchmark_common import (
     BuildResult,
     ReportLayout,
@@ -30,6 +32,7 @@ from benchmark_common import (
     whitelist_rows,
     write_frequency_summary,
 )
+from search_quality import Measurement
 
 TARGET_DIR = Path(tempfile.gettempdir()) / "rinx_benchmark_cpython"
 REPO_URL = "https://github.com/python/cpython.git"
@@ -416,10 +419,27 @@ def run_lsp_check() -> LspCounts | None:
     return count_lsp_check(json.loads(result.stdout))
 
 
+def measure_search() -> Measurement:
+    """How often the built site's search finds the right page first (search_quality.py).
+
+    It informs only: a run without Chrome says so and goes on.
+    """
+    print("\nMeasuring the site's search...")
+    queries = search_quality.read_queries(search_quality.QUERIES_PATH)
+    return search_quality.measure(SITE_DIR, queries, search_quality.find_chrome())
+
+
+# What the summary says of the search after a failed build.
+NO_SITE = Measurement(problem="the site did not build")
+
+
 def analyze_results(
-    *, build_succeeded: bool = False, lsp: LspCounts | None = None
+    *, build_succeeded: bool = False, lsp: LspCounts | None = None, search: Measurement = NO_SITE
 ) -> list[SummaryRow]:
-    """Write the language server's tally and the warnings into the report, returning the rows."""
+    """Write the full report, returning the summary's rows.
+
+    The report holds the language server's tally, the warnings and the search's score.
+    """
     constructs = lsp.constructs if lsp is not None else ConstructCounts()
 
     # The full listing is far too long for the terminal, so write it to a file
@@ -462,9 +482,16 @@ def analyze_results(
         domain = report_domain_warnings(
             TARGET_DIR / "bazel-bin", WHITELIST_PATH, build_succeeded=build_succeeded, out=out
         )
+        print("\nSearch Quality:\n---------------", file=out)
+        queries = search_quality.read_queries(search_quality.QUERIES_PATH)
+        print(search_quality.render_report(queries, search), end="", file=out)
 
     print(f"Full report written to: {RESULT_PATH}")
-    return [*summary_rows(lsp.constructs if lsp is not None else None, domain), *lsp_rows(lsp)]
+    return [
+        *summary_rows(lsp.constructs if lsp is not None else None, domain),
+        *lsp_rows(lsp),
+        *search_quality.summary_rows(search),
+    ]
 
 
 def summary_rows(constructs: ConstructCounts | None, domain: DomainSummary) -> list[SummaryRow]:
@@ -537,7 +564,8 @@ def main() -> int:
     generate_bazel_project(workspace_dir, args.python_version)
     result = run_benchmark(clean=args.clean)
     lsp = run_lsp_check() if result.succeeded else None
-    rows = analyze_results(build_succeeded=result.succeeded, lsp=lsp)
+    search = measure_search() if result.succeeded else NO_SITE
+    rows = analyze_results(build_succeeded=result.succeeded, lsp=lsp, search=search)
     outcome = benchmark_common.RunOutcome(
         title=f"CPython {args.python_version}",
         build=result,
