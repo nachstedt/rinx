@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>quopri — Encode and decode MIME quoted-printable data — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -353,7 +355,7 @@
       
       <h1 id="quopri-encode-and-decode-mime-quoted-printable-data"><code class="xref py module docutils literal">quopri</code> — Encode and decode MIME quoted-printable data</h1>
 <dl class="py module">
-  <dt id="py:module:quopri"><code class="sig-name">quopri</code></dt>
+  <dt id="py:module:quopri" data-pagefind-title="quopri" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">quopri</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/quopri.py`</p>
@@ -367,7 +369,7 @@ few nonprintable characters; the base64 encoding scheme available via the
 <a class="reference internal" href="base64.html#py:module:base64" title="base64: RFC 4648: Base16, Base32, Base64 Data Encodings; Base85 and Ascii85"><code class="xref py module docutils literal">base64</code></a> module is more compact if there are many such characters, as when
 sending a graphics file.</p>
 <dl class="py function">
-  <dt id="py:function:quopri.decode"><code class="sig-name">decode(input, output, header=False)</code></dt>
+  <dt id="py:function:quopri.decode" data-pagefind-title="quopri.decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decode(input, output, header=False)</code></dt>
   <dd><p>Decode the contents of the <em>input</em> file and write the resulting decoded binary
 data to the <em>output</em> file. <em>input</em> and <em>output</em> must be <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">binary file objects</span></a>.  If the optional argument <em>header</em> is present and true, underscore
 will be decoded as space. This is used to decode “Q”-encoded headers as
@@ -376,7 +378,7 @@ Part Two: Message Header Extensions for Non-ASCII Text”.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:quopri.encode"><code class="sig-name">encode(input, output, quotetabs, header=False)</code></dt>
+  <dt id="py:function:quopri.encode" data-pagefind-title="quopri.encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode(input, output, quotetabs, header=False)</code></dt>
   <dd><p>Encode the contents of the <em>input</em> file and write the resulting quoted-printable
 data to the <em>output</em> file. <em>input</em> and <em>output</em> must be
 <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">binary file objects</span></a>. <em>quotetabs</em>, a
@@ -389,13 +391,13 @@ as underscores as per <span class="target" id="index-4"></span><a class="rfc ref
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:quopri.decodestring"><code class="sig-name">decodestring(s, header=False)</code></dt>
+  <dt id="py:function:quopri.decodestring" data-pagefind-title="quopri.decodestring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decodestring(s, header=False)</code></dt>
   <dd><p>Like <a class="reference internal" href="quopri.html#py:function:quopri.decode"><code class="xref py function docutils literal">decode()</code></a>, except that it accepts a source <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> and
 returns the corresponding decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:quopri.encodestring"><code class="sig-name">encodestring(s, quotetabs=False, header=False)</code></dt>
+  <dt id="py:function:quopri.encodestring" data-pagefind-title="quopri.encodestring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encodestring(s, quotetabs=False, header=False)</code></dt>
   <dd><p>Like <a class="reference internal" href="quopri.html#py:function:quopri.encode"><code class="xref py function docutils literal">encode()</code></a>, except that it accepts a source <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> and
 returns the corresponding encoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>. By default, it sends a
 <code>False</code> value to <em>quotetabs</em> parameter of the <a class="reference internal" href="quopri.html#py:function:quopri.encode"><code class="xref py function docutils literal">encode()</code></a> function.</p>

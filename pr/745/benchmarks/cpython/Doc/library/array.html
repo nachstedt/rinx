@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>array — Efficient arrays of numeric values — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -393,7 +395,7 @@
       
       <h1 id="array-efficient-arrays-of-numeric-values"><code class="xref py module docutils literal">array</code> — Efficient arrays of numeric values</h1>
 <dl class="py module">
-  <dt id="py:module:array"><code class="sig-name">array</code></dt>
+  <dt id="py:module:array" data-pagefind-title="array" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">array</code></dt>
   <dd></dd>
 </dl>
 <span id="index-0"></span>
@@ -603,13 +605,13 @@ defined:</p>
 through the <a class="reference internal" href="array.html#py:attribute:array.array.itemsize"><code class="xref py attribute docutils literal">array.itemsize</code></a> attribute.</p>
 <p>The module defines the following item:</p>
 <dl class="py data">
-  <dt id="py:data:array.typecodes"><code class="sig-name">typecodes</code></dt>
+  <dt id="py:data:array.typecodes" data-pagefind-title="array.typecodes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">typecodes</code></dt>
   <dd><p>A string with all available type codes.</p>
 </dd>
 </dl>
 <p>The module defines the following type:</p>
 <dl class="py class">
-  <dt id="py:class:array.array"><em class="property">class</em> <code class="sig-name">array(typecode[, initializer])</code></dt>
+  <dt id="py:class:array.array" data-pagefind-title="array.array" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">array(typecode[, initializer])</code></dt>
   <dd><p>A new array whose items are restricted by <em>typecode</em>, and initialized
 from the optional <em>initializer</em> value, which must be a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 or <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> object, a Unicode string, or iterable over elements
@@ -630,22 +632,22 @@ and may be used wherever <a class="reference internal" href="../glossary.html#te
 <pre class="directive-error-source">.. audit-event:: array.__new__ typecode,initializer array.array</pre>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:array.array.typecode"><code class="sig-name">typecode</code></dt>
+  <dt id="py:attribute:array.array.typecode" data-pagefind-title="array.array.typecode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">typecode</code></dt>
   <dd><p>The typecode character used to create the array.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:array.array.itemsize"><code class="sig-name">itemsize</code></dt>
+  <dt id="py:attribute:array.array.itemsize" data-pagefind-title="array.array.itemsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">itemsize</code></dt>
   <dd><p>The length in bytes of one array item in the internal representation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.append"><code class="sig-name">append(x)</code></dt>
+  <dt id="py:method:array.array.append" data-pagefind-title="array.array.append" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">append(x)</code></dt>
   <dd><p>Append a new item with value <em>x</em> to the end of the array.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.buffer_info"><code class="sig-name">buffer_info()</code></dt>
+  <dt id="py:method:array.array.buffer_info" data-pagefind-title="array.array.buffer_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">buffer_info()</code></dt>
   <dd><p>Return a tuple <code>(address, length)</code> giving the current memory address and the
 length in elements of the buffer used to hold array’s contents.  The size of the
 memory buffer in bytes can be computed as <code>array.buffer_info()[1] *
@@ -664,7 +666,7 @@ documented in <a href="../c-api/buffer.html#bufferobjects">Buffer Protocol</a>.<
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.byteswap"><code class="sig-name">byteswap()</code></dt>
+  <dt id="py:method:array.array.byteswap" data-pagefind-title="array.array.byteswap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">byteswap()</code></dt>
   <dd><p>“Byteswap” all items of the array.  This is only supported for values which are
 1, 2, 4, or 8 bytes in size; for other types of values, <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is
 raised.  It is useful when reading data from a file written on a machine with a
@@ -672,12 +674,12 @@ different byte order.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.count"><code class="sig-name">count(x)</code></dt>
+  <dt id="py:method:array.array.count" data-pagefind-title="array.array.count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">count(x)</code></dt>
   <dd><p>Return the number of occurrences of <em>x</em> in the array.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.extend"><code class="sig-name">extend(iterable)</code></dt>
+  <dt id="py:method:array.array.extend" data-pagefind-title="array.array.extend" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">extend(iterable)</code></dt>
   <dd><p>Append items from <em>iterable</em> to the end of the array.  If <em>iterable</em> is another
 array, it must have <em>exactly</em> the same type code; if not, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> will
 be raised.  If <em>iterable</em> is not an array, it must be iterable and its elements
@@ -685,7 +687,7 @@ must be the right type to be appended to the array.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.frombytes"><code class="sig-name">frombytes(buffer)</code></dt>
+  <dt id="py:method:array.array.frombytes" data-pagefind-title="array.array.frombytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">frombytes(buffer)</code></dt>
   <dd><p>Appends items from the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>, interpreting
 its content as an array of machine values (as if it had been read
 from a file using the <a class="reference internal" href="array.html#py:method:array.array.fromfile"><code class="xref py method docutils literal">fromfile()</code></a> method).</p>
@@ -696,7 +698,7 @@ from a file using the <a class="reference internal" href="array.html#py:method:a
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.fromfile"><code class="sig-name">fromfile(f, n)</code></dt>
+  <dt id="py:method:array.array.fromfile" data-pagefind-title="array.array.fromfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fromfile(f, n)</code></dt>
   <dd><p>Read <em>n</em> items (as machine values) from the <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>f</em> and append
 them to the end of the array.  If less than <em>n</em> items are available,
 <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a> is raised, but the items that were available are still
@@ -704,13 +706,13 @@ inserted into the array.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.fromlist"><code class="sig-name">fromlist(list)</code></dt>
+  <dt id="py:method:array.array.fromlist" data-pagefind-title="array.array.fromlist" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fromlist(list)</code></dt>
   <dd><p>Append items from the list.  This is equivalent to <code>for x in list:
 a.append(x)</code> except that if there is a type error, the array is unchanged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.fromunicode"><code class="sig-name">fromunicode(s)</code></dt>
+  <dt id="py:method:array.array.fromunicode" data-pagefind-title="array.array.fromunicode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fromunicode(s)</code></dt>
   <dd><p>Extends this array with data from the given Unicode string.
 The array must have type code <code>'u'</code> or <code>'w'</code>; otherwise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.
 Use <code>array.frombytes(unicodestring.encode(enc))</code> to append Unicode data to an
@@ -718,7 +720,7 @@ array of some other type.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.index"><code class="sig-name">index(x[, start[, stop]])</code></dt>
+  <dt id="py:method:array.array.index" data-pagefind-title="array.array.index" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">index(x[, start[, stop]])</code></dt>
   <dd><p>Return the smallest <em>i</em> such that <em>i</em> is the index of the first occurrence of
 <em>x</em> in the array.  The optional arguments <em>start</em> and <em>stop</em> can be
 specified to search for <em>x</em> within a subsection of the array.  Raise
@@ -730,25 +732,25 @@ specified to search for <em>x</em> within a subsection of the array.  Raise
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.insert"><code class="sig-name">insert(i, x)</code></dt>
+  <dt id="py:method:array.array.insert" data-pagefind-title="array.array.insert" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">insert(i, x)</code></dt>
   <dd><p>Insert a new item with value <em>x</em> in the array before position <em>i</em>. Negative
 values are treated as being relative to the end of the array.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.pop"><code class="sig-name">pop([i])</code></dt>
+  <dt id="py:method:array.array.pop" data-pagefind-title="array.array.pop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pop([i])</code></dt>
   <dd><p>Removes the item with the index <em>i</em> from the array and returns it. The optional
 argument defaults to <code>-1</code>, so that by default the last item is removed and
 returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.remove"><code class="sig-name">remove(x)</code></dt>
+  <dt id="py:method:array.array.remove" data-pagefind-title="array.array.remove" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove(x)</code></dt>
   <dd><p>Remove the first occurrence of <em>x</em> from the array.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.clear"><code class="sig-name">clear()</code></dt>
+  <dt id="py:method:array.array.clear" data-pagefind-title="array.array.clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear()</code></dt>
   <dd><p>Remove all elements from the array.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -756,12 +758,12 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.reverse"><code class="sig-name">reverse()</code></dt>
+  <dt id="py:method:array.array.reverse" data-pagefind-title="array.array.reverse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reverse()</code></dt>
   <dd><p>Reverse the order of the items in the array.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.tobytes"><code class="sig-name">tobytes()</code></dt>
+  <dt id="py:method:array.array.tobytes" data-pagefind-title="array.array.tobytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tobytes()</code></dt>
   <dd><p>Convert the array to an array of machine values and return the bytes
 representation (the same sequence of bytes that would be written to a file by
 the <a class="reference internal" href="array.html#py:method:array.array.tofile"><code class="xref py method docutils literal">tofile()</code></a> method.)</p>
@@ -772,17 +774,17 @@ the <a class="reference internal" href="array.html#py:method:array.array.tofile"
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.tofile"><code class="sig-name">tofile(f)</code></dt>
+  <dt id="py:method:array.array.tofile" data-pagefind-title="array.array.tofile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tofile(f)</code></dt>
   <dd><p>Write all items (as machine values) to the <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>f</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.tolist"><code class="sig-name">tolist()</code></dt>
+  <dt id="py:method:array.array.tolist" data-pagefind-title="array.array.tolist" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tolist()</code></dt>
   <dd><p>Convert the array to an ordinary list with the same items.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:array.array.tounicode"><code class="sig-name">tounicode()</code></dt>
+  <dt id="py:method:array.array.tounicode" data-pagefind-title="array.array.tounicode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tounicode()</code></dt>
   <dd><p>Convert the array to a Unicode string.  The array must have a type <code>'u'</code> or <code>'w'</code>;
 otherwise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised. Use <code>array.tobytes().decode(enc)</code> to
 obtain a Unicode string from an array of some other type.</p>

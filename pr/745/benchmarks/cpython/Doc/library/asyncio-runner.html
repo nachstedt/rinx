@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Runners — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -480,7 +482,7 @@ to simplify async code usage for common wide-spread scenarios.</p>
 </div>
 <h2 id="running-an-asyncio-program"><a class="toc-backref" href="#toc-entry-1">Running an asyncio Program</a></h2>
 <dl class="py function">
-  <dt id="py:function:asyncio.run"><code class="sig-name">run(coro, *, debug=None, loop_factory=None)</code></dt>
+  <dt id="py:function:asyncio.run" data-pagefind-title="asyncio.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run(coro, *, debug=None, loop_factory=None)</code></dt>
   <dd><p>Execute <em>coro</em> in an asyncio event loop and return the result.</p>
 <p>The argument can be any awaitable object.</p>
 <p>This function runs the awaitable, taking care of managing the
@@ -537,7 +539,7 @@ to configure the event loop.</p>
 </dl>
 <h2 id="runner-context-manager"><a class="toc-backref" href="#toc-entry-2">Runner context manager</a></h2>
 <dl class="py class">
-  <dt id="py:class:asyncio.Runner"><em class="property">class</em> <code class="sig-name">Runner(*, debug=None, loop_factory=None)</code></dt>
+  <dt id="py:class:asyncio.Runner" data-pagefind-title="asyncio.Runner" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Runner(*, debug=None, loop_factory=None)</code></dt>
   <dd><p>A context manager that simplifies <em>multiple</em> async function calls in the same
 context.</p>
 <p>Sometimes several top-level async functions should be called in the same <a href="asyncio-eventloop.html#asyncio-event-loop">event
@@ -561,7 +563,7 @@ current event loop with <a class="reference internal" href="asyncio-eventloop.ht
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:asyncio.Runner.run"><code class="sig-name">run(coro, *, context=None)</code></dt>
+  <dt id="py:method:asyncio.Runner.run" data-pagefind-title="asyncio.Runner.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run(coro, *, context=None)</code></dt>
   <dd><p>Execute <em>coro</em> in the embedded event loop.</p>
 <p>The argument can be any awaitable object.</p>
 <p>If the argument is a coroutine, it is wrapped in a Task.</p>
@@ -578,14 +580,14 @@ running in the same thread.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Runner.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:asyncio.Runner.close" data-pagefind-title="asyncio.Runner.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the runner.</p>
 <p>Finalize asynchronous generators, shutdown default executor, close the event loop
 and release embedded <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Runner.get_loop"><code class="sig-name">get_loop()</code></dt>
+  <dt id="py:method:asyncio.Runner.get_loop" data-pagefind-title="asyncio.Runner.get_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_loop()</code></dt>
   <dd><p>Return the event loop associated with the runner instance.</p>
 </dd>
 </dl>

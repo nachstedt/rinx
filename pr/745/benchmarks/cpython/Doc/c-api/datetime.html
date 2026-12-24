@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DateTime Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -280,7 +282,7 @@ the module initialisation function.  The macro puts a pointer to a C structure
 into a static variable, <a class="reference internal" href="datetime.html#c:member:PyDateTimeAPI"><code class="xref c member docutils literal">PyDateTimeAPI</code></a>, that is used by the following
 macros.</p>
 <dl class="c macro">
-  <dt id="c:macro:PyDateTime_IMPORT"><code class="sig-name">PyDateTime_IMPORT()</code></dt>
+  <dt id="c:macro:PyDateTime_IMPORT" data-pagefind-title="PyDateTime_IMPORT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDateTime_IMPORT()</code></dt>
   <dd><p>Import the datetime C API.</p>
 <p>On success, populate the <a class="reference internal" href="datetime.html#c:member:PyDateTimeAPI"><code class="xref c member docutils literal">PyDateTimeAPI</code></a> pointer.
 On failure, set <a class="reference internal" href="datetime.html#c:member:PyDateTimeAPI"><code class="xref c member docutils literal">PyDateTimeAPI</code></a> to <code>NULL</code> and set an exception.
@@ -297,72 +299,72 @@ The caller must check if an error occurred via <a class="reference internal" hre
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyDateTime_CAPI"><code class="sig-name">PyDateTime_CAPI</code></dt>
+  <dt id="c:type:PyDateTime_CAPI" data-pagefind-title="PyDateTime_CAPI" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDateTime_CAPI</code></dt>
   <dd><p>Structure containing the fields for the datetime C API.</p>
 <p>The fields of this structure are private and subject to change.</p>
 <p>Do not use this directly; prefer <code>PyDateTime_*</code> APIs instead.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDateTimeAPI"><code class="sig-name">PyDateTime_CAPI *PyDateTimeAPI</code></dt>
+  <dt id="c:member:PyDateTimeAPI" data-pagefind-title="PyDateTimeAPI" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDateTime_CAPI *PyDateTimeAPI</code></dt>
   <dd><p>Dynamically allocated object containing the datetime C API.</p>
 <p>This variable is only available once <a class="reference internal" href="datetime.html#c:macro:PyDateTime_IMPORT"><code class="xref c macro docutils literal">PyDateTime_IMPORT</code></a> succeeds.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyDateTime_Date"><code class="sig-name">PyDateTime_Date</code></dt>
+  <dt id="c:type:PyDateTime_Date" data-pagefind-title="PyDateTime_Date" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDateTime_Date</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python date object.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyDateTime_DateTime"><code class="sig-name">PyDateTime_DateTime</code></dt>
+  <dt id="c:type:PyDateTime_DateTime" data-pagefind-title="PyDateTime_DateTime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDateTime_DateTime</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python datetime object.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyDateTime_Time"><code class="sig-name">PyDateTime_Time</code></dt>
+  <dt id="c:type:PyDateTime_Time" data-pagefind-title="PyDateTime_Time" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDateTime_Time</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python time object.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyDateTime_Delta"><code class="sig-name">PyDateTime_Delta</code></dt>
+  <dt id="c:type:PyDateTime_Delta" data-pagefind-title="PyDateTime_Delta" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDateTime_Delta</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents the difference between two datetime values.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDateTime_DateType"><code class="sig-name">PyTypeObject PyDateTime_DateType</code></dt>
+  <dt id="c:member:PyDateTime_DateType" data-pagefind-title="PyDateTime_DateType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDateTime_DateType</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python date type;
 it is the same object as <a class="reference internal" href="../library/datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDateTime_DateTimeType"><code class="sig-name">PyTypeObject PyDateTime_DateTimeType</code></dt>
+  <dt id="c:member:PyDateTime_DateTimeType" data-pagefind-title="PyDateTime_DateTimeType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDateTime_DateTimeType</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python datetime type;
 it is the same object as <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDateTime_TimeType"><code class="sig-name">PyTypeObject PyDateTime_TimeType</code></dt>
+  <dt id="c:member:PyDateTime_TimeType" data-pagefind-title="PyDateTime_TimeType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDateTime_TimeType</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python time type;
 it is the same object as <a class="reference internal" href="../library/datetime.html#py:class:datetime.time"><code class="xref py class docutils literal">datetime.time</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDateTime_DeltaType"><code class="sig-name">PyTypeObject PyDateTime_DeltaType</code></dt>
+  <dt id="c:member:PyDateTime_DeltaType" data-pagefind-title="PyDateTime_DeltaType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDateTime_DeltaType</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python type for
 the difference between two datetime values;
 it is the same object as <a class="reference internal" href="../library/datetime.html#py:class:datetime.timedelta"><code class="xref py class docutils literal">datetime.timedelta</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyDateTime_TZInfoType"><code class="sig-name">PyTypeObject PyDateTime_TZInfoType</code></dt>
+  <dt id="c:member:PyDateTime_TZInfoType" data-pagefind-title="PyDateTime_TZInfoType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyDateTime_TZInfoType</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python time zone info type;
 it is the same object as <a class="reference internal" href="../library/datetime.html#py:class:datetime.tzinfo"><code class="xref py class docutils literal">datetime.tzinfo</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <p>Macro for access to the UTC singleton:</p>
 <dl class="c member">
-  <dt id="c:member:PyDateTime_TimeZone_UTC"><code class="sig-name">PyObject* PyDateTime_TimeZone_UTC</code></dt>
+  <dt id="c:member:PyDateTime_TimeZone_UTC" data-pagefind-title="PyDateTime_TimeZone_UTC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDateTime_TimeZone_UTC</code></dt>
   <dd><p>Returns the time zone singleton representing UTC, the same object as
 <a class="reference internal" href="../library/datetime.html#py:attribute:datetime.timezone.utc"><code class="xref py attribute docutils literal">datetime.timezone.utc</code></a>.</p>
 <div class="versionadded">
@@ -372,84 +374,84 @@ it is the same object as <a class="reference internal" href="../library/datetime
 </dl>
 <p>Type-check macros:</p>
 <dl class="c function">
-  <dt id="c:function:PyDate_Check"><code class="sig-name">int PyDate_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PyDate_Check" data-pagefind-title="PyDate_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDate_Check(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_DateType"><code class="xref c member docutils literal">PyDateTime_DateType</code></a> or a subtype of
 <code class="xref c member docutils literal">PyDateTime_DateType</code>.  <em>ob</em> must not be <code>NULL</code>.  This function always
 succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDate_CheckExact"><code class="sig-name">int PyDate_CheckExact(PyObject *ob)</code></dt>
+  <dt id="c:function:PyDate_CheckExact" data-pagefind-title="PyDate_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDate_CheckExact(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_DateType"><code class="xref c member docutils literal">PyDateTime_DateType</code></a>. <em>ob</em> must not be
 <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_Check"><code class="sig-name">int PyDateTime_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PyDateTime_Check" data-pagefind-title="PyDateTime_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_Check(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_DateTimeType"><code class="xref c member docutils literal">PyDateTime_DateTimeType</code></a> or a subtype of
 <code class="xref c member docutils literal">PyDateTime_DateTimeType</code>.  <em>ob</em> must not be <code>NULL</code>.  This function always
 succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_CheckExact"><code class="sig-name">int PyDateTime_CheckExact(PyObject *ob)</code></dt>
+  <dt id="c:function:PyDateTime_CheckExact" data-pagefind-title="PyDateTime_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_CheckExact(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_DateTimeType"><code class="xref c member docutils literal">PyDateTime_DateTimeType</code></a>. <em>ob</em> must not
 be <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTime_Check"><code class="sig-name">int PyTime_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PyTime_Check" data-pagefind-title="PyTime_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTime_Check(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_TimeType"><code class="xref c member docutils literal">PyDateTime_TimeType</code></a> or a subtype of
 <code class="xref c member docutils literal">PyDateTime_TimeType</code>.  <em>ob</em> must not be <code>NULL</code>.  This function always
 succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTime_CheckExact"><code class="sig-name">int PyTime_CheckExact(PyObject *ob)</code></dt>
+  <dt id="c:function:PyTime_CheckExact" data-pagefind-title="PyTime_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTime_CheckExact(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_TimeType"><code class="xref c member docutils literal">PyDateTime_TimeType</code></a>. <em>ob</em> must not be
 <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDelta_Check"><code class="sig-name">int PyDelta_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PyDelta_Check" data-pagefind-title="PyDelta_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDelta_Check(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_DeltaType"><code class="xref c member docutils literal">PyDateTime_DeltaType</code></a> or a subtype of
 <code class="xref c member docutils literal">PyDateTime_DeltaType</code>.  <em>ob</em> must not be <code>NULL</code>.  This function always
 succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDelta_CheckExact"><code class="sig-name">int PyDelta_CheckExact(PyObject *ob)</code></dt>
+  <dt id="c:function:PyDelta_CheckExact" data-pagefind-title="PyDelta_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDelta_CheckExact(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_DeltaType"><code class="xref c member docutils literal">PyDateTime_DeltaType</code></a>. <em>ob</em> must not be
 <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTZInfo_Check"><code class="sig-name">int PyTZInfo_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PyTZInfo_Check" data-pagefind-title="PyTZInfo_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTZInfo_Check(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_TZInfoType"><code class="xref c member docutils literal">PyDateTime_TZInfoType</code></a> or a subtype of
 <code class="xref c member docutils literal">PyDateTime_TZInfoType</code>.  <em>ob</em> must not be <code>NULL</code>.  This function always
 succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTZInfo_CheckExact"><code class="sig-name">int PyTZInfo_CheckExact(PyObject *ob)</code></dt>
+  <dt id="c:function:PyTZInfo_CheckExact" data-pagefind-title="PyTZInfo_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTZInfo_CheckExact(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is of type <a class="reference internal" href="datetime.html#c:member:PyDateTime_TZInfoType"><code class="xref c member docutils literal">PyDateTime_TZInfoType</code></a>. <em>ob</em> must not be
 <code>NULL</code>.  This function always succeeds.</p>
 </dd>
 </dl>
 <p>Macros to create objects:</p>
 <dl class="c function">
-  <dt id="c:function:PyDate_FromDate"><code class="sig-name">PyObject* PyDate_FromDate(int year, int month, int day)</code></dt>
+  <dt id="c:function:PyDate_FromDate" data-pagefind-title="PyDate_FromDate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDate_FromDate(int year, int month, int day)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../library/datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a> object with the specified year, month and day.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_FromDateAndTime"><code class="sig-name">PyObject* PyDateTime_FromDateAndTime(int year, int month, int day, int hour, int minute, int second, int usecond)</code></dt>
+  <dt id="c:function:PyDateTime_FromDateAndTime" data-pagefind-title="PyDateTime_FromDateAndTime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDateTime_FromDateAndTime(int year, int month, int day, int hour, int minute, int second, int usecond)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> object with the specified year, month, day, hour,
 minute, second and microsecond.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_FromDateAndTimeAndFold"><code class="sig-name">PyObject* PyDateTime_FromDateAndTimeAndFold(int year, int month, int day, int hour, int minute, int second, int usecond, int fold)</code></dt>
+  <dt id="c:function:PyDateTime_FromDateAndTimeAndFold" data-pagefind-title="PyDateTime_FromDateAndTimeAndFold" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDateTime_FromDateAndTimeAndFold(int year, int month, int day, int hour, int minute, int second, int usecond, int fold)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> object with the specified year, month, day, hour,
 minute, second, microsecond and fold.</p>
 <div class="versionadded">
@@ -458,13 +460,13 @@ minute, second, microsecond and fold.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTime_FromTime"><code class="sig-name">PyObject* PyTime_FromTime(int hour, int minute, int second, int usecond)</code></dt>
+  <dt id="c:function:PyTime_FromTime" data-pagefind-title="PyTime_FromTime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTime_FromTime(int hour, int minute, int second, int usecond)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../library/datetime.html#py:class:datetime.time"><code class="xref py class docutils literal">datetime.time</code></a> object with the specified hour, minute, second and
 microsecond.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTime_FromTimeAndFold"><code class="sig-name">PyObject* PyTime_FromTimeAndFold(int hour, int minute, int second, int usecond, int fold)</code></dt>
+  <dt id="c:function:PyTime_FromTimeAndFold" data-pagefind-title="PyTime_FromTimeAndFold" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTime_FromTimeAndFold(int hour, int minute, int second, int usecond, int fold)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../library/datetime.html#py:class:datetime.time"><code class="xref py class docutils literal">datetime.time</code></a> object with the specified hour, minute, second,
 microsecond and fold.</p>
 <div class="versionadded">
@@ -473,7 +475,7 @@ microsecond and fold.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDelta_FromDSU"><code class="sig-name">PyObject* PyDelta_FromDSU(int days, int seconds, int useconds)</code></dt>
+  <dt id="c:function:PyDelta_FromDSU" data-pagefind-title="PyDelta_FromDSU" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDelta_FromDSU(int days, int seconds, int useconds)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../library/datetime.html#py:class:datetime.timedelta"><code class="xref py class docutils literal">datetime.timedelta</code></a> object representing the given number
 of days, seconds and microseconds.  Normalization is performed so that the
 resulting number of microseconds and seconds lie in the ranges documented for
@@ -481,7 +483,7 @@ resulting number of microseconds and seconds lie in the ranges documented for
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTimeZone_FromOffset"><code class="sig-name">PyObject* PyTimeZone_FromOffset(PyObject *offset)</code></dt>
+  <dt id="c:function:PyTimeZone_FromOffset" data-pagefind-title="PyTimeZone_FromOffset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTimeZone_FromOffset(PyObject *offset)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../library/datetime.html#py:class:datetime.timezone"><code class="xref py class docutils literal">datetime.timezone</code></a> object with an unnamed fixed offset
 represented by the <em>offset</em> argument.</p>
 <div class="versionadded">
@@ -490,7 +492,7 @@ represented by the <em>offset</em> argument.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTimeZone_FromOffsetAndName"><code class="sig-name">PyObject* PyTimeZone_FromOffsetAndName(PyObject *offset, PyObject *name)</code></dt>
+  <dt id="c:function:PyTimeZone_FromOffsetAndName" data-pagefind-title="PyTimeZone_FromOffsetAndName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTimeZone_FromOffsetAndName(PyObject *offset, PyObject *name)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../library/datetime.html#py:class:datetime.timezone"><code class="xref py class docutils literal">datetime.timezone</code></a> object with a fixed offset represented
 by the <em>offset</em> argument and with tzname <em>name</em>.</p>
 <div class="versionadded">
@@ -503,17 +505,17 @@ by the <em>offset</em> argument and with tzname <em>name</em>.</p>
 <a class="reference internal" href="datetime.html#c:type:PyDateTime_DateTime"><code class="xref c type docutils literal">PyDateTime_DateTime</code></a>).  The argument must not be <code>NULL</code>, and the type is
 not checked:</p>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_GET_YEAR"><code class="sig-name">int PyDateTime_GET_YEAR(PyDateTime_Date *o)</code></dt>
+  <dt id="c:function:PyDateTime_GET_YEAR" data-pagefind-title="PyDateTime_GET_YEAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_GET_YEAR(PyDateTime_Date *o)</code></dt>
   <dd><p>Return the year, as a positive int.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_GET_MONTH"><code class="sig-name">int PyDateTime_GET_MONTH(PyDateTime_Date *o)</code></dt>
+  <dt id="c:function:PyDateTime_GET_MONTH" data-pagefind-title="PyDateTime_GET_MONTH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_GET_MONTH(PyDateTime_Date *o)</code></dt>
   <dd><p>Return the month, as an int from 1 through 12.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_GET_DAY"><code class="sig-name">int PyDateTime_GET_DAY(PyDateTime_Date *o)</code></dt>
+  <dt id="c:function:PyDateTime_GET_DAY" data-pagefind-title="PyDateTime_GET_DAY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_GET_DAY(PyDateTime_Date *o)</code></dt>
   <dd><p>Return the day, as an int from 1 through 31.</p>
 </dd>
 </dl>
@@ -521,27 +523,27 @@ not checked:</p>
 instance of <a class="reference internal" href="datetime.html#c:type:PyDateTime_DateTime"><code class="xref c type docutils literal">PyDateTime_DateTime</code></a>, including subclasses. The argument
 must not be <code>NULL</code>, and the type is not checked:</p>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DATE_GET_HOUR"><code class="sig-name">int PyDateTime_DATE_GET_HOUR(PyDateTime_DateTime *o)</code></dt>
+  <dt id="c:function:PyDateTime_DATE_GET_HOUR" data-pagefind-title="PyDateTime_DATE_GET_HOUR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_DATE_GET_HOUR(PyDateTime_DateTime *o)</code></dt>
   <dd><p>Return the hour, as an int from 0 through 23.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DATE_GET_MINUTE"><code class="sig-name">int PyDateTime_DATE_GET_MINUTE(PyDateTime_DateTime *o)</code></dt>
+  <dt id="c:function:PyDateTime_DATE_GET_MINUTE" data-pagefind-title="PyDateTime_DATE_GET_MINUTE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_DATE_GET_MINUTE(PyDateTime_DateTime *o)</code></dt>
   <dd><p>Return the minute, as an int from 0 through 59.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DATE_GET_SECOND"><code class="sig-name">int PyDateTime_DATE_GET_SECOND(PyDateTime_DateTime *o)</code></dt>
+  <dt id="c:function:PyDateTime_DATE_GET_SECOND" data-pagefind-title="PyDateTime_DATE_GET_SECOND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_DATE_GET_SECOND(PyDateTime_DateTime *o)</code></dt>
   <dd><p>Return the second, as an int from 0 through 59.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DATE_GET_MICROSECOND"><code class="sig-name">int PyDateTime_DATE_GET_MICROSECOND(PyDateTime_DateTime *o)</code></dt>
+  <dt id="c:function:PyDateTime_DATE_GET_MICROSECOND" data-pagefind-title="PyDateTime_DATE_GET_MICROSECOND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_DATE_GET_MICROSECOND(PyDateTime_DateTime *o)</code></dt>
   <dd><p>Return the microsecond, as an int from 0 through 999999.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DATE_GET_FOLD"><code class="sig-name">int PyDateTime_DATE_GET_FOLD(PyDateTime_DateTime *o)</code></dt>
+  <dt id="c:function:PyDateTime_DATE_GET_FOLD" data-pagefind-title="PyDateTime_DATE_GET_FOLD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_DATE_GET_FOLD(PyDateTime_DateTime *o)</code></dt>
   <dd><p>Return the fold, as an int from 0 through 1.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -549,7 +551,7 @@ must not be <code>NULL</code>, and the type is not checked:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DATE_GET_TZINFO"><code class="sig-name">PyObject* PyDateTime_DATE_GET_TZINFO(PyDateTime_DateTime *o)</code></dt>
+  <dt id="c:function:PyDateTime_DATE_GET_TZINFO" data-pagefind-title="PyDateTime_DATE_GET_TZINFO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDateTime_DATE_GET_TZINFO(PyDateTime_DateTime *o)</code></dt>
   <dd><p>Return the tzinfo (which may be <code>None</code>).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -560,27 +562,27 @@ must not be <code>NULL</code>, and the type is not checked:</p>
 <a class="reference internal" href="datetime.html#c:type:PyDateTime_Time"><code class="xref c type docutils literal">PyDateTime_Time</code></a>, including subclasses. The argument must not be <code>NULL</code>,
 and the type is not checked:</p>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_TIME_GET_HOUR"><code class="sig-name">int PyDateTime_TIME_GET_HOUR(PyDateTime_Time *o)</code></dt>
+  <dt id="c:function:PyDateTime_TIME_GET_HOUR" data-pagefind-title="PyDateTime_TIME_GET_HOUR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_TIME_GET_HOUR(PyDateTime_Time *o)</code></dt>
   <dd><p>Return the hour, as an int from 0 through 23.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_TIME_GET_MINUTE"><code class="sig-name">int PyDateTime_TIME_GET_MINUTE(PyDateTime_Time *o)</code></dt>
+  <dt id="c:function:PyDateTime_TIME_GET_MINUTE" data-pagefind-title="PyDateTime_TIME_GET_MINUTE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_TIME_GET_MINUTE(PyDateTime_Time *o)</code></dt>
   <dd><p>Return the minute, as an int from 0 through 59.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_TIME_GET_SECOND"><code class="sig-name">int PyDateTime_TIME_GET_SECOND(PyDateTime_Time *o)</code></dt>
+  <dt id="c:function:PyDateTime_TIME_GET_SECOND" data-pagefind-title="PyDateTime_TIME_GET_SECOND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_TIME_GET_SECOND(PyDateTime_Time *o)</code></dt>
   <dd><p>Return the second, as an int from 0 through 59.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_TIME_GET_MICROSECOND"><code class="sig-name">int PyDateTime_TIME_GET_MICROSECOND(PyDateTime_Time *o)</code></dt>
+  <dt id="c:function:PyDateTime_TIME_GET_MICROSECOND" data-pagefind-title="PyDateTime_TIME_GET_MICROSECOND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_TIME_GET_MICROSECOND(PyDateTime_Time *o)</code></dt>
   <dd><p>Return the microsecond, as an int from 0 through 999999.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_TIME_GET_FOLD"><code class="sig-name">int PyDateTime_TIME_GET_FOLD(PyDateTime_Time *o)</code></dt>
+  <dt id="c:function:PyDateTime_TIME_GET_FOLD" data-pagefind-title="PyDateTime_TIME_GET_FOLD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_TIME_GET_FOLD(PyDateTime_Time *o)</code></dt>
   <dd><p>Return the fold, as an int from 0 through 1.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -588,7 +590,7 @@ and the type is not checked:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_TIME_GET_TZINFO"><code class="sig-name">PyObject* PyDateTime_TIME_GET_TZINFO(PyDateTime_Time *o)</code></dt>
+  <dt id="c:function:PyDateTime_TIME_GET_TZINFO" data-pagefind-title="PyDateTime_TIME_GET_TZINFO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDateTime_TIME_GET_TZINFO(PyDateTime_Time *o)</code></dt>
   <dd><p>Return the tzinfo (which may be <code>None</code>).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -599,7 +601,7 @@ and the type is not checked:</p>
 instance of <a class="reference internal" href="datetime.html#c:type:PyDateTime_Delta"><code class="xref c type docutils literal">PyDateTime_Delta</code></a>, including subclasses. The argument must
 not be <code>NULL</code>, and the type is not checked:</p>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DELTA_GET_DAYS"><code class="sig-name">int PyDateTime_DELTA_GET_DAYS(PyDateTime_Delta *o)</code></dt>
+  <dt id="c:function:PyDateTime_DELTA_GET_DAYS" data-pagefind-title="PyDateTime_DELTA_GET_DAYS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_DELTA_GET_DAYS(PyDateTime_Delta *o)</code></dt>
   <dd><p>Return the number of days, as an int from -999999999 to 999999999.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -607,7 +609,7 @@ not be <code>NULL</code>, and the type is not checked:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DELTA_GET_SECONDS"><code class="sig-name">int PyDateTime_DELTA_GET_SECONDS(PyDateTime_Delta *o)</code></dt>
+  <dt id="c:function:PyDateTime_DELTA_GET_SECONDS" data-pagefind-title="PyDateTime_DELTA_GET_SECONDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_DELTA_GET_SECONDS(PyDateTime_Delta *o)</code></dt>
   <dd><p>Return the number of seconds, as an int from 0 through 86399.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -615,7 +617,7 @@ not be <code>NULL</code>, and the type is not checked:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_DELTA_GET_MICROSECONDS"><code class="sig-name">int PyDateTime_DELTA_GET_MICROSECONDS(PyDateTime_Delta *o)</code></dt>
+  <dt id="c:function:PyDateTime_DELTA_GET_MICROSECONDS" data-pagefind-title="PyDateTime_DELTA_GET_MICROSECONDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyDateTime_DELTA_GET_MICROSECONDS(PyDateTime_Delta *o)</code></dt>
   <dd><p>Return the number of microseconds, as an int from 0 through 999999.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -624,13 +626,13 @@ not be <code>NULL</code>, and the type is not checked:</p>
 </dl>
 <p>Macros for the convenience of modules implementing the DB API:</p>
 <dl class="c function">
-  <dt id="c:function:PyDateTime_FromTimestamp"><code class="sig-name">PyObject* PyDateTime_FromTimestamp(PyObject *args)</code></dt>
+  <dt id="c:function:PyDateTime_FromTimestamp" data-pagefind-title="PyDateTime_FromTimestamp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDateTime_FromTimestamp(PyObject *args)</code></dt>
   <dd><p>Create and return a new <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> object given an argument
 tuple suitable for passing to <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.fromtimestamp"><code class="xref py method docutils literal">datetime.datetime.fromtimestamp()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyDate_FromTimestamp"><code class="sig-name">PyObject* PyDate_FromTimestamp(PyObject *args)</code></dt>
+  <dt id="c:function:PyDate_FromTimestamp" data-pagefind-title="PyDate_FromTimestamp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyDate_FromTimestamp(PyObject *args)</code></dt>
   <dd><p>Create and return a new <a class="reference internal" href="../library/datetime.html#py:class:datetime.date"><code class="xref py class docutils literal">datetime.date</code></a> object given an argument
 tuple suitable for passing to <a class="reference internal" href="../library/datetime.html#py:method:datetime.date.fromtimestamp"><code class="xref py method docutils literal">datetime.date.fromtimestamp()</code></a>.</p>
 </dd>
@@ -639,7 +641,7 @@ tuple suitable for passing to <a class="reference internal" href="../library/dat
 <p>The following symbols are exposed by the C API but should be considered
 internal-only.</p>
 <dl class="c macro">
-  <dt id="c:macro:PyDateTime_CAPSULE_NAME"><code class="sig-name">PyDateTime_CAPSULE_NAME</code></dt>
+  <dt id="c:macro:PyDateTime_CAPSULE_NAME" data-pagefind-title="PyDateTime_CAPSULE_NAME" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDateTime_CAPSULE_NAME</code></dt>
   <dd><p>Name of the datetime capsule to pass to <a class="reference internal" href="capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import()</code></a>.</p>
 <p>Internal usage only. Use <a class="reference internal" href="datetime.html#c:macro:PyDateTime_IMPORT"><code class="xref c macro docutils literal">PyDateTime_IMPORT</code></a> instead.</p>
 </dd>

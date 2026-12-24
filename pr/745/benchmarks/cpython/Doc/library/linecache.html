@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>linecache — Random access to text lines — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -363,7 +365,7 @@
       
       <h1 id="linecache-random-access-to-text-lines"><code class="xref py module docutils literal">linecache</code> — Random access to text lines</h1>
 <dl class="py module">
-  <dt id="py:module:linecache"><code class="sig-name">linecache</code></dt>
+  <dt id="py:module:linecache" data-pagefind-title="linecache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">linecache</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -381,7 +383,7 @@ function uses <a class="reference internal" href="tokenize.html#py:function:toke
 file; in the absence of an encoding token, the file encoding defaults to UTF-8.</p>
 <p>The <a class="reference internal" href="linecache.html#py:module:linecache" title="linecache: Provides random access to individual lines from text files."><code class="xref py module docutils literal">linecache</code></a> module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:linecache.getline"><code class="sig-name">getline(filename, lineno, module_globals=None)</code></dt>
+  <dt id="py:function:linecache.getline" data-pagefind-title="linecache.getline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getline(filename, lineno, module_globals=None)</code></dt>
   <dd><p>Get line <em>lineno</em> from file named <em>filename</em>. This function will never raise an
 exception — it will return <code>''</code> on errors (the terminating newline character
 will be included for lines that are found).</p>
@@ -403,20 +405,20 @@ it is looked up relative to the entries in the module search path, <code>sys.pat
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:linecache.clearcache"><code class="sig-name">clearcache()</code></dt>
+  <dt id="py:function:linecache.clearcache" data-pagefind-title="linecache.clearcache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clearcache()</code></dt>
   <dd><p>Clear the cache.  Use this function if you no longer need lines from files
 previously read using <a class="reference internal" href="linecache.html#py:function:linecache.getline"><code class="xref py function docutils literal">getline()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:linecache.checkcache"><code class="sig-name">checkcache(filename=None)</code></dt>
+  <dt id="py:function:linecache.checkcache" data-pagefind-title="linecache.checkcache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">checkcache(filename=None)</code></dt>
   <dd><p>Check the cache for validity.  Use this function if files in the cache  may have
 changed on disk, and you require the updated version.  If <em>filename</em> is omitted,
 it will check all the entries in the cache.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:linecache.lazycache"><code class="sig-name">lazycache(filename, module_globals)</code></dt>
+  <dt id="py:function:linecache.lazycache" data-pagefind-title="linecache.lazycache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lazycache(filename, module_globals)</code></dt>
   <dd><p>Capture enough detail about a non-file-based module to permit getting its
 lines later via <a class="reference internal" href="linecache.html#py:function:linecache.getline"><code class="xref py function docutils literal">getline()</code></a> even if <em>module_globals</em> is <code>None</code> in the later
 call. This avoids doing I/O until a line is actually needed, without having

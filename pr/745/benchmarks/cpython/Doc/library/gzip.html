@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>gzip — Support for gzip files — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="gzip-support-for-gzip-files"><code class="xref py module docutils literal">gzip</code> — Support for <strong class="program">gzip</strong> files</h1>
 <dl class="py module">
-  <dt id="py:module:gzip"><code class="sig-name">gzip</code></dt>
+  <dt id="py:module:gzip" data-pagefind-title="gzip" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gzip</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/gzip.py`</p>
@@ -398,7 +400,7 @@ ordinary <a class="reference internal" href="../glossary.html#term-file-object">
 <strong class="program">compress</strong> and <strong class="program">pack</strong>, are not supported by this module.</p>
 <p>The module defines the following items:</p>
 <dl class="py function">
-  <dt id="py:function:gzip.open"><code class="sig-name">open(filename, mode='rb', compresslevel=9, encoding=None, errors=None, newline=None)</code></dt>
+  <dt id="py:function:gzip.open" data-pagefind-title="gzip.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, mode='rb', compresslevel=9, encoding=None, errors=None, newline=None)</code></dt>
   <dd><p>Open a gzip-compressed file in binary or text mode, returning a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file
 object</span></a>.</p>
 <p>The <em>filename</em> argument can be an actual filename (a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or
@@ -430,7 +432,7 @@ and the <em>encoding</em>, <em>errors</em> and <em>newline</em> arguments.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:gzip.BadGzipFile"><em class="property">exception</em> <code class="sig-name">BadGzipFile</code></dt>
+  <dt id="py:exception:gzip.BadGzipFile" data-pagefind-title="gzip.BadGzipFile" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BadGzipFile</code></dt>
   <dd><p>An exception raised for invalid gzip files.  It inherits from <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.
 <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a> and <a class="reference internal" href="zlib.html#py:exception:zlib.error"><code class="xref py exception docutils literal">zlib.error</code></a> can also be raised for invalid gzip
 files.</p>
@@ -440,7 +442,7 @@ files.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:gzip.GzipFile"><em class="property">class</em> <code class="sig-name">GzipFile(filename=None, mode=None, compresslevel=9, fileobj=None, mtime=None)</code></dt>
+  <dt id="py:class:gzip.GzipFile" data-pagefind-title="gzip.GzipFile" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">GzipFile(filename=None, mode=None, compresslevel=9, fileobj=None, mtime=None)</code></dt>
   <dd><p>Constructor for the <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> class, which simulates most of the
 methods of a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, with the exception of the <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a>
 method.  At least one of <em>fileobj</em> and <em>filename</em> must be given a non-trivial
@@ -481,7 +483,7 @@ including iteration and the :keyword:`with` statement.  Only the
 <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a> method isn’t implemented.</p>
 <p><a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> also provides the following method and attribute:</p>
 <dl class="py method">
-  <dt id="py:method:gzip.GzipFile.peek"><code class="sig-name">peek(n)</code></dt>
+  <dt id="py:method:gzip.GzipFile.peek" data-pagefind-title="gzip.GzipFile.peek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">peek(n)</code></dt>
   <dd><p>Read <em>n</em> uncompressed bytes without advancing the file position.
 The number of bytes returned may be more or less than requested.</p>
 <div class="admonition note">
@@ -497,7 +499,7 @@ file object (e.g. if the <a class="reference internal" href="gzip.html#py:class:
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:gzip.GzipFile.mode"><code class="sig-name">mode</code></dt>
+  <dt id="py:attribute:gzip.GzipFile.mode" data-pagefind-title="gzip.GzipFile.mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mode</code></dt>
   <dd><p><code>'rb'</code> for reading and <code>'wb'</code> for writing.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -506,7 +508,7 @@ file object (e.g. if the <a class="reference internal" href="gzip.html#py:class:
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:gzip.GzipFile.mtime"><code class="sig-name">mtime</code></dt>
+  <dt id="py:attribute:gzip.GzipFile.mtime" data-pagefind-title="gzip.GzipFile.mtime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mtime</code></dt>
   <dd><p>When decompressing, this attribute is set to the last timestamp in the most
 recently read header.  It is an integer, holding the number of seconds
 since the Unix epoch (00:00:00 UTC, January 1, 1970).
@@ -514,7 +516,7 @@ The initial value before reading any headers is <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:gzip.GzipFile.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:gzip.GzipFile.name" data-pagefind-title="gzip.GzipFile.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The path to the gzip file on disk, as a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.
 Equivalent to the output of <a class="reference internal" href="os.html#py:function:os.fspath"><code class="xref py function docutils literal">os.fspath()</code></a> on the original input path,
 with no other normalization, resolution or expansion.</p>
@@ -561,7 +563,7 @@ attribute instead.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gzip.compress"><code class="sig-name">compress(data, compresslevel=9, *, mtime=0)</code></dt>
+  <dt id="py:function:gzip.compress" data-pagefind-title="gzip.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data, compresslevel=9, *, mtime=0)</code></dt>
   <dd><p>Compress the <em>data</em>, returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object containing
 the compressed data.  <em>compresslevel</em> and <em>mtime</em> have the same meaning as in
 the <a class="reference internal" href="gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> constructor above,
@@ -595,7 +597,7 @@ pass <code>None</code> to <em>mtime</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gzip.decompress"><code class="sig-name">decompress(data)</code></dt>
+  <dt id="py:function:gzip.decompress" data-pagefind-title="gzip.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompress(data)</code></dt>
   <dd><p>Decompress the <em>data</em>, returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object containing the
 uncompressed data. This function is capable of decompressing multi-member
 gzip data (multiple gzip blocks concatenated together). When the data is
@@ -659,27 +661,27 @@ By default, when you will execute the CLI, the default compression level is 6.</
 </div>
 <h3 id="command-line-options">Command-line options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:gzip.file"><code class="sig-name">file</code></dt>
+  <dt id="std:cmdoption:gzip.file" data-pagefind-title="gzip.file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">file</code></dt>
   <dd><p>If <em>file</em> is not specified, read from <a class="reference internal" href="sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin</code></a>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:gzip.--fast"><code class="sig-name">--fast</code></dt>
+  <dt id="std:cmdoption:gzip.--fast" data-pagefind-title="gzip.--fast" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--fast</code></dt>
   <dd><p>Indicates the fastest compression method (less compression).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:gzip.--best"><code class="sig-name">--best</code></dt>
+  <dt id="std:cmdoption:gzip.--best" data-pagefind-title="gzip.--best" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--best</code></dt>
   <dd><p>Indicates the slowest compression method (best compression).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:gzip.-d"><a id="std:cmdoption:gzip.--decompress"></a><code class="sig-name">-d, --decompress</code></dt>
+  <dt id="std:cmdoption:gzip.-d" data-pagefind-title="gzip.-d" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:gzip.--decompress"></a><code class="sig-name">-d, --decompress</code></dt>
   <dd><p>Decompress the given file.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:gzip.-h"><a id="std:cmdoption:gzip.--help"></a><code class="sig-name">-h, --help</code></dt>
+  <dt id="std:cmdoption:gzip.-h" data-pagefind-title="gzip.-h" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:gzip.--help"></a><code class="sig-name">-h, --help</code></dt>
   <dd><p>Show the help message.</p>
 </dd>
 </dl>

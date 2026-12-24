@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>hmac — Keyed-Hashing for Message Authentication — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -333,7 +335,7 @@
       
       <h1 id="hmac-keyed-hashing-for-message-authentication"><code class="xref py module docutils literal">hmac</code> — Keyed-Hashing for Message Authentication</h1>
 <dl class="py module">
-  <dt id="py:module:hmac"><code class="sig-name">hmac</code></dt>
+  <dt id="py:module:hmac" data-pagefind-title="hmac" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hmac</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -351,7 +353,7 @@ The interface allows to use any hash function with a <em>fixed</em> digest size.
 In particular, extendable output functions such as SHAKE-128 or SHAKE-256
 cannot be used with HMAC.</p>
 <dl class="py function">
-  <dt id="py:function:hmac.new"><code class="sig-name">new(key, msg=None, digestmod)</code></dt>
+  <dt id="py:function:hmac.new" data-pagefind-title="hmac.new" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">new(key, msg=None, digestmod)</code></dt>
   <dd><p>Return a new hmac object.  <em>key</em> is a bytes or bytearray object giving the
 secret key.  If <em>msg</em> is present, the method call <code>update(msg)</code> is made.
 <em>digestmod</em> is the digest name, digest constructor or module for the HMAC
@@ -371,7 +373,7 @@ argument to avoid awkwardness when you do not have an initial <em>msg</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:hmac.digest"><code class="sig-name">digest(key, msg, digest)</code></dt>
+  <dt id="py:function:hmac.digest" data-pagefind-title="hmac.digest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">digest(key, msg, digest)</code></dt>
   <dd><p>Return digest of <em>msg</em> for given secret <em>key</em> and <em>digest</em>. The
 function is equivalent to <code>HMAC(key, msg, digest).digest()</code>, but
 uses an optimized C or inline implementation, which is faster for messages
@@ -386,12 +388,12 @@ supported by OpenSSL.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:hmac.HMAC"><em class="property">class</em> <code class="sig-name">HMAC</code></dt>
+  <dt id="py:class:hmac.HMAC" data-pagefind-title="hmac.HMAC" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HMAC</code></dt>
   <dd><p>An HMAC object has the following methods:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:hmac.HMAC.update"><code class="sig-name">HMAC.update(msg)</code></dt>
+  <dt id="py:method:hmac.HMAC.update" data-pagefind-title="hmac.HMAC.update" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HMAC.update(msg)</code></dt>
   <dd><p>Update the hmac object with <em>msg</em>.  Repeated calls are equivalent to a
 single call with the concatenation of all the arguments:
 <code>m.update(a); m.update(b)</code> is equivalent to <code>m.update(a + b)</code>.</p>
@@ -402,7 +404,7 @@ single call with the concatenation of all the arguments:
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:hmac.HMAC.digest"><code class="sig-name">HMAC.digest()</code></dt>
+  <dt id="py:method:hmac.HMAC.digest" data-pagefind-title="hmac.HMAC.digest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HMAC.digest()</code></dt>
   <dd><p>Return the digest of the bytes passed to the <a class="reference internal" href="hmac.html#py:method:hmac.HMAC.update"><code class="xref py method docutils literal">update()</code></a> method so far.
 This bytes object will be the same length as the <em>digest_size</em> of the digest
 given to the constructor.  It may contain non-ASCII bytes, including NUL
@@ -417,7 +419,7 @@ to reduce the vulnerability to timing attacks.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:hmac.HMAC.hexdigest"><code class="sig-name">HMAC.hexdigest()</code></dt>
+  <dt id="py:method:hmac.HMAC.hexdigest" data-pagefind-title="hmac.HMAC.hexdigest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HMAC.hexdigest()</code></dt>
   <dd><p>Like <a class="reference internal" href="hmac.html#py:method:hmac.HMAC.digest"><code class="xref py method docutils literal">digest()</code></a> except the digest is returned as a string twice the
 length containing only hexadecimal digits.  This may be used to exchange the
 value safely in email or other non-binary environments.</p>
@@ -431,19 +433,19 @@ to reduce the vulnerability to timing attacks.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:hmac.HMAC.copy"><code class="sig-name">HMAC.copy()</code></dt>
+  <dt id="py:method:hmac.HMAC.copy" data-pagefind-title="hmac.HMAC.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HMAC.copy()</code></dt>
   <dd><p>Return a copy (“clone”) of the hmac object.  This can be used to efficiently
 compute the digests of strings that share a common initial substring.</p>
 </dd>
 </dl>
 <p>A hash object has the following attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:hmac.HMAC.digest_size"><code class="sig-name">HMAC.digest_size</code></dt>
+  <dt id="py:attribute:hmac.HMAC.digest_size" data-pagefind-title="hmac.HMAC.digest_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HMAC.digest_size</code></dt>
   <dd><p>The size of the resulting HMAC digest in bytes.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:hmac.HMAC.block_size"><code class="sig-name">HMAC.block_size</code></dt>
+  <dt id="py:attribute:hmac.HMAC.block_size" data-pagefind-title="hmac.HMAC.block_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HMAC.block_size</code></dt>
   <dd><p>The internal block size of the hash algorithm in bytes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -451,7 +453,7 @@ compute the digests of strings that share a common initial substring.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:hmac.HMAC.name"><code class="sig-name">HMAC.name</code></dt>
+  <dt id="py:attribute:hmac.HMAC.name" data-pagefind-title="hmac.HMAC.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HMAC.name</code></dt>
   <dd><p>The canonical name of this HMAC, always lowercase, e.g. <code>hmac-md5</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -465,7 +467,7 @@ and <code>HMAC.outer</code>.</p>
 </div>
 <p>This module also provides the following helper function:</p>
 <dl class="py function">
-  <dt id="py:function:hmac.compare_digest"><code class="sig-name">compare_digest(a, b)</code></dt>
+  <dt id="py:function:hmac.compare_digest" data-pagefind-title="hmac.compare_digest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare_digest(a, b)</code></dt>
   <dd><p>Return <code>a == b</code>.  This function uses an approach designed to prevent
 timing analysis by avoiding content-based short circuiting behaviour,
 making it appropriate for cryptography.  <em>a</em> and <em>b</em> must both be of the

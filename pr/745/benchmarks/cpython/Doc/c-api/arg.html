@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parsing arguments and building values — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -588,7 +590,7 @@ The returned <em>status</em> should be <code>1</code> for a successful conversio
 the conversion has failed.  When the conversion fails, the <em>converter</em> function
 should raise an exception and leave the content of <em>address</em> unmodified.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_CLEANUP_SUPPORTED"><code class="sig-name">Py_CLEANUP_SUPPORTED</code></dt>
+  <dt id="c:macro:Py_CLEANUP_SUPPORTED" data-pagefind-title="Py_CLEANUP_SUPPORTED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_CLEANUP_SUPPORTED</code></dt>
   <dd></dd>
 </dl>
 <p>If the <em>converter</em> returns <code class="xref c macro docutils literal">Py_CLEANUP_SUPPORTED</code>, it may get called a
@@ -682,20 +684,20 @@ of the format units, the variables at the addresses corresponding to that
 and the following format units are left untouched.</p>
 <h3 id="api-functions">API Functions</h3>
 <dl class="c function">
-  <dt id="c:function:PyArg_ParseTuple"><code class="sig-name">int PyArg_ParseTuple(PyObject *args, const char *format, ...)</code></dt>
+  <dt id="c:function:PyArg_ParseTuple" data-pagefind-title="PyArg_ParseTuple" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyArg_ParseTuple(PyObject *args, const char *format, ...)</code></dt>
   <dd><p>Parse the parameters of a function that takes only positional parameters into
 local variables.  Returns true on success; on failure, it returns false and
 raises the appropriate exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyArg_VaParse"><code class="sig-name">int PyArg_VaParse(PyObject *args, const char *format, va_list vargs)</code></dt>
+  <dt id="c:function:PyArg_VaParse" data-pagefind-title="PyArg_VaParse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyArg_VaParse(PyObject *args, const char *format, va_list vargs)</code></dt>
   <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple()</code></a>, except that it accepts a va_list rather
 than a variable number of arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyArg_ParseTupleAndKeywords"><code class="sig-name">int PyArg_ParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, ...)</code></dt>
+  <dt id="c:function:PyArg_ParseTupleAndKeywords" data-pagefind-title="PyArg_ParseTupleAndKeywords" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyArg_ParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, ...)</code></dt>
   <dd><p>Parse the parameters of a function that takes both positional and keyword
 parameters into local variables.
 The <em>keywords</em> argument is a <code>NULL</code>-terminated array of keyword parameter
@@ -723,13 +725,13 @@ Added support for non-ASCII keyword parameter names.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyArg_VaParseTupleAndKeywords"><code class="sig-name">int PyArg_VaParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, va_list vargs)</code></dt>
+  <dt id="c:function:PyArg_VaParseTupleAndKeywords" data-pagefind-title="PyArg_VaParseTupleAndKeywords" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyArg_VaParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, va_list vargs)</code></dt>
   <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a>, except that it accepts a
 va_list rather than a variable number of arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyArg_ValidateKeywordArguments"><code class="sig-name">int PyArg_ValidateKeywordArguments(PyObject *)</code></dt>
+  <dt id="c:function:PyArg_ValidateKeywordArguments" data-pagefind-title="PyArg_ValidateKeywordArguments" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyArg_ValidateKeywordArguments(PyObject *)</code></dt>
   <dd><p>Ensure that the keys in the keywords argument dictionary are strings.  This
 is only needed if <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a> is not used, since the
 latter already does this check.</p>
@@ -739,7 +741,7 @@ latter already does this check.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyArg_Parse"><code class="sig-name">int PyArg_Parse(PyObject *args, const char *format, ...)</code></dt>
+  <dt id="c:function:PyArg_Parse" data-pagefind-title="PyArg_Parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyArg_Parse(PyObject *args, const char *format, ...)</code></dt>
   <dd><p>Parse the parameter of a function that takes a single positional parameter
 into a local variable.  Returns true on success; on failure, it returns
 false and raises the appropriate exception.</p>
@@ -758,7 +760,7 @@ false and raises the appropriate exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyArg_UnpackTuple"><code class="sig-name">int PyArg_UnpackTuple(PyObject *args, const char *name, Py_ssize_t min, Py_ssize_t max, ...)</code></dt>
+  <dt id="c:function:PyArg_UnpackTuple" data-pagefind-title="PyArg_UnpackTuple" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyArg_UnpackTuple(PyObject *args, const char *name, Py_ssize_t min, Py_ssize_t max, ...)</code></dt>
   <dd><p>A simpler form of parameter retrieval which does not use a format string to
 specify the types of the arguments.  Functions which use this method to retrieve
 their parameters should be declared as <a class="reference internal" href="structures.html#c:macro:METH_VARARGS"><code class="xref c macro docutils literal">METH_VARARGS</code></a> in function or
@@ -795,7 +797,7 @@ this call to <a class="reference internal" href="arg.html#c:function:PyArg_Parse
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PY_CXX_CONST"><code class="sig-name">PY_CXX_CONST</code></dt>
+  <dt id="c:macro:PY_CXX_CONST" data-pagefind-title="PY_CXX_CONST" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PY_CXX_CONST</code></dt>
   <dd><p>The value to be inserted, if any, before :c:expr:`char * const *`
 in the <em>keywords</em> parameter declaration of
 <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords()</code></a> and
@@ -811,7 +813,7 @@ To override, define it to the desired value before including
 </dl>
 <h2 id="building-values">Building values</h2>
 <dl class="c function">
-  <dt id="c:function:Py_BuildValue"><code class="sig-name">PyObject* Py_BuildValue(const char *format, ...)</code></dt>
+  <dt id="c:function:Py_BuildValue" data-pagefind-title="Py_BuildValue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* Py_BuildValue(const char *format, ...)</code></dt>
   <dd><p>Create a new value based on a format string similar to those accepted by the
 <code>PyArg_Parse*</code> family of functions and a sequence of values.  Returns
 the value or <code>NULL</code> in the case of an error; an exception will be raised if
@@ -979,7 +981,7 @@ set and <code>NULL</code> returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_VaBuildValue"><code class="sig-name">PyObject* Py_VaBuildValue(const char *format, va_list vargs)</code></dt>
+  <dt id="c:function:Py_VaBuildValue" data-pagefind-title="Py_VaBuildValue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* Py_VaBuildValue(const char *format, va_list vargs)</code></dt>
   <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a>, except that it accepts a va_list
 rather than a variable number of arguments.</p>
 </dd>

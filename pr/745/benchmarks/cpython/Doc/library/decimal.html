@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>decimal — Decimal fixed-point and floating-point arithmetic — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -410,7 +412,7 @@
       
       <h1 id="decimal-decimal-fixed-point-and-floating-point-arithmetic"><code class="xref py module docutils literal">decimal</code> — Decimal fixed-point and floating-point arithmetic</h1>
 <dl class="py module">
-  <dt id="py:module:decimal"><code class="sig-name">decimal</code></dt>
+  <dt id="py:module:decimal" data-pagefind-title="decimal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decimal</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -725,7 +727,7 @@ types.</p>
 <a id="decimal-decimal"></a>
 <h2 id="decimal-objects">Decimal objects</h2>
 <dl class="py class">
-  <dt id="py:class:decimal.Decimal"><em class="property">class</em> <code class="sig-name">Decimal(value="0", context=None)</code></dt>
+  <dt id="py:class:decimal.Decimal" data-pagefind-title="decimal.Decimal" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Decimal(value="0", context=None)</code></dt>
   <dd><p>Construct a new <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> object based from <em>value</em>.</p>
 <p><em>value</em> can be an integer, string, tuple, <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, or another <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>
 object. If no <em>value</em> is given, returns <code>Decimal('0')</code>.  If <em>value</em> is a
@@ -822,7 +824,7 @@ numeric types are now fully supported.</p>
 <p>In addition to the standard numeric properties, decimal floating-point
 objects also have a number of specialized methods:</p>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.adjusted"><code class="sig-name">adjusted()</code></dt>
+  <dt id="py:method:decimal.Decimal.adjusted" data-pagefind-title="decimal.Decimal.adjusted" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">adjusted()</code></dt>
   <dd><p>Return the adjusted exponent after shifting out the coefficient’s
 rightmost digits until only the lead digit remains:
 <code>Decimal('321e+5').adjusted()</code> returns seven.  Used for determining the
@@ -830,7 +832,7 @@ position of the most significant digit with respect to the decimal point.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.as_integer_ratio"><code class="sig-name">as_integer_ratio()</code></dt>
+  <dt id="py:method:decimal.Decimal.as_integer_ratio" data-pagefind-title="decimal.Decimal.as_integer_ratio" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_integer_ratio()</code></dt>
   <dd><p>Return a pair <code>(n, d)</code> of integers that represent the given
 <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> instance as a fraction, in lowest terms and
 with a positive denominator:</p>
@@ -845,20 +847,20 @@ on NaNs.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.as_tuple"><code class="sig-name">as_tuple()</code></dt>
+  <dt id="py:method:decimal.Decimal.as_tuple" data-pagefind-title="decimal.Decimal.as_tuple" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_tuple()</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> representation of the number:
 <code>DecimalTuple(sign, digits, exponent)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.canonical"><code class="sig-name">canonical()</code></dt>
+  <dt id="py:method:decimal.Decimal.canonical" data-pagefind-title="decimal.Decimal.canonical" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">canonical()</code></dt>
   <dd><p>Return the canonical encoding of the argument.  Currently, the encoding of
 a <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> instance is always canonical, so this operation returns
 its argument unchanged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.compare"><code class="sig-name">compare(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.compare" data-pagefind-title="decimal.Decimal.compare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare(other, context=None)</code></dt>
   <dd><p>Compare the values of two Decimal instances.  <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.compare"><code class="xref py method docutils literal">compare()</code></a> returns a
 Decimal instance, and if either operand is a NaN then the result is a
 NaN:</p>
@@ -870,14 +872,14 @@ NaN:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.compare_signal"><code class="sig-name">compare_signal(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.compare_signal" data-pagefind-title="decimal.Decimal.compare_signal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare_signal(other, context=None)</code></dt>
   <dd><p>This operation is identical to the <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.compare"><code class="xref py method docutils literal">compare()</code></a> method, except that all
 NaNs signal.  That is, if neither operand is a signaling NaN then any
 quiet NaN operand is treated as though it were a signaling NaN.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.compare_total"><code class="sig-name">compare_total(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.compare_total" data-pagefind-title="decimal.Decimal.compare_total" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare_total(other, context=None)</code></dt>
   <dd><p>Compare two operands using their abstract representation rather than their
 numerical value.  Similar to the <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.compare"><code class="xref py method docutils literal">compare()</code></a> method, but the result
 gives a total ordering on <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> instances.  Two
@@ -900,7 +902,7 @@ InvalidOperation if the second operand cannot be converted exactly.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.compare_total_mag"><code class="sig-name">compare_total_mag(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.compare_total_mag" data-pagefind-title="decimal.Decimal.compare_total_mag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare_total_mag(other, context=None)</code></dt>
   <dd><p>Compare two operands using their abstract representation rather than their
 value as in <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.compare_total"><code class="xref py method docutils literal">compare_total()</code></a>, but ignoring the sign of each operand.
 <code>x.compare_total_mag(y)</code> is equivalent to
@@ -911,26 +913,26 @@ InvalidOperation if the second operand cannot be converted exactly.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.conjugate"><code class="sig-name">conjugate()</code></dt>
+  <dt id="py:method:decimal.Decimal.conjugate" data-pagefind-title="decimal.Decimal.conjugate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">conjugate()</code></dt>
   <dd><p>Just returns self, this method is only to comply with the Decimal
 Specification.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.copy_abs"><code class="sig-name">copy_abs()</code></dt>
+  <dt id="py:method:decimal.Decimal.copy_abs" data-pagefind-title="decimal.Decimal.copy_abs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy_abs()</code></dt>
   <dd><p>Return the absolute value of the argument.  This operation is unaffected
 by the context and is quiet: no flags are changed and no rounding is
 performed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.copy_negate"><code class="sig-name">copy_negate()</code></dt>
+  <dt id="py:method:decimal.Decimal.copy_negate" data-pagefind-title="decimal.Decimal.copy_negate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy_negate()</code></dt>
   <dd><p>Return the negation of the argument.  This operation is unaffected by the
 context and is quiet: no flags are changed and no rounding is performed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.copy_sign"><code class="sig-name">copy_sign(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.copy_sign" data-pagefind-title="decimal.Decimal.copy_sign" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy_sign(other, context=None)</code></dt>
   <dd><p>Return a copy of the first operand with the sign set to be the same as the
 sign of the second operand.  For example:</p>
 <blockquote>
@@ -944,7 +946,7 @@ InvalidOperation if the second operand cannot be converted exactly.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.exp"><code class="sig-name">exp(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.exp" data-pagefind-title="decimal.Decimal.exp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exp(context=None)</code></dt>
   <dd><p>Return the value of the (natural) exponential function <code>e**x</code> at the
 given number.  The result is correctly rounded using the
 <a class="reference internal" href="decimal.html#py:data:decimal.ROUND_HALF_EVEN"><code class="xref py data docutils literal">ROUND_HALF_EVEN</code></a> rounding mode.</p>
@@ -956,7 +958,7 @@ Decimal('2.561702493119680037517373933E+139')</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.from_float"><em class="property">classmethod</em> <code class="sig-name">from_float(f, /)</code></dt>
+  <dt id="py:method:decimal.Decimal.from_float" data-pagefind-title="decimal.Decimal.from_float" data-pagefind-index-attrs="data-pagefind-title"><em class="property">classmethod</em> <code class="sig-name">from_float(f, /)</code></dt>
   <dd><p>Alternative constructor that only accepts instances of <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> or
 <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.</p>
 <p>Note <code>Decimal.from_float(0.1)</code> is not the same as <code>Decimal('0.1')</code>.
@@ -984,7 +986,7 @@ Decimal('-Infinity')</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.from_number"><em class="property">classmethod</em> <code class="sig-name">from_number(number, /)</code></dt>
+  <dt id="py:method:decimal.Decimal.from_number" data-pagefind-title="decimal.Decimal.from_number" data-pagefind-index-attrs="data-pagefind-title"><em class="property">classmethod</em> <code class="sig-name">from_number(number, /)</code></dt>
   <dd><p>Alternative constructor that only accepts instances of
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> or <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>, but not strings
 or tuples.</p>
@@ -1001,7 +1003,7 @@ Decimal('3.14')</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.fma"><code class="sig-name">fma(other, third, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.fma" data-pagefind-title="decimal.Decimal.fma" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fma(other, third, context=None)</code></dt>
   <dd><p>Fused multiply-add.  Return self*other+third with no rounding of the
 intermediate product self*other.</p>
 <div class="highlight hl-code"><pre>
@@ -1010,80 +1012,80 @@ Decimal('11')</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_canonical"><code class="sig-name">is_canonical()</code></dt>
+  <dt id="py:method:decimal.Decimal.is_canonical" data-pagefind-title="decimal.Decimal.is_canonical" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_canonical()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is canonical and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
 otherwise.  Currently, a <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> instance is always canonical, so
 this operation always returns <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_finite"><code class="sig-name">is_finite()</code></dt>
+  <dt id="py:method:decimal.Decimal.is_finite" data-pagefind-title="decimal.Decimal.is_finite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_finite()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is a finite number, and
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if the argument is an infinity or a NaN.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_infinite"><code class="sig-name">is_infinite()</code></dt>
+  <dt id="py:method:decimal.Decimal.is_infinite" data-pagefind-title="decimal.Decimal.is_infinite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_infinite()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is either positive or negative
 infinity and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_nan"><code class="sig-name">is_nan()</code></dt>
+  <dt id="py:method:decimal.Decimal.is_nan" data-pagefind-title="decimal.Decimal.is_nan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_nan()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is a (quiet or signaling) NaN and
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_normal"><code class="sig-name">is_normal(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.is_normal" data-pagefind-title="decimal.Decimal.is_normal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_normal(context=None)</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is a <em>normal</em> finite number.  Return
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if the argument is zero, subnormal, infinite or a NaN.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_qnan"><code class="sig-name">is_qnan()</code></dt>
+  <dt id="py:method:decimal.Decimal.is_qnan" data-pagefind-title="decimal.Decimal.is_qnan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_qnan()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is a quiet NaN, and
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_signed"><code class="sig-name">is_signed()</code></dt>
+  <dt id="py:method:decimal.Decimal.is_signed" data-pagefind-title="decimal.Decimal.is_signed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_signed()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument has a negative sign and
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> otherwise.  Note that zeros and NaNs can both carry signs.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_snan"><code class="sig-name">is_snan()</code></dt>
+  <dt id="py:method:decimal.Decimal.is_snan" data-pagefind-title="decimal.Decimal.is_snan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_snan()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is a signaling NaN and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
 otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_subnormal"><code class="sig-name">is_subnormal(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.is_subnormal" data-pagefind-title="decimal.Decimal.is_subnormal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_subnormal(context=None)</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is subnormal, and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
 otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.is_zero"><code class="sig-name">is_zero()</code></dt>
+  <dt id="py:method:decimal.Decimal.is_zero" data-pagefind-title="decimal.Decimal.is_zero" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_zero()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the argument is a (positive or negative) zero and
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.ln"><code class="sig-name">ln(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.ln" data-pagefind-title="decimal.Decimal.ln" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ln(context=None)</code></dt>
   <dd><p>Return the natural (base e) logarithm of the operand.  The result is
 correctly rounded using the <a class="reference internal" href="decimal.html#py:data:decimal.ROUND_HALF_EVEN"><code class="xref py data docutils literal">ROUND_HALF_EVEN</code></a> rounding mode.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.log10"><code class="sig-name">log10(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.log10" data-pagefind-title="decimal.Decimal.log10" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">log10(context=None)</code></dt>
   <dd><p>Return the base ten logarithm of the operand.  The result is correctly
 rounded using the <a class="reference internal" href="decimal.html#py:data:decimal.ROUND_HALF_EVEN"><code class="xref py data docutils literal">ROUND_HALF_EVEN</code></a> rounding mode.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.logb"><code class="sig-name">logb(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.logb" data-pagefind-title="decimal.Decimal.logb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logb(context=None)</code></dt>
   <dd><p>For a nonzero number, return the adjusted exponent of its operand as a
 <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> instance.  If the operand is a zero then
 <code>Decimal('-Infinity')</code> is returned and the <a href="#" class="broken-link"><code class="xref py data docutils literal">DivisionByZero</code></a> flag
@@ -1092,34 +1094,34 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.logical_and"><code class="sig-name">logical_and(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.logical_and" data-pagefind-title="decimal.Decimal.logical_and" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logical_and(other, context=None)</code></dt>
   <dd><p><a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_and"><code class="xref py method docutils literal">logical_and()</code></a> is a logical operation which takes two <em>logical
 operands</em> (see <a href="decimal.html#logical-operands-label">Logical operands</a>).  The result is the
 digit-wise <code>and</code> of the two operands.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.logical_invert"><code class="sig-name">logical_invert(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.logical_invert" data-pagefind-title="decimal.Decimal.logical_invert" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logical_invert(context=None)</code></dt>
   <dd><p><a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_invert"><code class="xref py method docutils literal">logical_invert()</code></a> is a logical operation.  The
 result is the digit-wise inversion of the operand.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.logical_or"><code class="sig-name">logical_or(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.logical_or" data-pagefind-title="decimal.Decimal.logical_or" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logical_or(other, context=None)</code></dt>
   <dd><p><a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_or"><code class="xref py method docutils literal">logical_or()</code></a> is a logical operation which takes two <em>logical
 operands</em> (see <a href="decimal.html#logical-operands-label">Logical operands</a>).  The result is the
 digit-wise <code>or</code> of the two operands.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.logical_xor"><code class="sig-name">logical_xor(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.logical_xor" data-pagefind-title="decimal.Decimal.logical_xor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logical_xor(other, context=None)</code></dt>
   <dd><p><a class="reference internal" href="decimal.html#py:method:decimal.Decimal.logical_xor"><code class="xref py method docutils literal">logical_xor()</code></a> is a logical operation which takes two <em>logical
 operands</em> (see <a href="decimal.html#logical-operands-label">Logical operands</a>).  The result is the
 digit-wise exclusive or of the two operands.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.max"><code class="sig-name">max(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.max" data-pagefind-title="decimal.Decimal.max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">max(other, context=None)</code></dt>
   <dd><p>Like <code>max(self, other)</code> except that the context rounding rule is applied
 before returning and that <code>NaN</code> values are either signaled or
 ignored (depending on the context and whether they are signaling or
@@ -1127,13 +1129,13 @@ quiet).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.max_mag"><code class="sig-name">max_mag(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.max_mag" data-pagefind-title="decimal.Decimal.max_mag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">max_mag(other, context=None)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.max"><code class="xref py method docutils literal">max()</code></a> method, but the comparison is done using the
 absolute values of the operands.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.min"><code class="sig-name">min(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.min" data-pagefind-title="decimal.Decimal.min" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">min(other, context=None)</code></dt>
   <dd><p>Like <code>min(self, other)</code> except that the context rounding rule is applied
 before returning and that <code>NaN</code> values are either signaled or
 ignored (depending on the context and whether they are signaling or
@@ -1141,27 +1143,27 @@ quiet).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.min_mag"><code class="sig-name">min_mag(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.min_mag" data-pagefind-title="decimal.Decimal.min_mag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">min_mag(other, context=None)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.min"><code class="xref py method docutils literal">min()</code></a> method, but the comparison is done using the
 absolute values of the operands.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.next_minus"><code class="sig-name">next_minus(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.next_minus" data-pagefind-title="decimal.Decimal.next_minus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">next_minus(context=None)</code></dt>
   <dd><p>Return the largest number representable in the given context (or in the
 current thread’s context if no context is given) that is smaller than the
 given operand.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.next_plus"><code class="sig-name">next_plus(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.next_plus" data-pagefind-title="decimal.Decimal.next_plus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">next_plus(context=None)</code></dt>
   <dd><p>Return the smallest number representable in the given context (or in the
 current thread’s context if no context is given) that is larger than the
 given operand.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.next_toward"><code class="sig-name">next_toward(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.next_toward" data-pagefind-title="decimal.Decimal.next_toward" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">next_toward(other, context=None)</code></dt>
   <dd><p>If the two operands are unequal, return the number closest to the first
 operand in the direction of the second operand.  If both operands are
 numerically equal, return a copy of the first operand with the sign set to
@@ -1169,7 +1171,7 @@ be the same as the sign of the second operand.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.normalize"><code class="sig-name">normalize(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.normalize" data-pagefind-title="decimal.Decimal.normalize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">normalize(context=None)</code></dt>
   <dd><p>Used for producing canonical values of an equivalence
 class within either the current context or the specified context.</p>
 <p>This has the same semantics as the unary plus operation, except that if
@@ -1186,7 +1188,7 @@ as <code>reduce</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.number_class"><code class="sig-name">number_class(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.number_class" data-pagefind-title="decimal.Decimal.number_class" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">number_class(context=None)</code></dt>
   <dd><p>Return a string describing the <em>class</em> of the operand.  The returned value
 is one of the following ten strings.</p>
 <ul>
@@ -1214,7 +1216,7 @@ is one of the following ten strings.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.quantize"><code class="sig-name">quantize(exp, rounding=None, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.quantize" data-pagefind-title="decimal.Decimal.quantize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">quantize(exp, rounding=None, context=None)</code></dt>
   <dd><p>Return a value equal to the first operand after rounding and having the
 exponent of the second operand.</p>
 <div class="highlight hl-code"><pre>
@@ -1237,14 +1239,14 @@ the current thread’s context is used.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.radix"><code class="sig-name">radix()</code></dt>
+  <dt id="py:method:decimal.Decimal.radix" data-pagefind-title="decimal.Decimal.radix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">radix()</code></dt>
   <dd><p>Return <code>Decimal(10)</code>, the radix (base) in which the <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>
 class does all its arithmetic.  Included for compatibility with the
 specification.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.remainder_near"><code class="sig-name">remainder_near(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.remainder_near" data-pagefind-title="decimal.Decimal.remainder_near" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remainder_near(other, context=None)</code></dt>
   <dd><p>Return the remainder from dividing <em>self</em> by <em>other</em>.  This differs from
 <code>self % other</code> in that the sign of the remainder is chosen so as to
 minimize its absolute value.  More precisely, the return value is
@@ -1262,7 +1264,7 @@ Decimal('-5')</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.rotate"><code class="sig-name">rotate(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.rotate" data-pagefind-title="decimal.Decimal.rotate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rotate(other, context=None)</code></dt>
   <dd><p>Return the result of rotating the digits of the first operand by an amount
 specified by the second operand.  The second operand must be an integer in
 the range -precision through precision.  The absolute value of the second
@@ -1274,7 +1276,7 @@ are unchanged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.same_quantum"><code class="sig-name">same_quantum(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.same_quantum" data-pagefind-title="decimal.Decimal.same_quantum" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">same_quantum(other, context=None)</code></dt>
   <dd><p>Test whether self and other have the same exponent or whether both are
 <code>NaN</code>.</p>
 <p>This operation is unaffected by context and is quiet: no flags are changed
@@ -1283,14 +1285,14 @@ InvalidOperation if the second operand cannot be converted exactly.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.scaleb"><code class="sig-name">scaleb(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.scaleb" data-pagefind-title="decimal.Decimal.scaleb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">scaleb(other, context=None)</code></dt>
   <dd><p>Return the first operand with exponent adjusted by the second.
 Equivalently, return the first operand multiplied by <code>10**other</code>.  The
 second operand must be an integer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.shift"><code class="sig-name">shift(other, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.shift" data-pagefind-title="decimal.Decimal.shift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shift(other, context=None)</code></dt>
   <dd><p>Return the result of shifting the digits of the first operand by an amount
 specified by the second operand.  The second operand must be an integer in
 the range -precision through precision.  The absolute value of the second
@@ -1301,12 +1303,12 @@ exponent of the first operand are unchanged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.sqrt"><code class="sig-name">sqrt(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.sqrt" data-pagefind-title="decimal.Decimal.sqrt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqrt(context=None)</code></dt>
   <dd><p>Return the square root of the argument to full precision.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.to_eng_string"><code class="sig-name">to_eng_string(context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.to_eng_string" data-pagefind-title="decimal.Decimal.to_eng_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">to_eng_string(context=None)</code></dt>
   <dd><p>Convert to a string, using engineering notation if an exponent is needed.</p>
 <p>Engineering notation has an exponent which is a multiple of 3.  This
 can leave up to 3 digits to the left of the decimal place and may
@@ -1315,13 +1317,13 @@ require the addition of either one or two trailing zeros.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.to_integral"><code class="sig-name">to_integral(rounding=None, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.to_integral" data-pagefind-title="decimal.Decimal.to_integral" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">to_integral(rounding=None, context=None)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.to_integral_value"><code class="xref py method docutils literal">to_integral_value()</code></a> method.  The <code>to_integral</code>
 name has been kept for compatibility with older versions.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.to_integral_exact"><code class="sig-name">to_integral_exact(rounding=None, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.to_integral_exact" data-pagefind-title="decimal.Decimal.to_integral_exact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">to_integral_exact(rounding=None, context=None)</code></dt>
   <dd><p>Round to the nearest integer, signaling <a href="#" class="broken-link"><code class="xref py data docutils literal">Inexact</code></a> or
 <a href="#" class="broken-link"><code class="xref py data docutils literal">Rounded</code></a> as appropriate if rounding occurs.  The rounding mode is
 determined by the <code>rounding</code> parameter if given, else by the given
@@ -1330,7 +1332,7 @@ current context is used.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Decimal.to_integral_value"><code class="sig-name">to_integral_value(rounding=None, context=None)</code></dt>
+  <dt id="py:method:decimal.Decimal.to_integral_value" data-pagefind-title="decimal.Decimal.to_integral_value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">to_integral_value(rounding=None, context=None)</code></dt>
   <dd><p>Round to the nearest integer without signaling <a href="#" class="broken-link"><code class="xref py data docutils literal">Inexact</code></a> or
 <a href="#" class="broken-link"><code class="xref py data docutils literal">Rounded</code></a>.  If given, applies <em>rounding</em>; otherwise, uses the
 rounding method in either the supplied <em>context</em> or the current context.</p>
@@ -1399,19 +1401,19 @@ the range for exponents.</p>
 <p>Each thread has its own current context which is accessed or changed using the
 <a class="reference internal" href="decimal.html#py:function:decimal.getcontext"><code class="xref py function docutils literal">getcontext()</code></a> and <a class="reference internal" href="decimal.html#py:function:decimal.setcontext"><code class="xref py function docutils literal">setcontext()</code></a> functions:</p>
 <dl class="py function">
-  <dt id="py:function:decimal.getcontext"><code class="sig-name">getcontext()</code></dt>
+  <dt id="py:function:decimal.getcontext" data-pagefind-title="decimal.getcontext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getcontext()</code></dt>
   <dd><p>Return the current context for the active thread.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:decimal.setcontext"><code class="sig-name">setcontext(c, /)</code></dt>
+  <dt id="py:function:decimal.setcontext" data-pagefind-title="decimal.setcontext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setcontext(c, /)</code></dt>
   <dd><p>Set the current context for the active thread to <em>c</em>.</p>
 </dd>
 </dl>
 <p>You can also use the :keyword:`with` statement and the <a class="reference internal" href="decimal.html#py:function:decimal.localcontext"><code class="xref py function docutils literal">localcontext()</code></a>
 function to temporarily change the active context.</p>
 <dl class="py function">
-  <dt id="py:function:decimal.localcontext"><code class="sig-name">localcontext(ctx=None, **kwargs)</code></dt>
+  <dt id="py:function:decimal.localcontext" data-pagefind-title="decimal.localcontext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">localcontext(ctx=None, **kwargs)</code></dt>
   <dd><p>Return a context manager that will set the current context for the active thread
 to a copy of <em>ctx</em> on entry to the with-statement and restore the previous context
 when exiting the with-statement. If no context is specified, a copy of the
@@ -1443,7 +1445,7 @@ invalid value for an attribute.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:decimal.IEEEContext"><code class="sig-name">IEEEContext(bits)</code></dt>
+  <dt id="py:function:decimal.IEEEContext" data-pagefind-title="decimal.IEEEContext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IEEEContext(bits)</code></dt>
   <dd><p>Return a context object initialized to the proper values for one of the
 IEEE interchange formats.  The argument must be a multiple of 32 and less
 than <a class="reference internal" href="decimal.html#py:data:decimal.IEEE_CONTEXT_MAX_BITS"><code class="xref py data docutils literal">IEEE_CONTEXT_MAX_BITS</code></a>.</p>
@@ -1455,7 +1457,7 @@ than <a class="reference internal" href="decimal.html#py:data:decimal.IEEE_CONTE
 <p>New contexts can also be created using the <a class="reference internal" href="decimal.html#py:class:decimal.Context"><code class="xref py class docutils literal">Context</code></a> constructor
 described below. In addition, the module provides three pre-made contexts:</p>
 <dl class="py data">
-  <dt id="py:data:decimal.BasicContext"><code class="sig-name">BasicContext</code></dt>
+  <dt id="py:data:decimal.BasicContext" data-pagefind-title="decimal.BasicContext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BasicContext</code></dt>
   <dd><p>This is a standard context defined by the General Decimal Arithmetic
 Specification.  Precision is set to nine.  Rounding is set to
 <a class="reference internal" href="decimal.html#py:data:decimal.ROUND_HALF_UP"><code class="xref py data docutils literal">ROUND_HALF_UP</code></a>.  All flags are cleared.  All traps are enabled (treated
@@ -1465,7 +1467,7 @@ as exceptions) except <a href="#" class="broken-link"><code class="xref py data 
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.ExtendedContext"><code class="sig-name">ExtendedContext</code></dt>
+  <dt id="py:data:decimal.ExtendedContext" data-pagefind-title="decimal.ExtendedContext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ExtendedContext</code></dt>
   <dd><p>This is a standard context defined by the General Decimal Arithmetic
 Specification.  Precision is set to nine.  Rounding is set to
 <a class="reference internal" href="decimal.html#py:data:decimal.ROUND_HALF_EVEN"><code class="xref py data docutils literal">ROUND_HALF_EVEN</code></a>.  All flags are cleared.  No traps are enabled (so that
@@ -1477,7 +1479,7 @@ presence of conditions that would otherwise halt the program.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.DefaultContext"><code class="sig-name">DefaultContext</code></dt>
+  <dt id="py:data:decimal.DefaultContext" data-pagefind-title="decimal.DefaultContext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DefaultContext</code></dt>
   <dd><p>This context is used by the <a class="reference internal" href="decimal.html#py:class:decimal.Context"><code class="xref py class docutils literal">Context</code></a> constructor as a prototype for new
 contexts.  Changing a field (such a precision) has the effect of changing the
 default for new contexts created by the <a class="reference internal" href="decimal.html#py:class:decimal.Context"><code class="xref py class docutils literal">Context</code></a> constructor.</p>
@@ -1496,45 +1498,45 @@ and enabled traps for <a class="reference internal" href="decimal.html#py:class:
 <p>In addition to the three supplied contexts, new contexts can be created with the
 <a class="reference internal" href="decimal.html#py:class:decimal.Context"><code class="xref py class docutils literal">Context</code></a> constructor.</p>
 <dl class="py class">
-  <dt id="py:class:decimal.Context"><em class="property">class</em> <code class="sig-name">Context(prec=None, rounding=None, Emin=None, Emax=None, capitals=None, clamp=None, flags=None, traps=None)</code></dt>
+  <dt id="py:class:decimal.Context" data-pagefind-title="decimal.Context" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Context(prec=None, rounding=None, Emin=None, Emax=None, capitals=None, clamp=None, flags=None, traps=None)</code></dt>
   <dd><p>Creates a new context.  If a field is not specified or is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the
 default values are copied from the <a class="reference internal" href="decimal.html#py:data:decimal.DefaultContext"><code class="xref py data docutils literal">DefaultContext</code></a>.  If the <em>flags</em>
 field is not specified or is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, all flags are cleared.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:decimal.Context.prec"><code class="sig-name">prec</code></dt>
+  <dt id="py:attribute:decimal.Context.prec" data-pagefind-title="decimal.Context.prec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">prec</code></dt>
   <dd><p>An integer in the range [<code>1</code>, <a class="reference internal" href="decimal.html#py:data:decimal.MAX_PREC"><code class="xref py data docutils literal">MAX_PREC</code></a>] that sets
 the precision for arithmetic operations in the context.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:decimal.Context.rounding"><code class="sig-name">rounding</code></dt>
+  <dt id="py:attribute:decimal.Context.rounding" data-pagefind-title="decimal.Context.rounding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rounding</code></dt>
   <dd><p>One of the constants listed in the section <a href="#rounding-modes">Rounding Modes</a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:decimal.Context.traps"><code class="sig-name">traps</code></dt>
-  <dt id="py:attribute:decimal.Context.flags"><code class="sig-name">flags</code></dt>
+  <dt id="py:attribute:decimal.Context.traps" data-pagefind-title="decimal.Context.traps" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">traps</code></dt>
+  <dt id="py:attribute:decimal.Context.flags" data-pagefind-title="decimal.Context.flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags</code></dt>
   <dd><p>Lists of any signals to be set. Generally, new contexts should only set
 traps and leave the flags clear.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:decimal.Context.Emin"><code class="sig-name">Emin</code></dt>
-  <dt id="py:attribute:decimal.Context.Emax"><code class="sig-name">Emax</code></dt>
+  <dt id="py:attribute:decimal.Context.Emin" data-pagefind-title="decimal.Context.Emin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Emin</code></dt>
+  <dt id="py:attribute:decimal.Context.Emax" data-pagefind-title="decimal.Context.Emax" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Emax</code></dt>
   <dd><p>Integers specifying the outer limits allowable for exponents. <em>Emin</em> must
 be in the range [<a class="reference internal" href="decimal.html#py:data:decimal.MIN_EMIN"><code class="xref py data docutils literal">MIN_EMIN</code></a>, <code>0</code>], <em>Emax</em> in the range
 [<code>0</code>, <a class="reference internal" href="decimal.html#py:data:decimal.MAX_EMAX"><code class="xref py data docutils literal">MAX_EMAX</code></a>].</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:decimal.Context.capitals"><code class="sig-name">capitals</code></dt>
+  <dt id="py:attribute:decimal.Context.capitals" data-pagefind-title="decimal.Context.capitals" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">capitals</code></dt>
   <dd><p>Either <code>0</code> or <code>1</code> (the default). If set to
 <code>1</code>, exponents are printed with a capital <code>E</code>; otherwise, a
 lowercase <code>e</code> is used: <code>Decimal('6.02e+23')</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:decimal.Context.clamp"><code class="sig-name">clamp</code></dt>
+  <dt id="py:attribute:decimal.Context.clamp" data-pagefind-title="decimal.Context.clamp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clamp</code></dt>
   <dd><p>Either <code>0</code> (the default) or <code>1</code>.  If set to <code>1</code>, the exponent <code>e</code>
 of a <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> instance representable in this context is strictly
 limited to the range <code>Emin - prec + 1 &lt;= e &lt;= Emax - prec + 1</code>.
@@ -1562,12 +1564,12 @@ equivalent to <code>x.exp(context=C)</code>.  Each <a class="reference internal"
 Python integer (an instance of <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) anywhere that a
 Decimal instance is accepted.</p>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.clear_flags"><code class="sig-name">clear_flags()</code></dt>
+  <dt id="py:method:decimal.Context.clear_flags" data-pagefind-title="decimal.Context.clear_flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear_flags()</code></dt>
   <dd><p>Resets all of the flags to <code>0</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.clear_traps"><code class="sig-name">clear_traps()</code></dt>
+  <dt id="py:method:decimal.Context.clear_traps" data-pagefind-title="decimal.Context.clear_traps" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear_traps()</code></dt>
   <dd><p>Resets all of the traps to <code>0</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -1575,17 +1577,17 @@ Decimal instance is accepted.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.copy"><code class="sig-name">copy()</code></dt>
+  <dt id="py:method:decimal.Context.copy" data-pagefind-title="decimal.Context.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy()</code></dt>
   <dd><p>Return a duplicate of the context.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.copy_decimal"><code class="sig-name">copy_decimal(num, /)</code></dt>
+  <dt id="py:method:decimal.Context.copy_decimal" data-pagefind-title="decimal.Context.copy_decimal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy_decimal(num, /)</code></dt>
   <dd><p>Return a copy of the Decimal instance num.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.create_decimal"><code class="sig-name">create_decimal(num='0', /)</code></dt>
+  <dt id="py:method:decimal.Context.create_decimal" data-pagefind-title="decimal.Context.create_decimal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_decimal(num='0', /)</code></dt>
   <dd><p>Creates a new Decimal instance from <em>num</em> but using <em>self</em> as
 context. Unlike the <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> constructor, the context precision,
 rounding method, flags, and traps are applied to the conversion.</p>
@@ -1606,7 +1608,7 @@ underscores are permitted.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.create_decimal_from_float"><code class="sig-name">create_decimal_from_float(f, /)</code></dt>
+  <dt id="py:method:decimal.Context.create_decimal_from_float" data-pagefind-title="decimal.Context.create_decimal_from_float" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_decimal_from_float(f, /)</code></dt>
   <dd><p>Creates a new Decimal instance from a float <em>f</em> but rounding using <em>self</em>
 as the context.  Unlike the <a class="reference internal" href="decimal.html#py:method:decimal.Decimal.from_float"><code class="xref py method docutils literal">Decimal.from_float()</code></a> class method,
 the context precision, rounding method, flags, and traps are applied to
@@ -1626,14 +1628,14 @@ decimal.Inexact: None</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.Etiny"><code class="sig-name">Etiny()</code></dt>
+  <dt id="py:method:decimal.Context.Etiny" data-pagefind-title="decimal.Context.Etiny" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Etiny()</code></dt>
   <dd><p>Returns a value equal to <code>Emin - prec + 1</code> which is the minimum exponent
 value for subnormal results.  When underflow occurs, the exponent is set
 to <a href="#" class="broken-link"><code class="xref py data docutils literal">Etiny</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.Etop"><code class="sig-name">Etop()</code></dt>
+  <dt id="py:method:decimal.Context.Etop" data-pagefind-title="decimal.Context.Etop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Etop()</code></dt>
   <dd><p>Returns a value equal to <code>Emax - prec + 1</code>.</p>
 </dd>
 </dl>
@@ -1644,229 +1646,229 @@ context methods for calculating within a specific context.  The methods are
 similar to those for the <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> class and are only briefly
 recounted here.</p>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.abs"><code class="sig-name">abs(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.abs" data-pagefind-title="decimal.Context.abs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">abs(x, /)</code></dt>
   <dd><p>Returns the absolute value of <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.add"><code class="sig-name">add(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.add" data-pagefind-title="decimal.Context.add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add(x, y, /)</code></dt>
   <dd><p>Return the sum of <em>x</em> and <em>y</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.canonical"><code class="sig-name">canonical(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.canonical" data-pagefind-title="decimal.Context.canonical" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">canonical(x, /)</code></dt>
   <dd><p>Returns the same Decimal object <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.compare"><code class="sig-name">compare(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.compare" data-pagefind-title="decimal.Context.compare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare(x, y, /)</code></dt>
   <dd><p>Compares <em>x</em> and <em>y</em> numerically.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.compare_signal"><code class="sig-name">compare_signal(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.compare_signal" data-pagefind-title="decimal.Context.compare_signal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare_signal(x, y, /)</code></dt>
   <dd><p>Compares the values of the two operands numerically.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.compare_total"><code class="sig-name">compare_total(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.compare_total" data-pagefind-title="decimal.Context.compare_total" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare_total(x, y, /)</code></dt>
   <dd><p>Compares two operands using their abstract representation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.compare_total_mag"><code class="sig-name">compare_total_mag(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.compare_total_mag" data-pagefind-title="decimal.Context.compare_total_mag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compare_total_mag(x, y, /)</code></dt>
   <dd><p>Compares two operands using their abstract representation, ignoring sign.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.copy_abs"><code class="sig-name">copy_abs(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.copy_abs" data-pagefind-title="decimal.Context.copy_abs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy_abs(x, /)</code></dt>
   <dd><p>Returns a copy of <em>x</em> with the sign set to 0.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.copy_negate"><code class="sig-name">copy_negate(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.copy_negate" data-pagefind-title="decimal.Context.copy_negate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy_negate(x, /)</code></dt>
   <dd><p>Returns a copy of <em>x</em> with the sign inverted.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.copy_sign"><code class="sig-name">copy_sign(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.copy_sign" data-pagefind-title="decimal.Context.copy_sign" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy_sign(x, y, /)</code></dt>
   <dd><p>Copies the sign from <em>y</em> to <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.divide"><code class="sig-name">divide(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.divide" data-pagefind-title="decimal.Context.divide" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">divide(x, y, /)</code></dt>
   <dd><p>Return <em>x</em> divided by <em>y</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.divide_int"><code class="sig-name">divide_int(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.divide_int" data-pagefind-title="decimal.Context.divide_int" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">divide_int(x, y, /)</code></dt>
   <dd><p>Return <em>x</em> divided by <em>y</em>, truncated to an integer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.divmod"><code class="sig-name">divmod(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.divmod" data-pagefind-title="decimal.Context.divmod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">divmod(x, y, /)</code></dt>
   <dd><p>Divides two numbers and returns the integer part of the result.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.exp"><code class="sig-name">exp(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.exp" data-pagefind-title="decimal.Context.exp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exp(x, /)</code></dt>
   <dd><p>Returns <code>e ** x</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.fma"><code class="sig-name">fma(x, y, z, /)</code></dt>
+  <dt id="py:method:decimal.Context.fma" data-pagefind-title="decimal.Context.fma" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fma(x, y, z, /)</code></dt>
   <dd><p>Returns <em>x</em> multiplied by <em>y</em>, plus <em>z</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_canonical"><code class="sig-name">is_canonical(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_canonical" data-pagefind-title="decimal.Context.is_canonical" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_canonical(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is canonical; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_finite"><code class="sig-name">is_finite(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_finite" data-pagefind-title="decimal.Context.is_finite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_finite(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is finite; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_infinite"><code class="sig-name">is_infinite(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_infinite" data-pagefind-title="decimal.Context.is_infinite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_infinite(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is infinite; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_nan"><code class="sig-name">is_nan(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_nan" data-pagefind-title="decimal.Context.is_nan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_nan(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is a qNaN or sNaN; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_normal"><code class="sig-name">is_normal(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_normal" data-pagefind-title="decimal.Context.is_normal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_normal(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is a normal number; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_qnan"><code class="sig-name">is_qnan(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_qnan" data-pagefind-title="decimal.Context.is_qnan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_qnan(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is a quiet NaN; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_signed"><code class="sig-name">is_signed(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_signed" data-pagefind-title="decimal.Context.is_signed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_signed(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is negative; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_snan"><code class="sig-name">is_snan(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_snan" data-pagefind-title="decimal.Context.is_snan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_snan(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is a signaling NaN; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_subnormal"><code class="sig-name">is_subnormal(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_subnormal" data-pagefind-title="decimal.Context.is_subnormal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_subnormal(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is subnormal; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.is_zero"><code class="sig-name">is_zero(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.is_zero" data-pagefind-title="decimal.Context.is_zero" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_zero(x, /)</code></dt>
   <dd><p>Returns <code>True</code> if <em>x</em> is a zero; otherwise returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.ln"><code class="sig-name">ln(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.ln" data-pagefind-title="decimal.Context.ln" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ln(x, /)</code></dt>
   <dd><p>Returns the natural (base e) logarithm of <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.log10"><code class="sig-name">log10(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.log10" data-pagefind-title="decimal.Context.log10" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">log10(x, /)</code></dt>
   <dd><p>Returns the base 10 logarithm of <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.logb"><code class="sig-name">logb(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.logb" data-pagefind-title="decimal.Context.logb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logb(x, /)</code></dt>
   <dd><p>Returns the exponent of the magnitude of the operand’s MSD.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.logical_and"><code class="sig-name">logical_and(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.logical_and" data-pagefind-title="decimal.Context.logical_and" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logical_and(x, y, /)</code></dt>
   <dd><p>Applies the logical operation <em>and</em> between each operand’s digits.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.logical_invert"><code class="sig-name">logical_invert(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.logical_invert" data-pagefind-title="decimal.Context.logical_invert" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logical_invert(x, /)</code></dt>
   <dd><p>Invert all the digits in <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.logical_or"><code class="sig-name">logical_or(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.logical_or" data-pagefind-title="decimal.Context.logical_or" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logical_or(x, y, /)</code></dt>
   <dd><p>Applies the logical operation <em>or</em> between each operand’s digits.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.logical_xor"><code class="sig-name">logical_xor(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.logical_xor" data-pagefind-title="decimal.Context.logical_xor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logical_xor(x, y, /)</code></dt>
   <dd><p>Applies the logical operation <em>xor</em> between each operand’s digits.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.max"><code class="sig-name">max(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.max" data-pagefind-title="decimal.Context.max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">max(x, y, /)</code></dt>
   <dd><p>Compares two values numerically and returns the maximum.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.max_mag"><code class="sig-name">max_mag(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.max_mag" data-pagefind-title="decimal.Context.max_mag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">max_mag(x, y, /)</code></dt>
   <dd><p>Compares the values numerically with their sign ignored.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.min"><code class="sig-name">min(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.min" data-pagefind-title="decimal.Context.min" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">min(x, y, /)</code></dt>
   <dd><p>Compares two values numerically and returns the minimum.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.min_mag"><code class="sig-name">min_mag(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.min_mag" data-pagefind-title="decimal.Context.min_mag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">min_mag(x, y, /)</code></dt>
   <dd><p>Compares the values numerically with their sign ignored.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.minus"><code class="sig-name">minus(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.minus" data-pagefind-title="decimal.Context.minus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">minus(x, /)</code></dt>
   <dd><p>Minus corresponds to the unary prefix minus operator in Python.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.multiply"><code class="sig-name">multiply(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.multiply" data-pagefind-title="decimal.Context.multiply" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">multiply(x, y, /)</code></dt>
   <dd><p>Return the product of <em>x</em> and <em>y</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.next_minus"><code class="sig-name">next_minus(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.next_minus" data-pagefind-title="decimal.Context.next_minus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">next_minus(x, /)</code></dt>
   <dd><p>Returns the largest representable number smaller than <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.next_plus"><code class="sig-name">next_plus(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.next_plus" data-pagefind-title="decimal.Context.next_plus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">next_plus(x, /)</code></dt>
   <dd><p>Returns the smallest representable number larger than <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.next_toward"><code class="sig-name">next_toward(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.next_toward" data-pagefind-title="decimal.Context.next_toward" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">next_toward(x, y, /)</code></dt>
   <dd><p>Returns the number closest to <em>x</em>, in direction towards <em>y</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.normalize"><code class="sig-name">normalize(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.normalize" data-pagefind-title="decimal.Context.normalize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">normalize(x, /)</code></dt>
   <dd><p>Reduces <em>x</em> to its simplest form.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.number_class"><code class="sig-name">number_class(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.number_class" data-pagefind-title="decimal.Context.number_class" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">number_class(x, /)</code></dt>
   <dd><p>Returns an indication of the class of <em>x</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.plus"><code class="sig-name">plus(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.plus" data-pagefind-title="decimal.Context.plus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">plus(x, /)</code></dt>
   <dd><p>Plus corresponds to the unary prefix plus operator in Python.  This
 operation applies the context precision and rounding, so it is <em>not</em> an
 identity operation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.power"><code class="sig-name">power(x, y, modulo=None)</code></dt>
+  <dt id="py:method:decimal.Context.power" data-pagefind-title="decimal.Context.power" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">power(x, y, modulo=None)</code></dt>
   <dd><p>Return <code>x</code> to the power of <code>y</code>, reduced modulo <code>modulo</code> if given.</p>
 <p>With two arguments, compute <code>x**y</code>.  If <code>x</code> is negative then <code>y</code>
 must be integral.  The result will be inexact unless <code>y</code> is integral and
@@ -1902,60 +1904,60 @@ always exact.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.quantize"><code class="sig-name">quantize(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.quantize" data-pagefind-title="decimal.Context.quantize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">quantize(x, y, /)</code></dt>
   <dd><p>Returns a value equal to <em>x</em> (rounded), having the exponent of <em>y</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.radix"><code class="sig-name">radix()</code></dt>
+  <dt id="py:method:decimal.Context.radix" data-pagefind-title="decimal.Context.radix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">radix()</code></dt>
   <dd><p>Just returns 10, as this is Decimal, :)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.remainder"><code class="sig-name">remainder(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.remainder" data-pagefind-title="decimal.Context.remainder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remainder(x, y, /)</code></dt>
   <dd><p>Returns the remainder from integer division.</p>
 <p>The sign of the result, if non-zero, is the same as that of the original
 dividend.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.remainder_near"><code class="sig-name">remainder_near(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.remainder_near" data-pagefind-title="decimal.Context.remainder_near" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remainder_near(x, y, /)</code></dt>
   <dd><p>Returns <code>x - y * n</code>, where <em>n</em> is the integer nearest the exact value
 of <code>x / y</code> (if the result is 0 then its sign will be the sign of <em>x</em>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.rotate"><code class="sig-name">rotate(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.rotate" data-pagefind-title="decimal.Context.rotate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rotate(x, y, /)</code></dt>
   <dd><p>Returns a rotated copy of <em>x</em>, <em>y</em> times.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.same_quantum"><code class="sig-name">same_quantum(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.same_quantum" data-pagefind-title="decimal.Context.same_quantum" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">same_quantum(x, y, /)</code></dt>
   <dd><p>Returns <code>True</code> if the two operands have the same exponent.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.scaleb"><code class="sig-name">scaleb (x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.scaleb" data-pagefind-title="decimal.Context.scaleb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">scaleb (x, y, /)</code></dt>
   <dd><p>Returns the first operand after adding the second value its exp.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.shift"><code class="sig-name">shift(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.shift" data-pagefind-title="decimal.Context.shift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shift(x, y, /)</code></dt>
   <dd><p>Returns a shifted copy of <em>x</em>, <em>y</em> times.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.sqrt"><code class="sig-name">sqrt(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.sqrt" data-pagefind-title="decimal.Context.sqrt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqrt(x, /)</code></dt>
   <dd><p>Square root of a non-negative number to context precision.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.subtract"><code class="sig-name">subtract(x, y, /)</code></dt>
+  <dt id="py:method:decimal.Context.subtract" data-pagefind-title="decimal.Context.subtract" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">subtract(x, y, /)</code></dt>
   <dd><p>Return the difference between <em>x</em> and <em>y</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.to_eng_string"><code class="sig-name">to_eng_string(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.to_eng_string" data-pagefind-title="decimal.Context.to_eng_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">to_eng_string(x, /)</code></dt>
   <dd><p>Convert to a string, using engineering notation if an exponent is needed.</p>
 <p>Engineering notation has an exponent which is a multiple of 3.  This
 can leave up to 3 digits to the left of the decimal place and may
@@ -1963,12 +1965,12 @@ require the addition of either one or two trailing zeros.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.to_integral_exact"><code class="sig-name">to_integral_exact(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.to_integral_exact" data-pagefind-title="decimal.Context.to_integral_exact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">to_integral_exact(x, /)</code></dt>
   <dd><p>Rounds to an integer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:decimal.Context.to_sci_string"><code class="sig-name">to_sci_string(x, /)</code></dt>
+  <dt id="py:method:decimal.Context.to_sci_string" data-pagefind-title="decimal.Context.to_sci_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">to_sci_string(x, /)</code></dt>
   <dd><p>Converts a number to a string using scientific notation.</p>
 </dd>
 </dl>
@@ -1991,7 +1993,7 @@ are also included in the pure Python version for compatibility.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:decimal.MAX_PREC"><code class="sig-name">MAX_PREC</code></dt>
+  <dt id="py:data:decimal.MAX_PREC" data-pagefind-title="decimal.MAX_PREC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAX_PREC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2002,7 +2004,7 @@ are also included in the pure Python version for compatibility.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:decimal.MAX_EMAX"><code class="sig-name">MAX_EMAX</code></dt>
+  <dt id="py:data:decimal.MAX_EMAX" data-pagefind-title="decimal.MAX_EMAX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAX_EMAX</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2013,7 +2015,7 @@ are also included in the pure Python version for compatibility.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:decimal.MIN_EMIN"><code class="sig-name">MIN_EMIN</code></dt>
+  <dt id="py:data:decimal.MIN_EMIN" data-pagefind-title="decimal.MIN_EMIN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MIN_EMIN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2024,7 +2026,7 @@ are also included in the pure Python version for compatibility.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:decimal.MIN_ETINY"><code class="sig-name">MIN_ETINY</code></dt>
+  <dt id="py:data:decimal.MIN_ETINY" data-pagefind-title="decimal.MIN_ETINY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MIN_ETINY</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2035,7 +2037,7 @@ are also included in the pure Python version for compatibility.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:decimal.IEEE_CONTEXT_MAX_BITS"><code class="sig-name">IEEE_CONTEXT_MAX_BITS</code></dt>
+  <dt id="py:data:decimal.IEEE_CONTEXT_MAX_BITS" data-pagefind-title="decimal.IEEE_CONTEXT_MAX_BITS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IEEE_CONTEXT_MAX_BITS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2047,7 +2049,7 @@ are also included in the pure Python version for compatibility.</p>
 </tbody>
 </table>
 <dl class="py data">
-  <dt id="py:data:decimal.HAVE_THREADS"><code class="sig-name">HAVE_THREADS</code></dt>
+  <dt id="py:data:decimal.HAVE_THREADS" data-pagefind-title="decimal.HAVE_THREADS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HAVE_THREADS</code></dt>
   <dd><p>The value is <code>True</code>.  Deprecated, because Python now always has threads.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.9:</span></p>
@@ -2055,7 +2057,7 @@ are also included in the pure Python version for compatibility.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.HAVE_CONTEXTVAR"><code class="sig-name">HAVE_CONTEXTVAR</code></dt>
+  <dt id="py:data:decimal.HAVE_CONTEXTVAR" data-pagefind-title="decimal.HAVE_CONTEXTVAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HAVE_CONTEXTVAR</code></dt>
   <dd><p>The default value is <code>True</code>. If Python is <a class="reference internal" href="../using/configure.html#std:cmdoption:--without-decimal-contextvar"><code class="xref std cmdoption docutils literal">configured using
 the --without-decimal-contextvar option</code></a>,
 the C version uses a thread-local rather than a coroutine-local context and the value
@@ -2067,42 +2069,42 @@ is <code>False</code>.  This is slightly faster in some nested context scenarios
 </dl>
 <h2 id="rounding-modes">Rounding modes</h2>
 <dl class="py data">
-  <dt id="py:data:decimal.ROUND_CEILING"><code class="sig-name">ROUND_CEILING</code></dt>
+  <dt id="py:data:decimal.ROUND_CEILING" data-pagefind-title="decimal.ROUND_CEILING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ROUND_CEILING</code></dt>
   <dd><p>Round towards <code>Infinity</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.ROUND_DOWN"><code class="sig-name">ROUND_DOWN</code></dt>
+  <dt id="py:data:decimal.ROUND_DOWN" data-pagefind-title="decimal.ROUND_DOWN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ROUND_DOWN</code></dt>
   <dd><p>Round towards zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.ROUND_FLOOR"><code class="sig-name">ROUND_FLOOR</code></dt>
+  <dt id="py:data:decimal.ROUND_FLOOR" data-pagefind-title="decimal.ROUND_FLOOR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ROUND_FLOOR</code></dt>
   <dd><p>Round towards <code>-Infinity</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.ROUND_HALF_DOWN"><code class="sig-name">ROUND_HALF_DOWN</code></dt>
+  <dt id="py:data:decimal.ROUND_HALF_DOWN" data-pagefind-title="decimal.ROUND_HALF_DOWN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ROUND_HALF_DOWN</code></dt>
   <dd><p>Round to nearest with ties going towards zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.ROUND_HALF_EVEN"><code class="sig-name">ROUND_HALF_EVEN</code></dt>
+  <dt id="py:data:decimal.ROUND_HALF_EVEN" data-pagefind-title="decimal.ROUND_HALF_EVEN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ROUND_HALF_EVEN</code></dt>
   <dd><p>Round to nearest with ties going to nearest even integer.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.ROUND_HALF_UP"><code class="sig-name">ROUND_HALF_UP</code></dt>
+  <dt id="py:data:decimal.ROUND_HALF_UP" data-pagefind-title="decimal.ROUND_HALF_UP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ROUND_HALF_UP</code></dt>
   <dd><p>Round to nearest with ties going away from zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.ROUND_UP"><code class="sig-name">ROUND_UP</code></dt>
+  <dt id="py:data:decimal.ROUND_UP" data-pagefind-title="decimal.ROUND_UP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ROUND_UP</code></dt>
   <dd><p>Round away from zero.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:decimal.ROUND_05UP"><code class="sig-name">ROUND_05UP</code></dt>
+  <dt id="py:data:decimal.ROUND_05UP" data-pagefind-title="decimal.ROUND_05UP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ROUND_05UP</code></dt>
   <dd><p>Round away from zero if last digit after rounding towards zero would have
 been 0 or 5; otherwise round towards zero.</p>
 </dd>
@@ -2120,7 +2122,7 @@ Python exception to be raised.  For example, if the <a class="reference internal
 is set, then a <a class="reference internal" href="decimal.html#py:class:decimal.DivisionByZero"><code class="xref py exception docutils literal">DivisionByZero</code></a> exception is raised upon encountering the
 condition.</p>
 <dl class="py class">
-  <dt id="py:class:decimal.Clamped"><em class="property">class</em> <code class="sig-name">Clamped</code></dt>
+  <dt id="py:class:decimal.Clamped" data-pagefind-title="decimal.Clamped" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Clamped</code></dt>
   <dd><p>Altered an exponent to fit representation constraints.</p>
 <p>Typically, clamping occurs when an exponent falls outside the context’s
 <a class="reference internal" href="decimal.html#py:attribute:decimal.Context.Emin"><code class="xref py attribute docutils literal">Emin</code></a> and <a class="reference internal" href="decimal.html#py:attribute:decimal.Context.Emax"><code class="xref py attribute docutils literal">Emax</code></a> limits.  If possible, the exponent is reduced to
@@ -2128,12 +2130,12 @@ fit by adding zeros to the coefficient.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.DecimalException"><em class="property">class</em> <code class="sig-name">DecimalException</code></dt>
+  <dt id="py:class:decimal.DecimalException" data-pagefind-title="decimal.DecimalException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DecimalException</code></dt>
   <dd><p>Base class for other signals and a subclass of <a class="reference internal" href="exceptions.html#py:exception:ArithmeticError"><code class="xref py exception docutils literal">ArithmeticError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.DivisionByZero"><em class="property">class</em> <code class="sig-name">DivisionByZero</code></dt>
+  <dt id="py:class:decimal.DivisionByZero" data-pagefind-title="decimal.DivisionByZero" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DivisionByZero</code></dt>
   <dd><p>Signals the division of a non-infinite number by zero.</p>
 <p>Can occur with division, modulo division, or when raising a number to a negative
 power.  If this signal is not trapped, returns <code>Infinity</code> or
@@ -2141,7 +2143,7 @@ power.  If this signal is not trapped, returns <code>Infinity</code> or
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.Inexact"><em class="property">class</em> <code class="sig-name">Inexact</code></dt>
+  <dt id="py:class:decimal.Inexact" data-pagefind-title="decimal.Inexact" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Inexact</code></dt>
   <dd><p>Indicates that rounding occurred and the result is not exact.</p>
 <p>Signals when non-zero digits were discarded during rounding. The rounded result
 is returned.  The signal flag or trap is used to detect when results are
@@ -2149,7 +2151,7 @@ inexact.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.InvalidOperation"><em class="property">class</em> <code class="sig-name">InvalidOperation</code></dt>
+  <dt id="py:class:decimal.InvalidOperation" data-pagefind-title="decimal.InvalidOperation" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">InvalidOperation</code></dt>
   <dd><p>An invalid operation was performed.</p>
 <p>Indicates that an operation was requested that does not make sense. If not
 trapped, returns <code>NaN</code>.  Possible causes include:</p>
@@ -2166,7 +2168,7 @@ trapped, returns <code>NaN</code>.  Possible causes include:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.Overflow"><em class="property">class</em> <code class="sig-name">Overflow</code></dt>
+  <dt id="py:class:decimal.Overflow" data-pagefind-title="decimal.Overflow" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Overflow</code></dt>
   <dd><p>Numerical overflow.</p>
 <p>Indicates the exponent is larger than <a class="reference internal" href="decimal.html#py:attribute:decimal.Context.Emax"><code class="xref py attribute docutils literal">Context.Emax</code></a> after rounding has
 occurred.  If not trapped, the result depends on the rounding mode, either
@@ -2176,7 +2178,7 @@ are also signaled.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.Rounded"><em class="property">class</em> <code class="sig-name">Rounded</code></dt>
+  <dt id="py:class:decimal.Rounded" data-pagefind-title="decimal.Rounded" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Rounded</code></dt>
   <dd><p>Rounding occurred though possibly no information was lost.</p>
 <p>Signaled whenever rounding discards digits; even if those digits are zero
 (such as rounding <code>5.00</code> to <code>5.0</code>).  If not trapped, returns
@@ -2185,21 +2187,21 @@ digits.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.Subnormal"><em class="property">class</em> <code class="sig-name">Subnormal</code></dt>
+  <dt id="py:class:decimal.Subnormal" data-pagefind-title="decimal.Subnormal" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Subnormal</code></dt>
   <dd><p>Exponent was lower than <a class="reference internal" href="decimal.html#py:attribute:decimal.Context.Emin"><code class="xref py attribute docutils literal">Emin</code></a> prior to rounding.</p>
 <p>Occurs when an operation result is subnormal (the exponent is too small). If
 not trapped, returns the result unchanged.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.Underflow"><em class="property">class</em> <code class="sig-name">Underflow</code></dt>
+  <dt id="py:class:decimal.Underflow" data-pagefind-title="decimal.Underflow" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Underflow</code></dt>
   <dd><p>Numerical underflow with result rounded to zero.</p>
 <p>Occurs when a subnormal result is pushed to zero by rounding. <a class="reference internal" href="decimal.html#py:class:decimal.Inexact"><code class="xref py class docutils literal">Inexact</code></a>
 and <a class="reference internal" href="decimal.html#py:class:decimal.Subnormal"><code class="xref py class docutils literal">Subnormal</code></a> are also signaled.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:decimal.FloatOperation"><em class="property">class</em> <code class="sig-name">FloatOperation</code></dt>
+  <dt id="py:class:decimal.FloatOperation" data-pagefind-title="decimal.FloatOperation" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FloatOperation</code></dt>
   <dd><p>Enable stricter semantics for mixing floats and Decimals.</p>
 <p>If the signal is not trapped (default), mixing floats and Decimals is
 permitted in the <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> constructor,

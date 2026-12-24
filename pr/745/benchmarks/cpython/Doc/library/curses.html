@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>curses — Terminal handling for character-cell displays — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="curses-terminal-handling-for-character-cell-displays"><code class="xref py module docutils literal">curses</code> — Terminal handling for character-cell displays</h1>
 <dl class="py module">
-  <dt id="py:module:curses"><code class="sig-name">curses</code></dt>
+  <dt id="py:module:curses" data-pagefind-title="curses" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">curses</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -435,7 +437,7 @@ Raymond.</p>
 <h2 id="functions">Functions</h2>
 <p>The module <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> defines the following exception:</p>
 <dl class="py exception">
-  <dt id="py:exception:curses.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:curses.error" data-pagefind-title="curses.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>Exception raised when a curses library function returns an error.</p>
 </dd>
 </dl>
@@ -447,7 +449,7 @@ to <a class="reference internal" href="curses.html#py:data:curses.A_NORMAL"><cod
 </div>
 <p>The module <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:curses.assume_default_colors"><code class="sig-name">assume_default_colors(fg, bg, /)</code></dt>
+  <dt id="py:function:curses.assume_default_colors" data-pagefind-title="curses.assume_default_colors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assume_default_colors(fg, bg, /)</code></dt>
   <dd><p>Allow use of default values for colors on terminals supporting this feature.
 Use this to support transparency in your application.</p>
 <ul>
@@ -465,7 +467,7 @@ initialize pair <em>x</em> as default foreground on blue.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.baudrate"><code class="sig-name">baudrate()</code></dt>
+  <dt id="py:function:curses.baudrate" data-pagefind-title="curses.baudrate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">baudrate()</code></dt>
   <dd><p>Return the output speed of the terminal in bits per second.  On software
 terminal emulators it will have a fixed high value. Included for historical
 reasons; in former times, it was used to  write output loops for time delays and
@@ -473,18 +475,18 @@ occasionally to change interfaces depending on the line speed.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.beep"><code class="sig-name">beep()</code></dt>
+  <dt id="py:function:curses.beep" data-pagefind-title="curses.beep" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">beep()</code></dt>
   <dd><p>Emit a short attention sound.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.can_change_color"><code class="sig-name">can_change_color()</code></dt>
+  <dt id="py:function:curses.can_change_color" data-pagefind-title="curses.can_change_color" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">can_change_color()</code></dt>
   <dd><p>Return <code>True</code> or <code>False</code>, depending on whether the programmer can change the colors
 displayed by the terminal.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.cbreak"><code class="sig-name">cbreak()</code></dt>
+  <dt id="py:function:curses.cbreak" data-pagefind-title="curses.cbreak" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cbreak()</code></dt>
   <dd><p>Enter cbreak mode.  In cbreak mode (sometimes called “rare” mode) normal tty
 line buffering is turned off and characters are available to be read one by one.
 However, unlike raw mode, special characters (interrupt, quit, suspend, and flow
@@ -493,7 +495,7 @@ first <a class="reference internal" href="curses.html#py:function:curses.raw"><c
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.color_content"><code class="sig-name">color_content(color_number)</code></dt>
+  <dt id="py:function:curses.color_content" data-pagefind-title="curses.color_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">color_content(color_number)</code></dt>
   <dd><p>Return the intensity of the red, green, and blue (RGB) components in the color
 <em>color_number</em>, which must be between <code>0</code> and <code>COLORS - 1</code>.  Return a 3-tuple,
 containing the R,G,B values for the given color, which will be between
@@ -501,7 +503,7 @@ containing the R,G,B values for the given color, which will be between
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.color_pair"><code class="sig-name">color_pair(pair_number)</code></dt>
+  <dt id="py:function:curses.color_pair" data-pagefind-title="curses.color_pair" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">color_pair(pair_number)</code></dt>
   <dd><p>Return the attribute value for displaying text in the specified color pair.
 Only the first 256 color pairs are supported. This
 attribute value can be combined with <a class="reference internal" href="curses.html#py:data:curses.A_STANDOUT"><code class="xref py data docutils literal">A_STANDOUT</code></a>, <a class="reference internal" href="curses.html#py:data:curses.A_REVERSE"><code class="xref py data docutils literal">A_REVERSE</code></a>,
@@ -510,7 +512,7 @@ to this function.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.curs_set"><code class="sig-name">curs_set(visibility)</code></dt>
+  <dt id="py:function:curses.curs_set" data-pagefind-title="curses.curs_set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">curs_set(visibility)</code></dt>
   <dd><p>Set the cursor state.  <em>visibility</em> can be set to <code>0</code>, <code>1</code>, or <code>2</code>, for invisible,
 normal, or very visible.  If the terminal supports the visibility requested, return the
 previous cursor state; otherwise raise an exception.  On many
@@ -519,7 +521,7 @@ is a block cursor.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.def_prog_mode"><code class="sig-name">def_prog_mode()</code></dt>
+  <dt id="py:function:curses.def_prog_mode" data-pagefind-title="curses.def_prog_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">def_prog_mode()</code></dt>
   <dd><p>Save the current terminal mode as the “program” mode, the mode when the running
 program is using curses.  (Its counterpart is the “shell” mode, for when the
 program is not in curses.)  Subsequent calls to <a class="reference internal" href="curses.html#py:function:curses.reset_prog_mode"><code class="xref py function docutils literal">reset_prog_mode()</code></a> will
@@ -527,7 +529,7 @@ restore this mode.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.def_shell_mode"><code class="sig-name">def_shell_mode()</code></dt>
+  <dt id="py:function:curses.def_shell_mode" data-pagefind-title="curses.def_shell_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">def_shell_mode()</code></dt>
   <dd><p>Save the current terminal mode as the “shell” mode, the mode when the running
 program is not using curses.  (Its counterpart is the “program” mode, when the
 program is using curses capabilities.) Subsequent calls to
@@ -535,12 +537,12 @@ program is using curses capabilities.) Subsequent calls to
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.delay_output"><code class="sig-name">delay_output(ms)</code></dt>
+  <dt id="py:function:curses.delay_output" data-pagefind-title="curses.delay_output" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">delay_output(ms)</code></dt>
   <dd><p>Insert an <em>ms</em> millisecond pause in output.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.doupdate"><code class="sig-name">doupdate()</code></dt>
+  <dt id="py:function:curses.doupdate" data-pagefind-title="curses.doupdate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">doupdate()</code></dt>
   <dd><p>Update the physical screen.  The curses library keeps two data structures, one
 representing the current physical screen contents and a virtual screen
 representing the desired next state.  The <a class="reference internal" href="curses.html#py:function:curses.doupdate"><code class="xref py function docutils literal">doupdate()</code></a> ground updates the
@@ -554,25 +556,25 @@ followed by a single <code class="xref py function docutils literal">doupdate()<
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.echo"><code class="sig-name">echo()</code></dt>
+  <dt id="py:function:curses.echo" data-pagefind-title="curses.echo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">echo()</code></dt>
   <dd><p>Enter echo mode.  In echo mode, each character input is echoed to the screen as
 it is entered.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.endwin"><code class="sig-name">endwin()</code></dt>
+  <dt id="py:function:curses.endwin" data-pagefind-title="curses.endwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">endwin()</code></dt>
   <dd><p>De-initialize the library, and return terminal to normal status.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.erasechar"><code class="sig-name">erasechar()</code></dt>
+  <dt id="py:function:curses.erasechar" data-pagefind-title="curses.erasechar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">erasechar()</code></dt>
   <dd><p>Return the user’s current erase character as a one-byte bytes object.  Under Unix operating systems this
 is a property of the controlling tty of the curses program, and is not set by
 the curses library itself.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.filter"><code class="sig-name">filter()</code></dt>
+  <dt id="py:function:curses.filter" data-pagefind-title="curses.filter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filter()</code></dt>
   <dd><p>The <a class="reference internal" href="curses.html#py:function:curses.filter"><code class="xref py function docutils literal">filter()</code></a> routine, if used, must be called before <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a> is
 called.  The effect is that, during those calls, :envvar:`LINES` is set to <code>1</code>; the
 capabilities <code>clear</code>, <code>cup</code>, <code>cud</code>, <code>cud1</code>, <code>cuu1</code>, <code>cuu</code>, <code>vpa</code> are disabled; and the <code>home</code>
@@ -582,20 +584,20 @@ character-at-a-time  line editing without touching the rest of the screen.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.flash"><code class="sig-name">flash()</code></dt>
+  <dt id="py:function:curses.flash" data-pagefind-title="curses.flash" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flash()</code></dt>
   <dd><p>Flash the screen.  That is, change it to reverse-video and then change it back
 in a short interval.  Some people prefer such as ‘visible bell’ to the audible
 attention signal produced by <a class="reference internal" href="curses.html#py:function:curses.beep"><code class="xref py function docutils literal">beep()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.flushinp"><code class="sig-name">flushinp()</code></dt>
+  <dt id="py:function:curses.flushinp" data-pagefind-title="curses.flushinp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flushinp()</code></dt>
   <dd><p>Flush all input buffers.  This throws away any  typeahead  that  has been typed
 by the user and has not yet been processed by the program.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.getmouse"><code class="sig-name">getmouse()</code></dt>
+  <dt id="py:function:curses.getmouse" data-pagefind-title="curses.getmouse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getmouse()</code></dt>
   <dd><p>After <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> returns <a class="reference internal" href="curses.html#py:data:curses.KEY_MOUSE"><code class="xref py data docutils literal">KEY_MOUSE</code></a> to signal a mouse event, this
 method should be called to retrieve the queued mouse event, represented as a
 5-tuple <code>(id, x, y, z, bstate)</code>. <em>id</em> is an ID value used to distinguish
@@ -614,25 +616,25 @@ underlying curses library.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.getsyx"><code class="sig-name">getsyx()</code></dt>
+  <dt id="py:function:curses.getsyx" data-pagefind-title="curses.getsyx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getsyx()</code></dt>
   <dd><p>Return the current coordinates of the virtual screen cursor as a tuple
 <code>(y, x)</code>.  If <a class="reference internal" href="curses.html#py:method:curses.window.leaveok"><code class="xref py method docutils literal">leaveok</code></a> is currently <code>True</code>, then return <code>(-1, -1)</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.getwin"><code class="sig-name">getwin(file)</code></dt>
+  <dt id="py:function:curses.getwin" data-pagefind-title="curses.getwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getwin(file)</code></dt>
   <dd><p>Read window related data stored in the file by an earlier <a href="#" class="broken-link"><code class="xref py function docutils literal">window.putwin()</code></a> call.
 The routine then creates and initializes a new window using that data, returning
 the new window object.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.has_colors"><code class="sig-name">has_colors()</code></dt>
+  <dt id="py:function:curses.has_colors" data-pagefind-title="curses.has_colors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_colors()</code></dt>
   <dd><p>Return <code>True</code> if the terminal can display colors; otherwise, return <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.has_extended_color_support"><code class="sig-name">has_extended_color_support()</code></dt>
+  <dt id="py:function:curses.has_extended_color_support" data-pagefind-title="curses.has_extended_color_support" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_extended_color_support()</code></dt>
   <dd><p>Return <code>True</code> if the module supports extended colors; otherwise, return
 <code>False</code>. Extended color support allows more than 256 color pairs for
 terminals that support more than 16 colors (e.g. xterm-256color).</p>
@@ -643,14 +645,14 @@ terminals that support more than 16 colors (e.g. xterm-256color).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.has_ic"><code class="sig-name">has_ic()</code></dt>
+  <dt id="py:function:curses.has_ic" data-pagefind-title="curses.has_ic" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_ic()</code></dt>
   <dd><p>Return <code>True</code> if the terminal has insert- and delete-character capabilities.
 This function is included for historical reasons only, as all modern software
 terminal emulators have such capabilities.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.has_il"><code class="sig-name">has_il()</code></dt>
+  <dt id="py:function:curses.has_il" data-pagefind-title="curses.has_il" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_il()</code></dt>
   <dd><p>Return <code>True</code> if the terminal has insert- and delete-line capabilities, or can
 simulate  them  using scrolling regions. This function is included for
 historical reasons only, as all modern software terminal emulators have such
@@ -658,13 +660,13 @@ capabilities.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.has_key"><code class="sig-name">has_key(ch)</code></dt>
+  <dt id="py:function:curses.has_key" data-pagefind-title="curses.has_key" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_key(ch)</code></dt>
   <dd><p>Take a key value <em>ch</em>, and return <code>True</code> if the current terminal type recognizes
 a key with that value.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.halfdelay"><code class="sig-name">halfdelay(tenths)</code></dt>
+  <dt id="py:function:curses.halfdelay" data-pagefind-title="curses.halfdelay" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">halfdelay(tenths)</code></dt>
   <dd><p>Used for half-delay mode, which is similar to cbreak mode in that characters
 typed by the user are immediately available to the program. However, after
 blocking for <em>tenths</em> tenths of seconds, raise an exception if nothing has
@@ -673,7 +675,7 @@ been typed.  The value of <em>tenths</em> must be a number between <code>1</code
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.init_color"><code class="sig-name">init_color(color_number, r, g, b)</code></dt>
+  <dt id="py:function:curses.init_color" data-pagefind-title="curses.init_color" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">init_color(color_number, r, g, b)</code></dt>
   <dd><p>Change the definition of a color, taking the number of the color to be changed
 followed by three RGB values (for the amounts of red, green, and blue
 components).  The value of <em>color_number</em> must be between <code>0</code> and
@@ -684,7 +686,7 @@ most terminals; it is active only if <a class="reference internal" href="curses.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.init_pair"><code class="sig-name">init_pair(pair_number, fg, bg)</code></dt>
+  <dt id="py:function:curses.init_pair" data-pagefind-title="curses.init_pair" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">init_pair(pair_number, fg, bg)</code></dt>
   <dd><p>Change the definition of a color-pair.  It takes three arguments: the number of
 the color-pair to be changed, the foreground color number, and the background
 color number.  The value of <em>pair_number</em> must be between <code>1</code> and
@@ -699,7 +701,7 @@ definition.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.initscr"><code class="sig-name">initscr()</code></dt>
+  <dt id="py:function:curses.initscr" data-pagefind-title="curses.initscr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">initscr()</code></dt>
   <dd><p>Initialize the library. Return a <a href="curses.html#curses-window-objects">window</a> object
 which represents the whole screen.</p>
 <div class="admonition note">
@@ -710,19 +712,19 @@ cause the interpreter to exit.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.is_term_resized"><code class="sig-name">is_term_resized(nlines, ncols)</code></dt>
+  <dt id="py:function:curses.is_term_resized" data-pagefind-title="curses.is_term_resized" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_term_resized(nlines, ncols)</code></dt>
   <dd><p>Return <code>True</code> if <a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term()</code></a> would modify the window structure,
 <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.isendwin"><code class="sig-name">isendwin()</code></dt>
+  <dt id="py:function:curses.isendwin" data-pagefind-title="curses.isendwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isendwin()</code></dt>
   <dd><p>Return <code>True</code> if <a class="reference internal" href="curses.html#py:function:curses.endwin"><code class="xref py function docutils literal">endwin()</code></a> has been called (that is, the  curses library has
 been deinitialized).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.keyname"><code class="sig-name">keyname(k)</code></dt>
+  <dt id="py:function:curses.keyname" data-pagefind-title="curses.keyname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">keyname(k)</code></dt>
   <dd><p>Return the name of the key numbered <em>k</em> as a bytes object.  The name of a key generating printable
 ASCII character is the key’s character.  The name of a control-key combination
 is a two-byte bytes object consisting of a caret (<code>b'^'</code>) followed by the corresponding
@@ -732,34 +734,34 @@ ASCII character.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.killchar"><code class="sig-name">killchar()</code></dt>
+  <dt id="py:function:curses.killchar" data-pagefind-title="curses.killchar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">killchar()</code></dt>
   <dd><p>Return the user’s current line kill character as a one-byte bytes object. Under Unix operating systems
 this is a property of the controlling tty of the curses program, and is not set
 by the curses library itself.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.longname"><code class="sig-name">longname()</code></dt>
+  <dt id="py:function:curses.longname" data-pagefind-title="curses.longname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">longname()</code></dt>
   <dd><p>Return a bytes object containing the terminfo long name field describing the current
 terminal.  The maximum length of a verbose description is 128 characters.  It is
 defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.meta"><code class="sig-name">meta(flag)</code></dt>
+  <dt id="py:function:curses.meta" data-pagefind-title="curses.meta" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">meta(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, allow 8-bit characters to be input.  If
 <em>flag</em> is <code>False</code>,  allow only 7-bit chars.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.mouseinterval"><code class="sig-name">mouseinterval(interval)</code></dt>
+  <dt id="py:function:curses.mouseinterval" data-pagefind-title="curses.mouseinterval" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mouseinterval(interval)</code></dt>
   <dd><p>Set the maximum time in milliseconds that can elapse between press and release
 events in order for them to be recognized as a click, and return the previous
 interval value.  The default value is 200 milliseconds, or one fifth of a second.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.mousemask"><code class="sig-name">mousemask(mousemask)</code></dt>
+  <dt id="py:function:curses.mousemask" data-pagefind-title="curses.mousemask" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mousemask(mousemask)</code></dt>
   <dd><p>Set the mouse events to be reported, and return a tuple <code>(availmask,
 oldmask)</code>.   <em>availmask</em> indicates which of the specified mouse events can be
 reported; on complete failure it returns <code>0</code>.  <em>oldmask</em> is the previous value of
@@ -768,12 +770,12 @@ events are ever reported.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.napms"><code class="sig-name">napms(ms)</code></dt>
+  <dt id="py:function:curses.napms" data-pagefind-title="curses.napms" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">napms(ms)</code></dt>
   <dd><p>Sleep for <em>ms</em> milliseconds.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.newpad"><code class="sig-name">newpad(nlines, ncols)</code></dt>
+  <dt id="py:function:curses.newpad" data-pagefind-title="curses.newpad" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">newpad(nlines, ncols)</code></dt>
   <dd><p>Create and return a pointer to a new pad data structure with the given number
 of lines and columns.  Return a pad as a window object.</p>
 <p>A pad is like a window, except that it is not restricted by the screen size, and
@@ -790,7 +792,7 @@ is to be displayed.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.newwin"><code class="sig-name">newwin(nlines, ncols)</code></dt>
+  <dt id="py:function:curses.newwin" data-pagefind-title="curses.newwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">newwin(nlines, ncols)</code></dt>
   <dt><code class="sig-name">newwin(nlines, ncols, begin_y, begin_x)</code></dt>
   <dd><p>Return a new <a href="curses.html#curses-window-objects">window</a>, whose left-upper corner
 is at  <code>(begin_y, begin_x)</code>, and whose height/width is  <em>nlines</em>/<em>ncols</em>.</p>
@@ -799,24 +801,24 @@ right corner of the screen.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.nl"><code class="sig-name">nl()</code></dt>
+  <dt id="py:function:curses.nl" data-pagefind-title="curses.nl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nl()</code></dt>
   <dd><p>Enter newline mode.  This mode translates the return key into newline on input,
 and translates newline into return and line-feed on output. Newline mode is
 initially on.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.nocbreak"><code class="sig-name">nocbreak()</code></dt>
+  <dt id="py:function:curses.nocbreak" data-pagefind-title="curses.nocbreak" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nocbreak()</code></dt>
   <dd><p>Leave cbreak mode.  Return to normal “cooked” mode with line buffering.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.noecho"><code class="sig-name">noecho()</code></dt>
+  <dt id="py:function:curses.noecho" data-pagefind-title="curses.noecho" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">noecho()</code></dt>
   <dd><p>Leave echo mode.  Echoing of input characters is turned off.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.nonl"><code class="sig-name">nonl()</code></dt>
+  <dt id="py:function:curses.nonl" data-pagefind-title="curses.nonl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nonl()</code></dt>
   <dd><p>Leave newline mode.  Disable translation of return into newline on input, and
 disable low-level translation of newline into newline/return on output (but this
 does not change the behavior of <code>addch('\n')</code>, which always does the
@@ -826,7 +828,7 @@ able to detect the return key on input.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.noqiflush"><code class="sig-name">noqiflush()</code></dt>
+  <dt id="py:function:curses.noqiflush" data-pagefind-title="curses.noqiflush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">noqiflush()</code></dt>
   <dd><p>When the <code class="xref py function docutils literal">noqiflush()</code> routine is used, normal flush of input and output queues
 associated with the <code>INTR</code>, <code>QUIT</code> and <code>SUSP</code> characters will not be done.  You may
 want to call <code class="xref py function docutils literal">noqiflush()</code> in a signal handler if you want output to
@@ -834,63 +836,63 @@ continue as though the interrupt had not occurred, after the handler exits.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.noraw"><code class="sig-name">noraw()</code></dt>
+  <dt id="py:function:curses.noraw" data-pagefind-title="curses.noraw" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">noraw()</code></dt>
   <dd><p>Leave raw mode. Return to normal “cooked” mode with line buffering.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.pair_content"><code class="sig-name">pair_content(pair_number)</code></dt>
+  <dt id="py:function:curses.pair_content" data-pagefind-title="curses.pair_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pair_content(pair_number)</code></dt>
   <dd><p>Return a tuple <code>(fg, bg)</code> containing the colors for the requested color pair.
 The value of <em>pair_number</em> must be between <code>0</code> and <code>COLOR_PAIRS - 1</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.pair_number"><code class="sig-name">pair_number(attr)</code></dt>
+  <dt id="py:function:curses.pair_number" data-pagefind-title="curses.pair_number" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pair_number(attr)</code></dt>
   <dd><p>Return the number of the color-pair set by the attribute value <em>attr</em>.
 <a class="reference internal" href="curses.html#py:function:curses.color_pair"><code class="xref py function docutils literal">color_pair()</code></a> is the counterpart to this function.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.putp"><code class="sig-name">putp(str)</code></dt>
+  <dt id="py:function:curses.putp" data-pagefind-title="curses.putp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">putp(str)</code></dt>
   <dd><p>Equivalent to <code>tputs(str, 1, putchar)</code>; emit the value of a specified
 terminfo capability for the current terminal.  Note that the output of <a class="reference internal" href="curses.html#py:function:curses.putp"><code class="xref py function docutils literal">putp()</code></a>
 always goes to standard output.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.qiflush"><code class="sig-name">qiflush([flag])</code></dt>
+  <dt id="py:function:curses.qiflush" data-pagefind-title="curses.qiflush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">qiflush([flag])</code></dt>
   <dd><p>If <em>flag</em> is <code>False</code>, the effect is the same as calling <a class="reference internal" href="curses.html#py:function:curses.noqiflush"><code class="xref py function docutils literal">noqiflush()</code></a>. If
 <em>flag</em> is <code>True</code>, or no argument is provided, the queues will be flushed when
 these control characters are read.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.raw"><code class="sig-name">raw()</code></dt>
+  <dt id="py:function:curses.raw" data-pagefind-title="curses.raw" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">raw()</code></dt>
   <dd><p>Enter raw mode.  In raw mode, normal line buffering and  processing of
 interrupt, quit, suspend, and flow control keys are turned off; characters are
 presented to curses input functions one by one.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.reset_prog_mode"><code class="sig-name">reset_prog_mode()</code></dt>
+  <dt id="py:function:curses.reset_prog_mode" data-pagefind-title="curses.reset_prog_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset_prog_mode()</code></dt>
   <dd><p>Restore the  terminal  to “program” mode, as previously saved  by
 <a class="reference internal" href="curses.html#py:function:curses.def_prog_mode"><code class="xref py function docutils literal">def_prog_mode()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.reset_shell_mode"><code class="sig-name">reset_shell_mode()</code></dt>
+  <dt id="py:function:curses.reset_shell_mode" data-pagefind-title="curses.reset_shell_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset_shell_mode()</code></dt>
   <dd><p>Restore the  terminal  to “shell” mode, as previously saved  by
 <a class="reference internal" href="curses.html#py:function:curses.def_shell_mode"><code class="xref py function docutils literal">def_shell_mode()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.resetty"><code class="sig-name">resetty()</code></dt>
+  <dt id="py:function:curses.resetty" data-pagefind-title="curses.resetty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">resetty()</code></dt>
   <dd><p>Restore the state of the terminal modes to what it was at the last call to
 <a class="reference internal" href="curses.html#py:function:curses.savetty"><code class="xref py function docutils literal">savetty()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.resize_term"><code class="sig-name">resize_term(nlines, ncols)</code></dt>
+  <dt id="py:function:curses.resize_term" data-pagefind-title="curses.resize_term" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">resize_term(nlines, ncols)</code></dt>
   <dd><p>Backend function used by <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm()</code></a>, performing most of the work;
 when resizing the windows, <a class="reference internal" href="curses.html#py:function:curses.resize_term"><code class="xref py function docutils literal">resize_term()</code></a> blank-fills the areas that are
 extended.  The calling application should fill in these areas with
@@ -900,20 +902,20 @@ to resize these without additional interaction with the application.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.resizeterm"><code class="sig-name">resizeterm(nlines, ncols)</code></dt>
+  <dt id="py:function:curses.resizeterm" data-pagefind-title="curses.resizeterm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">resizeterm(nlines, ncols)</code></dt>
   <dd><p>Resize the standard and current windows to the specified dimensions, and
 adjusts other bookkeeping data used by the curses library that record the
 window dimensions (in particular the SIGWINCH handler).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.savetty"><code class="sig-name">savetty()</code></dt>
+  <dt id="py:function:curses.savetty" data-pagefind-title="curses.savetty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">savetty()</code></dt>
   <dd><p>Save the current state of the terminal modes in a buffer, usable by
 <a class="reference internal" href="curses.html#py:function:curses.resetty"><code class="xref py function docutils literal">resetty()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.get_escdelay"><code class="sig-name">get_escdelay()</code></dt>
+  <dt id="py:function:curses.get_escdelay" data-pagefind-title="curses.get_escdelay" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_escdelay()</code></dt>
   <dd><p>Retrieves the value set by <a class="reference internal" href="curses.html#py:function:curses.set_escdelay"><code class="xref py function docutils literal">set_escdelay()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -921,7 +923,7 @@ window dimensions (in particular the SIGWINCH handler).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.set_escdelay"><code class="sig-name">set_escdelay(ms)</code></dt>
+  <dt id="py:function:curses.set_escdelay" data-pagefind-title="curses.set_escdelay" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_escdelay(ms)</code></dt>
   <dd><p>Sets the number of milliseconds to wait after reading an escape character,
 to distinguish between an individual escape character entered on the
 keyboard from escape sequences sent by cursor and function keys.</p>
@@ -931,7 +933,7 @@ keyboard from escape sequences sent by cursor and function keys.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.get_tabsize"><code class="sig-name">get_tabsize()</code></dt>
+  <dt id="py:function:curses.get_tabsize" data-pagefind-title="curses.get_tabsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_tabsize()</code></dt>
   <dd><p>Retrieves the value set by <a class="reference internal" href="curses.html#py:function:curses.set_tabsize"><code class="xref py function docutils literal">set_tabsize()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -939,7 +941,7 @@ keyboard from escape sequences sent by cursor and function keys.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.set_tabsize"><code class="sig-name">set_tabsize(size)</code></dt>
+  <dt id="py:function:curses.set_tabsize" data-pagefind-title="curses.set_tabsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_tabsize(size)</code></dt>
   <dd><p>Sets the number of columns used by the curses library when converting a tab
 character to spaces as it adds the tab to a window.</p>
 <div class="versionadded">
@@ -948,13 +950,13 @@ character to spaces as it adds the tab to a window.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.setsyx"><code class="sig-name">setsyx(y, x)</code></dt>
+  <dt id="py:function:curses.setsyx" data-pagefind-title="curses.setsyx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setsyx(y, x)</code></dt>
   <dd><p>Set the virtual screen cursor to <em>y</em>, <em>x</em>. If <em>y</em> and <em>x</em> are both <code>-1</code>, then
 <a class="reference internal" href="curses.html#py:method:curses.window.leaveok"><code class="xref py method docutils literal">leaveok</code></a> is set <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.setupterm"><code class="sig-name">setupterm(term=None, fd=-1)</code></dt>
+  <dt id="py:function:curses.setupterm" data-pagefind-title="curses.setupterm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setupterm(term=None, fd=-1)</code></dt>
   <dd><p>Initialize the terminal.  <em>term</em> is a string giving
 the terminal name, or <code>None</code>; if omitted or <code>None</code>, the value of the
 :envvar:`TERM` environment variable will be used.  <em>fd</em> is the
@@ -963,7 +965,7 @@ supplied or <code>-1</code>, the file descriptor for <code>sys.stdout</code> wil
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.start_color"><code class="sig-name">start_color()</code></dt>
+  <dt id="py:function:curses.start_color" data-pagefind-title="curses.start_color" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start_color()</code></dt>
   <dd><p>Must be called if the programmer wants to use colors, and before any other color
 manipulation routine is called.  It is good practice to call this routine right
 after <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a>.</p>
@@ -975,20 +977,20 @@ on the terminal to the values they had when the terminal was just turned on.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.termattrs"><code class="sig-name">termattrs()</code></dt>
+  <dt id="py:function:curses.termattrs" data-pagefind-title="curses.termattrs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">termattrs()</code></dt>
   <dd><p>Return a logical OR of all video attributes supported by the terminal.  This
 information is useful when a curses program needs complete control over the
 appearance of the screen.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.termname"><code class="sig-name">termname()</code></dt>
+  <dt id="py:function:curses.termname" data-pagefind-title="curses.termname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">termname()</code></dt>
   <dd><p>Return the value of the environment variable :envvar:`TERM`, as a bytes object,
 truncated to 14 characters.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.tigetflag"><code class="sig-name">tigetflag(capname)</code></dt>
+  <dt id="py:function:curses.tigetflag" data-pagefind-title="curses.tigetflag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tigetflag(capname)</code></dt>
   <dd><p>Return the value of the Boolean capability corresponding to the terminfo
 capability name <em>capname</em> as an integer.  Return the value <code>-1</code> if <em>capname</em> is not a
 Boolean capability, or <code>0</code> if it is canceled or absent from the terminal
@@ -996,7 +998,7 @@ description.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.tigetnum"><code class="sig-name">tigetnum(capname)</code></dt>
+  <dt id="py:function:curses.tigetnum" data-pagefind-title="curses.tigetnum" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tigetnum(capname)</code></dt>
   <dd><p>Return the value of the numeric capability corresponding to the terminfo
 capability name <em>capname</em> as an integer.  Return the value <code>-2</code> if <em>capname</em> is not a
 numeric capability, or <code>-1</code> if it is canceled or absent from the terminal
@@ -1004,7 +1006,7 @@ description.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.tigetstr"><code class="sig-name">tigetstr(capname)</code></dt>
+  <dt id="py:function:curses.tigetstr" data-pagefind-title="curses.tigetstr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tigetstr(capname)</code></dt>
   <dd><p>Return the value of the string capability corresponding to the terminfo
 capability name <em>capname</em> as a bytes object.  Return <code>None</code> if <em>capname</em>
 is not a terminfo “string capability”, or is canceled or absent from the
@@ -1012,7 +1014,7 @@ terminal description.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.tparm"><code class="sig-name">tparm(str[, ...])</code></dt>
+  <dt id="py:function:curses.tparm" data-pagefind-title="curses.tparm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tparm(str[, ...])</code></dt>
   <dd><p>Instantiate the bytes object <em>str</em> with the supplied parameters, where <em>str</em> should
 be a parameterized string obtained from the terminfo database.  E.g.
 <code>tparm(tigetstr("cup"), 5, 3)</code> could result in <code>b'\033[6;4H'</code>, the exact
@@ -1020,7 +1022,7 @@ result depending on terminal type.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.typeahead"><code class="sig-name">typeahead(fd)</code></dt>
+  <dt id="py:function:curses.typeahead" data-pagefind-title="curses.typeahead" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">typeahead(fd)</code></dt>
   <dd><p>Specify that the file descriptor <em>fd</em> be used for typeahead checking.  If <em>fd</em>
 is <code>-1</code>, then no typeahead checking is done.</p>
 <p>The curses library does “line-breakout optimization” by looking for typeahead
@@ -1031,14 +1033,14 @@ allows specifying a different file descriptor for typeahead checking.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.unctrl"><code class="sig-name">unctrl(ch)</code></dt>
+  <dt id="py:function:curses.unctrl" data-pagefind-title="curses.unctrl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unctrl(ch)</code></dt>
   <dd><p>Return a bytes object which is a printable representation of the character <em>ch</em>.
 Control characters are represented as a caret followed by the character, for
 example as <code>b'^C'</code>. Printing characters are left as they are.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.ungetch"><code class="sig-name">ungetch(ch)</code></dt>
+  <dt id="py:function:curses.ungetch" data-pagefind-title="curses.ungetch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ungetch(ch)</code></dt>
   <dd><p>Push <em>ch</em> so the next <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> will return it.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1047,7 +1049,7 @@ example as <code>b'^C'</code>. Printing characters are left as they are.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.update_lines_cols"><code class="sig-name">update_lines_cols()</code></dt>
+  <dt id="py:function:curses.update_lines_cols" data-pagefind-title="curses.update_lines_cols" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">update_lines_cols()</code></dt>
   <dd><p>Update the <a class="reference internal" href="curses.html#py:data:curses.LINES"><code class="xref py data docutils literal">LINES</code></a> and <a class="reference internal" href="curses.html#py:data:curses.COLS"><code class="xref py data docutils literal">COLS</code></a> module variables.
 Useful for detecting manual screen resize.</p>
 <div class="versionadded">
@@ -1056,7 +1058,7 @@ Useful for detecting manual screen resize.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.unget_wch"><code class="sig-name">unget_wch(ch)</code></dt>
+  <dt id="py:function:curses.unget_wch" data-pagefind-title="curses.unget_wch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unget_wch(ch)</code></dt>
   <dd><p>Push <em>ch</em> so the next <a class="reference internal" href="curses.html#py:method:curses.window.get_wch"><code class="xref py method docutils literal">get_wch()</code></a> will return it.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1068,13 +1070,13 @@ Useful for detecting manual screen resize.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.ungetmouse"><code class="sig-name">ungetmouse(id, x, y, z, bstate)</code></dt>
+  <dt id="py:function:curses.ungetmouse" data-pagefind-title="curses.ungetmouse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ungetmouse(id, x, y, z, bstate)</code></dt>
   <dd><p>Push a <a class="reference internal" href="curses.html#py:data:curses.KEY_MOUSE"><code class="xref py data docutils literal">KEY_MOUSE</code></a> event onto the input queue, associating the given
 state data with it.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.use_env"><code class="sig-name">use_env(flag)</code></dt>
+  <dt id="py:function:curses.use_env" data-pagefind-title="curses.use_env" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">use_env(flag)</code></dt>
   <dd><p>If used, this function should be called before <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a> or newterm are
 called.  When <em>flag</em> is <code>False</code>, the values of lines and columns specified in the
 terminfo database will be used, even if environment variables :envvar:`LINES`
@@ -1084,12 +1086,12 @@ window (in which case default behavior would be to use the window size if
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.use_default_colors"><code class="sig-name">use_default_colors()</code></dt>
+  <dt id="py:function:curses.use_default_colors" data-pagefind-title="curses.use_default_colors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">use_default_colors()</code></dt>
   <dd><p>Equivalent to <code>assume_default_colors(-1, -1)</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:curses.wrapper"><code class="sig-name">wrapper(func, /, *args, **kwargs)</code></dt>
+  <dt id="py:function:curses.wrapper" data-pagefind-title="curses.wrapper" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wrapper(func, /, *args, **kwargs)</code></dt>
   <dd><p>Initialize curses and call another callable object, <em>func</em>, which should be the
 rest of your curses-using application.  If the application raises an exception,
 this function will restore the terminal to a sane state before re-raising the
@@ -1104,13 +1106,13 @@ it restores cooked mode, turns on echo, and disables the terminal keypad.</p>
 <a id="curses-window-objects"></a>
 <h2 id="window-objects">Window Objects</h2>
 <dl class="py class">
-  <dt id="py:class:curses.window"><em class="property">class</em> <code class="sig-name">window</code></dt>
+  <dt id="py:class:curses.window" data-pagefind-title="curses.window" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">window</code></dt>
   <dd><p>Window objects, as returned by <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a> and <a class="reference internal" href="curses.html#py:function:curses.newwin"><code class="xref py function docutils literal">newwin()</code></a> above, have
 the following methods and attributes:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.addch"><code class="sig-name">window.addch(ch[, attr])</code></dt>
+  <dt id="py:method:curses.window.addch" data-pagefind-title="curses.window.addch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.addch(ch[, attr])</code></dt>
   <dt><code class="sig-name">window.addch(y, x, ch[, attr])</code></dt>
   <dd><p>Paint character <em>ch</em> at <code>(y, x)</code> with attributes <em>attr</em>, overwriting any
 character previously painted at that location.  By default, the character
@@ -1124,7 +1126,7 @@ or pad will cause an exception to be raised after the character is printed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.addnstr"><code class="sig-name">window.addnstr(str, n[, attr])</code></dt>
+  <dt id="py:method:curses.window.addnstr" data-pagefind-title="curses.window.addnstr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.addnstr(str, n[, attr])</code></dt>
   <dt><code class="sig-name">window.addnstr(y, x, str, n[, attr])</code></dt>
   <dd><p>Paint at most <em>n</em> characters of the character string <em>str</em> at
 <code>(y, x)</code> with attributes
@@ -1132,7 +1134,7 @@ or pad will cause an exception to be raised after the character is printed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.addstr"><code class="sig-name">window.addstr(str[, attr])</code></dt>
+  <dt id="py:method:curses.window.addstr" data-pagefind-title="curses.window.addstr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.addstr(str[, attr])</code></dt>
   <dt><code class="sig-name">window.addstr(y, x, str[, attr])</code></dt>
   <dd><p>Paint the character string <em>str</em> at <code>(y, x)</code> with attributes
 <em>attr</em>, overwriting anything previously on the display.</p>
@@ -1155,25 +1157,25 @@ separately for each line.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.attroff"><code class="sig-name">window.attroff(attr)</code></dt>
+  <dt id="py:method:curses.window.attroff" data-pagefind-title="curses.window.attroff" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.attroff(attr)</code></dt>
   <dd><p>Remove attribute <em>attr</em> from the “background” set applied to all writes to the
 current window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.attron"><code class="sig-name">window.attron(attr)</code></dt>
+  <dt id="py:method:curses.window.attron" data-pagefind-title="curses.window.attron" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.attron(attr)</code></dt>
   <dd><p>Add attribute <em>attr</em> to the “background” set applied to all writes to the
 current window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.attrset"><code class="sig-name">window.attrset(attr)</code></dt>
+  <dt id="py:method:curses.window.attrset" data-pagefind-title="curses.window.attrset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.attrset(attr)</code></dt>
   <dd><p>Set the “background” set of attributes to <em>attr</em>.  This set is initially
 <code>0</code> (no attributes).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.bkgd"><code class="sig-name">window.bkgd(ch[, attr])</code></dt>
+  <dt id="py:method:curses.window.bkgd" data-pagefind-title="curses.window.bkgd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.bkgd(ch[, attr])</code></dt>
   <dd><p>Set the background property of the window to the character <em>ch</em>, with
 attributes <em>attr</em>.  The change is then applied to every character position in
 that window:</p>
@@ -1188,7 +1190,7 @@ background character.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.bkgdset"><code class="sig-name">window.bkgdset(ch[, attr])</code></dt>
+  <dt id="py:method:curses.window.bkgdset" data-pagefind-title="curses.window.bkgdset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.bkgdset(ch[, attr])</code></dt>
   <dd><p>Set the window’s background.  A window’s background consists of a character and
 any combination of attributes.  The attribute part of the background is combined
 (OR’ed) with all non-blank characters that are written into the window.  Both
@@ -1198,7 +1200,7 @@ the character through any scrolling and insert/delete line/character operations.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.border"><code class="sig-name">window.border([ls[, rs[, ts[, bs[, tl[, tr[, bl[, br]]]]]]]])</code></dt>
+  <dt id="py:method:curses.window.border" data-pagefind-title="curses.window.border" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.border([ls[, rs[, ts[, bs[, tl[, tr[, bl[, br]]]]]]]])</code></dt>
   <dd><p>Draw a border around the edges of the window. Each parameter specifies  the
 character to use for a specific part of the border; see the table below for more
 details.</p>
@@ -1289,13 +1291,13 @@ in this table:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.box"><code class="sig-name">window.box([vertch, horch])</code></dt>
+  <dt id="py:method:curses.window.box" data-pagefind-title="curses.window.box" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.box([vertch, horch])</code></dt>
   <dd><p>Similar to <a class="reference internal" href="curses.html#py:method:curses.window.border"><code class="xref py method docutils literal">border()</code></a>, but both <em>ls</em> and <em>rs</em> are <em>vertch</em> and both <em>ts</em> and
 <em>bs</em> are <em>horch</em>.  The default corner characters are always used by this function.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.chgat"><code class="sig-name">window.chgat(attr)</code></dt>
+  <dt id="py:method:curses.window.chgat" data-pagefind-title="curses.window.chgat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.chgat(attr)</code></dt>
   <dt><code class="sig-name">window.chgat(num, attr)</code></dt>
   <dt><code class="sig-name">window.chgat(y, x, attr)</code></dt>
   <dt><code class="sig-name">window.chgat(y, x, num, attr)</code></dt>
@@ -1308,46 +1310,46 @@ be redisplayed by the next window refresh.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.clear"><code class="sig-name">window.clear()</code></dt>
+  <dt id="py:method:curses.window.clear" data-pagefind-title="curses.window.clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.clear()</code></dt>
   <dd><p>Like <a class="reference internal" href="curses.html#py:method:curses.window.erase"><code class="xref py method docutils literal">erase()</code></a>, but also cause the whole window to be repainted upon next
 call to <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.clearok"><code class="sig-name">window.clearok(flag)</code></dt>
+  <dt id="py:method:curses.window.clearok" data-pagefind-title="curses.window.clearok" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.clearok(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, the next call to <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> will clear the window
 completely.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.clrtobot"><code class="sig-name">window.clrtobot()</code></dt>
+  <dt id="py:method:curses.window.clrtobot" data-pagefind-title="curses.window.clrtobot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.clrtobot()</code></dt>
   <dd><p>Erase from cursor to the end of the window: all lines below the cursor are
 deleted, and then the equivalent of <a class="reference internal" href="curses.html#py:method:curses.window.clrtoeol"><code class="xref py method docutils literal">clrtoeol()</code></a> is performed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.clrtoeol"><code class="sig-name">window.clrtoeol()</code></dt>
+  <dt id="py:method:curses.window.clrtoeol" data-pagefind-title="curses.window.clrtoeol" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.clrtoeol()</code></dt>
   <dd><p>Erase from cursor to the end of the line.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.cursyncup"><code class="sig-name">window.cursyncup()</code></dt>
+  <dt id="py:method:curses.window.cursyncup" data-pagefind-title="curses.window.cursyncup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.cursyncup()</code></dt>
   <dd><p>Update the current cursor position of all the ancestors of the window to
 reflect the current cursor position of the window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.delch"><code class="sig-name">window.delch([y, x])</code></dt>
+  <dt id="py:method:curses.window.delch" data-pagefind-title="curses.window.delch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.delch([y, x])</code></dt>
   <dd><p>Delete any character at <code>(y, x)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.deleteln"><code class="sig-name">window.deleteln()</code></dt>
+  <dt id="py:method:curses.window.deleteln" data-pagefind-title="curses.window.deleteln" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.deleteln()</code></dt>
   <dd><p>Delete the line under the cursor. All following lines are moved up by one line.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.derwin"><code class="sig-name">window.derwin(begin_y, begin_x)</code></dt>
+  <dt id="py:method:curses.window.derwin" data-pagefind-title="curses.window.derwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.derwin(begin_y, begin_x)</code></dt>
   <dt><code class="sig-name">window.derwin(nlines, ncols, begin_y, begin_x)</code></dt>
   <dd><p>An abbreviation for “derive window”, <a class="reference internal" href="curses.html#py:method:curses.window.derwin"><code class="xref py method docutils literal">derwin()</code></a> is the same as calling
 <a class="reference internal" href="curses.html#py:method:curses.window.subwin"><code class="xref py method docutils literal">subwin()</code></a>, except that <em>begin_y</em> and <em>begin_x</em> are relative to the origin
@@ -1356,13 +1358,13 @@ object for the derived window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.echochar"><code class="sig-name">window.echochar(ch[, attr])</code></dt>
+  <dt id="py:method:curses.window.echochar" data-pagefind-title="curses.window.echochar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.echochar(ch[, attr])</code></dt>
   <dd><p>Add character <em>ch</em> with attribute <em>attr</em>, and immediately  call <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>
 on the window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.enclose"><code class="sig-name">window.enclose(y, x)</code></dt>
+  <dt id="py:method:curses.window.enclose" data-pagefind-title="curses.window.enclose" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.enclose(y, x)</code></dt>
   <dd><p>Test whether the given pair of screen-relative character-cell coordinates are
 enclosed by the given window, returning <code>True</code> or <code>False</code>.  It is useful for
 determining what subset of the screen windows enclose the location of a mouse
@@ -1374,7 +1376,7 @@ event.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:curses.window.encoding"><code class="sig-name">window.encoding</code></dt>
+  <dt id="py:attribute:curses.window.encoding" data-pagefind-title="curses.window.encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.encoding</code></dt>
   <dd><p>Encoding used to encode method arguments (Unicode strings and characters).
 The encoding attribute is inherited from the parent window when a subwindow
 is created, for example with <a class="reference internal" href="curses.html#py:method:curses.window.subwin"><code class="xref py method docutils literal">window.subwin()</code></a>.
@@ -1385,22 +1387,22 @@ By default, current locale encoding is used (see <a class="reference internal" h
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.erase"><code class="sig-name">window.erase()</code></dt>
+  <dt id="py:method:curses.window.erase" data-pagefind-title="curses.window.erase" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.erase()</code></dt>
   <dd><p>Clear the window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.getbegyx"><code class="sig-name">window.getbegyx()</code></dt>
+  <dt id="py:method:curses.window.getbegyx" data-pagefind-title="curses.window.getbegyx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.getbegyx()</code></dt>
   <dd><p>Return a tuple <code>(y, x)</code> of coordinates of upper-left corner.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.getbkgd"><code class="sig-name">window.getbkgd()</code></dt>
+  <dt id="py:method:curses.window.getbkgd" data-pagefind-title="curses.window.getbkgd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.getbkgd()</code></dt>
   <dd><p>Return the given window’s current background character/attribute pair.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.getch"><code class="sig-name">window.getch([y, x])</code></dt>
+  <dt id="py:method:curses.window.getch" data-pagefind-title="curses.window.getch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.getch([y, x])</code></dt>
   <dd><p>Get a character. Note that the integer returned does <em>not</em> have to be in ASCII
 range: function keys, keypad keys and so on are represented by numbers higher
 than 255.  In no-delay mode, return <code>-1</code> if there is no input, otherwise
@@ -1408,7 +1410,7 @@ wait until a key is pressed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.get_wch"><code class="sig-name">window.get_wch([y, x])</code></dt>
+  <dt id="py:method:curses.window.get_wch" data-pagefind-title="curses.window.get_wch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.get_wch([y, x])</code></dt>
   <dd><p>Get a wide character. Return a character for most keys, or an integer for
 function keys, keypad keys, and other special keys.
 In no-delay mode, raise an exception if there is no input.</p>
@@ -1418,7 +1420,7 @@ In no-delay mode, raise an exception if there is no input.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.getkey"><code class="sig-name">window.getkey([y, x])</code></dt>
+  <dt id="py:method:curses.window.getkey" data-pagefind-title="curses.window.getkey" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.getkey([y, x])</code></dt>
   <dd><p>Get a character, returning a string instead of an integer, as <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a>
 does. Function keys, keypad keys and other special keys return a multibyte
 string containing the key name.  In no-delay mode, raise an exception if
@@ -1426,19 +1428,19 @@ there is no input.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.getmaxyx"><code class="sig-name">window.getmaxyx()</code></dt>
+  <dt id="py:method:curses.window.getmaxyx" data-pagefind-title="curses.window.getmaxyx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.getmaxyx()</code></dt>
   <dd><p>Return a tuple <code>(y, x)</code> of the height and width of the window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.getparyx"><code class="sig-name">window.getparyx()</code></dt>
+  <dt id="py:method:curses.window.getparyx" data-pagefind-title="curses.window.getparyx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.getparyx()</code></dt>
   <dd><p>Return the beginning coordinates of this window relative to its parent window
 as a tuple <code>(y, x)</code>.  Return <code>(-1, -1)</code> if this window has no
 parent.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.getstr"><code class="sig-name">window.getstr()</code></dt>
+  <dt id="py:method:curses.window.getstr" data-pagefind-title="curses.window.getstr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.getstr()</code></dt>
   <dt><code class="sig-name">window.getstr(n)</code></dt>
   <dt><code class="sig-name">window.getstr(y, x)</code></dt>
   <dt><code class="sig-name">window.getstr(y, x, n)</code></dt>
@@ -1451,20 +1453,20 @@ The maximum value for <em>n</em> is 2047.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.getyx"><code class="sig-name">window.getyx()</code></dt>
+  <dt id="py:method:curses.window.getyx" data-pagefind-title="curses.window.getyx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.getyx()</code></dt>
   <dd><p>Return a tuple <code>(y, x)</code> of current cursor position  relative to the window’s
 upper-left corner.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.hline"><code class="sig-name">window.hline(ch, n)</code></dt>
+  <dt id="py:method:curses.window.hline" data-pagefind-title="curses.window.hline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.hline(ch, n)</code></dt>
   <dt><code class="sig-name">window.hline(y, x, ch, n)</code></dt>
   <dd><p>Display a horizontal line starting at <code>(y, x)</code> with length <em>n</em> consisting of
 the character <em>ch</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.idcok"><code class="sig-name">window.idcok(flag)</code></dt>
+  <dt id="py:method:curses.window.idcok" data-pagefind-title="curses.window.idcok" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.idcok(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>False</code>, curses no longer considers using the hardware insert/delete
 character feature of the terminal; if <em>flag</em> is <code>True</code>, use of character insertion
 and deletion is enabled.  When curses is first initialized, use of character
@@ -1472,13 +1474,13 @@ insert/delete is enabled by default.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.idlok"><code class="sig-name">window.idlok(flag)</code></dt>
+  <dt id="py:method:curses.window.idlok" data-pagefind-title="curses.window.idlok" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.idlok(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> will try and use hardware line
 editing facilities. Otherwise, line insertion/deletion are disabled.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.immedok"><code class="sig-name">window.immedok(flag)</code></dt>
+  <dt id="py:method:curses.window.immedok" data-pagefind-title="curses.window.immedok" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.immedok(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, any change in the window image automatically causes the
 window to be refreshed; you no longer have to call <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> yourself.
 However, it may degrade performance considerably, due to repeated calls to
@@ -1486,20 +1488,20 @@ wrefresh.  This option is disabled by default.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.inch"><code class="sig-name">window.inch([y, x])</code></dt>
+  <dt id="py:method:curses.window.inch" data-pagefind-title="curses.window.inch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.inch([y, x])</code></dt>
   <dd><p>Return the character at the given position in the window. The bottom 8 bits are
 the character proper, and upper bits are the attributes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.insch"><code class="sig-name">window.insch(ch[, attr])</code></dt>
+  <dt id="py:method:curses.window.insch" data-pagefind-title="curses.window.insch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.insch(ch[, attr])</code></dt>
   <dt><code class="sig-name">window.insch(y, x, ch[, attr])</code></dt>
   <dd><p>Paint character <em>ch</em> at <code>(y, x)</code> with attributes <em>attr</em>, moving the line from
 position <em>x</em> right by one character.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.insdelln"><code class="sig-name">window.insdelln(nlines)</code></dt>
+  <dt id="py:method:curses.window.insdelln" data-pagefind-title="curses.window.insdelln" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.insdelln(nlines)</code></dt>
   <dd><p>Insert <em>nlines</em> lines into the specified window above the current line.  The
 <em>nlines</em> bottom lines are lost.  For negative <em>nlines</em>, delete <em>nlines</em> lines
 starting with the one under the cursor, and move the remaining lines up.  The
@@ -1508,13 +1510,13 @@ same.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.insertln"><code class="sig-name">window.insertln()</code></dt>
+  <dt id="py:method:curses.window.insertln" data-pagefind-title="curses.window.insertln" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.insertln()</code></dt>
   <dd><p>Insert a blank line under the cursor. All following lines are moved down by one
 line.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.insnstr"><code class="sig-name">window.insnstr(str, n[, attr])</code></dt>
+  <dt id="py:method:curses.window.insnstr" data-pagefind-title="curses.window.insnstr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.insnstr(str, n[, attr])</code></dt>
   <dt><code class="sig-name">window.insnstr(y, x, str, n[, attr])</code></dt>
   <dd><p>Insert a character string (as many characters as will fit on the line) before
 the character under the cursor, up to <em>n</em> characters.   If <em>n</em> is zero or
@@ -1524,7 +1526,7 @@ The cursor position does not change (after moving to <em>y</em>, <em>x</em>, if 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.insstr"><code class="sig-name">window.insstr(str[, attr])</code></dt>
+  <dt id="py:method:curses.window.insstr" data-pagefind-title="curses.window.insstr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.insstr(str[, attr])</code></dt>
   <dt><code class="sig-name">window.insstr(y, x, str[, attr])</code></dt>
   <dd><p>Insert a character string (as many characters as will fit on the line) before
 the character under the cursor.  All characters to the right of the cursor are
@@ -1533,7 +1535,7 @@ position does not change (after moving to <em>y</em>, <em>x</em>, if specified).
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.instr"><code class="sig-name">window.instr([n])</code></dt>
+  <dt id="py:method:curses.window.instr" data-pagefind-title="curses.window.instr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.instr([n])</code></dt>
   <dt><code class="sig-name">window.instr(y, x[, n])</code></dt>
   <dd><p>Return a bytes object of characters, extracted from the window starting at the
 current cursor position, or at <em>y</em>, <em>x</em> if specified. Attributes are stripped
@@ -1547,27 +1549,27 @@ The maximum value for <em>n</em> is 2047.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.is_linetouched"><code class="sig-name">window.is_linetouched(line)</code></dt>
+  <dt id="py:method:curses.window.is_linetouched" data-pagefind-title="curses.window.is_linetouched" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.is_linetouched(line)</code></dt>
   <dd><p>Return <code>True</code> if the specified line was modified since the last call to
 <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>; otherwise return <code>False</code>.  Raise a <a class="reference internal" href="curses.html#py:exception:curses.error"><code class="xref py exception docutils literal">curses.error</code></a>
 exception if <em>line</em> is not valid for the given window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.is_wintouched"><code class="sig-name">window.is_wintouched()</code></dt>
+  <dt id="py:method:curses.window.is_wintouched" data-pagefind-title="curses.window.is_wintouched" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.is_wintouched()</code></dt>
   <dd><p>Return <code>True</code> if the specified window was modified since the last call to
 <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>; otherwise return <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.keypad"><code class="sig-name">window.keypad(flag)</code></dt>
+  <dt id="py:method:curses.window.keypad" data-pagefind-title="curses.window.keypad" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.keypad(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, escape sequences generated by some keys (keypad,  function keys)
 will be interpreted by <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a>. If <em>flag</em> is <code>False</code>, escape sequences will be
 left as is in the input stream.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.leaveok"><code class="sig-name">window.leaveok(flag)</code></dt>
+  <dt id="py:method:curses.window.leaveok" data-pagefind-title="curses.window.leaveok" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.leaveok(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, cursor is left where it is on update, instead of being at “cursor
 position.”  This reduces cursor movement where possible. If possible the cursor
 will be made invisible.</p>
@@ -1575,43 +1577,43 @@ will be made invisible.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.move"><code class="sig-name">window.move(new_y, new_x)</code></dt>
+  <dt id="py:method:curses.window.move" data-pagefind-title="curses.window.move" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.move(new_y, new_x)</code></dt>
   <dd><p>Move cursor to <code>(new_y, new_x)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.mvderwin"><code class="sig-name">window.mvderwin(y, x)</code></dt>
+  <dt id="py:method:curses.window.mvderwin" data-pagefind-title="curses.window.mvderwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.mvderwin(y, x)</code></dt>
   <dd><p>Move the window inside its parent window.  The screen-relative parameters of
 the window are not changed.  This routine is used to display different parts of
 the parent window at the same physical position on the screen.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.mvwin"><code class="sig-name">window.mvwin(new_y, new_x)</code></dt>
+  <dt id="py:method:curses.window.mvwin" data-pagefind-title="curses.window.mvwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.mvwin(new_y, new_x)</code></dt>
   <dd><p>Move the window so its upper-left corner is at <code>(new_y, new_x)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.nodelay"><code class="sig-name">window.nodelay(flag)</code></dt>
+  <dt id="py:method:curses.window.nodelay" data-pagefind-title="curses.window.nodelay" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.nodelay(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> will be non-blocking.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.notimeout"><code class="sig-name">window.notimeout(flag)</code></dt>
+  <dt id="py:method:curses.window.notimeout" data-pagefind-title="curses.window.notimeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.notimeout(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, escape sequences will not be timed out.</p>
 <p>If <em>flag</em> is <code>False</code>, after a few milliseconds, an escape sequence will not be
 interpreted, and will be left in the input stream as is.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.noutrefresh"><code class="sig-name">window.noutrefresh()</code></dt>
+  <dt id="py:method:curses.window.noutrefresh" data-pagefind-title="curses.window.noutrefresh" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.noutrefresh()</code></dt>
   <dd><p>Mark for refresh but wait.  This function updates the data structure
 representing the desired state of the window, but does not force an update of
 the physical screen.  To accomplish that, call  <a class="reference internal" href="curses.html#py:function:curses.doupdate"><code class="xref py function docutils literal">doupdate()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.overlay"><code class="sig-name">window.overlay(destwin[, sminrow, smincol, dminrow, dmincol, dmaxrow, dmaxcol])</code></dt>
+  <dt id="py:method:curses.window.overlay" data-pagefind-title="curses.window.overlay" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.overlay(destwin[, sminrow, smincol, dminrow, dmincol, dmaxrow, dmaxcol])</code></dt>
   <dd><p>Overlay the window on top of <em>destwin</em>. The windows need not be the same size,
 only the overlapping region is copied. This copy is non-destructive, which means
 that the current background character does not overwrite the old contents of
@@ -1623,7 +1625,7 @@ the destination window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.overwrite"><code class="sig-name">window.overwrite(destwin[, sminrow, smincol, dminrow, dmincol, dmaxrow, dmaxcol])</code></dt>
+  <dt id="py:method:curses.window.overwrite" data-pagefind-title="curses.window.overwrite" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.overwrite(destwin[, sminrow, smincol, dminrow, dmincol, dmaxrow, dmaxcol])</code></dt>
   <dd><p>Overwrite the window on top of <em>destwin</em>. The windows need not be the same size,
 in which case only the overlapping region is copied. This copy is destructive,
 which means that the current background character overwrites the old contents of
@@ -1635,25 +1637,25 @@ destination window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.putwin"><code class="sig-name">window.putwin(file)</code></dt>
+  <dt id="py:method:curses.window.putwin" data-pagefind-title="curses.window.putwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.putwin(file)</code></dt>
   <dd><p>Write all data associated with the window into the provided file object.  This
 information can be later retrieved using the <a class="reference internal" href="curses.html#py:function:curses.getwin"><code class="xref py function docutils literal">getwin()</code></a> function.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.redrawln"><code class="sig-name">window.redrawln(beg, num)</code></dt>
+  <dt id="py:method:curses.window.redrawln" data-pagefind-title="curses.window.redrawln" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.redrawln(beg, num)</code></dt>
   <dd><p>Indicate that the <em>num</em> screen lines, starting at line <em>beg</em>, are corrupted and
 should be completely redrawn on the next <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> call.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.redrawwin"><code class="sig-name">window.redrawwin()</code></dt>
+  <dt id="py:method:curses.window.redrawwin" data-pagefind-title="curses.window.redrawwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.redrawwin()</code></dt>
   <dd><p>Touch the entire window, causing it to be completely redrawn on the next
 <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a> call.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.refresh"><code class="sig-name">window.refresh([pminrow, pmincol, sminrow, smincol, smaxrow, smaxcol])</code></dt>
+  <dt id="py:method:curses.window.refresh" data-pagefind-title="curses.window.refresh" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.refresh([pminrow, pmincol, sminrow, smincol, smaxrow, smaxcol])</code></dt>
   <dd><p>Update the display immediately (sync actual screen with previous
 drawing/deleting methods).</p>
 <p>The 6 optional arguments can only be specified when the window is a pad created
@@ -1669,7 +1671,7 @@ within their respective structures.  Negative values of <em>pminrow</em>, <em>pm
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.resize"><code class="sig-name">window.resize(nlines, ncols)</code></dt>
+  <dt id="py:method:curses.window.resize" data-pagefind-title="curses.window.resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.resize(nlines, ncols)</code></dt>
   <dd><p>Reallocate storage for a curses window to adjust its dimensions to the
 specified values.  If either dimension is larger than the current values, the
 window’s data is filled with blanks that have the current background
@@ -1677,12 +1679,12 @@ rendition (as set by <a class="reference internal" href="curses.html#py:method:c
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.scroll"><code class="sig-name">window.scroll([lines=1])</code></dt>
+  <dt id="py:method:curses.window.scroll" data-pagefind-title="curses.window.scroll" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.scroll([lines=1])</code></dt>
   <dd><p>Scroll the screen or scrolling region upward by <em>lines</em> lines.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.scrollok"><code class="sig-name">window.scrollok(flag)</code></dt>
+  <dt id="py:method:curses.window.scrollok" data-pagefind-title="curses.window.scrollok" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.scrollok(flag)</code></dt>
   <dd><p>Control what happens when the cursor of a window is moved off the edge of the
 window or scrolling region, either as a result of a newline action on the bottom
 line, or typing the last character of the last line.  If <em>flag</em> is <code>False</code>, the
@@ -1692,31 +1694,31 @@ terminal, it is also necessary to call <a class="reference internal" href="curse
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.setscrreg"><code class="sig-name">window.setscrreg(top, bottom)</code></dt>
+  <dt id="py:method:curses.window.setscrreg" data-pagefind-title="curses.window.setscrreg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.setscrreg(top, bottom)</code></dt>
   <dd><p>Set the scrolling region from line <em>top</em> to line <em>bottom</em>. All scrolling actions
 will take place in this region.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.standend"><code class="sig-name">window.standend()</code></dt>
+  <dt id="py:method:curses.window.standend" data-pagefind-title="curses.window.standend" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.standend()</code></dt>
   <dd><p>Turn off the standout attribute.  On some terminals this has the side effect of
 turning off all attributes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.standout"><code class="sig-name">window.standout()</code></dt>
+  <dt id="py:method:curses.window.standout" data-pagefind-title="curses.window.standout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.standout()</code></dt>
   <dd><p>Turn on attribute <em>A_STANDOUT</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.subpad"><code class="sig-name">window.subpad(begin_y, begin_x)</code></dt>
+  <dt id="py:method:curses.window.subpad" data-pagefind-title="curses.window.subpad" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.subpad(begin_y, begin_x)</code></dt>
   <dt><code class="sig-name">window.subpad(nlines, ncols, begin_y, begin_x)</code></dt>
   <dd><p>Return a sub-window, whose upper-left corner is at <code>(begin_y, begin_x)</code>, and
 whose width/height is <em>ncols</em>/<em>nlines</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.subwin"><code class="sig-name">window.subwin(begin_y, begin_x)</code></dt>
+  <dt id="py:method:curses.window.subwin" data-pagefind-title="curses.window.subwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.subwin(begin_y, begin_x)</code></dt>
   <dt><code class="sig-name">window.subwin(nlines, ncols, begin_y, begin_x)</code></dt>
   <dd><p>Return a sub-window, whose upper-left corner is at <code>(begin_y, begin_x)</code>, and
 whose width/height is <em>ncols</em>/<em>nlines</em>.</p>
@@ -1725,26 +1727,26 @@ right corner of the window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.syncdown"><code class="sig-name">window.syncdown()</code></dt>
+  <dt id="py:method:curses.window.syncdown" data-pagefind-title="curses.window.syncdown" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.syncdown()</code></dt>
   <dd><p>Touch each location in the window that has been touched in any of its ancestor
 windows.  This routine is called by <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>, so it should almost never
 be necessary to call it manually.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.syncok"><code class="sig-name">window.syncok(flag)</code></dt>
+  <dt id="py:method:curses.window.syncok" data-pagefind-title="curses.window.syncok" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.syncok(flag)</code></dt>
   <dd><p>If <em>flag</em> is <code>True</code>, then <a class="reference internal" href="curses.html#py:method:curses.window.syncup"><code class="xref py method docutils literal">syncup()</code></a> is called automatically
 whenever there is a change in the window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.syncup"><code class="sig-name">window.syncup()</code></dt>
+  <dt id="py:method:curses.window.syncup" data-pagefind-title="curses.window.syncup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.syncup()</code></dt>
   <dd><p>Touch all locations in ancestors of the window that have been changed in  the
 window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.timeout"><code class="sig-name">window.timeout(delay)</code></dt>
+  <dt id="py:method:curses.window.timeout" data-pagefind-title="curses.window.timeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.timeout(delay)</code></dt>
   <dd><p>Set blocking or non-blocking read behavior for the window.  If <em>delay</em> is
 negative, blocking read is used (which will wait indefinitely for input).  If
 <em>delay</em> is zero, then non-blocking read is used, and <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a> will
@@ -1754,26 +1756,26 @@ still no input at the end of that time.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.touchline"><code class="sig-name">window.touchline(start, count[, changed])</code></dt>
+  <dt id="py:method:curses.window.touchline" data-pagefind-title="curses.window.touchline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.touchline(start, count[, changed])</code></dt>
   <dd><p>Pretend <em>count</em> lines have been changed, starting with line <em>start</em>.  If
 <em>changed</em> is supplied, it specifies whether the affected lines are marked as
 having been changed (<em>changed</em><code>=True</code>) or unchanged (<em>changed</em><code>=False</code>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.touchwin"><code class="sig-name">window.touchwin()</code></dt>
+  <dt id="py:method:curses.window.touchwin" data-pagefind-title="curses.window.touchwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.touchwin()</code></dt>
   <dd><p>Pretend the whole window has been changed, for purposes of drawing
 optimizations.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.untouchwin"><code class="sig-name">window.untouchwin()</code></dt>
+  <dt id="py:method:curses.window.untouchwin" data-pagefind-title="curses.window.untouchwin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.untouchwin()</code></dt>
   <dd><p>Mark all lines in  the  window  as unchanged since the last call to
 <a class="reference internal" href="curses.html#py:method:curses.window.refresh"><code class="xref py method docutils literal">refresh()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.window.vline"><code class="sig-name">window.vline(ch, n[, attr])</code></dt>
+  <dt id="py:method:curses.window.vline" data-pagefind-title="curses.window.vline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">window.vline(ch, n[, attr])</code></dt>
   <dt><code class="sig-name">window.vline(y, x, ch, n[, attr])</code></dt>
   <dd><p>Display a vertical line starting at <code>(y, x)</code> with length <em>n</em> consisting of the
 character <em>ch</em> with attributes <em>attr</em>.</p>
@@ -1782,24 +1784,24 @@ character <em>ch</em> with attributes <em>attr</em>.</p>
 <h2 id="constants">Constants</h2>
 <p>The <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module defines the following data members:</p>
 <dl class="py data">
-  <dt id="py:data:curses.ERR"><code class="sig-name">ERR</code></dt>
+  <dt id="py:data:curses.ERR" data-pagefind-title="curses.ERR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ERR</code></dt>
   <dd><p>Some curses routines  that  return  an integer, such as <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch()</code></a>, return
 <a class="reference internal" href="curses.html#py:data:curses.ERR"><code class="xref py data docutils literal">ERR</code></a> upon failure.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.OK"><code class="sig-name">OK</code></dt>
+  <dt id="py:data:curses.OK" data-pagefind-title="curses.OK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OK</code></dt>
   <dd><p>Some curses routines  that  return  an integer, such as  <a class="reference internal" href="curses.html#py:function:curses.napms"><code class="xref py function docutils literal">napms()</code></a>, return
 <a class="reference internal" href="curses.html#py:data:curses.OK"><code class="xref py data docutils literal">OK</code></a> upon success.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.version"><code class="sig-name">version</code></dt>
+  <dt id="py:data:curses.version" data-pagefind-title="curses.version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">version</code></dt>
   <dd><p>A bytes object representing the current version of the module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.ncurses_version"><code class="sig-name">ncurses_version</code></dt>
+  <dt id="py:data:curses.ncurses_version" data-pagefind-title="curses.ncurses_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ncurses_version</code></dt>
   <dd><p>A named tuple containing the three components of the ncurses library
 version: <em>major</em>, <em>minor</em>, and <em>patch</em>.  All values are integers.  The
 components can also be accessed by name,  so <code>curses.ncurses_version[0]</code>
@@ -1811,19 +1813,19 @@ is equivalent to <code>curses.ncurses_version.major</code> and so on.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.COLORS"><code class="sig-name">COLORS</code></dt>
+  <dt id="py:data:curses.COLORS" data-pagefind-title="curses.COLORS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLORS</code></dt>
   <dd><p>The maximum number of colors the terminal can support.
 It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.COLOR_PAIRS"><code class="sig-name">COLOR_PAIRS</code></dt>
+  <dt id="py:data:curses.COLOR_PAIRS" data-pagefind-title="curses.COLOR_PAIRS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_PAIRS</code></dt>
   <dd><p>The maximum number of color pairs the terminal can support.
 It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.COLS"><code class="sig-name">COLS</code></dt>
+  <dt id="py:data:curses.COLS" data-pagefind-title="curses.COLS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLS</code></dt>
   <dd><p>The width of the screen, i.e., the number of columns.
 It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a>.
 Updated by <a class="reference internal" href="curses.html#py:function:curses.update_lines_cols"><code class="xref py function docutils literal">update_lines_cols()</code></a>, <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm()</code></a> and
@@ -1831,7 +1833,7 @@ Updated by <a class="reference internal" href="curses.html#py:function:curses.up
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.LINES"><code class="sig-name">LINES</code></dt>
+  <dt id="py:data:curses.LINES" data-pagefind-title="curses.LINES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LINES</code></dt>
   <dd><p>The height of the screen, i.e., the number of lines.
 It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr()</code></a>.
 Updated by <a class="reference internal" href="curses.html#py:function:curses.update_lines_cols"><code class="xref py function docutils literal">update_lines_cols()</code></a>, <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm()</code></a> and
@@ -1852,7 +1854,7 @@ The exact constants available are system dependent.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_ALTCHARSET"><code class="sig-name">A_ALTCHARSET</code></dt>
+  <dt id="py:data:curses.A_ALTCHARSET" data-pagefind-title="curses.A_ALTCHARSET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_ALTCHARSET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1861,7 +1863,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_BLINK"><code class="sig-name">A_BLINK</code></dt>
+  <dt id="py:data:curses.A_BLINK" data-pagefind-title="curses.A_BLINK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_BLINK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1870,7 +1872,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_BOLD"><code class="sig-name">A_BOLD</code></dt>
+  <dt id="py:data:curses.A_BOLD" data-pagefind-title="curses.A_BOLD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_BOLD</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1879,7 +1881,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_DIM"><code class="sig-name">A_DIM</code></dt>
+  <dt id="py:data:curses.A_DIM" data-pagefind-title="curses.A_DIM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_DIM</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1888,7 +1890,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_INVIS"><code class="sig-name">A_INVIS</code></dt>
+  <dt id="py:data:curses.A_INVIS" data-pagefind-title="curses.A_INVIS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_INVIS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1897,7 +1899,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_ITALIC"><code class="sig-name">A_ITALIC</code></dt>
+  <dt id="py:data:curses.A_ITALIC" data-pagefind-title="curses.A_ITALIC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_ITALIC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1906,7 +1908,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_NORMAL"><code class="sig-name">A_NORMAL</code></dt>
+  <dt id="py:data:curses.A_NORMAL" data-pagefind-title="curses.A_NORMAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_NORMAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1915,7 +1917,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_PROTECT"><code class="sig-name">A_PROTECT</code></dt>
+  <dt id="py:data:curses.A_PROTECT" data-pagefind-title="curses.A_PROTECT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_PROTECT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1924,7 +1926,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_REVERSE"><code class="sig-name">A_REVERSE</code></dt>
+  <dt id="py:data:curses.A_REVERSE" data-pagefind-title="curses.A_REVERSE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_REVERSE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1934,7 +1936,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_STANDOUT"><code class="sig-name">A_STANDOUT</code></dt>
+  <dt id="py:data:curses.A_STANDOUT" data-pagefind-title="curses.A_STANDOUT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_STANDOUT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1943,7 +1945,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_UNDERLINE"><code class="sig-name">A_UNDERLINE</code></dt>
+  <dt id="py:data:curses.A_UNDERLINE" data-pagefind-title="curses.A_UNDERLINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_UNDERLINE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1952,7 +1954,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_HORIZONTAL"><code class="sig-name">A_HORIZONTAL</code></dt>
+  <dt id="py:data:curses.A_HORIZONTAL" data-pagefind-title="curses.A_HORIZONTAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_HORIZONTAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1961,7 +1963,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_LEFT"><code class="sig-name">A_LEFT</code></dt>
+  <dt id="py:data:curses.A_LEFT" data-pagefind-title="curses.A_LEFT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_LEFT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1970,7 +1972,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_LOW"><code class="sig-name">A_LOW</code></dt>
+  <dt id="py:data:curses.A_LOW" data-pagefind-title="curses.A_LOW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_LOW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1979,7 +1981,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_RIGHT"><code class="sig-name">A_RIGHT</code></dt>
+  <dt id="py:data:curses.A_RIGHT" data-pagefind-title="curses.A_RIGHT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_RIGHT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1988,7 +1990,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_TOP"><code class="sig-name">A_TOP</code></dt>
+  <dt id="py:data:curses.A_TOP" data-pagefind-title="curses.A_TOP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_TOP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1997,7 +1999,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_VERTICAL"><code class="sig-name">A_VERTICAL</code></dt>
+  <dt id="py:data:curses.A_VERTICAL" data-pagefind-title="curses.A_VERTICAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_VERTICAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2024,7 +2026,7 @@ by some methods.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_ATTRIBUTES"><code class="sig-name">A_ATTRIBUTES</code></dt>
+  <dt id="py:data:curses.A_ATTRIBUTES" data-pagefind-title="curses.A_ATTRIBUTES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_ATTRIBUTES</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2034,7 +2036,7 @@ attributes</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_CHARTEXT"><code class="sig-name">A_CHARTEXT</code></dt>
+  <dt id="py:data:curses.A_CHARTEXT" data-pagefind-title="curses.A_CHARTEXT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_CHARTEXT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2044,7 +2046,7 @@ character</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.A_COLOR"><code class="sig-name">A_COLOR</code></dt>
+  <dt id="py:data:curses.A_COLOR" data-pagefind-title="curses.A_COLOR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A_COLOR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2068,7 +2070,7 @@ The exact keycaps available are system dependent.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_MIN"><code class="sig-name">KEY_MIN</code></dt>
+  <dt id="py:data:curses.KEY_MIN" data-pagefind-title="curses.KEY_MIN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_MIN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2077,7 +2079,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_BREAK"><code class="sig-name">KEY_BREAK</code></dt>
+  <dt id="py:data:curses.KEY_BREAK" data-pagefind-title="curses.KEY_BREAK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_BREAK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2086,7 +2088,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_DOWN"><code class="sig-name">KEY_DOWN</code></dt>
+  <dt id="py:data:curses.KEY_DOWN" data-pagefind-title="curses.KEY_DOWN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_DOWN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2095,7 +2097,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_UP"><code class="sig-name">KEY_UP</code></dt>
+  <dt id="py:data:curses.KEY_UP" data-pagefind-title="curses.KEY_UP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_UP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2104,7 +2106,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_LEFT"><code class="sig-name">KEY_LEFT</code></dt>
+  <dt id="py:data:curses.KEY_LEFT" data-pagefind-title="curses.KEY_LEFT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_LEFT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2113,7 +2115,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_RIGHT"><code class="sig-name">KEY_RIGHT</code></dt>
+  <dt id="py:data:curses.KEY_RIGHT" data-pagefind-title="curses.KEY_RIGHT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_RIGHT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2122,7 +2124,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_HOME"><code class="sig-name">KEY_HOME</code></dt>
+  <dt id="py:data:curses.KEY_HOME" data-pagefind-title="curses.KEY_HOME" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_HOME</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2131,7 +2133,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_BACKSPACE"><code class="sig-name">KEY_BACKSPACE</code></dt>
+  <dt id="py:data:curses.KEY_BACKSPACE" data-pagefind-title="curses.KEY_BACKSPACE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_BACKSPACE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2140,7 +2142,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_F0"><code class="sig-name">KEY_F0</code></dt>
+  <dt id="py:data:curses.KEY_F0" data-pagefind-title="curses.KEY_F0" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_F0</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2150,7 +2152,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_Fn"><code class="sig-name">KEY_Fn</code></dt>
+  <dt id="py:data:curses.KEY_Fn" data-pagefind-title="curses.KEY_Fn" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_Fn</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2159,7 +2161,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_DL"><code class="sig-name">KEY_DL</code></dt>
+  <dt id="py:data:curses.KEY_DL" data-pagefind-title="curses.KEY_DL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_DL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2168,7 +2170,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_IL"><code class="sig-name">KEY_IL</code></dt>
+  <dt id="py:data:curses.KEY_IL" data-pagefind-title="curses.KEY_IL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_IL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2177,7 +2179,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_DC"><code class="sig-name">KEY_DC</code></dt>
+  <dt id="py:data:curses.KEY_DC" data-pagefind-title="curses.KEY_DC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_DC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2186,7 +2188,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_IC"><code class="sig-name">KEY_IC</code></dt>
+  <dt id="py:data:curses.KEY_IC" data-pagefind-title="curses.KEY_IC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_IC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2195,7 +2197,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_EIC"><code class="sig-name">KEY_EIC</code></dt>
+  <dt id="py:data:curses.KEY_EIC" data-pagefind-title="curses.KEY_EIC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_EIC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2204,7 +2206,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_CLEAR"><code class="sig-name">KEY_CLEAR</code></dt>
+  <dt id="py:data:curses.KEY_CLEAR" data-pagefind-title="curses.KEY_CLEAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_CLEAR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2213,7 +2215,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_EOS"><code class="sig-name">KEY_EOS</code></dt>
+  <dt id="py:data:curses.KEY_EOS" data-pagefind-title="curses.KEY_EOS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_EOS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2222,7 +2224,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_EOL"><code class="sig-name">KEY_EOL</code></dt>
+  <dt id="py:data:curses.KEY_EOL" data-pagefind-title="curses.KEY_EOL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_EOL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2231,7 +2233,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SF"><code class="sig-name">KEY_SF</code></dt>
+  <dt id="py:data:curses.KEY_SF" data-pagefind-title="curses.KEY_SF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SF</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2240,7 +2242,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SR"><code class="sig-name">KEY_SR</code></dt>
+  <dt id="py:data:curses.KEY_SR" data-pagefind-title="curses.KEY_SR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2249,7 +2251,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_NPAGE"><code class="sig-name">KEY_NPAGE</code></dt>
+  <dt id="py:data:curses.KEY_NPAGE" data-pagefind-title="curses.KEY_NPAGE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_NPAGE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2258,7 +2260,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_PPAGE"><code class="sig-name">KEY_PPAGE</code></dt>
+  <dt id="py:data:curses.KEY_PPAGE" data-pagefind-title="curses.KEY_PPAGE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_PPAGE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2267,7 +2269,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_STAB"><code class="sig-name">KEY_STAB</code></dt>
+  <dt id="py:data:curses.KEY_STAB" data-pagefind-title="curses.KEY_STAB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_STAB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2276,7 +2278,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_CTAB"><code class="sig-name">KEY_CTAB</code></dt>
+  <dt id="py:data:curses.KEY_CTAB" data-pagefind-title="curses.KEY_CTAB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_CTAB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2285,7 +2287,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_CATAB"><code class="sig-name">KEY_CATAB</code></dt>
+  <dt id="py:data:curses.KEY_CATAB" data-pagefind-title="curses.KEY_CATAB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_CATAB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2294,7 +2296,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_ENTER"><code class="sig-name">KEY_ENTER</code></dt>
+  <dt id="py:data:curses.KEY_ENTER" data-pagefind-title="curses.KEY_ENTER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_ENTER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2303,7 +2305,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SRESET"><code class="sig-name">KEY_SRESET</code></dt>
+  <dt id="py:data:curses.KEY_SRESET" data-pagefind-title="curses.KEY_SRESET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SRESET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2312,7 +2314,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_RESET"><code class="sig-name">KEY_RESET</code></dt>
+  <dt id="py:data:curses.KEY_RESET" data-pagefind-title="curses.KEY_RESET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_RESET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2321,7 +2323,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_PRINT"><code class="sig-name">KEY_PRINT</code></dt>
+  <dt id="py:data:curses.KEY_PRINT" data-pagefind-title="curses.KEY_PRINT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_PRINT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2330,7 +2332,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_LL"><code class="sig-name">KEY_LL</code></dt>
+  <dt id="py:data:curses.KEY_LL" data-pagefind-title="curses.KEY_LL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_LL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2339,7 +2341,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_A1"><code class="sig-name">KEY_A1</code></dt>
+  <dt id="py:data:curses.KEY_A1" data-pagefind-title="curses.KEY_A1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_A1</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2348,7 +2350,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_A3"><code class="sig-name">KEY_A3</code></dt>
+  <dt id="py:data:curses.KEY_A3" data-pagefind-title="curses.KEY_A3" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_A3</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2357,7 +2359,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_B2"><code class="sig-name">KEY_B2</code></dt>
+  <dt id="py:data:curses.KEY_B2" data-pagefind-title="curses.KEY_B2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_B2</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2366,7 +2368,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_C1"><code class="sig-name">KEY_C1</code></dt>
+  <dt id="py:data:curses.KEY_C1" data-pagefind-title="curses.KEY_C1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_C1</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2375,7 +2377,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_C3"><code class="sig-name">KEY_C3</code></dt>
+  <dt id="py:data:curses.KEY_C3" data-pagefind-title="curses.KEY_C3" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_C3</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2384,7 +2386,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_BTAB"><code class="sig-name">KEY_BTAB</code></dt>
+  <dt id="py:data:curses.KEY_BTAB" data-pagefind-title="curses.KEY_BTAB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_BTAB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2393,7 +2395,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_BEG"><code class="sig-name">KEY_BEG</code></dt>
+  <dt id="py:data:curses.KEY_BEG" data-pagefind-title="curses.KEY_BEG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_BEG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2402,7 +2404,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_CANCEL"><code class="sig-name">KEY_CANCEL</code></dt>
+  <dt id="py:data:curses.KEY_CANCEL" data-pagefind-title="curses.KEY_CANCEL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_CANCEL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2411,7 +2413,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_CLOSE"><code class="sig-name">KEY_CLOSE</code></dt>
+  <dt id="py:data:curses.KEY_CLOSE" data-pagefind-title="curses.KEY_CLOSE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_CLOSE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2420,7 +2422,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_COMMAND"><code class="sig-name">KEY_COMMAND</code></dt>
+  <dt id="py:data:curses.KEY_COMMAND" data-pagefind-title="curses.KEY_COMMAND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_COMMAND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2429,7 +2431,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_COPY"><code class="sig-name">KEY_COPY</code></dt>
+  <dt id="py:data:curses.KEY_COPY" data-pagefind-title="curses.KEY_COPY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_COPY</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2438,7 +2440,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_CREATE"><code class="sig-name">KEY_CREATE</code></dt>
+  <dt id="py:data:curses.KEY_CREATE" data-pagefind-title="curses.KEY_CREATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_CREATE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2447,7 +2449,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_END"><code class="sig-name">KEY_END</code></dt>
+  <dt id="py:data:curses.KEY_END" data-pagefind-title="curses.KEY_END" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_END</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2456,7 +2458,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_EXIT"><code class="sig-name">KEY_EXIT</code></dt>
+  <dt id="py:data:curses.KEY_EXIT" data-pagefind-title="curses.KEY_EXIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_EXIT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2465,7 +2467,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_FIND"><code class="sig-name">KEY_FIND</code></dt>
+  <dt id="py:data:curses.KEY_FIND" data-pagefind-title="curses.KEY_FIND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_FIND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2474,7 +2476,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_HELP"><code class="sig-name">KEY_HELP</code></dt>
+  <dt id="py:data:curses.KEY_HELP" data-pagefind-title="curses.KEY_HELP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_HELP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2483,7 +2485,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_MARK"><code class="sig-name">KEY_MARK</code></dt>
+  <dt id="py:data:curses.KEY_MARK" data-pagefind-title="curses.KEY_MARK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_MARK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2492,7 +2494,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_MESSAGE"><code class="sig-name">KEY_MESSAGE</code></dt>
+  <dt id="py:data:curses.KEY_MESSAGE" data-pagefind-title="curses.KEY_MESSAGE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_MESSAGE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2501,7 +2503,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_MOVE"><code class="sig-name">KEY_MOVE</code></dt>
+  <dt id="py:data:curses.KEY_MOVE" data-pagefind-title="curses.KEY_MOVE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_MOVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2510,7 +2512,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_NEXT"><code class="sig-name">KEY_NEXT</code></dt>
+  <dt id="py:data:curses.KEY_NEXT" data-pagefind-title="curses.KEY_NEXT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_NEXT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2519,7 +2521,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_OPEN"><code class="sig-name">KEY_OPEN</code></dt>
+  <dt id="py:data:curses.KEY_OPEN" data-pagefind-title="curses.KEY_OPEN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_OPEN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2528,7 +2530,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_OPTIONS"><code class="sig-name">KEY_OPTIONS</code></dt>
+  <dt id="py:data:curses.KEY_OPTIONS" data-pagefind-title="curses.KEY_OPTIONS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_OPTIONS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2537,7 +2539,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_PREVIOUS"><code class="sig-name">KEY_PREVIOUS</code></dt>
+  <dt id="py:data:curses.KEY_PREVIOUS" data-pagefind-title="curses.KEY_PREVIOUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_PREVIOUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2546,7 +2548,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_REDO"><code class="sig-name">KEY_REDO</code></dt>
+  <dt id="py:data:curses.KEY_REDO" data-pagefind-title="curses.KEY_REDO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_REDO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2555,7 +2557,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_REFERENCE"><code class="sig-name">KEY_REFERENCE</code></dt>
+  <dt id="py:data:curses.KEY_REFERENCE" data-pagefind-title="curses.KEY_REFERENCE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_REFERENCE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2564,7 +2566,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_REFRESH"><code class="sig-name">KEY_REFRESH</code></dt>
+  <dt id="py:data:curses.KEY_REFRESH" data-pagefind-title="curses.KEY_REFRESH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_REFRESH</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2573,7 +2575,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_REPLACE"><code class="sig-name">KEY_REPLACE</code></dt>
+  <dt id="py:data:curses.KEY_REPLACE" data-pagefind-title="curses.KEY_REPLACE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_REPLACE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2582,7 +2584,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_RESTART"><code class="sig-name">KEY_RESTART</code></dt>
+  <dt id="py:data:curses.KEY_RESTART" data-pagefind-title="curses.KEY_RESTART" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_RESTART</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2591,7 +2593,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_RESUME"><code class="sig-name">KEY_RESUME</code></dt>
+  <dt id="py:data:curses.KEY_RESUME" data-pagefind-title="curses.KEY_RESUME" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_RESUME</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2600,7 +2602,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SAVE"><code class="sig-name">KEY_SAVE</code></dt>
+  <dt id="py:data:curses.KEY_SAVE" data-pagefind-title="curses.KEY_SAVE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SAVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2609,7 +2611,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SBEG"><code class="sig-name">KEY_SBEG</code></dt>
+  <dt id="py:data:curses.KEY_SBEG" data-pagefind-title="curses.KEY_SBEG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SBEG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2618,7 +2620,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SCANCEL"><code class="sig-name">KEY_SCANCEL</code></dt>
+  <dt id="py:data:curses.KEY_SCANCEL" data-pagefind-title="curses.KEY_SCANCEL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SCANCEL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2627,7 +2629,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SCOMMAND"><code class="sig-name">KEY_SCOMMAND</code></dt>
+  <dt id="py:data:curses.KEY_SCOMMAND" data-pagefind-title="curses.KEY_SCOMMAND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SCOMMAND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2636,7 +2638,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SCOPY"><code class="sig-name">KEY_SCOPY</code></dt>
+  <dt id="py:data:curses.KEY_SCOPY" data-pagefind-title="curses.KEY_SCOPY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SCOPY</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2645,7 +2647,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SCREATE"><code class="sig-name">KEY_SCREATE</code></dt>
+  <dt id="py:data:curses.KEY_SCREATE" data-pagefind-title="curses.KEY_SCREATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SCREATE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2654,7 +2656,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SDC"><code class="sig-name">KEY_SDC</code></dt>
+  <dt id="py:data:curses.KEY_SDC" data-pagefind-title="curses.KEY_SDC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SDC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2663,7 +2665,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SDL"><code class="sig-name">KEY_SDL</code></dt>
+  <dt id="py:data:curses.KEY_SDL" data-pagefind-title="curses.KEY_SDL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SDL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2672,7 +2674,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SELECT"><code class="sig-name">KEY_SELECT</code></dt>
+  <dt id="py:data:curses.KEY_SELECT" data-pagefind-title="curses.KEY_SELECT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SELECT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2681,7 +2683,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SEND"><code class="sig-name">KEY_SEND</code></dt>
+  <dt id="py:data:curses.KEY_SEND" data-pagefind-title="curses.KEY_SEND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SEND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2690,7 +2692,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SEOL"><code class="sig-name">KEY_SEOL</code></dt>
+  <dt id="py:data:curses.KEY_SEOL" data-pagefind-title="curses.KEY_SEOL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SEOL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2699,7 +2701,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SEXIT"><code class="sig-name">KEY_SEXIT</code></dt>
+  <dt id="py:data:curses.KEY_SEXIT" data-pagefind-title="curses.KEY_SEXIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SEXIT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2708,7 +2710,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SFIND"><code class="sig-name">KEY_SFIND</code></dt>
+  <dt id="py:data:curses.KEY_SFIND" data-pagefind-title="curses.KEY_SFIND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SFIND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2717,7 +2719,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SHELP"><code class="sig-name">KEY_SHELP</code></dt>
+  <dt id="py:data:curses.KEY_SHELP" data-pagefind-title="curses.KEY_SHELP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SHELP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2726,7 +2728,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SHOME"><code class="sig-name">KEY_SHOME</code></dt>
+  <dt id="py:data:curses.KEY_SHOME" data-pagefind-title="curses.KEY_SHOME" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SHOME</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2735,7 +2737,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SIC"><code class="sig-name">KEY_SIC</code></dt>
+  <dt id="py:data:curses.KEY_SIC" data-pagefind-title="curses.KEY_SIC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SIC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2744,7 +2746,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SLEFT"><code class="sig-name">KEY_SLEFT</code></dt>
+  <dt id="py:data:curses.KEY_SLEFT" data-pagefind-title="curses.KEY_SLEFT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SLEFT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2753,7 +2755,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SMESSAGE"><code class="sig-name">KEY_SMESSAGE</code></dt>
+  <dt id="py:data:curses.KEY_SMESSAGE" data-pagefind-title="curses.KEY_SMESSAGE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SMESSAGE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2762,7 +2764,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SMOVE"><code class="sig-name">KEY_SMOVE</code></dt>
+  <dt id="py:data:curses.KEY_SMOVE" data-pagefind-title="curses.KEY_SMOVE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SMOVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2771,7 +2773,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SNEXT"><code class="sig-name">KEY_SNEXT</code></dt>
+  <dt id="py:data:curses.KEY_SNEXT" data-pagefind-title="curses.KEY_SNEXT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SNEXT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2780,7 +2782,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SOPTIONS"><code class="sig-name">KEY_SOPTIONS</code></dt>
+  <dt id="py:data:curses.KEY_SOPTIONS" data-pagefind-title="curses.KEY_SOPTIONS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SOPTIONS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2789,7 +2791,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SPREVIOUS"><code class="sig-name">KEY_SPREVIOUS</code></dt>
+  <dt id="py:data:curses.KEY_SPREVIOUS" data-pagefind-title="curses.KEY_SPREVIOUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SPREVIOUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2798,7 +2800,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SPRINT"><code class="sig-name">KEY_SPRINT</code></dt>
+  <dt id="py:data:curses.KEY_SPRINT" data-pagefind-title="curses.KEY_SPRINT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SPRINT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2807,7 +2809,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SREDO"><code class="sig-name">KEY_SREDO</code></dt>
+  <dt id="py:data:curses.KEY_SREDO" data-pagefind-title="curses.KEY_SREDO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SREDO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2816,7 +2818,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SREPLACE"><code class="sig-name">KEY_SREPLACE</code></dt>
+  <dt id="py:data:curses.KEY_SREPLACE" data-pagefind-title="curses.KEY_SREPLACE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SREPLACE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2825,7 +2827,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SRIGHT"><code class="sig-name">KEY_SRIGHT</code></dt>
+  <dt id="py:data:curses.KEY_SRIGHT" data-pagefind-title="curses.KEY_SRIGHT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SRIGHT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2834,7 +2836,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SRSUME"><code class="sig-name">KEY_SRSUME</code></dt>
+  <dt id="py:data:curses.KEY_SRSUME" data-pagefind-title="curses.KEY_SRSUME" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SRSUME</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2843,7 +2845,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SSAVE"><code class="sig-name">KEY_SSAVE</code></dt>
+  <dt id="py:data:curses.KEY_SSAVE" data-pagefind-title="curses.KEY_SSAVE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SSAVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2852,7 +2854,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SSUSPEND"><code class="sig-name">KEY_SSUSPEND</code></dt>
+  <dt id="py:data:curses.KEY_SSUSPEND" data-pagefind-title="curses.KEY_SSUSPEND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SSUSPEND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2861,7 +2863,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SUNDO"><code class="sig-name">KEY_SUNDO</code></dt>
+  <dt id="py:data:curses.KEY_SUNDO" data-pagefind-title="curses.KEY_SUNDO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SUNDO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2870,7 +2872,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_SUSPEND"><code class="sig-name">KEY_SUSPEND</code></dt>
+  <dt id="py:data:curses.KEY_SUSPEND" data-pagefind-title="curses.KEY_SUSPEND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_SUSPEND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2879,7 +2881,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_UNDO"><code class="sig-name">KEY_UNDO</code></dt>
+  <dt id="py:data:curses.KEY_UNDO" data-pagefind-title="curses.KEY_UNDO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_UNDO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2888,7 +2890,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_MOUSE"><code class="sig-name">KEY_MOUSE</code></dt>
+  <dt id="py:data:curses.KEY_MOUSE" data-pagefind-title="curses.KEY_MOUSE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_MOUSE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2897,7 +2899,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_RESIZE"><code class="sig-name">KEY_RESIZE</code></dt>
+  <dt id="py:data:curses.KEY_RESIZE" data-pagefind-title="curses.KEY_RESIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_RESIZE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2906,7 +2908,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.KEY_MAX"><code class="sig-name">KEY_MAX</code></dt>
+  <dt id="py:data:curses.KEY_MAX" data-pagefind-title="curses.KEY_MAX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEY_MAX</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2991,7 +2993,7 @@ falls back on a crude printable ASCII approximation.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_BBSS"><code class="sig-name">ACS_BBSS</code></dt>
+  <dt id="py:data:curses.ACS_BBSS" data-pagefind-title="curses.ACS_BBSS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_BBSS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3000,7 +3002,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_BLOCK"><code class="sig-name">ACS_BLOCK</code></dt>
+  <dt id="py:data:curses.ACS_BLOCK" data-pagefind-title="curses.ACS_BLOCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_BLOCK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3009,7 +3011,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_BOARD"><code class="sig-name">ACS_BOARD</code></dt>
+  <dt id="py:data:curses.ACS_BOARD" data-pagefind-title="curses.ACS_BOARD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_BOARD</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3018,7 +3020,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_BSBS"><code class="sig-name">ACS_BSBS</code></dt>
+  <dt id="py:data:curses.ACS_BSBS" data-pagefind-title="curses.ACS_BSBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_BSBS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3027,7 +3029,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_BSSB"><code class="sig-name">ACS_BSSB</code></dt>
+  <dt id="py:data:curses.ACS_BSSB" data-pagefind-title="curses.ACS_BSSB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_BSSB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3036,7 +3038,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_BSSS"><code class="sig-name">ACS_BSSS</code></dt>
+  <dt id="py:data:curses.ACS_BSSS" data-pagefind-title="curses.ACS_BSSS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_BSSS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3045,7 +3047,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_BTEE"><code class="sig-name">ACS_BTEE</code></dt>
+  <dt id="py:data:curses.ACS_BTEE" data-pagefind-title="curses.ACS_BTEE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_BTEE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3054,7 +3056,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_BULLET"><code class="sig-name">ACS_BULLET</code></dt>
+  <dt id="py:data:curses.ACS_BULLET" data-pagefind-title="curses.ACS_BULLET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_BULLET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3063,7 +3065,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_CKBOARD"><code class="sig-name">ACS_CKBOARD</code></dt>
+  <dt id="py:data:curses.ACS_CKBOARD" data-pagefind-title="curses.ACS_CKBOARD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_CKBOARD</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3072,7 +3074,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_DARROW"><code class="sig-name">ACS_DARROW</code></dt>
+  <dt id="py:data:curses.ACS_DARROW" data-pagefind-title="curses.ACS_DARROW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_DARROW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3081,7 +3083,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_DEGREE"><code class="sig-name">ACS_DEGREE</code></dt>
+  <dt id="py:data:curses.ACS_DEGREE" data-pagefind-title="curses.ACS_DEGREE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_DEGREE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3090,7 +3092,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_DIAMOND"><code class="sig-name">ACS_DIAMOND</code></dt>
+  <dt id="py:data:curses.ACS_DIAMOND" data-pagefind-title="curses.ACS_DIAMOND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_DIAMOND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3099,7 +3101,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_GEQUAL"><code class="sig-name">ACS_GEQUAL</code></dt>
+  <dt id="py:data:curses.ACS_GEQUAL" data-pagefind-title="curses.ACS_GEQUAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_GEQUAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3108,7 +3110,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_HLINE"><code class="sig-name">ACS_HLINE</code></dt>
+  <dt id="py:data:curses.ACS_HLINE" data-pagefind-title="curses.ACS_HLINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_HLINE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3117,7 +3119,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_LANTERN"><code class="sig-name">ACS_LANTERN</code></dt>
+  <dt id="py:data:curses.ACS_LANTERN" data-pagefind-title="curses.ACS_LANTERN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_LANTERN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3126,7 +3128,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_LARROW"><code class="sig-name">ACS_LARROW</code></dt>
+  <dt id="py:data:curses.ACS_LARROW" data-pagefind-title="curses.ACS_LARROW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_LARROW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3135,7 +3137,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_LEQUAL"><code class="sig-name">ACS_LEQUAL</code></dt>
+  <dt id="py:data:curses.ACS_LEQUAL" data-pagefind-title="curses.ACS_LEQUAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_LEQUAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3144,7 +3146,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_LLCORNER"><code class="sig-name">ACS_LLCORNER</code></dt>
+  <dt id="py:data:curses.ACS_LLCORNER" data-pagefind-title="curses.ACS_LLCORNER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_LLCORNER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3153,7 +3155,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_LRCORNER"><code class="sig-name">ACS_LRCORNER</code></dt>
+  <dt id="py:data:curses.ACS_LRCORNER" data-pagefind-title="curses.ACS_LRCORNER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_LRCORNER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3162,7 +3164,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_LTEE"><code class="sig-name">ACS_LTEE</code></dt>
+  <dt id="py:data:curses.ACS_LTEE" data-pagefind-title="curses.ACS_LTEE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_LTEE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3171,7 +3173,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_NEQUAL"><code class="sig-name">ACS_NEQUAL</code></dt>
+  <dt id="py:data:curses.ACS_NEQUAL" data-pagefind-title="curses.ACS_NEQUAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_NEQUAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3180,7 +3182,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_PI"><code class="sig-name">ACS_PI</code></dt>
+  <dt id="py:data:curses.ACS_PI" data-pagefind-title="curses.ACS_PI" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_PI</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3189,7 +3191,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_PLMINUS"><code class="sig-name">ACS_PLMINUS</code></dt>
+  <dt id="py:data:curses.ACS_PLMINUS" data-pagefind-title="curses.ACS_PLMINUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_PLMINUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3198,7 +3200,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_PLUS"><code class="sig-name">ACS_PLUS</code></dt>
+  <dt id="py:data:curses.ACS_PLUS" data-pagefind-title="curses.ACS_PLUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_PLUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3207,7 +3209,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_RARROW"><code class="sig-name">ACS_RARROW</code></dt>
+  <dt id="py:data:curses.ACS_RARROW" data-pagefind-title="curses.ACS_RARROW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_RARROW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3216,7 +3218,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_RTEE"><code class="sig-name">ACS_RTEE</code></dt>
+  <dt id="py:data:curses.ACS_RTEE" data-pagefind-title="curses.ACS_RTEE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_RTEE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3225,7 +3227,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_S1"><code class="sig-name">ACS_S1</code></dt>
+  <dt id="py:data:curses.ACS_S1" data-pagefind-title="curses.ACS_S1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_S1</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3234,7 +3236,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_S3"><code class="sig-name">ACS_S3</code></dt>
+  <dt id="py:data:curses.ACS_S3" data-pagefind-title="curses.ACS_S3" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_S3</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3243,7 +3245,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_S7"><code class="sig-name">ACS_S7</code></dt>
+  <dt id="py:data:curses.ACS_S7" data-pagefind-title="curses.ACS_S7" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_S7</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3252,7 +3254,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_S9"><code class="sig-name">ACS_S9</code></dt>
+  <dt id="py:data:curses.ACS_S9" data-pagefind-title="curses.ACS_S9" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_S9</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3261,7 +3263,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_SBBS"><code class="sig-name">ACS_SBBS</code></dt>
+  <dt id="py:data:curses.ACS_SBBS" data-pagefind-title="curses.ACS_SBBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_SBBS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3270,7 +3272,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_SBSB"><code class="sig-name">ACS_SBSB</code></dt>
+  <dt id="py:data:curses.ACS_SBSB" data-pagefind-title="curses.ACS_SBSB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_SBSB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3279,7 +3281,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_SBSS"><code class="sig-name">ACS_SBSS</code></dt>
+  <dt id="py:data:curses.ACS_SBSS" data-pagefind-title="curses.ACS_SBSS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_SBSS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3288,7 +3290,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_SSBB"><code class="sig-name">ACS_SSBB</code></dt>
+  <dt id="py:data:curses.ACS_SSBB" data-pagefind-title="curses.ACS_SSBB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_SSBB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3297,7 +3299,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_SSBS"><code class="sig-name">ACS_SSBS</code></dt>
+  <dt id="py:data:curses.ACS_SSBS" data-pagefind-title="curses.ACS_SSBS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_SSBS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3306,7 +3308,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_SSSB"><code class="sig-name">ACS_SSSB</code></dt>
+  <dt id="py:data:curses.ACS_SSSB" data-pagefind-title="curses.ACS_SSSB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_SSSB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3315,7 +3317,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_SSSS"><code class="sig-name">ACS_SSSS</code></dt>
+  <dt id="py:data:curses.ACS_SSSS" data-pagefind-title="curses.ACS_SSSS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_SSSS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3324,7 +3326,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_STERLING"><code class="sig-name">ACS_STERLING</code></dt>
+  <dt id="py:data:curses.ACS_STERLING" data-pagefind-title="curses.ACS_STERLING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_STERLING</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3333,7 +3335,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_TTEE"><code class="sig-name">ACS_TTEE</code></dt>
+  <dt id="py:data:curses.ACS_TTEE" data-pagefind-title="curses.ACS_TTEE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_TTEE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3342,7 +3344,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_UARROW"><code class="sig-name">ACS_UARROW</code></dt>
+  <dt id="py:data:curses.ACS_UARROW" data-pagefind-title="curses.ACS_UARROW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_UARROW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3351,7 +3353,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_ULCORNER"><code class="sig-name">ACS_ULCORNER</code></dt>
+  <dt id="py:data:curses.ACS_ULCORNER" data-pagefind-title="curses.ACS_ULCORNER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_ULCORNER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3360,7 +3362,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_URCORNER"><code class="sig-name">ACS_URCORNER</code></dt>
+  <dt id="py:data:curses.ACS_URCORNER" data-pagefind-title="curses.ACS_URCORNER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_URCORNER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3369,7 +3371,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.ACS_VLINE"><code class="sig-name">ACS_VLINE</code></dt>
+  <dt id="py:data:curses.ACS_VLINE" data-pagefind-title="curses.ACS_VLINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ACS_VLINE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3391,7 +3393,7 @@ falls back on a crude printable ASCII approximation.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.BUTTONn_PRESSED"><code class="sig-name">BUTTONn_PRESSED</code></dt>
+  <dt id="py:data:curses.BUTTONn_PRESSED" data-pagefind-title="curses.BUTTONn_PRESSED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BUTTONn_PRESSED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3400,7 +3402,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.BUTTONn_RELEASED"><code class="sig-name">BUTTONn_RELEASED</code></dt>
+  <dt id="py:data:curses.BUTTONn_RELEASED" data-pagefind-title="curses.BUTTONn_RELEASED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BUTTONn_RELEASED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3409,7 +3411,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.BUTTONn_CLICKED"><code class="sig-name">BUTTONn_CLICKED</code></dt>
+  <dt id="py:data:curses.BUTTONn_CLICKED" data-pagefind-title="curses.BUTTONn_CLICKED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BUTTONn_CLICKED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3418,7 +3420,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.BUTTONn_DOUBLE_CLICKED"><code class="sig-name">BUTTONn_DOUBLE_CLICKED</code></dt>
+  <dt id="py:data:curses.BUTTONn_DOUBLE_CLICKED" data-pagefind-title="curses.BUTTONn_DOUBLE_CLICKED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BUTTONn_DOUBLE_CLICKED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3427,7 +3429,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.BUTTONn_TRIPLE_CLICKED"><code class="sig-name">BUTTONn_TRIPLE_CLICKED</code></dt>
+  <dt id="py:data:curses.BUTTONn_TRIPLE_CLICKED" data-pagefind-title="curses.BUTTONn_TRIPLE_CLICKED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BUTTONn_TRIPLE_CLICKED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3436,7 +3438,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.BUTTON_SHIFT"><code class="sig-name">BUTTON_SHIFT</code></dt>
+  <dt id="py:data:curses.BUTTON_SHIFT" data-pagefind-title="curses.BUTTON_SHIFT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BUTTON_SHIFT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3445,7 +3447,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.BUTTON_CTRL"><code class="sig-name">BUTTON_CTRL</code></dt>
+  <dt id="py:data:curses.BUTTON_CTRL" data-pagefind-title="curses.BUTTON_CTRL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BUTTON_CTRL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3454,7 +3456,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.BUTTON_ALT"><code class="sig-name">BUTTON_ALT</code></dt>
+  <dt id="py:data:curses.BUTTON_ALT" data-pagefind-title="curses.BUTTON_ALT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BUTTON_ALT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3481,7 +3483,7 @@ underlying curses library.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.COLOR_BLACK"><code class="sig-name">COLOR_BLACK</code></dt>
+  <dt id="py:data:curses.COLOR_BLACK" data-pagefind-title="curses.COLOR_BLACK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_BLACK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3490,7 +3492,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.COLOR_BLUE"><code class="sig-name">COLOR_BLUE</code></dt>
+  <dt id="py:data:curses.COLOR_BLUE" data-pagefind-title="curses.COLOR_BLUE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_BLUE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3499,7 +3501,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.COLOR_CYAN"><code class="sig-name">COLOR_CYAN</code></dt>
+  <dt id="py:data:curses.COLOR_CYAN" data-pagefind-title="curses.COLOR_CYAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_CYAN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3508,7 +3510,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.COLOR_GREEN"><code class="sig-name">COLOR_GREEN</code></dt>
+  <dt id="py:data:curses.COLOR_GREEN" data-pagefind-title="curses.COLOR_GREEN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_GREEN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3517,7 +3519,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.COLOR_MAGENTA"><code class="sig-name">COLOR_MAGENTA</code></dt>
+  <dt id="py:data:curses.COLOR_MAGENTA" data-pagefind-title="curses.COLOR_MAGENTA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_MAGENTA</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3526,7 +3528,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.COLOR_RED"><code class="sig-name">COLOR_RED</code></dt>
+  <dt id="py:data:curses.COLOR_RED" data-pagefind-title="curses.COLOR_RED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_RED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3535,7 +3537,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.COLOR_WHITE"><code class="sig-name">COLOR_WHITE</code></dt>
+  <dt id="py:data:curses.COLOR_WHITE" data-pagefind-title="curses.COLOR_WHITE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_WHITE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3544,7 +3546,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.COLOR_YELLOW"><code class="sig-name">COLOR_YELLOW</code></dt>
+  <dt id="py:data:curses.COLOR_YELLOW" data-pagefind-title="curses.COLOR_YELLOW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">COLOR_YELLOW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3555,7 +3557,7 @@ underlying curses library.</p>
 </table>
 <h1 id="curses-textpad-text-input-widget-for-curses-programs"><a class="reference internal" href="curses.html#py:module:curses.textpad" title="curses.textpad: Emacs-like input editing in a curses window."><code class="xref py module docutils literal">curses.textpad</code></a> — Text input widget for curses programs</h1>
 <dl class="py module">
-  <dt id="py:module:curses.textpad"><code class="sig-name">curses.textpad</code></dt>
+  <dt id="py:module:curses.textpad" data-pagefind-title="curses.textpad" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">curses.textpad</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -3573,7 +3575,7 @@ FrameMaker, and many other programs).  The module also provides a
 rectangle-drawing function useful for framing text boxes or for other purposes.</p>
 <p>The module <a class="reference internal" href="curses.html#py:module:curses.textpad" title="curses.textpad: Emacs-like input editing in a curses window."><code class="xref py module docutils literal">curses.textpad</code></a> defines the following function:</p>
 <dl class="py function">
-  <dt id="py:function:curses.textpad.rectangle"><code class="sig-name">rectangle(win, uly, ulx, lry, lrx)</code></dt>
+  <dt id="py:function:curses.textpad.rectangle" data-pagefind-title="curses.textpad.rectangle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rectangle(win, uly, ulx, lry, lrx)</code></dt>
   <dd><p>Draw a rectangle.  The first argument must be a window object; the remaining
 arguments are coordinates relative to that window.  The second and third
 arguments are the y and x coordinates of the upper left hand corner of the
@@ -3588,7 +3590,7 @@ with ASCII  dashes, vertical bars, and plus signs.</p>
 <h2 id="textbox-objects">Textbox objects</h2>
 <p>You can instantiate a <a class="reference internal" href="curses.html#py:class:curses.textpad.Textbox"><code class="xref py class docutils literal">Textbox</code></a> object as follows:</p>
 <dl class="py class">
-  <dt id="py:class:curses.textpad.Textbox"><em class="property">class</em> <code class="sig-name">Textbox(win)</code></dt>
+  <dt id="py:class:curses.textpad.Textbox" data-pagefind-title="curses.textpad.Textbox" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Textbox(win)</code></dt>
   <dd><p>Return a textbox widget object.  The <em>win</em> argument should be a curses
 <a href="curses.html#curses-window-objects">window</a> object in which the textbox is to
 be contained. The edit cursor of the textbox is initially located at the
@@ -3596,7 +3598,7 @@ upper left hand corner of the containing window, with coordinates <code>(0, 0)</
 The instance’s <a class="reference internal" href="curses.html#py:attribute:curses.textpad.Textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> flag is initially on.</p>
 <p><a class="reference internal" href="curses.html#py:class:curses.textpad.Textbox"><code class="xref py class docutils literal">Textbox</code></a> objects have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:curses.textpad.Textbox.edit"><code class="sig-name">edit([validator])</code></dt>
+  <dt id="py:method:curses.textpad.Textbox.edit" data-pagefind-title="curses.textpad.Textbox.edit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">edit([validator])</code></dt>
   <dd><p>This is the entry point you will normally use.  It accepts editing
 keystrokes until one of the termination keystrokes is entered.  If
 <em>validator</em> is supplied, it must be a function.  It will be called for
@@ -3607,7 +3609,7 @@ string; whether blanks in the window are included is affected by the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.textpad.Textbox.do_command"><code class="sig-name">do_command(ch)</code></dt>
+  <dt id="py:method:curses.textpad.Textbox.do_command" data-pagefind-title="curses.textpad.Textbox.do_command" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">do_command(ch)</code></dt>
   <dd><p>Process a single command keystroke.  Here are the supported special
 keystrokes:</p>
 <table>
@@ -3754,13 +3756,13 @@ character and move right (with line wrapping).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.textpad.Textbox.gather"><code class="sig-name">gather()</code></dt>
+  <dt id="py:method:curses.textpad.Textbox.gather" data-pagefind-title="curses.textpad.Textbox.gather" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gather()</code></dt>
   <dd><p>Return the window contents as a string; whether blanks in the
 window are included is affected by the <a class="reference internal" href="curses.html#py:attribute:curses.textpad.Textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> member.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:curses.textpad.Textbox.stripspaces"><code class="sig-name">stripspaces</code></dt>
+  <dt id="py:attribute:curses.textpad.Textbox.stripspaces" data-pagefind-title="curses.textpad.Textbox.stripspaces" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stripspaces</code></dt>
   <dd><p>This attribute is a flag which controls the interpretation of blanks in
 the window.  When it is on, trailing blanks on each line are ignored; any
 cursor motion that would land the cursor on a trailing blank goes to the

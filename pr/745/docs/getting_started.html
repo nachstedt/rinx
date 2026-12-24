@@ -6,6 +6,7 @@
   <title>Getting started — rinx</title>
   <link rel="stylesheet" href="../default.css">
   <script defer src="../version_switcher.js"></script>
+  <script defer src="../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -14,6 +15,7 @@
         <h2 class="project-name">rinx</h2>
         
         <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../" data-page="../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
       </div>
@@ -250,8 +252,8 @@ every document keeps the name and the address it has under Sphinx.</p>
 </li>
 </ul>
 <p>It never overwrites a file, and prints as JSON what it wrote and what it
-left out: a setting <code>conf.py</code> computes rather than spells, an
-<code>intersphinx_mapping</code> entry (declare it as a <code>rinx_inventory</code>), or a
+left out: a setting <code>conf.py</code> computes rather than spells or whose value
+rinx does not take, an <code>intersphinx_mapping</code> entry (declare it as a <code>rinx_inventory</code>), or a
 file a document reads from outside the directory. <code>--python &lt;exe&gt;</code> runs
 <code>conf.py</code> for the settings it computes, <code>--jinja</code> renders every document
 as a Jinja template first (what a <code>source-read</code> hook does, which reading

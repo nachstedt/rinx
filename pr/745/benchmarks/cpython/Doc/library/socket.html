@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>socket — Low-level networking interface — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -385,7 +387,7 @@
       
       <h1 id="socket-low-level-networking-interface"><code class="xref py module docutils literal">socket</code> — Low-level networking interface</h1>
 <dl class="py module">
-  <dt id="py:module:socket"><code class="sig-name">socket</code></dt>
+  <dt id="py:module:socket" data-pagefind-title="socket" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/socket.py`</p>
@@ -741,7 +743,7 @@ generalization of this based on timeouts is supported through
 <p>The module <a class="reference internal" href="socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> exports the following elements.</p>
 <h3 id="exceptions">Exceptions</h3>
 <dl class="py exception">
-  <dt id="py:exception:socket.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:socket.error" data-pagefind-title="socket.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>A deprecated alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -750,7 +752,7 @@ generalization of this based on timeouts is supported through
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:socket.herror"><em class="property">exception</em> <code class="sig-name">herror</code></dt>
+  <dt id="py:exception:socket.herror" data-pagefind-title="socket.herror" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">herror</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised for
 address-related errors, i.e. for functions that use <em>h_errno</em> in the POSIX
 C API, including <a class="reference internal" href="socket.html#py:function:socket.gethostbyname_ex"><code class="xref py function docutils literal">gethostbyname_ex()</code></a> and <a class="reference internal" href="socket.html#py:function:socket.gethostbyaddr"><code class="xref py function docutils literal">gethostbyaddr()</code></a>.
@@ -765,7 +767,7 @@ error returned by a library call.  <em>h_errno</em> is a numeric value, while
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:socket.gaierror"><em class="property">exception</em> <code class="sig-name">gaierror</code></dt>
+  <dt id="py:exception:socket.gaierror" data-pagefind-title="socket.gaierror" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">gaierror</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised for
 address-related errors by <a class="reference internal" href="socket.html#py:function:socket.getaddrinfo"><code class="xref py function docutils literal">getaddrinfo()</code></a> and <a class="reference internal" href="socket.html#py:function:socket.getnameinfo"><code class="xref py function docutils literal">getnameinfo()</code></a>.
 The accompanying value is a pair <code>(error, string)</code> representing an error
@@ -780,7 +782,7 @@ defined in this module.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:socket.timeout"><em class="property">exception</em> <code class="sig-name">timeout</code></dt>
+  <dt id="py:exception:socket.timeout" data-pagefind-title="socket.timeout" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">timeout</code></dt>
   <dd><p>A deprecated alias of <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a>.</p>
 <p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised when a timeout
 occurs on a socket which has had timeouts enabled via a prior call to
@@ -804,9 +806,9 @@ whose value is currently always “timed out”.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 <dl class="py data">
-  <dt id="py:data:socket.AF_UNIX"><code class="sig-name">AF_UNIX</code></dt>
-  <dt id="py:data:socket.AF_INET"><code class="sig-name">AF_INET</code></dt>
-  <dt id="py:data:socket.AF_INET6"><code class="sig-name">AF_INET6</code></dt>
+  <dt id="py:data:socket.AF_UNIX" data-pagefind-title="socket.AF_UNIX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_UNIX</code></dt>
+  <dt id="py:data:socket.AF_INET" data-pagefind-title="socket.AF_INET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_INET</code></dt>
+  <dt id="py:data:socket.AF_INET6" data-pagefind-title="socket.AF_INET6" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_INET6</code></dt>
   <dd><p>These constants represent the address (and protocol) families, used for the
 first argument to <a href="#" class="broken-link"><code class="xref py function docutils literal">socket()</code></a>.  If the <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> constant is not
 defined then this protocol is unsupported.  More constants may be available
@@ -814,18 +816,18 @@ depending on the system.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_UNSPEC"><code class="sig-name">AF_UNSPEC</code></dt>
+  <dt id="py:data:socket.AF_UNSPEC" data-pagefind-title="socket.AF_UNSPEC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_UNSPEC</code></dt>
   <dd><p><a class="reference internal" href="socket.html#py:data:socket.AF_UNSPEC"><code class="xref py data docutils literal">AF_UNSPEC</code></a> means that
 <a class="reference internal" href="socket.html#py:function:socket.getaddrinfo"><code class="xref py function docutils literal">getaddrinfo()</code></a> should return socket addresses for any
 address family (either IPv4, IPv6, or any other) that can be used.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SOCK_STREAM"><code class="sig-name">SOCK_STREAM</code></dt>
-  <dt id="py:data:socket.SOCK_DGRAM"><code class="sig-name">SOCK_DGRAM</code></dt>
-  <dt id="py:data:socket.SOCK_RAW"><code class="sig-name">SOCK_RAW</code></dt>
-  <dt id="py:data:socket.SOCK_RDM"><code class="sig-name">SOCK_RDM</code></dt>
-  <dt id="py:data:socket.SOCK_SEQPACKET"><code class="sig-name">SOCK_SEQPACKET</code></dt>
+  <dt id="py:data:socket.SOCK_STREAM" data-pagefind-title="socket.SOCK_STREAM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOCK_STREAM</code></dt>
+  <dt id="py:data:socket.SOCK_DGRAM" data-pagefind-title="socket.SOCK_DGRAM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOCK_DGRAM</code></dt>
+  <dt id="py:data:socket.SOCK_RAW" data-pagefind-title="socket.SOCK_RAW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOCK_RAW</code></dt>
+  <dt id="py:data:socket.SOCK_RDM" data-pagefind-title="socket.SOCK_RDM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOCK_RDM</code></dt>
+  <dt id="py:data:socket.SOCK_SEQPACKET" data-pagefind-title="socket.SOCK_SEQPACKET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOCK_SEQPACKET</code></dt>
   <dd><p>These constants represent the socket types, used for the second argument to
 <a href="#" class="broken-link"><code class="xref py function docutils literal">socket()</code></a>.  More constants may be available depending on the system.
 (Only <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a> and <a class="reference internal" href="socket.html#py:data:socket.SOCK_DGRAM"><code class="xref py data docutils literal">SOCK_DGRAM</code></a> appear to be generally
@@ -833,8 +835,8 @@ useful.)</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SOCK_CLOEXEC"><code class="sig-name">SOCK_CLOEXEC</code></dt>
-  <dt id="py:data:socket.SOCK_NONBLOCK"><code class="sig-name">SOCK_NONBLOCK</code></dt>
+  <dt id="py:data:socket.SOCK_CLOEXEC" data-pagefind-title="socket.SOCK_CLOEXEC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOCK_CLOEXEC</code></dt>
+  <dt id="py:data:socket.SOCK_NONBLOCK" data-pagefind-title="socket.SOCK_NONBLOCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOCK_NONBLOCK</code></dt>
   <dd><p>These two constants, if defined, can be combined with the socket types and
 allow you to set some flags atomically (thus avoiding possible race
 conditions and the need for separate calls).</p>
@@ -854,20 +856,20 @@ for a more thorough explanation.</p>
 </dl>
 <a id="socket-unix-constants"></a>
 <dl class="py data">
-  <dt id="py:data:socket.SO_*"><code class="sig-name">SO_*</code></dt>
-  <dt id="py:data:socket.SOMAXCONN"><code class="sig-name">SOMAXCONN</code></dt>
-  <dt id="py:data:socket.MSG_*"><code class="sig-name">MSG_*</code></dt>
-  <dt id="py:data:socket.SOL_*"><code class="sig-name">SOL_*</code></dt>
-  <dt id="py:data:socket.SCM_*"><code class="sig-name">SCM_*</code></dt>
-  <dt id="py:data:socket.IPPROTO_*"><code class="sig-name">IPPROTO_*</code></dt>
-  <dt id="py:data:socket.IPPORT_*"><code class="sig-name">IPPORT_*</code></dt>
-  <dt id="py:data:socket.INADDR_*"><code class="sig-name">INADDR_*</code></dt>
-  <dt id="py:data:socket.IP_*"><code class="sig-name">IP_*</code></dt>
-  <dt id="py:data:socket.IPV6_*"><code class="sig-name">IPV6_*</code></dt>
-  <dt id="py:data:socket.EAI_*"><code class="sig-name">EAI_*</code></dt>
-  <dt id="py:data:socket.AI_*"><code class="sig-name">AI_*</code></dt>
-  <dt id="py:data:socket.NI_*"><code class="sig-name">NI_*</code></dt>
-  <dt id="py:data:socket.TCP_*"><code class="sig-name">TCP_*</code></dt>
+  <dt id="py:data:socket.SO_*" data-pagefind-title="socket.SO_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_*</code></dt>
+  <dt id="py:data:socket.SOMAXCONN" data-pagefind-title="socket.SOMAXCONN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOMAXCONN</code></dt>
+  <dt id="py:data:socket.MSG_*" data-pagefind-title="socket.MSG_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MSG_*</code></dt>
+  <dt id="py:data:socket.SOL_*" data-pagefind-title="socket.SOL_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_*</code></dt>
+  <dt id="py:data:socket.SCM_*" data-pagefind-title="socket.SCM_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SCM_*</code></dt>
+  <dt id="py:data:socket.IPPROTO_*" data-pagefind-title="socket.IPPROTO_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IPPROTO_*</code></dt>
+  <dt id="py:data:socket.IPPORT_*" data-pagefind-title="socket.IPPORT_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IPPORT_*</code></dt>
+  <dt id="py:data:socket.INADDR_*" data-pagefind-title="socket.INADDR_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">INADDR_*</code></dt>
+  <dt id="py:data:socket.IP_*" data-pagefind-title="socket.IP_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IP_*</code></dt>
+  <dt id="py:data:socket.IPV6_*" data-pagefind-title="socket.IPV6_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IPV6_*</code></dt>
+  <dt id="py:data:socket.EAI_*" data-pagefind-title="socket.EAI_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EAI_*</code></dt>
+  <dt id="py:data:socket.AI_*" data-pagefind-title="socket.AI_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AI_*</code></dt>
+  <dt id="py:data:socket.NI_*" data-pagefind-title="socket.NI_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NI_*</code></dt>
+  <dt id="py:data:socket.TCP_*" data-pagefind-title="socket.TCP_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TCP_*</code></dt>
   <dd><p>Many constants of these forms, documented in the Unix documentation on sockets
 and/or the IP protocol, are also defined in the socket module. They are
 generally used in arguments to the <a class="reference internal" href="socket.html#py:method:socket.socket.setsockopt"><code class="xref py method docutils literal">setsockopt()</code></a> and <a class="reference internal" href="socket.html#py:method:socket.socket.getsockopt"><code class="xref py method docutils literal">getsockopt()</code></a>
@@ -934,10 +936,10 @@ network interface instead of its name.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_CAN"><code class="sig-name">AF_CAN</code></dt>
-  <dt id="py:data:socket.PF_CAN"><code class="sig-name">PF_CAN</code></dt>
-  <dt id="py:data:socket.SOL_CAN_*"><code class="sig-name">SOL_CAN_*</code></dt>
-  <dt id="py:data:socket.CAN_*"><code class="sig-name">CAN_*</code></dt>
+  <dt id="py:data:socket.AF_CAN" data-pagefind-title="socket.AF_CAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_CAN</code></dt>
+  <dt id="py:data:socket.PF_CAN" data-pagefind-title="socket.PF_CAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PF_CAN</code></dt>
+  <dt id="py:data:socket.SOL_CAN_*" data-pagefind-title="socket.SOL_CAN_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_CAN_*</code></dt>
+  <dt id="py:data:socket.CAN_*" data-pagefind-title="socket.CAN_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CAN_*</code></dt>
   <dd><p>Many constants of these forms, documented in the Linux documentation, are
 also defined in the socket module.</p>
 <div class="directive-error">
@@ -958,8 +960,8 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.CAN_BCM"><code class="sig-name">CAN_BCM</code></dt>
-  <dt id="py:data:socket.CAN_BCM_*"><code class="sig-name">CAN_BCM_*</code></dt>
+  <dt id="py:data:socket.CAN_BCM" data-pagefind-title="socket.CAN_BCM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CAN_BCM</code></dt>
+  <dt id="py:data:socket.CAN_BCM_*" data-pagefind-title="socket.CAN_BCM_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CAN_BCM_*</code></dt>
   <dd><p>CAN_BCM, in the CAN protocol family, is the broadcast manager (BCM) protocol.
 Broadcast manager constants, documented in the Linux documentation, are also
 defined in the socket module.</p>
@@ -977,7 +979,7 @@ defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.CAN_RAW_FD_FRAMES"><code class="sig-name">CAN_RAW_FD_FRAMES</code></dt>
+  <dt id="py:data:socket.CAN_RAW_FD_FRAMES" data-pagefind-title="socket.CAN_RAW_FD_FRAMES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CAN_RAW_FD_FRAMES</code></dt>
   <dd><p>Enables CAN FD support in a CAN_RAW socket. This is disabled by default.
 This allows your application to send both CAN and CAN FD frames; however,
 you must accept both CAN and CAN FD frames when reading from the socket.</p>
@@ -992,7 +994,7 @@ you must accept both CAN and CAN FD frames when reading from the socket.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.CAN_RAW_JOIN_FILTERS"><code class="sig-name">CAN_RAW_JOIN_FILTERS</code></dt>
+  <dt id="py:data:socket.CAN_RAW_JOIN_FILTERS" data-pagefind-title="socket.CAN_RAW_JOIN_FILTERS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CAN_RAW_JOIN_FILTERS</code></dt>
   <dd><p>Joins the applied CAN filters such that only CAN frames that match all
 given CAN filters are passed to user space.</p>
 <p>This constant is documented in the Linux documentation.</p>
@@ -1006,7 +1008,7 @@ given CAN filters are passed to user space.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.CAN_ISOTP"><code class="sig-name">CAN_ISOTP</code></dt>
+  <dt id="py:data:socket.CAN_ISOTP" data-pagefind-title="socket.CAN_ISOTP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CAN_ISOTP</code></dt>
   <dd><p>CAN_ISOTP, in the CAN protocol family, is the ISO-TP (ISO 15765-2) protocol.
 ISO-TP constants, documented in the Linux documentation.</p>
 <div class="directive-error">
@@ -1019,7 +1021,7 @@ ISO-TP constants, documented in the Linux documentation.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.CAN_J1939"><code class="sig-name">CAN_J1939</code></dt>
+  <dt id="py:data:socket.CAN_J1939" data-pagefind-title="socket.CAN_J1939" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CAN_J1939</code></dt>
   <dd><p>CAN_J1939, in the CAN protocol family, is the SAE J1939 protocol.
 J1939 constants, documented in the Linux documentation.</p>
 <div class="directive-error">
@@ -1032,8 +1034,8 @@ J1939 constants, documented in the Linux documentation.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_DIVERT"><code class="sig-name">AF_DIVERT</code></dt>
-  <dt id="py:data:socket.PF_DIVERT"><code class="sig-name">PF_DIVERT</code></dt>
+  <dt id="py:data:socket.AF_DIVERT" data-pagefind-title="socket.AF_DIVERT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_DIVERT</code></dt>
+  <dt id="py:data:socket.PF_DIVERT" data-pagefind-title="socket.PF_DIVERT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PF_DIVERT</code></dt>
   <dd><p>These two constants, documented in the FreeBSD divert(4) manual page, are
 also defined in the socket module.</p>
 <div class="directive-error">
@@ -1046,9 +1048,9 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_PACKET"><code class="sig-name">AF_PACKET</code></dt>
-  <dt id="py:data:socket.PF_PACKET"><code class="sig-name">PF_PACKET</code></dt>
-  <dt id="py:data:socket.PACKET_*"><code class="sig-name">PACKET_*</code></dt>
+  <dt id="py:data:socket.AF_PACKET" data-pagefind-title="socket.AF_PACKET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_PACKET</code></dt>
+  <dt id="py:data:socket.PF_PACKET" data-pagefind-title="socket.PF_PACKET" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PF_PACKET</code></dt>
+  <dt id="py:data:socket.PACKET_*" data-pagefind-title="socket.PACKET_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PACKET_*</code></dt>
   <dd><p>Many constants of these forms, documented in the Linux documentation, are
 also defined in the socket module.</p>
 <div class="directive-error">
@@ -1058,7 +1060,7 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.ETH_P_ALL"><code class="sig-name">ETH_P_ALL</code></dt>
+  <dt id="py:data:socket.ETH_P_ALL" data-pagefind-title="socket.ETH_P_ALL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ETH_P_ALL</code></dt>
   <dd><p><code class="xref py data docutils literal">ETH_P_ALL</code> can be used in the <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket</code></a>
 constructor as <em>proto</em> for the <a class="reference internal" href="socket.html#py:data:socket.AF_PACKET"><code class="xref py data docutils literal">AF_PACKET</code></a> family in order to
 capture every packet, regardless of protocol.</p>
@@ -1073,10 +1075,10 @@ capture every packet, regardless of protocol.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_RDS"><code class="sig-name">AF_RDS</code></dt>
-  <dt id="py:data:socket.PF_RDS"><code class="sig-name">PF_RDS</code></dt>
-  <dt id="py:data:socket.SOL_RDS"><code class="sig-name">SOL_RDS</code></dt>
-  <dt id="py:data:socket.RDS_*"><code class="sig-name">RDS_*</code></dt>
+  <dt id="py:data:socket.AF_RDS" data-pagefind-title="socket.AF_RDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_RDS</code></dt>
+  <dt id="py:data:socket.PF_RDS" data-pagefind-title="socket.PF_RDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PF_RDS</code></dt>
+  <dt id="py:data:socket.SOL_RDS" data-pagefind-title="socket.SOL_RDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_RDS</code></dt>
+  <dt id="py:data:socket.RDS_*" data-pagefind-title="socket.RDS_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">RDS_*</code></dt>
   <dd><p>Many constants of these forms, documented in the Linux documentation, are
 also defined in the socket module.</p>
 <div class="directive-error">
@@ -1089,10 +1091,10 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SIO_RCVALL"><code class="sig-name">SIO_RCVALL</code></dt>
-  <dt id="py:data:socket.SIO_KEEPALIVE_VALS"><code class="sig-name">SIO_KEEPALIVE_VALS</code></dt>
-  <dt id="py:data:socket.SIO_LOOPBACK_FAST_PATH"><code class="sig-name">SIO_LOOPBACK_FAST_PATH</code></dt>
-  <dt id="py:data:socket.RCVALL_*"><code class="sig-name">RCVALL_*</code></dt>
+  <dt id="py:data:socket.SIO_RCVALL" data-pagefind-title="socket.SIO_RCVALL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIO_RCVALL</code></dt>
+  <dt id="py:data:socket.SIO_KEEPALIVE_VALS" data-pagefind-title="socket.SIO_KEEPALIVE_VALS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIO_KEEPALIVE_VALS</code></dt>
+  <dt id="py:data:socket.SIO_LOOPBACK_FAST_PATH" data-pagefind-title="socket.SIO_LOOPBACK_FAST_PATH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SIO_LOOPBACK_FAST_PATH</code></dt>
+  <dt id="py:data:socket.RCVALL_*" data-pagefind-title="socket.RCVALL_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">RCVALL_*</code></dt>
   <dd><p>Constants for Windows’ WSAIoctl(). The constants are used as arguments to the
 <a class="reference internal" href="socket.html#py:method:socket.socket.ioctl"><code class="xref py method docutils literal">ioctl()</code></a> method of socket objects.</p>
 <div class="versionchanged">
@@ -1102,15 +1104,15 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.TIPC_*"><code class="sig-name">TIPC_*</code></dt>
+  <dt id="py:data:socket.TIPC_*" data-pagefind-title="socket.TIPC_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TIPC_*</code></dt>
   <dd><p>TIPC related constants, matching the ones exported by the C socket API. See
 the TIPC documentation for more information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_ALG"><code class="sig-name">AF_ALG</code></dt>
-  <dt id="py:data:socket.SOL_ALG"><code class="sig-name">SOL_ALG</code></dt>
-  <dt id="py:data:socket.ALG_*"><code class="sig-name">ALG_*</code></dt>
+  <dt id="py:data:socket.AF_ALG" data-pagefind-title="socket.AF_ALG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_ALG</code></dt>
+  <dt id="py:data:socket.SOL_ALG" data-pagefind-title="socket.SOL_ALG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_ALG</code></dt>
+  <dt id="py:data:socket.ALG_*" data-pagefind-title="socket.ALG_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ALG_*</code></dt>
   <dd><p>Constants for Linux Kernel cryptography.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1122,10 +1124,10 @@ the TIPC documentation for more information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_VSOCK"><code class="sig-name">AF_VSOCK</code></dt>
-  <dt id="py:data:socket.IOCTL_VM_SOCKETS_GET_LOCAL_CID"><code class="sig-name">IOCTL_VM_SOCKETS_GET_LOCAL_CID</code></dt>
-  <dt id="py:data:socket.VMADDR*"><code class="sig-name">VMADDR*</code></dt>
-  <dt id="py:data:socket.SO_VM*"><code class="sig-name">SO_VM*</code></dt>
+  <dt id="py:data:socket.AF_VSOCK" data-pagefind-title="socket.AF_VSOCK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_VSOCK</code></dt>
+  <dt id="py:data:socket.IOCTL_VM_SOCKETS_GET_LOCAL_CID" data-pagefind-title="socket.IOCTL_VM_SOCKETS_GET_LOCAL_CID" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IOCTL_VM_SOCKETS_GET_LOCAL_CID</code></dt>
+  <dt id="py:data:socket.VMADDR*" data-pagefind-title="socket.VMADDR*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">VMADDR*</code></dt>
+  <dt id="py:data:socket.SO_VM*" data-pagefind-title="socket.SO_VM*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_VM*</code></dt>
   <dd><p>Constants for Linux host/guest communication.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1137,7 +1139,7 @@ the TIPC documentation for more information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_LINK"><code class="sig-name">AF_LINK</code></dt>
+  <dt id="py:data:socket.AF_LINK" data-pagefind-title="socket.AF_LINK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_LINK</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: BSD, macOS.</pre>
@@ -1148,23 +1150,23 @@ the TIPC documentation for more information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.has_ipv6"><code class="sig-name">has_ipv6</code></dt>
+  <dt id="py:data:socket.has_ipv6" data-pagefind-title="socket.has_ipv6" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_ipv6</code></dt>
   <dd><p>This constant contains a boolean value which indicates if IPv6 is supported on
 this platform.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_BLUETOOTH"><code class="sig-name">AF_BLUETOOTH</code></dt>
-  <dt id="py:data:socket.BTPROTO_L2CAP"><code class="sig-name">BTPROTO_L2CAP</code></dt>
-  <dt id="py:data:socket.BTPROTO_RFCOMM"><code class="sig-name">BTPROTO_RFCOMM</code></dt>
-  <dt id="py:data:socket.BTPROTO_HCI"><code class="sig-name">BTPROTO_HCI</code></dt>
-  <dt id="py:data:socket.BTPROTO_SCO"><code class="sig-name">BTPROTO_SCO</code></dt>
+  <dt id="py:data:socket.AF_BLUETOOTH" data-pagefind-title="socket.AF_BLUETOOTH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_BLUETOOTH</code></dt>
+  <dt id="py:data:socket.BTPROTO_L2CAP" data-pagefind-title="socket.BTPROTO_L2CAP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BTPROTO_L2CAP</code></dt>
+  <dt id="py:data:socket.BTPROTO_RFCOMM" data-pagefind-title="socket.BTPROTO_RFCOMM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BTPROTO_RFCOMM</code></dt>
+  <dt id="py:data:socket.BTPROTO_HCI" data-pagefind-title="socket.BTPROTO_HCI" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BTPROTO_HCI</code></dt>
+  <dt id="py:data:socket.BTPROTO_SCO" data-pagefind-title="socket.BTPROTO_SCO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BTPROTO_SCO</code></dt>
   <dd><p>Integer constants for use with Bluetooth addresses.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.BDADDR_ANY"><code class="sig-name">BDADDR_ANY</code></dt>
-  <dt id="py:data:socket.BDADDR_LOCAL"><code class="sig-name">BDADDR_LOCAL</code></dt>
+  <dt id="py:data:socket.BDADDR_ANY" data-pagefind-title="socket.BDADDR_ANY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BDADDR_ANY</code></dt>
+  <dt id="py:data:socket.BDADDR_LOCAL" data-pagefind-title="socket.BDADDR_LOCAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BDADDR_LOCAL</code></dt>
   <dd><p>These are string constants containing Bluetooth addresses with special
 meanings. For example, <a class="reference internal" href="socket.html#py:data:socket.BDADDR_ANY"><code class="xref py data docutils literal">BDADDR_ANY</code></a> can be used to indicate
 any address when specifying the binding socket with
@@ -1172,9 +1174,9 @@ any address when specifying the binding socket with
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.BDADDR_BREDR"><code class="sig-name">BDADDR_BREDR</code></dt>
-  <dt id="py:data:socket.BDADDR_LE_PUBLIC"><code class="sig-name">BDADDR_LE_PUBLIC</code></dt>
-  <dt id="py:data:socket.BDADDR_LE_RANDOM"><code class="sig-name">BDADDR_LE_RANDOM</code></dt>
+  <dt id="py:data:socket.BDADDR_BREDR" data-pagefind-title="socket.BDADDR_BREDR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BDADDR_BREDR</code></dt>
+  <dt id="py:data:socket.BDADDR_LE_PUBLIC" data-pagefind-title="socket.BDADDR_LE_PUBLIC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BDADDR_LE_PUBLIC</code></dt>
+  <dt id="py:data:socket.BDADDR_LE_RANDOM" data-pagefind-title="socket.BDADDR_LE_RANDOM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BDADDR_LE_RANDOM</code></dt>
   <dd><p>These constants describe the Bluetooth address type when binding or
 connecting a <a class="reference internal" href="socket.html#py:data:socket.BTPROTO_L2CAP"><code class="xref py data docutils literal">BTPROTO_L2CAP</code></a> socket.</p>
 <div class="directive-error">
@@ -1187,11 +1189,11 @@ connecting a <a class="reference internal" href="socket.html#py:data:socket.BTPR
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SOL_RFCOMM"><code class="sig-name">SOL_RFCOMM</code></dt>
-  <dt id="py:data:socket.SOL_L2CAP"><code class="sig-name">SOL_L2CAP</code></dt>
-  <dt id="py:data:socket.SOL_HCI"><code class="sig-name">SOL_HCI</code></dt>
-  <dt id="py:data:socket.SOL_SCO"><code class="sig-name">SOL_SCO</code></dt>
-  <dt id="py:data:socket.SOL_BLUETOOTH"><code class="sig-name">SOL_BLUETOOTH</code></dt>
+  <dt id="py:data:socket.SOL_RFCOMM" data-pagefind-title="socket.SOL_RFCOMM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_RFCOMM</code></dt>
+  <dt id="py:data:socket.SOL_L2CAP" data-pagefind-title="socket.SOL_L2CAP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_L2CAP</code></dt>
+  <dt id="py:data:socket.SOL_HCI" data-pagefind-title="socket.SOL_HCI" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_HCI</code></dt>
+  <dt id="py:data:socket.SOL_SCO" data-pagefind-title="socket.SOL_SCO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_SCO</code></dt>
+  <dt id="py:data:socket.SOL_BLUETOOTH" data-pagefind-title="socket.SOL_BLUETOOTH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SOL_BLUETOOTH</code></dt>
   <dd><p>Used in the level argument to the <a class="reference internal" href="socket.html#py:method:socket.socket.setsockopt"><code class="xref py method docutils literal">setsockopt()</code></a> and
 <a class="reference internal" href="socket.html#py:method:socket.socket.getsockopt"><code class="xref py method docutils literal">getsockopt()</code></a> methods of Bluetooth socket objects.</p>
 <p><a class="reference internal" href="socket.html#py:data:socket.SOL_BLUETOOTH"><code class="xref py data docutils literal">SOL_BLUETOOTH</code></a> is only available on Linux. Other constants
@@ -1199,14 +1201,14 @@ are available if the corresponding protocol is supported.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SO_L2CAP_*"><code class="sig-name">SO_L2CAP_*</code></dt>
-  <dt id="py:data:socket.L2CAP_LM"><code class="sig-name">L2CAP_LM</code></dt>
-  <dt id="py:data:socket.L2CAP_LM_*"><code class="sig-name">L2CAP_LM_*</code></dt>
-  <dt id="py:data:socket.SO_RFCOMM_*"><code class="sig-name">SO_RFCOMM_*</code></dt>
-  <dt id="py:data:socket.RFCOMM_LM_*"><code class="sig-name">RFCOMM_LM_*</code></dt>
-  <dt id="py:data:socket.SO_SCO_*"><code class="sig-name">SO_SCO_*</code></dt>
-  <dt id="py:data:socket.SO_BTH_*"><code class="sig-name">SO_BTH_*</code></dt>
-  <dt id="py:data:socket.BT_*"><code class="sig-name">BT_*</code></dt>
+  <dt id="py:data:socket.SO_L2CAP_*" data-pagefind-title="socket.SO_L2CAP_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_L2CAP_*</code></dt>
+  <dt id="py:data:socket.L2CAP_LM" data-pagefind-title="socket.L2CAP_LM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">L2CAP_LM</code></dt>
+  <dt id="py:data:socket.L2CAP_LM_*" data-pagefind-title="socket.L2CAP_LM_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">L2CAP_LM_*</code></dt>
+  <dt id="py:data:socket.SO_RFCOMM_*" data-pagefind-title="socket.SO_RFCOMM_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_RFCOMM_*</code></dt>
+  <dt id="py:data:socket.RFCOMM_LM_*" data-pagefind-title="socket.RFCOMM_LM_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">RFCOMM_LM_*</code></dt>
+  <dt id="py:data:socket.SO_SCO_*" data-pagefind-title="socket.SO_SCO_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_SCO_*</code></dt>
+  <dt id="py:data:socket.SO_BTH_*" data-pagefind-title="socket.SO_BTH_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_BTH_*</code></dt>
+  <dt id="py:data:socket.BT_*" data-pagefind-title="socket.BT_*" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BT_*</code></dt>
   <dd><p>Used in the option name and value argument to the <a class="reference internal" href="socket.html#py:method:socket.socket.setsockopt"><code class="xref py method docutils literal">setsockopt()</code></a>
 and <a class="reference internal" href="socket.html#py:method:socket.socket.getsockopt"><code class="xref py method docutils literal">getsockopt()</code></a> methods of Bluetooth socket objects.</p>
 <p><code class="xref py data docutils literal">BT_*</code> and <a class="reference internal" href="socket.html#py:data:socket.L2CAP_LM"><code class="xref py data docutils literal">L2CAP_LM</code></a> are only available on Linux.
@@ -1218,11 +1220,11 @@ Other constants may be available on Linux and various BSD platforms.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.HCI_FILTER"><code class="sig-name">HCI_FILTER</code></dt>
-  <dt id="py:data:socket.HCI_TIME_STAMP"><code class="sig-name">HCI_TIME_STAMP</code></dt>
-  <dt id="py:data:socket.HCI_DATA_DIR"><code class="sig-name">HCI_DATA_DIR</code></dt>
-  <dt id="py:data:socket.SO_HCI_EVT_FILTER"><code class="sig-name">SO_HCI_EVT_FILTER</code></dt>
-  <dt id="py:data:socket.SO_HCI_PKT_FILTER"><code class="sig-name">SO_HCI_PKT_FILTER</code></dt>
+  <dt id="py:data:socket.HCI_FILTER" data-pagefind-title="socket.HCI_FILTER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_FILTER</code></dt>
+  <dt id="py:data:socket.HCI_TIME_STAMP" data-pagefind-title="socket.HCI_TIME_STAMP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_TIME_STAMP</code></dt>
+  <dt id="py:data:socket.HCI_DATA_DIR" data-pagefind-title="socket.HCI_DATA_DIR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_DATA_DIR</code></dt>
+  <dt id="py:data:socket.SO_HCI_EVT_FILTER" data-pagefind-title="socket.SO_HCI_EVT_FILTER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_HCI_EVT_FILTER</code></dt>
+  <dt id="py:data:socket.SO_HCI_PKT_FILTER" data-pagefind-title="socket.SO_HCI_PKT_FILTER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_HCI_PKT_FILTER</code></dt>
   <dd><p>Option names for use with <a class="reference internal" href="socket.html#py:data:socket.BTPROTO_HCI"><code class="xref py data docutils literal">BTPROTO_HCI</code></a>.
 Availability and format of the option values depend on platform.</p>
 <div class="versionchanged">
@@ -1234,7 +1236,7 @@ Added <code class="xref py data docutils literal">HCI_DATA_DIR</code> on FreeBSD
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.HCI_DEV_NONE"><code class="sig-name">HCI_DEV_NONE</code></dt>
+  <dt id="py:data:socket.HCI_DEV_NONE" data-pagefind-title="socket.HCI_DEV_NONE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_DEV_NONE</code></dt>
   <dd><p>The <code>device_id</code> value used to create an HCI socket that isn’t specific
 to a single Bluetooth adapter.</p>
 <div class="directive-error">
@@ -1247,11 +1249,11 @@ to a single Bluetooth adapter.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.HCI_CHANNEL_RAW"><code class="sig-name">HCI_CHANNEL_RAW</code></dt>
-  <dt id="py:data:socket.HCI_CHANNEL_USER"><code class="sig-name">HCI_CHANNEL_USER</code></dt>
-  <dt id="py:data:socket.HCI_CHANNEL_MONITOR"><code class="sig-name">HCI_CHANNEL_MONITOR</code></dt>
-  <dt id="py:data:socket.HCI_CHANNEL_CONTROL"><code class="sig-name">HCI_CHANNEL_CONTROL</code></dt>
-  <dt id="py:data:socket.HCI_CHANNEL_LOGGING"><code class="sig-name">HCI_CHANNEL_LOGGING</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_RAW" data-pagefind-title="socket.HCI_CHANNEL_RAW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_CHANNEL_RAW</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_USER" data-pagefind-title="socket.HCI_CHANNEL_USER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_CHANNEL_USER</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_MONITOR" data-pagefind-title="socket.HCI_CHANNEL_MONITOR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_CHANNEL_MONITOR</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_CONTROL" data-pagefind-title="socket.HCI_CHANNEL_CONTROL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_CHANNEL_CONTROL</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_LOGGING" data-pagefind-title="socket.HCI_CHANNEL_LOGGING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HCI_CHANNEL_LOGGING</code></dt>
   <dd><p>Possible values for <code>channel</code> field in the <a class="reference internal" href="socket.html#py:data:socket.BTPROTO_HCI"><code class="xref py data docutils literal">BTPROTO_HCI</code></a> address.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1263,7 +1265,7 @@ to a single Bluetooth adapter.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_QIPCRTR"><code class="sig-name">AF_QIPCRTR</code></dt>
+  <dt id="py:data:socket.AF_QIPCRTR" data-pagefind-title="socket.AF_QIPCRTR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_QIPCRTR</code></dt>
   <dd><p>Constant for Qualcomm’s IPC router protocol, used to communicate with
 service providing remote processors.</p>
 <div class="directive-error">
@@ -1273,9 +1275,9 @@ service providing remote processors.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SCM_CREDS2"><code class="sig-name">SCM_CREDS2</code></dt>
-  <dt id="py:data:socket.LOCAL_CREDS"><code class="sig-name">LOCAL_CREDS</code></dt>
-  <dt id="py:data:socket.LOCAL_CREDS_PERSISTENT"><code class="sig-name">LOCAL_CREDS_PERSISTENT</code></dt>
+  <dt id="py:data:socket.SCM_CREDS2" data-pagefind-title="socket.SCM_CREDS2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SCM_CREDS2</code></dt>
+  <dt id="py:data:socket.LOCAL_CREDS" data-pagefind-title="socket.LOCAL_CREDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LOCAL_CREDS</code></dt>
+  <dt id="py:data:socket.LOCAL_CREDS_PERSISTENT" data-pagefind-title="socket.LOCAL_CREDS_PERSISTENT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LOCAL_CREDS_PERSISTENT</code></dt>
   <dd><p>LOCAL_CREDS and LOCAL_CREDS_PERSISTENT can be used
 with SOCK_DGRAM, SOCK_STREAM sockets, equivalent to
 Linux/DragonFlyBSD SO_PASSCRED, while LOCAL_CREDS
@@ -1292,7 +1294,7 @@ the latter for the message type.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SO_INCOMING_CPU"><code class="sig-name">SO_INCOMING_CPU</code></dt>
+  <dt id="py:data:socket.SO_INCOMING_CPU" data-pagefind-title="socket.SO_INCOMING_CPU" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_INCOMING_CPU</code></dt>
   <dd><p>Constant to optimize CPU locality, to be used in conjunction with
 <a href="#" class="broken-link"><code class="xref py data docutils literal">SO_REUSEPORT</code></a>.</p>
 <div class="versionadded">
@@ -1305,7 +1307,7 @@ the latter for the message type.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SO_REUSEPORT_LB"><code class="sig-name">SO_REUSEPORT_LB</code></dt>
+  <dt id="py:data:socket.SO_REUSEPORT_LB" data-pagefind-title="socket.SO_REUSEPORT_LB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SO_REUSEPORT_LB</code></dt>
   <dd><blockquote>
 <p>Constant to enable duplicate address and port bindings with load balancing.</p>
 </blockquote>
@@ -1319,18 +1321,18 @@ the latter for the message type.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.AF_HYPERV"><code class="sig-name">AF_HYPERV</code></dt>
-  <dt id="py:data:socket.HV_PROTOCOL_RAW"><code class="sig-name">HV_PROTOCOL_RAW</code></dt>
-  <dt id="py:data:socket.HVSOCKET_CONNECT_TIMEOUT"><code class="sig-name">HVSOCKET_CONNECT_TIMEOUT</code></dt>
-  <dt id="py:data:socket.HVSOCKET_CONNECT_TIMEOUT_MAX"><code class="sig-name">HVSOCKET_CONNECT_TIMEOUT_MAX</code></dt>
-  <dt id="py:data:socket.HVSOCKET_CONNECTED_SUSPEND"><code class="sig-name">HVSOCKET_CONNECTED_SUSPEND</code></dt>
-  <dt id="py:data:socket.HVSOCKET_ADDRESS_FLAG_PASSTHRU"><code class="sig-name">HVSOCKET_ADDRESS_FLAG_PASSTHRU</code></dt>
-  <dt id="py:data:socket.HV_GUID_ZERO"><code class="sig-name">HV_GUID_ZERO</code></dt>
-  <dt id="py:data:socket.HV_GUID_WILDCARD"><code class="sig-name">HV_GUID_WILDCARD</code></dt>
-  <dt id="py:data:socket.HV_GUID_BROADCAST"><code class="sig-name">HV_GUID_BROADCAST</code></dt>
-  <dt id="py:data:socket.HV_GUID_CHILDREN"><code class="sig-name">HV_GUID_CHILDREN</code></dt>
-  <dt id="py:data:socket.HV_GUID_LOOPBACK"><code class="sig-name">HV_GUID_LOOPBACK</code></dt>
-  <dt id="py:data:socket.HV_GUID_PARENT"><code class="sig-name">HV_GUID_PARENT</code></dt>
+  <dt id="py:data:socket.AF_HYPERV" data-pagefind-title="socket.AF_HYPERV" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AF_HYPERV</code></dt>
+  <dt id="py:data:socket.HV_PROTOCOL_RAW" data-pagefind-title="socket.HV_PROTOCOL_RAW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HV_PROTOCOL_RAW</code></dt>
+  <dt id="py:data:socket.HVSOCKET_CONNECT_TIMEOUT" data-pagefind-title="socket.HVSOCKET_CONNECT_TIMEOUT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HVSOCKET_CONNECT_TIMEOUT</code></dt>
+  <dt id="py:data:socket.HVSOCKET_CONNECT_TIMEOUT_MAX" data-pagefind-title="socket.HVSOCKET_CONNECT_TIMEOUT_MAX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HVSOCKET_CONNECT_TIMEOUT_MAX</code></dt>
+  <dt id="py:data:socket.HVSOCKET_CONNECTED_SUSPEND" data-pagefind-title="socket.HVSOCKET_CONNECTED_SUSPEND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HVSOCKET_CONNECTED_SUSPEND</code></dt>
+  <dt id="py:data:socket.HVSOCKET_ADDRESS_FLAG_PASSTHRU" data-pagefind-title="socket.HVSOCKET_ADDRESS_FLAG_PASSTHRU" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HVSOCKET_ADDRESS_FLAG_PASSTHRU</code></dt>
+  <dt id="py:data:socket.HV_GUID_ZERO" data-pagefind-title="socket.HV_GUID_ZERO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HV_GUID_ZERO</code></dt>
+  <dt id="py:data:socket.HV_GUID_WILDCARD" data-pagefind-title="socket.HV_GUID_WILDCARD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HV_GUID_WILDCARD</code></dt>
+  <dt id="py:data:socket.HV_GUID_BROADCAST" data-pagefind-title="socket.HV_GUID_BROADCAST" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HV_GUID_BROADCAST</code></dt>
+  <dt id="py:data:socket.HV_GUID_CHILDREN" data-pagefind-title="socket.HV_GUID_CHILDREN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HV_GUID_CHILDREN</code></dt>
+  <dt id="py:data:socket.HV_GUID_LOOPBACK" data-pagefind-title="socket.HV_GUID_LOOPBACK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HV_GUID_LOOPBACK</code></dt>
+  <dt id="py:data:socket.HV_GUID_PARENT" data-pagefind-title="socket.HV_GUID_PARENT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HV_GUID_PARENT</code></dt>
   <dd><p>Constants for Windows Hyper-V sockets for host/guest communications.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1343,10 +1345,10 @@ the latter for the message type.</p>
 </dl>
 <a id="socket-ethernet-types"></a>
 <dl class="py data">
-  <dt id="py:data:socket.ETHERTYPE_ARP"><code class="sig-name">ETHERTYPE_ARP</code></dt>
-  <dt id="py:data:socket.ETHERTYPE_IP"><code class="sig-name">ETHERTYPE_IP</code></dt>
-  <dt id="py:data:socket.ETHERTYPE_IPV6"><code class="sig-name">ETHERTYPE_IPV6</code></dt>
-  <dt id="py:data:socket.ETHERTYPE_VLAN"><code class="sig-name">ETHERTYPE_VLAN</code></dt>
+  <dt id="py:data:socket.ETHERTYPE_ARP" data-pagefind-title="socket.ETHERTYPE_ARP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ETHERTYPE_ARP</code></dt>
+  <dt id="py:data:socket.ETHERTYPE_IP" data-pagefind-title="socket.ETHERTYPE_IP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ETHERTYPE_IP</code></dt>
+  <dt id="py:data:socket.ETHERTYPE_IPV6" data-pagefind-title="socket.ETHERTYPE_IPV6" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ETHERTYPE_IPV6</code></dt>
+  <dt id="py:data:socket.ETHERTYPE_VLAN" data-pagefind-title="socket.ETHERTYPE_VLAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ETHERTYPE_VLAN</code></dt>
   <dd><p><a href="https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.txt">IEEE 802.3 protocol number</a>.
 constants.</p>
 <div class="directive-error">
@@ -1359,9 +1361,9 @@ constants.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SHUT_RD"><code class="sig-name">SHUT_RD</code></dt>
-  <dt id="py:data:socket.SHUT_WR"><code class="sig-name">SHUT_WR</code></dt>
-  <dt id="py:data:socket.SHUT_RDWR"><code class="sig-name">SHUT_RDWR</code></dt>
+  <dt id="py:data:socket.SHUT_RD" data-pagefind-title="socket.SHUT_RD" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SHUT_RD</code></dt>
+  <dt id="py:data:socket.SHUT_WR" data-pagefind-title="socket.SHUT_WR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SHUT_WR</code></dt>
+  <dt id="py:data:socket.SHUT_RDWR" data-pagefind-title="socket.SHUT_RDWR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SHUT_RDWR</code></dt>
   <dd><p>These constants are used by the <a class="reference internal" href="socket.html#py:method:socket.socket.shutdown"><code class="xref py method docutils literal">shutdown()</code></a> method of socket objects.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1373,7 +1375,7 @@ constants.</p>
 <h4 id="creating-sockets">Creating sockets</h4>
 <p>The following functions all create <a href="socket.html#socket-objects">socket objects</a>.</p>
 <dl class="py class">
-  <dt id="py:class:socket.socket"><em class="property">class</em> <code class="sig-name">socket(family=AF_INET, type=SOCK_STREAM, proto=0, fileno=None)</code></dt>
+  <dt id="py:class:socket.socket" data-pagefind-title="socket.socket" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">socket(family=AF_INET, type=SOCK_STREAM, proto=0, fileno=None)</code></dt>
   <dd><p>Create a new socket using the given address family, socket type and protocol
 number.  The address family should be <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> (the default),
 <a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>, <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>, <a class="reference internal" href="socket.html#py:data:socket.AF_CAN"><code class="xref py data docutils literal">AF_CAN</code></a>, <a class="reference internal" href="socket.html#py:data:socket.AF_PACKET"><code class="xref py data docutils literal">AF_PACKET</code></a>,
@@ -1438,7 +1440,7 @@ to the underlying system <code>socket()</code> call.  Therefore,</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.socketpair"><code class="sig-name">socketpair([family[, type[, proto]]])</code></dt>
+  <dt id="py:function:socket.socketpair" data-pagefind-title="socket.socketpair" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socketpair([family[, type[, proto]]])</code></dt>
   <dd><p>Build a pair of connected socket objects using the given address family, socket
 type, and protocol number.  Address family, socket type, and protocol number are
 as for the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket()</code></a> function above. The default family is <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>
@@ -1460,7 +1462,7 @@ than a subset.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.create_connection"><code class="sig-name">create_connection(address, timeout=GLOBAL_DEFAULT, source_address=None, *, all_errors=False)</code></dt>
+  <dt id="py:function:socket.create_connection" data-pagefind-title="socket.create_connection" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_connection(address, timeout=GLOBAL_DEFAULT, source_address=None, *, all_errors=False)</code></dt>
   <dd><p>Connect to a TCP service listening on the internet <em>address</em> (a 2-tuple
 <code>(host, port)</code>), and return the socket object.  This is a higher-level
 function than <a class="reference internal" href="socket.html#py:method:socket.socket.connect"><code class="xref py method docutils literal">socket.connect()</code></a>: if <em>host</em> is a non-numeric hostname,
@@ -1490,7 +1492,7 @@ attempts.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.create_server"><code class="sig-name">create_server(address, *, family=AF_INET, backlog=None, reuse_port=False, dualstack_ipv6=False)</code></dt>
+  <dt id="py:function:socket.create_server" data-pagefind-title="socket.create_server" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_server(address, *, family=AF_INET, backlog=None, reuse_port=False, dualstack_ipv6=False)</code></dt>
   <dd><p>Convenience function which creates a TCP socket bound to <em>address</em> (a 2-tuple
 <code>(host, port)</code>) and returns the socket object.</p>
 <p><em>family</em> should be either <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> or <a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>.
@@ -1527,7 +1529,7 @@ and remained in TIME_WAIT state.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.has_dualstack_ipv6"><code class="sig-name">has_dualstack_ipv6()</code></dt>
+  <dt id="py:function:socket.has_dualstack_ipv6" data-pagefind-title="socket.has_dualstack_ipv6" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_dualstack_ipv6()</code></dt>
   <dd><p>Return <code>True</code> if the platform supports creating a TCP socket which can
 handle both IPv4 and IPv6 connections.</p>
 <div class="versionadded">
@@ -1536,7 +1538,7 @@ handle both IPv4 and IPv6 connections.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.fromfd"><code class="sig-name">fromfd(fd, family, type, proto=0)</code></dt>
+  <dt id="py:function:socket.fromfd" data-pagefind-title="socket.fromfd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fromfd(fd, family, type, proto=0)</code></dt>
   <dd><p>Duplicate the file descriptor <em>fd</em> (an integer as returned by a file object’s
 <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno()</code></a> method) and build a socket object from the result.  Address
 family, socket type and protocol number are as for the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket()</code></a> function
@@ -1553,7 +1555,7 @@ started by the Unix inet daemon).  The socket is assumed to be in blocking mode.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.fromshare"><code class="sig-name">fromshare(data)</code></dt>
+  <dt id="py:function:socket.fromshare" data-pagefind-title="socket.fromshare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fromshare(data)</code></dt>
   <dd><p>Instantiate a socket from data obtained from the <a class="reference internal" href="socket.html#py:method:socket.socket.share"><code class="xref py method docutils literal">socket.share()</code></a>
 method.  The socket is assumed to be in blocking mode.</p>
 <div class="directive-error">
@@ -1566,7 +1568,7 @@ method.  The socket is assumed to be in blocking mode.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.SocketType"><code class="sig-name">SocketType</code></dt>
+  <dt id="py:data:socket.SocketType" data-pagefind-title="socket.SocketType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SocketType</code></dt>
   <dd><p>This is a Python type object that represents the socket object type. It is the
 same as <code>type(socket(...))</code>.</p>
 </dd>
@@ -1574,7 +1576,7 @@ same as <code>type(socket(...))</code>.</p>
 <h4 id="other-functions">Other functions</h4>
 <p>The <a class="reference internal" href="socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> module also offers various network-related services:</p>
 <dl class="py function">
-  <dt id="py:function:socket.close"><code class="sig-name">close(fd)</code></dt>
+  <dt id="py:function:socket.close" data-pagefind-title="socket.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close(fd)</code></dt>
   <dd><p>Close a socket file descriptor. This is like <a class="reference internal" href="os.html#py:function:os.close"><code class="xref py function docutils literal">os.close()</code></a>, but for
 sockets. On some platforms (most noticeable Windows) <a class="reference internal" href="os.html#py:function:os.close"><code class="xref py function docutils literal">os.close()</code></a>
 does not work for socket file descriptors.</p>
@@ -1584,7 +1586,7 @@ does not work for socket file descriptors.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.getaddrinfo"><code class="sig-name">getaddrinfo(host, port, family=AF_UNSPEC, type=0, proto=0, flags=0)</code></dt>
+  <dt id="py:function:socket.getaddrinfo" data-pagefind-title="socket.getaddrinfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getaddrinfo(host, port, family=AF_UNSPEC, type=0, proto=0, flags=0)</code></dt>
   <dd><p>This function wraps the C function <code>getaddrinfo</code> of the underlying system.</p>
 <p>Translate the <em>host</em>/<em>port</em> argument into a sequence of 5-tuples that contain
 all the necessary arguments for creating a socket connected to that service.
@@ -1656,7 +1658,7 @@ contain <code>%scope_id</code> part.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.getfqdn"><code class="sig-name">getfqdn([name])</code></dt>
+  <dt id="py:function:socket.getfqdn" data-pagefind-title="socket.getfqdn" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getfqdn([name])</code></dt>
   <dd><p>Return a fully qualified domain name for <em>name</em>. If <em>name</em> is omitted or empty,
 it is interpreted as the local host.  To find the fully qualified name, the
 hostname returned by <a class="reference internal" href="socket.html#py:function:socket.gethostbyaddr"><code class="xref py function docutils literal">gethostbyaddr()</code></a> is checked, followed by aliases for the
@@ -1667,7 +1669,7 @@ the hostname from <a class="reference internal" href="socket.html#py:function:so
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.gethostbyname"><code class="sig-name">gethostbyname(hostname)</code></dt>
+  <dt id="py:function:socket.gethostbyname" data-pagefind-title="socket.gethostbyname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gethostbyname(hostname)</code></dt>
   <dd><p>Translate a host name to IPv4 address format.  The IPv4 address is returned as a
 string, such as  <code>'100.50.200.5'</code>.  If the host name is an IPv4 address itself
 it is returned unchanged.  See <a class="reference internal" href="socket.html#py:function:socket.gethostbyname_ex"><code class="xref py function docutils literal">gethostbyname_ex()</code></a> for a more complete
@@ -1684,7 +1686,7 @@ interface. <a class="reference internal" href="socket.html#py:function:socket.ge
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.gethostbyname_ex"><code class="sig-name">gethostbyname_ex(hostname)</code></dt>
+  <dt id="py:function:socket.gethostbyname_ex" data-pagefind-title="socket.gethostbyname_ex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gethostbyname_ex(hostname)</code></dt>
   <dd><p>Translate a host name to IPv4 address format, extended interface. Return a
 3-tuple <code>(hostname, aliaslist, ipaddrlist)</code> where <em>hostname</em> is the host’s
 primary host name, <em>aliaslist</em> is a (possibly
@@ -1704,7 +1706,7 @@ stack support.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.gethostname"><code class="sig-name">gethostname()</code></dt>
+  <dt id="py:function:socket.gethostname" data-pagefind-title="socket.gethostname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gethostname()</code></dt>
   <dd><p>Return a string containing the hostname of the machine where  the Python
 interpreter is currently executing.</p>
 <div class="directive-error">
@@ -1720,7 +1722,7 @@ name; use <a class="reference internal" href="socket.html#py:function:socket.get
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.gethostbyaddr"><code class="sig-name">gethostbyaddr(ip_address)</code></dt>
+  <dt id="py:function:socket.gethostbyaddr" data-pagefind-title="socket.gethostbyaddr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gethostbyaddr(ip_address)</code></dt>
   <dd><p>Return a 3-tuple <code>(hostname, aliaslist, ipaddrlist)</code> where <em>hostname</em> is the
 primary host name responding to the given <em>ip_address</em>, <em>aliaslist</em> is a
 (possibly empty) list of alternative host names for the same address, and
@@ -1739,7 +1741,7 @@ both IPv4 and IPv6.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.getnameinfo"><code class="sig-name">getnameinfo(sockaddr, flags)</code></dt>
+  <dt id="py:function:socket.getnameinfo" data-pagefind-title="socket.getnameinfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getnameinfo(sockaddr, flags)</code></dt>
   <dd><p>Translate a socket address <em>sockaddr</em> into a 2-tuple <code>(host, port)</code>. Depending
 on the settings of <em>flags</em>, the result can contain a fully qualified domain name
 or numeric address representation in <em>host</em>.  Similarly, <em>port</em> can contain a
@@ -1758,7 +1760,7 @@ contains meaningful <em>scope_id</em>. Usually this happens for multicast addres
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.getprotobyname"><code class="sig-name">getprotobyname(protocolname)</code></dt>
+  <dt id="py:function:socket.getprotobyname" data-pagefind-title="socket.getprotobyname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getprotobyname(protocolname)</code></dt>
   <dd><p>Translate an internet protocol name (for example, <code>'icmp'</code>) to a constant
 suitable for passing as the (optional) third argument to the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket()</code></a>
 function.  This is usually only needed for sockets opened in “raw” mode
@@ -1771,7 +1773,7 @@ automatically if the protocol is omitted or zero.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.getservbyname"><code class="sig-name">getservbyname(servicename[, protocolname])</code></dt>
+  <dt id="py:function:socket.getservbyname" data-pagefind-title="socket.getservbyname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getservbyname(servicename[, protocolname])</code></dt>
   <dd><p>Translate an internet service name and protocol name to a port number for that
 service.  The optional protocol name, if given, should be <code>'tcp'</code> or
 <code>'udp'</code>, otherwise any protocol will match.</p>
@@ -1786,7 +1788,7 @@ service.  The optional protocol name, if given, should be <code>'tcp'</code> or
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.getservbyport"><code class="sig-name">getservbyport(port[, protocolname])</code></dt>
+  <dt id="py:function:socket.getservbyport" data-pagefind-title="socket.getservbyport" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getservbyport(port[, protocolname])</code></dt>
   <dd><p>Translate an internet port number and protocol name to a service name for that
 service.  The optional protocol name, if given, should be <code>'tcp'</code> or
 <code>'udp'</code>, otherwise any protocol will match.</p>
@@ -1801,14 +1803,14 @@ service.  The optional protocol name, if given, should be <code>'tcp'</code> or
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.ntohl"><code class="sig-name">ntohl(x)</code></dt>
+  <dt id="py:function:socket.ntohl" data-pagefind-title="socket.ntohl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ntohl(x)</code></dt>
   <dd><p>Convert 32-bit positive integers from network to host byte order.  On machines
 where the host byte order is the same as network byte order, this is a no-op;
 otherwise, it performs a 4-byte swap operation.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.ntohs"><code class="sig-name">ntohs(x)</code></dt>
+  <dt id="py:function:socket.ntohs" data-pagefind-title="socket.ntohs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ntohs(x)</code></dt>
   <dd><p>Convert 16-bit positive integers from network to host byte order.  On machines
 where the host byte order is the same as network byte order, this is a no-op;
 otherwise, it performs a 2-byte swap operation.</p>
@@ -1820,14 +1822,14 @@ integer.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.htonl"><code class="sig-name">htonl(x)</code></dt>
+  <dt id="py:function:socket.htonl" data-pagefind-title="socket.htonl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">htonl(x)</code></dt>
   <dd><p>Convert 32-bit positive integers from host to network byte order.  On machines
 where the host byte order is the same as network byte order, this is a no-op;
 otherwise, it performs a 4-byte swap operation.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.htons"><code class="sig-name">htons(x)</code></dt>
+  <dt id="py:function:socket.htons" data-pagefind-title="socket.htons" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">htons(x)</code></dt>
   <dd><p>Convert 16-bit positive integers from host to network byte order.  On machines
 where the host byte order is the same as network byte order, this is a no-op;
 otherwise, it performs a 2-byte swap operation.</p>
@@ -1839,7 +1841,7 @@ integer.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.inet_aton"><code class="sig-name">inet_aton(ip_string)</code></dt>
+  <dt id="py:function:socket.inet_aton" data-pagefind-title="socket.inet_aton" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inet_aton(ip_string)</code></dt>
   <dd><p>Convert an IPv4 address from dotted-quad string format (for example,
 ‘123.45.67.89’) to 32-bit packed binary format, as a bytes object four characters in
 length.  This is useful when conversing with a program that uses the standard C
@@ -1855,7 +1857,7 @@ instead for IPv4/v6 dual stack support.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.inet_ntoa"><code class="sig-name">inet_ntoa(packed_ip)</code></dt>
+  <dt id="py:function:socket.inet_ntoa" data-pagefind-title="socket.inet_ntoa" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inet_ntoa(packed_ip)</code></dt>
   <dd><p>Convert a 32-bit packed IPv4 address (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> four
 bytes in length) to its standard dotted-quad string representation (for example,
 ‘123.45.67.89’).  This is useful when conversing with a program that uses the
@@ -1873,7 +1875,7 @@ stack support.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.inet_pton"><code class="sig-name">inet_pton(address_family, ip_string)</code></dt>
+  <dt id="py:function:socket.inet_pton" data-pagefind-title="socket.inet_pton" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inet_pton(address_family, ip_string)</code></dt>
   <dd><p>Convert an IP address from its family-specific string format to a packed,
 binary format. <a class="reference internal" href="socket.html#py:function:socket.inet_pton"><code class="xref py function docutils literal">inet_pton()</code></a> is useful when a library or network protocol
 calls for an object of type <a href="#" class="broken-link"><code class="xref c struct docutils literal">in_addr</code></a> (similar to
@@ -1894,7 +1896,7 @@ both the value of <em>address_family</em> and the underlying implementation of
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.inet_ntop"><code class="sig-name">inet_ntop(address_family, packed_ip)</code></dt>
+  <dt id="py:function:socket.inet_ntop" data-pagefind-title="socket.inet_ntop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inet_ntop(address_family, packed_ip)</code></dt>
   <dd><p>Convert a packed IP address (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> of some number of
 bytes) to its standard, family-specific string representation (for
 example, <code>'7.10.0.5'</code> or <code>'5aef:2b::8'</code>).
@@ -1920,7 +1922,7 @@ length for the specified address family, <a class="reference internal" href="exc
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.CMSG_LEN"><code class="sig-name">CMSG_LEN(length)</code></dt>
+  <dt id="py:function:socket.CMSG_LEN" data-pagefind-title="socket.CMSG_LEN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CMSG_LEN(length)</code></dt>
   <dd><p>Return the total length, without trailing padding, of an ancillary
 data item with associated data of the given <em>length</em>.  This value
 can often be used as the buffer size for <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg()</code></a> to
@@ -1941,7 +1943,7 @@ permissible range of values.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.CMSG_SPACE"><code class="sig-name">CMSG_SPACE(length)</code></dt>
+  <dt id="py:function:socket.CMSG_SPACE" data-pagefind-title="socket.CMSG_SPACE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CMSG_SPACE(length)</code></dt>
   <dd><p>Return the buffer size needed for <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg()</code></a> to
 receive an ancillary data item with associated data of the given
 <em>length</em>, along with any trailing padding.  The buffer space needed
@@ -1966,14 +1968,14 @@ data may be able to fit into the padding area.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.getdefaulttimeout"><code class="sig-name">getdefaulttimeout()</code></dt>
+  <dt id="py:function:socket.getdefaulttimeout" data-pagefind-title="socket.getdefaulttimeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getdefaulttimeout()</code></dt>
   <dd><p>Return the default timeout in seconds (float) for new socket objects. A value
 of <code>None</code> indicates that new socket objects have no timeout. When the socket
 module is first imported, the default is <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.setdefaulttimeout"><code class="sig-name">setdefaulttimeout(timeout)</code></dt>
+  <dt id="py:function:socket.setdefaulttimeout" data-pagefind-title="socket.setdefaulttimeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setdefaulttimeout(timeout)</code></dt>
   <dd><p>Set the default timeout in seconds (float) for new socket objects.  When
 the socket module is first imported, the default is <code>None</code>.  See
 <a class="reference internal" href="socket.html#py:method:socket.socket.settimeout"><code class="xref py method docutils literal">settimeout()</code></a> for possible values and their respective
@@ -1981,7 +1983,7 @@ meanings.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.sethostname"><code class="sig-name">sethostname(name)</code></dt>
+  <dt id="py:function:socket.sethostname" data-pagefind-title="socket.sethostname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sethostname(name)</code></dt>
   <dd><p>Set the machine’s hostname to <em>name</em>.  This will raise an
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if you don’t have enough rights.</p>
 <div class="directive-error">
@@ -1998,7 +2000,7 @@ meanings.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.if_nameindex"><code class="sig-name">if_nameindex()</code></dt>
+  <dt id="py:function:socket.if_nameindex" data-pagefind-title="socket.if_nameindex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">if_nameindex()</code></dt>
   <dd><p>Return a list of network interface information
 (index int, name string) tuples.
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the system call fails.</p>
@@ -2033,7 +2035,7 @@ in this example case.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.if_nametoindex"><code class="sig-name">if_nametoindex(if_name)</code></dt>
+  <dt id="py:function:socket.if_nametoindex" data-pagefind-title="socket.if_nametoindex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">if_nametoindex(if_name)</code></dt>
   <dd><p>Return a network interface index number corresponding to an
 interface name.
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if no interface with the given name exists.</p>
@@ -2055,7 +2057,7 @@ interface name.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.if_indextoname"><code class="sig-name">if_indextoname(if_index)</code></dt>
+  <dt id="py:function:socket.if_indextoname" data-pagefind-title="socket.if_indextoname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">if_indextoname(if_index)</code></dt>
   <dd><p>Return a network interface name corresponding to an
 interface index number.
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if no interface with the given index exists.</p>
@@ -2077,7 +2079,7 @@ interface index number.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.send_fds"><code class="sig-name">send_fds(sock, buffers, fds[, flags[, address]])</code></dt>
+  <dt id="py:function:socket.send_fds" data-pagefind-title="socket.send_fds" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">send_fds(sock, buffers, fds[, flags[, address]])</code></dt>
   <dd><p>Send the list of file descriptors <em>fds</em> over an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket <em>sock</em>.
 The <em>fds</em> parameter is a sequence of file descriptors.
 Consult <a class="reference internal" href="socket.html#py:method:socket.socket.sendmsg"><code class="xref py method docutils literal">sendmsg()</code></a> for the documentation of these parameters.</p>
@@ -2094,7 +2096,7 @@ Consult <a class="reference internal" href="socket.html#py:method:socket.socket.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.recv_fds"><code class="sig-name">recv_fds(sock, bufsize, maxfds[, flags])</code></dt>
+  <dt id="py:function:socket.recv_fds" data-pagefind-title="socket.recv_fds" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">recv_fds(sock, bufsize, maxfds[, flags])</code></dt>
   <dd><p>Receive up to <em>maxfds</em> file descriptors from an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket <em>sock</em>.
 Return <code>(msg, list(fds), flags, addr)</code>.
 Consult <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg()</code></a> for the documentation of these parameters.</p>
@@ -2124,7 +2126,7 @@ to sockets.</p>
 context manager is equivalent to calling <a class="reference internal" href="socket.html#py:method:socket.socket.close"><code class="xref py method docutils literal">close()</code></a>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:socket.socket.accept"><code class="sig-name">socket.accept()</code></dt>
+  <dt id="py:method:socket.socket.accept" data-pagefind-title="socket.socket.accept" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.accept()</code></dt>
   <dd><p>Accept a connection. The socket must be bound to an address and listening for
 connections. The return value is a pair <code>(conn, address)</code> where <em>conn</em> is a
 <em>new</em> socket object usable to send and receive data on the connection, and
@@ -2143,7 +2145,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.bind"><code class="sig-name">socket.bind(address)</code></dt>
+  <dt id="py:method:socket.socket.bind" data-pagefind-title="socket.socket.bind" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.bind(address)</code></dt>
   <dd><p>Bind the socket to <em>address</em>.  The socket must not already be bound. (The format
 of <em>address</em> depends on the address family — see above.)</p>
 <div class="directive-error">
@@ -2157,7 +2159,7 @@ of <em>address</em> depends on the address family — see above.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.close"><code class="sig-name">socket.close()</code></dt>
+  <dt id="py:method:socket.socket.close" data-pagefind-title="socket.socket.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.close()</code></dt>
   <dd><p>Mark the socket closed.  The underlying system resource (e.g. a file
 descriptor) is also closed when all file objects from <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">makefile()</code></a>
 are closed.  Once that happens, all future operations on the socket
@@ -2181,7 +2183,7 @@ before <a class="reference internal" href="socket.html#py:method:socket.socket.c
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.connect"><code class="sig-name">socket.connect(address)</code></dt>
+  <dt id="py:method:socket.socket.connect" data-pagefind-title="socket.socket.connect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.connect(address)</code></dt>
   <dd><p>Connect to a remote socket at <em>address</em>. (The format of <em>address</em> depends on the
 address family — see above.)</p>
 <p>If the connection is interrupted by a signal, the method waits until the
@@ -2208,7 +2210,7 @@ blocking or has a timeout (see the <span class="target" id="index-7"></span><a c
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.connect_ex"><code class="sig-name">socket.connect_ex(address)</code></dt>
+  <dt id="py:method:socket.socket.connect_ex" data-pagefind-title="socket.socket.connect_ex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.connect_ex(address)</code></dt>
   <dd><p>Like <code>connect(address)</code>, but return an error indicator instead of raising an
 exception for errors returned by the C-level <a href="#" class="broken-link"><code class="xref c function docutils literal">connect()</code></a> call (other
 problems, such as “host not found,” can still raise exceptions).  The error
@@ -2226,7 +2228,7 @@ connects.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.detach"><code class="sig-name">socket.detach()</code></dt>
+  <dt id="py:method:socket.socket.detach" data-pagefind-title="socket.socket.detach" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.detach()</code></dt>
   <dd><p>Put the socket object into closed state without actually closing the
 underlying file descriptor.  The file descriptor is returned, and can
 be reused for other purposes.</p>
@@ -2236,7 +2238,7 @@ be reused for other purposes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.dup"><code class="sig-name">socket.dup()</code></dt>
+  <dt id="py:method:socket.socket.dup" data-pagefind-title="socket.socket.dup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.dup()</code></dt>
   <dd><p>Duplicate the socket.</p>
 <p>The newly created socket is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
 <div class="versionchanged">
@@ -2250,7 +2252,7 @@ be reused for other purposes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.fileno"><code class="sig-name">socket.fileno()</code></dt>
+  <dt id="py:method:socket.socket.fileno" data-pagefind-title="socket.socket.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.fileno()</code></dt>
   <dd><p>Return the socket’s file descriptor (a small integer), or -1 on failure. This
 is useful with <a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select.select()</code></a>.</p>
 <p>Under Windows the small integer returned by this method cannot be used where a
@@ -2259,7 +2261,7 @@ this limitation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.get_inheritable"><code class="sig-name">socket.get_inheritable()</code></dt>
+  <dt id="py:method:socket.socket.get_inheritable" data-pagefind-title="socket.socket.get_inheritable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.get_inheritable()</code></dt>
   <dd><p>Get the <a href="os.html#fd-inheritance">inheritable flag</a> of the socket’s file
 descriptor or socket’s handle: <code>True</code> if the socket can be inherited in
 child processes, <code>False</code> if it cannot.</p>
@@ -2269,7 +2271,7 @@ child processes, <code>False</code> if it cannot.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.getpeername"><code class="sig-name">socket.getpeername()</code></dt>
+  <dt id="py:method:socket.socket.getpeername" data-pagefind-title="socket.socket.getpeername" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.getpeername()</code></dt>
   <dd><p>Return the remote address to which the socket is connected.  This is useful to
 find out the port number of a remote IPv4/v6 socket, for instance. (The format
 of the address returned depends on the address family — see above.)  On some
@@ -2277,14 +2279,14 @@ systems this function is not supported.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.getsockname"><code class="sig-name">socket.getsockname()</code></dt>
+  <dt id="py:method:socket.socket.getsockname" data-pagefind-title="socket.socket.getsockname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.getsockname()</code></dt>
   <dd><p>Return the socket’s own address.  This is useful to find out the port number of
 an IPv4/v6 socket, for instance. (The format of the address returned depends on
 the address family — see above.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.getsockopt"><code class="sig-name">socket.getsockopt(level, optname[, buflen])</code></dt>
+  <dt id="py:method:socket.socket.getsockopt" data-pagefind-title="socket.socket.getsockopt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.getsockopt(level, optname[, buflen])</code></dt>
   <dd><p>Return the value of the given socket option (see the Unix man page
 :manpage:`getsockopt(2)`).  The needed symbolic constants (<a href="socket.html#socket-unix-constants">SO_* etc.</a>)
 are defined in this module.  If <em>buflen</em> is absent, an integer option is assumed
@@ -2300,7 +2302,7 @@ to decode C structures encoded as byte strings).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.getblocking"><code class="sig-name">socket.getblocking()</code></dt>
+  <dt id="py:method:socket.socket.getblocking" data-pagefind-title="socket.socket.getblocking" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.getblocking()</code></dt>
   <dd><p>Return <code>True</code> if socket is in blocking mode, <code>False</code> if in
 non-blocking.</p>
 <p>This is equivalent to checking <code>socket.gettimeout() != 0</code>.</p>
@@ -2310,14 +2312,14 @@ non-blocking.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.gettimeout"><code class="sig-name">socket.gettimeout()</code></dt>
+  <dt id="py:method:socket.socket.gettimeout" data-pagefind-title="socket.socket.gettimeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.gettimeout()</code></dt>
   <dd><p>Return the timeout in seconds (float) associated with socket operations,
 or <code>None</code> if no timeout is set.  This reflects the last call to
 <a class="reference internal" href="socket.html#py:method:socket.socket.setblocking"><code class="xref py method docutils literal">setblocking()</code></a> or <a class="reference internal" href="socket.html#py:method:socket.socket.settimeout"><code class="xref py method docutils literal">settimeout()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.ioctl"><code class="sig-name">socket.ioctl(control, option)</code></dt>
+  <dt id="py:method:socket.socket.ioctl" data-pagefind-title="socket.socket.ioctl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.ioctl(control, option)</code></dt>
   <dd><p>The <a class="reference internal" href="socket.html#py:method:socket.socket.ioctl"><code class="xref py method docutils literal">ioctl()</code></a> method is a limited interface to the WSAIoctl system
 interface.  Please refer to the <a href="https://msdn.microsoft.com/en-us/library/ms741621%28VS.85%29.aspx">Win32 documentation</a> for more
 information.</p>
@@ -2336,7 +2338,7 @@ functions may be used; they accept a socket object as their first argument.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.listen"><code class="sig-name">socket.listen([backlog])</code></dt>
+  <dt id="py:method:socket.socket.listen" data-pagefind-title="socket.socket.listen" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.listen([backlog])</code></dt>
   <dd><p>Enable a server to accept connections.  If <em>backlog</em> is specified, it must
 be at least 0 (if it is lower, it is set to 0); it specifies the number of
 unaccepted connections that the system will allow before refusing new
@@ -2352,7 +2354,7 @@ connections. If not specified, a default reasonable value is chosen.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.makefile"><code class="sig-name">socket.makefile(mode='r', buffering=None, *, encoding=None, errors=None, newline=None)</code></dt>
+  <dt id="py:method:socket.socket.makefile" data-pagefind-title="socket.socket.makefile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.makefile(mode='r', buffering=None, *, encoding=None, errors=None, newline=None)</code></dt>
   <dd><span id="index-1"></span>
 <p>Return a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> associated with the socket.  The exact returned
 type depends on the arguments given to <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">makefile()</code></a>.  These arguments are
@@ -2374,7 +2376,7 @@ stream arguments of <a href="#" class="broken-link"><code class="xref py method 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.recv"><code class="sig-name">socket.recv(bufsize[, flags])</code></dt>
+  <dt id="py:method:socket.socket.recv" data-pagefind-title="socket.socket.recv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.recv(bufsize[, flags])</code></dt>
   <dd><p>Receive data from the socket.  The return value is a bytes object representing the
 data received.  The maximum amount of data to be received at once is specified
 by <em>bufsize</em>. A returned empty bytes object indicates that the client has disconnected.
@@ -2389,7 +2391,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.recvfrom"><code class="sig-name">socket.recvfrom(bufsize[, flags])</code></dt>
+  <dt id="py:method:socket.socket.recvfrom" data-pagefind-title="socket.socket.recvfrom" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.recvfrom(bufsize[, flags])</code></dt>
   <dd><p>Receive data from the socket.  The return value is a pair <code>(bytes, address)</code>
 where <em>bytes</em> is a bytes object representing the data received and <em>address</em> is the
 address of the socket sending the data.  See the Unix manual page
@@ -2410,7 +2412,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.recvmsg"><code class="sig-name">socket.recvmsg(bufsize[, ancbufsize[, flags]])</code></dt>
+  <dt id="py:method:socket.socket.recvmsg" data-pagefind-title="socket.socket.recvmsg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.recvmsg(bufsize[, ancbufsize[, flags]])</code></dt>
   <dd><p>Receive normal data (up to <em>bufsize</em> bytes) and ancillary data from
 the socket.  The <em>ancbufsize</em> argument sets the size in bytes of
 the internal buffer used to receive the ancillary data; it defaults
@@ -2483,7 +2485,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.recvmsg_into"><code class="sig-name">socket.recvmsg_into(buffers[, ancbufsize[, flags]])</code></dt>
+  <dt id="py:method:socket.socket.recvmsg_into" data-pagefind-title="socket.socket.recvmsg_into" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.recvmsg_into(buffers[, ancbufsize[, flags]])</code></dt>
   <dd><p>Receive normal data and ancillary data from the socket, behaving as
 <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg()</code></a> would, but scatter the non-ancillary data into a
 series of buffers instead of returning a new bytes object.  The
@@ -2523,7 +2525,7 @@ non-ancillary data written into the buffers, and <em>ancdata</em>,
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.recvfrom_into"><code class="sig-name">socket.recvfrom_into(buffer[, nbytes[, flags]])</code></dt>
+  <dt id="py:method:socket.socket.recvfrom_into" data-pagefind-title="socket.socket.recvfrom_into" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.recvfrom_into(buffer[, nbytes[, flags]])</code></dt>
   <dd><p>Receive data from the socket, writing it into <em>buffer</em> instead of creating a
 new bytestring.  The return value is a pair <code>(nbytes, address)</code> where <em>nbytes</em> is
 the number of bytes received and <em>address</em> is the address of the socket sending
@@ -2533,7 +2535,7 @@ depends on the address family — see above.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.recv_into"><code class="sig-name">socket.recv_into(buffer[, nbytes[, flags]])</code></dt>
+  <dt id="py:method:socket.socket.recv_into" data-pagefind-title="socket.socket.recv_into" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.recv_into(buffer[, nbytes[, flags]])</code></dt>
   <dd><p>Receive up to <em>nbytes</em> bytes from the socket, storing the data into a buffer
 rather than creating a new bytestring.  If <em>nbytes</em> is not specified (or 0),
 receive up to the size available in the given buffer.  Returns the number of
@@ -2542,7 +2544,7 @@ of the optional argument <em>flags</em>; it defaults to zero.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.send"><code class="sig-name">socket.send(bytes[, flags])</code></dt>
+  <dt id="py:method:socket.socket.send" data-pagefind-title="socket.socket.send" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.send(bytes[, flags])</code></dt>
   <dd><p>Send data to the socket.  The socket must be connected to a remote socket.  The
 optional <em>flags</em> argument has the same meaning as for <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv()</code></a> above.
 Returns the number of bytes sent. Applications are responsible for checking that
@@ -2558,7 +2560,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.sendall"><code class="sig-name">socket.sendall(bytes[, flags])</code></dt>
+  <dt id="py:method:socket.socket.sendall" data-pagefind-title="socket.socket.sendall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.sendall(bytes[, flags])</code></dt>
   <dd><p>Send data to the socket.  The socket must be connected to a remote socket.  The
 optional <em>flags</em> argument has the same meaning as for <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv()</code></a> above.
 Unlike <a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send()</code></a>, this method continues to send data from <em>bytes</em> until
@@ -2579,7 +2581,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.sendto"><code class="sig-name">socket.sendto(bytes, address)</code></dt>
+  <dt id="py:method:socket.socket.sendto" data-pagefind-title="socket.socket.sendto" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.sendto(bytes, address)</code></dt>
   <dt><code class="sig-name">socket.sendto(bytes, flags, address)</code></dt>
   <dd><p>Send data to the socket.  The socket should not be connected to a remote socket,
 since the destination socket is specified by <em>address</em>.  The optional <em>flags</em>
@@ -2599,7 +2601,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.sendmsg"><code class="sig-name">socket.sendmsg(buffers[, ancdata[, flags[, address]]])</code></dt>
+  <dt id="py:method:socket.socket.sendmsg" data-pagefind-title="socket.socket.sendmsg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.sendmsg(buffers[, ancdata[, flags[, address]]])</code></dt>
   <dd><p>Send normal and ancillary data to the socket, gathering the
 non-ancillary data from a series of buffers and concatenating it
 into a single message.  The <em>buffers</em> argument specifies the
@@ -2649,7 +2651,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.sendmsg_afalg"><code class="sig-name">socket.sendmsg_afalg([msg], *, op[, iv[, assoclen[, flags]]])</code></dt>
+  <dt id="py:method:socket.socket.sendmsg_afalg" data-pagefind-title="socket.socket.sendmsg_afalg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.sendmsg_afalg([msg], *, op[, iv[, assoclen[, flags]]])</code></dt>
   <dd><p>Specialized version of <a class="reference internal" href="socket.html#py:method:socket.socket.sendmsg"><code class="xref py method docutils literal">sendmsg()</code></a> for <a class="reference internal" href="socket.html#py:data:socket.AF_ALG"><code class="xref py data docutils literal">AF_ALG</code></a> socket.
 Set mode, IV, AEAD associated data length and flags for <a class="reference internal" href="socket.html#py:data:socket.AF_ALG"><code class="xref py data docutils literal">AF_ALG</code></a> socket.</p>
 <div class="directive-error">
@@ -2662,7 +2664,7 @@ Set mode, IV, AEAD associated data length and flags for <a class="reference inte
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.sendfile"><code class="sig-name">socket.sendfile(file, offset=0, count=None)</code></dt>
+  <dt id="py:method:socket.socket.sendfile" data-pagefind-title="socket.socket.sendfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.sendfile(file, offset=0, count=None)</code></dt>
   <dd><p>Send a file until EOF is reached by using high-performance
 <a href="#" class="broken-link"><code class="xref py module docutils literal">os.sendfile</code></a> and return the total number of bytes which were sent.
 <em>file</em> must be a regular file object opened in binary mode. If
@@ -2680,7 +2682,7 @@ Non-blocking sockets are not supported.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.set_inheritable"><code class="sig-name">socket.set_inheritable(inheritable)</code></dt>
+  <dt id="py:method:socket.socket.set_inheritable" data-pagefind-title="socket.socket.set_inheritable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.set_inheritable(inheritable)</code></dt>
   <dd><p>Set the <a href="os.html#fd-inheritance">inheritable flag</a> of the socket’s file
 descriptor or socket’s handle.</p>
 <div class="versionadded">
@@ -2689,7 +2691,7 @@ descriptor or socket’s handle.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.setblocking"><code class="sig-name">socket.setblocking(flag)</code></dt>
+  <dt id="py:method:socket.socket.setblocking" data-pagefind-title="socket.socket.setblocking" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.setblocking(flag)</code></dt>
   <dd><p>Set blocking or non-blocking mode of the socket: if <em>flag</em> is false, the
 socket is set to non-blocking, else to blocking mode.</p>
 <p>This method is a shorthand for certain <a class="reference internal" href="socket.html#py:method:socket.socket.settimeout"><code class="xref py method docutils literal">settimeout()</code></a> calls:</p>
@@ -2707,7 +2709,7 @@ socket is set to non-blocking, else to blocking mode.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.settimeout"><code class="sig-name">socket.settimeout(value)</code></dt>
+  <dt id="py:method:socket.socket.settimeout" data-pagefind-title="socket.socket.settimeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.settimeout(value)</code></dt>
   <dd><p>Set a timeout on blocking socket operations.  The <em>value</em> argument can be a
 nonnegative floating-point number expressing seconds, or <code>None</code>.
 If a non-zero value is given, subsequent socket operations will raise a
@@ -2723,7 +2725,7 @@ non-blocking mode. If <code>None</code> is given, the socket is put in blocking 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.setsockopt"><code class="sig-name">socket.setsockopt(level, optname, value: int | Buffer)</code></dt>
+  <dt id="py:method:socket.socket.setsockopt" data-pagefind-title="socket.socket.setsockopt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.setsockopt(level, optname, value: int | Buffer)</code></dt>
   <dt><code class="sig-name">socket.setsockopt(level, optname, None, optlen: int)</code></dt>
   <dd><span id="index-2"></span>
 <p>Set the value of the given socket option (see the Unix manual page
@@ -2750,7 +2752,7 @@ function with <code>optval=NULL</code> and <code>optlen=optlen</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.shutdown"><code class="sig-name">socket.shutdown(how)</code></dt>
+  <dt id="py:method:socket.socket.shutdown" data-pagefind-title="socket.socket.shutdown" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.shutdown(how)</code></dt>
   <dd><p>Shut down one or both halves of the connection.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.SHUT_RD"><code class="xref py data docutils literal">SHUT_RD</code></a>,
 further receives are disallowed.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.SHUT_WR"><code class="xref py data docutils literal">SHUT_WR</code></a>, further sends
 are disallowed.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.SHUT_RDWR"><code class="xref py data docutils literal">SHUT_RDWR</code></a>, further sends and receives are
@@ -2762,7 +2764,7 @@ disallowed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socket.socket.share"><code class="sig-name">socket.share(process_id)</code></dt>
+  <dt id="py:method:socket.socket.share" data-pagefind-title="socket.socket.share" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.share(process_id)</code></dt>
   <dd><p>Duplicate a socket and prepare it for sharing with a target process.  The
 target process must be provided with <em>process_id</em>.  The resulting bytes object
 can then be passed to the target process using some form of interprocess
@@ -2783,17 +2785,17 @@ the operating system has already duplicated it for the target process.</p>
 <p>Socket objects also have these (read-only) attributes that correspond to the
 values given to the <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket</code></a> constructor.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:socket.socket.family"><code class="sig-name">socket.family</code></dt>
+  <dt id="py:attribute:socket.socket.family" data-pagefind-title="socket.socket.family" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.family</code></dt>
   <dd><p>The socket family.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socket.socket.type"><code class="sig-name">socket.type</code></dt>
+  <dt id="py:attribute:socket.socket.type" data-pagefind-title="socket.socket.type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.type</code></dt>
   <dd><p>The socket type.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socket.socket.proto"><code class="sig-name">socket.proto</code></dt>
+  <dt id="py:attribute:socket.socket.proto" data-pagefind-title="socket.socket.proto" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">socket.proto</code></dt>
   <dd><p>The socket protocol.</p>
 </dd>
 </dl>

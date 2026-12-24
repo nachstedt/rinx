@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sequence Protocol — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -239,7 +241,7 @@
       <a id="sequence"></a>
 <h1 id="sequence-protocol">Sequence Protocol</h1>
 <dl class="c function">
-  <dt id="c:function:PySequence_Check"><code class="sig-name">int PySequence_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PySequence_Check" data-pagefind-title="PySequence_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySequence_Check(PyObject *o)</code></dt>
   <dd><p>Return <code>1</code> if the object provides the sequence protocol, and <code>0</code> otherwise.
 Note that it returns <code>1</code> for Python classes with a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a>
 method, unless they are <a class="reference internal" href="../library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> subclasses, since in general it
@@ -248,53 +250,53 @@ function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Size"><code class="sig-name">Py_ssize_t PySequence_Size(PyObject *o)</code></dt>
-  <dt id="c:function:PySequence_Length"><code class="sig-name">Py_ssize_t PySequence_Length(PyObject *o)</code></dt>
+  <dt id="c:function:PySequence_Size" data-pagefind-title="PySequence_Size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PySequence_Size(PyObject *o)</code></dt>
+  <dt id="c:function:PySequence_Length" data-pagefind-title="PySequence_Length" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PySequence_Length(PyObject *o)</code></dt>
   <dd><span id="index-0"></span>
 <p>Returns the number of objects in sequence <em>o</em> on success, and <code>-1</code> on
 failure.  This is equivalent to the Python expression <code>len(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Concat"><code class="sig-name">PyObject* PySequence_Concat(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PySequence_Concat" data-pagefind-title="PySequence_Concat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_Concat(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Return the concatenation of <em>o1</em> and <em>o2</em> on success, and <code>NULL</code> on failure.
 This is the equivalent of the Python expression <code>o1 + o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Repeat"><code class="sig-name">PyObject* PySequence_Repeat(PyObject *o, Py_ssize_t count)</code></dt>
+  <dt id="c:function:PySequence_Repeat" data-pagefind-title="PySequence_Repeat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_Repeat(PyObject *o, Py_ssize_t count)</code></dt>
   <dd><p>Return the result of repeating sequence object <em>o</em> <em>count</em> times, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o * count</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_InPlaceConcat"><code class="sig-name">PyObject* PySequence_InPlaceConcat(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PySequence_InPlaceConcat" data-pagefind-title="PySequence_InPlaceConcat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_InPlaceConcat(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Return the concatenation of <em>o1</em> and <em>o2</em> on success, and <code>NULL</code> on failure.
 The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent
 of the Python expression <code>o1 += o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_InPlaceRepeat"><code class="sig-name">PyObject* PySequence_InPlaceRepeat(PyObject *o, Py_ssize_t count)</code></dt>
+  <dt id="c:function:PySequence_InPlaceRepeat" data-pagefind-title="PySequence_InPlaceRepeat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_InPlaceRepeat(PyObject *o, Py_ssize_t count)</code></dt>
   <dd><p>Return the result of repeating sequence object <em>o</em> <em>count</em> times, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o</em> supports it.  This is the
 equivalent of the Python expression <code>o *= count</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_GetItem"><code class="sig-name">PyObject* PySequence_GetItem(PyObject *o, Py_ssize_t i)</code></dt>
+  <dt id="c:function:PySequence_GetItem" data-pagefind-title="PySequence_GetItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_GetItem(PyObject *o, Py_ssize_t i)</code></dt>
   <dd><p>Return the <em>i</em>th element of <em>o</em>, or <code>NULL</code> on failure. This is the equivalent of
 the Python expression <code>o[i]</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_GetSlice"><code class="sig-name">PyObject* PySequence_GetSlice(PyObject *o, Py_ssize_t i1, Py_ssize_t i2)</code></dt>
+  <dt id="c:function:PySequence_GetSlice" data-pagefind-title="PySequence_GetSlice" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_GetSlice(PyObject *o, Py_ssize_t i1, Py_ssize_t i2)</code></dt>
   <dd><p>Return the slice of sequence object <em>o</em> between <em>i1</em> and <em>i2</em>, or <code>NULL</code> on
 failure. This is the equivalent of the Python expression <code>o[i1:i2]</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_SetItem"><code class="sig-name">int PySequence_SetItem(PyObject *o, Py_ssize_t i, PyObject *v)</code></dt>
+  <dt id="c:function:PySequence_SetItem" data-pagefind-title="PySequence_SetItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySequence_SetItem(PyObject *o, Py_ssize_t i, PyObject *v)</code></dt>
   <dd><p>Assign object <em>v</em> to the <em>i</em>th element of <em>o</em>.  Raise an exception
 and return <code>-1</code> on failure; return <code>0</code> on success.  This
 is the equivalent of the Python statement <code>o[i] = v</code>.  This function <em>does
@@ -304,39 +306,39 @@ deprecated in favour of using <a class="reference internal" href="sequence.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_DelItem"><code class="sig-name">int PySequence_DelItem(PyObject *o, Py_ssize_t i)</code></dt>
+  <dt id="c:function:PySequence_DelItem" data-pagefind-title="PySequence_DelItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySequence_DelItem(PyObject *o, Py_ssize_t i)</code></dt>
   <dd><p>Delete the <em>i</em>th element of object <em>o</em>.  Returns <code>-1</code> on failure.  This is the
 equivalent of the Python statement <code>del o[i]</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_SetSlice"><code class="sig-name">int PySequence_SetSlice(PyObject *o, Py_ssize_t i1, Py_ssize_t i2, PyObject *v)</code></dt>
+  <dt id="c:function:PySequence_SetSlice" data-pagefind-title="PySequence_SetSlice" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySequence_SetSlice(PyObject *o, Py_ssize_t i1, Py_ssize_t i2, PyObject *v)</code></dt>
   <dd><p>Assign the sequence object <em>v</em> to the slice in sequence object <em>o</em> from <em>i1</em> to
 <em>i2</em>.  This is the equivalent of the Python statement <code>o[i1:i2] = v</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_DelSlice"><code class="sig-name">int PySequence_DelSlice(PyObject *o, Py_ssize_t i1, Py_ssize_t i2)</code></dt>
+  <dt id="c:function:PySequence_DelSlice" data-pagefind-title="PySequence_DelSlice" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySequence_DelSlice(PyObject *o, Py_ssize_t i1, Py_ssize_t i2)</code></dt>
   <dd><p>Delete the slice in sequence object <em>o</em> from <em>i1</em> to <em>i2</em>.  Returns <code>-1</code> on
 failure.  This is the equivalent of the Python statement <code>del o[i1:i2]</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Count"><code class="sig-name">Py_ssize_t PySequence_Count(PyObject *o, PyObject *value)</code></dt>
+  <dt id="c:function:PySequence_Count" data-pagefind-title="PySequence_Count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PySequence_Count(PyObject *o, PyObject *value)</code></dt>
   <dd><p>Return the number of occurrences of <em>value</em> in <em>o</em>, that is, return the number
 of keys for which <code>o[key] == value</code>.  On failure, return <code>-1</code>.  This is
 equivalent to the Python expression <code>o.count(value)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Contains"><code class="sig-name">int PySequence_Contains(PyObject *o, PyObject *value)</code></dt>
+  <dt id="c:function:PySequence_Contains" data-pagefind-title="PySequence_Contains" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySequence_Contains(PyObject *o, PyObject *value)</code></dt>
   <dd><p>Determine if <em>o</em> contains <em>value</em>.  If an item in <em>o</em> is equal to <em>value</em>,
 return <code>1</code>, otherwise return <code>0</code>. On error, return <code>-1</code>.  This is
 equivalent to the Python expression <code>value in o</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_In"><code class="sig-name">int PySequence_In(PyObject *o, PyObject *value)</code></dt>
+  <dt id="c:function:PySequence_In" data-pagefind-title="PySequence_In" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySequence_In(PyObject *o, PyObject *value)</code></dt>
   <dd><p>Alias for <a class="reference internal" href="sequence.html#c:function:PySequence_Contains"><code class="xref c function docutils literal">PySequence_Contains()</code></a>.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
@@ -346,20 +348,20 @@ write new code.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Index"><code class="sig-name">Py_ssize_t PySequence_Index(PyObject *o, PyObject *value)</code></dt>
+  <dt id="c:function:PySequence_Index" data-pagefind-title="PySequence_Index" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PySequence_Index(PyObject *o, PyObject *value)</code></dt>
   <dd><p>Return the first index <em>i</em> for which <code>o[i] == value</code>.  On error, return
 <code>-1</code>.    This is equivalent to the Python expression <code>o.index(value)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_List"><code class="sig-name">PyObject* PySequence_List(PyObject *o)</code></dt>
+  <dt id="c:function:PySequence_List" data-pagefind-title="PySequence_List" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_List(PyObject *o)</code></dt>
   <dd><p>Return a list object with the same contents as the sequence or iterable <em>o</em>,
 or <code>NULL</code> on failure.  The returned list is guaranteed to be new.  This is
 equivalent to the Python expression <code>list(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Tuple"><code class="sig-name">PyObject* PySequence_Tuple(PyObject *o)</code></dt>
+  <dt id="c:function:PySequence_Tuple" data-pagefind-title="PySequence_Tuple" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_Tuple(PyObject *o)</code></dt>
   <dd><span id="index-1"></span>
 <p>Return a tuple object with the same contents as the sequence or iterable <em>o</em>,
 or <code>NULL</code> on failure.  If <em>o</em> is a tuple, a new reference will be returned,
@@ -368,7 +370,7 @@ equivalent to the Python expression <code>tuple(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Fast"><code class="sig-name">PyObject* PySequence_Fast(PyObject *o, const char *m)</code></dt>
+  <dt id="c:function:PySequence_Fast" data-pagefind-title="PySequence_Fast" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_Fast(PyObject *o, const char *m)</code></dt>
   <dd><p>Return the sequence or iterable <em>o</em> as an object usable by the other
 <code>PySequence_Fast*</code> family of functions. If the object is not a sequence or
 iterable, raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> with <em>m</em> as the message text. Returns
@@ -381,7 +383,7 @@ will be returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Fast_GET_SIZE"><code class="sig-name">Py_ssize_t PySequence_Fast_GET_SIZE(PyObject *o)</code></dt>
+  <dt id="c:function:PySequence_Fast_GET_SIZE" data-pagefind-title="PySequence_Fast_GET_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PySequence_Fast_GET_SIZE(PyObject *o)</code></dt>
   <dd><p>Returns the length of <em>o</em>, assuming that <em>o</em> was returned by
 <a class="reference internal" href="sequence.html#c:function:PySequence_Fast"><code class="xref c function docutils literal">PySequence_Fast()</code></a> and that <em>o</em> is not <code>NULL</code>.  The size can also be
 retrieved by calling <a class="reference internal" href="sequence.html#c:function:PySequence_Size"><code class="xref c function docutils literal">PySequence_Size()</code></a> on <em>o</em>, but
@@ -390,13 +392,13 @@ list or tuple.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Fast_GET_ITEM"><code class="sig-name">PyObject* PySequence_Fast_GET_ITEM(PyObject *o, Py_ssize_t i)</code></dt>
+  <dt id="c:function:PySequence_Fast_GET_ITEM" data-pagefind-title="PySequence_Fast_GET_ITEM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_Fast_GET_ITEM(PyObject *o, Py_ssize_t i)</code></dt>
   <dd><p>Return the <em>i</em>th element of <em>o</em>, assuming that <em>o</em> was returned by
 <a class="reference internal" href="sequence.html#c:function:PySequence_Fast"><code class="xref c function docutils literal">PySequence_Fast()</code></a>, <em>o</em> is not <code>NULL</code>, and that <em>i</em> is within bounds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_Fast_ITEMS"><code class="sig-name">PyObject** PySequence_Fast_ITEMS(PyObject *o)</code></dt>
+  <dt id="c:function:PySequence_Fast_ITEMS" data-pagefind-title="PySequence_Fast_ITEMS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject** PySequence_Fast_ITEMS(PyObject *o)</code></dt>
   <dd><p>Return the underlying array of PyObject pointers.  Assumes that <em>o</em> was returned
 by <a class="reference internal" href="sequence.html#c:function:PySequence_Fast"><code class="xref c function docutils literal">PySequence_Fast()</code></a> and <em>o</em> is not <code>NULL</code>.</p>
 <p>Note, if a list gets resized, the reallocation may relocate the items array.
@@ -405,7 +407,7 @@ cannot change.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySequence_ITEM"><code class="sig-name">PyObject* PySequence_ITEM(PyObject *o, Py_ssize_t i)</code></dt>
+  <dt id="c:function:PySequence_ITEM" data-pagefind-title="PySequence_ITEM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySequence_ITEM(PyObject *o, Py_ssize_t i)</code></dt>
   <dd><p>Return the <em>i</em>th element of <em>o</em> or <code>NULL</code> on failure. Faster form of
 <a class="reference internal" href="sequence.html#c:function:PySequence_GetItem"><code class="xref c function docutils literal">PySequence_GetItem()</code></a> but without checking that
 <a class="reference internal" href="sequence.html#c:function:PySequence_Check"><code class="xref c function docutils literal">PySequence_Check()</code></a> on <em>o</em> is true and without adjustment for negative

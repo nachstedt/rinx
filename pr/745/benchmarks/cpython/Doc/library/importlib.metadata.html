@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>importlib.metadata – Accessing package metadata — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -396,7 +398,7 @@
       <a id="using"></a>
 <h1 id="importlib-metadata-accessing-package-metadata"><code class="xref py module docutils literal">importlib.metadata</code> – Accessing package metadata</h1>
 <dl class="py module">
-  <dt id="py:module:importlib.metadata"><code class="sig-name">importlib.metadata</code></dt>
+  <dt id="py:module:importlib.metadata" data-pagefind-title="importlib.metadata" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">importlib.metadata</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -483,7 +485,7 @@ collection of <a href="importlib.metadata.html#entry-points">EntryPoint</a> obje
 <a href="importlib.metadata.html#files">constituent files</a>, and get a list of the distribution’s
 <a href="importlib.metadata.html#requirements">Distribution requirements</a>.</p>
 <dl class="py exception">
-  <dt id="py:exception:importlib.metadata.PackageNotFoundError"><em class="property">exception</em> <code class="sig-name">PackageNotFoundError</code></dt>
+  <dt id="py:exception:importlib.metadata.PackageNotFoundError" data-pagefind-title="importlib.metadata.PackageNotFoundError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">PackageNotFoundError</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:ModuleNotFoundError"><code class="xref py class docutils literal">ModuleNotFoundError</code></a> raised by several functions in this
 module when queried for a distribution package which is not installed in the
 current Python environment.</p>
@@ -493,7 +495,7 @@ current Python environment.</p>
 <p>This package provides the following functionality via its public API.</p>
 <h3 id="entry-points">Entry points</h3>
 <dl class="py function">
-  <dt id="py:function:importlib.metadata.entry_points"><code class="sig-name">entry_points(**select_params)</code></dt>
+  <dt id="py:function:importlib.metadata.entry_points" data-pagefind-title="importlib.metadata.entry_points" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">entry_points(**select_params)</code></dt>
   <dd><p>Returns a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.EntryPoints"><code class="xref py class docutils literal">EntryPoints</code></a> instance describing entry points for the
 current environment. Any given keyword parameters are passed to the
 <code class="xref py method docutils literal">select()</code> method for comparison to the attributes of
@@ -504,7 +506,7 @@ instances do not currently compare equal, even if they have the same attributes)
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.EntryPoints"><em class="property">class</em> <code class="sig-name">EntryPoints</code></dt>
+  <dt id="py:class:importlib.metadata.EntryPoints" data-pagefind-title="importlib.metadata.EntryPoints" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EntryPoints</code></dt>
   <dd><p>Details of a collection of installed entry points.</p>
 <p>Also provides a <code>.groups</code> attribute that reports all identified entry
 point groups, and a <code>.names</code> attribute that reports all identified entry
@@ -512,7 +514,7 @@ point names.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.EntryPoint"><em class="property">class</em> <code class="sig-name">EntryPoint</code></dt>
+  <dt id="py:class:importlib.metadata.EntryPoint" data-pagefind-title="importlib.metadata.EntryPoint" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EntryPoint</code></dt>
   <dd><p>Details of an installed entry point.</p>
 <p>Each <code class="xref py class docutils literal">EntryPoint</code> instance has <code>.name</code>, <code>.group</code>, and <code>.value</code>
 attributes and a <code>.load()</code> method to resolve the value. There are also
@@ -583,7 +585,7 @@ for compatibility options.</p>
 <a id="metadata"></a>
 <h3 id="distribution-metadata">Distribution metadata</h3>
 <dl class="py function">
-  <dt id="py:function:importlib.metadata.metadata"><code class="sig-name">metadata(distribution_name)</code></dt>
+  <dt id="py:function:importlib.metadata.metadata" data-pagefind-title="importlib.metadata.metadata" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">metadata(distribution_name)</code></dt>
   <dd><p>Return the distribution metadata corresponding to the named
 distribution package as a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.PackageMetadata"><code class="xref py class docutils literal">PackageMetadata</code></a> instance.</p>
 <p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
@@ -591,7 +593,7 @@ package is not installed in the current Python environment.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.PackageMetadata"><em class="property">class</em> <code class="sig-name">PackageMetadata</code></dt>
+  <dt id="py:class:importlib.metadata.PackageMetadata" data-pagefind-title="importlib.metadata.PackageMetadata" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">PackageMetadata</code></dt>
   <dd><p>A concrete implementation of the
 <a href="https://importlib-metadata.readthedocs.io/en/latest/api.html#importlib_metadata.PackageMetadata">PackageMetadata protocol</a>.</p>
 <p>In addition to providing the defined protocol methods and attributes, subscripting
@@ -623,7 +625,7 @@ through the payload. Line continuation characters have been removed.</p>
 <a id="version"></a>
 <h3 id="distribution-versions">Distribution versions</h3>
 <dl class="py function">
-  <dt id="py:function:importlib.metadata.version"><code class="sig-name">version(distribution_name)</code></dt>
+  <dt id="py:function:importlib.metadata.version" data-pagefind-title="importlib.metadata.version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">version(distribution_name)</code></dt>
   <dd><p>Return the installed distribution package
 <a href="https://packaging.python.org/en/latest/specifications/core-metadata/#version">version</a>
 for the named distribution package.</p>
@@ -640,7 +642,7 @@ number, as a string:</p>
 <a id="files"></a>
 <h3 id="distribution-files">Distribution files</h3>
 <dl class="py function">
-  <dt id="py:function:importlib.metadata.files"><code class="sig-name">files(distribution_name)</code></dt>
+  <dt id="py:function:importlib.metadata.files" data-pagefind-title="importlib.metadata.files" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">files(distribution_name)</code></dt>
   <dd><p>Return the full set of files contained within the named
 distribution package.</p>
 <p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
@@ -651,7 +653,7 @@ are missing.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.PackagePath"><em class="property">class</em> <code class="sig-name">PackagePath</code></dt>
+  <dt id="py:class:importlib.metadata.PackagePath" data-pagefind-title="importlib.metadata.PackagePath" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">PackagePath</code></dt>
   <dd><p>A <a class="reference internal" href="pathlib.html#py:class:pathlib.PurePath"><code class="xref py class docutils literal">pathlib.PurePath</code></a> derived object with additional <code>dist</code>,
 <code>size</code>, and <code>hash</code> properties corresponding to the distribution
 package’s installation metadata for that file.</p>
@@ -695,7 +697,7 @@ distribution is not known to have the metadata present.</p>
 <a id="requirements"></a>
 <h3 id="distribution-requirements">Distribution requirements</h3>
 <dl class="py function">
-  <dt id="py:function:importlib.metadata.requires"><code class="sig-name">requires(distribution_name)</code></dt>
+  <dt id="py:function:importlib.metadata.requires" data-pagefind-title="importlib.metadata.requires" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">requires(distribution_name)</code></dt>
   <dd><p>Return the declared dependency specifiers for the named
 distribution package.</p>
 <p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
@@ -712,7 +714,7 @@ function:</p>
 <a id="import-distribution-package-mapping"></a>
 <h3 id="mapping-import-to-distribution-packages">Mapping import to distribution packages</h3>
 <dl class="py function">
-  <dt id="py:function:importlib.metadata.packages_distributions"><code class="sig-name">packages_distributions()</code></dt>
+  <dt id="py:function:importlib.metadata.packages_distributions" data-pagefind-title="importlib.metadata.packages_distributions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">packages_distributions()</code></dt>
   <dd><p>Return a mapping from the top level module and import package
 names found via <a class="reference internal" href="sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a> to the names of the distribution
 packages (if any) that provide the corresponding files.</p>
@@ -735,7 +737,7 @@ function is not reliable with such installs.</p>
 </div>
 <h2 id="distributions">Distributions</h2>
 <dl class="py function">
-  <dt id="py:function:importlib.metadata.distribution"><code class="sig-name">distribution(distribution_name)</code></dt>
+  <dt id="py:function:importlib.metadata.distribution" data-pagefind-title="importlib.metadata.distribution" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">distribution(distribution_name)</code></dt>
   <dd><p>Return a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.Distribution"><code class="xref py class docutils literal">Distribution</code></a> instance describing the named
 distribution package.</p>
 <p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
@@ -743,7 +745,7 @@ package is not installed in the current Python environment.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.Distribution"><em class="property">class</em> <code class="sig-name">Distribution</code></dt>
+  <dt id="py:class:importlib.metadata.Distribution" data-pagefind-title="importlib.metadata.Distribution" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Distribution</code></dt>
   <dd><p>Details of an installed distribution package.</p>
 <p>Note: different <code class="xref py class docutils literal">Distribution</code> instances do not currently compare
 equal, even if they relate to the same installed distribution and

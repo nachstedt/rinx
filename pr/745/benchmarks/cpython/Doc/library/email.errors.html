@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>email.errors: Exception and Defect classes — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -435,21 +437,21 @@
       
       <h1 id="email-errors-exception-and-defect-classes"><code class="xref py module docutils literal">email.errors</code>: Exception and Defect classes</h1>
 <dl class="py module">
-  <dt id="py:module:email.errors"><code class="sig-name">email.errors</code></dt>
+  <dt id="py:module:email.errors" data-pagefind-title="email.errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.errors</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/email/errors.py`</p>
 <hr />
 <p>The following exception classes are defined in the <a class="reference internal" href="email.errors.html#py:module:email.errors" title="email.errors: The exception classes used by the email package."><code class="xref py module docutils literal">email.errors</code></a> module:</p>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.MessageError"><em class="property">exception</em> <code class="sig-name">MessageError()</code></dt>
+  <dt id="py:exception:email.errors.MessageError" data-pagefind-title="email.errors.MessageError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MessageError()</code></dt>
   <dd><p>This is the base class for all exceptions that the <a class="reference internal" href="email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a> package can
 raise.  It is derived from the standard <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> class and defines no
 additional methods.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.MessageParseError"><em class="property">exception</em> <code class="sig-name">MessageParseError()</code></dt>
+  <dt id="py:exception:email.errors.MessageParseError" data-pagefind-title="email.errors.MessageParseError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MessageParseError()</code></dt>
   <dd><p>This is the base class for exceptions raised by the
 <a class="reference internal" href="email.parser.html#py:class:email.parser.Parser"><code class="xref py class docutils literal">Parser</code></a> class.  It is derived from
 <a class="reference internal" href="email.errors.html#py:exception:email.errors.MessageError"><code class="xref py exception docutils literal">MessageError</code></a>.  This class is also used internally by the parser used
@@ -457,7 +459,7 @@ by <a class="reference internal" href="email.headerregistry.html#py:module:email
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.HeaderParseError"><em class="property">exception</em> <code class="sig-name">HeaderParseError()</code></dt>
+  <dt id="py:exception:email.errors.HeaderParseError" data-pagefind-title="email.errors.HeaderParseError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">HeaderParseError()</code></dt>
   <dd><p>Raised under some error conditions when parsing the <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5322.html"><strong>RFC 5322</strong></a> headers of a
 message, this class is derived from <a class="reference internal" href="email.errors.html#py:exception:email.errors.MessageParseError"><code class="xref py exception docutils literal">MessageParseError</code></a>.  The
 <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.set_boundary"><code class="xref py method docutils literal">set_boundary()</code></a> method will raise this
@@ -469,12 +471,12 @@ continuation line that has no leading whitespace and looks like a header).</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.BoundaryError"><em class="property">exception</em> <code class="sig-name">BoundaryError()</code></dt>
+  <dt id="py:exception:email.errors.BoundaryError" data-pagefind-title="email.errors.BoundaryError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BoundaryError()</code></dt>
   <dd><p>Deprecated and no longer used.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.MultipartConversionError"><em class="property">exception</em> <code class="sig-name">MultipartConversionError()</code></dt>
+  <dt id="py:exception:email.errors.MultipartConversionError" data-pagefind-title="email.errors.MultipartConversionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MultipartConversionError()</code></dt>
   <dd><p>Raised if the <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.attach"><code class="xref py method docutils literal">attach()</code></a> method is called
 on an instance of a class derived from
 <a class="reference internal" href="email.mime.html#py:class:email.mime.nonmultipart.MIMENonMultipart"><code class="xref py class docutils literal">MIMENonMultipart</code></a> (e.g.
@@ -484,19 +486,19 @@ inherits from <a class="reference internal" href="email.errors.html#py:exception
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.HeaderWriteError"><em class="property">exception</em> <code class="sig-name">HeaderWriteError()</code></dt>
+  <dt id="py:exception:email.errors.HeaderWriteError" data-pagefind-title="email.errors.HeaderWriteError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">HeaderWriteError()</code></dt>
   <dd><p>Raised when an error occurs when the <a class="reference internal" href="email.generator.html#py:module:email.generator" title="email.generator: Generate flat text email messages from a message structure."><code class="xref py module docutils literal">generator</code></a> outputs
 headers.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.MessageDefect"><em class="property">exception</em> <code class="sig-name">MessageDefect()</code></dt>
+  <dt id="py:exception:email.errors.MessageDefect" data-pagefind-title="email.errors.MessageDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MessageDefect()</code></dt>
   <dd><p>This is the base class for all defects found when parsing email messages.
 It is derived from <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.HeaderDefect"><em class="property">exception</em> <code class="sig-name">HeaderDefect()</code></dt>
+  <dt id="py:exception:email.errors.HeaderDefect" data-pagefind-title="email.errors.HeaderDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">HeaderDefect()</code></dt>
   <dd><p>This is the base class for all defects found when parsing email headers.
 It is derived from <a class="reference internal" href="email.errors.html#py:exception:email.errors.MessageDefect"><code class="xref py exception docutils literal">MessageDefect</code></a>.</p>
 </dd>
@@ -508,19 +510,19 @@ where the problem was found, so for example, if a message nested inside a
 object would have a defect, but the containing messages would not.</p>
 <p>All defect classes are subclassed from <a class="reference internal" href="email.errors.html#py:exception:email.errors.MessageDefect"><code class="xref py class docutils literal">email.errors.MessageDefect</code></a>.</p>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.NoBoundaryInMultipartDefect"><em class="property">exception</em> <code class="sig-name">NoBoundaryInMultipartDefect</code></dt>
+  <dt id="py:exception:email.errors.NoBoundaryInMultipartDefect" data-pagefind-title="email.errors.NoBoundaryInMultipartDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NoBoundaryInMultipartDefect</code></dt>
   <dd><p>A message claimed to be a multipart, but had no :mimetype:`boundary`
 parameter.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.StartBoundaryNotFoundDefect"><em class="property">exception</em> <code class="sig-name">StartBoundaryNotFoundDefect</code></dt>
+  <dt id="py:exception:email.errors.StartBoundaryNotFoundDefect" data-pagefind-title="email.errors.StartBoundaryNotFoundDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">StartBoundaryNotFoundDefect</code></dt>
   <dd><p>The start boundary claimed in the :mailheader:`Content-Type` header was
 never found.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.CloseBoundaryNotFoundDefect"><em class="property">exception</em> <code class="sig-name">CloseBoundaryNotFoundDefect</code></dt>
+  <dt id="py:exception:email.errors.CloseBoundaryNotFoundDefect" data-pagefind-title="email.errors.CloseBoundaryNotFoundDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">CloseBoundaryNotFoundDefect</code></dt>
   <dd><p>A start boundary was found, but no corresponding close boundary was ever
 found.</p>
 <div class="versionadded">
@@ -529,17 +531,17 @@ found.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.FirstHeaderLineIsContinuationDefect"><em class="property">exception</em> <code class="sig-name">FirstHeaderLineIsContinuationDefect</code></dt>
+  <dt id="py:exception:email.errors.FirstHeaderLineIsContinuationDefect" data-pagefind-title="email.errors.FirstHeaderLineIsContinuationDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">FirstHeaderLineIsContinuationDefect</code></dt>
   <dd><p>The message had a continuation line as its first header line.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.MisplacedEnvelopeHeaderDefect"><em class="property">exception</em> <code class="sig-name">MisplacedEnvelopeHeaderDefect</code></dt>
+  <dt id="py:exception:email.errors.MisplacedEnvelopeHeaderDefect" data-pagefind-title="email.errors.MisplacedEnvelopeHeaderDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MisplacedEnvelopeHeaderDefect</code></dt>
   <dd><p>A “Unix From” header was found in the middle of a header block.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.MissingHeaderBodySeparatorDefect"><em class="property">exception</em> <code class="sig-name">MissingHeaderBodySeparatorDefect</code></dt>
+  <dt id="py:exception:email.errors.MissingHeaderBodySeparatorDefect" data-pagefind-title="email.errors.MissingHeaderBodySeparatorDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MissingHeaderBodySeparatorDefect</code></dt>
   <dd><p>A line was found while parsing headers that had no leading white space but
 contained no ‘:’.  Parsing continues assuming that the line represents the
 first line of the body.</p>
@@ -549,7 +551,7 @@ first line of the body.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.MalformedHeaderDefect"><em class="property">exception</em> <code class="sig-name">MalformedHeaderDefect</code></dt>
+  <dt id="py:exception:email.errors.MalformedHeaderDefect" data-pagefind-title="email.errors.MalformedHeaderDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MalformedHeaderDefect</code></dt>
   <dd><p>A header was found that was missing a colon, or was otherwise malformed.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.3:</span></p>
@@ -558,7 +560,7 @@ first line of the body.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.MultipartInvariantViolationDefect"><em class="property">exception</em> <code class="sig-name">MultipartInvariantViolationDefect</code></dt>
+  <dt id="py:exception:email.errors.MultipartInvariantViolationDefect" data-pagefind-title="email.errors.MultipartInvariantViolationDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MultipartInvariantViolationDefect</code></dt>
   <dd><p>A message claimed to be a :mimetype:`multipart`, but no subparts were found.
 Note that when a message has this defect, its
 <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.is_multipart"><code class="xref py method docutils literal">is_multipart()</code></a> method may return <code>False</code>
@@ -566,28 +568,28 @@ even though its content type claims to be :mimetype:`multipart`.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.InvalidBase64PaddingDefect"><em class="property">exception</em> <code class="sig-name">InvalidBase64PaddingDefect</code></dt>
+  <dt id="py:exception:email.errors.InvalidBase64PaddingDefect" data-pagefind-title="email.errors.InvalidBase64PaddingDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidBase64PaddingDefect</code></dt>
   <dd><p>When decoding a block of base64 encoded bytes, the padding was not correct.
 Enough padding is added to perform the decode, but the resulting decoded
 bytes may be invalid.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.InvalidBase64CharactersDefect"><em class="property">exception</em> <code class="sig-name">InvalidBase64CharactersDefect</code></dt>
+  <dt id="py:exception:email.errors.InvalidBase64CharactersDefect" data-pagefind-title="email.errors.InvalidBase64CharactersDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidBase64CharactersDefect</code></dt>
   <dd><p>When decoding a block of base64 encoded bytes, characters outside the base64
 alphabet were encountered.  The characters are ignored, but the resulting
 decoded bytes may be invalid.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.InvalidBase64LengthDefect"><em class="property">exception</em> <code class="sig-name">InvalidBase64LengthDefect</code></dt>
+  <dt id="py:exception:email.errors.InvalidBase64LengthDefect" data-pagefind-title="email.errors.InvalidBase64LengthDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidBase64LengthDefect</code></dt>
   <dd><p>When decoding a block of base64 encoded bytes, the number of non-padding
 base64 characters was invalid (1 more than a multiple of 4).  The encoded
 block was kept as-is.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:email.errors.InvalidDateDefect"><em class="property">exception</em> <code class="sig-name">InvalidDateDefect</code></dt>
+  <dt id="py:exception:email.errors.InvalidDateDefect" data-pagefind-title="email.errors.InvalidDateDefect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidDateDefect</code></dt>
   <dd><p>When decoding an invalid or unparsable date field.  The original value is
 kept as-is.</p>
 </dd>

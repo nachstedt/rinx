@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>sys — System-specific parameters and functions — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -398,7 +400,7 @@
       
       <h1 id="sys-system-specific-parameters-and-functions"><code class="xref py module docutils literal">sys</code> — System-specific parameters and functions</h1>
 <dl class="py module">
-  <dt id="py:module:sys"><code class="sig-name">sys</code></dt>
+  <dt id="py:module:sys" data-pagefind-title="sys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sys</code></dt>
   <dd></dd>
 </dl>
 <hr />
@@ -406,7 +408,7 @@
 interpreter and to functions that interact strongly with the interpreter. It is
 always available. Unless explicitly noted otherwise, all variables are read-only.</p>
 <dl class="py data">
-  <dt id="py:data:sys.abiflags"><code class="sig-name">abiflags</code></dt>
+  <dt id="py:data:sys.abiflags" data-pagefind-title="sys.abiflags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">abiflags</code></dt>
   <dd><p>On POSIX systems where Python was built with the standard <code>configure</code>
 script, this contains the ABI flags as specified by <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-3149/"><strong>PEP 3149</strong></a>.</p>
 <div class="versionadded">
@@ -424,7 +426,7 @@ removed).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.addaudithook"><code class="sig-name">addaudithook(hook)</code></dt>
+  <dt id="py:function:sys.addaudithook" data-pagefind-title="sys.addaudithook" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">addaudithook(hook)</code></dt>
   <dd><p>Append the callable <em>hook</em> to the list of active auditing hooks for the
 current (sub)interpreter.</p>
 <p>When an auditing event is raised through the <a class="reference internal" href="sys.html#py:function:sys.audit"><code class="xref py function docutils literal">sys.audit()</code></a> function, each
@@ -473,7 +475,7 @@ are no longer suppressed.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.argv"><code class="sig-name">argv</code></dt>
+  <dt id="py:data:sys.argv" data-pagefind-title="sys.argv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">argv</code></dt>
   <dd><p>The list of command line arguments passed to a Python script. <code>argv[0]</code> is the
 script name (it is operating system dependent whether this is a full pathname or
 not).  If the command was executed using the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> command line option to
@@ -493,7 +495,7 @@ When you need original bytes, you can get it by
 </dl>
 <a id="auditing"></a>
 <dl class="py function">
-  <dt id="py:function:sys.audit"><code class="sig-name">audit(event, *args)</code></dt>
+  <dt id="py:function:sys.audit" data-pagefind-title="sys.audit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">audit(event, *args)</code></dt>
   <dd><span id="index-0"></span>
 <p>Raise an auditing event and trigger any active auditing hooks.
 <em>event</em> is a string identifying the event, and <em>args</em> may contain
@@ -522,7 +524,7 @@ CPython.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.base_exec_prefix"><code class="sig-name">base_exec_prefix</code></dt>
+  <dt id="py:data:sys.base_exec_prefix" data-pagefind-title="sys.base_exec_prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">base_exec_prefix</code></dt>
   <dd><p>Equivalent to <a class="reference internal" href="sys.html#py:data:sys.exec_prefix"><code class="xref py data docutils literal">exec_prefix</code></a>, but referring to the base Python installation.</p>
 <p>When running under <a href="sys_path_init.html#sys-path-init-virtual-environments">Virtual Environments</a>,
 <a class="reference internal" href="sys.html#py:data:sys.exec_prefix"><code class="xref py data docutils literal">exec_prefix</code></a> gets overwritten to the virtual environment prefix.
@@ -535,7 +537,7 @@ Refer to <a href="sys_path_init.html#sys-path-init-virtual-environments">Virtual
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.base_prefix"><code class="sig-name">base_prefix</code></dt>
+  <dt id="py:data:sys.base_prefix" data-pagefind-title="sys.base_prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">base_prefix</code></dt>
   <dd><p>Equivalent to <a class="reference internal" href="sys.html#py:data:sys.prefix"><code class="xref py data docutils literal">prefix</code></a>, but referring to the base Python installation.</p>
 <p>When running under <a href="venv.html#venv-def">virtual environment</a>,
 <a class="reference internal" href="sys.html#py:data:sys.prefix"><code class="xref py data docutils literal">prefix</code></a> gets overwritten to the virtual environment prefix.
@@ -548,14 +550,14 @@ Refer to <a href="sys_path_init.html#sys-path-init-virtual-environments">Virtual
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.byteorder"><code class="sig-name">byteorder</code></dt>
+  <dt id="py:data:sys.byteorder" data-pagefind-title="sys.byteorder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">byteorder</code></dt>
   <dd><p>An indicator of the native byte order.  This will have the value <code>'big'</code> on
 big-endian (most-significant byte first) platforms, and <code>'little'</code> on
 little-endian (least-significant byte first) platforms.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.builtin_module_names"><code class="sig-name">builtin_module_names</code></dt>
+  <dt id="py:data:sys.builtin_module_names" data-pagefind-title="sys.builtin_module_names" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">builtin_module_names</code></dt>
   <dd><p>A tuple of strings containing the names of all modules that are compiled into this
 Python interpreter.  (This information is not available in any other way —
 <code>modules.keys()</code> only lists the imported modules.)</p>
@@ -563,7 +565,7 @@ Python interpreter.  (This information is not available in any other way —
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.call_tracing"><code class="sig-name">call_tracing(func, args)</code></dt>
+  <dt id="py:function:sys.call_tracing" data-pagefind-title="sys.call_tracing" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call_tracing(func, args)</code></dt>
   <dd><p>Call <code>func(*args)</code>, while tracing is enabled.  The tracing state is saved,
 and restored afterwards.  This is intended to be called from a debugger from
 a checkpoint, to recursively debug or profile some other code.</p>
@@ -573,12 +575,12 @@ a checkpoint, to recursively debug or profile some other code.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.copyright"><code class="sig-name">copyright</code></dt>
+  <dt id="py:data:sys.copyright" data-pagefind-title="sys.copyright" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copyright</code></dt>
   <dd><p>A string containing the copyright pertaining to the Python interpreter.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._clear_type_cache"><code class="sig-name">_clear_type_cache()</code></dt>
+  <dt id="py:function:sys._clear_type_cache" data-pagefind-title="sys._clear_type_cache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_clear_type_cache()</code></dt>
   <dd><p>Clear the internal type cache. The type cache is used to speed up attribute
 and method lookups. Use the function <em>only</em> to drop unnecessary references
 during reference leak debugging.</p>
@@ -590,7 +592,7 @@ during reference leak debugging.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._clear_internal_caches"><code class="sig-name">_clear_internal_caches()</code></dt>
+  <dt id="py:function:sys._clear_internal_caches" data-pagefind-title="sys._clear_internal_caches" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_clear_internal_caches()</code></dt>
   <dd><p>Clear all internal performance-related caches. Use this function <em>only</em> to
 release unnecessary references and memory blocks when hunting for leaks.</p>
 <div class="versionadded">
@@ -599,7 +601,7 @@ release unnecessary references and memory blocks when hunting for leaks.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._current_frames"><code class="sig-name">_current_frames()</code></dt>
+  <dt id="py:function:sys._current_frames" data-pagefind-title="sys._current_frames" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_current_frames()</code></dt>
   <dd><p>Return a dictionary mapping each thread’s identifier to the topmost stack frame
 currently active in that thread at the time the function is called. Note that
 functions in the <a class="reference internal" href="traceback.html#py:module:traceback" title="traceback: Print or retrieve a stack traceback."><code class="xref py module docutils literal">traceback</code></a> module can build the call stack given such a
@@ -617,7 +619,7 @@ code examines the frame.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._current_exceptions"><code class="sig-name">_current_exceptions()</code></dt>
+  <dt id="py:function:sys._current_exceptions" data-pagefind-title="sys._current_exceptions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_current_exceptions()</code></dt>
   <dd><p>Return a dictionary mapping each thread’s identifier to the topmost exception
 currently active in that thread at the time the function is called.
 If a thread is not currently handling an exception, it is not included in
@@ -636,7 +638,7 @@ than a 3-tuple as returned from <code>sys.exc_info()</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.breakpointhook"><code class="sig-name">breakpointhook()</code></dt>
+  <dt id="py:function:sys.breakpointhook" data-pagefind-title="sys.breakpointhook" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">breakpointhook()</code></dt>
   <dd><p>This hook function is called by built-in <a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint()</code></a>.  By default,
 it drops you into the <a class="reference internal" href="pdb.html#py:module:pdb" title="pdb: The Python debugger for interactive interpreters."><code class="xref py module docutils literal">pdb</code></a> debugger, but it can be set to any other
 function so that you can choose which debugger gets used.</p>
@@ -668,7 +670,7 @@ breakpoint is ignored.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._debugmallocstats"><code class="sig-name">_debugmallocstats()</code></dt>
+  <dt id="py:function:sys._debugmallocstats" data-pagefind-title="sys._debugmallocstats" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_debugmallocstats()</code></dt>
   <dd><p>Print low-level information to stderr about the state of CPython’s memory
 allocator.</p>
 <p>If Python is <a href="../using/configure.html#debug-build">built in debug mode</a> (<a class="reference internal" href="../using/configure.html#std:cmdoption:--with-pydebug"><code class="xref std cmdoption docutils literal">configure
@@ -687,7 +689,7 @@ internal consistency checks.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.dllhandle"><code class="sig-name">dllhandle</code></dt>
+  <dt id="py:data:sys.dllhandle" data-pagefind-title="sys.dllhandle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dllhandle</code></dt>
   <dd><p>Integer specifying the handle of the Python DLL.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -696,7 +698,7 @@ internal consistency checks.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.displayhook"><code class="sig-name">displayhook(value)</code></dt>
+  <dt id="py:function:sys.displayhook" data-pagefind-title="sys.displayhook" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">displayhook(value)</code></dt>
   <dd><p>If <em>value</em> is not <code>None</code>, this function prints <code>repr(value)</code> to
 <code>sys.stdout</code>, and saves <em>value</em> in <code>builtins._</code>. If <code>repr(value)</code> is
 not encodable to <code>sys.stdout.encoding</code> with <code>sys.stdout.errors</code> error
@@ -731,7 +733,7 @@ customized by assigning another one-argument function to <code>sys.displayhook</
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.dont_write_bytecode"><code class="sig-name">dont_write_bytecode</code></dt>
+  <dt id="py:data:sys.dont_write_bytecode" data-pagefind-title="sys.dont_write_bytecode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dont_write_bytecode</code></dt>
   <dd><p>If this is true, Python won’t try to write <code>.pyc</code> files on the
 import of source modules.  This value is initially set to <code>True</code> or
 <code>False</code> depending on the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-B"><code class="xref std cmdoption docutils literal">-B</code></a> command line option and the
@@ -740,27 +742,27 @@ yourself to control bytecode file generation.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys._emscripten_info"><code class="sig-name">_emscripten_info</code></dt>
+  <dt id="py:data:sys._emscripten_info" data-pagefind-title="sys._emscripten_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_emscripten_info</code></dt>
   <dd><p>A <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> holding information about the environment on the
 <em>wasm32-emscripten</em> platform. The named tuple is provisional and may change
 in the future.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:sys._emscripten_info.emscripten_version"><code class="sig-name">_emscripten_info.emscripten_version</code></dt>
+  <dt id="py:attribute:sys._emscripten_info.emscripten_version" data-pagefind-title="sys._emscripten_info.emscripten_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_emscripten_info.emscripten_version</code></dt>
   <dd><p>Emscripten version as tuple of ints (major, minor, micro), e.g. <code>(3, 1, 8)</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys._emscripten_info.runtime"><code class="sig-name">_emscripten_info.runtime</code></dt>
+  <dt id="py:attribute:sys._emscripten_info.runtime" data-pagefind-title="sys._emscripten_info.runtime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_emscripten_info.runtime</code></dt>
   <dd><p>Runtime string, e.g. browser user agent, <code>'Node.js v14.18.2'</code>, or <code>'UNKNOWN'</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys._emscripten_info.pthreads"><code class="sig-name">_emscripten_info.pthreads</code></dt>
+  <dt id="py:attribute:sys._emscripten_info.pthreads" data-pagefind-title="sys._emscripten_info.pthreads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_emscripten_info.pthreads</code></dt>
   <dd><p><code>True</code> if Python is compiled with Emscripten pthreads support.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys._emscripten_info.shared_memory"><code class="sig-name">_emscripten_info.shared_memory</code></dt>
+  <dt id="py:attribute:sys._emscripten_info.shared_memory" data-pagefind-title="sys._emscripten_info.shared_memory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_emscripten_info.shared_memory</code></dt>
   <dd><p><code>True</code> if Python is compiled with shared memory support.</p>
 </dd>
 </dl>
@@ -774,7 +776,7 @@ in the future.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.pycache_prefix"><code class="sig-name">pycache_prefix</code></dt>
+  <dt id="py:data:sys.pycache_prefix" data-pagefind-title="sys.pycache_prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pycache_prefix</code></dt>
   <dd><p>If this is set (not <code>None</code>), Python will write bytecode-cache <code>.pyc</code>
 files to (and read them from) a parallel directory tree rooted at this
 directory, rather than from <code>__pycache__</code> directories in the source code
@@ -793,7 +795,7 @@ precedence). If neither are set, it is <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.excepthook"><code class="sig-name">excepthook(type, value, traceback)</code></dt>
+  <dt id="py:function:sys.excepthook" data-pagefind-title="sys.excepthook" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">excepthook(type, value, traceback)</code></dt>
   <dd><p>This function prints out a given traceback and exception to <code>sys.stderr</code>.</p>
 <p>When an exception other than <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> is raised and uncaught, the interpreter calls
 <code>sys.excepthook</code> with three arguments, the exception class, exception
@@ -821,10 +823,10 @@ by <a href="#" class="broken-link"><code class="xref py function docutils litera
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.__breakpointhook__"><code class="sig-name">__breakpointhook__</code></dt>
-  <dt id="py:data:sys.__displayhook__"><code class="sig-name">__displayhook__</code></dt>
-  <dt id="py:data:sys.__excepthook__"><code class="sig-name">__excepthook__</code></dt>
-  <dt id="py:data:sys.__unraisablehook__"><code class="sig-name">__unraisablehook__</code></dt>
+  <dt id="py:data:sys.__breakpointhook__" data-pagefind-title="sys.__breakpointhook__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__breakpointhook__</code></dt>
+  <dt id="py:data:sys.__displayhook__" data-pagefind-title="sys.__displayhook__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__displayhook__</code></dt>
+  <dt id="py:data:sys.__excepthook__" data-pagefind-title="sys.__excepthook__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__excepthook__</code></dt>
+  <dt id="py:data:sys.__unraisablehook__" data-pagefind-title="sys.__unraisablehook__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__unraisablehook__</code></dt>
   <dd><p>These objects contain the original values of <code>breakpointhook</code>,
 <code>displayhook</code>, <code>excepthook</code>, and <code>unraisablehook</code> at the start of the
 program.  They are saved so that <code>breakpointhook</code>, <code>displayhook</code> and
@@ -841,7 +843,7 @@ get replaced with broken or alternative objects.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.exception"><code class="sig-name">exception()</code></dt>
+  <dt id="py:function:sys.exception" data-pagefind-title="sys.exception" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exception()</code></dt>
   <dd><p>This function, when called while an exception handler is executing (such as
 an <code>except</code> or <code>except*</code> clause), returns the exception instance that
 was caught by this handler. When exception handlers are nested within one
@@ -853,7 +855,7 @@ another, only the exception handled by the innermost handler is accessible.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.exc_info"><code class="sig-name">exc_info()</code></dt>
+  <dt id="py:function:sys.exc_info" data-pagefind-title="sys.exc_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exc_info()</code></dt>
   <dd><p>This function returns the old-style representation of the handled
 exception. If an exception <code>e</code> is currently handled (so
 <a class="reference internal" href="sys.html#py:function:sys.exception"><code class="xref py function docutils literal">exception()</code></a> would return <code>e</code>), <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">exc_info()</code></a> returns the
@@ -875,7 +877,7 @@ calls to <a class="reference internal" href="sys.html#py:function:sys.exc_info">
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.exec_prefix"><code class="sig-name">exec_prefix</code></dt>
+  <dt id="py:data:sys.exec_prefix" data-pagefind-title="sys.exec_prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exec_prefix</code></dt>
   <dd><p>A string giving the site-specific directory prefix where the platform-dependent
 Python files are installed; by default, this is also <code>'/usr/local'</code>.  This can
 be set at build time with the <code>--exec-prefix</code> argument to the
@@ -903,7 +905,7 @@ instead of <a class="reference internal" href="site.html#py:module:site" title="
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.executable"><code class="sig-name">executable</code></dt>
+  <dt id="py:data:sys.executable" data-pagefind-title="sys.executable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">executable</code></dt>
   <dd><p>A string giving the absolute path of the executable binary for the Python
 interpreter, on systems where this makes sense. If Python is unable to retrieve
 the real path to its executable, <a class="reference internal" href="sys.html#py:data:sys.executable"><code class="xref py data docutils literal">sys.executable</code></a> will be an empty string
@@ -911,7 +913,7 @@ or <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.exit"><code class="sig-name">exit([arg])</code></dt>
+  <dt id="py:function:sys.exit" data-pagefind-title="sys.exit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exit([arg])</code></dt>
   <dd><p>Raise a <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception, signaling an intention to exit the interpreter.</p>
 <p>The optional argument <em>arg</em> can be an integer giving the exit status
 (defaulting to zero), or another type of object.  If it is an integer, zero
@@ -938,7 +940,7 @@ in the standard streams), the exit status is changed to 120.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.flags"><code class="sig-name">flags</code></dt>
+  <dt id="py:data:sys.flags" data-pagefind-title="sys.flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags</code></dt>
   <dd><p>The <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> <em>flags</em> exposes the status of command line
 flags.  Flags should only be accessed only by name and not by index.  The
 attributes are read only.</p>
@@ -946,7 +948,7 @@ attributes are read only.</p>
 <tbody>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.debug"><code class="sig-name">flags.debug</code></dt>
+  <dt id="py:attribute:sys.flags.debug" data-pagefind-title="sys.flags.debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.debug</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -955,7 +957,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.inspect"><code class="sig-name">flags.inspect</code></dt>
+  <dt id="py:attribute:sys.flags.inspect" data-pagefind-title="sys.flags.inspect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.inspect</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -964,7 +966,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.interactive"><code class="sig-name">flags.interactive</code></dt>
+  <dt id="py:attribute:sys.flags.interactive" data-pagefind-title="sys.flags.interactive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.interactive</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -973,7 +975,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.isolated"><code class="sig-name">flags.isolated</code></dt>
+  <dt id="py:attribute:sys.flags.isolated" data-pagefind-title="sys.flags.isolated" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.isolated</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -982,7 +984,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.optimize"><code class="sig-name">flags.optimize</code></dt>
+  <dt id="py:attribute:sys.flags.optimize" data-pagefind-title="sys.flags.optimize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.optimize</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -991,7 +993,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.dont_write_bytecode"><code class="sig-name">flags.dont_write_bytecode</code></dt>
+  <dt id="py:attribute:sys.flags.dont_write_bytecode" data-pagefind-title="sys.flags.dont_write_bytecode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.dont_write_bytecode</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1000,7 +1002,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.no_user_site"><code class="sig-name">flags.no_user_site</code></dt>
+  <dt id="py:attribute:sys.flags.no_user_site" data-pagefind-title="sys.flags.no_user_site" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.no_user_site</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1009,7 +1011,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.no_site"><code class="sig-name">flags.no_site</code></dt>
+  <dt id="py:attribute:sys.flags.no_site" data-pagefind-title="sys.flags.no_site" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.no_site</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1018,7 +1020,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.ignore_environment"><code class="sig-name">flags.ignore_environment</code></dt>
+  <dt id="py:attribute:sys.flags.ignore_environment" data-pagefind-title="sys.flags.ignore_environment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.ignore_environment</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1027,7 +1029,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.verbose"><code class="sig-name">flags.verbose</code></dt>
+  <dt id="py:attribute:sys.flags.verbose" data-pagefind-title="sys.flags.verbose" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.verbose</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1036,7 +1038,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.bytes_warning"><code class="sig-name">flags.bytes_warning</code></dt>
+  <dt id="py:attribute:sys.flags.bytes_warning" data-pagefind-title="sys.flags.bytes_warning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.bytes_warning</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1045,7 +1047,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.quiet"><code class="sig-name">flags.quiet</code></dt>
+  <dt id="py:attribute:sys.flags.quiet" data-pagefind-title="sys.flags.quiet" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.quiet</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1054,7 +1056,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.hash_randomization"><code class="sig-name">flags.hash_randomization</code></dt>
+  <dt id="py:attribute:sys.flags.hash_randomization" data-pagefind-title="sys.flags.hash_randomization" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.hash_randomization</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1063,7 +1065,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.dev_mode"><code class="sig-name">flags.dev_mode</code></dt>
+  <dt id="py:attribute:sys.flags.dev_mode" data-pagefind-title="sys.flags.dev_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.dev_mode</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1072,7 +1074,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.utf8_mode"><code class="sig-name">flags.utf8_mode</code></dt>
+  <dt id="py:attribute:sys.flags.utf8_mode" data-pagefind-title="sys.flags.utf8_mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.utf8_mode</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1081,7 +1083,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.safe_path"><code class="sig-name">flags.safe_path</code></dt>
+  <dt id="py:attribute:sys.flags.safe_path" data-pagefind-title="sys.flags.safe_path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.safe_path</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1090,7 +1092,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.int_max_str_digits"><code class="sig-name">flags.int_max_str_digits</code></dt>
+  <dt id="py:attribute:sys.flags.int_max_str_digits" data-pagefind-title="sys.flags.int_max_str_digits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.int_max_str_digits</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1100,7 +1102,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.warn_default_encoding"><code class="sig-name">flags.warn_default_encoding</code></dt>
+  <dt id="py:attribute:sys.flags.warn_default_encoding" data-pagefind-title="sys.flags.warn_default_encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.warn_default_encoding</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1109,7 +1111,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.gil"><code class="sig-name">flags.gil</code></dt>
+  <dt id="py:attribute:sys.flags.gil" data-pagefind-title="sys.flags.gil" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.gil</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1118,7 +1120,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.thread_inherit_context"><code class="sig-name">flags.thread_inherit_context</code></dt>
+  <dt id="py:attribute:sys.flags.thread_inherit_context" data-pagefind-title="sys.flags.thread_inherit_context" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.thread_inherit_context</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1128,7 +1130,7 @@ attributes are read only.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.flags.context_aware_warnings"><code class="sig-name">flags.context_aware_warnings</code></dt>
+  <dt id="py:attribute:sys.flags.context_aware_warnings" data-pagefind-title="sys.flags.context_aware_warnings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flags.context_aware_warnings</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1187,7 +1189,7 @@ Mode</a> and the <code>utf8_mode</code> attribute for the new  <a class="referen
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.float_info"><code class="sig-name">float_info</code></dt>
+  <dt id="py:data:sys.float_info" data-pagefind-title="sys.float_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info</code></dt>
   <dd><p>A <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> holding information about the float type. It
 contains low level information about the precision and internal
 representation.  The values correspond to the various floating-point
@@ -1209,7 +1211,7 @@ programming language; see section 5.2.4.2.2 of the 1999 ISO/IEC C standard
 <tbody>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.epsilon"><code class="sig-name">float_info.epsilon</code></dt>
+  <dt id="py:attribute:sys.float_info.epsilon" data-pagefind-title="sys.float_info.epsilon" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.epsilon</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1222,7 +1224,7 @@ representable as a float.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.dig"><code class="sig-name">float_info.dig</code></dt>
+  <dt id="py:attribute:sys.float_info.dig" data-pagefind-title="sys.float_info.dig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.dig</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1234,7 +1236,7 @@ represented in a float; see below.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.mant_dig"><code class="sig-name">float_info.mant_dig</code></dt>
+  <dt id="py:attribute:sys.float_info.mant_dig" data-pagefind-title="sys.float_info.mant_dig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.mant_dig</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1246,7 +1248,7 @@ significand of a float.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.max"><code class="sig-name">float_info.max</code></dt>
+  <dt id="py:attribute:sys.float_info.max" data-pagefind-title="sys.float_info.max" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.max</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1257,7 +1259,7 @@ significand of a float.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.max_exp"><code class="sig-name">float_info.max_exp</code></dt>
+  <dt id="py:attribute:sys.float_info.max_exp" data-pagefind-title="sys.float_info.max_exp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.max_exp</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1269,7 +1271,7 @@ finite float.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.max_10_exp"><code class="sig-name">float_info.max_10_exp</code></dt>
+  <dt id="py:attribute:sys.float_info.max_10_exp" data-pagefind-title="sys.float_info.max_10_exp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.max_10_exp</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1281,7 +1283,7 @@ representable finite floats.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.min"><code class="sig-name">float_info.min</code></dt>
+  <dt id="py:attribute:sys.float_info.min" data-pagefind-title="sys.float_info.min" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.min</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1294,7 +1296,7 @@ representable finite floats.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.min_exp"><code class="sig-name">float_info.min_exp</code></dt>
+  <dt id="py:attribute:sys.float_info.min_exp" data-pagefind-title="sys.float_info.min_exp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.min_exp</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1306,7 +1308,7 @@ float.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.min_10_exp"><code class="sig-name">float_info.min_10_exp</code></dt>
+  <dt id="py:attribute:sys.float_info.min_10_exp" data-pagefind-title="sys.float_info.min_10_exp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.min_10_exp</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1317,7 +1319,7 @@ float.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.radix"><code class="sig-name">float_info.radix</code></dt>
+  <dt id="py:attribute:sys.float_info.radix" data-pagefind-title="sys.float_info.radix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.radix</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1328,7 +1330,7 @@ float.</p>
 </tr>
 <tr>
 <td><dl class="py attribute">
-  <dt id="py:attribute:sys.float_info.rounds"><code class="sig-name">float_info.rounds</code></dt>
+  <dt id="py:attribute:sys.float_info.rounds" data-pagefind-title="sys.float_info.rounds" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_info.rounds</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1376,7 +1378,7 @@ this isn’t always true:</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.float_repr_style"><code class="sig-name">float_repr_style</code></dt>
+  <dt id="py:data:sys.float_repr_style" data-pagefind-title="sys.float_repr_style" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">float_repr_style</code></dt>
   <dd><p>A string indicating how the <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> function behaves for
 floats.  If the string has value <code>'short'</code> then for a finite
 float <code>x</code>, <code>repr(x)</code> aims to produce a short string with the
@@ -1390,7 +1392,7 @@ versions of Python prior to 3.1.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getallocatedblocks"><code class="sig-name">getallocatedblocks()</code></dt>
+  <dt id="py:function:sys.getallocatedblocks" data-pagefind-title="sys.getallocatedblocks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getallocatedblocks()</code></dt>
   <dd><p>Return the number of memory blocks currently allocated by the interpreter,
 regardless of their size.  This function is mainly useful for tracking
 and debugging memory leaks.  Because of the interpreter’s internal
@@ -1405,7 +1407,7 @@ information, <a class="reference internal" href="sys.html#py:function:sys.getall
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getunicodeinternedsize"><code class="sig-name">getunicodeinternedsize()</code></dt>
+  <dt id="py:function:sys.getunicodeinternedsize" data-pagefind-title="sys.getunicodeinternedsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getunicodeinternedsize()</code></dt>
   <dd><p>Return the number of unicode objects that have been interned.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1413,7 +1415,7 @@ information, <a class="reference internal" href="sys.html#py:function:sys.getall
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getandroidapilevel"><code class="sig-name">getandroidapilevel()</code></dt>
+  <dt id="py:function:sys.getandroidapilevel" data-pagefind-title="sys.getandroidapilevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getandroidapilevel()</code></dt>
   <dd><p>Return the build-time API level of Android as an integer. This represents the
 minimum version of Android this build of Python can run on. For runtime
 version information, see <a class="reference internal" href="platform.html#py:function:platform.android_ver"><code class="xref py function docutils literal">platform.android_ver()</code></a>.</p>
@@ -1427,13 +1429,13 @@ version information, see <a class="reference internal" href="platform.html#py:fu
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getdefaultencoding"><code class="sig-name">getdefaultencoding()</code></dt>
+  <dt id="py:function:sys.getdefaultencoding" data-pagefind-title="sys.getdefaultencoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getdefaultencoding()</code></dt>
   <dd><p>Return <code>'utf-8'</code>. This is the name of the default string encoding, used
 in methods like <a class="reference internal" href="stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">str.encode()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getdlopenflags"><code class="sig-name">getdlopenflags()</code></dt>
+  <dt id="py:function:sys.getdlopenflags" data-pagefind-title="sys.getdlopenflags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getdlopenflags()</code></dt>
   <dd><p>Return the current value of the flags that are used for
 <a href="#" class="broken-link"><code class="xref c function docutils literal">dlopen()</code></a> calls.  Symbolic names for the flag values can be
 found in the <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module (:samp:`RTLD_{xxx}` constants, e.g.
@@ -1445,7 +1447,7 @@ found in the <a class="reference internal" href="os.html#py:module:os" title="os
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getfilesystemencoding"><code class="sig-name">getfilesystemencoding()</code></dt>
+  <dt id="py:function:sys.getfilesystemencoding" data-pagefind-title="sys.getfilesystemencoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getfilesystemencoding()</code></dt>
   <dd><p>Get the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding</span></a>:
 the encoding used with the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem error handler</span></a> to convert between Unicode filenames and bytes
 filenames. The filesystem error handler is returned from
@@ -1477,7 +1479,7 @@ enabled.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getfilesystemencodeerrors"><code class="sig-name">getfilesystemencodeerrors()</code></dt>
+  <dt id="py:function:sys.getfilesystemencodeerrors" data-pagefind-title="sys.getfilesystemencodeerrors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getfilesystemencodeerrors()</code></dt>
   <dd><p>Get the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem error handler</span></a>: the error handler used with the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding</span></a> to convert between Unicode
 filenames and bytes filenames. The filesystem encoding is returned from
 <a class="reference internal" href="sys.html#py:function:sys.getfilesystemencoding"><code class="xref py function docutils literal">getfilesystemencoding()</code></a>.</p>
@@ -1493,7 +1495,7 @@ startup by the <a class="reference internal" href="../c-api/init_config.html#c:f
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.get_int_max_str_digits"><code class="sig-name">get_int_max_str_digits()</code></dt>
+  <dt id="py:function:sys.get_int_max_str_digits" data-pagefind-title="sys.get_int_max_str_digits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_int_max_str_digits()</code></dt>
   <dd><p>Returns the current value for the <a href="stdtypes.html#int-max-str-digits">integer string conversion length
 limitation</a>. See also <a class="reference internal" href="sys.html#py:function:sys.set_int_max_str_digits"><code class="xref py function docutils literal">set_int_max_str_digits()</code></a>.</p>
 <div class="versionadded">
@@ -1502,7 +1504,7 @@ limitation</a>. See also <a class="reference internal" href="sys.html#py:functio
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getrefcount"><code class="sig-name">getrefcount(object)</code></dt>
+  <dt id="py:function:sys.getrefcount" data-pagefind-title="sys.getrefcount" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getrefcount(object)</code></dt>
   <dd><p>Return the reference count of the <em>object</em>.  The count returned is generally one
 higher than you might expect, because it includes the (temporary) reference as
 an argument to <a class="reference internal" href="sys.html#py:function:sys.getrefcount"><code class="xref py function docutils literal">getrefcount()</code></a>.</p>
@@ -1526,7 +1528,7 @@ the actual number of references to the object.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getrecursionlimit"><code class="sig-name">getrecursionlimit()</code></dt>
+  <dt id="py:function:sys.getrecursionlimit" data-pagefind-title="sys.getrecursionlimit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getrecursionlimit()</code></dt>
   <dd><p>Return the current value of the recursion limit, the maximum depth of the Python
 interpreter stack.  This limit prevents infinite recursion from causing an
 overflow of the C stack and crashing Python.  It can be set by
@@ -1534,7 +1536,7 @@ overflow of the C stack and crashing Python.  It can be set by
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getsizeof"><code class="sig-name">getsizeof(object[, default])</code></dt>
+  <dt id="py:function:sys.getsizeof" data-pagefind-title="sys.getsizeof" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getsizeof(object[, default])</code></dt>
   <dd><p>Return the size of an object in bytes. The object can be any type of
 object. All built-in objects will return correct results, but this
 does not have to hold true for third-party extensions as it is implementation
@@ -1552,7 +1554,7 @@ containers and all their contents.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getswitchinterval"><code class="sig-name">getswitchinterval()</code></dt>
+  <dt id="py:function:sys.getswitchinterval" data-pagefind-title="sys.getswitchinterval" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getswitchinterval()</code></dt>
   <dd><p>Return the interpreter’s “thread switch interval” in seconds; see
 <a class="reference internal" href="sys.html#py:function:sys.setswitchinterval"><code class="xref py function docutils literal">setswitchinterval()</code></a>.</p>
 <div class="versionadded">
@@ -1561,7 +1563,7 @@ containers and all their contents.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._getframe"><code class="sig-name">_getframe([depth])</code></dt>
+  <dt id="py:function:sys._getframe" data-pagefind-title="sys._getframe" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_getframe([depth])</code></dt>
   <dd><p>Return a frame object from the call stack.  If optional integer <em>depth</em> is
 given, return the frame object that many calls below the top of the stack.  If
 that is deeper than the call stack, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.  The default
@@ -1580,7 +1582,7 @@ for <em>depth</em> is zero, returning the frame at the top of the call stack.</p
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._getframemodulename"><code class="sig-name">_getframemodulename([depth])</code></dt>
+  <dt id="py:function:sys._getframemodulename" data-pagefind-title="sys._getframemodulename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_getframemodulename([depth])</code></dt>
   <dd><p>Return the name of a module from the call stack.  If optional integer <em>depth</em>
 is given, return the module that many calls below the top of the stack.  If
 that is deeper than the call stack, or if the module is unidentifiable,
@@ -1603,7 +1605,7 @@ module at the top of the call stack.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getobjects"><code class="sig-name">getobjects(limit[, type])</code></dt>
+  <dt id="py:function:sys.getobjects" data-pagefind-title="sys.getobjects" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getobjects(limit[, type])</code></dt>
   <dd><p>This function only exists if CPython was built using the
 specialized configure option <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-trace-refs"><code class="xref std cmdoption docutils literal">--with-trace-refs</code></a>.
 It is intended only for debugging garbage-collection issues.</p>
@@ -1632,13 +1634,13 @@ or other unexpected behavior.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getprofile"><code class="sig-name">getprofile()</code></dt>
+  <dt id="py:function:sys.getprofile" data-pagefind-title="sys.getprofile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getprofile()</code></dt>
   <dd><span id="index-2"></span>
 <p>Get the profiler function as set by <a class="reference internal" href="sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">setprofile()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.gettrace"><code class="sig-name">gettrace()</code></dt>
+  <dt id="py:function:sys.gettrace" data-pagefind-title="sys.gettrace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettrace()</code></dt>
   <dd><span id="index-3"></span>
 <p>Get the trace function as set by <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">settrace()</code></a>.</p>
 <div class="directive-error">
@@ -1653,7 +1655,7 @@ or other unexpected behavior.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.getwindowsversion"><code class="sig-name">getwindowsversion()</code></dt>
+  <dt id="py:function:sys.getwindowsversion" data-pagefind-title="sys.getwindowsversion" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getwindowsversion()</code></dt>
   <dd><p>Return a named tuple describing the Windows version
 currently running.  The named elements are <em>major</em>, <em>minor</em>,
 <em>build</em>, <em>platform</em>, <em>service_pack</em>, <em>service_pack_minor</em>,
@@ -1727,7 +1729,7 @@ OS version.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.get_asyncgen_hooks"><code class="sig-name">get_asyncgen_hooks()</code></dt>
+  <dt id="py:function:sys.get_asyncgen_hooks" data-pagefind-title="sys.get_asyncgen_hooks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_asyncgen_hooks()</code></dt>
   <dd><p>Returns an <em>asyncgen_hooks</em> object, which is similar to a
 <a href="#" class="broken-link"><code class="xref py class docutils literal">namedtuple</code></a> of the form <code>(firstiter, finalizer)</code>,
 where <em>firstiter</em> and <em>finalizer</em> are expected to be either <code>None</code> or
@@ -1746,7 +1748,7 @@ for details.)</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.get_coroutine_origin_tracking_depth"><code class="sig-name">get_coroutine_origin_tracking_depth()</code></dt>
+  <dt id="py:function:sys.get_coroutine_origin_tracking_depth" data-pagefind-title="sys.get_coroutine_origin_tracking_depth" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_coroutine_origin_tracking_depth()</code></dt>
   <dd><p>Get the current coroutine origin tracking depth, as set by
 <a class="reference internal" href="sys.html#py:function:sys.set_coroutine_origin_tracking_depth"><code class="xref py function docutils literal">set_coroutine_origin_tracking_depth()</code></a>.</p>
 <div class="versionadded">
@@ -1760,52 +1762,52 @@ for details.)  Use it only for debugging purposes.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.hash_info"><code class="sig-name">hash_info</code></dt>
+  <dt id="py:data:sys.hash_info" data-pagefind-title="sys.hash_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info</code></dt>
   <dd><p>A <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> giving parameters of the numeric hash
 implementation.  For more details about hashing of numeric types, see
 <a href="stdtypes.html#numeric-hash">Hashing of numeric types</a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.width"><code class="sig-name">hash_info.width</code></dt>
+  <dt id="py:attribute:sys.hash_info.width" data-pagefind-title="sys.hash_info.width" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.width</code></dt>
   <dd><p>The width in bits used for hash values</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.modulus"><code class="sig-name">hash_info.modulus</code></dt>
+  <dt id="py:attribute:sys.hash_info.modulus" data-pagefind-title="sys.hash_info.modulus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.modulus</code></dt>
   <dd><p>The prime modulus P used for numeric hash scheme</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.inf"><code class="sig-name">hash_info.inf</code></dt>
+  <dt id="py:attribute:sys.hash_info.inf" data-pagefind-title="sys.hash_info.inf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.inf</code></dt>
   <dd><p>The hash value returned for a positive infinity</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.nan"><code class="sig-name">hash_info.nan</code></dt>
+  <dt id="py:attribute:sys.hash_info.nan" data-pagefind-title="sys.hash_info.nan" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.nan</code></dt>
   <dd><p>(This attribute is no longer used)</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.imag"><code class="sig-name">hash_info.imag</code></dt>
+  <dt id="py:attribute:sys.hash_info.imag" data-pagefind-title="sys.hash_info.imag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.imag</code></dt>
   <dd><p>The multiplier used for the imaginary part of a complex number</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.algorithm"><code class="sig-name">hash_info.algorithm</code></dt>
+  <dt id="py:attribute:sys.hash_info.algorithm" data-pagefind-title="sys.hash_info.algorithm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.algorithm</code></dt>
   <dd><p>The name of the algorithm for hashing of str, bytes, and memoryview</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.hash_bits"><code class="sig-name">hash_info.hash_bits</code></dt>
+  <dt id="py:attribute:sys.hash_info.hash_bits" data-pagefind-title="sys.hash_info.hash_bits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.hash_bits</code></dt>
   <dd><p>The internal output size of the hash algorithm</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.seed_bits"><code class="sig-name">hash_info.seed_bits</code></dt>
+  <dt id="py:attribute:sys.hash_info.seed_bits" data-pagefind-title="sys.hash_info.seed_bits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.seed_bits</code></dt>
   <dd><p>The size of the seed key of the hash algorithm</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.hash_info.cutoff"><code class="sig-name">hash_info.cutoff</code></dt>
+  <dt id="py:attribute:sys.hash_info.cutoff" data-pagefind-title="sys.hash_info.cutoff" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hash_info.cutoff</code></dt>
   <dd><p>Cutoff for small string DJBX33A optimization in range <code>[1, cutoff)</code>.</p>
 </dd>
 </dl>
@@ -1819,7 +1821,7 @@ implementation.  For more details about hashing of numeric types, see
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.hexversion"><code class="sig-name">hexversion</code></dt>
+  <dt id="py:data:sys.hexversion" data-pagefind-title="sys.hexversion" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hexversion</code></dt>
   <dd><p>The version number encoded as a single integer.  This is guaranteed to increase
 with each version, including proper support for non-production releases.  For
 example, to test that the Python interpreter is at least version 1.5.2, use:</p>
@@ -1838,7 +1840,7 @@ human-friendly encoding of the same information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.implementation"><code class="sig-name">implementation</code></dt>
+  <dt id="py:data:sys.implementation" data-pagefind-title="sys.implementation" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">implementation</code></dt>
   <dd><p>An object containing information about the implementation of the
 currently running Python interpreter.  The following attributes are
 required to exist in all Python implementations.</p>
@@ -1891,28 +1893,28 @@ process. See <span class="target" id="index-17"></span><a class="pep reference e
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.int_info"><code class="sig-name">int_info</code></dt>
+  <dt id="py:data:sys.int_info" data-pagefind-title="sys.int_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int_info</code></dt>
   <dd><p>A <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> that holds information about Python’s internal
 representation of integers.  The attributes are read only.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.int_info.bits_per_digit"><code class="sig-name">int_info.bits_per_digit</code></dt>
+  <dt id="py:attribute:sys.int_info.bits_per_digit" data-pagefind-title="sys.int_info.bits_per_digit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int_info.bits_per_digit</code></dt>
   <dd><p>The number of bits held in each digit.
 Python integers are stored internally in base <code>2**int_info.bits_per_digit</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.int_info.sizeof_digit"><code class="sig-name">int_info.sizeof_digit</code></dt>
+  <dt id="py:attribute:sys.int_info.sizeof_digit" data-pagefind-title="sys.int_info.sizeof_digit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int_info.sizeof_digit</code></dt>
   <dd><p>The size in bytes of the C type used to represent a digit.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.int_info.default_max_str_digits"><code class="sig-name">int_info.default_max_str_digits</code></dt>
+  <dt id="py:attribute:sys.int_info.default_max_str_digits" data-pagefind-title="sys.int_info.default_max_str_digits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int_info.default_max_str_digits</code></dt>
   <dd><p>The default value for <a class="reference internal" href="sys.html#py:function:sys.get_int_max_str_digits"><code class="xref py function docutils literal">sys.get_int_max_str_digits()</code></a>
 when it is not otherwise explicitly configured.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.int_info.str_digits_check_threshold"><code class="sig-name">int_info.str_digits_check_threshold</code></dt>
+  <dt id="py:attribute:sys.int_info.str_digits_check_threshold" data-pagefind-title="sys.int_info.str_digits_check_threshold" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int_info.str_digits_check_threshold</code></dt>
   <dd><p>The minimum non-zero value for <a class="reference internal" href="sys.html#py:function:sys.set_int_max_str_digits"><code class="xref py function docutils literal">sys.set_int_max_str_digits()</code></a>,
 :envvar:`PYTHONINTMAXSTRDIGITS`, or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X int_max_str_digits</code></a>.</p>
 </dd>
@@ -1928,7 +1930,7 @@ when it is not otherwise explicitly configured.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.__interactivehook__"><code class="sig-name">__interactivehook__</code></dt>
+  <dt id="py:data:sys.__interactivehook__" data-pagefind-title="sys.__interactivehook__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__interactivehook__</code></dt>
   <dd><p>When this attribute exists, its value is automatically called (with no
 arguments) when the interpreter is launched in <a href="../tutorial/interpreter.html#tut-interactive">interactive mode</a>.  This is done after the :envvar:`PYTHONSTARTUP` file is
 read, so that you can set this hook there.  The <a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module
@@ -1947,7 +1949,7 @@ read, so that you can set this hook there.  The <a class="reference internal" hr
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.intern"><code class="sig-name">intern(string)</code></dt>
+  <dt id="py:function:sys.intern" data-pagefind-title="sys.intern" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">intern(string)</code></dt>
   <dd><p>Enter <em>string</em> in the table of “interned” strings and return the interned string
 – which is <em>string</em> itself or a copy. Interning strings is useful to gain a
 little performance on dictionary lookup – if the keys in a dictionary are
@@ -1960,7 +1962,7 @@ return value of <a class="reference internal" href="sys.html#py:function:sys.int
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._is_gil_enabled"><code class="sig-name">_is_gil_enabled()</code></dt>
+  <dt id="py:function:sys._is_gil_enabled" data-pagefind-title="sys._is_gil_enabled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_is_gil_enabled()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> is enabled and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if
 it is disabled.</p>
 <div class="versionadded">
@@ -1975,7 +1977,7 @@ it is disabled.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.is_finalizing"><code class="sig-name">is_finalizing()</code></dt>
+  <dt id="py:function:sys.is_finalizing" data-pagefind-title="sys.is_finalizing" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_finalizing()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the main Python interpreter is
 <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">shutting down</span></a>. Return <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> otherwise.</p>
 <p>See also the <a class="reference internal" href="exceptions.html#py:exception:PythonFinalizationError"><code class="xref py exception docutils literal">PythonFinalizationError</code></a> exception.</p>
@@ -1985,7 +1987,7 @@ it is disabled.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys._jit"><code class="sig-name">_jit</code></dt>
+  <dt id="py:data:sys._jit" data-pagefind-title="sys._jit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_jit</code></dt>
   <dd><p>Utilities for observing just-in-time compilation.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
@@ -1999,7 +2001,7 @@ it is disabled.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="py function">
-  <dt id="py:function:sys._jit.is_available"><code class="sig-name">_jit.is_available()</code></dt>
+  <dt id="py:function:sys._jit.is_available" data-pagefind-title="sys._jit.is_available" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_jit.is_available()</code></dt>
   <dd><p>Return <code>True</code> if the current Python executable supports JIT compilation,
 and <code>False</code> otherwise.  This can be controlled by building CPython with
 the <code>--experimental-jit</code> option on Windows, and the
@@ -2007,7 +2009,7 @@ the <code>--experimental-jit</code> option on Windows, and the
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._jit.is_enabled"><code class="sig-name">_jit.is_enabled()</code></dt>
+  <dt id="py:function:sys._jit.is_enabled" data-pagefind-title="sys._jit.is_enabled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_jit.is_enabled()</code></dt>
   <dd><p>Return <code>True</code> if JIT compilation is enabled for the current Python
 process (implies <a class="reference internal" href="sys.html#py:function:sys._jit.is_available"><code class="xref py function docutils literal">sys._jit.is_available()</code></a>), and <code>False</code> otherwise.
 If JIT compilation is available, this can be controlled by setting the
@@ -2016,7 +2018,7 @@ If JIT compilation is available, this can be controlled by setting the
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._jit.is_active"><code class="sig-name">_jit.is_active()</code></dt>
+  <dt id="py:function:sys._jit.is_active" data-pagefind-title="sys._jit.is_active" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_jit.is_active()</code></dt>
   <dd><p>Return <code>True</code> if the topmost Python frame is currently executing JIT
 code (implies <a class="reference internal" href="sys.html#py:function:sys._jit.is_enabled"><code class="xref py function docutils literal">sys._jit.is_enabled()</code></a>), and <code>False</code> otherwise.</p>
 <div class="admonition note">
@@ -2050,7 +2052,7 @@ AssertionError</pre></div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.last_exc"><code class="sig-name">last_exc</code></dt>
+  <dt id="py:data:sys.last_exc" data-pagefind-title="sys.last_exc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">last_exc</code></dt>
   <dd><p>This variable is not always defined; it is set to the exception instance
 when an exception is not handled and the interpreter prints an error message
 and a stack traceback.  Its intended use is to allow an interactive user to
@@ -2064,7 +2066,7 @@ module for more information.)</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._is_immortal"><code class="sig-name">_is_immortal(op)</code></dt>
+  <dt id="py:function:sys._is_immortal" data-pagefind-title="sys._is_immortal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_is_immortal(op)</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the given object is <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>, <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
 otherwise.</p>
 <div class="admonition note">
@@ -2086,7 +2088,7 @@ and vice versa for mortal objects.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._is_interned"><code class="sig-name">_is_interned(string)</code></dt>
+  <dt id="py:function:sys._is_interned" data-pagefind-title="sys._is_interned" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_is_interned(string)</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the given string is “interned”, <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
 otherwise.</p>
 <div class="versionadded">
@@ -2101,23 +2103,23 @@ otherwise.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.last_type"><code class="sig-name">last_type</code></dt>
-  <dt id="py:data:sys.last_value"><code class="sig-name">last_value</code></dt>
-  <dt id="py:data:sys.last_traceback"><code class="sig-name">last_traceback</code></dt>
+  <dt id="py:data:sys.last_type" data-pagefind-title="sys.last_type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">last_type</code></dt>
+  <dt id="py:data:sys.last_value" data-pagefind-title="sys.last_value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">last_value</code></dt>
+  <dt id="py:data:sys.last_traceback" data-pagefind-title="sys.last_traceback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">last_traceback</code></dt>
   <dd><p>These three variables are deprecated; use <a class="reference internal" href="sys.html#py:data:sys.last_exc"><code class="xref py data docutils literal">sys.last_exc</code></a> instead.
 They hold the legacy representation of <code>sys.last_exc</code>, as returned
 from <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">exc_info()</code></a> above.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.maxsize"><code class="sig-name">maxsize</code></dt>
+  <dt id="py:data:sys.maxsize" data-pagefind-title="sys.maxsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">maxsize</code></dt>
   <dd><p>An integer giving the maximum value a variable of type <a class="reference internal" href="../c-api/intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> can
 take.  It’s usually <code>2**31 - 1</code> on a 32-bit platform and <code>2**63 - 1</code> on a
 64-bit platform.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.maxunicode"><code class="sig-name">maxunicode</code></dt>
+  <dt id="py:data:sys.maxunicode" data-pagefind-title="sys.maxunicode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">maxunicode</code></dt>
   <dd><p>An integer giving the value of the largest Unicode code point,
 i.e. <code>1114111</code> (<code>0x10FFFF</code> in hexadecimal).</p>
 <div class="versionchanged">
@@ -2129,7 +2131,7 @@ whether Unicode characters were stored as UCS-2 or UCS-4.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.meta_path"><code class="sig-name">meta_path</code></dt>
+  <dt id="py:data:sys.meta_path" data-pagefind-title="sys.meta_path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">meta_path</code></dt>
   <dd><p>A list of <a class="reference internal" href="../glossary.html#term-meta-path-finder"><span class="xref std std-term">meta path finder</span></a> objects that have their
 <a class="reference internal" href="importlib.html#py:method:importlib.abc.MetaPathFinder.find_spec"><code class="xref py method docutils literal">find_spec()</code></a> methods called to see if one
 of the objects can find the module to be imported. By default, it holds entries
@@ -2168,7 +2170,7 @@ if a <a class="reference internal" href="sys.html#py:data:sys.meta_path"><code c
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.modules"><code class="sig-name">modules</code></dt>
+  <dt id="py:data:sys.modules" data-pagefind-title="sys.modules" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">modules</code></dt>
   <dd><p>This is a dictionary that maps module names to modules which have already been
 loaded.  This can be manipulated to force reloading of modules and other tricks.
 However, replacing the dictionary will not necessarily work as expected and
@@ -2180,7 +2182,7 @@ other threads.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.orig_argv"><code class="sig-name">orig_argv</code></dt>
+  <dt id="py:data:sys.orig_argv" data-pagefind-title="sys.orig_argv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">orig_argv</code></dt>
   <dd><p>The list of the original command line arguments passed to the Python
 executable.</p>
 <p>The elements of <a class="reference internal" href="sys.html#py:data:sys.orig_argv"><code class="xref py data docutils literal">sys.orig_argv</code></a> are the arguments to the Python interpreter,
@@ -2193,7 +2195,7 @@ and missing from <a class="reference internal" href="sys.html#py:data:sys.argv">
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.path"><code class="sig-name">path</code></dt>
+  <dt id="py:data:sys.path" data-pagefind-title="sys.path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">path</code></dt>
   <dd><span id="index-4"></span>
 <p>A list of strings that specifies the search path for modules. Initialized from
 the environment variable :envvar:`PYTHONPATH`, plus an installation-dependent
@@ -2228,7 +2230,7 @@ extend <a class="reference internal" href="sys.html#py:data:sys.path"><code clas
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.path_hooks"><code class="sig-name">path_hooks</code></dt>
+  <dt id="py:data:sys.path_hooks" data-pagefind-title="sys.path_hooks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">path_hooks</code></dt>
   <dd><p>A list of callables that take a path argument to try to create a
 <a class="reference internal" href="../glossary.html#term-finder"><span class="xref std std-term">finder</span></a> for the path. If a finder can be created, it is to be
 returned by the callable, else raise <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>.</p>
@@ -2236,7 +2238,7 @@ returned by the callable, else raise <a class="reference internal" href="excepti
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.path_importer_cache"><code class="sig-name">path_importer_cache</code></dt>
+  <dt id="py:data:sys.path_importer_cache" data-pagefind-title="sys.path_importer_cache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">path_importer_cache</code></dt>
   <dd><p>A dictionary acting as a cache for <a class="reference internal" href="../glossary.html#term-finder"><span class="xref std std-term">finder</span></a> objects. The keys are
 paths that have been passed to <a class="reference internal" href="sys.html#py:data:sys.path_hooks"><code class="xref py data docutils literal">sys.path_hooks</code></a> and the values are
 the finders that are found. If a path is a valid file system path but no
@@ -2246,7 +2248,7 @@ stored.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.platform"><code class="sig-name">platform</code></dt>
+  <dt id="py:data:sys.platform" data-pagefind-title="sys.platform" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">platform</code></dt>
   <dd><p>A string containing a platform identifier. Known values are:</p>
 <table>
 <thead>
@@ -2358,7 +2360,7 @@ system’s identity.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.platlibdir"><code class="sig-name">platlibdir</code></dt>
+  <dt id="py:data:sys.platlibdir" data-pagefind-title="sys.platlibdir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">platlibdir</code></dt>
   <dd><p>Name of the platform-specific library directory. It is used to build the
 path of standard library and the paths of installed extension modules.</p>
 <p>It is equal to <code>"lib"</code> on most platforms. On Fedora and SuSE, it is equal
@@ -2385,7 +2387,7 @@ C extension modules of third-party packages</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.prefix"><code class="sig-name">prefix</code></dt>
+  <dt id="py:data:sys.prefix" data-pagefind-title="sys.prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">prefix</code></dt>
   <dd><p>A string giving the site-specific directory prefix where the platform
 independent Python files are installed; on Unix, the default is
 :file:`/usr/local`. This can be set at build time with the <a class="reference internal" href="../using/configure.html#std:cmdoption:--prefix"><code class="xref std cmdoption docutils literal">--prefix</code></a>
@@ -2410,8 +2412,8 @@ instead of <a class="reference internal" href="site.html#py:module:site" title="
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.ps1"><code class="sig-name">ps1</code></dt>
-  <dt id="py:data:sys.ps2"><code class="sig-name">ps2</code></dt>
+  <dt id="py:data:sys.ps1" data-pagefind-title="sys.ps1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ps1</code></dt>
+  <dt id="py:data:sys.ps2" data-pagefind-title="sys.ps2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ps2</code></dt>
   <dd><span id="index-5"></span>
 <p>Strings specifying the primary and secondary prompt of the interpreter.  These
 are only defined if the interpreter is in interactive mode.  Their initial
@@ -2422,7 +2424,7 @@ implement a dynamic prompt.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.setdlopenflags"><code class="sig-name">setdlopenflags(n)</code></dt>
+  <dt id="py:function:sys.setdlopenflags" data-pagefind-title="sys.setdlopenflags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setdlopenflags(n)</code></dt>
   <dd><p>Set the flags used by the interpreter for <a href="#" class="broken-link"><code class="xref c function docutils literal">dlopen()</code></a> calls, such as when
 the interpreter loads extension modules.  Among other things, this will enable a
 lazy resolving of symbols when importing a module, if called as
@@ -2437,7 +2439,7 @@ can be found in the <a class="reference internal" href="os.html#py:module:os" ti
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.set_int_max_str_digits"><code class="sig-name">set_int_max_str_digits(maxdigits)</code></dt>
+  <dt id="py:function:sys.set_int_max_str_digits" data-pagefind-title="sys.set_int_max_str_digits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_int_max_str_digits(maxdigits)</code></dt>
   <dd><p>Set the <a href="stdtypes.html#int-max-str-digits">integer string conversion length limitation</a> used by this interpreter. See also
 <a class="reference internal" href="sys.html#py:function:sys.get_int_max_str_digits"><code class="xref py function docutils literal">get_int_max_str_digits()</code></a>.</p>
 <div class="versionadded">
@@ -2446,7 +2448,7 @@ can be found in the <a class="reference internal" href="os.html#py:module:os" ti
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.setprofile"><code class="sig-name">setprofile(profilefunc)</code></dt>
+  <dt id="py:function:sys.setprofile" data-pagefind-title="sys.setprofile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setprofile(profilefunc)</code></dt>
   <dd><span id="index-6"></span>
 <p>Set the system’s profile function, which allows you to implement a Python source
 code profiler in Python.  See chapter <a href="profile.html#profile">The Python Profilers</a> for more information on the
@@ -2497,7 +2499,7 @@ a built-in.  <em>arg</em> is the C function object.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.setrecursionlimit"><code class="sig-name">setrecursionlimit(limit)</code></dt>
+  <dt id="py:function:sys.setrecursionlimit" data-pagefind-title="sys.setrecursionlimit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setrecursionlimit(limit)</code></dt>
   <dd><p>Set the maximum depth of the Python interpreter stack to <em>limit</em>.  This limit
 prevents infinite recursion from causing an overflow of the C stack and crashing
 Python.</p>
@@ -2515,7 +2517,7 @@ low at the current recursion depth.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.setswitchinterval"><code class="sig-name">setswitchinterval(interval)</code></dt>
+  <dt id="py:function:sys.setswitchinterval" data-pagefind-title="sys.setswitchinterval" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setswitchinterval(interval)</code></dt>
   <dd><p>Set the interpreter’s thread switch interval (in seconds).  This floating-point
 value determines the ideal duration of the “timeslices” allocated to
 concurrently running Python threads.  Please note that the actual value
@@ -2529,7 +2531,7 @@ own scheduler.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.settrace"><code class="sig-name">settrace(tracefunc)</code></dt>
+  <dt id="py:function:sys.settrace" data-pagefind-title="sys.settrace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">settrace(tracefunc)</code></dt>
   <dd><span id="index-7"></span>
 <p>Set the system’s trace function, which allows you to implement a Python
 source code debugger in Python.  The function is thread-specific; for a
@@ -2623,7 +2625,7 @@ itself immediately on each frame).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.set_asyncgen_hooks"><code class="sig-name">set_asyncgen_hooks([firstiter] [, finalizer])</code></dt>
+  <dt id="py:function:sys.set_asyncgen_hooks" data-pagefind-title="sys.set_asyncgen_hooks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_asyncgen_hooks([firstiter] [, finalizer])</code></dt>
   <dd><p>Accepts two optional keyword arguments which are callables that accept an
 <a class="reference internal" href="../glossary.html#term-asynchronous-generator-iterator"><span class="xref std std-term">asynchronous generator iterator</span></a> as an argument. The <em>firstiter</em>
 callable will be called when an asynchronous generator is iterated for the
@@ -2654,7 +2656,7 @@ for details.)</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.set_coroutine_origin_tracking_depth"><code class="sig-name">set_coroutine_origin_tracking_depth(depth)</code></dt>
+  <dt id="py:function:sys.set_coroutine_origin_tracking_depth" data-pagefind-title="sys.set_coroutine_origin_tracking_depth" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_coroutine_origin_tracking_depth(depth)</code></dt>
   <dd><p>Allows enabling or disabling coroutine origin tracking. When
 enabled, the <code>cr_origin</code> attribute on coroutine objects will
 contain a tuple of (filename, line number, function name) tuples
@@ -2676,7 +2678,7 @@ for details.)  Use it only for debugging purposes.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.activate_stack_trampoline"><code class="sig-name">activate_stack_trampoline(backend, /)</code></dt>
+  <dt id="py:function:sys.activate_stack_trampoline" data-pagefind-title="sys.activate_stack_trampoline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">activate_stack_trampoline(backend, /)</code></dt>
   <dd><p>Activate the stack profiler trampoline <em>backend</em>.
 The only supported backend is <code>"perf"</code>.</p>
 <p>Stack trampolines cannot be activated if the JIT is active.</p>
@@ -2699,7 +2701,7 @@ The only supported backend is <code>"perf"</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.deactivate_stack_trampoline"><code class="sig-name">deactivate_stack_trampoline()</code></dt>
+  <dt id="py:function:sys.deactivate_stack_trampoline" data-pagefind-title="sys.deactivate_stack_trampoline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">deactivate_stack_trampoline()</code></dt>
   <dd><p>Deactivate the current stack profiler trampoline backend.</p>
 <p>If no stack profiler is activated, this function has no effect.</p>
 <div class="directive-error">
@@ -2712,7 +2714,7 @@ The only supported backend is <code>"perf"</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.is_stack_trampoline_active"><code class="sig-name">is_stack_trampoline_active()</code></dt>
+  <dt id="py:function:sys.is_stack_trampoline_active" data-pagefind-title="sys.is_stack_trampoline_active" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_stack_trampoline_active()</code></dt>
   <dd><p>Return <code>True</code> if a stack profiler trampoline is active.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -2724,7 +2726,7 @@ The only supported backend is <code>"perf"</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.remote_exec"><code class="sig-name">remote_exec(pid, script)</code></dt>
+  <dt id="py:function:sys.remote_exec" data-pagefind-title="sys.remote_exec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remote_exec(pid, script)</code></dt>
   <dd><p>Executes <em>script</em>, a file containing Python code in the remote
 process with the given <em>pid</em>.</p>
 <p>This function returns immediately, and the code will be executed by the
@@ -2767,7 +2769,7 @@ local and remote interpreters must be the same exact version.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys._enablelegacywindowsfsencoding"><code class="sig-name">_enablelegacywindowsfsencoding()</code></dt>
+  <dt id="py:function:sys._enablelegacywindowsfsencoding" data-pagefind-title="sys._enablelegacywindowsfsencoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_enablelegacywindowsfsencoding()</code></dt>
   <dd><p>Changes the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a> to ‘mbcs’ and
 ‘replace’ respectively, for consistency with versions of Python prior to
 3.6.</p>
@@ -2797,9 +2799,9 @@ somewhere. Use :envvar:`PYTHONLEGACYWINDOWSFSENCODING` instead.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.stdin"><code class="sig-name">stdin</code></dt>
-  <dt id="py:data:sys.stdout"><code class="sig-name">stdout</code></dt>
-  <dt id="py:data:sys.stderr"><code class="sig-name">stderr</code></dt>
+  <dt id="py:data:sys.stdin" data-pagefind-title="sys.stdin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stdin</code></dt>
+  <dt id="py:data:sys.stdout" data-pagefind-title="sys.stdout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stdout</code></dt>
+  <dt id="py:data:sys.stderr" data-pagefind-title="sys.stderr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stderr</code></dt>
   <dd><p><a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">File objects</span></a> used by the interpreter for standard
 input, output and errors:</p>
 <ul>
@@ -2862,9 +2864,9 @@ do not support the <code class="xref py attribute docutils literal">buffer</code
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.__stdin__"><code class="sig-name">__stdin__</code></dt>
-  <dt id="py:data:sys.__stdout__"><code class="sig-name">__stdout__</code></dt>
-  <dt id="py:data:sys.__stderr__"><code class="sig-name">__stderr__</code></dt>
+  <dt id="py:data:sys.__stdin__" data-pagefind-title="sys.__stdin__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__stdin__</code></dt>
+  <dt id="py:data:sys.__stdout__" data-pagefind-title="sys.__stdout__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__stdout__</code></dt>
+  <dt id="py:data:sys.__stderr__" data-pagefind-title="sys.__stderr__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__stderr__</code></dt>
   <dd><p>These objects contain the original values of <code>stdin</code>, <code>stderr</code> and
 <code>stdout</code> at the start of the program.  They are used during finalization,
 and could be useful to print to the actual standard stream no matter if the
@@ -2883,7 +2885,7 @@ to a console and Python apps started with <strong class="program">pythonw</stron
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.stdlib_module_names"><code class="sig-name">stdlib_module_names</code></dt>
+  <dt id="py:data:sys.stdlib_module_names" data-pagefind-title="sys.stdlib_module_names" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stdlib_module_names</code></dt>
   <dd><p>A frozenset of strings containing the names of standard library modules.</p>
 <p>It is the same on all platforms. Modules which are not available on
 some platforms and modules disabled at Python build are also listed.
@@ -2900,11 +2902,11 @@ listed.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.thread_info"><code class="sig-name">thread_info</code></dt>
+  <dt id="py:data:sys.thread_info" data-pagefind-title="sys.thread_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">thread_info</code></dt>
   <dd><p>A <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> holding information about the thread
 implementation.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.thread_info.name"><code class="sig-name">thread_info.name</code></dt>
+  <dt id="py:attribute:sys.thread_info.name" data-pagefind-title="sys.thread_info.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">thread_info.name</code></dt>
   <dd><p>The name of the thread implementation:</p>
 <ul>
 <li><p><code>"nt"</code>: Windows threads</p>
@@ -2920,7 +2922,7 @@ implementation.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.thread_info.lock"><code class="sig-name">thread_info.lock</code></dt>
+  <dt id="py:attribute:sys.thread_info.lock" data-pagefind-title="sys.thread_info.lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">thread_info.lock</code></dt>
   <dd><p>The name of the lock implementation:</p>
 <ul>
 <li><p><code>"semaphore"</code>: a lock uses a semaphore</p>
@@ -2933,7 +2935,7 @@ implementation.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sys.thread_info.version"><code class="sig-name">thread_info.version</code></dt>
+  <dt id="py:attribute:sys.thread_info.version" data-pagefind-title="sys.thread_info.version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">thread_info.version</code></dt>
   <dd><p>The name and version of the thread library.
 It is a string, or <code>None</code> if this information is unknown.</p>
 </dd>
@@ -2944,7 +2946,7 @@ It is a string, or <code>None</code> if this information is unknown.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.tracebacklimit"><code class="sig-name">tracebacklimit</code></dt>
+  <dt id="py:data:sys.tracebacklimit" data-pagefind-title="sys.tracebacklimit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tracebacklimit</code></dt>
   <dd><p>When this variable is set to an integer value, it determines the maximum number
 of levels of traceback information printed when an unhandled exception occurs.
 The default is <code>1000</code>.  When set to <code>0</code> or less, all traceback information
@@ -2952,7 +2954,7 @@ is suppressed and only the exception type and value are printed.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.unraisablehook"><code class="sig-name">unraisablehook(unraisable, /)</code></dt>
+  <dt id="py:function:sys.unraisablehook" data-pagefind-title="sys.unraisablehook" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unraisablehook(unraisable, /)</code></dt>
   <dd><p>Handle an unraisable exception.</p>
 <p>Called when an exception has occurred but there is no way for Python to
 handle it. For example, when a destructor raises an exception or during
@@ -3003,7 +3005,7 @@ hook completes to avoid resurrecting objects.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.version"><code class="sig-name">version</code></dt>
+  <dt id="py:data:sys.version" data-pagefind-title="sys.version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">version</code></dt>
   <dd><p>A string containing the version number of the Python interpreter plus additional
 information on the build number and compiler used.  This string is displayed
 when the interactive interpreter is started.  Do not extract version information
@@ -3012,7 +3014,7 @@ out of it, rather, use <a class="reference internal" href="sys.html#py:data:sys.
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.api_version"><code class="sig-name">api_version</code></dt>
+  <dt id="py:data:sys.api_version" data-pagefind-title="sys.api_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">api_version</code></dt>
   <dd><p>The C API version, equivalent to the C macro <a class="reference internal" href="../c-api/module.html#c:macro:PYTHON_API_VERSION"><code class="xref c macro docutils literal">PYTHON_API_VERSION</code></a>.
 Defined for backwards compatibility.</p>
 <p>Currently, this constant is not updated in new Python versions, and is not
@@ -3020,7 +3022,7 @@ useful for versioning. This may change in the future.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.version_info"><code class="sig-name">version_info</code></dt>
+  <dt id="py:data:sys.version_info" data-pagefind-title="sys.version_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">version_info</code></dt>
   <dd><p>A tuple containing the five components of the version number: <em>major</em>, <em>minor</em>,
 <em>micro</em>, <em>releaselevel</em>, and <em>serial</em>.  All values except <em>releaselevel</em> are
 integers; the release level is <code>'alpha'</code>, <code>'beta'</code>, <code>'candidate'</code>, or
@@ -3035,14 +3037,14 @@ and so on.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.warnoptions"><code class="sig-name">warnoptions</code></dt>
+  <dt id="py:data:sys.warnoptions" data-pagefind-title="sys.warnoptions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">warnoptions</code></dt>
   <dd><p>This is an implementation detail of the warnings framework; do not modify this
 value.  Refer to the <a class="reference internal" href="warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module for more information on the warnings
 framework.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys.winver"><code class="sig-name">winver</code></dt>
+  <dt id="py:data:sys.winver" data-pagefind-title="sys.winver" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">winver</code></dt>
   <dd><p>The version number used to form registry keys on Windows platforms. This is
 stored as string resource 1000 in the Python DLL.  The value is normally the
 major and minor versions of the running Python interpreter.  It is provided in the <a class="reference internal" href="sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a>
@@ -3062,7 +3064,7 @@ See  <a class="reference internal" href="sys.monitoring.html#py:module:sys.monit
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sys._xoptions"><code class="sig-name">_xoptions</code></dt>
+  <dt id="py:data:sys._xoptions" data-pagefind-title="sys._xoptions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_xoptions</code></dt>
   <dd><p>A dictionary of the various implementation-specific flags passed through
 the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X</code></a> command-line option.  Option names are either mapped to
 their values, if given explicitly, or to <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>.  Example:</p>

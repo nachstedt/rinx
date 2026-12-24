@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reflection — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -253,7 +255,7 @@
       
       <h1 id="reflection">Reflection</h1>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetBuiltins"><code class="sig-name">PyObject* PyEval_GetBuiltins(void)</code></dt>
+  <dt id="c:function:PyEval_GetBuiltins" data-pagefind-title="PyEval_GetBuiltins" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_GetBuiltins(void)</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.13:</span></p>
 <p>Use <a class="reference internal" href="reflection.html#c:function:PyEval_GetFrameBuiltins"><code class="xref c function docutils literal">PyEval_GetFrameBuiltins()</code></a> instead.</p>
@@ -263,7 +265,7 @@ or the interpreter of the thread state if no frame is currently executing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetLocals"><code class="sig-name">PyObject* PyEval_GetLocals(void)</code></dt>
+  <dt id="c:function:PyEval_GetLocals" data-pagefind-title="PyEval_GetLocals" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_GetLocals(void)</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.13:</span></p>
 <p>Use either <a class="reference internal" href="reflection.html#c:function:PyEval_GetFrameLocals"><code class="xref c function docutils literal">PyEval_GetFrameLocals()</code></a> to obtain the same behaviour as calling
@@ -290,7 +292,7 @@ additional details.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetGlobals"><code class="sig-name">PyObject* PyEval_GetGlobals(void)</code></dt>
+  <dt id="c:function:PyEval_GetGlobals" data-pagefind-title="PyEval_GetGlobals" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_GetGlobals(void)</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.13:</span></p>
 <p>Use <a class="reference internal" href="reflection.html#c:function:PyEval_GetFrameGlobals"><code class="xref c function docutils literal">PyEval_GetFrameGlobals()</code></a> instead.</p>
@@ -300,14 +302,14 @@ or <code>NULL</code> if no frame is currently executing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetFrame"><code class="sig-name">PyFrameObject* PyEval_GetFrame(void)</code></dt>
+  <dt id="c:function:PyEval_GetFrame" data-pagefind-title="PyEval_GetFrame" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyFrameObject* PyEval_GetFrame(void)</code></dt>
   <dd><p>Return the <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>’s frame, which is <code>NULL</code> if no frame is
 currently executing.</p>
 <p>See also <a class="reference internal" href="init.html#c:function:PyThreadState_GetFrame"><code class="xref c function docutils literal">PyThreadState_GetFrame()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetFrameBuiltins"><code class="sig-name">PyObject* PyEval_GetFrameBuiltins(void)</code></dt>
+  <dt id="c:function:PyEval_GetFrameBuiltins" data-pagefind-title="PyEval_GetFrameBuiltins" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_GetFrameBuiltins(void)</code></dt>
   <dd><p>Return a dictionary of the builtins in the current execution frame,
 or the interpreter of the thread state if no frame is currently executing.</p>
 <div class="versionadded">
@@ -316,7 +318,7 @@ or the interpreter of the thread state if no frame is currently executing.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetFrameLocals"><code class="sig-name">PyObject* PyEval_GetFrameLocals(void)</code></dt>
+  <dt id="c:function:PyEval_GetFrameLocals" data-pagefind-title="PyEval_GetFrameLocals" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_GetFrameLocals(void)</code></dt>
   <dd><p>Return a dictionary of the local variables in the current execution frame,
 or <code>NULL</code> if no frame is currently executing. Equivalent to calling
 <a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals()</code></a> in Python code.</p>
@@ -329,7 +331,7 @@ on the result of <a class="reference internal" href="reflection.html#c:function:
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetFrameGlobals"><code class="sig-name">PyObject* PyEval_GetFrameGlobals(void)</code></dt>
+  <dt id="c:function:PyEval_GetFrameGlobals" data-pagefind-title="PyEval_GetFrameGlobals" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyEval_GetFrameGlobals(void)</code></dt>
   <dd><p>Return a dictionary of the global variables in the current execution frame,
 or <code>NULL</code> if no frame is currently executing. Equivalent to calling
 <a class="reference internal" href="../library/functions.html#py:function:globals"><code class="xref py function docutils literal">globals()</code></a> in Python code.</p>
@@ -339,13 +341,13 @@ or <code>NULL</code> if no frame is currently executing. Equivalent to calling
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetFuncName"><code class="sig-name">const char* PyEval_GetFuncName(PyObject *func)</code></dt>
+  <dt id="c:function:PyEval_GetFuncName" data-pagefind-title="PyEval_GetFuncName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyEval_GetFuncName(PyObject *func)</code></dt>
   <dd><p>Return the name of <em>func</em> if it is a function, class or instance object, else the
 name of <em>func</em>s type.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyEval_GetFuncDesc"><code class="sig-name">const char* PyEval_GetFuncDesc(PyObject *func)</code></dt>
+  <dt id="c:function:PyEval_GetFuncDesc" data-pagefind-title="PyEval_GetFuncDesc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyEval_GetFuncDesc(PyObject *func)</code></dt>
   <dd><p>Return a description string, depending on the type of <em>func</em>.
 Return values include “()” for functions and methods, “ constructor”,
 “ instance”, and “ object”.  Concatenated with the result of

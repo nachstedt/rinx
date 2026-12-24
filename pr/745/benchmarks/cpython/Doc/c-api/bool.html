@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boolean Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -270,19 +272,19 @@ two booleans, <a class="reference internal" href="bool.html#c:member:Py_False"><
 creation and deletion functions don’t apply to booleans.  The following macros
 are available, however.</p>
 <dl class="c member">
-  <dt id="c:member:PyBool_Type"><code class="sig-name">PyTypeObject PyBool_Type</code></dt>
+  <dt id="c:member:PyBool_Type" data-pagefind-title="PyBool_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyBool_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python boolean type; it
 is the same object as <a class="reference internal" href="../library/functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBool_Check"><code class="sig-name">int PyBool_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyBool_Check" data-pagefind-title="PyBool_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyBool_Check(PyObject *o)</code></dt>
   <dd><p>Return true if <em>o</em> is of type <a class="reference internal" href="bool.html#c:member:PyBool_Type"><code class="xref c member docutils literal">PyBool_Type</code></a>.  This function always
 succeeds.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_False"><code class="sig-name">PyObject* Py_False</code></dt>
+  <dt id="c:member:Py_False" data-pagefind-title="Py_False" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* Py_False</code></dt>
   <dd><p>The Python <code>False</code> object.  This object has no methods and is
 <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
 <div class="versionchanged">
@@ -292,7 +294,7 @@ succeeds.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_True"><code class="sig-name">PyObject* Py_True</code></dt>
+  <dt id="c:member:Py_True" data-pagefind-title="Py_True" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* Py_True</code></dt>
   <dd><p>The Python <code>True</code> object.  This object has no methods and is
 <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
 <div class="versionchanged">
@@ -302,17 +304,17 @@ succeeds.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_RETURN_FALSE"><code class="sig-name">Py_RETURN_FALSE</code></dt>
+  <dt id="c:macro:Py_RETURN_FALSE" data-pagefind-title="Py_RETURN_FALSE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_RETURN_FALSE</code></dt>
   <dd><p>Return <a class="reference internal" href="bool.html#c:member:Py_False"><code class="xref c member docutils literal">Py_False</code></a> from a function.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_RETURN_TRUE"><code class="sig-name">Py_RETURN_TRUE</code></dt>
+  <dt id="c:macro:Py_RETURN_TRUE" data-pagefind-title="Py_RETURN_TRUE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_RETURN_TRUE</code></dt>
   <dd><p>Return <a class="reference internal" href="bool.html#c:member:Py_True"><code class="xref c member docutils literal">Py_True</code></a> from a function.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBool_FromLong"><code class="sig-name">PyObject* PyBool_FromLong(long v)</code></dt>
+  <dt id="c:function:PyBool_FromLong" data-pagefind-title="PyBool_FromLong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyBool_FromLong(long v)</code></dt>
   <dd><p>Return <a class="reference internal" href="bool.html#c:member:Py_True"><code class="xref c member docutils literal">Py_True</code></a> or <a class="reference internal" href="bool.html#c:member:Py_False"><code class="xref c member docutils literal">Py_False</code></a>, depending on the truth value of <em>v</em>.</p>
 </dd>
 </dl>

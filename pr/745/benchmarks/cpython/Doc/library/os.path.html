@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>os.path — Common pathname manipulations — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -363,7 +365,7 @@
       
       <h1 id="os-path-common-pathname-manipulations"><code class="xref py module docutils literal">os.path</code> — Common pathname manipulations</h1>
 <dl class="py module">
-  <dt id="py:module:os.path"><code class="sig-name">os.path</code></dt>
+  <dt id="py:module:os.path" data-pagefind-title="os.path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">os.path</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/genericpath.py`, :source:`Lib/posixpath.py` (for POSIX) and
@@ -412,7 +414,7 @@ raising an exception for paths that contain characters or bytes
 unrepresentable at the OS level.</p>
 </div>
 <dl class="py function">
-  <dt id="py:function:os.path.abspath"><code class="sig-name">abspath(path)</code></dt>
+  <dt id="py:function:os.path.abspath" data-pagefind-title="os.path.abspath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">abspath(path)</code></dt>
   <dd><p>Return a normalized absolutized version of the pathname <em>path</em>. On most
 platforms, this is equivalent to calling the function <a class="reference internal" href="os.path.html#py:function:os.path.normpath"><code class="xref py function docutils literal">normpath()</code></a> as
 follows: <code>normpath(join(os.getcwd(), path))</code>.</p>
@@ -423,7 +425,7 @@ follows: <code>normpath(join(os.getcwd(), path))</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.basename"><code class="sig-name">basename(path, /)</code></dt>
+  <dt id="py:function:os.path.basename" data-pagefind-title="os.path.basename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">basename(path, /)</code></dt>
   <dd><p>Return the base name of pathname <em>path</em>.  This is the second element of the
 pair returned by passing <em>path</em> to the function <a class="reference internal" href="os.path.html#py:function:os.path.split"><code class="xref py function docutils literal">split()</code></a>.  Note that
 the result of this function is different
@@ -437,7 +439,7 @@ empty string (<code>''</code>).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.commonpath"><code class="sig-name">commonpath(paths)</code></dt>
+  <dt id="py:function:os.path.commonpath" data-pagefind-title="os.path.commonpath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">commonpath(paths)</code></dt>
   <dd><p>Return the longest common sub-path of each pathname in the iterable
 <em>paths</em>.  Raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>paths</em> contain both absolute
 and relative pathnames, if <em>paths</em> are on different drives, or
@@ -457,7 +459,7 @@ valid path.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.commonprefix"><code class="sig-name">commonprefix(list, /)</code></dt>
+  <dt id="py:function:os.path.commonprefix" data-pagefind-title="os.path.commonprefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">commonprefix(list, /)</code></dt>
   <dd><p>Return the longest path prefix (taken character-by-character) that is a
 prefix of all paths in  <em>list</em>.  If <em>list</em> is empty, return the empty string
 (<code>''</code>).</p>
@@ -480,7 +482,7 @@ character at a time.  To obtain a valid path, see
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.dirname"><code class="sig-name">dirname(path, /)</code></dt>
+  <dt id="py:function:os.path.dirname" data-pagefind-title="os.path.dirname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dirname(path, /)</code></dt>
   <dd><p>Return the directory name of pathname <em>path</em>.  This is the first element of
 the pair returned by passing <em>path</em> to the function <a class="reference internal" href="os.path.html#py:function:os.path.split"><code class="xref py function docutils literal">split()</code></a>.</p>
 <div class="versionchanged">
@@ -490,7 +492,7 @@ the pair returned by passing <em>path</em> to the function <a class="reference i
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.exists"><code class="sig-name">exists(path)</code></dt>
+  <dt id="py:function:os.path.exists" data-pagefind-title="os.path.exists" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exists(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> refers to an existing path or an open
 file descriptor.  Returns <code>False</code> for broken symbolic links.  On
 some platforms, this function may return <code>False</code> if permission is
@@ -508,7 +510,7 @@ open file descriptor, <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.lexists"><code class="sig-name">lexists(path)</code></dt>
+  <dt id="py:function:os.path.lexists" data-pagefind-title="os.path.lexists" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lexists(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> refers to an existing path, including
 broken symbolic links.   Equivalent to <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">exists()</code></a> on platforms lacking
 <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a>.</p>
@@ -520,7 +522,7 @@ broken symbolic links.   Equivalent to <a class="reference internal" href="os.pa
 </dl>
 <span id="index-1"></span>
 <dl class="py function">
-  <dt id="py:function:os.path.expanduser"><code class="sig-name">expanduser(path)</code></dt>
+  <dt id="py:function:os.path.expanduser" data-pagefind-title="os.path.expanduser" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">expanduser(path)</code></dt>
   <dd><p>On Unix and Windows, return the argument with an initial component of <code>~</code> or
 <code>~user</code> replaced by that <em>user</em>’s home directory.</p>
 <span id="index-2"></span>
@@ -546,7 +548,7 @@ returned unchanged.</p>
 </dl>
 <span id="index-3"></span>
 <dl class="py function">
-  <dt id="py:function:os.path.expandvars"><code class="sig-name">expandvars(path)</code></dt>
+  <dt id="py:function:os.path.expandvars" data-pagefind-title="os.path.expandvars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">expandvars(path)</code></dt>
   <dd><p>Return the argument with environment variables expanded.  Substrings of the form
 <code>$name</code> or <code>${name}</code> are replaced by the value of environment variable
 <em>name</em>.  Malformed variable names and references to non-existing variables are
@@ -560,14 +562,14 @@ left unchanged.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.getatime"><code class="sig-name">getatime(path, /)</code></dt>
+  <dt id="py:function:os.path.getatime" data-pagefind-title="os.path.getatime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getatime(path, /)</code></dt>
   <dd><p>Return the time of last access of <em>path</em>.  The return value is a floating-point number giving
 the number of seconds since the epoch (see the  <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module).  Raise
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or is inaccessible.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.getmtime"><code class="sig-name">getmtime(path, /)</code></dt>
+  <dt id="py:function:os.path.getmtime" data-pagefind-title="os.path.getmtime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getmtime(path, /)</code></dt>
   <dd><p>Return the time of last modification of <em>path</em>.  The return value is a floating-point number
 giving the number of seconds since the epoch (see the  <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module).
 Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or is inaccessible.</p>
@@ -578,7 +580,7 @@ Raise <a class="reference internal" href="exceptions.html#py:exception:OSError">
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.getctime"><code class="sig-name">getctime(path, /)</code></dt>
+  <dt id="py:function:os.path.getctime" data-pagefind-title="os.path.getctime" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getctime(path, /)</code></dt>
   <dd><p>Return the system’s ctime which, on some systems (like Unix) is the time of the
 last metadata change, and, on others (like Windows), is the creation time for <em>path</em>.
 The return value is a number giving the number of seconds since the epoch (see
@@ -591,7 +593,7 @@ is inaccessible.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.getsize"><code class="sig-name">getsize(path, /)</code></dt>
+  <dt id="py:function:os.path.getsize" data-pagefind-title="os.path.getsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getsize(path, /)</code></dt>
   <dd><p>Return the size, in bytes, of <em>path</em>.  Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the file does
 not exist or is inaccessible.</p>
 <div class="versionchanged">
@@ -601,7 +603,7 @@ not exist or is inaccessible.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.isabs"><code class="sig-name">isabs(path, /)</code></dt>
+  <dt id="py:function:os.path.isabs" data-pagefind-title="os.path.isabs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isabs(path, /)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> is an absolute pathname.  On Unix, that means it
 begins with a slash, on Windows that it begins with two (back)slashes, or a
 drive letter, colon, and (back)slash together.</p>
@@ -617,7 +619,7 @@ drive letter, colon, and (back)slash together.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.isfile"><code class="sig-name">isfile(path)</code></dt>
+  <dt id="py:function:os.path.isfile" data-pagefind-title="os.path.isfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isfile(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> is an <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">existing</code></a> regular file.
 This follows symbolic links, so both <a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">islink()</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.isfile"><code class="xref py function docutils literal">isfile()</code></a> can
 be true for the same path.</p>
@@ -628,7 +630,7 @@ be true for the same path.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.isdir"><code class="sig-name">isdir(path, /)</code></dt>
+  <dt id="py:function:os.path.isdir" data-pagefind-title="os.path.isdir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isdir(path, /)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> is an <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">existing</code></a> directory.  This
 follows symbolic links, so both <a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">islink()</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">isdir()</code></a> can be true
 for the same path.</p>
@@ -639,7 +641,7 @@ for the same path.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.isjunction"><code class="sig-name">isjunction(path)</code></dt>
+  <dt id="py:function:os.path.isjunction" data-pagefind-title="os.path.isjunction" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isjunction(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> refers to an <a class="reference internal" href="os.path.html#py:function:os.path.lexists"><code class="xref py function docutils literal">existing</code></a> directory
 entry that is a junction.  Always return <code>False</code> if junctions are not
 supported on the current platform.</p>
@@ -649,7 +651,7 @@ supported on the current platform.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.islink"><code class="sig-name">islink(path)</code></dt>
+  <dt id="py:function:os.path.islink" data-pagefind-title="os.path.islink" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">islink(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> refers to an <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">existing</code></a> directory
 entry that is a symbolic link.  Always <code>False</code> if symbolic links are not
 supported by the Python runtime.</p>
@@ -660,7 +662,7 @@ supported by the Python runtime.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.ismount"><code class="sig-name">ismount(path)</code></dt>
+  <dt id="py:function:os.path.ismount" data-pagefind-title="os.path.ismount" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ismount(path)</code></dt>
   <dd><p>Return <code>True</code> if pathname <em>path</em> is a :dfn:`mount point`: a point in a
 file system where a different file system has been mounted.  On POSIX, the
 function checks whether <em>path</em>’s parent, :file:`{path}/..`, is on a different
@@ -682,7 +684,7 @@ and a share UNC are always mount points, and for any other path
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.isdevdrive"><code class="sig-name">isdevdrive(path)</code></dt>
+  <dt id="py:function:os.path.isdevdrive" data-pagefind-title="os.path.isdevdrive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isdevdrive(path)</code></dt>
   <dd><p>Return <code>True</code> if pathname <em>path</em> is located on a Windows Dev Drive.
 A Dev Drive is optimized for developer scenarios, and offers faster
 performance for reading and writing files. It is recommended for use for
@@ -702,7 +704,7 @@ for information on enabling and creating Dev Drives.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.isreserved"><code class="sig-name">isreserved(path)</code></dt>
+  <dt id="py:function:os.path.isreserved" data-pagefind-title="os.path.isreserved" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isreserved(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> is a reserved pathname on the current system.</p>
 <p>On Windows, reserved filenames include those that end with a space or dot;
 those that contain colons (i.e. file streams such as “name:stream”),
@@ -726,7 +728,7 @@ the rules become broadly available.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.join"><code class="sig-name">join(path, /, *paths)</code></dt>
+  <dt id="py:function:os.path.join" data-pagefind-title="os.path.join" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">join(path, /, *paths)</code></dt>
   <dd><p>Join one or more path segments intelligently.  The return value is the
 concatenation of <em>path</em> and all members of <em>*paths</em>, with exactly one
 directory separator following each non-empty part, except the last. That is,
@@ -747,7 +749,7 @@ directory on drive :file:`C:` (:file:`c:foo`), not :file:`c:\\foo`.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.normcase"><code class="sig-name">normcase(path, /)</code></dt>
+  <dt id="py:function:os.path.normcase" data-pagefind-title="os.path.normcase" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">normcase(path, /)</code></dt>
   <dd><p>Normalize the case of a pathname.  On Windows, convert all characters in the
 pathname to lowercase, and also convert forward slashes to backward slashes.
 On other operating systems, return the path unchanged.</p>
@@ -758,7 +760,7 @@ On other operating systems, return the path unchanged.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.normpath"><code class="sig-name">normpath(path)</code></dt>
+  <dt id="py:function:os.path.normpath" data-pagefind-title="os.path.normpath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">normpath(path)</code></dt>
   <dd><p>Normalize a pathname by collapsing redundant separators and up-level
 references so that <code>A//B</code>, <code>A/B/</code>, <code>A/./B</code> and <code>A/foo/../B</code> all
 become <code>A/B</code>.  This string manipulation may change the meaning of a path
@@ -780,7 +782,7 @@ single character.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.realpath"><code class="sig-name">realpath(path, /, *, strict=False)</code></dt>
+  <dt id="py:function:os.path.realpath" data-pagefind-title="os.path.realpath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">realpath(path, /, *, strict=False)</code></dt>
   <dd><p>Return the canonical path of the specified filename, eliminating any symbolic
 links encountered in the path (if they are supported by the operating
 system). On Windows, this function will also resolve MS-DOS (also called 8.3)
@@ -829,7 +831,7 @@ was added.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:os.path.ALLOW_MISSING"><code class="sig-name">ALLOW_MISSING</code></dt>
+  <dt id="py:data:os.path.ALLOW_MISSING" data-pagefind-title="os.path.ALLOW_MISSING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ALLOW_MISSING</code></dt>
   <dd><p>Special value used for the <em>strict</em> argument in <a class="reference internal" href="os.path.html#py:function:os.path.realpath"><code class="xref py function docutils literal">realpath()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -837,7 +839,7 @@ was added.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.relpath"><code class="sig-name">relpath(path, start=os.curdir)</code></dt>
+  <dt id="py:function:os.path.relpath" data-pagefind-title="os.path.relpath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">relpath(path, start=os.curdir)</code></dt>
   <dd><p>Return a relative filepath to <em>path</em> either from the current directory or
 from an optional <em>start</em> directory.  This is a path computation:  the
 filesystem is not accessed to confirm the existence or nature of <em>path</em> or
@@ -851,7 +853,7 @@ are on different drives.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.samefile"><code class="sig-name">samefile(path1, path2, /)</code></dt>
+  <dt id="py:function:os.path.samefile" data-pagefind-title="os.path.samefile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">samefile(path1, path2, /)</code></dt>
   <dd><p>Return <code>True</code> if both pathname arguments refer to the same file or directory.
 This is determined by the device number and i-node number and raises an
 exception if an <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a> call on either pathname fails.</p>
@@ -870,7 +872,7 @@ exception if an <a class="reference internal" href="os.html#py:function:os.stat"
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.sameopenfile"><code class="sig-name">sameopenfile(fp1, fp2)</code></dt>
+  <dt id="py:function:os.path.sameopenfile" data-pagefind-title="os.path.sameopenfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sameopenfile(fp1, fp2)</code></dt>
   <dd><p>Return <code>True</code> if the file descriptors <em>fp1</em> and <em>fp2</em> refer to the same file.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
@@ -883,7 +885,7 @@ exception if an <a class="reference internal" href="os.html#py:function:os.stat"
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.samestat"><code class="sig-name">samestat(stat1, stat2, /)</code></dt>
+  <dt id="py:function:os.path.samestat" data-pagefind-title="os.path.samestat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">samestat(stat1, stat2, /)</code></dt>
   <dd><p>Return <code>True</code> if the stat tuples <em>stat1</em> and <em>stat2</em> refer to the same file.
 These structures may have been returned by <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat()</code></a>,
 <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a>, or <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>.  This function implements the
@@ -895,7 +897,7 @@ underlying comparison used by <a class="reference internal" href="os.path.html#p
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.split"><code class="sig-name">split(path, /)</code></dt>
+  <dt id="py:function:os.path.split" data-pagefind-title="os.path.split" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">split(path, /)</code></dt>
   <dd><p>Split the pathname <em>path</em> into a pair, <code>(head, tail)</code> where <em>tail</em> is the
 last pathname component and <em>head</em> is everything leading up to that.  The
 <em>tail</em> part will never contain a slash; if <em>path</em> ends in a slash, <em>tail</em>
@@ -912,7 +914,7 @@ all cases, <code>join(head, tail)</code> returns a path to the same location as 
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.splitdrive"><code class="sig-name">splitdrive(path, /)</code></dt>
+  <dt id="py:function:os.path.splitdrive" data-pagefind-title="os.path.splitdrive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">splitdrive(path, /)</code></dt>
   <dd><p>Split the pathname <em>path</em> into a pair <code>(drive, tail)</code> where <em>drive</em> is either
 a mount point or the empty string.  On systems which do not use drive
 specifications, <em>drive</em> will always be the empty string.  In all cases, <code>drive
@@ -935,7 +937,7 @@ and share:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.splitroot"><code class="sig-name">splitroot(path, /)</code></dt>
+  <dt id="py:function:os.path.splitroot" data-pagefind-title="os.path.splitroot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">splitroot(path, /)</code></dt>
   <dd><p>Split the pathname <em>path</em> into a 3-item tuple <code>(drive, root, tail)</code> where
 <em>drive</em> is a device name or mount point, <em>root</em> is a string of separators
 after the drive, and <em>tail</em> is everything after the root. Any of these
@@ -966,7 +968,7 @@ example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:os.path.splitext"><code class="sig-name">splitext(path, /)</code></dt>
+  <dt id="py:function:os.path.splitext" data-pagefind-title="os.path.splitext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">splitext(path, /)</code></dt>
   <dd><p>Split the pathname <em>path</em> into a pair <code>(root, ext)</code>  such that <code>root + ext ==
 path</code>, and the extension, <em>ext</em>, is empty or begins with a period and contains at
 most one period.</p>
@@ -995,7 +997,7 @@ be part of the root:</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:os.path.supports_unicode_filenames"><code class="sig-name">supports_unicode_filenames</code></dt>
+  <dt id="py:data:os.path.supports_unicode_filenames" data-pagefind-title="os.path.supports_unicode_filenames" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">supports_unicode_filenames</code></dt>
   <dd><p><code>True</code> if arbitrary Unicode strings can be used as file names (within limitations
 imposed by the file system).</p>
 </dd>
