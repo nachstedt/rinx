@@ -8,27 +8,21 @@
 use rinx_ast::InlineNode;
 
 use super::script::script_node;
-use crate::document_roles::{CodeRole, CustomRole, DocumentRoles};
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::named_role::written_role_name;
+use crate::document_roles::{CodeRole, CustomRole};
+use crate::inline::escapes::MarkedText;
 
-/// Builds the `InlineNode` for a role the document defined with `.. role::`,
-/// or `None` when the matched name is not one — by now, since a role applies
-/// only after its definition.
-pub(crate) fn handle_custom_role_match(
-    m_str: &str,
-    roles: Option<&DocumentRoles>,
-) -> Option<InlineNode> {
-    let text = backquoted_text(m_str);
-    Some(match roles?.lookup(written_role_name(m_str))? {
+/// Builds the `InlineNode` for a role the document defined with `.. role::`
+/// as `definition`.
+pub(crate) fn handle_custom_role(definition: CustomRole, text: &MarkedText<'_>) -> InlineNode {
+    match definition {
         CustomRole::Code(CodeRole { language, classes }) => InlineNode::Code {
-            text: text.to_string(),
+            text: text.marked().to_string(),
             language,
             classes,
             span: None,
         },
         CustomRole::Script { position, classes } => script_node(position, text, classes),
-    })
+    }
 }
 
 #[cfg(test)]
@@ -37,72 +31,49 @@ mod tests {
 
     use super::*;
 
-    fn python_role() -> CustomRole {
-        CustomRole::Code(CodeRole {
-            language: ResolvedLanguage::parse("python").unwrap(),
-            classes: vec!["python".to_string()],
-        })
-    }
-
     #[test]
-    fn test_handle_custom_role_match_builds_code_from_the_definition() {
+    fn test_handle_custom_role_builds_code_from_the_definition() {
         // Given
-        let roles = DocumentRoles::default();
-        roles.define("python", python_role());
+        let language = ResolvedLanguage::parse("python").unwrap();
+        let definition = CustomRole::Code(CodeRole {
+            language: language.clone(),
+            classes: vec!["python".to_string()],
+        });
 
         // When
-        let result = handle_custom_role_match(":python:`print(1)`", Some(&roles));
+        let result = handle_custom_role(definition, &MarkedText::verbatim("print(1)"));
 
         // Then
         assert_eq!(
             result,
-            Some(InlineNode::Code {
+            InlineNode::Code {
                 text: "print(1)".to_string(),
-                language: ResolvedLanguage::parse("python").unwrap(),
+                language,
                 classes: vec!["python".to_string()],
                 span: None,
-            })
+            }
         );
     }
 
     #[test]
-    fn test_handle_custom_role_match_builds_a_script_from_the_definition() {
+    fn test_handle_custom_role_builds_a_script_from_the_definition() {
         // Given
-        let roles = DocumentRoles::default();
-        roles.define(
-            "chem",
-            CustomRole::Script {
-                position: ScriptPosition::Subscript,
-                classes: vec!["chem".to_string()],
-            },
-        );
+        let definition = CustomRole::Script {
+            position: ScriptPosition::Subscript,
+            classes: vec!["chem".to_string()],
+        };
 
         // When
-        let result = handle_custom_role_match(":chem:`2`", Some(&roles));
+        let result = handle_custom_role(definition, &MarkedText::verbatim("2"));
 
         // Then
         assert_eq!(
             result,
-            Some(InlineNode::Script {
+            InlineNode::Script {
                 position: ScriptPosition::Subscript,
                 text: "2".to_string(),
                 classes: vec!["chem".to_string()],
-            })
+            }
         );
-    }
-
-    #[test]
-    fn test_handle_custom_role_match_misses_an_undefined_role() {
-        // Given
-        let roles = DocumentRoles::default();
-
-        // When / Then
-        assert_eq!(handle_custom_role_match(":python:`x`", Some(&roles)), None);
-    }
-
-    #[test]
-    fn test_handle_custom_role_match_misses_without_a_table() {
-        // Given / When / Then
-        assert_eq!(handle_custom_role_match(":python:`x`", None), None);
     }
 }

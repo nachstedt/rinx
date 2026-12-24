@@ -7,12 +7,12 @@
 //! handler reads the markup and the explicit title's format, which is the one
 //! part of the role that can be wrong on its own.
 
-use rinx_ast::{Domain, InlineNode, NumberFormat, NumberReferenceRefusal, RoleRefusal};
+use rinx_ast::{
+    Domain, InlineNode, InventorySelector, NumberFormat, NumberReferenceRefusal, RoleRefusal,
+};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::escapes::unescape;
-use crate::inline::regexes::NUMREF_ROLE_REGEX;
+use crate::inline::escapes::{MarkedText, unescape};
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:numref:`, also spelled `:std:numref:`. It reads an `:external:`
@@ -24,7 +24,8 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a figure, table, code block or section by its number.",
 };
 
-/// Builds the `InlineNode` for a matched `:numref:` (or `:std:numref:`) role.
+/// Builds the `InlineNode` for a `:numref:` role, `inventory` being what its
+/// prefix asks for.
 ///
 /// A leading `!` turns the reference into text that is never looked up, and —
 /// as Sphinx's `XRefRole` does it — that text is everything after the `!`, an
@@ -38,10 +39,12 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// parsed, because Sphinx applies the format to the text docutils already
 /// unescaped — `\%s` still marks the slot. Every other field is unescaped on
 /// the way out, as for every other role.
-pub(crate) fn handle_numref_match(m_str: &str) -> InlineNode {
-    let caps = NUMREF_ROLE_REGEX.captures(m_str).unwrap();
-    let content = backquoted_text(m_str);
-    if !caps["external"].is_empty() {
+pub(crate) fn handle_numref_role(
+    text: &MarkedText<'_>,
+    inventory: &InventorySelector,
+) -> InlineNode {
+    let content = text.marked();
+    if !inventory.is_any() {
         return refused(content, NumberReferenceRefusal::External);
     }
     if let Some(text) = content.strip_prefix('!') {
@@ -90,6 +93,7 @@ fn refused(text: &str, refusal: NumberReferenceRefusal) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
 
     #[test]
     fn test_refused_unescapes_the_text_it_shows() {
@@ -113,28 +117,28 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_numref_match_leaves_a_bare_target_untitled() {
+    fn test_handle_numref_role_leaves_a_bare_target_untitled() {
         // Given / When
-        let node = handle_numref_match(":numref:`fig-root`");
+        let node = role_node(":numref:`fig-root`", Domain::Py);
 
         // Then
         assert_eq!(node, numref(None, "fig-root"));
     }
 
     #[test]
-    fn test_handle_numref_match_accepts_the_std_spelling() {
+    fn test_handle_numref_role_accepts_the_std_spelling() {
         // Given / When
-        let node = handle_numref_match(":std:numref:`fig-root`");
+        let node = role_node(":std:numref:`fig-root`", Domain::Py);
 
         // Then
         assert_eq!(node, numref(None, "fig-root"));
     }
 
     #[test]
-    fn test_handle_numref_match_parses_an_explicit_title_as_a_format() {
+    fn test_handle_numref_role_parses_an_explicit_title_as_a_format() {
         // Given / When
-        let new_style = handle_numref_match(":numref:`Figure {number} ({name}) <fig-root>`");
-        let old_style = handle_numref_match(":numref:`Fig %s here <fig-root>`");
+        let new_style = role_node(":numref:`Figure {number} ({name}) <fig-root>`", Domain::Py);
+        let old_style = role_node(":numref:`Fig %s here <fig-root>`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -145,9 +149,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_numref_match_refuses_a_title_sphinx_could_not_apply() {
+    fn test_handle_numref_role_refuses_a_title_sphinx_could_not_apply() {
         // Given / When
-        let node = handle_numref_match(":numref:`see this <fig-root>`");
+        let node = role_node(":numref:`see this <fig-root>`", Domain::Py);
 
         // Then — shown as the title alone, as Sphinx shows it
         assert_eq!(
@@ -161,10 +165,10 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_numref_match_turns_a_bang_prefix_into_unlinked_text() {
+    fn test_handle_numref_role_turns_a_bang_prefix_into_unlinked_text() {
         // Given / When
-        let bare = handle_numref_match(":numref:`!fig-root`");
-        let titled = handle_numref_match(":numref:`!Tit <fig-root>`");
+        let bare = role_node(":numref:`!fig-root`", Domain::Py);
+        let titled = role_node(":numref:`!Tit <fig-root>`", Domain::Py);
 
         // Then
         assert_eq!(bare, unlinked("fig-root"));
@@ -172,9 +176,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_numref_match_refuses_an_external_prefix() {
+    fn test_handle_numref_role_refuses_an_external_prefix() {
         // Given / When
-        let node = handle_numref_match(":external:numref:`fig-root`");
+        let node = role_node(":external:numref:`fig-root`", Domain::Py);
 
         // Then
         assert_eq!(

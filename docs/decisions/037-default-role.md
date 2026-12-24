@@ -40,17 +40,16 @@ What docutils 0.21 and Sphinx 9.1 do with the other two forms:
 
 ### A default role is a role the table already knows
 
-Neither form gets a regex or a node of its own. `inline/interpreted.rs`
-rewrites both to the prefix spelling ``:role:`text` ``. It finds the first
-`SIMPLE_ROLE_REGEXES` entry matching the whole spelling, the entry the scan
-itself would pick, and calls that entry's handler. So `` `x` `` under
+Neither form gets a handler or a node of its own. `inline/interpreted.rs`
+builds the same `RoleInvocation` from both that the scan builds from the prefix
+spelling ``:role:`text` ``. (Until ADR-054 it rewrote them to that spelling.)
+So `` `x` `` under
 `.. default-role:: py:func` is exactly ``:py:func:`x` ``: same node, same
 default-domain resolution, same explicit-title split, same span.
 
-The same lookup also decides what a valid default role is: `find_role_kind`
-spells ``:name:`x` `` and asks the table. A name matched only by the
-catch-all shape counts only if the schema declares it or a `.. role::` has
-defined it by then. Any role rinx implements can therefore be the default,
+The same lookup also decides what a valid default role is: `is_known_role`
+asks `resolve_role`. A name the role table lacks counts only if the schema
+declares it or a `.. role::` has defined it by then. Any role rinx implements can therefore be the default,
 including an entity role or a derived one. And adding a role to the table
 makes it available as a default with no second list to update.
 
@@ -60,7 +59,7 @@ makes it available as a default with no second list to update.
 `Script`. It renders as `<cite>`, and `inline_plain_text` flattens it in a
 section title. `DefaultRole` keeps `title-reference` as its own variant, built
 directly without a rewrite. `DefaultRole::parse` folds all three spellings
-into that variant, because the table maps them to the `title-reference` kind.
+into that variant, because the table maps them to one role.
 
 ### Recognition sits beside emphasis
 

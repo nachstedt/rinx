@@ -10,6 +10,8 @@
 //! either being skipped for a later one that does close. The scan then
 //! resumes right after it.
 
+use std::ops::Range;
+
 use rinx_ast::{InlineNode, Named, RoleRefusal, StartString, TargetName};
 
 use super::escapes::{is_escaped_at, unescape};
@@ -76,10 +78,10 @@ fn find_valid_close_positions(text: &str, marker: &str, is_literal: bool) -> Vec
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum InlineMarkup {
     Node(InlineNode),
-    /// `` `body` `` with no role before it, and the role written after it if
-    /// there was one.
+    /// Text in backquotes with no role before it: the byte offsets between
+    /// the backquotes, and the role written after them if there was one.
     Interpreted {
-        body: String,
+        body: Range<usize>,
         suffix_role: Option<String>,
     },
     /// A start-string docutils reads as text — quoted, or a construct this
@@ -411,7 +413,7 @@ mod tests {
                 2,
                 5,
                 InlineMarkup::Interpreted {
-                    body: "b".to_string(),
+                    body: 3..4,
                     suffix_role: None
                 }
             ))

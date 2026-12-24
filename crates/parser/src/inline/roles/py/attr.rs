@@ -1,10 +1,6 @@
-use rinx_ast::{Domain, InlineNode, ObjectType};
+use rinx_ast::Domain;
 
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::regexes::ATTR_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
-
-use super::super::target::{parse_domain_object_target, written_domain};
 
 /// The role this module reads, as the role table lists it.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
@@ -14,26 +10,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference an attribute of a Python class.",
 };
 
-/// Builds the `InlineNode` for a matched `:attr:`/`:py:attr:` role, or
-/// `None` if the role doesn't resolve for the given domain
-/// (`attr` is Python-only, like `mod`/`data`).
-pub(crate) fn handle_attr_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
-    let caps = ATTR_ROLE_REGEX.captures(m_str).unwrap();
-    let domain = written_domain(&caps, default_domain);
-    let object_type = ObjectType::from_role_name(domain, "attr")?;
-    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
-}
-
 #[cfg(test)]
 mod tests {
-    use super::*;
-    use crate::context::ParseCtx;
-    use crate::inline::dispatch::handle_inline_match;
-    use rinx_ast::TargetSearchOrder;
+    use crate::inline::test_support::{domain_role_node, role_node};
+    use rinx_ast::{Domain, InlineNode, ObjectType, TargetSearchOrder};
 
     #[test]
-    fn test_handle_attr_match_resolves_when_domain_defines_attr_role() {
-        let result = handle_attr_match(":attr:`Greeter.name`", Domain::Py).unwrap();
+    fn test_handle_attr_role_resolves_when_domain_defines_attr_role() {
+        let result = domain_role_node(":attr:`Greeter.name`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -48,8 +32,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_attr_match_explicit_title_splits_display_from_target() {
-        let result = handle_attr_match(":attr:`the name <Greeter.name>`", Domain::Py).unwrap();
+    fn test_handle_attr_role_explicit_title_splits_display_from_target() {
+        let result = domain_role_node(":attr:`the name <Greeter.name>`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -64,19 +48,13 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_attr_match_answers_none_when_domain_lacks_attr_role() {
-        let result = handle_attr_match(":attr:`Greeter.name`", Domain::C);
+    fn test_handle_attr_role_answers_none_when_domain_lacks_attr_role() {
+        let result = domain_role_node(":attr:`Greeter.name`", Domain::C);
         assert_eq!(result, None);
     }
     #[test]
-    fn test_handle_inline_match_attr_variant() {
-        let result = handle_inline_match(
-            "attr",
-            ":attr:`Greeter.name`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_attr_variant() {
+        let result = role_node(":attr:`Greeter.name`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -91,14 +69,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_attr_variant_bang_prefix_suppresses_link() {
-        let result = handle_inline_match(
-            "attr",
-            ":attr:`!Greeter.secret`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_attr_variant_bang_prefix_suppresses_link() {
+        let result = role_node(":attr:`!Greeter.secret`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -113,14 +85,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_attr_variant_tilde_prefix_shortens_display() {
-        let result = handle_inline_match(
-            "attr",
-            ":attr:`~Greeter.name`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_attr_variant_tilde_prefix_shortens_display() {
+        let result = role_node(":attr:`~Greeter.name`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {

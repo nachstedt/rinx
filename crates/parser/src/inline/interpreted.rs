@@ -1,12 +1,11 @@
 //! Interpreted text written without a role before it: a bare `` `text` ``,
 //! read as the default role, and `` `text`:role: ``, the role written after.
 //!
-//! Neither form gets a regex or a handler of its own. A role written in either
-//! place is rewritten to the ``:role:`text` `` the role table already reads,
-//! and built by the handler that spelling reaches — so `` `x` `` under
-//! `.. default-role:: py:func` is exactly ``:py:func:`x` ``, and a default role
-//! can be any role this build knows, including a schema's or one a
-//! `.. role::` defined, without a list of its own to drift from that table.
+//! Neither form gets a handler of its own. A role written in either place is
+//! the same [`RoleInvocation`] as one written before its text, so `` `x` ``
+//! under `.. default-role:: py:func` is exactly ``:py:func:`x` ``, and a
+//! default role can be any role this build knows, including a schema's or one
+//! a `.. role::` defined, without a list of its own to drift from that table.
 //!
 //! Which backquote closes interpreted text is decided here for every form of
 //! it: a role written before the text and a phrase reference close where bare
@@ -14,17 +13,14 @@
 
 use rinx_ast::{Domain, InlineNode, RoleRefusal};
 
-use super::dispatch::{handle_inline_match, is_of_another_domain};
-use super::escapes::{MARKER, is_escaped_at};
+use super::dispatch::handle_resolved_role;
+use super::escapes::{MARKER, MarkedText, is_escaped_at};
 use super::markup::{InlineMarkup, opening_search_start};
 use super::phrase_reference::{ReferenceSuffix, phrase_reference};
 use super::punctuation::{can_follow_end_string, may_open_markup_at};
-use super::regexes::{ROLES, scan_patterns};
-use super::roles::custom::handle_custom_role_match;
-use super::roles::entity::handle_entity_role_match;
-use super::roles::title_reference::title_reference_node;
+use super::role_invocation::{RoleInvocation, resolve_role};
+use super::roles::title_reference::handle_title_reference_role;
 use super::simple_name::{group_ends, group_starts_before};
-use super::unknown_role::refused_unknown_role;
 use crate::context::ParseCtx;
 
 /// A role written right after a closing backquote, at the start of `after`:
@@ -189,7 +185,7 @@ pub(super) fn try_match_interpreted(
     }
     let search_pos = opening_search_start(text, from, start_pos, 1)?;
     let (close, trailer, length) = first_close(closes, search_pos)?;
-    let body = text[start_pos + 1..*close].to_string();
+    let body = start_pos + 1..*close;
     let end = close + 1 + length;
     let markup = match trailer {
         Trailer::None => InlineMarkup::Interpreted {
@@ -200,7 +196,7 @@ pub(super) fn try_match_interpreted(
             body,
             suffix_role: Some(role.clone()),
         },
-        Trailer::Reference(suffix) => InlineMarkup::Node(phrase_reference(&body, *suffix)),
+        Trailer::Reference(suffix) => InlineMarkup::Node(phrase_reference(&text[body], *suffix)),
         Trailer::RoleAndReference => InlineMarkup::Node(refused(
             &text[start_pos..end],
             RoleRefusal::RoleAndReference,
@@ -236,103 +232,56 @@ pub(super) fn refused(source: &str, refusal: RoleRefusal) -> InlineNode {
 /// Builds the node for interpreted text whose `body` was written between
 /// backquotes, with `suffix_role` after them if one was. `source` is the
 /// whole construct as written, which is what a role this build does not know
-/// is refused and shown as — as for one written before the text — unless the
-/// library ignores it, when `body` is shown as plain text.
+/// is refused and shown as. A role that refuses its text is shown with its
+/// name before the text, wherever it was written, or left out.
 pub(super) fn handle_interpreted_text(
-    source: &str,
-    body: &str,
+    source: MarkedText<'_>,
+    body: MarkedText<'_>,
     suffix_role: Option<&str>,
     default_domain: Domain,
     ctx: &ParseCtx<'_>,
 ) -> InlineNode {
     let default_role = ctx.default_role();
-    let Some(role) = suffix_role.or_else(|| default_role.role_name()) else {
-        return title_reference_node(body);
+    let Some(name) = suffix_role.or_else(|| default_role.role_name()) else {
+        return handle_title_reference_role(&body);
     };
-    dispatch_as_role(role, body, default_domain, ctx)
-        .or_else(|| {
-            ctx.ignores_role(role)
-                .then(|| InlineNode::Text(body.to_string()))
-        })
-        .unwrap_or_else(|| refused_unknown_role(source, role, default_domain))
-}
-
-/// The node ``:role:`body` `` would be, or `None` when no role answers to
-/// that spelling, or `body` is empty.
-fn dispatch_as_role(
-    role: &str,
-    body: &str,
-    default_domain: Domain,
-    ctx: &ParseCtx<'_>,
-) -> Option<InlineNode> {
-    let kind = matching_role_kind(role, body, ctx)?;
-    Some(handle_inline_match(
-        kind,
-        &spell_role(role, body),
-        None,
-        default_domain,
-        ctx,
-    ))
+    let resolved = resolve_role(name, default_domain, ctx);
+    let source = if resolved.is_known() {
+        body.after_role(name)
+    } else {
+        source
+    };
+    let role = RoleInvocation {
+        name,
+        text: body,
+        source,
+    };
+    handle_resolved_role(resolved, &role, default_domain, ctx)
 }
 
 /// The node ``:role:`body` `` is read as under `ctx`, with `role` spelled as a
 /// document writes it — its domain and an `:external:` prefix included — or
-/// `None` when no role answers to that spelling.
+/// `None` when no role answers to that spelling, or `body`, which holds no
+/// escapes, is empty.
 ///
 /// What an editor asks to learn what a role being typed refers to: the
 /// parser's own reading, so the role table, the schema's roles and the
 /// default domain decide it as they decide every written one.
 #[must_use]
 pub fn read_role(role: &str, body: &str, ctx: &ParseCtx<'_>) -> Option<InlineNode> {
-    dispatch_as_role(role, body, ctx.default_domain, ctx)
-}
-
-/// The `kind` tag of the role `name` is in the role table, or `None` when no
-/// role answers to it: what makes a name a valid default role.
-pub(crate) fn find_role_kind(name: &str, ctx: &ParseCtx<'_>) -> Option<&'static str> {
-    matching_role_kind(name, "x", ctx)
-}
-
-/// Whether `name` is a role with a fixed name in the document `ctx` parses:
-/// one no `.. role::` can take over. Unlike [`is_fixed_role_name`], it is not for
-/// the bare name of another domain's role, which means nothing there.
-///
-/// [`is_fixed_role_name`]: super::regexes::is_fixed_role_name
-pub(crate) fn is_fixed_role_in(name: &str, ctx: &ParseCtx<'_>) -> bool {
-    let spelled = spell_role(name, "x");
-    ROLES.iter().any(|role| {
-        role.pattern
-            .find(&spelled)
-            .is_some_and(|found| found.start() == 0)
-            && !is_of_another_domain(role.kind, &spelled, ctx.default_domain)
-    })
-}
-
-/// ``:role:`body` ``, the spelling the role table reads.
-fn spell_role(role: &str, body: &str) -> String {
-    format!(":{role}:`{body}`")
-}
-
-/// The first role table entry matching `role` written before `body`, as the
-/// scan picks among equally-placed matches, or `None` when `body` is empty. A
-/// name only the catch-all shape matched counts only if the schema declares it
-/// or the document has defined it by now: otherwise it would stay text, which
-/// is not a role. The same goes for the bare name of a role the default domain
-/// lacks.
-fn matching_role_kind(role: &str, body: &str, ctx: &ParseCtx<'_>) -> Option<&'static str> {
     if body.is_empty() {
         return None;
     }
-    let spelled = spell_role(role, body);
-    let body_start = spelled.len() - body.len() - 1;
-    let kind = scan_patterns()
-        .find_map(|pattern| pattern.opens(&spelled, body_start).then_some(pattern.kind))?;
-    let is_fixed =
-        kind != "named_role" && !is_of_another_domain(kind, &spelled, ctx.default_domain);
-    let known = is_fixed
-        || handle_entity_role_match(&spelled, ctx.schema).is_some()
-        || handle_custom_role_match(&spelled, ctx.document_roles()).is_some();
-    known.then_some(kind)
+    let resolved = resolve_role(role, ctx.default_domain, ctx);
+    let text = MarkedText::verbatim(body);
+    let invocation = RoleInvocation {
+        name: role,
+        source: text.after_role(role),
+        text,
+    };
+    resolved
+        .is_known()
+        .then(|| handle_resolved_role(resolved, &invocation, ctx.default_domain, ctx))
 }
 
 #[cfg(test)]
@@ -491,7 +440,7 @@ mod tests {
             Some((
                 7,
                 InlineMarkup::Interpreted {
-                    body: "b c".to_string(),
+                    body: 3..6,
                     suffix_role: None
                 }
             ))
@@ -513,7 +462,7 @@ mod tests {
             Some((
                 8,
                 InlineMarkup::Interpreted {
-                    body: "2".to_string(),
+                    body: 1..2,
                     suffix_role: Some("sup".to_string())
                 }
             ))
@@ -707,95 +656,42 @@ mod tests {
     }
 
     #[test]
-    fn test_find_role_kind_knows_a_built_in_role_in_every_spelling() {
+    fn test_read_role_reads_a_role_around_any_text_but_none() {
         // Given / When / Then
-        assert_eq!(find_role_kind("func", &ctx()), Some("func"));
-        assert_eq!(find_role_kind("py:func", &ctx()), Some("func"));
-        assert_eq!(find_role_kind("t", &ctx()), Some("title-reference"));
-        assert_eq!(find_role_kind("any", &ctx()), Some("any"));
-    }
-
-    #[test]
-    fn test_find_role_kind_refuses_a_name_only_the_catch_all_matched() {
-        // Given / When / Then
-        assert_eq!(find_role_kind("nonsense", &ctx()), None);
-    }
-
-    #[test]
-    fn test_find_role_kind_refuses_a_bare_role_of_another_domain() {
-        // Given / When / Then
-        assert_eq!(find_role_kind("macro", &ctx()), None);
-        assert_eq!(find_role_kind("c:macro", &ctx()), Some("macro"));
-        assert_eq!(
-            find_role_kind("macro", &ParseCtx::with_domain(Domain::C)),
-            Some("macro")
-        );
-    }
-
-    #[test]
-    fn test_is_fixed_role_in_asks_the_default_domain_about_a_bare_name() {
-        // Given
-        let c = ParseCtx::with_domain(Domain::C);
-
-        // When / Then
-        for name in ["ref", "Func", "data", "c:macro", "py:class"] {
-            assert!(is_fixed_role_in(name, &ctx()), "{name}");
-            assert!(is_fixed_role_in(name, &c), "{name}");
+        for body in ["2", "a ` b", r"a\*"] {
+            assert_eq!(
+                read_role("sup", body, &ctx()),
+                Some(InlineNode::Script {
+                    position: ScriptPosition::Superscript,
+                    text: body.to_string(),
+                    classes: Vec::new(),
+                }),
+                "{body}"
+            );
         }
-        assert!(!is_fixed_role_in("macro", &ctx()));
-        assert!(is_fixed_role_in("macro", &c));
-        assert!(!is_fixed_role_in("class", &c));
-        assert!(!is_fixed_role_in("nope", &c));
+        assert_eq!(read_role("sup", "", &ctx()), None);
     }
 
-    #[test]
-    fn test_find_role_kind_refuses_a_name_that_is_not_one() {
-        // Given / When / Then
-        assert_eq!(find_role_kind("", &ctx()), None);
-        assert_eq!(find_role_kind("a b", &ctx()), None);
-        assert_eq!(find_role_kind("func:`x` :ref", &ctx()), None);
-    }
-
-    #[test]
-    fn test_spell_role_writes_the_prefix_form() {
-        // Given / When / Then
-        assert_eq!(spell_role("sub", "2"), ":sub:`2`");
-    }
-
-    #[test]
-    fn test_matching_role_kind_prefers_the_first_table_entry() {
-        // Given — `:sub:` also has the catch-all's shape
-        // When / Then
-        assert_eq!(matching_role_kind("sub", "2", &ctx()), Some("script"));
-    }
-
-    #[test]
-    fn test_matching_role_kind_reads_a_role_around_any_text_but_none() {
-        // Given / When / Then
-        assert_eq!(matching_role_kind("sub", "a ` b", &ctx()), Some("script"));
-        assert_eq!(matching_role_kind("sub", "", &ctx()), None);
-    }
-
-    #[test]
-    fn test_dispatch_as_role_builds_what_the_prefix_form_builds() {
-        // Given / When
-        let node = dispatch_as_role("sup", "2", Domain::Py, &ctx());
-
-        // Then
-        assert_eq!(
-            node,
-            Some(InlineNode::Script {
-                position: ScriptPosition::Superscript,
-                text: "2".to_string(),
-                classes: Vec::new(),
-            })
-        );
+    /// The node of `source`, whose backquotes hold `body`.
+    fn interpreted(
+        source: &str,
+        body: &str,
+        suffix_role: Option<&str>,
+        ctx: &ParseCtx<'_>,
+    ) -> InlineNode {
+        handle_interpreted_text(
+            MarkedText::verbatim(source),
+            MarkedText::verbatim(body),
+            suffix_role,
+            Domain::Py,
+            ctx,
+        )
     }
 
     #[test]
     fn test_handle_interpreted_text_reads_a_bare_text_as_a_title_by_default() {
         // Given / When
-        let node = handle_interpreted_text("`Dune`", "Dune", None, Domain::Py, &ctx());
+        let node = interpreted("`Dune`", "Dune", None, &ctx());
 
         // Then
         assert_eq!(node, InlineNode::TitleReference("Dune".to_string()));
@@ -809,7 +705,7 @@ mod tests {
         let ctx = base.with_default_role(&role);
 
         // When
-        let node = handle_interpreted_text("`f`", "f", None, Domain::Py, &ctx);
+        let node = interpreted("`f`", "f", None, &ctx);
 
         // Then
         assert!(matches!(
@@ -825,7 +721,7 @@ mod tests {
     #[test]
     fn test_handle_interpreted_text_lets_a_suffix_role_win_over_the_default() {
         // Given / When
-        let node = handle_interpreted_text("`2`:sub:", "2", Some("sub"), Domain::Py, &ctx());
+        let node = interpreted("`2`:sub:", "2", Some("sub"), &ctx());
 
         // Then
         assert!(matches!(node, InlineNode::Script { .. }), "{node:?}");
@@ -834,7 +730,7 @@ mod tests {
     #[test]
     fn test_handle_interpreted_text_refuses_an_unknown_suffix_role_as_written() {
         // Given / When
-        let node = handle_interpreted_text("`x`:nope:", "x", Some("nope"), Domain::Py, &ctx());
+        let node = interpreted("`x`:nope:", "x", Some("nope"), &ctx());
 
         // Then
         assert_eq!(
@@ -846,6 +742,18 @@ mod tests {
                 },
                 span: None,
             }
+        );
+    }
+
+    #[test]
+    fn test_handle_interpreted_text_shows_a_refused_text_after_its_role() {
+        // Given / When
+        let node = interpreted("`x`:pep:", "x", Some("pep"), &ctx());
+
+        // Then
+        assert!(
+            matches!(&node, InlineNode::RefusedRole { text, .. } if text == ":pep:`x`"),
+            "{node:?}"
         );
     }
 }

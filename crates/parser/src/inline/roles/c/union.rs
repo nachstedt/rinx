@@ -1,10 +1,6 @@
-use rinx_ast::{Domain, InlineNode, ObjectType};
+use rinx_ast::Domain;
 
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::regexes::UNION_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
-
-use super::super::target::{parse_domain_object_target, written_domain};
 
 /// The role this module reads, as the role table lists it.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
@@ -14,26 +10,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a C union.",
 };
 
-/// Builds the `InlineNode` for a matched `:union:`/`:c:union:` role, or
-/// `None` if the role doesn't resolve for the given domain
-/// (`union` is C-only, like `macro`/`struct`).
-pub(crate) fn handle_union_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
-    let caps = UNION_ROLE_REGEX.captures(m_str).unwrap();
-    let domain = written_domain(&caps, default_domain);
-    let object_type = ObjectType::from_role_name(domain, "union")?;
-    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
-}
-
 #[cfg(test)]
 mod tests {
-    use super::*;
-    use crate::context::ParseCtx;
-    use crate::inline::dispatch::handle_inline_match;
-    use rinx_ast::TargetSearchOrder;
+    use crate::inline::test_support::{domain_role_node, role_node};
+    use rinx_ast::{Domain, InlineNode, ObjectType, TargetSearchOrder};
 
     #[test]
-    fn test_handle_union_match_resolves_via_explicit_c_domain() {
-        let result = handle_union_match(":c:union:`Number`", Domain::Py).unwrap();
+    fn test_handle_union_role_resolves_via_explicit_c_domain() {
+        let result = domain_role_node(":c:union:`Number`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -48,8 +32,8 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_union_match_resolves_bare_role_via_default_domain() {
-        let result = handle_union_match(":union:`Number`", Domain::C).unwrap();
+    fn test_handle_union_role_resolves_bare_role_via_default_domain() {
+        let result = domain_role_node(":union:`Number`", Domain::C).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -64,19 +48,13 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_union_match_answers_none_when_domain_lacks_union_role() {
-        let result = handle_union_match(":union:`Number`", Domain::Py);
+    fn test_handle_union_role_answers_none_when_domain_lacks_union_role() {
+        let result = domain_role_node(":union:`Number`", Domain::Py);
         assert_eq!(result, None);
     }
     #[test]
-    fn test_handle_inline_match_union_variant_dispatches_through_handle_inline_match() {
-        let result = handle_inline_match(
-            "union",
-            ":c:union:`Number`",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
+    fn test_handle_role_union_variant() {
+        let result = role_node(":c:union:`Number`", Domain::Py);
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {

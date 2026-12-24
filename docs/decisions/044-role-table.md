@@ -31,6 +31,14 @@ moved into `std_/` beside `:option:` to get a home.
 
 ### The pattern is built from the spec
 
+*Superseded with ADR-054: there are no patterns any more. The scan reads
+``:name:` `` with any name (`inline/role_opening.rs`), and `inline/role_table.rs`
+looks the name up in `ROLES`, by the same spec: `find_fixed_role` splits it into
+prefix, domain and name and answers with a `FixedRole`, which a handler is
+picked by. The reason for the patterns' order, that a specific role comes before
+the catch-all, is now the order in which `resolve_role` asks the table, the
+schema and the document.*
+
 `regexes.rs`'s `role_regex` builds every role's pattern from its spec — the
 `external` capture, the `domain` capture over the spec's domains, the `role`
 capture over its names — so a role is matched by exactly the names it is
@@ -39,6 +47,9 @@ listed under. `ROLES` is the one list pairing spec, pattern and `kind`;
 the order the scan always used. `role_specs()` is public, for completion.
 
 ### A bare name depends on the default domain
+
+*Since ADR-054 `find_fixed_role` decides this through
+`RoleSpec::accepts_bare_name`, before any handler is called.*
 
 A pattern matches a role's bare name whatever the default domain, because the
 handler decides: a bare `:macro:` in a `py` document is no role of that

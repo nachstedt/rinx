@@ -12,8 +12,7 @@ use rinx_ast::{IndexEntry, IndexEntryType, InlineNode, InvalidIndexEntry, RoleRe
 
 use crate::directives::index_directive::{parse_index_line, parse_typed_entry, strip_main_prefix};
 use crate::explicit_title::split_optional_title;
-use crate::inline::backquotes::backquoted_text;
-use crate::inline::escapes::unescape;
+use crate::inline::escapes::{MarkedText, unescape};
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:index:`, which indexes the place it is written and shows its text. No
@@ -25,15 +24,15 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Add an entry to the general index, showing its text.",
 };
 
-/// Builds the `InlineNode` for a matched `:index:` role.
+/// Builds the `InlineNode` for an `:index:` role written as `source`.
 ///
 /// Title and target are unescaped before they are read, since Sphinx's
 /// `ReferenceRole` hands both over unescaped. An entry its type cannot split
 /// becomes an [`InlineNode::RefusedRole`], which the whole-document pass
 /// reports at this role's span and lowers to the title with no entries —
 /// Sphinx warns and still shows the text.
-pub(crate) fn handle_index_match(m_str: &str) -> InlineNode {
-    let (display, target) = split_optional_title(backquoted_text(m_str));
+pub(crate) fn handle_index_role(text: &MarkedText<'_>, source: &MarkedText<'_>) -> InlineNode {
+    let (display, target) = split_optional_title(text.marked());
     let (title, written) = IndexRoleTarget::read(display.as_deref(), &target);
     match written.entries() {
         Ok(entries) => InlineNode::IndexReference {
@@ -43,7 +42,7 @@ pub(crate) fn handle_index_match(m_str: &str) -> InlineNode {
             span: None,
         },
         Err(entry) => InlineNode::RefusedRole {
-            text: m_str.to_string(),
+            text: source.marked().to_string(),
             refusal: RoleRefusal::IndexEntry { title, entry },
             span: None,
         },
@@ -107,6 +106,8 @@ impl IndexRoleTarget {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::inline::test_support::role_node;
+    use rinx_ast::Domain;
 
     fn term(primary: &str, subentry: Option<&str>, main: bool) -> IndexEntry {
         IndexEntry::Term {
@@ -126,9 +127,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_indexes_a_bare_target_as_one_single_entry() {
+    fn test_handle_index_role_indexes_a_bare_target_as_one_single_entry() {
         // Given / When
-        let node = handle_index_match(":index:`execution`");
+        let node = role_node(":index:`execution`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -138,9 +139,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_splits_a_bare_target_into_a_subentry() {
+    fn test_handle_index_role_splits_a_bare_target_into_a_subentry() {
         // Given / When
-        let node = handle_index_match(":index:`execution; context`");
+        let node = role_node(":index:`execution; context`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -153,9 +154,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_does_not_split_a_bare_target_on_commas() {
+    fn test_handle_index_role_does_not_split_a_bare_target_on_commas() {
         // Given / When
-        let node = handle_index_match(":index:`BNF, grammar`");
+        let node = role_node(":index:`BNF, grammar`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -165,9 +166,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_strips_the_main_marker_from_a_bare_target() {
+    fn test_handle_index_role_strips_the_main_marker_from_a_bare_target() {
         // Given / When
-        let node = handle_index_match(":index:`!execution`");
+        let node = role_node(":index:`!execution`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -177,9 +178,12 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_reads_an_explicit_target_as_an_index_line() {
+    fn test_handle_index_role_reads_an_explicit_target_as_an_index_line() {
         // Given / When
-        let node = handle_index_match(":index:`loop statements <pair: loop; statement>`");
+        let node = role_node(
+            ":index:`loop statements <pair: loop; statement>`",
+            Domain::Py,
+        );
 
         // Then
         assert_eq!(
@@ -195,9 +199,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_splits_an_explicit_bare_target_on_commas() {
+    fn test_handle_index_role_splits_an_explicit_bare_target_on_commas() {
         // Given / When
-        let node = handle_index_match(":index:`grammar <BNF, !grammar>`");
+        let node = role_node(":index:`grammar <BNF, !grammar>`", Domain::Py);
 
         // Then — the line grammar's comma shorthand applies
         let InlineNode::IndexReference { entries, .. } = node else {
@@ -207,9 +211,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_keeps_a_see_entry() {
+    fn test_handle_index_role_keeps_a_see_entry() {
         // Given / When
-        let node = handle_index_match(":index:`jumping <see: goto; jump>`");
+        let node = role_node(":index:`jumping <see: goto; jump>`", Domain::Py);
 
         // Then
         assert_eq!(
@@ -225,12 +229,12 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_refuses_a_malformed_explicit_entry() {
+    fn test_handle_index_role_refuses_a_malformed_explicit_entry() {
         // Given
         let m_str = ":index:`loops <pair: loop>`";
 
         // When
-        let node = handle_index_match(m_str);
+        let node = role_node(m_str, Domain::Py);
 
         // Then
         assert_eq!(
@@ -250,9 +254,9 @@ mod tests {
     }
 
     #[test]
-    fn test_handle_index_match_refuses_a_bare_main_marker_alone() {
+    fn test_handle_index_role_refuses_a_bare_main_marker_alone() {
         // Given / When
-        let node = handle_index_match(":index:`!`");
+        let node = role_node(":index:`!`", Domain::Py);
 
         // Then
         assert!(

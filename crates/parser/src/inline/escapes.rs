@@ -19,6 +19,9 @@
 //! backslashes — docutils' `restore_backslashes=True`. That is how a literal
 //! keeps its backslashes without being excluded from the escaping pass.
 
+use std::borrow::Cow;
+use std::ops::Range;
+
 /// The marker standing in for an escaping backslash. Chosen to match docutils,
 /// which uses NUL for the same purpose.
 pub(super) const MARKER: char = '\u{0}';
@@ -55,6 +58,52 @@ impl EscapedText {
     /// into it are interchangeable with offsets into the source text.
     pub(crate) fn as_str(&self) -> &str {
         &self.0
+    }
+
+    /// The part of the text at `range`, byte offsets into [`Self::as_str`].
+    pub(crate) fn slice(&self, range: Range<usize>) -> MarkedText<'_> {
+        MarkedText(Cow::Borrowed(&self.0[range]))
+    }
+}
+
+/// A piece of a document's text with [`MARKER`] standing for each escaping
+/// backslash, and every other backslash a character like any other: what a
+/// role is applied to, in either format.
+///
+/// RST text gets its markers from [`EscapedText`]. A format in which a role's
+/// text has no escapes has none ([`Self::verbatim`]). A handler therefore need
+/// not know the format: it may hand the text on as it is, for the scan's end
+/// to remove the markers, or unescape it earlier, which the end repeats
+/// without effect.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct MarkedText<'t>(Cow<'t, str>);
+
+impl<'t> MarkedText<'t> {
+    /// `text`, in which nothing is escaped.
+    ///
+    /// A NUL in it, which would read as a marker, becomes U+FFFD, as
+    /// `CommonMark` has it.
+    pub(crate) fn verbatim(text: &'t str) -> Self {
+        Self(if text.contains(MARKER) {
+            Cow::Owned(text.replace(MARKER, "\u{fffd}"))
+        } else {
+            Cow::Borrowed(text)
+        })
+    }
+
+    /// The text with its markers.
+    pub(crate) fn marked(&self) -> &str {
+        &self.0
+    }
+
+    /// The text as it is displayed, its markers gone. See [`unescape`].
+    pub(crate) fn unescaped(&self) -> String {
+        unescape(&self.0)
+    }
+
+    /// ``:name:`text` ``, this text as RST writes the role `name` before it.
+    pub(crate) fn after_role(&self, name: &str) -> MarkedText<'static> {
+        MarkedText(Cow::Owned(format!(":{name}:`{}`", self.0)))
     }
 }
 
@@ -182,6 +231,57 @@ mod tests {
                 "byte length changed for {raw:?}"
             );
         }
+    }
+
+    #[test]
+    fn test_slice_keeps_the_markers_of_its_part() {
+        // Given
+        let escaped = EscapedText::new(r"a `b\*` c");
+
+        // When
+        let slice = escaped.slice(3..6);
+
+        // Then
+        assert_eq!(slice.marked(), m("b@*"));
+        assert_eq!(slice.unescaped(), "b*");
+    }
+
+    // --- MarkedText ---
+
+    #[test]
+    fn test_verbatim_text_keeps_every_backslash() {
+        // Given text of a format in which a role's text has no escapes
+        let text = MarkedText::verbatim(r"\alpha \* \");
+
+        // When / Then — however often it is unescaped
+        assert_eq!(text.unescaped(), r"\alpha \* \");
+        assert_eq!(unescape(&text.unescaped()), r"\alpha \* \");
+        assert_eq!(unescape_keeping_backslashes(text.marked()), r"\alpha \* \");
+    }
+
+    #[test]
+    fn test_verbatim_text_holds_no_marker() {
+        // Given / When / Then
+        assert_eq!(MarkedText::verbatim("a\0*").marked(), "a\u{fffd}*");
+    }
+
+    #[test]
+    fn test_after_role_spells_the_role_before_the_text() {
+        // Given
+        let escaped = EscapedText::new(r"a\*");
+
+        // When / Then
+        assert_eq!(
+            escaped
+                .slice(0..escaped.as_str().len())
+                .after_role("sub")
+                .marked(),
+            m(":sub:`a@*`")
+        );
+        assert_eq!(
+            MarkedText::verbatim("2").after_role("sub").marked(),
+            ":sub:`2`"
+        );
     }
 
     // --- EscapedText::is_escaped_at ---

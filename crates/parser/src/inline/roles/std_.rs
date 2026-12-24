@@ -2,7 +2,7 @@
 //! target of their own kind: `:ref:` a label, `:term:` a glossary term,
 //! `:option:` a program's option, and `:program:` a program, which it only
 //! shows. Named with a trailing underscore to avoid shadowing the `std` crate.
-//! Dispatched to from [`crate::inline::dispatch::handle_inline_match`].
+//! Dispatched to from [`crate::inline::dispatch::handle_role`].
 
 pub(crate) mod option;
 pub(crate) mod program;

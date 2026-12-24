@@ -1,6 +1,5 @@
-//! Per-role-type handlers for the Python-domain (and, for `func`/`data`,
-//! dual-domain) inline roles. Dispatched to from
-//! [`crate::inline::dispatch::handle_inline_match`].
+//! The Python-domain (and, for `func`/`data`, dual-domain) inline roles, whose
+//! text [`super::target`] reads.
 
 pub(crate) mod attr;
 pub(crate) mod class;
