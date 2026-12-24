@@ -141,7 +141,7 @@ Differences from Sphinx
   nothing.
 - ``:class:`` is not supported.
 - Of the fields at the top of a page, only ``:orphan:`` and ``:no-search:``, which
-  leaves the page out of the :ref:`search <rules>`, have a meaning.
+  leaves the page out of the :ref:`search <no-search>`, have a meaning.
 
 See also
 --------

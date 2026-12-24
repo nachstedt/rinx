@@ -281,7 +281,9 @@ afterwards, to save 1.4 %.
 `*.pf_meta`, `wasm.*.pagefind`, `index/` and `fragment/` (and `filter/`, should
 a page ever define one). The build deletes `pagefind-ui.*`,
 `pagefind-modular-ui.*`, `pagefind-component-ui.*` and `pagefind-highlight.js`,
-434 KB nobody loads; searching works without them.
+434 KB nobody loads; searching works without them. It adds `LICENSES.txt`, the
+notices of the projects whose code is in the scripts and WebAssembly modules,
+as Pagefind writes none (`THIRD_PARTY.md`).
 
 - `wasm.unknown.pagefind` must stay. English never loads it, but a language
   Pagefind has no stemmer for loads nothing else, and fails without it.
@@ -428,7 +430,12 @@ rinx's own stay English: translating them is a feature of its own.
 - An index rebuilt after any change of a name or title is a cheap projection of
   the project index, but Pagefind reads every page's body. That action is
   behind a cache firewall: it sees bodies only, not templates or navigation.
-- `scripts/search_queries.json` lets a script measure later changes.
+- `scripts/search_quality.py` runs the queries on a built site and scores them,
+  in the CPython benchmark of every pull request too. It informs only: the
+  score fails nothing, as it takes a person to judge what a change is worth.
+- Bazel cannot bring a browser, so what needs one is tested outside its tests:
+  `tests/test_search_browser.sh` searches the built documentation in the Chrome
+  of the machine, over HTTP and from disk, and fails where there is none.
 
 ## Limitations
 

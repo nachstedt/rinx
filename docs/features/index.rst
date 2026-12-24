@@ -18,3 +18,4 @@ table, with what is still missing.
    structure/index
    domains/index
    problems/index
+   search
