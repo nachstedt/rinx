@@ -208,3 +208,24 @@ Stale Whitelist Entries:
 - Doc/reference/datamodel: domain_object_reference 'object.__annotate__' (referenced as py:attribute)  # `object.__annotate__` is defined in this same file via `.. method:: object.__annotate__(format)`, i.e. as a `method` (it really is a callable taking a format argument), but the surrounding prose cross-references it as ``:attr:`~object.__annotate__``` because it is reached as an attribute of the object. rinx deliberately checks the requested object type on every reference, including non-dot-prefixed ones; real Sphinx's `PythonDomain.find_obj` skips that check unless the target is dot-prefixed ('NOTE: searching for exact match, object type is not considered'), so it links this silently. See the module doc of `crates/renderer/src/domain_resolution.rs` for why the stricter behaviour is intended. The doc inconsistency is CPython's, not a resolver gap. Corroborated by CPython's `Doc/tools/.nitignore`, the list of files exempted from the nit-picky CI build: `Doc/reference/datamodel.rst` is *not* in it, so this reference resolves warning-free under real Sphinx today.
 
 Skipped auto-pruning (no .warnings.json sidecars were found); 65 entr(y/ies) left untouched.
+
+Search Quality:
+---------------
+set           kind   queries  first  top five  first*  top five*
+development   api         14     14        14      14         14
+development   prose        8      4         8       4          8
+check         api          4      4         4       4          4
+check         prose        4      3         3       3          3
+second-check  api          4      3         4       3          4
+second-check  prose        5      4         5       4          5
+second-check  mixed        6      5         6       5          6
+* counting further pages that answer an ambiguous name
+
+  2nd or later: 'list comprehension' at 2, after Doc/glossary.html
+  2nd or later: 'virtual environment' at 2, after Doc/glossary.html
+  2nd or later: 'with statement' at 3, after Doc/library/contextlib.html
+  2nd or later: 'install packages' at 4, after Doc/library/venv.html
+  2nd or later: 'catching exceptions' at 9, after Doc/library/warnings.html
+  2nd or later: 'Counter' at 2, after Doc/library/typing.html
+  2nd or later: 'generator' at 2, after Doc/library/email.generator.html
+  2nd or later: 'os.path.join absolute path' at 2, after Doc/library/pathlib.html

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>graphlib — Functionality to operate with graph-like structures — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -405,13 +407,13 @@
       
       <h1 id="graphlib-functionality-to-operate-with-graph-like-structures"><code class="xref py module docutils literal">graphlib</code> — Functionality to operate with graph-like structures</h1>
 <dl class="py module">
-  <dt id="py:module:graphlib"><code class="sig-name">graphlib</code></dt>
+  <dt id="py:module:graphlib" data-pagefind-title="graphlib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">graphlib</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/graphlib.py`</p>
 <hr />
 <dl class="py class">
-  <dt id="py:class:graphlib.TopologicalSorter"><em class="property">class</em> <code class="sig-name">TopologicalSorter(graph=None)</code></dt>
+  <dt id="py:class:graphlib.TopologicalSorter" data-pagefind-title="graphlib.TopologicalSorter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TopologicalSorter(graph=None)</code></dt>
   <dd><p>Provides functionality to topologically sort a graph of <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> nodes.</p>
 <p>A topological order is a linear ordering of the vertices in a graph such that
 for every directed edge u -&gt; v from vertex u to vertex v, vertex u comes
@@ -475,7 +477,7 @@ they become ready. For instance:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">node</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">finalized_tasks_queue</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">topological_sorter</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">done</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">node</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py method">
-  <dt id="py:method:graphlib.TopologicalSorter.add"><code class="sig-name">add(node, *predecessors)</code></dt>
+  <dt id="py:method:graphlib.TopologicalSorter.add" data-pagefind-title="graphlib.TopologicalSorter.add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add(node, *predecessors)</code></dt>
   <dd><p>Add a new node and its predecessors to the graph. Both the <em>node</em> and all
 elements in <em>predecessors</em> must be <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>.</p>
 <p>If called multiple times with the same node argument, the set of
@@ -488,7 +490,7 @@ added to the graph with no predecessors of its own.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:graphlib.TopologicalSorter.prepare"><code class="sig-name">prepare()</code></dt>
+  <dt id="py:method:graphlib.TopologicalSorter.prepare" data-pagefind-title="graphlib.TopologicalSorter.prepare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">prepare()</code></dt>
   <dd><p>Mark the graph as finished and check for cycles in the graph. If any cycle
 is detected, <a class="reference internal" href="graphlib.html#py:exception:graphlib.CycleError"><code class="xref py exception docutils literal">CycleError</code></a> will be raised, but
 <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.get_ready"><code class="xref py method docutils literal">get_ready()</code></a> can still be used to obtain as many
@@ -505,7 +507,7 @@ not started. Previously this raised <a class="reference internal" href="exceptio
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:graphlib.TopologicalSorter.is_active"><code class="sig-name">is_active()</code></dt>
+  <dt id="py:method:graphlib.TopologicalSorter.is_active" data-pagefind-title="graphlib.TopologicalSorter.is_active" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_active()</code></dt>
   <dd><p>Returns <code>True</code> if more progress can be made and <code>False</code> otherwise.
 Progress can be made if cycles do not block the resolution and either
 there are still nodes ready that haven’t yet been returned by
@@ -526,7 +528,7 @@ this function, so instead of:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:graphlib.TopologicalSorter.done"><code class="sig-name">done(*nodes)</code></dt>
+  <dt id="py:method:graphlib.TopologicalSorter.done" data-pagefind-title="graphlib.TopologicalSorter.done" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">done(*nodes)</code></dt>
   <dd><p>Marks a set of nodes returned by <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.get_ready"><code class="xref py method docutils literal">TopologicalSorter.get_ready()</code></a> as
 processed, unblocking any successor of each node in <em>nodes</em> for being
 returned in the future by a call to <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.get_ready"><code class="xref py method docutils literal">TopologicalSorter.get_ready()</code></a>.</p>
@@ -538,7 +540,7 @@ returned by <a class="reference internal" href="graphlib.html#py:method:graphlib
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:graphlib.TopologicalSorter.get_ready"><code class="sig-name">get_ready()</code></dt>
+  <dt id="py:method:graphlib.TopologicalSorter.get_ready" data-pagefind-title="graphlib.TopologicalSorter.get_ready" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_ready()</code></dt>
   <dd><p>Returns a <code>tuple</code> with all the nodes that are ready. Initially it
 returns all nodes with no predecessors, and once those are marked as
 processed by calling <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.done"><code class="xref py method docutils literal">TopologicalSorter.done()</code></a>, further calls will
@@ -549,7 +551,7 @@ Once no more progress can be made, empty tuples are returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:graphlib.TopologicalSorter.static_order"><code class="sig-name">static_order()</code></dt>
+  <dt id="py:method:graphlib.TopologicalSorter.static_order" data-pagefind-title="graphlib.TopologicalSorter.static_order" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">static_order()</code></dt>
   <dd><p>Returns an iterator object which will iterate over nodes in a topological
 order. When using this method, <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.prepare"><code class="xref py method docutils literal">prepare()</code></a> and
 <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.done"><code class="xref py method docutils literal">done()</code></a> should not be called. This method is
@@ -590,7 +592,7 @@ determined by the order of insertion.</p>
 <h2 id="exceptions">Exceptions</h2>
 <p>The <a class="reference internal" href="graphlib.html#py:module:graphlib" title="graphlib: Functionality to operate with graph-like structures"><code class="xref py module docutils literal">graphlib</code></a> module defines the following exception classes:</p>
 <dl class="py exception">
-  <dt id="py:exception:graphlib.CycleError"><em class="property">exception</em> <code class="sig-name">CycleError</code></dt>
+  <dt id="py:exception:graphlib.CycleError" data-pagefind-title="graphlib.CycleError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">CycleError</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> raised by <a class="reference internal" href="graphlib.html#py:method:graphlib.TopologicalSorter.prepare"><code class="xref py method docutils literal">TopologicalSorter.prepare()</code></a> if cycles exist
 in the working graph. If multiple cycles exist, only one undefined choice among them will
 be reported and included in the exception.</p>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>http.client — HTTP protocol client — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -455,7 +457,7 @@
       
       <h1 id="http-client-http-protocol-client"><code class="xref py module docutils literal">http.client</code> — HTTP protocol client</h1>
 <dl class="py module">
-  <dt id="py:module:http.client"><code class="sig-name">http.client</code></dt>
+  <dt id="py:module:http.client" data-pagefind-title="http.client" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">http.client</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/http/client.py`</p>
@@ -484,7 +486,7 @@ is recommended for a higher-level HTTP client interface.</p>
 </div>
 <p>The module provides the following classes:</p>
 <dl class="py class">
-  <dt id="py:class:http.client.HTTPConnection"><em class="property">class</em> <code class="sig-name">HTTPConnection(host, port=None[, timeout], source_address=None, blocksize=8192)</code></dt>
+  <dt id="py:class:http.client.HTTPConnection" data-pagefind-title="http.client.HTTPConnection" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPConnection(host, port=None[, timeout], source_address=None, blocksize=8192)</code></dt>
   <dd><p>An <a class="reference internal" href="http.client.html#py:class:http.client.HTTPConnection"><code class="xref py class docutils literal">HTTPConnection</code></a> instance represents one transaction with an HTTP
 server.  It should be instantiated by passing it a host and optional port
 number.  If no port number is passed, the port is extracted from the host
@@ -519,7 +521,7 @@ no longer supported.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:http.client.HTTPSConnection"><em class="property">class</em> <code class="sig-name">HTTPSConnection(host, port=None, *[, timeout], source_address=None, context=None, blocksize=8192)</code></dt>
+  <dt id="py:class:http.client.HTTPSConnection" data-pagefind-title="http.client.HTTPSConnection" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPSConnection(host, port=None, *[, timeout], source_address=None, context=None, blocksize=8192)</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:class:http.client.HTTPConnection"><code class="xref py class docutils literal">HTTPConnection</code></a> that uses SSL for communication with
 secure servers.  Default port is <code>443</code>.  If <em>context</em> is specified, it
 must be a <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> instance describing the various SSL
@@ -566,7 +568,7 @@ have been removed.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:http.client.HTTPResponse"><em class="property">class</em> <code class="sig-name">HTTPResponse(sock, debuglevel=0, method=None, url=None)</code></dt>
+  <dt id="py:class:http.client.HTTPResponse" data-pagefind-title="http.client.HTTPResponse" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPResponse(sock, debuglevel=0, method=None, url=None)</code></dt>
   <dd><p>Class whose instances are returned upon successful connection.  Not
 instantiated directly by user.</p>
 <div class="versionchanged">
@@ -578,7 +580,7 @@ no longer supported.</p>
 </dl>
 <p>This module provides the following function:</p>
 <dl class="py function">
-  <dt id="py:function:http.client.parse_headers"><code class="sig-name">parse_headers(fp)</code></dt>
+  <dt id="py:function:http.client.parse_headers" data-pagefind-title="http.client.parse_headers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse_headers(fp)</code></dt>
   <dd><p>Parse the headers from a file pointer <em>fp</em> representing a HTTP
 request/response. The file has to be a <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> reader
 (i.e. not text) and must provide a valid <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc5322.html"><strong>RFC 5322</strong></a> style header.</p>
@@ -598,76 +600,76 @@ before calling the function.</p>
 </dl>
 <p>The following exceptions are raised as appropriate:</p>
 <dl class="py exception">
-  <dt id="py:exception:http.client.HTTPException"><em class="property">exception</em> <code class="sig-name">HTTPException</code></dt>
+  <dt id="py:exception:http.client.HTTPException" data-pagefind-title="http.client.HTTPException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">HTTPException</code></dt>
   <dd><p>The base class of the other exceptions in this module.  It is a subclass of
 <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.NotConnected"><em class="property">exception</em> <code class="sig-name">NotConnected</code></dt>
+  <dt id="py:exception:http.client.NotConnected" data-pagefind-title="http.client.NotConnected" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NotConnected</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.InvalidURL"><em class="property">exception</em> <code class="sig-name">InvalidURL</code></dt>
+  <dt id="py:exception:http.client.InvalidURL" data-pagefind-title="http.client.InvalidURL" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidURL</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>, raised if a port is given and is either
 non-numeric or empty.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.UnknownProtocol"><em class="property">exception</em> <code class="sig-name">UnknownProtocol</code></dt>
+  <dt id="py:exception:http.client.UnknownProtocol" data-pagefind-title="http.client.UnknownProtocol" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnknownProtocol</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.UnknownTransferEncoding"><em class="property">exception</em> <code class="sig-name">UnknownTransferEncoding</code></dt>
+  <dt id="py:exception:http.client.UnknownTransferEncoding" data-pagefind-title="http.client.UnknownTransferEncoding" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnknownTransferEncoding</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.UnimplementedFileMode"><em class="property">exception</em> <code class="sig-name">UnimplementedFileMode</code></dt>
+  <dt id="py:exception:http.client.UnimplementedFileMode" data-pagefind-title="http.client.UnimplementedFileMode" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnimplementedFileMode</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.IncompleteRead"><em class="property">exception</em> <code class="sig-name">IncompleteRead</code></dt>
+  <dt id="py:exception:http.client.IncompleteRead" data-pagefind-title="http.client.IncompleteRead" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">IncompleteRead</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.ImproperConnectionState"><em class="property">exception</em> <code class="sig-name">ImproperConnectionState</code></dt>
+  <dt id="py:exception:http.client.ImproperConnectionState" data-pagefind-title="http.client.ImproperConnectionState" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ImproperConnectionState</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.CannotSendRequest"><em class="property">exception</em> <code class="sig-name">CannotSendRequest</code></dt>
+  <dt id="py:exception:http.client.CannotSendRequest" data-pagefind-title="http.client.CannotSendRequest" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">CannotSendRequest</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.ImproperConnectionState"><code class="xref py exception docutils literal">ImproperConnectionState</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.CannotSendHeader"><em class="property">exception</em> <code class="sig-name">CannotSendHeader</code></dt>
+  <dt id="py:exception:http.client.CannotSendHeader" data-pagefind-title="http.client.CannotSendHeader" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">CannotSendHeader</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.ImproperConnectionState"><code class="xref py exception docutils literal">ImproperConnectionState</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.ResponseNotReady"><em class="property">exception</em> <code class="sig-name">ResponseNotReady</code></dt>
+  <dt id="py:exception:http.client.ResponseNotReady" data-pagefind-title="http.client.ResponseNotReady" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ResponseNotReady</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.ImproperConnectionState"><code class="xref py exception docutils literal">ImproperConnectionState</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.BadStatusLine"><em class="property">exception</em> <code class="sig-name">BadStatusLine</code></dt>
+  <dt id="py:exception:http.client.BadStatusLine" data-pagefind-title="http.client.BadStatusLine" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BadStatusLine</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>.  Raised if a server responds with a HTTP
 status code that we don’t understand.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.LineTooLong"><em class="property">exception</em> <code class="sig-name">LineTooLong</code></dt>
+  <dt id="py:exception:http.client.LineTooLong" data-pagefind-title="http.client.LineTooLong" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">LineTooLong</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="http.client.html#py:exception:http.client.HTTPException"><code class="xref py exception docutils literal">HTTPException</code></a>.  Raised if an excessively long line
 is received in the HTTP protocol from the server.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:http.client.RemoteDisconnected"><em class="property">exception</em> <code class="sig-name">RemoteDisconnected</code></dt>
+  <dt id="py:exception:http.client.RemoteDisconnected" data-pagefind-title="http.client.RemoteDisconnected" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">RemoteDisconnected</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:ConnectionResetError"><code class="xref py exception docutils literal">ConnectionResetError</code></a> and <a class="reference internal" href="http.client.html#py:exception:http.client.BadStatusLine"><code class="xref py exception docutils literal">BadStatusLine</code></a>.  Raised
 by <a class="reference internal" href="http.client.html#py:method:http.client.HTTPConnection.getresponse"><code class="xref py method docutils literal">HTTPConnection.getresponse()</code></a> when the attempt to read the response
 results in no data read from the connection, indicating that the remote end
@@ -680,17 +682,17 @@ has closed the connection.</p>
 </dl>
 <p>The constants defined in this module are:</p>
 <dl class="py data">
-  <dt id="py:data:http.client.HTTP_PORT"><code class="sig-name">HTTP_PORT</code></dt>
+  <dt id="py:data:http.client.HTTP_PORT" data-pagefind-title="http.client.HTTP_PORT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTP_PORT</code></dt>
   <dd><p>The default port for the HTTP protocol (always <code>80</code>).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:http.client.HTTPS_PORT"><code class="sig-name">HTTPS_PORT</code></dt>
+  <dt id="py:data:http.client.HTTPS_PORT" data-pagefind-title="http.client.HTTPS_PORT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPS_PORT</code></dt>
   <dd><p>The default port for the HTTPS protocol (always <code>443</code>).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:http.client.responses"><code class="sig-name">responses</code></dt>
+  <dt id="py:data:http.client.responses" data-pagefind-title="http.client.responses" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">responses</code></dt>
   <dd><p>This dictionary maps the HTTP 1.1 status codes to the W3C names.</p>
 <p>Example: <code>http.client.responses[http.client.NOT_FOUND]</code> is <code>'Not Found'</code>.</p>
 </dd>
@@ -700,7 +702,7 @@ available in this module as constants.</p>
 <h2 id="httpconnection-objects">HTTPConnection Objects</h2>
 <p><a class="reference internal" href="http.client.html#py:class:http.client.HTTPConnection"><code class="xref py class docutils literal">HTTPConnection</code></a> instances have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.request"><code class="sig-name">HTTPConnection.request(method, url, body=None, headers={}, *, encode_chunked=False)</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.request" data-pagefind-title="http.client.HTTPConnection.request" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.request(method, url, body=None, headers={}, *, encode_chunked=False)</code></dt>
   <dd><p>This will send a request to the server using the HTTP request
 method <em>method</em> and the request URI <em>url</em>. The provided <em>url</em> must be
 an absolute path to conform with <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2616.html#section-5.1.2"><strong>RFC 2616 §5.1.2</strong></a>
@@ -769,7 +771,7 @@ objects.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.getresponse"><code class="sig-name">HTTPConnection.getresponse()</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.getresponse" data-pagefind-title="http.client.HTTPConnection.getresponse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.getresponse()</code></dt>
   <dd><p>Should be called after a request is sent to get the response from the server.
 Returns an <a class="reference internal" href="http.client.html#py:class:http.client.HTTPResponse"><code class="xref py class docutils literal">HTTPResponse</code></a> instance.</p>
 <div class="admonition note">
@@ -786,7 +788,7 @@ a new request is sent.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.set_debuglevel"><code class="sig-name">HTTPConnection.set_debuglevel(level)</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.set_debuglevel" data-pagefind-title="http.client.HTTPConnection.set_debuglevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.set_debuglevel(level)</code></dt>
   <dd><p>Set the debugging level.  The default debug level is <code>0</code>, meaning no
 debugging output is printed.  Any value greater than <code>0</code> will cause all
 currently defined debug output to be printed to stdout.  The <code>debuglevel</code>
@@ -797,7 +799,7 @@ is passed to any new <a class="reference internal" href="http.client.html#py:cla
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.set_tunnel"><code class="sig-name">HTTPConnection.set_tunnel(host, port=None, headers=None)</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.set_tunnel" data-pagefind-title="http.client.HTTPConnection.set_tunnel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.set_tunnel(host, port=None, headers=None)</code></dt>
   <dd><p>Set the host and the port for HTTP Connect Tunnelling. This allows running
 the connection through a proxy server.</p>
 <p>The <em>host</em> and <em>port</em> arguments specify the endpoint of the tunneled connection
@@ -832,7 +834,7 @@ the headers argument.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.get_proxy_response_headers"><code class="sig-name">HTTPConnection.get_proxy_response_headers()</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.get_proxy_response_headers" data-pagefind-title="http.client.HTTPConnection.get_proxy_response_headers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.get_proxy_response_headers()</code></dt>
   <dd><p>Returns a dictionary with the headers of the response received from
 the proxy server to the CONNECT request.</p>
 <p>If the CONNECT request was not sent, the method returns <code>None</code>.</p>
@@ -842,7 +844,7 @@ the proxy server to the CONNECT request.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.connect"><code class="sig-name">HTTPConnection.connect()</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.connect" data-pagefind-title="http.client.HTTPConnection.connect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.connect()</code></dt>
   <dd><p>Connect to the server specified when the object was created.  By default,
 this is called automatically when making a request if the client does not
 already have a connection.</p>
@@ -853,12 +855,12 @@ already have a connection.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.close"><code class="sig-name">HTTPConnection.close()</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.close" data-pagefind-title="http.client.HTTPConnection.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.close()</code></dt>
   <dd><p>Close the connection to the server.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPConnection.blocksize"><code class="sig-name">HTTPConnection.blocksize</code></dt>
+  <dt id="py:attribute:http.client.HTTPConnection.blocksize" data-pagefind-title="http.client.HTTPConnection.blocksize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.blocksize</code></dt>
   <dd><p>Buffer size in bytes for sending a file-like message body.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -868,7 +870,7 @@ already have a connection.</p>
 <p>As an alternative to using the <a class="reference internal" href="http.client.html#py:method:http.client.HTTPConnection.request"><code class="xref py method docutils literal">request()</code></a> method described above, you can
 also send your request step by step, by using the four functions below.</p>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.putrequest"><code class="sig-name">HTTPConnection.putrequest(method, url, skip_host=False, skip_accept_encoding=False)</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.putrequest" data-pagefind-title="http.client.HTTPConnection.putrequest" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.putrequest(method, url, skip_host=False, skip_accept_encoding=False)</code></dt>
   <dd><p>This should be the first call after the connection to the server has been
 made. It sends a line to the server consisting of the <em>method</em> string,
 the <em>url</em> string, and the HTTP version (<code>HTTP/1.1</code>).  To disable automatic
@@ -878,7 +880,7 @@ with non-False values.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.putheader"><code class="sig-name">HTTPConnection.putheader(header, argument[, ...])</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.putheader" data-pagefind-title="http.client.HTTPConnection.putheader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.putheader(header, argument[, ...])</code></dt>
   <dd><p>Send an <span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc822.html"><strong>RFC 822</strong></a>-style header to the server.  It sends a line to the server
 consisting of the header, a colon and a space, and the first argument.  If more
 arguments are given, continuation lines are sent, each consisting of a tab and
@@ -886,7 +888,7 @@ an argument.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.endheaders"><code class="sig-name">HTTPConnection.endheaders(message_body=None, *, encode_chunked=False)</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.endheaders" data-pagefind-title="http.client.HTTPConnection.endheaders" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.endheaders(message_body=None, *, encode_chunked=False)</code></dt>
   <dd><p>Send a blank line to the server, signalling the end of the headers. The
 optional <em>message_body</em> argument can be used to pass a message body
 associated with the request.</p>
@@ -913,7 +915,7 @@ the target server due to malformed encoding.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPConnection.send"><code class="sig-name">HTTPConnection.send(data)</code></dt>
+  <dt id="py:method:http.client.HTTPConnection.send" data-pagefind-title="http.client.HTTPConnection.send" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPConnection.send(data)</code></dt>
   <dd><p>Send data to the server.  This should be used directly only after the
 <a class="reference internal" href="http.client.html#py:method:http.client.HTTPConnection.endheaders"><code class="xref py method docutils literal">endheaders()</code></a> method has been called and before <a class="reference internal" href="http.client.html#py:method:http.client.HTTPConnection.getresponse"><code class="xref py method docutils literal">getresponse()</code></a> is
 called.</p>
@@ -934,12 +936,12 @@ statement.</p>
 all of its reader operations are supported.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPResponse.read"><code class="sig-name">HTTPResponse.read([amt])</code></dt>
+  <dt id="py:method:http.client.HTTPResponse.read" data-pagefind-title="http.client.HTTPResponse.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.read([amt])</code></dt>
   <dd><p>Reads and returns the response body, or up to the next <em>amt</em> bytes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPResponse.readinto"><code class="sig-name">HTTPResponse.readinto(b)</code></dt>
+  <dt id="py:method:http.client.HTTPResponse.readinto" data-pagefind-title="http.client.HTTPResponse.readinto" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.readinto(b)</code></dt>
   <dd><p>Reads up to the next len(b) bytes of the response body into the buffer <em>b</em>.
 Returns the number of bytes read.</p>
 <div class="versionadded">
@@ -948,7 +950,7 @@ Returns the number of bytes read.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPResponse.getheader"><code class="sig-name">HTTPResponse.getheader(name, default=None)</code></dt>
+  <dt id="py:method:http.client.HTTPResponse.getheader" data-pagefind-title="http.client.HTTPResponse.getheader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.getheader(name, default=None)</code></dt>
   <dd><p>Return the value of the header <em>name</em>, or <em>default</em> if there is no header
 matching <em>name</em>.  If there is more than one  header with the name <em>name</em>,
 return all of the values joined by ‘, ‘.  If <em>default</em> is any iterable other
@@ -956,60 +958,60 @@ than a single string, its elements are similarly returned joined by commas.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPResponse.getheaders"><code class="sig-name">HTTPResponse.getheaders()</code></dt>
+  <dt id="py:method:http.client.HTTPResponse.getheaders" data-pagefind-title="http.client.HTTPResponse.getheaders" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.getheaders()</code></dt>
   <dd><p>Return a list of (header, value) tuples.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPResponse.fileno"><code class="sig-name">HTTPResponse.fileno()</code></dt>
+  <dt id="py:method:http.client.HTTPResponse.fileno" data-pagefind-title="http.client.HTTPResponse.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.fileno()</code></dt>
   <dd><p>Return the <code>fileno</code> of the underlying socket.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPResponse.msg"><code class="sig-name">HTTPResponse.msg</code></dt>
+  <dt id="py:attribute:http.client.HTTPResponse.msg" data-pagefind-title="http.client.HTTPResponse.msg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.msg</code></dt>
   <dd><p>A <a class="reference internal" href="http.client.html#py:class:http.client.HTTPMessage"><code class="xref py class docutils literal">http.client.HTTPMessage</code></a> instance containing the response
 headers.  <a class="reference internal" href="http.client.html#py:class:http.client.HTTPMessage"><code class="xref py class docutils literal">http.client.HTTPMessage</code></a> is a subclass of
 <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">email.message.Message</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPResponse.version"><code class="sig-name">HTTPResponse.version</code></dt>
+  <dt id="py:attribute:http.client.HTTPResponse.version" data-pagefind-title="http.client.HTTPResponse.version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.version</code></dt>
   <dd><p>HTTP protocol version used by server.  10 for HTTP/1.0, 11 for HTTP/1.1.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPResponse.url"><code class="sig-name">HTTPResponse.url</code></dt>
+  <dt id="py:attribute:http.client.HTTPResponse.url" data-pagefind-title="http.client.HTTPResponse.url" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.url</code></dt>
   <dd><p>URL of the resource retrieved, commonly used to determine if a redirect was followed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPResponse.headers"><code class="sig-name">HTTPResponse.headers</code></dt>
+  <dt id="py:attribute:http.client.HTTPResponse.headers" data-pagefind-title="http.client.HTTPResponse.headers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.headers</code></dt>
   <dd><p>Headers of the response in the form of an <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">email.message.EmailMessage</code></a> instance.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPResponse.status"><code class="sig-name">HTTPResponse.status</code></dt>
+  <dt id="py:attribute:http.client.HTTPResponse.status" data-pagefind-title="http.client.HTTPResponse.status" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.status</code></dt>
   <dd><p>Status code returned by server.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPResponse.reason"><code class="sig-name">HTTPResponse.reason</code></dt>
+  <dt id="py:attribute:http.client.HTTPResponse.reason" data-pagefind-title="http.client.HTTPResponse.reason" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.reason</code></dt>
   <dd><p>Reason phrase returned by server.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPResponse.debuglevel"><code class="sig-name">HTTPResponse.debuglevel</code></dt>
+  <dt id="py:attribute:http.client.HTTPResponse.debuglevel" data-pagefind-title="http.client.HTTPResponse.debuglevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.debuglevel</code></dt>
   <dd><p>A debugging hook.  If <a class="reference internal" href="http.client.html#py:attribute:http.client.HTTPResponse.debuglevel"><code class="xref py attribute docutils literal">debuglevel</code></a> is greater than zero, messages
 will be printed to stdout as the response is read and parsed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.client.HTTPResponse.closed"><code class="sig-name">HTTPResponse.closed</code></dt>
+  <dt id="py:attribute:http.client.HTTPResponse.closed" data-pagefind-title="http.client.HTTPResponse.closed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.closed</code></dt>
   <dd><p>Is <code>True</code> if the stream is closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPResponse.geturl"><code class="sig-name">HTTPResponse.geturl()</code></dt>
+  <dt id="py:method:http.client.HTTPResponse.geturl" data-pagefind-title="http.client.HTTPResponse.geturl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.geturl()</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.9:</span></p>
 <p>Deprecated in favor of <a class="reference internal" href="http.client.html#py:attribute:http.client.HTTPResponse.url"><code class="xref py attribute docutils literal">url</code></a>.</p>
@@ -1017,7 +1019,7 @@ will be printed to stdout as the response is read and parsed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPResponse.info"><code class="sig-name">HTTPResponse.info()</code></dt>
+  <dt id="py:method:http.client.HTTPResponse.info" data-pagefind-title="http.client.HTTPResponse.info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.info()</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.9:</span></p>
 <p>Deprecated in favor of <a class="reference internal" href="http.client.html#py:attribute:http.client.HTTPResponse.headers"><code class="xref py attribute docutils literal">headers</code></a>.</p>
@@ -1025,7 +1027,7 @@ will be printed to stdout as the response is read and parsed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.client.HTTPResponse.getcode"><code class="sig-name">HTTPResponse.getcode()</code></dt>
+  <dt id="py:method:http.client.HTTPResponse.getcode" data-pagefind-title="http.client.HTTPResponse.getcode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPResponse.getcode()</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.9:</span></p>
 <p>Deprecated in favor of <a class="reference internal" href="http.client.html#py:attribute:http.client.HTTPResponse.status"><code class="xref py attribute docutils literal">status</code></a>.</p>
@@ -1105,7 +1107,7 @@ method attribute. Here is an example session that uses the <code>PUT</code> meth
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">200</span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">OK</span></span></span></pre></div>
 <h2 id="httpmessage-objects">HTTPMessage Objects</h2>
 <dl class="py class">
-  <dt id="py:class:http.client.HTTPMessage"><em class="property">class</em> <code class="sig-name">HTTPMessage(email.message.Message)</code></dt>
+  <dt id="py:class:http.client.HTTPMessage" data-pagefind-title="http.client.HTTPMessage" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPMessage(email.message.Message)</code></dt>
   <dd></dd>
 </dl>
 <p>An <a class="reference internal" href="http.client.html#py:class:http.client.HTTPMessage"><code class="xref py class docutils literal">http.client.HTTPMessage</code></a> instance holds the headers from an HTTP

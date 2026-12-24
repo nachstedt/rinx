@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Curses C API — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -282,7 +284,7 @@ be invoked, usually as part of the module initialisation function, to populate
 with subinterpreters.</p>
 </div>
 <dl class="c macro">
-  <dt id="c:macro:import_curses"><code class="sig-name">import_curses()</code></dt>
+  <dt id="c:macro:import_curses" data-pagefind-title="import_curses" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">import_curses()</code></dt>
   <dd><p>Import the curses C API. The macro does not need a semi-colon to be called.</p>
 <p>On success, populate the <a class="reference internal" href="curses.html#c:member:PyCurses_API"><code class="xref c member docutils literal">PyCurses_API</code></a> pointer.</p>
 <p>On failure, set <a class="reference internal" href="curses.html#c:member:PyCurses_API"><code class="xref c member docutils literal">PyCurses_API</code></a> to NULL and set an exception.
@@ -295,7 +297,7 @@ The caller must check if an error occurred via <a class="reference internal" hre
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyCurses_API"><code class="sig-name">void **PyCurses_API</code></dt>
+  <dt id="c:member:PyCurses_API" data-pagefind-title="PyCurses_API" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void **PyCurses_API</code></dt>
   <dd><p>Dynamically allocated object containing the curses C API.
 This variable is only available once <a class="reference internal" href="curses.html#c:macro:import_curses"><code class="xref c macro docutils literal">import_curses</code></a> succeeds.</p>
 <p><code>PyCurses_API[0]</code> corresponds to <a class="reference internal" href="curses.html#c:member:PyCursesWindow_Type"><code class="xref c member docutils literal">PyCursesWindow_Type</code></a>.</p>
@@ -315,18 +317,18 @@ new fields are available or not.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyCurses_API_pointers"><code class="sig-name">PyCurses_API_pointers</code></dt>
+  <dt id="c:macro:PyCurses_API_pointers" data-pagefind-title="PyCurses_API_pointers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCurses_API_pointers</code></dt>
   <dd><p>The number of accessible fields (<code>4</code>) in <a class="reference internal" href="curses.html#c:member:PyCurses_API"><code class="xref c member docutils literal">PyCurses_API</code></a>.
 This number is incremented whenever new fields are added.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyCursesWindow_Type"><code class="sig-name">PyTypeObject PyCursesWindow_Type</code></dt>
+  <dt id="c:member:PyCursesWindow_Type" data-pagefind-title="PyCursesWindow_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyCursesWindow_Type</code></dt>
   <dd><p>The <a href="typeobj.html#heap-types">heap type</a> corresponding to <a class="reference internal" href="../library/curses.html#py:class:curses.window"><code class="xref py class docutils literal">curses.window</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyCursesWindow_Check"><code class="sig-name">int PyCursesWindow_Check(PyObject *op)</code></dt>
+  <dt id="c:function:PyCursesWindow_Check" data-pagefind-title="PyCursesWindow_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyCursesWindow_Check(PyObject *op)</code></dt>
   <dd><p>Return true if <em>op</em> is a <a class="reference internal" href="../library/curses.html#py:class:curses.window"><code class="xref py class docutils literal">curses.window</code></a> instance, false otherwise.</p>
 </dd>
 </dl>
@@ -334,7 +336,7 @@ This number is incremented whenever new fields are added.</p>
 In particular, they can only be used as <code>macro;</code> or <code>macro</code>, but not
 <code>macro()</code> or <code>macro();</code>.</p>
 <dl class="c macro">
-  <dt id="c:macro:PyCursesSetupTermCalled"><code class="sig-name">PyCursesSetupTermCalled</code></dt>
+  <dt id="c:macro:PyCursesSetupTermCalled" data-pagefind-title="PyCursesSetupTermCalled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCursesSetupTermCalled</code></dt>
   <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.setupterm"><code class="xref py function docutils literal">curses.setupterm()</code></a> has been called.</p>
 <p>The macro expansion is roughly equivalent to:</p>
 <div class="highlight-c notranslate">
@@ -350,7 +352,7 @@ In particular, they can only be used as <code>macro;</code> or <code>macro</code
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyCursesInitialised"><code class="sig-name">PyCursesInitialised</code></dt>
+  <dt id="c:macro:PyCursesInitialised" data-pagefind-title="PyCursesInitialised" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCursesInitialised</code></dt>
   <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">curses.initscr()</code></a> has been called.</p>
 <p>The macro expansion is roughly equivalent to:</p>
 <div class="highlight-c notranslate">
@@ -366,7 +368,7 @@ In particular, they can only be used as <code>macro;</code> or <code>macro</code
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyCursesInitialisedColor"><code class="sig-name">PyCursesInitialisedColor</code></dt>
+  <dt id="c:macro:PyCursesInitialisedColor" data-pagefind-title="PyCursesInitialisedColor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCursesInitialisedColor</code></dt>
   <dd><p>Macro checking if <a class="reference internal" href="../library/curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">curses.start_color()</code></a> has been called.</p>
 <p>The macro expansion is roughly equivalent to:</p>
 <div class="highlight-c notranslate">
@@ -385,7 +387,7 @@ In particular, they can only be used as <code>macro;</code> or <code>macro</code
 <p>The following objects are exposed by the C API but should be considered
 internal-only.</p>
 <dl class="c macro">
-  <dt id="c:macro:PyCurses_CAPSULE_NAME"><code class="sig-name">PyCurses_CAPSULE_NAME</code></dt>
+  <dt id="c:macro:PyCurses_CAPSULE_NAME" data-pagefind-title="PyCurses_CAPSULE_NAME" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCurses_CAPSULE_NAME</code></dt>
   <dd><p>Name of the curses capsule to pass to <a class="reference internal" href="capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import()</code></a>.</p>
 <p>Internal usage only. Use <a class="reference internal" href="curses.html#c:macro:import_curses"><code class="xref c macro docutils literal">import_curses</code></a> instead.</p>
 </dd>

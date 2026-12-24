@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tuple Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -289,36 +291,36 @@
 <h1 id="tuple-objects">Tuple Objects</h1>
 <span id="index-0"></span>
 <dl class="c type">
-  <dt id="c:type:PyTupleObject"><code class="sig-name">PyTupleObject</code></dt>
+  <dt id="c:type:PyTupleObject" data-pagefind-title="PyTupleObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTupleObject</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python tuple object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyTuple_Type"><code class="sig-name">PyTypeObject PyTuple_Type</code></dt>
+  <dt id="c:member:PyTuple_Type" data-pagefind-title="PyTuple_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyTuple_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python tuple type; it
 is the same object as <a class="reference internal" href="../library/stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_Check"><code class="sig-name">int PyTuple_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PyTuple_Check" data-pagefind-title="PyTuple_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTuple_Check(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a tuple object or an instance of a subtype of the
 tuple type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_CheckExact"><code class="sig-name">int PyTuple_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PyTuple_CheckExact" data-pagefind-title="PyTuple_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTuple_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a tuple object, but not an instance of a subtype of the
 tuple type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_New"><code class="sig-name">PyObject* PyTuple_New(Py_ssize_t len)</code></dt>
+  <dt id="c:function:PyTuple_New" data-pagefind-title="PyTuple_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTuple_New(Py_ssize_t len)</code></dt>
   <dd><p>Return a new tuple object of size <em>len</em>,
 or <code>NULL</code> with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_Pack"><code class="sig-name">PyObject* PyTuple_Pack(Py_ssize_t n, ...)</code></dt>
+  <dt id="c:function:PyTuple_Pack" data-pagefind-title="PyTuple_Pack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTuple_Pack(Py_ssize_t n, ...)</code></dt>
   <dd><p>Return a new tuple object of size <em>n</em>,
 or <code>NULL</code> with an exception set on failure. The tuple values
 are initialized to the subsequent <em>n</em> C arguments pointing to Python objects.
@@ -326,18 +328,18 @@ are initialized to the subsequent <em>n</em> C arguments pointing to Python obje
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_Size"><code class="sig-name">Py_ssize_t PyTuple_Size(PyObject *p)</code></dt>
+  <dt id="c:function:PyTuple_Size" data-pagefind-title="PyTuple_Size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyTuple_Size(PyObject *p)</code></dt>
   <dd><p>Take a pointer to a tuple object, and return the size of that tuple.
 On error, return <code>-1</code> with an exception set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_GET_SIZE"><code class="sig-name">Py_ssize_t PyTuple_GET_SIZE(PyObject *p)</code></dt>
+  <dt id="c:function:PyTuple_GET_SIZE" data-pagefind-title="PyTuple_GET_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyTuple_GET_SIZE(PyObject *p)</code></dt>
   <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_Size"><code class="xref c function docutils literal">PyTuple_Size()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_GetItem"><code class="sig-name">PyObject* PyTuple_GetItem(PyObject *p, Py_ssize_t pos)</code></dt>
+  <dt id="c:function:PyTuple_GetItem" data-pagefind-title="PyTuple_GetItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTuple_GetItem(PyObject *p, Py_ssize_t pos)</code></dt>
   <dd><p>Return the object at position <em>pos</em> in the tuple pointed to by <em>p</em>.  If <em>pos</em> is
 negative or out of bounds, return <code>NULL</code> and set an <a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> exception.</p>
 <p>The returned reference is borrowed from the tuple <em>p</em>
@@ -348,12 +350,12 @@ or <a class="reference internal" href="sequence.html#c:function:PySequence_GetIt
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_GET_ITEM"><code class="sig-name">PyObject* PyTuple_GET_ITEM(PyObject *p, Py_ssize_t pos)</code></dt>
+  <dt id="c:function:PyTuple_GET_ITEM" data-pagefind-title="PyTuple_GET_ITEM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTuple_GET_ITEM(PyObject *p, Py_ssize_t pos)</code></dt>
   <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_GetItem"><code class="xref c function docutils literal">PyTuple_GetItem()</code></a>, but does no checking of its arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_GetSlice"><code class="sig-name">PyObject* PyTuple_GetSlice(PyObject *p, Py_ssize_t low, Py_ssize_t high)</code></dt>
+  <dt id="c:function:PyTuple_GetSlice" data-pagefind-title="PyTuple_GetSlice" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyTuple_GetSlice(PyObject *p, Py_ssize_t low, Py_ssize_t high)</code></dt>
   <dd><p>Return the slice of the tuple pointed to by <em>p</em> between <em>low</em> and <em>high</em>,
 or <code>NULL</code> with an exception set on failure.</p>
 <p>This is the equivalent of the Python expression <code>p[low:high]</code>.
@@ -361,7 +363,7 @@ Indexing from the end of the tuple is not supported.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_SetItem"><code class="sig-name">int PyTuple_SetItem(PyObject *p, Py_ssize_t pos, PyObject *o)</code></dt>
+  <dt id="c:function:PyTuple_SetItem" data-pagefind-title="PyTuple_SetItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTuple_SetItem(PyObject *p, Py_ssize_t pos, PyObject *o)</code></dt>
   <dd><p>Insert a reference to object <em>o</em> at position <em>pos</em> of the tuple pointed to by
 <em>p</em>.  Return <code>0</code> on success.  If <em>pos</em> is out of bounds, return <code>-1</code>
 and set an <a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> exception.</p>
@@ -373,7 +375,7 @@ an item already in the tuple at the affected position.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTuple_SET_ITEM"><code class="sig-name">void PyTuple_SET_ITEM(PyObject *p, Py_ssize_t pos, PyObject *o)</code></dt>
+  <dt id="c:function:PyTuple_SET_ITEM" data-pagefind-title="PyTuple_SET_ITEM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyTuple_SET_ITEM(PyObject *p, Py_ssize_t pos, PyObject *o)</code></dt>
   <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyTuple_SetItem"><code class="xref c function docutils literal">PyTuple_SetItem()</code></a>, but does no error checking, and should <em>only</em> be
 used to fill in brand new tuples.</p>
 <p>Bounds checking is performed as an assertion if Python is built in
@@ -394,7 +396,7 @@ a refcount &gt; 1) could lead to undefined behavior.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_PyTuple_Resize"><code class="sig-name">int _PyTuple_Resize(PyObject **p, Py_ssize_t newsize)</code></dt>
+  <dt id="c:function:_PyTuple_Resize" data-pagefind-title="_PyTuple_Resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int _PyTuple_Resize(PyObject **p, Py_ssize_t newsize)</code></dt>
   <dd><p>Can be used to resize a tuple.  <em>newsize</em> will be the new length of the tuple.
 Because tuples are <em>supposed</em> to be immutable, this should only be used if there
 is only one reference to the object.  Do <em>not</em> use this if the tuple may already
@@ -413,19 +415,19 @@ objects, i.e. a sequence whose items can also be accessed through attributes.
 To create a struct sequence, you first have to create a specific struct sequence
 type.</p>
 <dl class="c function">
-  <dt id="c:function:PyStructSequence_NewType"><code class="sig-name">PyTypeObject* PyStructSequence_NewType(PyStructSequence_Desc *desc)</code></dt>
+  <dt id="c:function:PyStructSequence_NewType" data-pagefind-title="PyStructSequence_NewType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject* PyStructSequence_NewType(PyStructSequence_Desc *desc)</code></dt>
   <dd><p>Create a new struct sequence type from the data in <em>desc</em>, described below. Instances
 of the resulting type can be created with <a class="reference internal" href="tuple.html#c:function:PyStructSequence_New"><code class="xref c function docutils literal">PyStructSequence_New()</code></a>.</p>
 <p>Return <code>NULL</code> with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStructSequence_InitType"><code class="sig-name">void PyStructSequence_InitType(PyTypeObject *type, PyStructSequence_Desc *desc)</code></dt>
+  <dt id="c:function:PyStructSequence_InitType" data-pagefind-title="PyStructSequence_InitType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyStructSequence_InitType(PyTypeObject *type, PyStructSequence_Desc *desc)</code></dt>
   <dd><p>Initializes a struct sequence type <em>type</em> from <em>desc</em> in place.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStructSequence_InitType2"><code class="sig-name">int PyStructSequence_InitType2(PyTypeObject *type, PyStructSequence_Desc *desc)</code></dt>
+  <dt id="c:function:PyStructSequence_InitType2" data-pagefind-title="PyStructSequence_InitType2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyStructSequence_InitType2(PyTypeObject *type, PyStructSequence_Desc *desc)</code></dt>
   <dd><p>Like <a class="reference internal" href="tuple.html#c:function:PyStructSequence_InitType"><code class="xref c function docutils literal">PyStructSequence_InitType()</code></a>, but returns <code>0</code> on success
 and <code>-1</code> with an exception set on failure.</p>
 <div class="versionadded">
@@ -434,53 +436,53 @@ and <code>-1</code> with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyStructSequence_Desc"><code class="sig-name">PyStructSequence_Desc</code></dt>
+  <dt id="c:type:PyStructSequence_Desc" data-pagefind-title="PyStructSequence_Desc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStructSequence_Desc</code></dt>
   <dd><p>Contains the meta information of a struct sequence type to create.</p>
 <dl class="c member">
-  <dt id="c:member:PyStructSequence_Desc.name"><code class="sig-name">const char *name</code></dt>
+  <dt id="c:member:PyStructSequence_Desc.name" data-pagefind-title="PyStructSequence_Desc.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *name</code></dt>
   <dd><p>Fully qualified name of the type; null-terminated UTF-8 encoded.
 The name must contain the module name.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyStructSequence_Desc.doc"><code class="sig-name">const char *doc</code></dt>
+  <dt id="c:member:PyStructSequence_Desc.doc" data-pagefind-title="PyStructSequence_Desc.doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *doc</code></dt>
   <dd><p>Pointer to docstring for the type or <code>NULL</code> to omit.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyStructSequence_Desc.fields"><code class="sig-name">PyStructSequence_Field *fields</code></dt>
+  <dt id="c:member:PyStructSequence_Desc.fields" data-pagefind-title="PyStructSequence_Desc.fields" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStructSequence_Field *fields</code></dt>
   <dd><p>Pointer to <code>NULL</code>-terminated array with field names of the new type.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyStructSequence_Desc.n_in_sequence"><code class="sig-name">int n_in_sequence</code></dt>
+  <dt id="c:member:PyStructSequence_Desc.n_in_sequence" data-pagefind-title="PyStructSequence_Desc.n_in_sequence" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int n_in_sequence</code></dt>
   <dd><p>Number of fields visible to the Python side (if used as tuple).</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyStructSequence_Field"><code class="sig-name">PyStructSequence_Field</code></dt>
+  <dt id="c:type:PyStructSequence_Field" data-pagefind-title="PyStructSequence_Field" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyStructSequence_Field</code></dt>
   <dd><p>Describes a field of a struct sequence. As a struct sequence is modeled as a
 tuple, all fields are typed as :c:expr:`PyObject*`.  The index in the
 <a class="reference internal" href="tuple.html#c:member:PyStructSequence_Desc.fields"><code class="xref c member docutils literal">fields</code></a> array of
 the <a class="reference internal" href="tuple.html#c:type:PyStructSequence_Desc"><code class="xref c type docutils literal">PyStructSequence_Desc</code></a> determines which
 field of the struct sequence is described.</p>
 <dl class="c member">
-  <dt id="c:member:PyStructSequence_Field.name"><code class="sig-name">const char *name</code></dt>
+  <dt id="c:member:PyStructSequence_Field.name" data-pagefind-title="PyStructSequence_Field.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *name</code></dt>
   <dd><p>Name for the field or <code>NULL</code> to end the list of named fields,
 set to <a class="reference internal" href="tuple.html#c:member:PyStructSequence_UnnamedField"><code class="xref c member docutils literal">PyStructSequence_UnnamedField</code></a> to leave unnamed.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyStructSequence_Field.doc"><code class="sig-name">const char *doc</code></dt>
+  <dt id="c:member:PyStructSequence_Field.doc" data-pagefind-title="PyStructSequence_Field.doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *doc</code></dt>
   <dd><p>Field docstring or <code>NULL</code> to omit.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyStructSequence_UnnamedField"><code class="sig-name">const char * const PyStructSequence_UnnamedField</code></dt>
+  <dt id="c:member:PyStructSequence_UnnamedField" data-pagefind-title="PyStructSequence_UnnamedField" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char * const PyStructSequence_UnnamedField</code></dt>
   <dd><p>Special value for a field name to leave it unnamed.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -489,21 +491,21 @@ set to <a class="reference internal" href="tuple.html#c:member:PyStructSequence_
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStructSequence_New"><code class="sig-name">PyObject* PyStructSequence_New(PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyStructSequence_New" data-pagefind-title="PyStructSequence_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyStructSequence_New(PyTypeObject *type)</code></dt>
   <dd><p>Creates an instance of <em>type</em>, which must have been created with
 <a class="reference internal" href="tuple.html#c:function:PyStructSequence_NewType"><code class="xref c function docutils literal">PyStructSequence_NewType()</code></a>.</p>
 <p>Return <code>NULL</code> with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStructSequence_GetItem"><code class="sig-name">PyObject* PyStructSequence_GetItem(PyObject *p, Py_ssize_t pos)</code></dt>
+  <dt id="c:function:PyStructSequence_GetItem" data-pagefind-title="PyStructSequence_GetItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyStructSequence_GetItem(PyObject *p, Py_ssize_t pos)</code></dt>
   <dd><p>Return the object at position <em>pos</em> in the struct sequence pointed to by <em>p</em>.</p>
 <p>Bounds checking is performed as an assertion if Python is built in
 <a href="../using/configure.html#debug-build">debug mode</a> or <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-assertions"><code class="xref std cmdoption docutils literal">with assertions</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStructSequence_GET_ITEM"><code class="sig-name">PyObject* PyStructSequence_GET_ITEM(PyObject *p, Py_ssize_t pos)</code></dt>
+  <dt id="c:function:PyStructSequence_GET_ITEM" data-pagefind-title="PyStructSequence_GET_ITEM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyStructSequence_GET_ITEM(PyObject *p, Py_ssize_t pos)</code></dt>
   <dd><p>Alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_GetItem"><code class="xref c function docutils literal">PyStructSequence_GetItem()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -512,7 +514,7 @@ set to <a class="reference internal" href="tuple.html#c:member:PyStructSequence_
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStructSequence_SetItem"><code class="sig-name">void PyStructSequence_SetItem(PyObject *p, Py_ssize_t pos, PyObject *o)</code></dt>
+  <dt id="c:function:PyStructSequence_SetItem" data-pagefind-title="PyStructSequence_SetItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyStructSequence_SetItem(PyObject *p, Py_ssize_t pos, PyObject *o)</code></dt>
   <dd><p>Sets the field at index <em>pos</em> of the struct sequence <em>p</em> to value <em>o</em>.  Like
 <a class="reference internal" href="tuple.html#c:function:PyTuple_SET_ITEM"><code class="xref c function docutils literal">PyTuple_SET_ITEM()</code></a>, this should only be used to fill in brand new
 instances.</p>
@@ -525,7 +527,7 @@ instances.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyStructSequence_SET_ITEM"><code class="sig-name">void PyStructSequence_SET_ITEM(PyObject *p, Py_ssize_t *pos, PyObject *o)</code></dt>
+  <dt id="c:function:PyStructSequence_SET_ITEM" data-pagefind-title="PyStructSequence_SET_ITEM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyStructSequence_SET_ITEM(PyObject *p, Py_ssize_t *pos, PyObject *o)</code></dt>
   <dd><p>Alias to <a class="reference internal" href="tuple.html#c:function:PyStructSequence_SetItem"><code class="xref c function docutils literal">PyStructSequence_SetItem()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>

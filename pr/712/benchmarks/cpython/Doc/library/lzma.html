@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>lzma — Compression using the LZMA algorithm — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -390,7 +392,7 @@
       
       <h1 id="lzma-compression-using-the-lzma-algorithm"><code class="xref py module docutils literal">lzma</code> — Compression using the LZMA algorithm</h1>
 <dl class="py module">
-  <dt id="py:module:lzma"><code class="sig-name">lzma</code></dt>
+  <dt id="py:module:lzma" data-pagefind-title="lzma" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lzma</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -420,14 +422,14 @@ look for documentation from your distributor (that is,
 whoever provided Python to you).
 If you are the distributor, see <a href="../using/configure.html#optional-module-requirements">Requirements for optional modules</a>.</p>
 <dl class="py exception">
-  <dt id="py:exception:lzma.LZMAError"><em class="property">exception</em> <code class="sig-name">LZMAError</code></dt>
+  <dt id="py:exception:lzma.LZMAError" data-pagefind-title="lzma.LZMAError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">LZMAError</code></dt>
   <dd><p>This exception is raised when an error occurs during compression or
 decompression, or while initializing the compressor/decompressor state.</p>
 </dd>
 </dl>
 <h2 id="reading-and-writing-compressed-files">Reading and writing compressed files</h2>
 <dl class="py function">
-  <dt id="py:function:lzma.open"><code class="sig-name">open(filename, mode="rb", *, format=None, check=-1, preset=None, filters=None, encoding=None, errors=None, newline=None)</code></dt>
+  <dt id="py:function:lzma.open" data-pagefind-title="lzma.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, mode="rb", *, format=None, check=-1, preset=None, filters=None, encoding=None, errors=None, newline=None)</code></dt>
   <dd><p>Open an LZMA-compressed file in binary or text mode, returning a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file
 object</span></a>.</p>
 <p>The <em>filename</em> argument can be either an actual file name (given as a
@@ -459,7 +461,7 @@ handling behavior, and line ending(s).</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:lzma.LZMAFile"><em class="property">class</em> <code class="sig-name">LZMAFile(filename=None, mode="r", *, format=None, check=-1, preset=None, filters=None)</code></dt>
+  <dt id="py:class:lzma.LZMAFile" data-pagefind-title="lzma.LZMAFile" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LZMAFile(filename=None, mode="r", *, format=None, check=-1, preset=None, filters=None)</code></dt>
   <dd><p>Open an LZMA-compressed file in binary mode.</p>
 <p>An <a class="reference internal" href="lzma.html#py:class:lzma.LZMAFile"><code class="xref py class docutils literal">LZMAFile</code></a> can wrap an already-open <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, or operate
 directly on a named file. The <em>filename</em> argument specifies either the file
@@ -487,7 +489,7 @@ and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><c
 Iteration and the :keyword:`with` statement are supported.</p>
 <p>The following method and attributes are also provided:</p>
 <dl class="py method">
-  <dt id="py:method:lzma.LZMAFile.peek"><code class="sig-name">peek(size=-1)</code></dt>
+  <dt id="py:method:lzma.LZMAFile.peek" data-pagefind-title="lzma.LZMAFile.peek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">peek(size=-1)</code></dt>
   <dd><p>Return buffered data without advancing the file position. At least one
 byte of data will be returned, unless EOF has been reached. The exact
 number of bytes returned is unspecified (the <em>size</em> argument is ignored).</p>
@@ -501,7 +503,7 @@ file object for <em>filename</em>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:lzma.LZMAFile.mode"><code class="sig-name">mode</code></dt>
+  <dt id="py:attribute:lzma.LZMAFile.mode" data-pagefind-title="lzma.LZMAFile.mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mode</code></dt>
   <dd><p><code>'rb'</code> for reading and <code>'wb'</code> for writing.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -509,7 +511,7 @@ file object for <em>filename</em>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:lzma.LZMAFile.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:lzma.LZMAFile.name" data-pagefind-title="lzma.LZMAFile.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The lzma file name.  Equivalent to the <a class="reference internal" href="io.html#py:attribute:io.FileIO.name"><code class="xref py attribute docutils literal">name</code></a>
 attribute of the underlying <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.</p>
 <div class="versionadded">
@@ -534,7 +536,7 @@ attribute of the underlying <a class="reference internal" href="../glossary.html
 </dl>
 <h2 id="compressing-and-decompressing-data-in-memory">Compressing and decompressing data in memory</h2>
 <dl class="py class">
-  <dt id="py:class:lzma.LZMACompressor"><em class="property">class</em> <code class="sig-name">LZMACompressor(format=FORMAT_XZ, check=-1, preset=None, filters=None)</code></dt>
+  <dt id="py:class:lzma.LZMACompressor" data-pagefind-title="lzma.LZMACompressor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LZMACompressor(format=FORMAT_XZ, check=-1, preset=None, filters=None)</code></dt>
   <dd><p>Create a compressor object, which can be used to compress data incrementally.</p>
 <p>For a more convenient way of compressing a single chunk of data, see
 <a class="reference internal" href="lzma.html#py:function:lzma.compress"><code class="xref py function docutils literal">compress()</code></a>.</p>
@@ -601,7 +603,7 @@ it is generally best to stick with the default preset.</p>
 <p>The <em>filters</em> argument (if provided) should be a filter chain specifier.
 See <a href="lzma.html#filter-chain-specs">Specifying custom filter chains</a> for details.</p>
 <dl class="py method">
-  <dt id="py:method:lzma.LZMACompressor.compress"><code class="sig-name">compress(data)</code></dt>
+  <dt id="py:method:lzma.LZMACompressor.compress" data-pagefind-title="lzma.LZMACompressor.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data)</code></dt>
   <dd><p>Compress <em>data</em> (a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object), returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 object containing compressed data for at least part of the input. Some of
 <em>data</em> may be buffered internally, for use in later calls to
@@ -610,7 +612,7 @@ concatenated with the output of any previous calls to <a class="reference intern
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:lzma.LZMACompressor.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:lzma.LZMACompressor.flush" data-pagefind-title="lzma.LZMACompressor.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>Finish the compression process, returning a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object
 containing any data stored in the compressor’s internal buffers.</p>
 <p>The compressor cannot be used after this method has been called.</p>
@@ -619,7 +621,7 @@ containing any data stored in the compressor’s internal buffers.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:lzma.LZMADecompressor"><em class="property">class</em> <code class="sig-name">LZMADecompressor(format=FORMAT_AUTO, memlimit=None, filters=None)</code></dt>
+  <dt id="py:class:lzma.LZMADecompressor" data-pagefind-title="lzma.LZMADecompressor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">LZMADecompressor(format=FORMAT_AUTO, memlimit=None, filters=None)</code></dt>
   <dd><p>Create a decompressor object, which can be used to decompress data
 incrementally.</p>
 <p>For a more convenient way of decompressing an entire compressed stream at
@@ -644,7 +646,7 @@ decompress a multi-stream input with <a class="reference internal" href="lzma.ht
 create a new decompressor for each stream.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:lzma.LZMADecompressor.decompress"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
+  <dt id="py:method:lzma.LZMADecompressor.decompress" data-pagefind-title="lzma.LZMADecompressor.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
   <dd><p>Decompress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning
 uncompressed data as bytes. Some of <em>data</em> may be buffered
 internally, for use in later calls to <a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a>. The
@@ -670,25 +672,25 @@ stream is ignored and saved in the <a class="reference internal" href="lzma.html
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:lzma.LZMADecompressor.check"><code class="sig-name">check</code></dt>
+  <dt id="py:attribute:lzma.LZMADecompressor.check" data-pagefind-title="lzma.LZMADecompressor.check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">check</code></dt>
   <dd><p>The ID of the integrity check used by the input stream. This may be
 <a href="#" class="broken-link"><code class="xref py data docutils literal">CHECK_UNKNOWN</code></a> until enough of the input has been decoded to
 determine what integrity check it uses.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:lzma.LZMADecompressor.eof"><code class="sig-name">eof</code></dt>
+  <dt id="py:attribute:lzma.LZMADecompressor.eof" data-pagefind-title="lzma.LZMADecompressor.eof" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">eof</code></dt>
   <dd><p><code>True</code> if the end-of-stream marker has been reached.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:lzma.LZMADecompressor.unused_data"><code class="sig-name">unused_data</code></dt>
+  <dt id="py:attribute:lzma.LZMADecompressor.unused_data" data-pagefind-title="lzma.LZMADecompressor.unused_data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unused_data</code></dt>
   <dd><p>Data found after the end of the compressed stream.</p>
 <p>Before the end of the stream is reached, this will be <code>b""</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:lzma.LZMADecompressor.needs_input"><code class="sig-name">needs_input</code></dt>
+  <dt id="py:attribute:lzma.LZMADecompressor.needs_input" data-pagefind-title="lzma.LZMADecompressor.needs_input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">needs_input</code></dt>
   <dd><p><code>False</code> if the <a class="reference internal" href="lzma.html#py:method:lzma.LZMADecompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> method can provide more
 decompressed data before requiring new uncompressed input.</p>
 <div class="versionadded">
@@ -699,7 +701,7 @@ decompressed data before requiring new uncompressed input.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:lzma.compress"><code class="sig-name">compress(data, format=FORMAT_XZ, check=-1, preset=None, filters=None)</code></dt>
+  <dt id="py:function:lzma.compress" data-pagefind-title="lzma.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data, format=FORMAT_XZ, check=-1, preset=None, filters=None)</code></dt>
   <dd><p>Compress <em>data</em> (a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object), returning the compressed data as a
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 <p>See <a class="reference internal" href="lzma.html#py:class:lzma.LZMACompressor"><code class="xref py class docutils literal">LZMACompressor</code></a> above for a description of the <em>format</em>, <em>check</em>,
@@ -707,7 +709,7 @@ decompressed data before requiring new uncompressed input.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:lzma.decompress"><code class="sig-name">decompress(data, format=FORMAT_AUTO, memlimit=None, filters=None)</code></dt>
+  <dt id="py:function:lzma.decompress" data-pagefind-title="lzma.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompress(data, format=FORMAT_AUTO, memlimit=None, filters=None)</code></dt>
   <dd><p>Decompress <em>data</em> (a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object), returning the uncompressed data
 as a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 <p>If <em>data</em> is the concatenation of multiple distinct compressed streams,
@@ -718,7 +720,7 @@ decompress all of these streams, and return the concatenation of the results.</p
 </dl>
 <h2 id="miscellaneous">Miscellaneous</h2>
 <dl class="py function">
-  <dt id="py:function:lzma.is_check_supported"><code class="sig-name">is_check_supported(check)</code></dt>
+  <dt id="py:function:lzma.is_check_supported" data-pagefind-title="lzma.is_check_supported" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_check_supported(check)</code></dt>
   <dd><p>Return <code>True</code> if the given integrity check is supported on this system.</p>
 <p><a href="#" class="broken-link"><code class="xref py data docutils literal">CHECK_NONE</code></a> and <a href="#" class="broken-link"><code class="xref py data docutils literal">CHECK_CRC32</code></a> are always supported.
 <a href="#" class="broken-link"><code class="xref py data docutils literal">CHECK_CRC64</code></a> and <a href="#" class="broken-link"><code class="xref py data docutils literal">CHECK_SHA256</code></a> may be unavailable if you are

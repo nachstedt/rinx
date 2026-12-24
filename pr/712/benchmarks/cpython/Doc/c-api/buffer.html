@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buffer Protocol — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -346,9 +348,9 @@ can be created.</p>
 <a href="typeobj.html#buffer-structs">Buffer Object Structures</a>. For obtaining
 a buffer, see <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer()</code></a>.</p>
 <dl class="c type">
-  <dt id="c:type:Py_buffer"><code class="sig-name">Py_buffer</code></dt>
+  <dt id="c:type:Py_buffer" data-pagefind-title="Py_buffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_buffer</code></dt>
   <dd><dl class="c member">
-  <dt id="c:member:Py_buffer.buf"><code class="sig-name">void *buf</code></dt>
+  <dt id="c:member:Py_buffer.buf" data-pagefind-title="Py_buffer.buf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void *buf</code></dt>
   <dd><p>A pointer to the start of the logical structure described by the buffer
 fields. This can be any location within the underlying physical memory
 block of the exporter. For example, with negative <a class="reference internal" href="buffer.html#c:member:Py_buffer.strides"><code class="xref c member docutils literal">strides</code></a>
@@ -358,7 +360,7 @@ the memory block.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.obj"><code class="sig-name">PyObject *obj</code></dt>
+  <dt id="c:member:Py_buffer.obj" data-pagefind-title="Py_buffer.obj" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *obj</code></dt>
   <dd><p>A new reference to the exporting object. The reference is owned by
 the consumer and automatically released
 (i.e. reference count decremented)
@@ -372,7 +374,7 @@ use this scheme.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.len"><code class="sig-name">Py_ssize_t len</code></dt>
+  <dt id="c:member:Py_buffer.len" data-pagefind-title="Py_buffer.len" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t len</code></dt>
   <dd><p><code>product(shape) * itemsize</code>. For contiguous arrays, this is the length
 of the underlying memory block. For non-contiguous arrays, it is the length
 that the logical structure would have if it were copied to a contiguous
@@ -383,13 +385,13 @@ most cases such a request will be <a class="reference internal" href="buffer.htm
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.readonly"><code class="sig-name">int readonly</code></dt>
+  <dt id="c:member:Py_buffer.readonly" data-pagefind-title="Py_buffer.readonly" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int readonly</code></dt>
   <dd><p>An indicator of whether the buffer is read-only. This field is controlled
 by the <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> flag.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.itemsize"><code class="sig-name">Py_ssize_t itemsize</code></dt>
+  <dt id="c:member:Py_buffer.itemsize" data-pagefind-title="Py_buffer.itemsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t itemsize</code></dt>
   <dd><p>Item size in bytes of a single element. Same as the value of <a class="reference internal" href="../library/struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">struct.calcsize()</code></a>
 called on non-<code>NULL</code> <a class="reference internal" href="buffer.html#c:member:Py_buffer.format"><code class="xref c member docutils literal">format</code></a> values.</p>
 <p>Important exception: If a consumer requests a buffer without the
@@ -405,7 +407,7 @@ or a <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><co
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.format"><code class="sig-name">char *format</code></dt>
+  <dt id="c:member:Py_buffer.format" data-pagefind-title="Py_buffer.format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">char *format</code></dt>
   <dd><p>A <em>NULL</em> terminated string in <a class="reference internal" href="../library/struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> module style syntax describing
 the contents of a single item. If this is <code>NULL</code>, <code>"B"</code> (unsigned bytes)
 is assumed.</p>
@@ -413,7 +415,7 @@ is assumed.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.ndim"><code class="sig-name">int ndim</code></dt>
+  <dt id="c:member:Py_buffer.ndim" data-pagefind-title="Py_buffer.ndim" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int ndim</code></dt>
   <dd><p>The number of dimensions the memory represents as an n-dimensional array.
 If it is <code>0</code>, <a class="reference internal" href="buffer.html#c:member:Py_buffer.buf"><code class="xref c member docutils literal">buf</code></a> points to a single item representing
 a scalar. In this case, <a class="reference internal" href="buffer.html#c:member:Py_buffer.shape"><code class="xref c member docutils literal">shape</code></a>, <a class="reference internal" href="buffer.html#c:member:Py_buffer.strides"><code class="xref c member docutils literal">strides</code></a>
@@ -422,7 +424,7 @@ The maximum number of dimensions is given by <a class="reference internal" href=
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.shape"><code class="sig-name">Py_ssize_t *shape</code></dt>
+  <dt id="c:member:Py_buffer.shape" data-pagefind-title="Py_buffer.shape" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t *shape</code></dt>
   <dd><p>An array of <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> of length <a class="reference internal" href="buffer.html#c:member:Py_buffer.ndim"><code class="xref c member docutils literal">ndim</code></a>
 indicating the shape of the memory as an n-dimensional array. Note that
 <code>shape[0] * ... * shape[ndim-1] * itemsize</code> MUST be equal to
@@ -434,7 +436,7 @@ for further information.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.strides"><code class="sig-name">Py_ssize_t *strides</code></dt>
+  <dt id="c:member:Py_buffer.strides" data-pagefind-title="Py_buffer.strides" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t *strides</code></dt>
   <dd><p>An array of <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> of length <a class="reference internal" href="buffer.html#c:member:Py_buffer.ndim"><code class="xref c member docutils literal">ndim</code></a>
 giving the number of bytes to skip to get to a new element in each
 dimension.</p>
@@ -445,7 +447,7 @@ usually positive, but a consumer MUST be able to handle the case
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.suboffsets"><code class="sig-name">Py_ssize_t *suboffsets</code></dt>
+  <dt id="c:member:Py_buffer.suboffsets" data-pagefind-title="Py_buffer.suboffsets" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t *suboffsets</code></dt>
   <dd><p>An array of <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> of length <a class="reference internal" href="buffer.html#c:member:Py_buffer.ndim"><code class="xref c member docutils literal">ndim</code></a>.
 If <code>suboffsets[n] &gt;= 0</code>, the values stored along the nth dimension are
 pointers and the suboffset value dictates how many bytes to add to each
@@ -461,7 +463,7 @@ of such an array.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_buffer.internal"><code class="sig-name">void *internal</code></dt>
+  <dt id="c:member:Py_buffer.internal" data-pagefind-title="Py_buffer.internal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void *internal</code></dt>
   <dd><p>This is for use internally by the exporting object. For example, this
 might be re-cast as an integer by the exporter and used to store flags
 about whether or not the shape, strides, and suboffsets arrays must be
@@ -473,7 +475,7 @@ value.</p>
 </dl>
 <p>Constants:</p>
 <dl class="c macro">
-  <dt id="c:macro:PyBUF_MAX_NDIM"><code class="sig-name">PyBUF_MAX_NDIM</code></dt>
+  <dt id="c:macro:PyBUF_MAX_NDIM" data-pagefind-title="PyBUF_MAX_NDIM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_MAX_NDIM</code></dt>
   <dd><p>The maximum number of dimensions the memory represents.
 Exporters MUST respect this limit, consumers of multi-dimensional
 buffers SHOULD be able to handle up to <code class="xref c macro docutils literal">PyBUF_MAX_NDIM</code> dimensions.
@@ -494,7 +496,7 @@ with the correct values: <a class="reference internal" href="buffer.html#c:membe
 <h3 id="readonly-format">readonly, format</h3>
 <blockquote>
 <dl class="c macro">
-  <dt id="c:macro:PyBUF_WRITABLE"><code class="sig-name">PyBUF_WRITABLE</code></dt>
+  <dt id="c:macro:PyBUF_WRITABLE" data-pagefind-title="PyBUF_WRITABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_WRITABLE</code></dt>
   <dd><p>Controls the <a class="reference internal" href="buffer.html#c:member:Py_buffer.readonly"><code class="xref c member docutils literal">readonly</code></a> field. If set, the exporter
 MUST provide a writable buffer or else report failure. Otherwise, the
 exporter MAY provide either a read-only or writable buffer, but the choice
@@ -503,12 +505,12 @@ can be used to request a simple writable buffer.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyBUF_WRITEABLE"><code class="sig-name">PyBUF_WRITEABLE</code></dt>
+  <dt id="c:macro:PyBUF_WRITEABLE" data-pagefind-title="PyBUF_WRITEABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_WRITEABLE</code></dt>
   <dd><p>This is a <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> alias to <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyBUF_FORMAT"><code class="sig-name">PyBUF_FORMAT</code></dt>
+  <dt id="c:macro:PyBUF_FORMAT" data-pagefind-title="PyBUF_FORMAT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_FORMAT</code></dt>
   <dd><p>Controls the <a class="reference internal" href="buffer.html#c:member:Py_buffer.format"><code class="xref c member docutils literal">format</code></a> field. If set, this field MUST
 be filled in correctly. Otherwise, this field MUST be <code>NULL</code>.</p>
 </dd>
@@ -544,7 +546,7 @@ of the flags below it.</p>
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_INDIRECT"><code class="sig-name">PyBUF_INDIRECT</code></dt>
+  <dt id="c:macro:PyBUF_INDIRECT" data-pagefind-title="PyBUF_INDIRECT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_INDIRECT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -557,7 +559,7 @@ of the flags below it.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_STRIDES"><code class="sig-name">PyBUF_STRIDES</code></dt>
+  <dt id="c:macro:PyBUF_STRIDES" data-pagefind-title="PyBUF_STRIDES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_STRIDES</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -570,7 +572,7 @@ of the flags below it.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_ND"><code class="sig-name">PyBUF_ND</code></dt>
+  <dt id="c:macro:PyBUF_ND" data-pagefind-title="PyBUF_ND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_ND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -583,7 +585,7 @@ of the flags below it.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_SIMPLE"><code class="sig-name">PyBUF_SIMPLE</code></dt>
+  <dt id="c:macro:PyBUF_SIMPLE" data-pagefind-title="PyBUF_SIMPLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_SIMPLE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -623,7 +625,7 @@ must be C-contiguous.</p>
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_C_CONTIGUOUS"><code class="sig-name">PyBUF_C_CONTIGUOUS</code></dt>
+  <dt id="c:macro:PyBUF_C_CONTIGUOUS" data-pagefind-title="PyBUF_C_CONTIGUOUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_C_CONTIGUOUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -638,7 +640,7 @@ must be C-contiguous.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_F_CONTIGUOUS"><code class="sig-name">PyBUF_F_CONTIGUOUS</code></dt>
+  <dt id="c:macro:PyBUF_F_CONTIGUOUS" data-pagefind-title="PyBUF_F_CONTIGUOUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_F_CONTIGUOUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -653,7 +655,7 @@ must be C-contiguous.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_ANY_CONTIGUOUS"><code class="sig-name">PyBUF_ANY_CONTIGUOUS</code></dt>
+  <dt id="c:macro:PyBUF_ANY_CONTIGUOUS" data-pagefind-title="PyBUF_ANY_CONTIGUOUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_ANY_CONTIGUOUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -712,7 +714,7 @@ have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_FULL"><code class="sig-name">PyBUF_FULL</code></dt>
+  <dt id="c:macro:PyBUF_FULL" data-pagefind-title="PyBUF_FULL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_FULL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -731,7 +733,7 @@ have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_FULL_RO"><code class="sig-name">PyBUF_FULL_RO</code></dt>
+  <dt id="c:macro:PyBUF_FULL_RO" data-pagefind-title="PyBUF_FULL_RO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_FULL_RO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -750,7 +752,7 @@ have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_RECORDS"><code class="sig-name">PyBUF_RECORDS</code></dt>
+  <dt id="c:macro:PyBUF_RECORDS" data-pagefind-title="PyBUF_RECORDS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_RECORDS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -769,7 +771,7 @@ have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_RECORDS_RO"><code class="sig-name">PyBUF_RECORDS_RO</code></dt>
+  <dt id="c:macro:PyBUF_RECORDS_RO" data-pagefind-title="PyBUF_RECORDS_RO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_RECORDS_RO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -788,7 +790,7 @@ have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_STRIDED"><code class="sig-name">PyBUF_STRIDED</code></dt>
+  <dt id="c:macro:PyBUF_STRIDED" data-pagefind-title="PyBUF_STRIDED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_STRIDED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -807,7 +809,7 @@ have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_STRIDED_RO"><code class="sig-name">PyBUF_STRIDED_RO</code></dt>
+  <dt id="c:macro:PyBUF_STRIDED_RO" data-pagefind-title="PyBUF_STRIDED_RO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_STRIDED_RO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -826,7 +828,7 @@ have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_CONTIG"><code class="sig-name">PyBUF_CONTIG</code></dt>
+  <dt id="c:macro:PyBUF_CONTIG" data-pagefind-title="PyBUF_CONTIG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_CONTIG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -845,7 +847,7 @@ have to call <a class="reference internal" href="buffer.html#c:function:PyBuffer
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyBUF_CONTIG_RO"><code class="sig-name">PyBUF_CONTIG_RO</code></dt>
+  <dt id="c:macro:PyBUF_CONTIG_RO" data-pagefind-title="PyBUF_CONTIG_RO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyBUF_CONTIG_RO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -936,14 +938,14 @@ and suboffsets:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <h2 id="buffer-related-functions">Buffer-related functions</h2>
 <dl class="c function">
-  <dt id="c:function:PyObject_CheckBuffer"><code class="sig-name">int PyObject_CheckBuffer(PyObject *obj)</code></dt>
+  <dt id="c:function:PyObject_CheckBuffer" data-pagefind-title="PyObject_CheckBuffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyObject_CheckBuffer(PyObject *obj)</code></dt>
   <dd><p>Return <code>1</code> if <em>obj</em> supports the buffer interface otherwise <code>0</code>.  When <code>1</code> is
 returned, it doesn’t guarantee that <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer()</code></a> will
 succeed.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_GetBuffer"><code class="sig-name">int PyObject_GetBuffer(PyObject *exporter, Py_buffer *view, int flags)</code></dt>
+  <dt id="c:function:PyObject_GetBuffer" data-pagefind-title="PyObject_GetBuffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyObject_GetBuffer(PyObject *exporter, Py_buffer *view, int flags)</code></dt>
   <dd><p>Send a request to <em>exporter</em> to fill in <em>view</em> as specified by  <em>flags</em>.
 If the exporter cannot provide a buffer of the exact type, it MUST raise
 <a class="reference internal" href="../library/exceptions.html#py:exception:BufferError"><code class="xref py exception docutils literal">BufferError</code></a>, set <code>view-&gt;obj</code> to <code>NULL</code> and
@@ -959,7 +961,7 @@ must be called exactly once.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBuffer_Release"><code class="sig-name">void PyBuffer_Release(Py_buffer *view)</code></dt>
+  <dt id="c:function:PyBuffer_Release" data-pagefind-title="PyBuffer_Release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyBuffer_Release(Py_buffer *view)</code></dt>
   <dd><p>Release the buffer <em>view</em> and release the <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>
 (i.e. decrement the reference count) to the view’s supporting object,
 <code>view-&gt;obj</code>. This function MUST be called when the buffer
@@ -969,7 +971,7 @@ is no longer being used, otherwise reference leaks may occur.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBuffer_SizeFromFormat"><code class="sig-name">Py_ssize_t PyBuffer_SizeFromFormat(const char *format)</code></dt>
+  <dt id="c:function:PyBuffer_SizeFromFormat" data-pagefind-title="PyBuffer_SizeFromFormat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyBuffer_SizeFromFormat(const char *format)</code></dt>
   <dd><p>Return the implied <a class="reference internal" href="buffer.html#c:member:Py_buffer.itemsize"><code class="xref c member docutils literal">itemsize</code></a> from <a class="reference internal" href="buffer.html#c:member:Py_buffer.format"><code class="xref c member docutils literal">format</code></a>.
 On error, raise an exception and return -1.</p>
 <div class="versionadded">
@@ -978,27 +980,27 @@ On error, raise an exception and return -1.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBuffer_IsContiguous"><code class="sig-name">int PyBuffer_IsContiguous(const Py_buffer *view, char order)</code></dt>
+  <dt id="c:function:PyBuffer_IsContiguous" data-pagefind-title="PyBuffer_IsContiguous" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyBuffer_IsContiguous(const Py_buffer *view, char order)</code></dt>
   <dd><p>Return <code>1</code> if the memory defined by the <em>view</em> is C-style (<em>order</em> is
 <code>'C'</code>) or Fortran-style (<em>order</em> is <code>'F'</code>) <a class="reference internal" href="../glossary.html#term-contiguous"><span class="xref std std-term">contiguous</span></a> or either one
 (<em>order</em> is <code>'A'</code>).  Return <code>0</code> otherwise.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBuffer_GetPointer"><code class="sig-name">void* PyBuffer_GetPointer(const Py_buffer *view, const Py_ssize_t *indices)</code></dt>
+  <dt id="c:function:PyBuffer_GetPointer" data-pagefind-title="PyBuffer_GetPointer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyBuffer_GetPointer(const Py_buffer *view, const Py_ssize_t *indices)</code></dt>
   <dd><p>Get the memory area pointed to by the <em>indices</em> inside the given <em>view</em>.
 <em>indices</em> must point to an array of <code>view-&gt;ndim</code> indices.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBuffer_FromContiguous"><code class="sig-name">int PyBuffer_FromContiguous(const Py_buffer *view, const void *buf, Py_ssize_t len, char fort)</code></dt>
+  <dt id="c:function:PyBuffer_FromContiguous" data-pagefind-title="PyBuffer_FromContiguous" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyBuffer_FromContiguous(const Py_buffer *view, const void *buf, Py_ssize_t len, char fort)</code></dt>
   <dd><p>Copy contiguous <em>len</em> bytes from <em>buf</em> to <em>view</em>.
 <em>fort</em> can be <code>'C'</code> or <code>'F'</code> (for C-style or Fortran-style ordering).
 <code>0</code> is returned on success, <code>-1</code> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBuffer_ToContiguous"><code class="sig-name">int PyBuffer_ToContiguous(void *buf, const Py_buffer *src, Py_ssize_t len, char order)</code></dt>
+  <dt id="c:function:PyBuffer_ToContiguous" data-pagefind-title="PyBuffer_ToContiguous" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyBuffer_ToContiguous(void *buf, const Py_buffer *src, Py_ssize_t len, char order)</code></dt>
   <dd><p>Copy <em>len</em> bytes from <em>src</em> to its contiguous representation in <em>buf</em>.
 <em>order</em> can be <code>'C'</code> or <code>'F'</code> or <code>'A'</code> (for C-style or Fortran-style
 ordering or either one). <code>0</code> is returned on success, <code>-1</code> on error.</p>
@@ -1006,21 +1008,21 @@ ordering or either one). <code>0</code> is returned on success, <code>-1</code> 
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_CopyData"><code class="sig-name">int PyObject_CopyData(PyObject *dest, PyObject *src)</code></dt>
+  <dt id="c:function:PyObject_CopyData" data-pagefind-title="PyObject_CopyData" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyObject_CopyData(PyObject *dest, PyObject *src)</code></dt>
   <dd><p>Copy data from <em>src</em> to <em>dest</em> buffer. Can convert between C-style and
 or Fortran-style buffers.</p>
 <p><code>0</code> is returned on success, <code>-1</code> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBuffer_FillContiguousStrides"><code class="sig-name">void PyBuffer_FillContiguousStrides(int ndims, Py_ssize_t *shape, Py_ssize_t *strides, int itemsize, char order)</code></dt>
+  <dt id="c:function:PyBuffer_FillContiguousStrides" data-pagefind-title="PyBuffer_FillContiguousStrides" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyBuffer_FillContiguousStrides(int ndims, Py_ssize_t *shape, Py_ssize_t *strides, int itemsize, char order)</code></dt>
   <dd><p>Fill the <em>strides</em> array with byte-strides of a <a class="reference internal" href="../glossary.html#term-contiguous"><span class="xref std std-term">contiguous</span></a> (C-style if
 <em>order</em> is <code>'C'</code> or Fortran-style if <em>order</em> is <code>'F'</code>) array of the
 given shape with the given number of bytes per element.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyBuffer_FillInfo"><code class="sig-name">int PyBuffer_FillInfo(Py_buffer *view, PyObject *exporter, void *buf, Py_ssize_t len, int readonly, int flags)</code></dt>
+  <dt id="c:function:PyBuffer_FillInfo" data-pagefind-title="PyBuffer_FillInfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyBuffer_FillInfo(Py_buffer *view, PyObject *exporter, void *buf, Py_ssize_t len, int readonly, int flags)</code></dt>
   <dd><p>Handle buffer requests for an exporter that wants to expose <em>buf</em> of size <em>len</em>
 with writability set according to <em>readonly</em>. <em>buf</em> is interpreted as a sequence
 of unsigned bytes.</p>

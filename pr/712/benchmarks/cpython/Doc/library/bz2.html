@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bz2 — Support for bzip2 compression — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -385,7 +387,7 @@
       
       <h1 id="bz2-support-for-bzip2-compression"><code class="xref py module docutils literal">bz2</code> — Support for <strong class="program">bzip2</strong> compression</h1>
 <dl class="py module">
-  <dt id="py:module:bz2"><code class="sig-name">bz2</code></dt>
+  <dt id="py:module:bz2" data-pagefind-title="bz2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bz2</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -427,7 +429,7 @@ whoever provided Python to you).
 If you are the distributor, see <a href="../using/configure.html#optional-module-requirements">Requirements for optional modules</a>.</p>
 <h2 id="de-compression-of-files">(De)compression of files</h2>
 <dl class="py function">
-  <dt id="py:function:bz2.open"><code class="sig-name">open(filename, mode='rb', compresslevel=9, encoding=None, errors=None, newline=None)</code></dt>
+  <dt id="py:function:bz2.open" data-pagefind-title="bz2.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, mode='rb', compresslevel=9, encoding=None, errors=None, newline=None)</code></dt>
   <dd><p>Open a bzip2-compressed file in binary or text mode, returning a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file
 object</span></a>.</p>
 <p>As with the constructor for <a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a>, the <em>filename</em> argument can be
@@ -459,7 +461,7 @@ handling behavior, and line ending(s).</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:bz2.BZ2File"><em class="property">class</em> <code class="sig-name">BZ2File(filename, mode='r', *, compresslevel=9)</code></dt>
+  <dt id="py:class:bz2.BZ2File" data-pagefind-title="bz2.BZ2File" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BZ2File(filename, mode='r', *, compresslevel=9)</code></dt>
   <dd><p>Open a bzip2-compressed file in binary mode.</p>
 <p>If <em>filename</em> is a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object, open the named file
 directly. Otherwise, <em>filename</em> should be a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, which will
@@ -481,7 +483,7 @@ and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><c
 Iteration and the :keyword:`with` statement are supported.</p>
 <p><a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a> also provides the following methods and attributes:</p>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2File.peek"><code class="sig-name">peek([n])</code></dt>
+  <dt id="py:method:bz2.BZ2File.peek" data-pagefind-title="bz2.BZ2File.peek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">peek([n])</code></dt>
   <dd><p>Return buffered data without advancing the file position. At least one
 byte of data will be returned (unless at EOF). The exact number of bytes
 returned is unspecified.</p>
@@ -498,7 +500,7 @@ object for <em>filename</em>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2File.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:bz2.BZ2File.fileno" data-pagefind-title="bz2.BZ2File.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileno()</code></dt>
   <dd><p>Return the file descriptor for the underlying file.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -506,7 +508,7 @@ object for <em>filename</em>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2File.readable"><code class="sig-name">readable()</code></dt>
+  <dt id="py:method:bz2.BZ2File.readable" data-pagefind-title="bz2.BZ2File.readable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readable()</code></dt>
   <dd><p>Return whether the file was opened for reading.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -514,7 +516,7 @@ object for <em>filename</em>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2File.seekable"><code class="sig-name">seekable()</code></dt>
+  <dt id="py:method:bz2.BZ2File.seekable" data-pagefind-title="bz2.BZ2File.seekable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seekable()</code></dt>
   <dd><p>Return whether the file supports seeking.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -522,7 +524,7 @@ object for <em>filename</em>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2File.writable"><code class="sig-name">writable()</code></dt>
+  <dt id="py:method:bz2.BZ2File.writable" data-pagefind-title="bz2.BZ2File.writable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">writable()</code></dt>
   <dd><p>Return whether the file was opened for writing.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -530,7 +532,7 @@ object for <em>filename</em>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2File.read1"><code class="sig-name">read1(size=-1)</code></dt>
+  <dt id="py:method:bz2.BZ2File.read1" data-pagefind-title="bz2.BZ2File.read1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read1(size=-1)</code></dt>
   <dd><p>Read up to <em>size</em> uncompressed bytes, while trying to avoid
 making multiple reads from the underlying stream. Reads up to a
 buffer’s worth of data if size is negative.</p>
@@ -541,7 +543,7 @@ buffer’s worth of data if size is negative.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2File.readinto"><code class="sig-name">readinto(b)</code></dt>
+  <dt id="py:method:bz2.BZ2File.readinto" data-pagefind-title="bz2.BZ2File.readinto" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readinto(b)</code></dt>
   <dd><p>Read bytes into <em>b</em>.</p>
 <p>Returns the number of bytes read (0 for EOF).</p>
 <div class="versionadded">
@@ -550,7 +552,7 @@ buffer’s worth of data if size is negative.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:bz2.BZ2File.mode"><code class="sig-name">mode</code></dt>
+  <dt id="py:attribute:bz2.BZ2File.mode" data-pagefind-title="bz2.BZ2File.mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mode</code></dt>
   <dd><p><code>'rb'</code> for reading and <code>'wb'</code> for writing.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -558,7 +560,7 @@ buffer’s worth of data if size is negative.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:bz2.BZ2File.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:bz2.BZ2File.name" data-pagefind-title="bz2.BZ2File.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The bzip2 file name.  Equivalent to the <a class="reference internal" href="io.html#py:attribute:io.FileIO.name"><code class="xref py attribute docutils literal">name</code></a>
 attribute of the underlying <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.</p>
 <div class="versionadded">
@@ -607,14 +609,14 @@ readers or writers, just like its equivalent classes in <a class="reference inte
 </dl>
 <h2 id="incremental-de-compression">Incremental (de)compression</h2>
 <dl class="py class">
-  <dt id="py:class:bz2.BZ2Compressor"><em class="property">class</em> <code class="sig-name">BZ2Compressor(compresslevel=9)</code></dt>
+  <dt id="py:class:bz2.BZ2Compressor" data-pagefind-title="bz2.BZ2Compressor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BZ2Compressor(compresslevel=9)</code></dt>
   <dd><p>Create a new compressor object. This object may be used to compress data
 incrementally. For one-shot compression, use the <a class="reference internal" href="bz2.html#py:function:bz2.compress"><code class="xref py function docutils literal">compress()</code></a> function
 instead.</p>
 <p><em>compresslevel</em>, if given, must be an integer between <code>1</code> and <code>9</code>. The
 default is <code>9</code>.</p>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2Compressor.compress"><code class="sig-name">compress(data)</code></dt>
+  <dt id="py:method:bz2.BZ2Compressor.compress" data-pagefind-title="bz2.BZ2Compressor.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data)</code></dt>
   <dd><p>Provide data to the compressor object. Returns a chunk of compressed data
 if possible, or an empty byte string otherwise.</p>
 <p>When you have finished providing data to the compressor, call the
@@ -622,7 +624,7 @@ if possible, or an empty byte string otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2Compressor.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:bz2.BZ2Compressor.flush" data-pagefind-title="bz2.BZ2Compressor.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>Finish the compression process. Returns the compressed data left in
 internal buffers.</p>
 <p>The compressor object may not be used after this method has been called.</p>
@@ -631,7 +633,7 @@ internal buffers.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:bz2.BZ2Decompressor"><em class="property">class</em> <code class="sig-name">BZ2Decompressor()</code></dt>
+  <dt id="py:class:bz2.BZ2Decompressor" data-pagefind-title="bz2.BZ2Decompressor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BZ2Decompressor()</code></dt>
   <dd><p>Create a new decompressor object. This object may be used to decompress data
 incrementally. For one-shot compression, use the <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress()</code></a> function
 instead.</p>
@@ -643,7 +645,7 @@ you need to decompress a multi-stream input with <a class="reference internal" h
 you must use a new decompressor for each stream.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:bz2.BZ2Decompressor.decompress"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
+  <dt id="py:method:bz2.BZ2Decompressor.decompress" data-pagefind-title="bz2.BZ2Decompressor.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
   <dd><p>Decompress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning
 uncompressed data as bytes. Some of <em>data</em> may be buffered
 internally, for use in later calls to <a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a>. The
@@ -669,7 +671,7 @@ stream is ignored and saved in the <a class="reference internal" href="bz2.html#
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:bz2.BZ2Decompressor.eof"><code class="sig-name">eof</code></dt>
+  <dt id="py:attribute:bz2.BZ2Decompressor.eof" data-pagefind-title="bz2.BZ2Decompressor.eof" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">eof</code></dt>
   <dd><p><code>True</code> if the end-of-stream marker has been reached.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -677,14 +679,14 @@ stream is ignored and saved in the <a class="reference internal" href="bz2.html#
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:bz2.BZ2Decompressor.unused_data"><code class="sig-name">unused_data</code></dt>
+  <dt id="py:attribute:bz2.BZ2Decompressor.unused_data" data-pagefind-title="bz2.BZ2Decompressor.unused_data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unused_data</code></dt>
   <dd><p>Data found after the end of the compressed stream.</p>
 <p>If this attribute is accessed before the end of the stream has been
 reached, its value will be <code>b''</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:bz2.BZ2Decompressor.needs_input"><code class="sig-name">needs_input</code></dt>
+  <dt id="py:attribute:bz2.BZ2Decompressor.needs_input" data-pagefind-title="bz2.BZ2Decompressor.needs_input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">needs_input</code></dt>
   <dd><p><code>False</code> if the <a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> method can provide more
 decompressed data before requiring new uncompressed input.</p>
 <div class="versionadded">
@@ -696,7 +698,7 @@ decompressed data before requiring new uncompressed input.</p>
 </dl>
 <h2 id="one-shot-de-compression">One-shot (de)compression</h2>
 <dl class="py function">
-  <dt id="py:function:bz2.compress"><code class="sig-name">compress(data, compresslevel=9)</code></dt>
+  <dt id="py:function:bz2.compress" data-pagefind-title="bz2.compress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compress(data, compresslevel=9)</code></dt>
   <dd><p>Compress <em>data</em>, a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>.</p>
 <p><em>compresslevel</em>, if given, must be an integer between <code>1</code> and <code>9</code>. The
 default is <code>9</code>.</p>
@@ -704,7 +706,7 @@ default is <code>9</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:bz2.decompress"><code class="sig-name">decompress(data)</code></dt>
+  <dt id="py:function:bz2.decompress" data-pagefind-title="bz2.decompress" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decompress(data)</code></dt>
   <dd><p>Decompress <em>data</em>, a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>.</p>
 <p>If <em>data</em> is the concatenation of multiple compressed streams, decompress
 all of the streams.</p>

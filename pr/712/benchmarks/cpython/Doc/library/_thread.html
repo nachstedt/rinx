@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>_thread — Low-level threading API — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -373,7 +375,7 @@
       
       <h1 id="thread-low-level-threading-api"><code class="xref py module docutils literal">_thread</code> — Low-level threading API</h1>
 <dl class="py module">
-  <dt id="py:module:_thread"><code class="sig-name">_thread</code></dt>
+  <dt id="py:module:_thread" data-pagefind-title="_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_thread</code></dt>
   <dd></dd>
 </dl>
 <span id="index-0"></span>
@@ -391,7 +393,7 @@ threading API built on top of this module.</p>
 </div>
 <p>This module defines the following constants and functions:</p>
 <dl class="py exception">
-  <dt id="py:exception:_thread.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:_thread.error" data-pagefind-title="_thread.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>Raised on thread-specific errors.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -400,12 +402,12 @@ threading API built on top of this module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:_thread.LockType"><code class="sig-name">LockType</code></dt>
+  <dt id="py:data:_thread.LockType" data-pagefind-title="_thread.LockType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LockType</code></dt>
   <dd><p>This is the type of lock objects.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:_thread.start_new_thread"><code class="sig-name">start_new_thread(function, args[, kwargs])</code></dt>
+  <dt id="py:function:_thread.start_new_thread" data-pagefind-title="_thread.start_new_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start_new_thread(function, args[, kwargs])</code></dt>
   <dd><p>Start a new thread and return its identifier.  The thread executes the
 function <em>function</em> with the argument list <em>args</em> (which must be a tuple).
 The optional <em>kwargs</em> argument specifies a dictionary of keyword arguments.</p>
@@ -427,7 +429,7 @@ ignored.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:_thread.interrupt_main"><code class="sig-name">interrupt_main(signum=signal.SIGINT, /)</code></dt>
+  <dt id="py:function:_thread.interrupt_main" data-pagefind-title="_thread.interrupt_main" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">interrupt_main(signum=signal.SIGINT, /)</code></dt>
   <dd><p>Simulate the effect of a signal arriving in the main thread.
 A thread can use this function to interrupt the main thread, though
 there is no guarantee that the interruption will happen immediately.</p>
@@ -449,19 +451,19 @@ If you want to truly emit the signal, use <a class="reference internal" href="si
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:_thread.exit"><code class="sig-name">exit()</code></dt>
+  <dt id="py:function:_thread.exit" data-pagefind-title="_thread.exit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exit()</code></dt>
   <dd><p>Raise the <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception.  When not caught, this will cause the
 thread to exit silently.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:_thread.allocate_lock"><code class="sig-name">allocate_lock()</code></dt>
+  <dt id="py:function:_thread.allocate_lock" data-pagefind-title="_thread.allocate_lock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">allocate_lock()</code></dt>
   <dd><p>Return a new lock object.  Methods of locks are described below.  The lock is
 initially unlocked.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:_thread.get_ident"><code class="sig-name">get_ident()</code></dt>
+  <dt id="py:function:_thread.get_ident" data-pagefind-title="_thread.get_ident" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_ident()</code></dt>
   <dd><p>Return the ‘thread identifier’ of the current thread.  This is a nonzero
 integer.  Its value has no direct meaning; it is intended as a magic cookie to
 be used e.g. to index a dictionary of thread-specific data.  Thread identifiers
@@ -469,7 +471,7 @@ may be recycled when a thread exits and another thread is created.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:_thread.get_native_id"><code class="sig-name">get_native_id()</code></dt>
+  <dt id="py:function:_thread.get_native_id" data-pagefind-title="_thread.get_native_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_native_id()</code></dt>
   <dd><p>Return the native integral Thread ID of the current thread assigned by the kernel.
 This is a non-negative integer.
 Its value may be used to uniquely identify this particular thread system-wide
@@ -488,7 +490,7 @@ Its value may be used to uniquely identify this particular thread system-wide
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:_thread.stack_size"><code class="sig-name">stack_size([size])</code></dt>
+  <dt id="py:function:_thread.stack_size" data-pagefind-title="_thread.stack_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stack_size([size])</code></dt>
   <dd><p>Return the thread stack size used when creating new threads.  The optional
 <em>size</em> argument specifies the stack size to be used for subsequently created
 threads, and must be 0 (use platform or configured default) or a positive
@@ -512,7 +514,7 @@ the suggested approach in the absence of more specific information).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:_thread.TIMEOUT_MAX"><code class="sig-name">TIMEOUT_MAX</code></dt>
+  <dt id="py:data:_thread.TIMEOUT_MAX" data-pagefind-title="_thread.TIMEOUT_MAX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TIMEOUT_MAX</code></dt>
   <dd><p>The maximum value allowed for the <em>timeout</em> parameter of
 <a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire</code></a>. Specifying a timeout greater
 than this value will raise an <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>.</p>
@@ -523,7 +525,7 @@ than this value will raise an <a class="reference internal" href="exceptions.htm
 </dl>
 <p>Lock objects have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:_thread.lock.acquire"><code class="sig-name">lock.acquire(blocking=True, timeout=-1)</code></dt>
+  <dt id="py:method:_thread.lock.acquire" data-pagefind-title="_thread.lock.acquire" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock.acquire(blocking=True, timeout=-1)</code></dt>
   <dd><p>Without any optional argument, this method acquires the lock unconditionally, if
 necessary waiting until it is released by another thread (only one thread at a
 time can acquire a lock — that’s their reason for existence).</p>
@@ -552,13 +554,13 @@ a <em>timeout</em> if <em>blocking</em> is false.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:_thread.lock.release"><code class="sig-name">lock.release()</code></dt>
+  <dt id="py:method:_thread.lock.release" data-pagefind-title="_thread.lock.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock.release()</code></dt>
   <dd><p>Releases the lock.  The lock must have been acquired earlier, but not
 necessarily by the same thread.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:_thread.lock.locked"><code class="sig-name">lock.locked()</code></dt>
+  <dt id="py:method:_thread.lock.locked" data-pagefind-title="_thread.lock.locked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lock.locked()</code></dt>
   <dd><p>Return the status of the lock: <code>True</code> if it has been acquired by some thread,
 <code>False</code> if not.</p>
 </dd>

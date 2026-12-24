@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>selectors — High-level I&#x2f;O multiplexing — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="selectors-high-level-i-o-multiplexing"><code class="xref py module docutils literal">selectors</code> — High-level I/O multiplexing</h1>
 <dl class="py module">
-  <dt id="py:module:selectors"><code class="sig-name">selectors</code></dt>
+  <dt id="py:module:selectors" data-pagefind-title="selectors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">selectors</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -442,7 +444,7 @@ constants below:</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:selectors.EVENT_READ"><code class="sig-name">EVENT_READ</code></dt>
+  <dt id="py:data:selectors.EVENT_READ" data-pagefind-title="selectors.EVENT_READ" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EVENT_READ</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -451,7 +453,7 @@ constants below:</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:selectors.EVENT_WRITE"><code class="sig-name">EVENT_WRITE</code></dt>
+  <dt id="py:data:selectors.EVENT_WRITE" data-pagefind-title="selectors.EVENT_WRITE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EVENT_WRITE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -462,28 +464,28 @@ constants below:</p>
 </table>
 </blockquote>
 <dl class="py class">
-  <dt id="py:class:selectors.SelectorKey"><em class="property">class</em> <code class="sig-name">SelectorKey</code></dt>
+  <dt id="py:class:selectors.SelectorKey" data-pagefind-title="selectors.SelectorKey" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SelectorKey</code></dt>
   <dd><p>A <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a> is a <a href="#" class="broken-link"><code class="xref py class docutils literal">namedtuple</code></a> used to
 associate a file object to its underlying file descriptor, selected event
 mask and attached data. It is returned by several <a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a>
 methods.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:selectors.SelectorKey.fileobj"><code class="sig-name">fileobj</code></dt>
+  <dt id="py:attribute:selectors.SelectorKey.fileobj" data-pagefind-title="selectors.SelectorKey.fileobj" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileobj</code></dt>
   <dd><p>File object registered.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:selectors.SelectorKey.fd"><code class="sig-name">fd</code></dt>
+  <dt id="py:attribute:selectors.SelectorKey.fd" data-pagefind-title="selectors.SelectorKey.fd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fd</code></dt>
   <dd><p>Underlying file descriptor.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:selectors.SelectorKey.events"><code class="sig-name">events</code></dt>
+  <dt id="py:attribute:selectors.SelectorKey.events" data-pagefind-title="selectors.SelectorKey.events" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">events</code></dt>
   <dd><p>Events that must be waited for on this file object.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:selectors.SelectorKey.data"><code class="sig-name">data</code></dt>
+  <dt id="py:attribute:selectors.SelectorKey.data" data-pagefind-title="selectors.SelectorKey.data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">data</code></dt>
   <dd><p>Optional opaque data associated to this file object: for example, this
 could be used to store a per-client session ID.</p>
 </dd>
@@ -491,7 +493,7 @@ could be used to store a per-client session ID.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.BaseSelector"><em class="property">class</em> <code class="sig-name">BaseSelector</code></dt>
+  <dt id="py:class:selectors.BaseSelector" data-pagefind-title="selectors.BaseSelector" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BaseSelector</code></dt>
   <dd><p>A <a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a> is used to wait for I/O event readiness on multiple
 file objects. It supports file stream registration, unregistration, and a
 method to wait for I/O events on those streams, with an optional timeout.
@@ -502,7 +504,7 @@ implementation, and your platform supports it.
 <a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a> and its concrete implementations support the
 <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> protocol.</p>
 <dl class="py method">
-  <dt id="py:method:selectors.BaseSelector.register"><em class="property">abstractmethod</em> <code class="sig-name">register(fileobj, events, data=None)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.register" data-pagefind-title="selectors.BaseSelector.register" data-pagefind-index-attrs="data-pagefind-title"><em class="property">abstractmethod</em> <code class="sig-name">register(fileobj, events, data=None)</code></dt>
   <dd><p>Register a file object for selection, monitoring it for I/O events.</p>
 <p><em>fileobj</em> is the file object to monitor.  It may either be an integer
 file descriptor or an object with a <code>fileno()</code> method.
@@ -514,7 +516,7 @@ file descriptor or an object with a <code>fileno()</code> method.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.BaseSelector.unregister"><em class="property">abstractmethod</em> <code class="sig-name">unregister(fileobj)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.unregister" data-pagefind-title="selectors.BaseSelector.unregister" data-pagefind-index-attrs="data-pagefind-title"><em class="property">abstractmethod</em> <code class="sig-name">unregister(fileobj)</code></dt>
   <dd><p>Unregister a file object from selection, removing it from monitoring. A
 file object shall be unregistered prior to being closed.</p>
 <p><em>fileobj</em> must be a file object previously registered.</p>
@@ -525,7 +527,7 @@ method or its <code>fileno()</code> method has an invalid return value).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.BaseSelector.modify"><code class="sig-name">modify(fileobj, events, data=None)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.modify" data-pagefind-title="selectors.BaseSelector.modify" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">modify(fileobj, events, data=None)</code></dt>
   <dd><p>Change a registered file object’s monitored events or attached data.</p>
 <p>This is equivalent to <code>BaseSelector.unregister(fileobj)</code> followed
 by <code>BaseSelector.register(fileobj, events, data)</code>, except that it
@@ -536,7 +538,7 @@ can be implemented more efficiently.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.BaseSelector.select"><em class="property">abstractmethod</em> <code class="sig-name">select(timeout=None)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.select" data-pagefind-title="selectors.BaseSelector.select" data-pagefind-index-attrs="data-pagefind-title"><em class="property">abstractmethod</em> <code class="sig-name">select(timeout=None)</code></dt>
   <dd><p>Wait until some registered file objects become ready, or the timeout
 expires.</p>
 <p>If <code>timeout &gt; 0</code>, this specifies the maximum wait time, in seconds.
@@ -565,21 +567,21 @@ of events before the timeout.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.BaseSelector.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:selectors.BaseSelector.close" data-pagefind-title="selectors.BaseSelector.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the selector.</p>
 <p>This must be called to make sure that any underlying resource is freed.
 The selector shall not be used once it has been closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.BaseSelector.get_key"><code class="sig-name">get_key(fileobj)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.get_key" data-pagefind-title="selectors.BaseSelector.get_key" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_key(fileobj)</code></dt>
   <dd><p>Return the key associated with a registered file object.</p>
 <p>This returns the <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a> instance associated to this file
 object, or raises <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if the file object is not registered.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.BaseSelector.get_map"><em class="property">abstractmethod</em> <code class="sig-name">get_map()</code></dt>
+  <dt id="py:method:selectors.BaseSelector.get_map" data-pagefind-title="selectors.BaseSelector.get_map" data-pagefind-index-attrs="data-pagefind-title"><em class="property">abstractmethod</em> <code class="sig-name">get_map()</code></dt>
   <dd><p>Return a mapping of file objects to selector keys.</p>
 <p>This returns a <a class="reference internal" href="collections.abc.html#py:class:collections.abc.Mapping"><code class="xref py class docutils literal">Mapping</code></a> instance mapping
 registered file objects to their associated <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a>
@@ -589,27 +591,27 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.DefaultSelector"><em class="property">class</em> <code class="sig-name">DefaultSelector()</code></dt>
+  <dt id="py:class:selectors.DefaultSelector" data-pagefind-title="selectors.DefaultSelector" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DefaultSelector()</code></dt>
   <dd><p>The default selector class, using the most efficient implementation
 available on the current platform. This should be the default choice for
 most users.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.SelectSelector"><em class="property">class</em> <code class="sig-name">SelectSelector()</code></dt>
+  <dt id="py:class:selectors.SelectSelector" data-pagefind-title="selectors.SelectSelector" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SelectSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select.select()</code></a>-based selector.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.PollSelector"><em class="property">class</em> <code class="sig-name">PollSelector()</code></dt>
+  <dt id="py:class:selectors.PollSelector" data-pagefind-title="selectors.PollSelector" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">PollSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.poll"><code class="xref py function docutils literal">select.poll()</code></a>-based selector.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.EpollSelector"><em class="property">class</em> <code class="sig-name">EpollSelector()</code></dt>
+  <dt id="py:class:selectors.EpollSelector" data-pagefind-title="selectors.EpollSelector" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EpollSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.epoll"><code class="xref py function docutils literal">select.epoll()</code></a>-based selector.</p>
 <dl class="py method">
-  <dt id="py:method:selectors.EpollSelector.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:selectors.EpollSelector.fileno" data-pagefind-title="selectors.EpollSelector.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileno()</code></dt>
   <dd><p>This returns the file descriptor used by the underlying
 <a class="reference internal" href="select.html#py:function:select.epoll"><code class="xref py function docutils literal">select.epoll()</code></a> object.</p>
 </dd>
@@ -617,10 +619,10 @@ most users.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.DevpollSelector"><em class="property">class</em> <code class="sig-name">DevpollSelector()</code></dt>
+  <dt id="py:class:selectors.DevpollSelector" data-pagefind-title="selectors.DevpollSelector" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DevpollSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.devpoll"><code class="xref py function docutils literal">select.devpoll()</code></a>-based selector.</p>
 <dl class="py method">
-  <dt id="py:method:selectors.DevpollSelector.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:selectors.DevpollSelector.fileno" data-pagefind-title="selectors.DevpollSelector.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileno()</code></dt>
   <dd><p>This returns the file descriptor used by the underlying
 <a class="reference internal" href="select.html#py:function:select.devpoll"><code class="xref py function docutils literal">select.devpoll()</code></a> object.</p>
 </dd>
@@ -631,10 +633,10 @@ most users.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.KqueueSelector"><em class="property">class</em> <code class="sig-name">KqueueSelector()</code></dt>
+  <dt id="py:class:selectors.KqueueSelector" data-pagefind-title="selectors.KqueueSelector" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">KqueueSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.kqueue"><code class="xref py function docutils literal">select.kqueue()</code></a>-based selector.</p>
 <dl class="py method">
-  <dt id="py:method:selectors.KqueueSelector.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:selectors.KqueueSelector.fileno" data-pagefind-title="selectors.KqueueSelector.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileno()</code></dt>
   <dd><p>This returns the file descriptor used by the underlying
 <a class="reference internal" href="select.html#py:function:select.kqueue"><code class="xref py function docutils literal">select.kqueue()</code></a> object.</p>
 </dd>

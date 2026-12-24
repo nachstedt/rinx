@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>gettext — Multilingual internationalization services — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -355,7 +357,7 @@
       
       <h1 id="gettext-multilingual-internationalization-services"><code class="xref py module docutils literal">gettext</code> — Multilingual internationalization services</h1>
 <dl class="py module">
-  <dt id="py:module:gettext"><code class="sig-name">gettext</code></dt>
+  <dt id="py:module:gettext" data-pagefind-title="gettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettext</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -385,7 +387,7 @@ locale of your user.  If you are localizing a Python module, or if your
 application needs to switch languages on the fly, you probably want to use the
 class-based API instead.</p>
 <dl class="py function">
-  <dt id="py:function:gettext.bindtextdomain"><code class="sig-name">bindtextdomain(domain, localedir=None)</code></dt>
+  <dt id="py:function:gettext.bindtextdomain" data-pagefind-title="gettext.bindtextdomain" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bindtextdomain(domain, localedir=None)</code></dt>
   <dd><p>Bind the <em>domain</em> to the locale directory <em>localedir</em>.  More concretely,
 <a class="reference internal" href="gettext.html#py:module:gettext" title="gettext: Multilingual internationalization services."><code class="xref py module docutils literal">gettext</code></a> will look for binary :file:`.mo` files for the given domain using
 the path (on Unix): :file:`{localedir}/{language}/LC_MESSAGES/{domain}.mo`, where
@@ -396,7 +398,7 @@ returned. [#]_</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.textdomain"><code class="sig-name">textdomain(domain=None)</code></dt>
+  <dt id="py:function:gettext.textdomain" data-pagefind-title="gettext.textdomain" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">textdomain(domain=None)</code></dt>
   <dd><p>Change or query the current global domain.  If <em>domain</em> is <code>None</code>, then the
 current global domain is returned, otherwise the global domain is set to
 <em>domain</em>, which is returned.</p>
@@ -404,19 +406,19 @@ current global domain is returned, otherwise the global domain is set to
 </dl>
 <span id="index-0"></span>
 <dl class="py function">
-  <dt id="py:function:gettext.gettext"><code class="sig-name">gettext(message)</code></dt>
+  <dt id="py:function:gettext.gettext" data-pagefind-title="gettext.gettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettext(message)</code></dt>
   <dd><p>Return the localized translation of <em>message</em>, based on the current global
 domain, language, and locale directory.  This function is usually aliased as
 <code class="xref py function docutils literal">_()</code> in the local namespace (see examples below).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.dgettext"><code class="sig-name">dgettext(domain, message)</code></dt>
+  <dt id="py:function:gettext.dgettext" data-pagefind-title="gettext.dgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dgettext(domain, message)</code></dt>
   <dd><p>Like <a class="reference internal" href="gettext.html#py:function:gettext.gettext"><code class="xref py function docutils literal">gettext()</code></a>, but look the message up in the specified <em>domain</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.ngettext"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
+  <dt id="py:function:gettext.ngettext" data-pagefind-title="gettext.ngettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
   <dd><p>Like <a class="reference internal" href="gettext.html#py:function:gettext.gettext"><code class="xref py function docutils literal">gettext()</code></a>, but consider plural forms. If a translation is found,
 apply the plural formula to <em>n</em>, and return the resulting message (some
 languages have more than two plural forms). If no translation is found, return
@@ -430,24 +432,24 @@ formulas for a variety of languages.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.dngettext"><code class="sig-name">dngettext(domain, singular, plural, n)</code></dt>
+  <dt id="py:function:gettext.dngettext" data-pagefind-title="gettext.dngettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dngettext(domain, singular, plural, n)</code></dt>
   <dd><p>Like <a class="reference internal" href="gettext.html#py:function:gettext.ngettext"><code class="xref py function docutils literal">ngettext()</code></a>, but look the message up in the specified <em>domain</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.pgettext"><code class="sig-name">pgettext(context, message)</code></dt>
+  <dt id="py:function:gettext.pgettext" data-pagefind-title="gettext.pgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pgettext(context, message)</code></dt>
   <dd></dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.dpgettext"><code class="sig-name">dpgettext(domain, context, message)</code></dt>
+  <dt id="py:function:gettext.dpgettext" data-pagefind-title="gettext.dpgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dpgettext(domain, context, message)</code></dt>
   <dd></dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.npgettext"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
+  <dt id="py:function:gettext.npgettext" data-pagefind-title="gettext.npgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
   <dd></dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.dnpgettext"><code class="sig-name">dnpgettext(domain, context, singular, plural, n)</code></dt>
+  <dt id="py:function:gettext.dnpgettext" data-pagefind-title="gettext.dnpgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dnpgettext(domain, context, singular, plural, n)</code></dt>
   <dd><p>Similar to the corresponding functions without the <code>p</code> in the prefix (that
 is, <a class="reference internal" href="gettext.html#py:function:gettext.gettext"><code class="xref py function docutils literal">gettext()</code></a>, <a class="reference internal" href="gettext.html#py:function:gettext.dgettext"><code class="xref py function docutils literal">dgettext()</code></a>, <a class="reference internal" href="gettext.html#py:function:gettext.ngettext"><code class="xref py function docutils literal">ngettext()</code></a>, <a class="reference internal" href="gettext.html#py:function:gettext.dngettext"><code class="xref py function docutils literal">dngettext()</code></a>),
 but the translation is restricted to the given message <em>context</em>.</p>
@@ -474,7 +476,7 @@ a <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslati
 files, and has methods for returning strings. Instances of this class can also
 install themselves in the built-in namespace as the function <code class="xref py function docutils literal">_()</code>.</p>
 <dl class="py function">
-  <dt id="py:function:gettext.find"><code class="sig-name">find(domain, localedir=None, languages=None, all=False)</code></dt>
+  <dt id="py:function:gettext.find" data-pagefind-title="gettext.find" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find(domain, localedir=None, languages=None, all=False)</code></dt>
   <dd><p>This function implements the standard :file:`.mo` file search algorithm.  It
 takes a <em>domain</em>, identical to what <a class="reference internal" href="gettext.html#py:function:gettext.textdomain"><code class="xref py function docutils literal">textdomain()</code></a> takes.  Optional
 <em>localedir</em> is as in <a class="reference internal" href="gettext.html#py:function:gettext.bindtextdomain"><code class="xref py function docutils literal">bindtextdomain()</code></a>. Optional <em>languages</em> is a list of
@@ -496,7 +498,7 @@ the environment variables.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.translation"><code class="sig-name">translation(domain, localedir=None, languages=None, class_=None, fallback=False)</code></dt>
+  <dt id="py:function:gettext.translation" data-pagefind-title="gettext.translation" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">translation(domain, localedir=None, languages=None, class_=None, fallback=False)</code></dt>
   <dd><p>Return a <code>*Translations</code> instance based on the <em>domain</em>, <em>localedir</em>,
 and <em>languages</em>, which are first passed to <a class="reference internal" href="gettext.html#py:function:gettext.find"><code class="xref py function docutils literal">find()</code></a> to get a list of the
 associated :file:`.mo` file paths.  Instances with identical :file:`.mo` file
@@ -521,7 +523,7 @@ the cache.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:gettext.install"><code class="sig-name">install(domain, localedir=None, *, names=None)</code></dt>
+  <dt id="py:function:gettext.install" data-pagefind-title="gettext.install" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">install(domain, localedir=None, *, names=None)</code></dt>
   <dd><p>This installs the function <code class="xref py function docutils literal">_()</code> in Python’s builtins namespace, based on
 <em>domain</em> and <em>localedir</em> which are passed to the function <a class="reference internal" href="gettext.html#py:function:gettext.translation"><code class="xref py function docutils literal">translation()</code></a>.</p>
 <p>For the <em>names</em> parameter, please see the description of the translation
@@ -547,14 +549,14 @@ by all translation classes is <a class="reference internal" href="gettext.html#p
 interface you can use to write your own specialized translation classes.  Here
 are the methods of <code class="xref py class docutils literal">NullTranslations</code>:</p>
 <dl class="py class">
-  <dt id="py:class:gettext.NullTranslations"><em class="property">class</em> <code class="sig-name">NullTranslations(fp=None)</code></dt>
+  <dt id="py:class:gettext.NullTranslations" data-pagefind-title="gettext.NullTranslations" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">NullTranslations(fp=None)</code></dt>
   <dd><p>Takes an optional <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>fp</em>, which is ignored by the base class.
 Initializes “protected” instance variables <em>_info</em> and <em>_charset</em> which are set
 by derived classes, as well as <em>_fallback</em>, which is set through
 <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.add_fallback"><code class="xref py method docutils literal">add_fallback()</code></a>.  It then calls <code>self._parse(fp)</code> if <em>fp</em> is not
 <code>None</code>.</p>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations._parse"><code class="sig-name">_parse(fp)</code></dt>
+  <dt id="py:method:gettext.NullTranslations._parse" data-pagefind-title="gettext.NullTranslations._parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_parse(fp)</code></dt>
   <dd><p>No-op in the base class, this method takes file object <em>fp</em>, and reads
 the data from the file, initializing its message catalog.  If you have an
 unsupported message catalog file format, you should override this method
@@ -562,27 +564,27 @@ to parse your format.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations.add_fallback"><code class="sig-name">add_fallback(fallback)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.add_fallback" data-pagefind-title="gettext.NullTranslations.add_fallback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_fallback(fallback)</code></dt>
   <dd><p>Add <em>fallback</em> as the fallback object for the current translation object.
 A translation object should consult the fallback if it cannot provide a
 translation for a given message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations.gettext"><code class="sig-name">gettext(message)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.gettext" data-pagefind-title="gettext.NullTranslations.gettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettext(message)</code></dt>
   <dd><p>If a fallback has been set, forward <code class="xref py method docutils literal">gettext()</code> to the fallback.
 Otherwise, return <em>message</em>.  Overridden in derived classes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations.ngettext"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.ngettext" data-pagefind-title="gettext.NullTranslations.ngettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
   <dd><p>If a fallback has been set, forward <code class="xref py method docutils literal">ngettext()</code> to the fallback.
 Otherwise, return <em>singular</em> if <em>n</em> is 1; return <em>plural</em> otherwise.
 Overridden in derived classes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations.pgettext"><code class="sig-name">pgettext(context, message)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.pgettext" data-pagefind-title="gettext.NullTranslations.pgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pgettext(context, message)</code></dt>
   <dd><p>If a fallback has been set, forward <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.pgettext"><code class="xref py method docutils literal">pgettext()</code></a> to the fallback.
 Otherwise, return the translated message.  Overridden in derived classes.</p>
 <div class="versionadded">
@@ -591,7 +593,7 @@ Otherwise, return the translated message.  Overridden in derived classes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations.npgettext"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.npgettext" data-pagefind-title="gettext.NullTranslations.npgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
   <dd><p>If a fallback has been set, forward <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.npgettext"><code class="xref py method docutils literal">npgettext()</code></a> to the fallback.
 Otherwise, return the translated message.  Overridden in derived classes.</p>
 <div class="versionadded">
@@ -600,18 +602,18 @@ Otherwise, return the translated message.  Overridden in derived classes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations.info"><code class="sig-name">info()</code></dt>
+  <dt id="py:method:gettext.NullTranslations.info" data-pagefind-title="gettext.NullTranslations.info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">info()</code></dt>
   <dd><p>Return a dictionary containing
 the metadata found in the message catalog file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations.charset"><code class="sig-name">charset()</code></dt>
+  <dt id="py:method:gettext.NullTranslations.charset" data-pagefind-title="gettext.NullTranslations.charset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">charset()</code></dt>
   <dd><p>Return the encoding of the message catalog file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.NullTranslations.install"><code class="sig-name">install(names=None)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.install" data-pagefind-title="gettext.NullTranslations.install" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">install(names=None)</code></dt>
   <dd><p>This method installs <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.gettext"><code class="xref py method docutils literal">gettext()</code></a> into the built-in namespace,
 binding it to <code>_</code>.</p>
 <p>If the <em>names</em> parameter is given, it must be a sequence containing the
@@ -659,10 +661,10 @@ will assume message ids as Unicode strings, not byte strings.</p>
 unexpected, or if other problems occur while reading the file, instantiating a
 <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> class can raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:gettext.GNUTranslations"><em class="property">class</em> <code class="sig-name">GNUTranslations</code></dt>
+  <dt id="py:class:gettext.GNUTranslations" data-pagefind-title="gettext.GNUTranslations" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">GNUTranslations</code></dt>
   <dd><p>The following methods are overridden from the base class implementation:</p>
 <dl class="py method">
-  <dt id="py:method:gettext.GNUTranslations.gettext"><code class="sig-name">gettext(message)</code></dt>
+  <dt id="py:method:gettext.GNUTranslations.gettext" data-pagefind-title="gettext.GNUTranslations.gettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettext(message)</code></dt>
   <dd><p>Look up the <em>message</em> id in the catalog and return the corresponding message
 string, as a Unicode string.  If there is no entry in the catalog for the
 <em>message</em> id, and a fallback has been set, the look up is forwarded to the
@@ -671,7 +673,7 @@ fallback’s <a class="reference internal" href="gettext.html#py:method:gettext.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.GNUTranslations.ngettext"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
+  <dt id="py:method:gettext.GNUTranslations.ngettext" data-pagefind-title="gettext.GNUTranslations.ngettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
   <dd><p>Do a plural-forms lookup of a message id.  <em>singular</em> is used as the message id
 for purposes of lookup in the catalog, while <em>n</em> is used to determine which
 plural form to use.  The returned message string is a Unicode string.</p>
@@ -690,7 +692,7 @@ returned in all other cases.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.GNUTranslations.pgettext"><code class="sig-name">pgettext(context, message)</code></dt>
+  <dt id="py:method:gettext.GNUTranslations.pgettext" data-pagefind-title="gettext.GNUTranslations.pgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pgettext(context, message)</code></dt>
   <dd><p>Look up the <em>context</em> and <em>message</em> id in the catalog and return the
 corresponding message string, as a Unicode string.  If there is no
 entry in the catalog for the <em>message</em> id and <em>context</em>, and a fallback
@@ -702,7 +704,7 @@ has been set, the look up is forwarded to the fallback’s
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.GNUTranslations.npgettext"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
+  <dt id="py:method:gettext.GNUTranslations.npgettext" data-pagefind-title="gettext.GNUTranslations.npgettext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
   <dd><p>Do a plural-forms lookup of a message id.  <em>singular</em> is used as the
 message id for purposes of lookup in the catalog, while <em>n</em> is used to
 determine which plural form to use.</p>

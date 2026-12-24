@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>faulthandler — Dump the Python traceback — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -400,7 +402,7 @@
       
       <h1 id="faulthandler-dump-the-python-traceback"><code class="xref py module docutils literal">faulthandler</code> — Dump the Python traceback</h1>
 <dl class="py module">
-  <dt id="py:module:faulthandler"><code class="sig-name">faulthandler</code></dt>
+  <dt id="py:module:faulthandler" data-pagefind-title="faulthandler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">faulthandler</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -456,7 +458,7 @@ at Python startup.</p>
 </div>
 <h2 id="dumping-the-traceback">Dumping the traceback</h2>
 <dl class="py function">
-  <dt id="py:function:faulthandler.dump_traceback"><code class="sig-name">dump_traceback(file=sys.stderr, all_threads=True)</code></dt>
+  <dt id="py:function:faulthandler.dump_traceback" data-pagefind-title="faulthandler.dump_traceback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump_traceback(file=sys.stderr, all_threads=True)</code></dt>
   <dd><p>Dump the tracebacks of all threads into <em>file</em>. If <em>all_threads</em> is
 <code>False</code>, dump only the current thread.</p>
 <div class="admonition seealso">
@@ -474,7 +476,7 @@ at Python startup.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="py function">
-  <dt id="py:function:faulthandler.dump_c_stack"><code class="sig-name">dump_c_stack(file=sys.stderr)</code></dt>
+  <dt id="py:function:faulthandler.dump_c_stack" data-pagefind-title="faulthandler.dump_c_stack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump_c_stack(file=sys.stderr)</code></dt>
   <dd><p>Dump the C stack trace of the current thread into <em>file</em>.</p>
 <p>If the Python build does not support it or the operating system
 does not provide a stack trace, then this prints an error in place
@@ -495,7 +497,7 @@ of the binaries in the call stack.</p>
 </div>
 <h2 id="fault-handler-state">Fault handler state</h2>
 <dl class="py function">
-  <dt id="py:function:faulthandler.enable"><code class="sig-name">enable(file=sys.stderr, all_threads=True, c_stack=True)</code></dt>
+  <dt id="py:function:faulthandler.enable" data-pagefind-title="faulthandler.enable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enable(file=sys.stderr, all_threads=True, c_stack=True)</code></dt>
   <dd><p>Enable the fault handler: install handlers for the <a class="reference internal" href="signal.html#py:data:signal.SIGSEGV"><code class="xref py data docutils literal">SIGSEGV</code></a>,
 <a class="reference internal" href="signal.html#py:data:signal.SIGFPE"><code class="xref py data docutils literal">SIGFPE</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGABRT"><code class="xref py data docutils literal">SIGABRT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGBUS"><code class="xref py data docutils literal">SIGBUS</code></a>
 and <a class="reference internal" href="signal.html#py:data:signal.SIGILL"><code class="xref py data docutils literal">SIGILL</code></a>
@@ -532,19 +534,19 @@ prevent the risk of data races.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:faulthandler.disable"><code class="sig-name">disable()</code></dt>
+  <dt id="py:function:faulthandler.disable" data-pagefind-title="faulthandler.disable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">disable()</code></dt>
   <dd><p>Disable the fault handler: uninstall the signal handlers installed by
 <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">enable()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:faulthandler.is_enabled"><code class="sig-name">is_enabled()</code></dt>
+  <dt id="py:function:faulthandler.is_enabled" data-pagefind-title="faulthandler.is_enabled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_enabled()</code></dt>
   <dd><p>Check if the fault handler is enabled.</p>
 </dd>
 </dl>
 <h2 id="dumping-the-tracebacks-after-a-timeout">Dumping the tracebacks after a timeout</h2>
 <dl class="py function">
-  <dt id="py:function:faulthandler.dump_traceback_later"><code class="sig-name">dump_traceback_later(timeout, repeat=False, file=sys.stderr, exit=False)</code></dt>
+  <dt id="py:function:faulthandler.dump_traceback_later" data-pagefind-title="faulthandler.dump_traceback_later" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump_traceback_later(timeout, repeat=False, file=sys.stderr, exit=False)</code></dt>
   <dd><p>Dump the tracebacks of all threads, after a timeout of <em>timeout</em> seconds, or
 every <em>timeout</em> seconds if <em>repeat</em> is <code>True</code>.  If <em>exit</em> is <code>True</code>, call
 <code class="xref c function docutils literal">_exit()</code> with status=1 after dumping the tracebacks.  (Note
@@ -567,13 +569,13 @@ descriptors</a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:faulthandler.cancel_dump_traceback_later"><code class="sig-name">cancel_dump_traceback_later()</code></dt>
+  <dt id="py:function:faulthandler.cancel_dump_traceback_later" data-pagefind-title="faulthandler.cancel_dump_traceback_later" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancel_dump_traceback_later()</code></dt>
   <dd><p>Cancel the last call to <a class="reference internal" href="faulthandler.html#py:function:faulthandler.dump_traceback_later"><code class="xref py function docutils literal">dump_traceback_later()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="dumping-the-traceback-on-a-user-signal">Dumping the traceback on a user signal</h2>
 <dl class="py function">
-  <dt id="py:function:faulthandler.register"><code class="sig-name">register(signum, file=sys.stderr, all_threads=True, chain=False)</code></dt>
+  <dt id="py:function:faulthandler.register" data-pagefind-title="faulthandler.register" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register(signum, file=sys.stderr, all_threads=True, chain=False)</code></dt>
   <dd><p>Register a user signal: install a handler for the <em>signum</em> signal to dump
 the traceback of all threads, or of the current thread if <em>all_threads</em> is
 <code>False</code>, into <em>file</em>. Call the previous handler if chain is <code>True</code>.</p>
@@ -587,7 +589,7 @@ the traceback of all threads, or of the current thread if <em>all_threads</em> i
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:faulthandler.unregister"><code class="sig-name">unregister(signum)</code></dt>
+  <dt id="py:function:faulthandler.unregister" data-pagefind-title="faulthandler.unregister" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unregister(signum)</code></dt>
   <dd><p>Unregister a user signal: uninstall the handler of the <em>signum</em> signal
 installed by <a class="reference internal" href="faulthandler.html#py:function:faulthandler.register"><code class="xref py function docutils literal">register()</code></a>. Return <code>True</code> if the signal was registered,
 <code>False</code> otherwise.</p>

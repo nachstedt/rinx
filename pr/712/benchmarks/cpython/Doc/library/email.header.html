@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>email.header: Internationalized headers — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -435,7 +437,7 @@
       
       <h1 id="email-header-internationalized-headers"><code class="xref py module docutils literal">email.header</code>: Internationalized headers</h1>
 <dl class="py module">
-  <dt id="py:module:email.header"><code class="sig-name">email.header</code></dt>
+  <dt id="py:module:email.header" data-pagefind-title="email.header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.header</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/email/header.py`</p>
@@ -480,7 +482,7 @@ field was properly <span class="target" id="index-8"></span><a class="rfc refere
 header using the embedded ISO-8859-1 character.</p>
 <p>Here is the <a class="reference internal" href="email.header.html#py:class:email.header.Header"><code class="xref py class docutils literal">Header</code></a> class description:</p>
 <dl class="py class">
-  <dt id="py:class:email.header.Header"><em class="property">class</em> <code class="sig-name">Header(s=None, charset=None, maxlinelen=None, header_name=None, continuation_ws=' ', errors='strict')</code></dt>
+  <dt id="py:class:email.header.Header" data-pagefind-title="email.header.Header" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Header(s=None, charset=None, maxlinelen=None, header_name=None, continuation_ws=' ', errors='strict')</code></dt>
   <dd><p>Create a MIME-compliant header that can contain strings in different character
 sets.</p>
 <p>Optional <em>s</em> is the initial header value.  If <code>None</code> (the default), the
@@ -505,7 +507,7 @@ character will be prepended to continuation lines.  <em>continuation_ws</em>
 defaults to a single space character.</p>
 <p>Optional <em>errors</em> is passed straight through to the <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append()</code></a> method.</p>
 <dl class="py method">
-  <dt id="py:method:email.header.Header.append"><code class="sig-name">append(s, charset=None, errors='strict')</code></dt>
+  <dt id="py:method:email.header.Header.append" data-pagefind-title="email.header.Header.append" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">append(s, charset=None, errors='strict')</code></dt>
   <dd><p>Append the string <em>s</em> to the MIME header.</p>
 <p>Optional <em>charset</em>, if given, should be a <a class="reference internal" href="email.charset.html#py:class:email.charset.Charset"><code class="xref py class docutils literal">Charset</code></a>
 instance (see <a class="reference internal" href="email.charset.html#py:module:email.charset" title="email.charset: Character Sets"><code class="xref py module docutils literal">email.charset</code></a>) or the name of a character set, which
@@ -527,7 +529,7 @@ if <em>s</em> is a byte string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.header.Header.encode"><code class="sig-name">encode(splitchars=';, \t', maxlinelen=None, linesep='\n')</code></dt>
+  <dt id="py:method:email.header.Header.encode" data-pagefind-title="email.header.Header.encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode(splitchars=';, \t', maxlinelen=None, linesep='\n')</code></dt>
   <dd><p>Encode a message header into an RFC-compliant format, possibly wrapping
 long lines and encapsulating non-ASCII parts in base64 or quoted-printable
 encodings.</p>
@@ -555,7 +557,7 @@ to produce headers with RFC-compliant line separators.</p>
 <p>The <a class="reference internal" href="email.header.html#py:class:email.header.Header"><code class="xref py class docutils literal">Header</code></a> class also provides a number of methods to support
 standard operators and built-in functions.</p>
 <dl class="py method">
-  <dt id="py:method:email.header.Header.__str__"><code class="sig-name">__str__()</code></dt>
+  <dt id="py:method:email.header.Header.__str__" data-pagefind-title="email.header.Header.__str__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__str__()</code></dt>
   <dd><p>Returns an approximation of the <a class="reference internal" href="email.header.html#py:class:email.header.Header"><code class="xref py class docutils literal">Header</code></a> as a string, using an
 unlimited line length.  All pieces are converted to unicode using the
 specified encoding and joined together appropriately.  Any pieces with a
@@ -568,13 +570,13 @@ error handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.header.Header.__eq__"><code class="sig-name">__eq__(other)</code></dt>
+  <dt id="py:method:email.header.Header.__eq__" data-pagefind-title="email.header.Header.__eq__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__eq__(other)</code></dt>
   <dd><p>This method allows you to compare two <a class="reference internal" href="email.header.html#py:class:email.header.Header"><code class="xref py class docutils literal">Header</code></a> instances for
 equality.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.header.Header.__ne__"><code class="sig-name">__ne__(other)</code></dt>
+  <dt id="py:method:email.header.Header.__ne__" data-pagefind-title="email.header.Header.__ne__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__ne__(other)</code></dt>
   <dd><p>This method allows you to compare two <a class="reference internal" href="email.header.html#py:class:email.header.Header"><code class="xref py class docutils literal">Header</code></a> instances for
 inequality.</p>
 </dd>
@@ -583,7 +585,7 @@ inequality.</p>
 </dl>
 <p>The <a class="reference internal" href="email.header.html#py:module:email.header" title="email.header: Representing non-ASCII headers"><code class="xref py module docutils literal">email.header</code></a> module also provides the following convenient functions.</p>
 <dl class="py function">
-  <dt id="py:function:email.header.decode_header"><code class="sig-name">decode_header(header)</code></dt>
+  <dt id="py:function:email.header.decode_header" data-pagefind-title="email.header.decode_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decode_header(header)</code></dt>
   <dd><p>Decode a message header value without converting the character set. The header
 value is in <em>header</em>.</p>
 <p>For historical reasons, this function may return either:</p>
@@ -625,7 +627,7 @@ new code, we recommend using <a class="reference internal" href="email.headerreg
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:email.header.make_header"><code class="sig-name">make_header(decoded_seq, maxlinelen=None, header_name=None, continuation_ws=' ')</code></dt>
+  <dt id="py:function:email.header.make_header" data-pagefind-title="email.header.make_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">make_header(decoded_seq, maxlinelen=None, header_name=None, continuation_ws=' ')</code></dt>
   <dd><p>Create a <a class="reference internal" href="email.header.html#py:class:email.header.Header"><code class="xref py class docutils literal">Header</code></a> instance from a sequence of pairs as returned by
 <a class="reference internal" href="email.header.html#py:function:email.header.decode_header"><code class="xref py function docutils literal">decode_header()</code></a>.</p>
 <p><a class="reference internal" href="email.header.html#py:function:email.header.decode_header"><code class="xref py function docutils literal">decode_header()</code></a> takes a header value string and returns a sequence of

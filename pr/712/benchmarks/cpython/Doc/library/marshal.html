@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>marshal — Internal Python object serialization — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -348,7 +350,7 @@
       
       <h1 id="marshal-internal-python-object-serialization"><code class="xref py module docutils literal">marshal</code> — Internal Python object serialization</h1>
 <dl class="py module">
-  <dt id="py:module:marshal"><code class="sig-name">marshal</code></dt>
+  <dt id="py:module:marshal" data-pagefind-title="marshal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">marshal</code></dt>
   <dd></dd>
 </dl>
 <hr />
@@ -420,7 +422,7 @@ of short strings.</p>
 </div>
 <p>The module defines these functions:</p>
 <dl class="py function">
-  <dt id="py:function:marshal.dump"><code class="sig-name">dump(value, file, version=version, /, *, allow_code=True)</code></dt>
+  <dt id="py:function:marshal.dump" data-pagefind-title="marshal.dump" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump(value, file, version=version, /, *, allow_code=True)</code></dt>
   <dd><p>Write the value on the open file.  The value must be a supported type.  The
 file must be a writeable <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">binary file</span></a>.</p>
 <p>If the value has (or contains an object that has) an unsupported type, a
@@ -440,7 +442,7 @@ to the file.  The object will not be properly read back by <a class="reference i
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:marshal.load"><code class="sig-name">load(file, /, *, allow_code=True)</code></dt>
+  <dt id="py:function:marshal.load" data-pagefind-title="marshal.load" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load(file, /, *, allow_code=True)</code></dt>
   <dd><p>Read one value from the open file and return it.  If no valid value is read
 (e.g. because the data has a different Python version’s incompatible marshal
 format), raise <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.
@@ -467,7 +469,7 @@ it raises a single <code>marshal.load</code> event for the entire load operation
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:marshal.dumps"><code class="sig-name">dumps(value, version=version, /, *, allow_code=True)</code></dt>
+  <dt id="py:function:marshal.dumps" data-pagefind-title="marshal.dumps" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dumps(value, version=version, /, *, allow_code=True)</code></dt>
   <dd><p>Return the bytes object that would be written to a file by <code>dump(value, file)</code>.  The
 value must be a supported type.  Raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception if value
 has (or contains an object that has) an unsupported type.
@@ -485,7 +487,7 @@ has (or contains an object that has) an unsupported type.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:marshal.loads"><code class="sig-name">loads(bytes, /, *, allow_code=True)</code></dt>
+  <dt id="py:function:marshal.loads" data-pagefind-title="marshal.loads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loads(bytes, /, *, allow_code=True)</code></dt>
   <dd><p>Convert the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> to a value.  If no valid value is found, raise
 <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.
 <a href="../reference/datamodel.html#code-objects">Code objects</a> are only supported if <em>allow_code</em> is true.
@@ -507,7 +509,7 @@ it raises a single <code>marshal.loads</code> event for the entire load operatio
 </dl>
 <p>In addition, the following constants are defined:</p>
 <dl class="py data">
-  <dt id="py:data:marshal.version"><code class="sig-name">version</code></dt>
+  <dt id="py:data:marshal.version" data-pagefind-title="marshal.version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">version</code></dt>
   <dd><p>Indicates the format that the module uses.
 Version 0 is the historical first version; subsequent versions
 add new features.

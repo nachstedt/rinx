@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>shlex — Simple lexical analysis — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -390,7 +392,7 @@
       
       <h1 id="shlex-simple-lexical-analysis"><code class="xref py module docutils literal">shlex</code> — Simple lexical analysis</h1>
 <dl class="py module">
-  <dt id="py:module:shlex"><code class="sig-name">shlex</code></dt>
+  <dt id="py:module:shlex" data-pagefind-title="shlex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -417,7 +419,7 @@ for writing minilanguages, (for example, in run control files for Python
 applications) or for parsing quoted strings.</p>
 <p>The <a class="reference internal" href="shlex.html#py:module:shlex" title="shlex: Simple lexical analysis for Unix shell-like languages."><code class="xref py module docutils literal">shlex</code></a> module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:shlex.split"><code class="sig-name">split(s, comments=False, posix=True)</code></dt>
+  <dt id="py:function:shlex.split" data-pagefind-title="shlex.split" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">split(s, comments=False, posix=True)</code></dt>
   <dd><p>Split the string <em>s</em> using shell-like syntax. If <em>comments</em> is <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
 (the default), the parsing of comments in the given string will be disabled
 (setting the <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.commenters"><code class="xref py attribute docutils literal">commenters</code></a> attribute of the
@@ -432,7 +434,7 @@ reading <a class="reference internal" href="sys.html#py:data:sys.stdin"><code cl
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shlex.join"><code class="sig-name">join(split_command)</code></dt>
+  <dt id="py:function:shlex.join" data-pagefind-title="shlex.join" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">join(split_command)</code></dt>
   <dd><p>Concatenate the tokens of the list <em>split_command</em> and return a string.
 This function is the inverse of <a class="reference internal" href="shlex.html#py:function:shlex.split"><code class="xref py function docutils literal">split()</code></a>.</p>
 <blockquote>
@@ -449,7 +451,7 @@ vulnerabilities (see <a class="reference internal" href="shlex.html#py:function:
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:shlex.quote"><code class="sig-name">quote(s)</code></dt>
+  <dt id="py:function:shlex.quote" data-pagefind-title="shlex.quote" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">quote(s)</code></dt>
   <dd><p>Return a shell-escaped version of the string <em>s</em>.  The returned value is a
 string that can safely be used as one token in a shell command line, for
 cases where you cannot use a list.</p>
@@ -501,7 +503,7 @@ ssh home 'ls -l '"'"'somefile; rm -rf ~'"'"''</pre></div>
 </dl>
 <p>The <a class="reference internal" href="shlex.html#py:module:shlex" title="shlex: Simple lexical analysis for Unix shell-like languages."><code class="xref py module docutils literal">shlex</code></a> module defines the following class:</p>
 <dl class="py class">
-  <dt id="py:class:shlex.shlex"><em class="property">class</em> <code class="sig-name">shlex(instream=None, infile=None, posix=False, punctuation_chars=False)</code></dt>
+  <dt id="py:class:shlex.shlex" data-pagefind-title="shlex.shlex" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">shlex(instream=None, infile=None, posix=False, punctuation_chars=False)</code></dt>
   <dd><p>A <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance or subclass instance is a lexical analyzer
 object.  The initialization argument, if present, specifies where to read
 characters from.  It must be a file-/stream-like object with
@@ -543,7 +545,7 @@ modified later.</p>
 <h2 id="shlex-objects">shlex Objects</h2>
 <p>A <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance has the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:shlex.shlex.get_token"><code class="sig-name">shlex.get_token()</code></dt>
+  <dt id="py:method:shlex.shlex.get_token" data-pagefind-title="shlex.shlex.get_token" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.get_token()</code></dt>
   <dd><p>Return a token.  If tokens have been stacked using <a class="reference internal" href="shlex.html#py:method:shlex.shlex.push_token"><code class="xref py method docutils literal">push_token()</code></a>, pop a
 token off the stack.  Otherwise, read one from the input stream.  If reading
 encounters an immediate end-of-file, <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.eof"><code class="xref py attribute docutils literal">eof</code></a> is returned (the empty
@@ -551,19 +553,19 @@ string (<code>''</code>) in non-POSIX mode, and <code>None</code> in POSIX mode)
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:shlex.shlex.push_token"><code class="sig-name">shlex.push_token(str)</code></dt>
+  <dt id="py:method:shlex.shlex.push_token" data-pagefind-title="shlex.shlex.push_token" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.push_token(str)</code></dt>
   <dd><p>Push the argument onto the token stack.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:shlex.shlex.read_token"><code class="sig-name">shlex.read_token()</code></dt>
+  <dt id="py:method:shlex.shlex.read_token" data-pagefind-title="shlex.shlex.read_token" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.read_token()</code></dt>
   <dd><p>Read a raw token.  Ignore the pushback stack, and do not interpret source
 requests.  (This is not ordinarily a useful entry point, and is documented here
 only for the sake of completeness.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:shlex.shlex.sourcehook"><code class="sig-name">shlex.sourcehook(filename)</code></dt>
+  <dt id="py:method:shlex.shlex.sourcehook" data-pagefind-title="shlex.shlex.sourcehook" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.sourcehook(filename)</code></dt>
   <dd><p>When <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> detects a source request (see <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.source"><code class="xref py attribute docutils literal">source</code></a>
 below) this method is given the following token as argument, and expected
 to return a tuple consisting of a filename and an open file-like object.</p>
@@ -588,20 +590,20 @@ EOF.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:shlex.shlex.push_source"><code class="sig-name">shlex.push_source(newstream, newfile=None)</code></dt>
+  <dt id="py:method:shlex.shlex.push_source" data-pagefind-title="shlex.shlex.push_source" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.push_source(newstream, newfile=None)</code></dt>
   <dd><p>Push an input source stream onto the input stack.  If the filename argument is
 specified it will later be available for use in error messages.  This is the
 same method used internally by the <a class="reference internal" href="shlex.html#py:method:shlex.shlex.sourcehook"><code class="xref py method docutils literal">sourcehook()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:shlex.shlex.pop_source"><code class="sig-name">shlex.pop_source()</code></dt>
+  <dt id="py:method:shlex.shlex.pop_source" data-pagefind-title="shlex.shlex.pop_source" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.pop_source()</code></dt>
   <dd><p>Pop the last-pushed input source from the input stack. This is the same method
 used internally when the lexer reaches EOF on a stacked input stream.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:shlex.shlex.error_leader"><code class="sig-name">shlex.error_leader(infile=None, lineno=None)</code></dt>
+  <dt id="py:method:shlex.shlex.error_leader" data-pagefind-title="shlex.shlex.error_leader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.error_leader(infile=None, lineno=None)</code></dt>
   <dd><p>This method generates an error message leader in the format of a Unix C compiler
 error label; the format is <code>'"%s", line %d: '</code>, where the <code>%s</code> is replaced
 with the name of the current source file and the <code>%d</code> with the current input
@@ -614,14 +616,14 @@ tools.</p>
 <p>Instances of <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> subclasses have some public instance
 variables which either control lexical analysis or can be used for debugging:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.commenters"><code class="sig-name">shlex.commenters</code></dt>
+  <dt id="py:attribute:shlex.shlex.commenters" data-pagefind-title="shlex.shlex.commenters" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.commenters</code></dt>
   <dd><p>The string of characters that are recognized as comment beginners. All
 characters from the comment beginner to end of line are ignored. Includes just
 <code>'#'</code> by default.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.wordchars"><code class="sig-name">shlex.wordchars</code></dt>
+  <dt id="py:attribute:shlex.shlex.wordchars" data-pagefind-title="shlex.shlex.wordchars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.wordchars</code></dt>
   <dd><p>The string of characters that will accumulate into multi-character tokens.  By
 default, includes all ASCII alphanumerics and underscore.  In POSIX mode, the
 accented characters in the Latin-1 set are also included.  If
@@ -634,33 +636,33 @@ effect.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.whitespace"><code class="sig-name">shlex.whitespace</code></dt>
+  <dt id="py:attribute:shlex.shlex.whitespace" data-pagefind-title="shlex.shlex.whitespace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.whitespace</code></dt>
   <dd><p>Characters that will be considered whitespace and skipped.  Whitespace bounds
 tokens.  By default, includes space, tab, linefeed and carriage-return.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.escape"><code class="sig-name">shlex.escape</code></dt>
+  <dt id="py:attribute:shlex.shlex.escape" data-pagefind-title="shlex.shlex.escape" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.escape</code></dt>
   <dd><p>Characters that will be considered as escape. This will be only used in POSIX
 mode, and includes just <code>'\'</code> by default.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.quotes"><code class="sig-name">shlex.quotes</code></dt>
+  <dt id="py:attribute:shlex.shlex.quotes" data-pagefind-title="shlex.shlex.quotes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.quotes</code></dt>
   <dd><p>Characters that will be considered string quotes.  The token accumulates until
 the same quote is encountered again (thus, different quote types protect each
 other as in the shell.)  By default, includes ASCII single and double quotes.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.escapedquotes"><code class="sig-name">shlex.escapedquotes</code></dt>
+  <dt id="py:attribute:shlex.shlex.escapedquotes" data-pagefind-title="shlex.shlex.escapedquotes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.escapedquotes</code></dt>
   <dd><p>Characters in <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.quotes"><code class="xref py attribute docutils literal">quotes</code></a> that will interpret escape characters defined in
 <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.escape"><code class="xref py attribute docutils literal">escape</code></a>.  This is only used in POSIX mode, and includes just <code>'"'</code> by
 default.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.whitespace_split"><code class="sig-name">shlex.whitespace_split</code></dt>
+  <dt id="py:attribute:shlex.shlex.whitespace_split" data-pagefind-title="shlex.shlex.whitespace_split" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.whitespace_split</code></dt>
   <dd><p>If <code>True</code>, tokens will only be split in whitespaces.  This is useful, for
 example, for parsing command lines with <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a>, getting
 tokens in a similar way to shell arguments.  When used in combination with
@@ -674,20 +676,20 @@ those characters.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.infile"><code class="sig-name">shlex.infile</code></dt>
+  <dt id="py:attribute:shlex.shlex.infile" data-pagefind-title="shlex.shlex.infile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.infile</code></dt>
   <dd><p>The name of the current input file, as initially set at class instantiation time
 or stacked by later source requests.  It may be useful to examine this when
 constructing error messages.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.instream"><code class="sig-name">shlex.instream</code></dt>
+  <dt id="py:attribute:shlex.shlex.instream" data-pagefind-title="shlex.shlex.instream" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.instream</code></dt>
   <dd><p>The input stream from which this <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance is reading
 characters.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.source"><code class="sig-name">shlex.source</code></dt>
+  <dt id="py:attribute:shlex.shlex.source" data-pagefind-title="shlex.shlex.source" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.source</code></dt>
   <dd><p>This attribute is <code>None</code> by default.  If you assign a string to it, that
 string will be recognized as a lexical-level inclusion request similar to the
 <code>source</code> keyword in various shells.  That is, the immediately following token
@@ -698,30 +700,30 @@ requests may be stacked any number of levels deep.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.debug"><code class="sig-name">shlex.debug</code></dt>
+  <dt id="py:attribute:shlex.shlex.debug" data-pagefind-title="shlex.shlex.debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.debug</code></dt>
   <dd><p>If this attribute is numeric and <code>1</code> or more, a <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a>
 instance will print verbose progress output on its behavior.  If you need
 to use this, you can read the module source code to learn the details.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.lineno"><code class="sig-name">shlex.lineno</code></dt>
+  <dt id="py:attribute:shlex.shlex.lineno" data-pagefind-title="shlex.shlex.lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.lineno</code></dt>
   <dd><p>Source line number (count of newlines seen so far plus one).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.token"><code class="sig-name">shlex.token</code></dt>
+  <dt id="py:attribute:shlex.shlex.token" data-pagefind-title="shlex.shlex.token" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.token</code></dt>
   <dd><p>The token buffer.  It may be useful to examine this when catching exceptions.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.eof"><code class="sig-name">shlex.eof</code></dt>
+  <dt id="py:attribute:shlex.shlex.eof" data-pagefind-title="shlex.shlex.eof" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.eof</code></dt>
   <dd><p>Token used to determine end of file. This will be set to the empty string
 (<code>''</code>), in non-POSIX mode, and to <code>None</code> in POSIX mode.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:shlex.shlex.punctuation_chars"><code class="sig-name">shlex.punctuation_chars</code></dt>
+  <dt id="py:attribute:shlex.shlex.punctuation_chars" data-pagefind-title="shlex.shlex.punctuation_chars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shlex.punctuation_chars</code></dt>
   <dd><p>A read-only property. Characters that will be considered punctuation. Runs of
 punctuation characters will be returned as a single token. However, note that no
 semantic validity checking will be performed: for example, ‘&gt;&gt;&gt;’ could be
