@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>fileinput — Iterate over lines from multiple input streams — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -358,7 +360,7 @@
       
       <h1 id="fileinput-iterate-over-lines-from-multiple-input-streams"><code class="xref py module docutils literal">fileinput</code> — Iterate over lines from multiple input streams</h1>
 <dl class="py module">
-  <dt id="py:module:fileinput"><code class="sig-name">fileinput</code></dt>
+  <dt id="py:module:fileinput" data-pagefind-title="fileinput" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileinput</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -408,7 +410,7 @@ are specified, they will be passed to the hook as additional keyword arguments.
 This module provides a <a class="reference internal" href="fileinput.html#py:function:fileinput.hook_compressed"><code class="xref py function docutils literal">hook_compressed()</code></a> to support compressed files.</p>
 <p>The following function is the primary interface of this module:</p>
 <dl class="py function">
-  <dt id="py:function:fileinput.input"><code class="sig-name">input(files=None, inplace=False, backup='', *, mode='r', openhook=None, encoding=None, errors=None)</code></dt>
+  <dt id="py:function:fileinput.input" data-pagefind-title="fileinput.input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">input(files=None, inplace=False, backup='', *, mode='r', openhook=None, encoding=None, errors=None)</code></dt>
   <dd><p>Create an instance of the <a class="reference internal" href="fileinput.html#py:class:fileinput.FileInput"><code class="xref py class docutils literal">FileInput</code></a> class.  The instance will be used
 as global state for the functions of this module, and is also returned to use
 during iteration.  The parameters to this function will be passed along to the
@@ -437,45 +439,45 @@ constructor of the <a class="reference internal" href="fileinput.html#py:class:f
 <p>The following functions use the global state created by <a class="reference internal" href="fileinput.html#py:function:fileinput.input"><code class="xref py function docutils literal">fileinput.input()</code></a>;
 if there is no active state, <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.</p>
 <dl class="py function">
-  <dt id="py:function:fileinput.filename"><code class="sig-name">filename()</code></dt>
+  <dt id="py:function:fileinput.filename" data-pagefind-title="fileinput.filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filename()</code></dt>
   <dd><p>Return the name of the file currently being read.  Before the first line has
 been read, returns <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fileinput.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:function:fileinput.fileno" data-pagefind-title="fileinput.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileno()</code></dt>
   <dd><p>Return the integer “file descriptor” for the current file. When no file is
 opened (before the first line and between files), returns <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fileinput.lineno"><code class="sig-name">lineno()</code></dt>
+  <dt id="py:function:fileinput.lineno" data-pagefind-title="fileinput.lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lineno()</code></dt>
   <dd><p>Return the cumulative line number of the line that has just been read.  Before
 the first line has been read, returns <code>0</code>.  After the last line of the last
 file has been read, returns the line number of that line.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fileinput.filelineno"><code class="sig-name">filelineno()</code></dt>
+  <dt id="py:function:fileinput.filelineno" data-pagefind-title="fileinput.filelineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filelineno()</code></dt>
   <dd><p>Return the line number in the current file.  Before the first line has been
 read, returns <code>0</code>.  After the last line of the last file has been read,
 returns the line number of that line within the file.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fileinput.isfirstline"><code class="sig-name">isfirstline()</code></dt>
+  <dt id="py:function:fileinput.isfirstline" data-pagefind-title="fileinput.isfirstline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isfirstline()</code></dt>
   <dd><p>Return <code>True</code> if the line just read is the first line of its file, otherwise
 return <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fileinput.isstdin"><code class="sig-name">isstdin()</code></dt>
+  <dt id="py:function:fileinput.isstdin" data-pagefind-title="fileinput.isstdin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isstdin()</code></dt>
   <dd><p>Return <code>True</code> if the last line was read from <code>sys.stdin</code>, otherwise return
 <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fileinput.nextfile"><code class="sig-name">nextfile()</code></dt>
+  <dt id="py:function:fileinput.nextfile" data-pagefind-title="fileinput.nextfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nextfile()</code></dt>
   <dd><p>Close the current file so that the next iteration will read the first line from
 the next file (if any); lines not read from the file will not count towards the
 cumulative line count.  The filename is not changed until after the first line
@@ -485,14 +487,14 @@ last line of the last file has been read, this function has no effect.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fileinput.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:function:fileinput.close" data-pagefind-title="fileinput.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the sequence.</p>
 </dd>
 </dl>
 <p>The class which implements the sequence behavior provided by the module is
 available for subclassing as well:</p>
 <dl class="py class">
-  <dt id="py:class:fileinput.FileInput"><em class="property">class</em> <code class="sig-name">FileInput(files=None, inplace=False, backup='', *, mode='r', openhook=None, encoding=None, errors=None)</code></dt>
+  <dt id="py:class:fileinput.FileInput" data-pagefind-title="fileinput.FileInput" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FileInput(files=None, inplace=False, backup='', *, mode='r', openhook=None, encoding=None, errors=None)</code></dt>
   <dd><p>Class <a class="reference internal" href="fileinput.html#py:class:fileinput.FileInput"><code class="xref py class docutils literal">FileInput</code></a> is the implementation; its methods <a href="#" class="broken-link"><code class="xref py method docutils literal">filename()</code></a>,
 <a href="#" class="broken-link"><code class="xref py method docutils literal">fileno()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">lineno()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">filelineno()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">isfirstline()</code></a>,
 <a href="#" class="broken-link"><code class="xref py method docutils literal">isstdin()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">nextfile()</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">close()</code></a> correspond to the
@@ -543,7 +545,7 @@ it is deleted when the output file is closed.  In-place filtering is disabled
 when standard input is read.</p>
 <p>The two following opening hooks are provided by this module:</p>
 <dl class="py function">
-  <dt id="py:function:fileinput.hook_compressed"><code class="sig-name">hook_compressed(filename, mode, *, encoding=None, errors=None)</code></dt>
+  <dt id="py:function:fileinput.hook_compressed" data-pagefind-title="fileinput.hook_compressed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hook_compressed(filename, mode, *, encoding=None, errors=None)</code></dt>
   <dd><p>Transparently opens files compressed with gzip and bzip2 (recognized by the
 extensions <code>'.gz'</code> and <code>'.bz2'</code>) using the <a class="reference internal" href="gzip.html#py:module:gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py module docutils literal">gzip</code></a> and <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a>
 modules.  If the filename extension is not <code>'.gz'</code> or <code>'.bz2'</code>, the file is
@@ -558,7 +560,7 @@ for compressed files and open for normal files.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fileinput.hook_encoded"><code class="sig-name">hook_encoded(encoding, errors=None)</code></dt>
+  <dt id="py:function:fileinput.hook_encoded" data-pagefind-title="fileinput.hook_encoded" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">hook_encoded(encoding, errors=None)</code></dt>
   <dd><p>Returns a hook which opens each file with <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>, using the given
 <em>encoding</em> and <em>errors</em> to read the file.</p>
 <p>Usage example: <code>fi =

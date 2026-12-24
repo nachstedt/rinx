@@ -6,6 +6,7 @@
   <title>Bazel rules — rinx</title>
   <link rel="stylesheet" href="../default.css">
   <script defer src="../version_switcher.js"></script>
+  <script defer src="../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -14,6 +15,7 @@
         <h2 class="project-name">rinx</h2>
         
         <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../" data-page="../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
       </div>
@@ -491,6 +493,22 @@ and a site without Python has no use for one.</p>
 </td>
 </tr>
 <tr>
+<td><p><code>search</code></p>
+</td>
+<td><p>Whether the site has a <a href="features/search.html#search-guide">search</a>. On by default, as
+in Sphinx. The site then has the files <code>search.html</code>, <code>search.js</code>
+and <code>search_symbols.js</code> and the directory <code>_search</code>, with the index
+of the full text and the licences of its code.</p>
+<p>The index is built by <a href="https://pagefind.app">Pagefind</a>, which Bazel
+downloads for Linux and macOS on x86-64 and ARM. A build on another
+platform needs <code>False</code>. With that, nothing of the search is written,
+linked or downloaded.</p>
+<p>A document <code>search.rst</code> in the workspace’s root, or one in a directory
+<code>_search</code> there, would be written to the same place, and fails the
+build. Rename it, or turn the search off.</p>
+</td>
+</tr>
+<tr>
 <td><p><code>strict_links</code></p>
 </td>
 <td><p>If <code>True</code>, a broken cross-reference fails the build instead of only
@@ -546,6 +564,17 @@ freely.</p>
 </td>
 <td><p>The document every other one hangs off, without <code>.rst</code>. Defaults to
 <code>index</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>language</code></p>
+</td>
+<td><p>The language the pages are written in, as a code such as <code>de</code>,
+<code>pt-BR</code> or, in Sphinx’s spelling, <code>pt_BR</code>. Browsers, screen readers
+and translators go by it, and the full-text search finds other forms of
+a word in the languages <a href="https://pagefind.app/docs/multilingual/">Pagefind supports</a>. Defaults to <code>en</code>.
+Unlike Sphinx’s setting of the same name, it translates none of rinx’s
+own labels, such as “Note”, “Search” and “Index”.</p>
 </td>
 </tr>
 <tr>
@@ -685,6 +714,19 @@ default template. A custom template can use the <code>version_switcher</code> va
 the same way: it holds <code>json_url</code> and <code>script</code>, the script’s path relative
 to the page. When <code>versions.json</code> cannot be fetched, which is the case for a
 build opened from disk, the menu stays hidden.</p>
+<h3 id="the-language-in-a-custom-template">The language in a custom template</h3>
+<p>A template gets the site’s <code>language</code> as the code HTML expects:</p>
+<div class="highlight-html notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-html hl-basic"><span class="hl-meta hl-tag hl-structure hl-any hl-html"><span class="hl-punctuation hl-definition hl-tag hl-begin hl-html">&lt;</span><span class="hl-entity hl-name hl-tag hl-structure hl-any hl-html">html</span> <span class="hl-meta hl-attribute-with-value hl-html"><span class="hl-entity hl-other hl-attribute-name hl-html">lang</span><span class="hl-punctuation hl-separator hl-key-value hl-html">=</span><span class="hl-string hl-quoted hl-double hl-html"><span class="hl-punctuation hl-definition hl-string hl-begin hl-html">&quot;</span>{{ language }}<span class="hl-punctuation hl-definition hl-string hl-end hl-html">&quot;</span></span></span><span class="hl-punctuation hl-definition hl-tag hl-end hl-html">&gt;</span></span></span></pre></div>
+</div>
+<a id="search-in-templates"></a>
+<h3 id="search-in-a-custom-template">Search in a custom template</h3>
+<p>A template gets the <code>search</code> variable, which is undefined in a site with
+<code>search = False</code>. It holds three paths relative to the page: <code>script</code> is
+<code>search.js</code>, <code>page_href</code> is the search page, and <code>root</code> is the site’s root
+and always ends in <code>/</code>. A template that ignores it still gets a working
+search page, which <code>:ref:`search`</code> links.</p>
 <h2 id="rinx-inventory">rinx_inventory</h2>
 <p>Declares another site’s <code>objects.inv</code> that a <code>rinx_site</code> may link into,
 Sphinx’s intersphinx. Nothing is downloaded while building: the file is

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Allocating Objects on the Heap — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -241,15 +243,15 @@
       <a id="allocating-objects"></a>
 <h1 id="allocating-objects-on-the-heap">Allocating Objects on the Heap</h1>
 <dl class="c function">
-  <dt id="c:function:_PyObject_New"><code class="sig-name">PyObject* _PyObject_New(PyTypeObject *type)</code></dt>
+  <dt id="c:function:_PyObject_New" data-pagefind-title="_PyObject_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* _PyObject_New(PyTypeObject *type)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_PyObject_NewVar"><code class="sig-name">PyVarObject* _PyObject_NewVar(PyTypeObject *type, Py_ssize_t size)</code></dt>
+  <dt id="c:function:_PyObject_NewVar" data-pagefind-title="_PyObject_NewVar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyVarObject* _PyObject_NewVar(PyTypeObject *type, Py_ssize_t size)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_Init"><code class="sig-name">PyObject* PyObject_Init(PyObject *op, PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyObject_Init" data-pagefind-title="PyObject_Init" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyObject_Init(PyObject *op, PyTypeObject *type)</code></dt>
   <dd><p>Initialize a newly allocated object <em>op</em> with its type and initial
 reference.  Returns the initialized object.  Other fields of the object are
 not initialized.  Despite its name, this function is unrelated to the
@@ -268,7 +270,7 @@ initial <a class="reference internal" href="structures.html#c:type:PyObject"><co
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_InitVar"><code class="sig-name">PyVarObject* PyObject_InitVar(PyVarObject *op, PyTypeObject *type, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyObject_InitVar" data-pagefind-title="PyObject_InitVar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyVarObject* PyObject_InitVar(PyVarObject *op, PyTypeObject *type, Py_ssize_t size)</code></dt>
   <dd><p>This does everything <a class="reference internal" href="allocation.html#c:function:PyObject_Init"><code class="xref c function docutils literal">PyObject_Init()</code></a> does, and also initializes the
 length information for a variable-size object.</p>
 <div class="admonition note">
@@ -279,7 +281,7 @@ zero the rest.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyObject_New"><code class="sig-name">PyObject_New(TYPE, typeobj)</code></dt>
+  <dt id="c:macro:PyObject_New" data-pagefind-title="PyObject_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_New(TYPE, typeobj)</code></dt>
   <dd><p>Allocates a new Python object using the C structure type <em>TYPE</em> and the
 Python type object <em>typeobj</em> (<code>PyTypeObject*</code>) by calling
 <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a> to allocate memory and initializing it like
@@ -327,7 +329,7 @@ fully initialized object, call <em>typeobj</em> instead.  For example:</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyObject_NewVar"><code class="sig-name">PyObject_NewVar(TYPE, typeobj, size)</code></dt>
+  <dt id="c:macro:PyObject_NewVar" data-pagefind-title="PyObject_NewVar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_NewVar(TYPE, typeobj, size)</code></dt>
   <dd><p>Like <a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c macro docutils literal">PyObject_New</code></a> except:</p>
 <ul>
 <li><p>It allocates enough memory for the <em>TYPE</em> structure plus <em>size</em>
@@ -381,7 +383,7 @@ fully initialized object, call <em>typeobj</em> instead.  For example:</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:_Py_NoneStruct"><code class="sig-name">PyObject _Py_NoneStruct</code></dt>
+  <dt id="c:member:_Py_NoneStruct" data-pagefind-title="_Py_NoneStruct" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject _Py_NoneStruct</code></dt>
   <dd><p>Object which is visible in Python as <code>None</code>.  This should only be accessed
 using the <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c macro docutils literal">Py_None</code></a> macro, which evaluates to a pointer to this
 object.</p>
@@ -410,7 +412,7 @@ They exist solely for backwards compatibility.</p>
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_NEW"><code class="sig-name">PyObject_NEW(type, typeobj)</code></dt>
+  <dt id="c:macro:PyObject_NEW" data-pagefind-title="PyObject_NEW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_NEW(type, typeobj)</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -419,7 +421,7 @@ They exist solely for backwards compatibility.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_NEW_VAR"><code class="sig-name">PyObject_NEW_VAR(type, typeobj, n)</code></dt>
+  <dt id="c:macro:PyObject_NEW_VAR" data-pagefind-title="PyObject_NEW_VAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_NEW_VAR(type, typeobj, n)</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -428,7 +430,7 @@ They exist solely for backwards compatibility.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_INIT"><code class="sig-name">PyObject_INIT(op, typeobj)</code></dt>
+  <dt id="c:macro:PyObject_INIT" data-pagefind-title="PyObject_INIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_INIT(op, typeobj)</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -437,7 +439,7 @@ They exist solely for backwards compatibility.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_INIT_VAR"><code class="sig-name">PyObject_INIT_VAR(op, typeobj, n)</code></dt>
+  <dt id="c:macro:PyObject_INIT_VAR" data-pagefind-title="PyObject_INIT_VAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_INIT_VAR(op, typeobj, n)</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -446,7 +448,7 @@ They exist solely for backwards compatibility.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_MALLOC"><code class="sig-name">PyObject_MALLOC(n)</code></dt>
+  <dt id="c:macro:PyObject_MALLOC" data-pagefind-title="PyObject_MALLOC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_MALLOC(n)</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -455,7 +457,7 @@ They exist solely for backwards compatibility.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_REALLOC"><code class="sig-name">PyObject_REALLOC(p, n)</code></dt>
+  <dt id="c:macro:PyObject_REALLOC" data-pagefind-title="PyObject_REALLOC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_REALLOC(p, n)</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -464,7 +466,7 @@ They exist solely for backwards compatibility.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_FREE"><code class="sig-name">PyObject_FREE(p)</code></dt>
+  <dt id="c:macro:PyObject_FREE" data-pagefind-title="PyObject_FREE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_FREE(p)</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -473,7 +475,7 @@ They exist solely for backwards compatibility.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_DEL"><code class="sig-name">PyObject_DEL(p)</code></dt>
+  <dt id="c:macro:PyObject_DEL" data-pagefind-title="PyObject_DEL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_DEL(p)</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -482,7 +484,7 @@ They exist solely for backwards compatibility.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:PyObject_Del"><code class="sig-name">PyObject_Del(p)</code></dt>
+  <dt id="c:macro:PyObject_Del" data-pagefind-title="PyObject_Del" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_Del(p)</code></dt>
   <dd></dd>
 </dl>
 </td>

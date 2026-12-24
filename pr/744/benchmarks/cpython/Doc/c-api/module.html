@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Module Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -344,26 +346,26 @@
 <h1 id="module-objects">Module Objects</h1>
 <span id="index-0"></span>
 <dl class="c member">
-  <dt id="c:member:PyModule_Type"><code class="sig-name">PyTypeObject PyModule_Type</code></dt>
+  <dt id="c:member:PyModule_Type" data-pagefind-title="PyModule_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyModule_Type</code></dt>
   <dd><span id="index-1"></span>
 <p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python module type.  This
 is exposed to Python programs as <a class="reference internal" href="../library/types.html#py:class:types.ModuleType"><code class="xref py class docutils literal">types.ModuleType</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_Check"><code class="sig-name">int PyModule_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PyModule_Check" data-pagefind-title="PyModule_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_Check(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a module object, or a subtype of a module object.
 This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_CheckExact"><code class="sig-name">int PyModule_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PyModule_CheckExact" data-pagefind-title="PyModule_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a module object, but not a subtype of
 <a class="reference internal" href="module.html#c:member:PyModule_Type"><code class="xref c member docutils literal">PyModule_Type</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_NewObject"><code class="sig-name">PyObject* PyModule_NewObject(PyObject *name)</code></dt>
+  <dt id="c:function:PyModule_NewObject" data-pagefind-title="PyModule_NewObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyModule_NewObject(PyObject *name)</code></dt>
   <dd><span id="index-2"></span>
 <p>Return a new module object with <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">module.__name__</code></a> set to <em>name</em>.
 The module’s <code class="xref py attribute docutils literal">__name__</code>, <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__doc__"><code class="xref py attribute docutils literal">__doc__</code></a>,
@@ -382,13 +384,13 @@ responsible for setting a <a class="reference internal" href="../reference/datam
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_New"><code class="sig-name">PyObject* PyModule_New(const char *name)</code></dt>
+  <dt id="c:function:PyModule_New" data-pagefind-title="PyModule_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyModule_New(const char *name)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="module.html#c:function:PyModule_NewObject"><code class="xref c function docutils literal">PyModule_NewObject()</code></a>, but the name is a UTF-8 encoded
 string instead of a Unicode object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_GetDict"><code class="sig-name">PyObject* PyModule_GetDict(PyObject *module)</code></dt>
+  <dt id="c:function:PyModule_GetDict" data-pagefind-title="PyModule_GetDict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyModule_GetDict(PyObject *module)</code></dt>
   <dd><span id="index-3"></span>
 <p>Return the dictionary object that implements <em>module</em>’s namespace; this object
 is the same as the <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute of the module object.
@@ -402,7 +404,7 @@ the module is destroyed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_GetNameObject"><code class="sig-name">PyObject* PyModule_GetNameObject(PyObject *module)</code></dt>
+  <dt id="c:function:PyModule_GetNameObject" data-pagefind-title="PyModule_GetNameObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyModule_GetNameObject(PyObject *module)</code></dt>
   <dd><span id="index-4"></span>
 <p>Return <em>module</em>’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__name__"><code class="xref py attribute docutils literal">__name__</code></a> value.  If the module does not
 provide one, or if it is not a string, <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> is raised and
@@ -413,7 +415,7 @@ provide one, or if it is not a string, <a class="reference internal" href="../li
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_GetName"><code class="sig-name">const char* PyModule_GetName(PyObject *module)</code></dt>
+  <dt id="c:function:PyModule_GetName" data-pagefind-title="PyModule_GetName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyModule_GetName(PyObject *module)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="module.html#c:function:PyModule_GetNameObject"><code class="xref c function docutils literal">PyModule_GetNameObject()</code></a> but return the name encoded to
 <code>'utf-8'</code>.</p>
 <p>The returned buffer is only valid until the module is renamed or destroyed.
@@ -422,14 +424,14 @@ attribute.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_GetState"><code class="sig-name">void* PyModule_GetState(PyObject *module)</code></dt>
+  <dt id="c:function:PyModule_GetState" data-pagefind-title="PyModule_GetState" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyModule_GetState(PyObject *module)</code></dt>
   <dd><p>Return the “state” of the module, that is, a pointer to the block of memory
 allocated at module creation time, or <code>NULL</code>.  See
 <a class="reference internal" href="module.html#c:member:PyModuleDef.m_size"><code class="xref c member docutils literal">PyModuleDef.m_size</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_GetDef"><code class="sig-name">PyModuleDef* PyModule_GetDef(PyObject *module)</code></dt>
+  <dt id="c:function:PyModule_GetDef" data-pagefind-title="PyModule_GetDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyModuleDef* PyModule_GetDef(PyObject *module)</code></dt>
   <dd><p>Return a pointer to the <a class="reference internal" href="module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a> struct from which the module was
 created, or <code>NULL</code> if the module wasn’t created from a definition.</p>
 <p>On error, return <code>NULL</code> with an exception set.
@@ -438,7 +440,7 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurre
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_GetFilenameObject"><code class="sig-name">PyObject* PyModule_GetFilenameObject(PyObject *module)</code></dt>
+  <dt id="c:function:PyModule_GetFilenameObject" data-pagefind-title="PyModule_GetFilenameObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyModule_GetFilenameObject(PyObject *module)</code></dt>
   <dd><span id="index-5"></span>
 <p>Return the name of the file from which <em>module</em> was loaded using <em>module</em>’s
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> attribute.  If this is not defined, or if it is not a
@@ -450,7 +452,7 @@ a reference to a Unicode object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_GetFilename"><code class="sig-name">const char* PyModule_GetFilename(PyObject *module)</code></dt>
+  <dt id="c:function:PyModule_GetFilename" data-pagefind-title="PyModule_GetFilename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyModule_GetFilename(PyObject *module)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="module.html#c:function:PyModule_GetFilenameObject"><code class="xref c function docutils literal">PyModule_GetFilenameObject()</code></a> but return the filename
 encoded to ‘utf-8’.</p>
 <p>The returned buffer is only valid until the module’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a> attribute
@@ -479,30 +481,30 @@ with the module object.
 Unlike the module’s Python attributes, Python code cannot replace or delete
 data stored in module state.</p>
 <dl class="c type">
-  <dt id="c:type:PyModuleDef"><code class="sig-name">PyModuleDef</code></dt>
+  <dt id="c:type:PyModuleDef" data-pagefind-title="PyModuleDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyModuleDef</code></dt>
   <dd><p>The module definition struct, which holds all information needed to create
 a module object.
 This structure must be statically allocated (or be otherwise guaranteed
 to be valid while any modules created from it exist).
 Usually, there is only one variable of this type for each extension module.</p>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_base"><code class="sig-name">PyModuleDef_Base m_base</code></dt>
+  <dt id="c:member:PyModuleDef.m_base" data-pagefind-title="PyModuleDef.m_base" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyModuleDef_Base m_base</code></dt>
   <dd><p>Always initialize this member to <a href="#" class="broken-link"><code class="xref c macro docutils literal">PyModuleDef_HEAD_INIT</code></a>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_name"><code class="sig-name">const char *m_name</code></dt>
+  <dt id="c:member:PyModuleDef.m_name" data-pagefind-title="PyModuleDef.m_name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *m_name</code></dt>
   <dd><p>Name for the new module.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_doc"><code class="sig-name">const char *m_doc</code></dt>
+  <dt id="c:member:PyModuleDef.m_doc" data-pagefind-title="PyModuleDef.m_doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char *m_doc</code></dt>
   <dd><p>Docstring for the module; usually a docstring variable created with
 <a class="reference internal" href="intro.html#c:macro:PyDoc_STRVAR"><code class="xref c macro docutils literal">PyDoc_STRVAR</code></a> is used.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_size"><code class="sig-name">Py_ssize_t m_size</code></dt>
+  <dt id="c:member:PyModuleDef.m_size" data-pagefind-title="PyModuleDef.m_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t m_size</code></dt>
   <dd><p>Module state may be kept in a per-module memory area that can be
 retrieved with <a class="reference internal" href="module.html#c:function:PyModule_GetState"><code class="xref c function docutils literal">PyModule_GetState()</code></a>, rather than in static globals.
 This makes modules safe for use in multiple sub-interpreters.</p>
@@ -521,13 +523,13 @@ or when <a href="module.html#moduledef-dynamic">creating modules dynamically</a>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_methods"><code class="sig-name">PyMethodDef* m_methods</code></dt>
+  <dt id="c:member:PyModuleDef.m_methods" data-pagefind-title="PyModuleDef.m_methods" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMethodDef* m_methods</code></dt>
   <dd><p>A pointer to a table of module-level functions, described by
 <a class="reference internal" href="structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">PyMethodDef</code></a> values.  Can be <code>NULL</code> if no functions are present.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_slots"><code class="sig-name">PyModuleDef_Slot* m_slots</code></dt>
+  <dt id="c:member:PyModuleDef.m_slots" data-pagefind-title="PyModuleDef.m_slots" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyModuleDef_Slot* m_slots</code></dt>
   <dd><p>An array of slot definitions for multi-phase initialization, terminated by
 a <code>{0, NULL}</code> entry.
 When using legacy single-phase initialization, <em>m_slots</em> must be <code>NULL</code>.</p>
@@ -537,7 +539,7 @@ When using legacy single-phase initialization, <em>m_slots</em> must be <code>NU
 and was defined as:</p>
 <blockquote>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_reload"><code class="sig-name">inquiry m_reload</code></dt>
+  <dt id="c:member:PyModuleDef.m_reload" data-pagefind-title="PyModuleDef.m_reload" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inquiry m_reload</code></dt>
   <dd></dd>
 </dl>
 </blockquote>
@@ -545,7 +547,7 @@ and was defined as:</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_traverse"><code class="sig-name">traverseproc m_traverse</code></dt>
+  <dt id="c:member:PyModuleDef.m_traverse" data-pagefind-title="PyModuleDef.m_traverse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">traverseproc m_traverse</code></dt>
   <dd><p>A traversal function to call during GC traversal of the module object, or
 <code>NULL</code> if not needed.</p>
 <p>This function is not called if the module state was requested but is not
@@ -561,7 +563,7 @@ is <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_clear"><code class="sig-name">inquiry m_clear</code></dt>
+  <dt id="c:member:PyModuleDef.m_clear" data-pagefind-title="PyModuleDef.m_clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inquiry m_clear</code></dt>
   <dd><p>A clear function to call during GC clearing of the module object, or
 <code>NULL</code> if not needed.</p>
 <p>This function is not called if the module state was requested but is not
@@ -582,7 +584,7 @@ the cyclic garbage collector is not involved and
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef.m_free"><code class="sig-name">freefunc m_free</code></dt>
+  <dt id="c:member:PyModuleDef.m_free" data-pagefind-title="PyModuleDef.m_free" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">freefunc m_free</code></dt>
   <dd><p>A function to call during deallocation of the module object, or <code>NULL</code>
 if not needed.</p>
 <p>This function is not called if the module state was requested but is not
@@ -601,14 +603,14 @@ is <code>NULL</code>.</p>
 </dl>
 <h2 id="module-slots">Module slots</h2>
 <dl class="c type">
-  <dt id="c:type:PyModuleDef_Slot"><code class="sig-name">PyModuleDef_Slot</code></dt>
+  <dt id="c:type:PyModuleDef_Slot" data-pagefind-title="PyModuleDef_Slot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyModuleDef_Slot</code></dt>
   <dd><dl class="c member">
-  <dt id="c:member:PyModuleDef_Slot.slot"><code class="sig-name">int slot</code></dt>
+  <dt id="c:member:PyModuleDef_Slot.slot" data-pagefind-title="PyModuleDef_Slot.slot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int slot</code></dt>
   <dd><p>A slot ID, chosen from the available values explained below.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyModuleDef_Slot.value"><code class="sig-name">void* value</code></dt>
+  <dt id="c:member:PyModuleDef_Slot.value" data-pagefind-title="PyModuleDef_Slot.value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* value</code></dt>
   <dd><p>Value of the slot, whose meaning depends on the slot ID.</p>
 </dd>
 </dl>
@@ -619,11 +621,11 @@ is <code>NULL</code>.</p>
 </dl>
 <p>The available slot types are:</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_mod_create"><code class="sig-name">Py_mod_create</code></dt>
+  <dt id="c:macro:Py_mod_create" data-pagefind-title="Py_mod_create" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_mod_create</code></dt>
   <dd><p>Specifies a function that is called to create the module object itself.
 The <em>value</em> pointer of this slot must point to a function of the signature:</p>
 <dl class="c function">
-  <dt id="c:function:create_module"><code class="sig-name">PyObject* create_module(PyObject *spec, PyModuleDef *def)</code></dt>
+  <dt id="c:function:create_module" data-pagefind-title="create_module" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* create_module(PyObject *spec, PyModuleDef *def)</code></dt>
   <dd></dd>
 </dl>
 <p>The function receives a <a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">ModuleSpec</code></a>
@@ -652,13 +654,13 @@ However, only <code>PyModule_Type</code> instances may be returned if the
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_mod_exec"><code class="sig-name">Py_mod_exec</code></dt>
+  <dt id="c:macro:Py_mod_exec" data-pagefind-title="Py_mod_exec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_mod_exec</code></dt>
   <dd><p>Specifies a function that is called to <em>execute</em> the module.
 This is equivalent to executing the code of a Python module: typically,
 this function adds classes and constants to the module.
 The signature of the function is:</p>
 <dl class="c function">
-  <dt id="c:function:exec_module"><code class="sig-name">int exec_module(PyObject* module)</code></dt>
+  <dt id="c:function:exec_module" data-pagefind-title="exec_module" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int exec_module(PyObject* module)</code></dt>
   <dd></dd>
 </dl>
 <p>If multiple <code>Py_mod_exec</code> slots are specified, they are processed in the
@@ -669,22 +671,22 @@ order they appear in the <em>m_slots</em> array.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_mod_multiple_interpreters"><code class="sig-name">Py_mod_multiple_interpreters</code></dt>
+  <dt id="c:macro:Py_mod_multiple_interpreters" data-pagefind-title="Py_mod_multiple_interpreters" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_mod_multiple_interpreters</code></dt>
   <dd><p>Specifies one of the following values:</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED"><code class="sig-name">Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED</code></dt>
+  <dt id="c:macro:Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED" data-pagefind-title="Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MOD_MULTIPLE_INTERPRETERS_NOT_SUPPORTED</code></dt>
   <dd><p>The module does not support being imported in subinterpreters.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MOD_MULTIPLE_INTERPRETERS_SUPPORTED"><code class="sig-name">Py_MOD_MULTIPLE_INTERPRETERS_SUPPORTED</code></dt>
+  <dt id="c:macro:Py_MOD_MULTIPLE_INTERPRETERS_SUPPORTED" data-pagefind-title="Py_MOD_MULTIPLE_INTERPRETERS_SUPPORTED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MOD_MULTIPLE_INTERPRETERS_SUPPORTED</code></dt>
   <dd><p>The module supports being imported in subinterpreters,
 but only when they share the main interpreter’s GIL.
 (See <a href="../howto/isolating-extensions.html#isolating-extensions-howto">Isolating Extension Modules</a>.)</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MOD_PER_INTERPRETER_GIL_SUPPORTED"><code class="sig-name">Py_MOD_PER_INTERPRETER_GIL_SUPPORTED</code></dt>
+  <dt id="c:macro:Py_MOD_PER_INTERPRETER_GIL_SUPPORTED" data-pagefind-title="Py_MOD_PER_INTERPRETER_GIL_SUPPORTED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MOD_PER_INTERPRETER_GIL_SUPPORTED</code></dt>
   <dd><p>The module supports being imported in subinterpreters,
 even when they have their own GIL.
 (See <a href="../howto/isolating-extensions.html#isolating-extensions-howto">Isolating Extension Modules</a>.)</p>
@@ -702,16 +704,16 @@ machinery defaults to <code>Py_MOD_MULTIPLE_INTERPRETERS_SUPPORTED</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_mod_gil"><code class="sig-name">Py_mod_gil</code></dt>
+  <dt id="c:macro:Py_mod_gil" data-pagefind-title="Py_mod_gil" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_mod_gil</code></dt>
   <dd><p>Specifies one of the following values:</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_MOD_GIL_USED"><code class="sig-name">Py_MOD_GIL_USED</code></dt>
+  <dt id="c:macro:Py_MOD_GIL_USED" data-pagefind-title="Py_MOD_GIL_USED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MOD_GIL_USED</code></dt>
   <dd><p>The module depends on the presence of the global interpreter lock (GIL),
 and may access global state without synchronization.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MOD_GIL_NOT_USED"><code class="sig-name">Py_MOD_GIL_NOT_USED</code></dt>
+  <dt id="c:macro:Py_MOD_GIL_NOT_USED" data-pagefind-title="Py_MOD_GIL_NOT_USED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MOD_GIL_NOT_USED</code></dt>
   <dd><p>The module is safe to run without an active GIL.</p>
 </dd>
 </dl>
@@ -734,7 +736,7 @@ extension’s <a href="extension-modules.html#extension-export-hook">initializat
 They are also used in
 <a href="extension-modules.html#single-phase-initialization">single-phase initialization</a>.</p>
 <dl class="c function">
-  <dt id="c:function:PyModule_Create"><code class="sig-name">PyObject* PyModule_Create(PyModuleDef *def)</code></dt>
+  <dt id="c:function:PyModule_Create" data-pagefind-title="PyModule_Create" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyModule_Create(PyModuleDef *def)</code></dt>
   <dd><p>Create a new module object, given the definition in <em>def</em>.
 This is a macro that calls <a class="reference internal" href="module.html#c:function:PyModule_Create2"><code class="xref c function docutils literal">PyModule_Create2()</code></a> with
 <em>module_api_version</em> set to <a class="reference internal" href="module.html#c:macro:PYTHON_API_VERSION"><code class="xref c macro docutils literal">PYTHON_API_VERSION</code></a>, or
@@ -743,7 +745,7 @@ to <a class="reference internal" href="module.html#c:macro:PYTHON_ABI_VERSION"><
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_Create2"><code class="sig-name">PyObject* PyModule_Create2(PyModuleDef *def, int module_api_version)</code></dt>
+  <dt id="c:function:PyModule_Create2" data-pagefind-title="PyModule_Create2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyModule_Create2(PyModuleDef *def, int module_api_version)</code></dt>
   <dd><p>Create a new module object, given the definition in <em>def</em>, assuming the
 API version <em>module_api_version</em>.  If that version does not match the version
 of the running interpreter, a <a class="reference internal" href="../library/exceptions.html#py:exception:RuntimeWarning"><code class="xref py exception docutils literal">RuntimeWarning</code></a> is emitted.</p>
@@ -758,7 +760,7 @@ instead; only use this if you are sure you need it.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_FromDefAndSpec"><code class="sig-name">PyObject * PyModule_FromDefAndSpec(PyModuleDef *def, PyObject *spec)</code></dt>
+  <dt id="c:function:PyModule_FromDefAndSpec" data-pagefind-title="PyModule_FromDefAndSpec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject * PyModule_FromDefAndSpec(PyModuleDef *def, PyObject *spec)</code></dt>
   <dd><p>This macro calls <a class="reference internal" href="module.html#c:function:PyModule_FromDefAndSpec2"><code class="xref c function docutils literal">PyModule_FromDefAndSpec2()</code></a> with
 <em>module_api_version</em> set to <a class="reference internal" href="module.html#c:macro:PYTHON_API_VERSION"><code class="xref c macro docutils literal">PYTHON_API_VERSION</code></a>, or
 to <a class="reference internal" href="module.html#c:macro:PYTHON_ABI_VERSION"><code class="xref c macro docutils literal">PYTHON_ABI_VERSION</code></a> if using the
@@ -769,7 +771,7 @@ to <a class="reference internal" href="module.html#c:macro:PYTHON_ABI_VERSION"><
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_FromDefAndSpec2"><code class="sig-name">PyObject * PyModule_FromDefAndSpec2(PyModuleDef *def, PyObject *spec, int module_api_version)</code></dt>
+  <dt id="c:function:PyModule_FromDefAndSpec2" data-pagefind-title="PyModule_FromDefAndSpec2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject * PyModule_FromDefAndSpec2(PyModuleDef *def, PyObject *spec, int module_api_version)</code></dt>
   <dd><p>Create a new module object, given the definition in <em>def</em> and the
 ModuleSpec <em>spec</em>, assuming the API version <em>module_api_version</em>.
 If that version does not match the version of the running interpreter,
@@ -789,7 +791,7 @@ instead; only use this if you are sure you need it.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_ExecDef"><code class="sig-name">int PyModule_ExecDef(PyObject *module, PyModuleDef *def)</code></dt>
+  <dt id="c:function:PyModule_ExecDef" data-pagefind-title="PyModule_ExecDef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_ExecDef(PyObject *module, PyModuleDef *def)</code></dt>
   <dd><p>Process any execution slots (<a class="reference internal" href="module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">Py_mod_exec</code></a>) given in <em>def</em>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -797,14 +799,14 @@ instead; only use this if you are sure you need it.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PYTHON_API_VERSION"><code class="sig-name">PYTHON_API_VERSION</code></dt>
+  <dt id="c:macro:PYTHON_API_VERSION" data-pagefind-title="PYTHON_API_VERSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PYTHON_API_VERSION</code></dt>
   <dd><p>The C API version. Defined for backwards compatibility.</p>
 <p>Currently, this constant is not updated in new Python versions, and is not
 useful for versioning. This may change in the future.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PYTHON_ABI_VERSION"><code class="sig-name">PYTHON_ABI_VERSION</code></dt>
+  <dt id="c:macro:PYTHON_ABI_VERSION" data-pagefind-title="PYTHON_ABI_VERSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PYTHON_ABI_VERSION</code></dt>
   <dd><p>Defined as <code>3</code> for backwards compatibility.</p>
 <p>Currently, this constant is not updated in new Python versions, and is not
 useful for versioning. This may change in the future.</p>
@@ -817,7 +819,7 @@ They are intended for a module’s execution slots (<a class="reference internal
 the initialization function for legacy <a href="extension-modules.html#single-phase-initialization">single-phase initialization</a>,
 or code that creates modules dynamically.</p>
 <dl class="c function">
-  <dt id="c:function:PyModule_AddObjectRef"><code class="sig-name">int PyModule_AddObjectRef(PyObject *module, const char *name, PyObject *value)</code></dt>
+  <dt id="c:function:PyModule_AddObjectRef" data-pagefind-title="PyModule_AddObjectRef" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_AddObjectRef(PyObject *module, const char *name, PyObject *value)</code></dt>
   <dd><p>Add an object to <em>module</em> as <em>name</em>.  This is a convenience function which
 can be used from the module’s initialization function.</p>
 <p>On success, return <code>0</code>. On error, raise an exception and return <code>-1</code>.</p>
@@ -863,7 +865,7 @@ used internally to create a key object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_Add"><code class="sig-name">int PyModule_Add(PyObject *module, const char *name, PyObject *value)</code></dt>
+  <dt id="c:function:PyModule_Add" data-pagefind-title="PyModule_Add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_Add(PyObject *module, const char *name, PyObject *value)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="module.html#c:function:PyModule_AddObjectRef"><code class="xref c function docutils literal">PyModule_AddObjectRef()</code></a>, but “steals” a reference
 to <em>value</em>.
 It can be called with a result of function that returns a new reference
@@ -879,7 +881,7 @@ without bothering to check its result or even saving it to a variable.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_AddObject"><code class="sig-name">int PyModule_AddObject(PyObject *module, const char *name, PyObject *value)</code></dt>
+  <dt id="c:function:PyModule_AddObject" data-pagefind-title="PyModule_AddObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_AddObject(PyObject *module, const char *name, PyObject *value)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="module.html#c:function:PyModule_AddObjectRef"><code class="xref c function docutils literal">PyModule_AddObjectRef()</code></a>, but steals a reference to
 <em>value</em> on success (if it returns <code>0</code>).</p>
 <p>The new <a class="reference internal" href="module.html#c:function:PyModule_Add"><code class="xref c function docutils literal">PyModule_Add()</code></a> or <a class="reference internal" href="module.html#c:function:PyModule_AddObjectRef"><code class="xref c function docutils literal">PyModule_AddObjectRef()</code></a>
@@ -912,7 +914,7 @@ only releases the reference to <em>value</em> <strong>on success</strong>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_AddIntConstant"><code class="sig-name">int PyModule_AddIntConstant(PyObject *module, const char *name, long value)</code></dt>
+  <dt id="c:function:PyModule_AddIntConstant" data-pagefind-title="PyModule_AddIntConstant" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_AddIntConstant(PyObject *module, const char *name, long value)</code></dt>
   <dd><p>Add an integer constant to <em>module</em> as <em>name</em>.  This convenience function can be
 used from the module’s initialization function.
 Return <code>-1</code> with an exception set on error, <code>0</code> on success.</p>
@@ -921,7 +923,7 @@ Return <code>-1</code> with an exception set on error, <code>0</code> on success
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_AddStringConstant"><code class="sig-name">int PyModule_AddStringConstant(PyObject *module, const char *name, const char *value)</code></dt>
+  <dt id="c:function:PyModule_AddStringConstant" data-pagefind-title="PyModule_AddStringConstant" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_AddStringConstant(PyObject *module, const char *name, const char *value)</code></dt>
   <dd><p>Add a string constant to <em>module</em> as <em>name</em>.  This convenience function can be
 used from the module’s initialization function.  The string <em>value</em> must be
 <code>NULL</code>-terminated.
@@ -932,7 +934,7 @@ see their documentation for details.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyModule_AddIntMacro"><code class="sig-name">PyModule_AddIntMacro(module, macro)</code></dt>
+  <dt id="c:macro:PyModule_AddIntMacro" data-pagefind-title="PyModule_AddIntMacro" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyModule_AddIntMacro(module, macro)</code></dt>
   <dd><p>Add an int constant to <em>module</em>. The name and the value are taken from
 <em>macro</em>. For example <code>PyModule_AddIntMacro(module, AF_INET)</code> adds the int
 constant <em>AF_INET</em> with the value of <em>AF_INET</em> to <em>module</em>.
@@ -940,12 +942,12 @@ Return <code>-1</code> with an exception set on error, <code>0</code> on success
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyModule_AddStringMacro"><code class="sig-name">PyModule_AddStringMacro(module, macro)</code></dt>
+  <dt id="c:macro:PyModule_AddStringMacro" data-pagefind-title="PyModule_AddStringMacro" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyModule_AddStringMacro(module, macro)</code></dt>
   <dd><p>Add a string constant to <em>module</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_AddType"><code class="sig-name">int PyModule_AddType(PyObject *module, PyTypeObject *type)</code></dt>
+  <dt id="c:function:PyModule_AddType" data-pagefind-title="PyModule_AddType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_AddType(PyObject *module, PyTypeObject *type)</code></dt>
   <dd><p>Add a type object to <em>module</em>.
 The type object is finalized by calling internally <a class="reference internal" href="type.html#c:function:PyType_Ready"><code class="xref c function docutils literal">PyType_Ready()</code></a>.
 The name of the type object is taken from the last component of
@@ -957,7 +959,7 @@ Return <code>-1</code> with an exception set on error, <code>0</code> on success
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_AddFunctions"><code class="sig-name">int PyModule_AddFunctions(PyObject *module, PyMethodDef *functions)</code></dt>
+  <dt id="c:function:PyModule_AddFunctions" data-pagefind-title="PyModule_AddFunctions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_AddFunctions(PyObject *module, PyMethodDef *functions)</code></dt>
   <dd><p>Add the functions from the <code>NULL</code> terminated <em>functions</em> array to <em>module</em>.
 Refer to the <a class="reference internal" href="structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">PyMethodDef</code></a> documentation for details on individual
 entries (due to the lack of a shared module namespace, module level
@@ -977,7 +979,7 @@ to outlive the module object).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyModule_SetDocString"><code class="sig-name">int PyModule_SetDocString(PyObject *module, const char *docstring)</code></dt>
+  <dt id="c:function:PyModule_SetDocString" data-pagefind-title="PyModule_SetDocString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyModule_SetDocString(PyObject *module, const char *docstring)</code></dt>
   <dd><p>Set the docstring for <em>module</em> to <em>docstring</em>.
 This function is called automatically when creating a module from
 <code>PyModuleDef</code> (such as when using <a href="extension-modules.html#multi-phase-initialization">Multi-phase initialization</a>,
@@ -988,7 +990,7 @@ This function is called automatically when creating a module from
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Module_SetGIL"><code class="sig-name">int PyUnstable_Module_SetGIL(PyObject *module, void *gil)</code></dt>
+  <dt id="c:function:PyUnstable_Module_SetGIL" data-pagefind-title="PyUnstable_Module_SetGIL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnstable_Module_SetGIL(PyObject *module, void *gil)</code></dt>
   <dd><p>Indicate that <em>module</em> does or does not support running without the global
 interpreter lock (GIL), using one of the values from
 <a class="reference internal" href="module.html#c:macro:Py_mod_gil"><code class="xref c macro docutils literal">Py_mod_gil</code></a>. It must be called during <em>module</em>’s initialization
@@ -1011,7 +1013,7 @@ retrieved later with only a reference to the module definition.</p>
 <p>These functions will not work on modules created using multi-phase initialization,
 since multiple such modules can be created from a single definition.</p>
 <dl class="c function">
-  <dt id="c:function:PyState_FindModule"><code class="sig-name">PyObject* PyState_FindModule(PyModuleDef *def)</code></dt>
+  <dt id="c:function:PyState_FindModule" data-pagefind-title="PyState_FindModule" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyState_FindModule(PyModuleDef *def)</code></dt>
   <dd><p>Returns the module object that was created from <em>def</em> for the current interpreter.
 This method requires that the module object has been attached to the interpreter state with
 <a class="reference internal" href="module.html#c:function:PyState_AddModule"><code class="xref c function docutils literal">PyState_AddModule()</code></a> beforehand. In case the corresponding module object is not
@@ -1019,7 +1021,7 @@ found or has not been attached to the interpreter state yet, it returns <code>NU
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyState_AddModule"><code class="sig-name">int PyState_AddModule(PyObject *module, PyModuleDef *def)</code></dt>
+  <dt id="c:function:PyState_AddModule" data-pagefind-title="PyState_AddModule" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyState_AddModule(PyObject *module, PyModuleDef *def)</code></dt>
   <dd><p>Attaches the module object passed to the function to the interpreter state. This allows
 the module object to be accessible via <a class="reference internal" href="module.html#c:function:PyState_FindModule"><code class="xref c function docutils literal">PyState_FindModule()</code></a>.</p>
 <p>Only effective on modules created using single-phase initialization.</p>
@@ -1041,7 +1043,7 @@ by the new <em>module</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyState_RemoveModule"><code class="sig-name">int PyState_RemoveModule(PyModuleDef *def)</code></dt>
+  <dt id="c:function:PyState_RemoveModule" data-pagefind-title="PyState_RemoveModule" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyState_RemoveModule(PyModuleDef *def)</code></dt>
   <dd><p>Removes the module object created from <em>def</em> from the interpreter state.
 Return <code>-1</code> with an exception set on error, <code>0</code> on success.</p>
 <p>The caller must have an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>

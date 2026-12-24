@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>re — Regular expression operations — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -395,7 +397,7 @@
       
       <h1 id="re-regular-expression-operations"><code class="xref py module docutils literal">re</code> — Regular expression operations</h1>
 <dl class="py module">
-  <dt id="py:module:re"><code class="sig-name">re</code></dt>
+  <dt id="py:module:re" data-pagefind-title="re" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">re</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -1176,7 +1178,7 @@ form.</p>
 <a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">enum.IntFlag</code></a>.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:re.RegexFlag"><em class="property">class</em> <code class="sig-name">RegexFlag</code></dt>
+  <dt id="py:class:re.RegexFlag" data-pagefind-title="re.RegexFlag" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">RegexFlag</code></dt>
   <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">enum.IntFlag</code></a> class containing the regex options listed below.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -1185,8 +1187,8 @@ form.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.A"><code class="sig-name">A</code></dt>
-  <dt id="py:data:re.ASCII"><code class="sig-name">ASCII</code></dt>
+  <dt id="py:data:re.A" data-pagefind-title="re.A" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">A</code></dt>
+  <dt id="py:data:re.ASCII" data-pagefind-title="re.ASCII" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ASCII</code></dt>
   <dd><p>Make <code>\w</code>, <code>\W</code>, <code>\b</code>, <code>\B</code>, <code>\d</code>, <code>\D</code>, <code>\s</code> and <code>\S</code>
 perform ASCII-only matching instead of full Unicode matching.  This is only
 meaningful for Unicode (str) patterns, and is ignored for bytes patterns.</p>
@@ -1202,14 +1204,14 @@ and Unicode matching isn’t allowed for bytes patterns.
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.DEBUG"><code class="sig-name">DEBUG</code></dt>
+  <dt id="py:data:re.DEBUG" data-pagefind-title="re.DEBUG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEBUG</code></dt>
   <dd><p>Display debug information about compiled expression.</p>
 <p>No corresponding inline flag.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.I"><code class="sig-name">I</code></dt>
-  <dt id="py:data:re.IGNORECASE"><code class="sig-name">IGNORECASE</code></dt>
+  <dt id="py:data:re.I" data-pagefind-title="re.I" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">I</code></dt>
+  <dt id="py:data:re.IGNORECASE" data-pagefind-title="re.IGNORECASE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IGNORECASE</code></dt>
   <dd><p>Perform case-insensitive matching;
 expressions like <code>[A-Z]</code> will also  match lowercase letters.
 Full Unicode matching (such as <code>Ü</code> matching <code>ü</code>)
@@ -1228,8 +1230,8 @@ and ‘A’ to ‘Z’ are matched.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.L"><code class="sig-name">L</code></dt>
-  <dt id="py:data:re.LOCALE"><code class="sig-name">LOCALE</code></dt>
+  <dt id="py:data:re.L" data-pagefind-title="re.L" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">L</code></dt>
+  <dt id="py:data:re.LOCALE" data-pagefind-title="re.LOCALE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LOCALE</code></dt>
   <dd><p>Make <code>\w</code>, <code>\W</code>, <code>\b</code>, <code>\B</code> and case-insensitive matching
 dependent on the current locale.
 This flag can be used only with bytes patterns.</p>
@@ -1257,8 +1259,8 @@ Only the locale at matching time affects the result of matching.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.M"><code class="sig-name">M</code></dt>
-  <dt id="py:data:re.MULTILINE"><code class="sig-name">MULTILINE</code></dt>
+  <dt id="py:data:re.M" data-pagefind-title="re.M" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">M</code></dt>
+  <dt id="py:data:re.MULTILINE" data-pagefind-title="re.MULTILINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MULTILINE</code></dt>
   <dd><p>When specified, the pattern character <code>'^'</code> matches at the beginning of the
 string and at the beginning of each line (immediately following each newline);
 and the pattern character <code>'$'</code> matches at the end of the string and at the
@@ -1269,7 +1271,7 @@ string and immediately before the newline (if any) at the end of the string.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.NOFLAG"><code class="sig-name">NOFLAG</code></dt>
+  <dt id="py:data:re.NOFLAG" data-pagefind-title="re.NOFLAG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NOFLAG</code></dt>
   <dd><p>Indicates no flag being applied, the value is <code>0</code>.  This flag may be used
 as a default value for a function keyword argument or as a base value that
 will be conditionally ORed with other flags.  Example of use as a default
@@ -1283,16 +1285,16 @@ value:</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.S"><code class="sig-name">S</code></dt>
-  <dt id="py:data:re.DOTALL"><code class="sig-name">DOTALL</code></dt>
+  <dt id="py:data:re.S" data-pagefind-title="re.S" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">S</code></dt>
+  <dt id="py:data:re.DOTALL" data-pagefind-title="re.DOTALL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DOTALL</code></dt>
   <dd><p>Make the <code>'.'</code> special character match any character at all, including a
 newline; without this flag, <code>'.'</code> will match anything <em>except</em> a newline.</p>
 <p>Corresponds to the inline flag <code>(?s)</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.U"><code class="sig-name">U</code></dt>
-  <dt id="py:data:re.UNICODE"><code class="sig-name">UNICODE</code></dt>
+  <dt id="py:data:re.U" data-pagefind-title="re.U" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">U</code></dt>
+  <dt id="py:data:re.UNICODE" data-pagefind-title="re.UNICODE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">UNICODE</code></dt>
   <dd><p>In Python 3, Unicode characters are matched by default
 for <code>str</code> patterns.
 This flag is therefore redundant with <strong>no effect</strong>
@@ -1301,8 +1303,8 @@ and is only kept for backward compatibility.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.X"><code class="sig-name">X</code></dt>
-  <dt id="py:data:re.VERBOSE"><code class="sig-name">VERBOSE</code></dt>
+  <dt id="py:data:re.X" data-pagefind-title="re.X" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">X</code></dt>
+  <dt id="py:data:re.VERBOSE" data-pagefind-title="re.VERBOSE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">VERBOSE</code></dt>
   <dd><span id="index-38"></span>
 <p>This flag allows you to write regular expressions that look nicer and are
 more readable by allowing you to visually separate logical sections of the
@@ -1325,7 +1327,7 @@ decimal number are functionally equal:</p>
 </dl>
 <h3 id="functions">Functions</h3>
 <dl class="py function">
-  <dt id="py:function:re.compile"><code class="sig-name">compile(pattern, flags=0)</code></dt>
+  <dt id="py:function:re.compile" data-pagefind-title="re.compile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compile(pattern, flags=0)</code></dt>
   <dd><p>Compile a regular expression pattern into a <a href="re.html#re-objects">regular expression object</a>, which can be used for matching using its
 <a href="#" class="broken-link"><code class="xref py function docutils literal">match()</code></a>, <a href="#" class="broken-link"><code class="xref py function docutils literal">search()</code></a> and other methods, described
 below.</p>
@@ -1352,7 +1354,7 @@ about compiling regular expressions.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.search"><code class="sig-name">search(pattern, string, flags=0)</code></dt>
+  <dt id="py:function:re.search" data-pagefind-title="re.search" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">search(pattern, string, flags=0)</code></dt>
   <dd><p>Scan through <em>string</em> looking for the first location where the regular expression
 <em>pattern</em> produces a match, and return a corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>. Return
 <code>None</code> if no position in the string matches the pattern; note that this is
@@ -1363,7 +1365,7 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.match"><code class="sig-name">match(pattern, string, flags=0)</code></dt>
+  <dt id="py:function:re.match" data-pagefind-title="re.match" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">match(pattern, string, flags=0)</code></dt>
   <dd><p>If zero or more characters at the beginning of <em>string</em> match the regular
 expression <em>pattern</em>, return a corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>.  Return
 <code>None</code> if the string does not match the pattern; note that this is
@@ -1378,7 +1380,7 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.fullmatch"><code class="sig-name">fullmatch(pattern, string, flags=0)</code></dt>
+  <dt id="py:function:re.fullmatch" data-pagefind-title="re.fullmatch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fullmatch(pattern, string, flags=0)</code></dt>
   <dd><p>If the whole <em>string</em> matches the regular expression <em>pattern</em>, return a
 corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>.  Return <code>None</code> if the string does not match
 the pattern; note that this is different from a zero-length match.</p>
@@ -1391,7 +1393,7 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.split"><code class="sig-name">split(pattern, string, maxsplit=0, flags=0)</code></dt>
+  <dt id="py:function:re.split" data-pagefind-title="re.split" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">split(pattern, string, maxsplit=0, flags=0)</code></dt>
   <dd><p>Split <em>string</em> by the occurrences of <em>pattern</em>.  If capturing parentheses are
 used in <em>pattern</em>, then the text of all groups in the pattern are also returned
 as part of the resulting list. If <em>maxsplit</em> is nonzero, at most <em>maxsplit</em>
@@ -1445,7 +1447,7 @@ In future Python versions they will be
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.findall"><code class="sig-name">findall(pattern, string, flags=0)</code></dt>
+  <dt id="py:function:re.findall" data-pagefind-title="re.findall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">findall(pattern, string, flags=0)</code></dt>
   <dd><p>Return all non-overlapping matches of <em>pattern</em> in <em>string</em>, as a list of
 strings or tuples.  The <em>string</em> is scanned left-to-right, and matches
 are returned in the order found.  Empty matches are included in the result.</p>
@@ -1472,7 +1474,7 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.finditer"><code class="sig-name">finditer(pattern, string, flags=0)</code></dt>
+  <dt id="py:function:re.finditer" data-pagefind-title="re.finditer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">finditer(pattern, string, flags=0)</code></dt>
   <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> yielding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a> objects over
 all non-overlapping matches for the RE <em>pattern</em> in <em>string</em>.  The <em>string</em>
 is scanned left-to-right, and matches are returned in the order found.  Empty
@@ -1487,7 +1489,7 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.sub"><code class="sig-name">sub(pattern, repl, string, count=0, flags=0)</code></dt>
+  <dt id="py:function:re.sub" data-pagefind-title="re.sub" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sub(pattern, repl, string, count=0, flags=0)</code></dt>
   <dd><p>Return the string obtained by replacing the leftmost non-overlapping occurrences
 of <em>pattern</em> in <em>string</em> by the replacement <em>repl</em>.  If the pattern isn’t found,
 <em>string</em> is returned unchanged.  <em>repl</em> can be a string or a function; if it is
@@ -1570,7 +1572,7 @@ In future Python versions they will be
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.subn"><code class="sig-name">subn(pattern, repl, string, count=0, flags=0)</code></dt>
+  <dt id="py:function:re.subn" data-pagefind-title="re.subn" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">subn(pattern, repl, string, count=0, flags=0)</code></dt>
   <dd><p>Perform the same operation as <a class="reference internal" href="re.html#py:function:re.sub"><code class="xref py function docutils literal">sub()</code></a>, but return a tuple <code>(new_string,
 number_of_subs_made)</code>.</p>
 <p>The expression’s behaviour can be modified by specifying a <em>flags</em> value.
@@ -1579,7 +1581,7 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.escape"><code class="sig-name">escape(pattern)</code></dt>
+  <dt id="py:function:re.escape" data-pagefind-title="re.escape" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">escape(pattern)</code></dt>
   <dd><p>Escape special characters in <em>pattern</em>.
 This is useful if you want to match an arbitrary literal string that may
 have regular expression metacharacters in it.  For example:</p>
@@ -1615,40 +1617,40 @@ are escaped. As a result, <code>'!'</code>, <code>'"'</code>, <code>'%'</code>, 
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:re.purge"><code class="sig-name">purge()</code></dt>
+  <dt id="py:function:re.purge" data-pagefind-title="re.purge" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">purge()</code></dt>
   <dd><p>Clear the regular expression cache.</p>
 </dd>
 </dl>
 <h3 id="exceptions">Exceptions</h3>
 <dl class="py exception">
-  <dt id="py:exception:re.PatternError"><em class="property">exception</em> <code class="sig-name">PatternError(msg, pattern=None, pos=None)</code></dt>
+  <dt id="py:exception:re.PatternError" data-pagefind-title="re.PatternError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">PatternError(msg, pattern=None, pos=None)</code></dt>
   <dd><p>Exception raised when a string passed to one of the functions here is not a
 valid regular expression (for example, it might contain unmatched parentheses)
 or when some other error occurs during compilation or matching.  It is never an
 error if a string contains no match for a pattern.  The <code>PatternError</code> instance has
 the following additional attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:re.PatternError.msg"><code class="sig-name">msg</code></dt>
+  <dt id="py:attribute:re.PatternError.msg" data-pagefind-title="re.PatternError.msg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">msg</code></dt>
   <dd><p>The unformatted error message.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.PatternError.pattern"><code class="sig-name">pattern</code></dt>
+  <dt id="py:attribute:re.PatternError.pattern" data-pagefind-title="re.PatternError.pattern" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pattern</code></dt>
   <dd><p>The regular expression pattern.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.PatternError.pos"><code class="sig-name">pos</code></dt>
+  <dt id="py:attribute:re.PatternError.pos" data-pagefind-title="re.PatternError.pos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pos</code></dt>
   <dd><p>The index in <em>pattern</em> where compilation failed (may be <code>None</code>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.PatternError.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:re.PatternError.lineno" data-pagefind-title="re.PatternError.lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lineno</code></dt>
   <dd><p>The line corresponding to <em>pos</em> (may be <code>None</code>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.PatternError.colno"><code class="sig-name">colno</code></dt>
+  <dt id="py:attribute:re.PatternError.colno" data-pagefind-title="re.PatternError.colno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">colno</code></dt>
   <dd><p>The column corresponding to <em>pos</em> (may be <code>None</code>).</p>
 </dd>
 </dl>
@@ -1666,7 +1668,7 @@ backward compatibility.</p>
 <a id="re-objects"></a>
 <h2 id="regular-expression-objects">Regular Expression Objects</h2>
 <dl class="py class">
-  <dt id="py:class:re.Pattern"><em class="property">class</em> <code class="sig-name">Pattern</code></dt>
+  <dt id="py:class:re.Pattern" data-pagefind-title="re.Pattern" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Pattern</code></dt>
   <dd><p>Compiled regular expression object returned by <a class="reference internal" href="re.html#py:function:re.compile"><code class="xref py function docutils literal">re.compile()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -1676,7 +1678,7 @@ See <a href="stdtypes.html#types-genericalias">Generic Alias Type</a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Pattern.search"><code class="sig-name">Pattern.search(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.search" data-pagefind-title="re.Pattern.search" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.search(string[, pos[, endpos]])</code></dt>
   <dd><p>Scan through <em>string</em> looking for the first location where this regular
 expression produces a match, and return a corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>.
 Return <code>None</code> if no position in the string matches the pattern; note that
@@ -1700,7 +1702,7 @@ expression object, <code>rx.search(string, 0, 50)</code> is equivalent to
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Pattern.match"><code class="sig-name">Pattern.match(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.match" data-pagefind-title="re.Pattern.match" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.match(string[, pos[, endpos]])</code></dt>
   <dd><p>If zero or more characters at the <em>beginning</em> of <em>string</em> match this regular
 expression, return a corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>. Return <code>None</code> if the
 string does not match the pattern; note that this is different from a
@@ -1717,7 +1719,7 @@ zero-length match.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Pattern.fullmatch"><code class="sig-name">Pattern.fullmatch(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.fullmatch" data-pagefind-title="re.Pattern.fullmatch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.fullmatch(string[, pos[, endpos]])</code></dt>
   <dd><p>If the whole <em>string</em> matches this regular expression, return a corresponding
 <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>.  Return <code>None</code> if the string does not match the pattern;
 note that this is different from a zero-length match.</p>
@@ -1735,55 +1737,55 @@ note that this is different from a zero-length match.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Pattern.split"><code class="sig-name">Pattern.split(string, maxsplit=0)</code></dt>
+  <dt id="py:method:re.Pattern.split" data-pagefind-title="re.Pattern.split" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.split(string, maxsplit=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="re.html#py:function:re.split"><code class="xref py function docutils literal">split()</code></a> function, using the compiled pattern.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Pattern.findall"><code class="sig-name">Pattern.findall(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.findall" data-pagefind-title="re.Pattern.findall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.findall(string[, pos[, endpos]])</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="re.html#py:function:re.findall"><code class="xref py function docutils literal">findall()</code></a> function, using the compiled pattern, but
 also accepts optional <em>pos</em> and <em>endpos</em> parameters that limit the search
 region like for <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Pattern.finditer"><code class="sig-name">Pattern.finditer(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.finditer" data-pagefind-title="re.Pattern.finditer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.finditer(string[, pos[, endpos]])</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="re.html#py:function:re.finditer"><code class="xref py function docutils literal">finditer()</code></a> function, using the compiled pattern, but
 also accepts optional <em>pos</em> and <em>endpos</em> parameters that limit the search
 region like for <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Pattern.sub"><code class="sig-name">Pattern.sub(repl, string, count=0)</code></dt>
+  <dt id="py:method:re.Pattern.sub" data-pagefind-title="re.Pattern.sub" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.sub(repl, string, count=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="re.html#py:function:re.sub"><code class="xref py function docutils literal">sub()</code></a> function, using the compiled pattern.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Pattern.subn"><code class="sig-name">Pattern.subn(repl, string, count=0)</code></dt>
+  <dt id="py:method:re.Pattern.subn" data-pagefind-title="re.Pattern.subn" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.subn(repl, string, count=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="re.html#py:function:re.subn"><code class="xref py function docutils literal">subn()</code></a> function, using the compiled pattern.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Pattern.flags"><code class="sig-name">Pattern.flags</code></dt>
+  <dt id="py:attribute:re.Pattern.flags" data-pagefind-title="re.Pattern.flags" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.flags</code></dt>
   <dd><p>The regex matching flags.  This is a combination of the flags given to
 <a class="reference internal" href="re.html#py:function:re.compile"><code class="xref py function docutils literal">compile()</code></a>, any <code>(?...)</code> inline flags in the pattern, and implicit
 flags such as <a class="reference internal" href="re.html#py:data:re.UNICODE"><code class="xref py data docutils literal">UNICODE</code></a> if the pattern is a Unicode string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Pattern.groups"><code class="sig-name">Pattern.groups</code></dt>
+  <dt id="py:attribute:re.Pattern.groups" data-pagefind-title="re.Pattern.groups" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.groups</code></dt>
   <dd><p>The number of capturing groups in the pattern.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Pattern.groupindex"><code class="sig-name">Pattern.groupindex</code></dt>
+  <dt id="py:attribute:re.Pattern.groupindex" data-pagefind-title="re.Pattern.groupindex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.groupindex</code></dt>
   <dd><p>A dictionary mapping any symbolic group names defined by <code>(?P&lt;id&gt;)</code> to group
 numbers.  The dictionary is empty if no symbolic groups were used in the
 pattern.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Pattern.pattern"><code class="sig-name">Pattern.pattern</code></dt>
+  <dt id="py:attribute:re.Pattern.pattern" data-pagefind-title="re.Pattern.pattern" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Pattern.pattern</code></dt>
   <dd><p>The pattern string from which the pattern object was compiled.</p>
 </dd>
 </dl>
@@ -1802,7 +1804,7 @@ when there is no match, you can test whether there was a match with a simple
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">match</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">process</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">match</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:re.Match"><em class="property">class</em> <code class="sig-name">Match</code></dt>
+  <dt id="py:class:re.Match" data-pagefind-title="re.Match" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Match</code></dt>
   <dd><p>Match object returned by successful <code>match</code>es and <code>search</code>es.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -1812,7 +1814,7 @@ See <a href="stdtypes.html#types-genericalias">Generic Alias Type</a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Match.expand"><code class="sig-name">Match.expand(template)</code></dt>
+  <dt id="py:method:re.Match.expand" data-pagefind-title="re.Match.expand" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.expand(template)</code></dt>
   <dd><p>Return the string obtained by doing backslash substitution on the template
 string <em>template</em>, as done by the <a class="reference internal" href="re.html#py:method:re.Pattern.sub"><code class="xref py method docutils literal">sub()</code></a> method.
 Escapes such as <code>\n</code> are converted to the appropriate characters,
@@ -1827,7 +1829,7 @@ replaced by the entire match.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Match.group"><code class="sig-name">Match.group([group1, ...])</code></dt>
+  <dt id="py:method:re.Match.group" data-pagefind-title="re.Match.group" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.group([group1, ...])</code></dt>
   <dd><p>Returns one or more subgroups of the match.  If there is a single argument, the
 result is a single string; if there are multiple arguments, the result is a
 tuple with one item per argument. Without arguments, <em>group1</em> defaults to zero
@@ -1874,7 +1876,7 @@ exception is raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Match.__getitem__"><code class="sig-name">Match.__getitem__(g)</code></dt>
+  <dt id="py:method:re.Match.__getitem__" data-pagefind-title="re.Match.__getitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.__getitem__(g)</code></dt>
   <dd><p>This is identical to <code>m.group(g)</code>.  This allows easier access to
 an individual group from a match:</p>
 <div class="highlight hl-code"><pre>
@@ -1898,7 +1900,7 @@ an individual group from a match:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Match.groups"><code class="sig-name">Match.groups(default=None)</code></dt>
+  <dt id="py:method:re.Match.groups" data-pagefind-title="re.Match.groups" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.groups(default=None)</code></dt>
   <dd><p>Return a tuple containing all the subgroups of the match, from 1 up to however
 many groups are in the pattern.  The <em>default</em> argument is used for groups that
 did not participate in the match; it defaults to <code>None</code>.</p>
@@ -1919,7 +1921,7 @@ the <em>default</em> argument is given:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Match.groupdict"><code class="sig-name">Match.groupdict(default=None)</code></dt>
+  <dt id="py:method:re.Match.groupdict" data-pagefind-title="re.Match.groupdict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.groupdict(default=None)</code></dt>
   <dd><p>Return a dictionary containing all the <em>named</em> subgroups of the match, keyed by
 the subgroup name.  The <em>default</em> argument is used for groups that did not
 participate in the match; it defaults to <code>None</code>.  For example:</p>
@@ -1930,8 +1932,8 @@ participate in the match; it defaults to <code>None</code>.  For example:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Match.start"><code class="sig-name">Match.start([group])</code></dt>
-  <dt id="py:method:re.Match.end"><code class="sig-name">Match.end([group])</code></dt>
+  <dt id="py:method:re.Match.start" data-pagefind-title="re.Match.start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.start([group])</code></dt>
+  <dt id="py:method:re.Match.end" data-pagefind-title="re.Match.end" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.end([group])</code></dt>
   <dd><p>Return the indices of the start and end of the substring matched by <em>group</em>;
 <em>group</em> defaults to zero (meaning the whole matched substring). Return <code>-1</code> if
 <em>group</em> exists but did not contribute to the match.  For a match object <em>m</em>, and
@@ -1952,28 +1954,28 @@ null string.  For example, after <code>m = re.search('b(c?)', 'cba')</code>,
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.Match.span"><code class="sig-name">Match.span([group])</code></dt>
+  <dt id="py:method:re.Match.span" data-pagefind-title="re.Match.span" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.span([group])</code></dt>
   <dd><p>For a match <em>m</em>, return the 2-tuple <code>(m.start(group), m.end(group))</code>. Note
 that if <em>group</em> did not contribute to the match, this is <code>(-1, -1)</code>.
 <em>group</em> defaults to zero, the entire match.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Match.pos"><code class="sig-name">Match.pos</code></dt>
+  <dt id="py:attribute:re.Match.pos" data-pagefind-title="re.Match.pos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.pos</code></dt>
   <dd><p>The value of <em>pos</em> which was passed to the <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search()</code></a> or
 <a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match()</code></a> method of a <a href="re.html#re-objects">regex object</a>.  This is
 the index into the string at which the RE engine started looking for a match.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Match.endpos"><code class="sig-name">Match.endpos</code></dt>
+  <dt id="py:attribute:re.Match.endpos" data-pagefind-title="re.Match.endpos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.endpos</code></dt>
   <dd><p>The value of <em>endpos</em> which was passed to the <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search()</code></a> or
 <a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match()</code></a> method of a <a href="re.html#re-objects">regex object</a>.  This is
 the index into the string beyond which the RE engine will not go.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Match.lastindex"><code class="sig-name">Match.lastindex</code></dt>
+  <dt id="py:attribute:re.Match.lastindex" data-pagefind-title="re.Match.lastindex" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.lastindex</code></dt>
   <dd><p>The integer index of the last matched capturing group, or <code>None</code> if no group
 was matched at all. For example, the expressions <code>(a)b</code>, <code>((a)(b))</code>, and
 <code>((ab))</code> will have <code>lastindex == 1</code> if applied to the string <code>'ab'</code>, while
@@ -1982,19 +1984,19 @@ string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Match.lastgroup"><code class="sig-name">Match.lastgroup</code></dt>
+  <dt id="py:attribute:re.Match.lastgroup" data-pagefind-title="re.Match.lastgroup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.lastgroup</code></dt>
   <dd><p>The name of the last matched capturing group, or <code>None</code> if the group didn’t
 have a name, or if no group was matched at all.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Match.re"><code class="sig-name">Match.re</code></dt>
+  <dt id="py:attribute:re.Match.re" data-pagefind-title="re.Match.re" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.re</code></dt>
   <dd><p>The <a href="re.html#re-objects">regular expression object</a> whose <a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match()</code></a> or
 <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search()</code></a> method produced this match instance.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.Match.string"><code class="sig-name">Match.string</code></dt>
+  <dt id="py:attribute:re.Match.string" data-pagefind-title="re.Match.string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Match.string</code></dt>
   <dd><p>The string passed to <a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match()</code></a> or <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search()</code></a>.</p>
 </dd>
 </dl>

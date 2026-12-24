@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>pdb — The Python Debugger — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -376,7 +378,7 @@
       <a id="debugger"></a>
 <h1 id="pdb-the-python-debugger"><a class="reference internal" href="pdb.html#py:module:pdb" title="pdb: The Python debugger for interactive interpreters."><code class="xref py module docutils literal">pdb</code></a> — The Python Debugger</h1>
 <dl class="py module">
-  <dt id="py:module:pdb"><code class="sig-name">pdb</code></dt>
+  <dt id="py:module:pdb" data-pagefind-title="pdb" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pdb</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/pdb.py`</p>
@@ -449,7 +451,7 @@ after normal exit of the program), pdb will restart the program.  Automatic
 restarting preserves pdb’s state (such as breakpoints) and in most cases is more
 useful than quitting the debugger upon program’s exit.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:pdb.-c"><a id="std:cmdoption:pdb.--command"></a><code class="sig-name">-c, --command &lt;command&gt;</code></dt>
+  <dt id="std:cmdoption:pdb.-c" data-pagefind-title="pdb.-c" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:pdb.--command"></a><code class="sig-name">-c, --command &lt;command&gt;</code></dt>
   <dd><p>To execute commands as if given in a :file:`.pdbrc` file; see
 <a href="pdb.html#debugger-commands">Debugger commands</a>.</p>
 <div class="versionchanged">
@@ -459,7 +461,7 @@ useful than quitting the debugger upon program’s exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:pdb.-m"><code class="sig-name">-m &lt;module&gt;</code></dt>
+  <dt id="std:cmdoption:pdb.-m" data-pagefind-title="pdb.-m" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-m &lt;module&gt;</code></dt>
   <dd><p>To execute modules similar to the way <code>python -m</code> does. As with a script,
 the debugger will pause execution just before the first line of the module.</p>
 <div class="versionchanged">
@@ -469,7 +471,7 @@ the debugger will pause execution just before the first line of the module.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:pdb.-p"><a id="std:cmdoption:pdb.--pid"></a><code class="sig-name">-p, --pid &lt;pid&gt;</code></dt>
+  <dt id="std:cmdoption:pdb.-p" data-pagefind-title="pdb.-p" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:pdb.--pid"></a><code class="sig-name">-p, --pid &lt;pid&gt;</code></dt>
   <dd><p>Attach to the process with the specified PID.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -521,7 +523,7 @@ will immediately affect the active scope, even when running inside an
 <p>The module defines the following functions; each enters the debugger in a
 slightly different way:</p>
 <dl class="py function">
-  <dt id="py:function:pdb.run"><code class="sig-name">run(statement, globals=None, locals=None)</code></dt>
+  <dt id="py:function:pdb.run" data-pagefind-title="pdb.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run(statement, globals=None, locals=None)</code></dt>
   <dd><p>Execute the <em>statement</em> (given as a string or a code object) under debugger
 control.  The debugger prompt appears before any code is executed; you can
 set breakpoints and type continue, or you can step through the
@@ -533,14 +535,14 @@ module <a class="reference internal" href="__main__.html#py:module:__main__" tit
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pdb.runeval"><code class="sig-name">runeval(expression, globals=None, locals=None)</code></dt>
+  <dt id="py:function:pdb.runeval" data-pagefind-title="pdb.runeval" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">runeval(expression, globals=None, locals=None)</code></dt>
   <dd><p>Evaluate the <em>expression</em> (given as a string or a code object) under debugger
 control.  When <a class="reference internal" href="pdb.html#py:function:pdb.runeval"><code class="xref py function docutils literal">runeval()</code></a> returns, it returns the value of the
 <em>expression</em>.  Otherwise this function is similar to <a class="reference internal" href="pdb.html#py:function:pdb.run"><code class="xref py function docutils literal">run()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pdb.runcall"><code class="sig-name">runcall(function, *args, **kwds)</code></dt>
+  <dt id="py:function:pdb.runcall" data-pagefind-title="pdb.runcall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">runcall(function, *args, **kwds)</code></dt>
   <dd><p>Call the <em>function</em> (a function or method object, not a string) with the
 given arguments.  When <a class="reference internal" href="pdb.html#py:function:pdb.runcall"><code class="xref py function docutils literal">runcall()</code></a> returns, it returns whatever the
 function call returned.  The debugger prompt appears as soon as the function
@@ -548,7 +550,7 @@ is entered.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pdb.set_trace"><code class="sig-name">set_trace(*, header=None, commands=None)</code></dt>
+  <dt id="py:function:pdb.set_trace" data-pagefind-title="pdb.set_trace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_trace(*, header=None, commands=None)</code></dt>
   <dd><p>Enter the debugger at the calling stack frame.  This is useful to hard-code
 a breakpoint at a given point in a program, even if the code is not
 otherwise being debugged (e.g. when an assertion fails).  If given,
@@ -587,7 +589,7 @@ on the next line of code to be executed.</p>
    .. versionadded:: 3.14</pre>
 </div>
 <dl class="py function">
-  <dt id="py:function:pdb.post_mortem"><code class="sig-name">post_mortem(t=None)</code></dt>
+  <dt id="py:function:pdb.post_mortem" data-pagefind-title="pdb.post_mortem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">post_mortem(t=None)</code></dt>
   <dd><p>Enter post-mortem debugging of the given exception or
 <a href="../reference/datamodel.html#traceback-objects">traceback object</a>. If no value is given, it uses
 the exception that is currently being handled, or raises <code>ValueError</code> if
@@ -599,13 +601,13 @@ there isn’t one.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pdb.pm"><code class="sig-name">pm()</code></dt>
+  <dt id="py:function:pdb.pm" data-pagefind-title="pdb.pm" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pm()</code></dt>
   <dd><p>Enter post-mortem debugging of the exception found in
 <a class="reference internal" href="sys.html#py:data:sys.last_exc"><code class="xref py data docutils literal">sys.last_exc</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pdb.set_default_backend"><code class="sig-name">set_default_backend(backend)</code></dt>
+  <dt id="py:function:pdb.set_default_backend" data-pagefind-title="pdb.set_default_backend" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_default_backend(backend)</code></dt>
   <dd><p>There are two supported backends for pdb: <code>'settrace'</code> and <code>'monitoring'</code>.
 See <a class="reference internal" href="bdb.html#py:class:bdb.Bdb"><code class="xref py class docutils literal">bdb.Bdb</code></a> for details. The user can set the default backend to
 use if none is specified when instantiating <a class="reference internal" href="pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a>. If no backend is
@@ -621,7 +623,7 @@ function. They always use <code>'monitoring'</code> backend.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pdb.get_default_backend"><code class="sig-name">get_default_backend()</code></dt>
+  <dt id="py:function:pdb.get_default_backend" data-pagefind-title="pdb.get_default_backend" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_default_backend()</code></dt>
   <dd><p>Returns the default backend for pdb.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -632,7 +634,7 @@ function. They always use <code>'monitoring'</code> backend.</p>
 <a class="reference internal" href="pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a> class and calling the method of the same name.  If you want to
 access further features, you have to do this yourself:</p>
 <dl class="py class">
-  <dt id="py:class:pdb.Pdb"><em class="property">class</em> <code class="sig-name">Pdb(completekey='tab', stdin=None, stdout=None, skip=None, nosigint=False, readrc=True, mode=None, backend=None, colorize=False)</code></dt>
+  <dt id="py:class:pdb.Pdb" data-pagefind-title="pdb.Pdb" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Pdb(completekey='tab', stdin=None, stdout=None, skip=None, nosigint=False, readrc=True, mode=None, backend=None, colorize=False)</code></dt>
   <dd><p><a class="reference internal" href="pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a> is the debugger class.</p>
 <p>The <em>completekey</em>, <em>stdin</em> and <em>stdout</em> arguments are passed to the
 underlying <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">cmd.Cmd</code></a> class; see the description there.</p>
@@ -694,10 +696,10 @@ Previously, a SIGINT handler was never set by Pdb.</p>
 always stop the program at calling frame, ignoring the <em>skip</em> pattern (if any).</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:pdb.Pdb.run"><code class="sig-name">run(statement, globals=None, locals=None)</code></dt>
-  <dt id="py:method:pdb.Pdb.runeval"><code class="sig-name">runeval(expression, globals=None, locals=None)</code></dt>
-  <dt id="py:method:pdb.Pdb.runcall"><code class="sig-name">runcall(function, *args, **kwds)</code></dt>
-  <dt id="py:method:pdb.Pdb.set_trace"><code class="sig-name">set_trace()</code></dt>
+  <dt id="py:method:pdb.Pdb.run" data-pagefind-title="pdb.Pdb.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run(statement, globals=None, locals=None)</code></dt>
+  <dt id="py:method:pdb.Pdb.runeval" data-pagefind-title="pdb.Pdb.runeval" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">runeval(expression, globals=None, locals=None)</code></dt>
+  <dt id="py:method:pdb.Pdb.runcall" data-pagefind-title="pdb.Pdb.runcall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">runcall(function, *args, **kwds)</code></dt>
+  <dt id="py:method:pdb.Pdb.set_trace" data-pagefind-title="pdb.Pdb.set_trace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_trace()</code></dt>
   <dd><p>See the documentation for the functions explained above.</p>
 </dd>
 </dl>

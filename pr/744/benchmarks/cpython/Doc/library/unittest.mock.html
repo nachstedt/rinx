@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>unittest.mock — mock object library — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -395,7 +397,7 @@
       
       <h1 id="unittest-mock-mock-object-library"><code class="xref py module docutils literal">unittest.mock</code> — mock object library</h1>
 <dl class="py module">
-  <dt id="py:module:unittest.mock"><code class="sig-name">unittest.mock</code></dt>
+  <dt id="py:module:unittest.mock" data-pagefind-title="unittest.mock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unittest.mock</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -579,7 +581,7 @@ in a particular module with a <a class="reference internal" href="unittest.mock.
 a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> for you. You can specify an alternative class of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> using
 the <em>new_callable</em> argument to <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.Mock"><em class="property">class</em> <code class="sig-name">Mock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)</code></dt>
+  <dt id="py:class:unittest.mock.Mock" data-pagefind-title="unittest.mock.Mock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Mock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)</code></dt>
   <dd><p>Create a new <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> object. <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> takes several optional arguments
 that specify the behaviour of the Mock object:</p>
 <ul>
@@ -637,7 +639,7 @@ mocks.</p>
 used to set attributes on the mock after it is created. See the
 <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.configure_mock"><code class="xref py method docutils literal">configure_mock()</code></a> method for details.</p>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.assert_called"><code class="sig-name">assert_called()</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_called" data-pagefind-title="unittest.mock.Mock.assert_called" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_called()</code></dt>
   <dd><p>Assert that the mock was called at least once.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -652,7 +654,7 @@ used to set attributes on the mock after it is created. See the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.assert_called_once"><code class="sig-name">assert_called_once()</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_called_once" data-pagefind-title="unittest.mock.Mock.assert_called_once" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_called_once()</code></dt>
   <dd><p>Assert that the mock was called exactly once.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -674,7 +676,7 @@ Calls: [call(), call()].</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.assert_called_with"><code class="sig-name">assert_called_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_called_with" data-pagefind-title="unittest.mock.Mock.assert_called_with" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_called_with(*args, **kwargs)</code></dt>
   <dd><p>This method is a convenient way of asserting that the last call has been
 made in a particular way:</p>
 <blockquote>
@@ -687,7 +689,7 @@ made in a particular way:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.assert_called_once_with"><code class="sig-name">assert_called_once_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_called_once_with" data-pagefind-title="unittest.mock.Mock.assert_called_once_with" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_called_once_with(*args, **kwargs)</code></dt>
   <dd><p>Assert that the mock was called exactly once and that call was with the
 specified arguments.</p>
 <blockquote>
@@ -705,7 +707,7 @@ Calls: [call('foo', bar='baz'), call('other', bar='values')].</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.assert_any_call"><code class="sig-name">assert_any_call(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_any_call" data-pagefind-title="unittest.mock.Mock.assert_any_call" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_any_call(*args, **kwargs)</code></dt>
   <dd><p>assert the mock has been called with the specified arguments.</p>
 <p>The assert passes if the mock has <em>ever</em> been called, unlike
 <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with()</code></a> and <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with()</code></a> that
@@ -721,7 +723,7 @@ only pass if the call is the most recent one, and in the case of
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.assert_has_calls"><code class="sig-name">assert_has_calls(calls, any_order=False)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_has_calls" data-pagefind-title="unittest.mock.Mock.assert_has_calls" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_has_calls(calls, any_order=False)</code></dt>
   <dd><p>assert the mock has been called with the specified calls.
 The <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> list is checked for the calls.</p>
 <p>If <em>any_order</em> is false then the calls must be
@@ -744,7 +746,7 @@ they must all appear in <a class="reference internal" href="unittest.mock.html#p
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.assert_not_called"><code class="sig-name">assert_not_called()</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_not_called" data-pagefind-title="unittest.mock.Mock.assert_not_called" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_not_called()</code></dt>
   <dd><p>Assert the mock was never called.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -763,7 +765,7 @@ Calls: [call()].</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.reset_mock"><code class="sig-name">reset_mock(*, return_value=False, side_effect=False)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.reset_mock" data-pagefind-title="unittest.mock.Mock.reset_mock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset_mock(*, return_value=False, side_effect=False)</code></dt>
   <dd><p>The reset_mock method resets all the call attributes on a mock object:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock(return_value=None)
@@ -804,7 +806,7 @@ set using normal assignment by default.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.mock_add_spec"><code class="sig-name">mock_add_spec(spec, spec_set=False)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.mock_add_spec" data-pagefind-title="unittest.mock.Mock.mock_add_spec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mock_add_spec(spec, spec_set=False)</code></dt>
   <dd><p>Add a spec to a mock. <em>spec</em> can either be an object or a
 list of strings. Only attributes on the <em>spec</em> can be fetched as
 attributes from the mock.</p>
@@ -812,14 +814,14 @@ attributes from the mock.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.attach_mock"><code class="sig-name">attach_mock(mock, attribute)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.attach_mock" data-pagefind-title="unittest.mock.Mock.attach_mock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">attach_mock(mock, attribute)</code></dt>
   <dd><p>Attach a mock as an attribute of this one, replacing its name and
 parent. Calls to the attached mock will be recorded in the
 <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> attributes of this one.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.configure_mock"><code class="sig-name">configure_mock(**kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.configure_mock" data-pagefind-title="unittest.mock.Mock.configure_mock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">configure_mock(**kwargs)</code></dt>
   <dd><p>Set attributes on the mock through keyword arguments.</p>
 <p>Attributes plus return values and side effects can be set on child
 mocks using standard dot notation and unpacking a dictionary in the
@@ -855,7 +857,7 @@ after the mock has been created.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock.__dir__"><code class="sig-name">__dir__()</code></dt>
+  <dt id="py:method:unittest.mock.Mock.__dir__" data-pagefind-title="unittest.mock.Mock.__dir__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__dir__()</code></dt>
   <dd><p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> objects limit the results of <code>dir(some_mock)</code> to useful results.
 For mocks with a <em>spec</em> this includes all the permitted attributes
 for the mock.</p>
@@ -864,7 +866,7 @@ switch it off.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.Mock._get_child_mock"><code class="sig-name">_get_child_mock(**kw)</code></dt>
+  <dt id="py:method:unittest.mock.Mock._get_child_mock" data-pagefind-title="unittest.mock.Mock._get_child_mock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_get_child_mock(**kw)</code></dt>
   <dd><p>Create the child mocks for attributes and return value.
 By default child mocks will be the same type as the parent.
 Subclasses of Mock may want to override this to customize the way
@@ -874,7 +876,7 @@ any custom subclass).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.called"><code class="sig-name">called</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.called" data-pagefind-title="unittest.mock.Mock.called" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">called</code></dt>
   <dd><p>A boolean representing whether or not the mock object has been called:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -888,7 +890,7 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.call_count"><code class="sig-name">call_count</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.call_count" data-pagefind-title="unittest.mock.Mock.call_count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call_count</code></dt>
   <dd><p>An integer telling you how many times the mock object has been called:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -903,7 +905,7 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.return_value"><code class="sig-name">return_value</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.return_value" data-pagefind-title="unittest.mock.Mock.return_value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">return_value</code></dt>
   <dd><p>Set this to configure the value returned by calling the mock:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -934,7 +936,7 @@ the normal way:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.side_effect"><code class="sig-name">side_effect</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.side_effect" data-pagefind-title="unittest.mock.Mock.side_effect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">side_effect</code></dt>
   <dd><p>This can either be a function to be called when the mock is called,
 an iterable or an exception (class or instance) to be raised.</p>
 <p>If you pass in a function it will be called with same arguments as the
@@ -1002,7 +1004,7 @@ KeyError
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.call_args"><code class="sig-name">call_args</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.call_args" data-pagefind-title="unittest.mock.Mock.call_args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call_args</code></dt>
   <dd><p>This is either <code>None</code> (if the mock hasn’t been called), or the
 arguments that the mock was last called with. This will be in the
 form of a tuple: the first member, which can also be accessed through
@@ -1049,7 +1051,7 @@ arguments and make more complex assertions. See
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.call_args_list"><code class="sig-name">call_args_list</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.call_args_list" data-pagefind-title="unittest.mock.Mock.call_args_list" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call_args_list</code></dt>
   <dd><p>This is a list of all the calls made to the mock object in sequence
 (so the length of the list is the number of times it has been
 called). Before any calls have been made it is an empty list. The
@@ -1073,7 +1075,7 @@ unpacked as tuples to get at the individual arguments. See
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.method_calls"><code class="sig-name">method_calls</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.method_calls" data-pagefind-title="unittest.mock.Mock.method_calls" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">method_calls</code></dt>
   <dd><p>As well as tracking calls to themselves, mocks also track calls to
 methods and attributes, and <em>their</em> methods and attributes:</p>
 <blockquote>
@@ -1092,7 +1094,7 @@ unpacked as tuples to get at the individual arguments. See
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.mock_calls"><code class="sig-name">mock_calls</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.mock_calls" data-pagefind-title="unittest.mock.Mock.mock_calls" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mock_calls</code></dt>
   <dd><p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> records <em>all</em> calls to the mock object, its methods,
 magic methods <em>and</em> return value mocks.</p>
 <blockquote>
@@ -1134,7 +1136,7 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.Mock.__class__"><code class="sig-name">__class__</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.__class__" data-pagefind-title="unittest.mock.Mock.__class__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__class__</code></dt>
   <dd><p>Normally the <code class="xref py attribute docutils literal">__class__</code> attribute of an object will return its type.
 For a mock object with a <code class="xref py attribute docutils literal">spec</code>, <code class="xref py attribute docutils literal">__class__</code> returns the spec class
 instead. This allows mock objects to pass <a class="reference internal" href="functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance()</code></a> tests for the
@@ -1159,7 +1161,7 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.NonCallableMock"><em class="property">class</em> <code class="sig-name">NonCallableMock(spec=None, wraps=None, name=None, spec_set=None, **kwargs)</code></dt>
+  <dt id="py:class:unittest.mock.NonCallableMock" data-pagefind-title="unittest.mock.NonCallableMock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">NonCallableMock(spec=None, wraps=None, name=None, spec_set=None, **kwargs)</code></dt>
   <dd><p>A non-callable version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>. The constructor parameters have the same
 meaning of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>, with the exception of <em>return_value</em> and <em>side_effect</em>
 which have no meaning on a non-callable mock.</p>
@@ -1227,7 +1229,7 @@ apply to method calls on the mock object.</p>
 <p>Added signature introspection on specced and autospecced mock objects.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.PropertyMock"><em class="property">class</em> <code class="sig-name">PropertyMock(*args, **kwargs)</code></dt>
+  <dt id="py:class:unittest.mock.PropertyMock" data-pagefind-title="unittest.mock.PropertyMock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">PropertyMock(*args, **kwargs)</code></dt>
   <dd><p>A mock intended to be used as a <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a>, or other
 <a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a>, on a class. <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.PropertyMock"><code class="xref py class docutils literal">PropertyMock</code></a> provides
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__()</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__()</code></a> methods
@@ -1278,7 +1280,7 @@ it will be interpreted as a missing descriptor and
 <p>See <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__()</code></a> for details.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.AsyncMock"><em class="property">class</em> <code class="sig-name">AsyncMock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)</code></dt>
+  <dt id="py:class:unittest.mock.AsyncMock" data-pagefind-title="unittest.mock.AsyncMock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">AsyncMock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)</code></dt>
   <dd><p>An asynchronous version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>. The <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a> object will
 behave so the object is recognized as an async function, and the result of a
 call is an awaitable.</p>
@@ -1347,7 +1349,7 @@ the parent mock is <a class="reference internal" href="unittest.mock.html#py:cla
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited"><code class="sig-name">assert_awaited()</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited" data-pagefind-title="unittest.mock.AsyncMock.assert_awaited" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_awaited()</code></dt>
   <dd><p>Assert that the mock was awaited at least once. Note that this is separate
 from the object having been called, the <code>await</code> keyword must be used:</p>
 <blockquote>
@@ -1369,7 +1371,7 @@ AssertionError: Expected mock to have been awaited.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_once"><code class="sig-name">assert_awaited_once()</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_once" data-pagefind-title="unittest.mock.AsyncMock.assert_awaited_once" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_awaited_once()</code></dt>
   <dd><p>Assert that the mock was awaited exactly once.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1388,7 +1390,7 @@ AssertionError: Expected mock to have been awaited once. Awaited 2 times.</pre><
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_with"><code class="sig-name">assert_awaited_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_with" data-pagefind-title="unittest.mock.AsyncMock.assert_awaited_with" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_awaited_with(*args, **kwargs)</code></dt>
   <dd><p>Assert that the last await was with the specified arguments.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1408,7 +1410,7 @@ Actual: mock('foo', bar='bar')</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_once_with"><code class="sig-name">assert_awaited_once_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_once_with" data-pagefind-title="unittest.mock.AsyncMock.assert_awaited_once_with" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_awaited_once_with(*args, **kwargs)</code></dt>
   <dd><p>Assert that the mock was awaited exactly once and with the specified
 arguments.</p>
 <blockquote>
@@ -1428,7 +1430,7 @@ AssertionError: Expected mock to have been awaited once. Awaited 2 times.</pre><
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.AsyncMock.assert_any_await"><code class="sig-name">assert_any_await(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_any_await" data-pagefind-title="unittest.mock.AsyncMock.assert_any_await" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_any_await(*args, **kwargs)</code></dt>
   <dd><p>Assert the mock has ever been awaited with the specified arguments.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1447,7 +1449,7 @@ AssertionError: mock('other') await not found</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.AsyncMock.assert_has_awaits"><code class="sig-name">assert_has_awaits(calls, any_order=False)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_has_awaits" data-pagefind-title="unittest.mock.AsyncMock.assert_has_awaits" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_has_awaits(calls, any_order=False)</code></dt>
   <dd><p>Assert the mock has been awaited with the specified calls.
 The <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_args_list"><code class="xref py attribute docutils literal">await_args_list</code></a> list is checked for the awaits.</p>
 <p>If <em>any_order</em> is false then the awaits must be
@@ -1475,7 +1477,7 @@ Actual: []
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.AsyncMock.assert_not_awaited"><code class="sig-name">assert_not_awaited()</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_not_awaited" data-pagefind-title="unittest.mock.AsyncMock.assert_not_awaited" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">assert_not_awaited()</code></dt>
   <dd><p>Assert that the mock was never awaited.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1485,13 +1487,13 @@ Actual: []
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.AsyncMock.reset_mock"><code class="sig-name">reset_mock(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.reset_mock" data-pagefind-title="unittest.mock.AsyncMock.reset_mock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset_mock(*args, **kwargs)</code></dt>
   <dd><p>See <a href="#" class="broken-link"><code class="xref py function docutils literal">Mock.reset_mock()</code></a>. Also sets <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_count"><code class="xref py attribute docutils literal">await_count</code></a> to 0,
 <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_args"><code class="xref py attribute docutils literal">await_args</code></a> to None, and clears the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_args_list"><code class="xref py attribute docutils literal">await_args_list</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.AsyncMock.await_count"><code class="sig-name">await_count</code></dt>
+  <dt id="py:attribute:unittest.mock.AsyncMock.await_count" data-pagefind-title="unittest.mock.AsyncMock.await_count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">await_count</code></dt>
   <dd><p>An integer keeping track of how many times the mock object has been awaited.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1509,7 +1511,7 @@ Actual: []
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.AsyncMock.await_args"><code class="sig-name">await_args</code></dt>
+  <dt id="py:attribute:unittest.mock.AsyncMock.await_args" data-pagefind-title="unittest.mock.AsyncMock.await_args" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">await_args</code></dt>
   <dd><p>This is either <code>None</code> (if the mock hasn’t been awaited), or the arguments that
 the mock was last awaited with. Functions the same as <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">Mock.call_args</code></a>.</p>
 <blockquote>
@@ -1529,7 +1531,7 @@ call('bar')</pre></div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.AsyncMock.await_args_list"><code class="sig-name">await_args_list</code></dt>
+  <dt id="py:attribute:unittest.mock.AsyncMock.await_args_list" data-pagefind-title="unittest.mock.AsyncMock.await_args_list" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">await_args_list</code></dt>
   <dd><p>This is a list of all the awaits made to the mock object in sequence (so the
 length of the list is the number of times it has been awaited). Before any
 awaits have been made it is an empty list.</p>
@@ -1553,7 +1555,7 @@ awaits have been made it is an empty list.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.ThreadingMock"><em class="property">class</em> <code class="sig-name">ThreadingMock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, *, timeout=UNSET, **kwargs)</code></dt>
+  <dt id="py:class:unittest.mock.ThreadingMock" data-pagefind-title="unittest.mock.ThreadingMock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ThreadingMock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, *, timeout=UNSET, **kwargs)</code></dt>
   <dd><p>A version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> for multithreading tests. The
 <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.ThreadingMock"><code class="xref py class docutils literal">ThreadingMock</code></a> object provides extra methods to wait for a call to
 be invoked, rather than assert on it immediately.</p>
@@ -1561,7 +1563,7 @@ be invoked, rather than assert on it immediately.</p>
 <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.ThreadingMock.DEFAULT_TIMEOUT"><code class="xref py attribute docutils literal">ThreadingMock.DEFAULT_TIMEOUT</code></a> attribute, which defaults to blocking (<code>None</code>).</p>
 <p>You can configure the global default timeout by setting <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.ThreadingMock.DEFAULT_TIMEOUT"><code class="xref py attribute docutils literal">ThreadingMock.DEFAULT_TIMEOUT</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.ThreadingMock.wait_until_called"><code class="sig-name">wait_until_called(*, timeout=UNSET)</code></dt>
+  <dt id="py:method:unittest.mock.ThreadingMock.wait_until_called" data-pagefind-title="unittest.mock.ThreadingMock.wait_until_called" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait_until_called(*, timeout=UNSET)</code></dt>
   <dd><p>Waits until the mock is called.</p>
 <p>If a timeout was passed at the creation of the mock or if a timeout
 argument is passed to this function, the function raises an
@@ -1577,7 +1579,7 @@ argument is passed to this function, the function raises an
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.ThreadingMock.wait_until_any_call_with"><code class="sig-name">wait_until_any_call_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.ThreadingMock.wait_until_any_call_with" data-pagefind-title="unittest.mock.ThreadingMock.wait_until_any_call_with" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait_until_any_call_with(*args, **kwargs)</code></dt>
   <dd><p>Waits until the mock is called with the specified arguments.</p>
 <p>If a timeout was passed at the creation of the mock
 the function raises an <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> if the call is not performed in time.</p>
@@ -1592,7 +1594,7 @@ the function raises an <a class="reference internal" href="exceptions.html#py:ex
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.ThreadingMock.DEFAULT_TIMEOUT"><code class="sig-name">DEFAULT_TIMEOUT</code></dt>
+  <dt id="py:attribute:unittest.mock.ThreadingMock.DEFAULT_TIMEOUT" data-pagefind-title="unittest.mock.ThreadingMock.DEFAULT_TIMEOUT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEFAULT_TIMEOUT</code></dt>
   <dd><p>Global default timeout in seconds to create instances of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.ThreadingMock"><code class="xref py class docutils literal">ThreadingMock</code></a>.</p>
 </dd>
 </dl>
@@ -1808,7 +1810,7 @@ statements or as class decorators.</p>
 <p>The key is to do the patching in the right namespace. See the section <a href="#where-to-patch">where to patch</a>.</p>
 </div>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.patch"><code class="sig-name">patch(target, new=DEFAULT, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, **kwargs)</code></dt>
+  <dt id="py:function:unittest.mock.patch" data-pagefind-title="unittest.mock.patch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">patch(target, new=DEFAULT, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, **kwargs)</code></dt>
   <dd><p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a> acts as a function decorator, class decorator or a context
 manager. Inside the body of the function or with statement, the <em>target</em>
 is patched with a <em>new</em> object. When the function/with statement exits
@@ -1987,7 +1989,7 @@ work as expected:</p>
 </div>
 <h3 id="patch-object">patch.object</h3>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.patch.object"><code class="sig-name">patch.object(target, attribute, new=DEFAULT, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, **kwargs)</code></dt>
+  <dt id="py:function:unittest.mock.patch.object" data-pagefind-title="unittest.mock.patch.object" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">patch.object(target, attribute, new=DEFAULT, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, **kwargs)</code></dt>
   <dd><p>patch the named member (<em>attribute</em>) on an object (<em>target</em>) with a mock
 object.</p>
 <p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.object"><code class="xref py function docutils literal">patch.object()</code></a> can be used as a decorator, class decorator or a context
@@ -2018,7 +2020,7 @@ function:</p>
 meaning as they do for <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch()</code></a>.</p>
 <h3 id="patch-dict">patch.dict</h3>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.patch.dict"><code class="sig-name">patch.dict(in_dict, values=(), clear=False, **kwargs)</code></dt>
+  <dt id="py:function:unittest.mock.patch.dict" data-pagefind-title="unittest.mock.patch.dict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">patch.dict(in_dict, values=(), clear=False, **kwargs)</code></dt>
   <dd><p>Patch a dictionary, or dictionary like object, and restore the dictionary
 to its original state after the test, where the restored dictionary is a
 copy of the dictionary as it was before the test.</p>
@@ -2131,7 +2133,7 @@ magic methods <a class="reference internal" href="../reference/datamodel.html#py
 </blockquote>
 <h3 id="patch-multiple">patch.multiple</h3>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.patch.multiple"><code class="sig-name">patch.multiple(target, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, **kwargs)</code></dt>
+  <dt id="py:function:unittest.mock.patch.multiple" data-pagefind-title="unittest.mock.patch.multiple" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">patch.multiple(target, spec=None, create=False, spec_set=None, autospec=None, new_callable=None, **kwargs)</code></dt>
   <dd><p>Perform multiple patches in a single call. It takes the object to be
 patched (either as an object or a string to fetch the object by importing)
 and keyword arguments for the patches:</p>
@@ -2244,7 +2246,7 @@ object.</p>
 <p>It is also possible to stop all patches which have been started by using
 <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.stopall"><code class="xref py function docutils literal">patch.stopall()</code></a>.</p>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.patch.stopall"><code class="sig-name">patch.stopall</code></dt>
+  <dt id="py:function:unittest.mock.patch.stopall" data-pagefind-title="unittest.mock.patch.stopall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">patch.stopall</code></dt>
   <dd><p>Stop all active patches. Only stops patches started with <code>start</code>.</p>
 </dd>
 </dl>
@@ -2454,7 +2456,7 @@ by mock, can’t be set dynamically, or can cause problems:</p>
 <h3 id="magic-mock">Magic Mock</h3>
 <p>There are two <code>MagicMock</code> variants: <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.NonCallableMagicMock"><code class="xref py class docutils literal">NonCallableMagicMock</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.MagicMock"><em class="property">class</em> <code class="sig-name">MagicMock(*args, **kw)</code></dt>
+  <dt id="py:class:unittest.mock.MagicMock" data-pagefind-title="unittest.mock.MagicMock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MagicMock(*args, **kw)</code></dt>
   <dd><p><code>MagicMock</code> is a subclass of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> with default implementations
 of most of the <a class="reference internal" href="../glossary.html#term-magic-method"><span class="xref std std-term">magic methods</span></a>. You can use
 <code>MagicMock</code> without having to configure the magic methods yourself.</p>
@@ -2464,7 +2466,7 @@ that exist in the spec will be created.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.NonCallableMagicMock"><em class="property">class</em> <code class="sig-name">NonCallableMagicMock(*args, **kw)</code></dt>
+  <dt id="py:class:unittest.mock.NonCallableMagicMock" data-pagefind-title="unittest.mock.NonCallableMagicMock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">NonCallableMagicMock(*args, **kw)</code></dt>
   <dd><p>A non-callable version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>.</p>
 <p>The constructor parameters have the same meaning as for
 <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>, with the exception of <em>return_value</em> and
@@ -2594,7 +2596,7 @@ of the obscure and obsolete ones. You can still set these up if you want.</p>
 <h2 id="helpers">Helpers</h2>
 <h3 id="sentinel">sentinel</h3>
 <dl class="py data">
-  <dt id="py:data:unittest.mock.sentinel"><code class="sig-name">sentinel</code></dt>
+  <dt id="py:data:unittest.mock.sentinel" data-pagefind-title="unittest.mock.sentinel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sentinel</code></dt>
   <dd><p>The <code>sentinel</code> object provides a convenient way of providing unique
 objects for your tests.</p>
 <p>Attributes are created on demand when you access them by name. Accessing
@@ -2624,7 +2626,7 @@ sentinel.some_object</pre></div>
 </blockquote>
 <h3 id="default">DEFAULT</h3>
 <dl class="py data">
-  <dt id="py:data:unittest.mock.DEFAULT"><code class="sig-name">DEFAULT</code></dt>
+  <dt id="py:data:unittest.mock.DEFAULT" data-pagefind-title="unittest.mock.DEFAULT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEFAULT</code></dt>
   <dd><p>The <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a> object is a pre-created sentinel (actually
 <code>sentinel.DEFAULT</code>). It can be used by <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>
 functions to indicate that the normal return value should be used.</p>
@@ -2632,7 +2634,7 @@ functions to indicate that the normal return value should be used.</p>
 </dl>
 <h3 id="call">call</h3>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.call"><code class="sig-name">call(*args, **kwargs)</code></dt>
+  <dt id="py:function:unittest.mock.call" data-pagefind-title="unittest.mock.call" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call(*args, **kwargs)</code></dt>
   <dd><p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.call"><code class="xref py function docutils literal">call()</code></a> is a helper object for making simpler assertions, for comparing with
 <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a>, <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>,
 <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a>. <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.call"><code class="xref py function docutils literal">call()</code></a> can also be
@@ -2648,7 +2650,7 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.call.call_list"><code class="sig-name">call.call_list()</code></dt>
+  <dt id="py:method:unittest.mock.call.call_list" data-pagefind-title="unittest.mock.call.call_list" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call.call_list()</code></dt>
   <dd><p>For a call object that represents multiple calls, <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.call.call_list"><code class="xref py method docutils literal">call_list()</code></a>
 returns a list of all the intermediate calls as well as the
 final call.</p>
@@ -2719,7 +2721,7 @@ True</pre></div>
 </blockquote>
 <h3 id="create-autospec">create_autospec</h3>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.create_autospec"><code class="sig-name">create_autospec(spec, spec_set=False, instance=False, **kwargs)</code></dt>
+  <dt id="py:function:unittest.mock.create_autospec" data-pagefind-title="unittest.mock.create_autospec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_autospec(spec, spec_set=False, instance=False, **kwargs)</code></dt>
   <dd><p>Create a mock object using another object as a spec. Attributes on the
 mock will use the corresponding attribute on the <em>spec</em> object as their
 spec.</p>
@@ -2744,7 +2746,7 @@ an async function.</p>
 </div>
 <h3 id="any">ANY</h3>
 <dl class="py data">
-  <dt id="py:data:unittest.mock.ANY"><code class="sig-name">ANY</code></dt>
+  <dt id="py:data:unittest.mock.ANY" data-pagefind-title="unittest.mock.ANY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ANY</code></dt>
   <dd></dd>
 </dl>
 <p>Sometimes you may need to make assertions about <em>some</em> of the arguments in a
@@ -2782,7 +2784,7 @@ can also be used in test assertions:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertEqual</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">split</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hello<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">ANY</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="filter-dir">FILTER_DIR</h3>
 <dl class="py data">
-  <dt id="py:data:unittest.mock.FILTER_DIR"><code class="sig-name">FILTER_DIR</code></dt>
+  <dt id="py:data:unittest.mock.FILTER_DIR" data-pagefind-title="unittest.mock.FILTER_DIR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FILTER_DIR</code></dt>
   <dd></dd>
 </dl>
 <p><a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.FILTER_DIR"><code class="xref py data docutils literal">FILTER_DIR</code></a> is a module level variable that controls the way mock objects
@@ -2835,7 +2837,7 @@ behaviour you can switch it off by setting the module level switch
 <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.FILTER_DIR"><code class="xref py data docutils literal">FILTER_DIR</code></a>.</p>
 <h3 id="mock-open">mock_open</h3>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.mock_open"><code class="sig-name">mock_open(mock=None, read_data=None)</code></dt>
+  <dt id="py:function:unittest.mock.mock_open" data-pagefind-title="unittest.mock.mock_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mock_open(mock=None, read_data=None)</code></dt>
   <dd><p>A helper function to create a mock to replace the use of <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>. It works
 for <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> called directly or used as a context manager.</p>
 <p>The <em>mock</em> argument is the mock object to configure. If <code>None</code> (the
@@ -3090,7 +3092,7 @@ alternative object as the <em>autospec</em> argument:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">NonCallableMagicMock</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Something.a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">spec</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">int<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">id</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">...<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <h3 id="sealing-mocks">Sealing mocks</h3>
 <dl class="py function">
-  <dt id="py:function:unittest.mock.seal"><code class="sig-name">seal(mock)</code></dt>
+  <dt id="py:function:unittest.mock.seal" data-pagefind-title="unittest.mock.seal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seal(mock)</code></dt>
   <dd><p>Seal will disable the automatic creation of mocks when accessing an attribute of
 the mock being sealed or any of its attributes that are already mocks recursively.</p>
 <p>If a mock instance with a name or a spec is assigned to an attribute

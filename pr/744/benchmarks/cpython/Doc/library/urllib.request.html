@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>urllib.request — Extensible library for opening URLs — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -445,7 +447,7 @@
       
       <h1 id="urllib-request-extensible-library-for-opening-urls"><code class="xref py module docutils literal">urllib.request</code> — Extensible library for opening URLs</h1>
 <dl class="py module">
-  <dt id="py:module:urllib.request"><code class="sig-name">urllib.request</code></dt>
+  <dt id="py:module:urllib.request" data-pagefind-title="urllib.request" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urllib.request</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -487,7 +489,7 @@ macOS uses a higher-level system API. Set the environment variable
 </div>
 <p>The <a class="reference internal" href="urllib.request.html#py:module:urllib.request" title="urllib.request: Extensible library for opening URLs."><code class="xref py module docutils literal">urllib.request</code></a> module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:urllib.request.urlopen"><code class="sig-name">urlopen(url, data=None[, timeout], *, context=None)</code></dt>
+  <dt id="py:function:urllib.request.urlopen" data-pagefind-title="urllib.request.urlopen" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlopen(url, data=None[, timeout], *, context=None)</code></dt>
   <dd><p>Open <em>url</em>, which can be either a string containing a valid, properly
 encoded URL, or a <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> object.</p>
 <p><em>data</em> must be an object specifying additional data to be sent to the
@@ -564,7 +566,7 @@ parameter instead.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.request.install_opener"><code class="sig-name">install_opener(opener)</code></dt>
+  <dt id="py:function:urllib.request.install_opener" data-pagefind-title="urllib.request.install_opener" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">install_opener(opener)</code></dt>
   <dd><p>Install an <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> instance as the default global opener.
 Installing an opener is only necessary if you want urlopen to use that
 opener; otherwise, simply call <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">OpenerDirector.open()</code></a> instead of
@@ -574,7 +576,7 @@ work.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.request.build_opener"><code class="sig-name">build_opener([handler, ...])</code></dt>
+  <dt id="py:function:urllib.request.build_opener" data-pagefind-title="urllib.request.build_opener" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">build_opener([handler, ...])</code></dt>
   <dd><p>Return an <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> instance, which chains the handlers in the
 order given. <em>handler</em>s can be either instances of <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, or
 subclasses of <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a> (in which case it must be possible to call
@@ -591,7 +593,7 @@ attribute to modify its position in the handlers list.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.request.pathname2url"><code class="sig-name">pathname2url(path, *, add_scheme=False)</code></dt>
+  <dt id="py:function:urllib.request.pathname2url" data-pagefind-title="urllib.request.pathname2url" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pathname2url(path, *, add_scheme=False)</code></dt>
   <dd><p>Convert the given local path to a <code>file:</code> URL. This function uses
 <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.quote"><code class="xref py function docutils literal">quote()</code></a> function to encode the path.</p>
 <p>If <em>add_scheme</em> is false (the default), the return value omits the
@@ -621,7 +623,7 @@ the URL <code>///etc/hosts</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.request.url2pathname"><code class="sig-name">url2pathname(url, *, require_scheme=False, resolve_host=False)</code></dt>
+  <dt id="py:function:urllib.request.url2pathname" data-pagefind-title="urllib.request.url2pathname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">url2pathname(url, *, require_scheme=False, resolve_host=False)</code></dt>
   <dd><p>Convert the given <code>file:</code> URL to a local path. This function uses
 <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.unquote"><code class="xref py function docutils literal">unquote()</code></a> to decode the URL.</p>
 <p>If <em>require_scheme</em> is false (the default), the given value should omit a
@@ -664,7 +666,7 @@ Windows a UNC path is returned (as before), and on other platforms a
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.request.getproxies"><code class="sig-name">getproxies()</code></dt>
+  <dt id="py:function:urllib.request.getproxies" data-pagefind-title="urllib.request.getproxies" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getproxies()</code></dt>
   <dd><p>This helper function returns a dictionary of scheme to proxy server URL
 mappings. It scans the environment for variables named <code>&lt;scheme&gt;_proxy</code>,
 in a case insensitive approach, for all operating systems first, and when it
@@ -686,7 +688,7 @@ lowercase (or at least the <code>_proxy</code> suffix).</p>
 </dl>
 <p>The following classes are provided:</p>
 <dl class="py class">
-  <dt id="py:class:urllib.request.Request"><em class="property">class</em> <code class="sig-name">Request(url, data=None, headers={}, origin_req_host=None, unverifiable=False, method=None)</code></dt>
+  <dt id="py:class:urllib.request.Request" data-pagefind-title="urllib.request.Request" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Request(url, data=None, headers={}, origin_req_host=None, unverifiable=False, method=None)</code></dt>
   <dd><p>This class is an abstraction of a URL request.</p>
 <p><em>url</em> should be a string containing a valid, properly encoded URL.</p>
 <p><em>data</em> must be an object specifying additional data to send to the
@@ -764,35 +766,35 @@ Fall back to use chunked transfer encoding instead.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.OpenerDirector"><em class="property">class</em> <code class="sig-name">OpenerDirector()</code></dt>
+  <dt id="py:class:urllib.request.OpenerDirector" data-pagefind-title="urllib.request.OpenerDirector" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">OpenerDirector()</code></dt>
   <dd><p>The <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> class opens URLs via <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>s chained
 together. It manages the chaining of handlers, and recovery from errors.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.BaseHandler"><em class="property">class</em> <code class="sig-name">BaseHandler()</code></dt>
+  <dt id="py:class:urllib.request.BaseHandler" data-pagefind-title="urllib.request.BaseHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BaseHandler()</code></dt>
   <dd><p>This is the base class for all registered handlers — and handles only the
 simple mechanics of registration.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPDefaultErrorHandler"><em class="property">class</em> <code class="sig-name">HTTPDefaultErrorHandler()</code></dt>
+  <dt id="py:class:urllib.request.HTTPDefaultErrorHandler" data-pagefind-title="urllib.request.HTTPDefaultErrorHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPDefaultErrorHandler()</code></dt>
   <dd><p>A class which defines a default handler for HTTP error responses; all responses
 are turned into <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> exceptions.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPRedirectHandler"><em class="property">class</em> <code class="sig-name">HTTPRedirectHandler()</code></dt>
+  <dt id="py:class:urllib.request.HTTPRedirectHandler" data-pagefind-title="urllib.request.HTTPRedirectHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPRedirectHandler()</code></dt>
   <dd><p>A class to handle redirections.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPCookieProcessor"><em class="property">class</em> <code class="sig-name">HTTPCookieProcessor(cookiejar=None)</code></dt>
+  <dt id="py:class:urllib.request.HTTPCookieProcessor" data-pagefind-title="urllib.request.HTTPCookieProcessor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPCookieProcessor(cookiejar=None)</code></dt>
   <dd><p>A class to handle HTTP Cookies.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.ProxyHandler"><em class="property">class</em> <code class="sig-name">ProxyHandler(proxies=None)</code></dt>
+  <dt id="py:class:urllib.request.ProxyHandler" data-pagefind-title="urllib.request.ProxyHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ProxyHandler(proxies=None)</code></dt>
   <dd><p>Cause requests to go through a proxy. If <em>proxies</em> is given, it must be a
 dictionary mapping protocol names to URLs of proxies. The default is to read
 the list of proxies from the environment variables
@@ -813,19 +815,19 @@ see the documentation on <a class="reference internal" href="urllib.request.html
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPPasswordMgr"><em class="property">class</em> <code class="sig-name">HTTPPasswordMgr()</code></dt>
+  <dt id="py:class:urllib.request.HTTPPasswordMgr" data-pagefind-title="urllib.request.HTTPPasswordMgr" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPPasswordMgr()</code></dt>
   <dd><p>Keep a database of  <code>(realm, uri) -&gt; (user, password)</code> mappings.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPPasswordMgrWithDefaultRealm"><em class="property">class</em> <code class="sig-name">HTTPPasswordMgrWithDefaultRealm()</code></dt>
+  <dt id="py:class:urllib.request.HTTPPasswordMgrWithDefaultRealm" data-pagefind-title="urllib.request.HTTPPasswordMgrWithDefaultRealm" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPPasswordMgrWithDefaultRealm()</code></dt>
   <dd><p>Keep a database of  <code>(realm, uri) -&gt; (user, password)</code> mappings. A realm of
 <code>None</code> is considered a catch-all realm, which is searched if no other realm
 fits.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPPasswordMgrWithPriorAuth"><em class="property">class</em> <code class="sig-name">HTTPPasswordMgrWithPriorAuth()</code></dt>
+  <dt id="py:class:urllib.request.HTTPPasswordMgrWithPriorAuth" data-pagefind-title="urllib.request.HTTPPasswordMgrWithPriorAuth" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPPasswordMgrWithPriorAuth()</code></dt>
   <dd><p>A variant of <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgrWithDefaultRealm"><code class="xref py class docutils literal">HTTPPasswordMgrWithDefaultRealm</code></a> that also has a
 database of <code>uri -&gt; is_authenticated</code> mappings.  Can be used by a
 BasicAuth handler to determine when to send authentication credentials
@@ -836,7 +838,7 @@ immediately instead of waiting for a <code>401</code> response first.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.AbstractBasicAuthHandler"><em class="property">class</em> <code class="sig-name">AbstractBasicAuthHandler(password_mgr=None)</code></dt>
+  <dt id="py:class:urllib.request.AbstractBasicAuthHandler" data-pagefind-title="urllib.request.AbstractBasicAuthHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">AbstractBasicAuthHandler(password_mgr=None)</code></dt>
   <dd><p>This is a mixin class that helps with HTTP authentication, both to the remote
 host and to a proxy. <em>password_mgr</em>, if given, should be something that is
 compatible with <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgr"><code class="xref py class docutils literal">HTTPPasswordMgr</code></a>; refer to section
@@ -860,7 +862,7 @@ authentication credentials.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPBasicAuthHandler"><em class="property">class</em> <code class="sig-name">HTTPBasicAuthHandler(password_mgr=None)</code></dt>
+  <dt id="py:class:urllib.request.HTTPBasicAuthHandler" data-pagefind-title="urllib.request.HTTPBasicAuthHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPBasicAuthHandler(password_mgr=None)</code></dt>
   <dd><p>Handle authentication with the remote host. <em>password_mgr</em>, if given, should
 be something that is compatible with <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgr"><code class="xref py class docutils literal">HTTPPasswordMgr</code></a>; refer to
 section <a href="urllib.request.html#http-password-mgr">HTTPPasswordMgr Objects</a> for information on the interface that must
@@ -869,7 +871,7 @@ presented with a wrong Authentication scheme.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.ProxyBasicAuthHandler"><em class="property">class</em> <code class="sig-name">ProxyBasicAuthHandler(password_mgr=None)</code></dt>
+  <dt id="py:class:urllib.request.ProxyBasicAuthHandler" data-pagefind-title="urllib.request.ProxyBasicAuthHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ProxyBasicAuthHandler(password_mgr=None)</code></dt>
   <dd><p>Handle authentication with the proxy. <em>password_mgr</em>, if given, should be
 something that is compatible with <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgr"><code class="xref py class docutils literal">HTTPPasswordMgr</code></a>; refer to section
 <a href="urllib.request.html#http-password-mgr">HTTPPasswordMgr Objects</a> for information on the interface that must be
@@ -877,7 +879,7 @@ supported.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.AbstractDigestAuthHandler"><em class="property">class</em> <code class="sig-name">AbstractDigestAuthHandler(password_mgr=None)</code></dt>
+  <dt id="py:class:urllib.request.AbstractDigestAuthHandler" data-pagefind-title="urllib.request.AbstractDigestAuthHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">AbstractDigestAuthHandler(password_mgr=None)</code></dt>
   <dd><p>This is a mixin class that helps with HTTP authentication, both to the remote
 host and to a proxy. <em>password_mgr</em>, if given, should be something that is
 compatible with <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgr"><code class="xref py class docutils literal">HTTPPasswordMgr</code></a>; refer to section
@@ -890,7 +892,7 @@ supported.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPDigestAuthHandler"><em class="property">class</em> <code class="sig-name">HTTPDigestAuthHandler(password_mgr=None)</code></dt>
+  <dt id="py:class:urllib.request.HTTPDigestAuthHandler" data-pagefind-title="urllib.request.HTTPDigestAuthHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPDigestAuthHandler(password_mgr=None)</code></dt>
   <dd><p>Handle authentication with the remote host. <em>password_mgr</em>, if given, should
 be something that is compatible with <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgr"><code class="xref py class docutils literal">HTTPPasswordMgr</code></a>; refer to
 section <a href="urllib.request.html#http-password-mgr">HTTPPasswordMgr Objects</a> for information on the interface that must
@@ -907,7 +909,7 @@ Digest or Basic.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.ProxyDigestAuthHandler"><em class="property">class</em> <code class="sig-name">ProxyDigestAuthHandler(password_mgr=None)</code></dt>
+  <dt id="py:class:urllib.request.ProxyDigestAuthHandler" data-pagefind-title="urllib.request.ProxyDigestAuthHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ProxyDigestAuthHandler(password_mgr=None)</code></dt>
   <dd><p>Handle authentication with the proxy. <em>password_mgr</em>, if given, should be
 something that is compatible with <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgr"><code class="xref py class docutils literal">HTTPPasswordMgr</code></a>; refer to section
 <a href="urllib.request.html#http-password-mgr">HTTPPasswordMgr Objects</a> for information on the interface that must be
@@ -915,12 +917,12 @@ supported.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPHandler"><em class="property">class</em> <code class="sig-name">HTTPHandler()</code></dt>
+  <dt id="py:class:urllib.request.HTTPHandler" data-pagefind-title="urllib.request.HTTPHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPHandler()</code></dt>
   <dd><p>A class to handle opening of HTTP URLs.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPSHandler"><em class="property">class</em> <code class="sig-name">HTTPSHandler(debuglevel=0, context=None, check_hostname=None)</code></dt>
+  <dt id="py:class:urllib.request.HTTPSHandler" data-pagefind-title="urllib.request.HTTPSHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPSHandler(debuglevel=0, context=None, check_hostname=None)</code></dt>
   <dd><p>A class to handle opening of HTTPS URLs.  <em>context</em> and <em>check_hostname</em>
 have the same meaning as in <a class="reference internal" href="http.client.html#py:class:http.client.HTTPSConnection"><code class="xref py class docutils literal">http.client.HTTPSConnection</code></a>.</p>
 <div class="versionchanged">
@@ -930,12 +932,12 @@ have the same meaning as in <a class="reference internal" href="http.client.html
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.FileHandler"><em class="property">class</em> <code class="sig-name">FileHandler()</code></dt>
+  <dt id="py:class:urllib.request.FileHandler" data-pagefind-title="urllib.request.FileHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FileHandler()</code></dt>
   <dd><p>Open local files.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.DataHandler"><em class="property">class</em> <code class="sig-name">DataHandler()</code></dt>
+  <dt id="py:class:urllib.request.DataHandler" data-pagefind-title="urllib.request.DataHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DataHandler()</code></dt>
   <dd><p>Open data URLs.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -943,22 +945,22 @@ have the same meaning as in <a class="reference internal" href="http.client.html
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.FTPHandler"><em class="property">class</em> <code class="sig-name">FTPHandler()</code></dt>
+  <dt id="py:class:urllib.request.FTPHandler" data-pagefind-title="urllib.request.FTPHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FTPHandler()</code></dt>
   <dd><p>Open FTP URLs.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.CacheFTPHandler"><em class="property">class</em> <code class="sig-name">CacheFTPHandler()</code></dt>
+  <dt id="py:class:urllib.request.CacheFTPHandler" data-pagefind-title="urllib.request.CacheFTPHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CacheFTPHandler()</code></dt>
   <dd><p>Open FTP URLs, keeping a cache of open FTP connections to minimize delays.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.UnknownHandler"><em class="property">class</em> <code class="sig-name">UnknownHandler()</code></dt>
+  <dt id="py:class:urllib.request.UnknownHandler" data-pagefind-title="urllib.request.UnknownHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">UnknownHandler()</code></dt>
   <dd><p>A catch-all class to handle unknown URLs.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.request.HTTPErrorProcessor"><em class="property">class</em> <code class="sig-name">HTTPErrorProcessor()</code></dt>
+  <dt id="py:class:urllib.request.HTTPErrorProcessor" data-pagefind-title="urllib.request.HTTPErrorProcessor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPErrorProcessor()</code></dt>
   <dd><p>Process HTTP error responses.</p>
 </dd>
 </dl>
@@ -968,7 +970,7 @@ and so all may be overridden in subclasses.  It also defines several
 public attributes that can be used by clients to inspect the parsed
 request.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.Request.full_url"><code class="sig-name">Request.full_url</code></dt>
+  <dt id="py:attribute:urllib.request.Request.full_url" data-pagefind-title="urllib.request.Request.full_url" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.full_url</code></dt>
   <dd><p>The original URL passed to the constructor.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -979,29 +981,29 @@ fragment, if it was present.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.Request.type"><code class="sig-name">Request.type</code></dt>
+  <dt id="py:attribute:urllib.request.Request.type" data-pagefind-title="urllib.request.Request.type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.type</code></dt>
   <dd><p>The URI scheme.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.Request.host"><code class="sig-name">Request.host</code></dt>
+  <dt id="py:attribute:urllib.request.Request.host" data-pagefind-title="urllib.request.Request.host" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.host</code></dt>
   <dd><p>The URI authority, typically a host, but may also contain a port
 separated by a colon.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.Request.origin_req_host"><code class="sig-name">Request.origin_req_host</code></dt>
+  <dt id="py:attribute:urllib.request.Request.origin_req_host" data-pagefind-title="urllib.request.Request.origin_req_host" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.origin_req_host</code></dt>
   <dd><p>The original host for the request, without port.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.Request.selector"><code class="sig-name">Request.selector</code></dt>
+  <dt id="py:attribute:urllib.request.Request.selector" data-pagefind-title="urllib.request.Request.selector" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.selector</code></dt>
   <dd><p>The URI path.  If the <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> uses a proxy, then selector
 will be the full URL that is passed to the proxy.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.Request.data"><code class="sig-name">Request.data</code></dt>
+  <dt id="py:attribute:urllib.request.Request.data" data-pagefind-title="urllib.request.Request.data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.data</code></dt>
   <dd><p>The entity body for the request, or <code>None</code> if not specified.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -1011,13 +1013,13 @@ header if it was previously set or calculated.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.Request.unverifiable"><code class="sig-name">Request.unverifiable</code></dt>
+  <dt id="py:attribute:urllib.request.Request.unverifiable" data-pagefind-title="urllib.request.Request.unverifiable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.unverifiable</code></dt>
   <dd><p>boolean, indicates whether the request is unverifiable as defined
 by <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2965.html"><strong>RFC 2965</strong></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.Request.method"><code class="sig-name">Request.method</code></dt>
+  <dt id="py:attribute:urllib.request.Request.method" data-pagefind-title="urllib.request.Request.method" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.method</code></dt>
   <dd><p>The HTTP request method to use.  By default its value is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>,
 which means that <a class="reference internal" href="urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method()</code></a> will do its normal computation
 of the method to be used.  Its value can be set (thus overriding the default
@@ -1036,7 +1038,7 @@ be set via the constructor argument.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.get_method"><code class="sig-name">Request.get_method()</code></dt>
+  <dt id="py:method:urllib.request.Request.get_method" data-pagefind-title="urllib.request.Request.get_method" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.get_method()</code></dt>
   <dd><p>Return a string indicating the HTTP request method.  If
 <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.method"><code class="xref py attribute docutils literal">Request.method</code></a> is not <code>None</code>, return its value, otherwise return
 <code>'GET'</code> if <a class="reference internal" href="urllib.request.html#py:attribute:urllib.request.Request.data"><code class="xref py attribute docutils literal">Request.data</code></a> is <code>None</code>, or <code>'POST'</code> if it’s not.
@@ -1048,7 +1050,7 @@ This is only meaningful for HTTP requests.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.add_header"><code class="sig-name">Request.add_header(key, val)</code></dt>
+  <dt id="py:method:urllib.request.Request.add_header" data-pagefind-title="urllib.request.Request.add_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.add_header(key, val)</code></dt>
   <dd><p>Add another header to the request.  Headers are currently ignored by all
 handlers except HTTP handlers, where they are added to the list of headers sent
 to the server.  Note that there cannot be more than one header with the same
@@ -1060,18 +1062,18 @@ this method are also added to redirected requests.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.add_unredirected_header"><code class="sig-name">Request.add_unredirected_header(key, header)</code></dt>
+  <dt id="py:method:urllib.request.Request.add_unredirected_header" data-pagefind-title="urllib.request.Request.add_unredirected_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.add_unredirected_header(key, header)</code></dt>
   <dd><p>Add a header that will not be added to a redirected request.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.has_header"><code class="sig-name">Request.has_header(header)</code></dt>
+  <dt id="py:method:urllib.request.Request.has_header" data-pagefind-title="urllib.request.Request.has_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.has_header(header)</code></dt>
   <dd><p>Return whether the instance has the named header (checks both regular and
 unredirected).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.remove_header"><code class="sig-name">Request.remove_header(header)</code></dt>
+  <dt id="py:method:urllib.request.Request.remove_header" data-pagefind-title="urllib.request.Request.remove_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.remove_header(header)</code></dt>
   <dd><p>Remove named header from the request instance (both from regular and
 unredirected headers).</p>
 <div class="versionadded">
@@ -1080,7 +1082,7 @@ unredirected headers).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.get_full_url"><code class="sig-name">Request.get_full_url()</code></dt>
+  <dt id="py:method:urllib.request.Request.get_full_url" data-pagefind-title="urllib.request.Request.get_full_url" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.get_full_url()</code></dt>
   <dd><p>Return the URL given in the constructor.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -1089,20 +1091,20 @@ unredirected headers).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.set_proxy"><code class="sig-name">Request.set_proxy(host, type)</code></dt>
+  <dt id="py:method:urllib.request.Request.set_proxy" data-pagefind-title="urllib.request.Request.set_proxy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.set_proxy(host, type)</code></dt>
   <dd><p>Prepare the request by connecting to a proxy server. The <em>host</em> and <em>type</em> will
 replace those of the instance, and the instance’s selector will be the original
 URL given in the constructor.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.get_header"><code class="sig-name">Request.get_header(header_name, default=None)</code></dt>
+  <dt id="py:method:urllib.request.Request.get_header" data-pagefind-title="urllib.request.Request.get_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.get_header(header_name, default=None)</code></dt>
   <dd><p>Return the value of the given header. If the header is not present, return
 the default value.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.Request.header_items"><code class="sig-name">Request.header_items()</code></dt>
+  <dt id="py:method:urllib.request.Request.header_items" data-pagefind-title="urllib.request.Request.header_items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Request.header_items()</code></dt>
   <dd><p>Return a list of tuples (header_name, header_value) of the Request headers.</p>
 </dd>
 </dl>
@@ -1116,7 +1118,7 @@ since 3.3 have been removed.</p>
 <h2 id="openerdirector-objects">OpenerDirector Objects</h2>
 <p><a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> instances have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:urllib.request.OpenerDirector.add_handler"><code class="sig-name">OpenerDirector.add_handler(handler)</code></dt>
+  <dt id="py:method:urllib.request.OpenerDirector.add_handler" data-pagefind-title="urllib.request.OpenerDirector.add_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OpenerDirector.add_handler(handler)</code></dt>
   <dd><p><em>handler</em> should be an instance of <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>.  The following methods
 are searched, and added to the possible chains (note that HTTP errors are a
 special case).  Note that, in the following, <em>protocol</em> should be replaced
@@ -1148,7 +1150,7 @@ post-process <em>protocol</em> responses.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.OpenerDirector.open"><code class="sig-name">OpenerDirector.open(url, data=None[, timeout])</code></dt>
+  <dt id="py:method:urllib.request.OpenerDirector.open" data-pagefind-title="urllib.request.OpenerDirector.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OpenerDirector.open(url, data=None[, timeout])</code></dt>
   <dd><p>Open the given <em>url</em> (which can be a request object or a string), optionally
 passing the given <em>data</em>. Arguments, return values and exceptions raised are
 the same as those of <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a> (which simply calls the <a class="reference internal" href="urllib.request.html#py:method:urllib.request.OpenerDirector.open"><code class="xref py method docutils literal">open()</code></a>
@@ -1160,7 +1162,7 @@ HTTP, HTTPS and FTP connections.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.OpenerDirector.error"><code class="sig-name">OpenerDirector.error(proto, *args)</code></dt>
+  <dt id="py:method:urllib.request.OpenerDirector.error" data-pagefind-title="urllib.request.OpenerDirector.error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OpenerDirector.error(proto, *args)</code></dt>
   <dd><p>Handle an error of the given protocol.  This will call the registered error
 handlers for the given protocol with the given arguments (which are protocol
 specific).  The HTTP protocol is a special case which uses the HTTP response
@@ -1199,12 +1201,12 @@ method called to post-process the response.</p>
 useful, and others that are meant to be used by derived classes.  These are
 intended for direct use:</p>
 <dl class="py method">
-  <dt id="py:method:urllib.request.BaseHandler.add_parent"><code class="sig-name">BaseHandler.add_parent(director)</code></dt>
+  <dt id="py:method:urllib.request.BaseHandler.add_parent" data-pagefind-title="urllib.request.BaseHandler.add_parent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseHandler.add_parent(director)</code></dt>
   <dd><p>Add a director as parent.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.BaseHandler.close"><code class="sig-name">BaseHandler.close()</code></dt>
+  <dt id="py:method:urllib.request.BaseHandler.close" data-pagefind-title="urllib.request.BaseHandler.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseHandler.close()</code></dt>
   <dd><p>Remove any parents.</p>
 </dd>
 </dl>
@@ -1217,13 +1219,13 @@ intended for direct use:</p>
 <code class="xref py class docutils literal">*Processor</code>; all others are named <code class="xref py class docutils literal">*Handler</code>.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.BaseHandler.parent"><code class="sig-name">BaseHandler.parent</code></dt>
+  <dt id="py:attribute:urllib.request.BaseHandler.parent" data-pagefind-title="urllib.request.BaseHandler.parent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseHandler.parent</code></dt>
   <dd><p>A valid <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a>, which can be used to open using a different
 protocol, or handle errors.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.BaseHandler.default_open"><code class="sig-name">BaseHandler.default_open(req)</code></dt>
+  <dt id="py:method:urllib.request.BaseHandler.default_open" data-pagefind-title="urllib.request.BaseHandler.default_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseHandler.default_open(req)</code></dt>
   <dd><p>This method is <em>not</em> defined in <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but subclasses should
 define it if they want to catch all URLs.</p>
 <p>This method, if implemented, will be called by the parent
@@ -1245,7 +1247,7 @@ Return values should be the same as for  <a class="reference internal" href="url
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.BaseHandler.unknown_open"><code class="sig-name">BaseHandler.unknown_open(req)</code></dt>
+  <dt id="py:method:urllib.request.BaseHandler.unknown_open" data-pagefind-title="urllib.request.BaseHandler.unknown_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseHandler.unknown_open(req)</code></dt>
   <dd><p>This method is <em>not</em> defined in <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but subclasses should
 define it if they want to catch all URLs with no specific registered handler to
 open it.</p>
@@ -1255,7 +1257,7 @@ open it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.BaseHandler.http_error_default"><code class="sig-name">BaseHandler.http_error_default(req, fp, code, msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.BaseHandler.http_error_default" data-pagefind-title="urllib.request.BaseHandler.http_error_default" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseHandler.http_error_default(req, fp, code, msg, hdrs)</code></dt>
   <dd><p>This method is <em>not</em> defined in <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but subclasses should
 override it if they intend to provide a catch-all for otherwise unhandled HTTP
 errors.  It will be called automatically by the  <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> getting
@@ -1279,7 +1281,7 @@ the error, and should not normally be called in other circumstances.</p>
 </dl>
 <a id="http-error-nnn"></a>
 <dl class="py method">
-  <dt id="py:method:urllib.request.BaseHandler.http_error_&lt;nnn&gt;"><code class="sig-name">BaseHandler.http_error_&lt;nnn&gt;(req, fp, code, msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.BaseHandler.http_error_&lt;nnn&gt;" data-pagefind-title="urllib.request.BaseHandler.http_error_&lt;nnn&gt;" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseHandler.http_error_&lt;nnn&gt;(req, fp, code, msg, hdrs)</code></dt>
   <dd><p><em>nnn</em> should be a three-digit HTTP error code.  This method is also not defined
 in <a class="reference internal" href="urllib.request.html#py:class:urllib.request.BaseHandler"><code class="xref py class docutils literal">BaseHandler</code></a>, but will be called, if it exists, on an instance of a
 subclass, when an HTTP error with code <em>nnn</em> occurs.</p>
@@ -1322,7 +1324,7 @@ HTTPRedirectHandler is presented with a redirected URL which is not an HTTP,
 HTTPS or FTP URL.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPRedirectHandler.redirect_request"><code class="sig-name">HTTPRedirectHandler.redirect_request(req, fp, code, msg, hdrs, newurl)</code></dt>
+  <dt id="py:method:urllib.request.HTTPRedirectHandler.redirect_request" data-pagefind-title="urllib.request.HTTPRedirectHandler.redirect_request" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPRedirectHandler.redirect_request(req, fp, code, msg, hdrs, newurl)</code></dt>
   <dd><p>Return a <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> or <code>None</code> in response to a redirect. This is called
 by the default implementations of the <code class="xref py method docutils literal">http_error_30*()</code> methods when a
 redirection is received from the server.  If a redirection should take place,
@@ -1341,30 +1343,30 @@ do allow automatic redirection of these responses, changing the POST to a
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="sig-name">HTTPRedirectHandler.http_error_301(req, fp, code, msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_301" data-pagefind-title="urllib.request.HTTPRedirectHandler.http_error_301" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPRedirectHandler.http_error_301(req, fp, code, msg, hdrs)</code></dt>
   <dd><p>Redirect to the <code>Location:</code> or <code>URI:</code> URL.  This method is called by the
 parent <a class="reference internal" href="urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">OpenerDirector</code></a> when getting an HTTP ‘moved permanently’ response.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_302"><code class="sig-name">HTTPRedirectHandler.http_error_302(req, fp, code, msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_302" data-pagefind-title="urllib.request.HTTPRedirectHandler.http_error_302" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPRedirectHandler.http_error_302(req, fp, code, msg, hdrs)</code></dt>
   <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301()</code></a>, but called for the ‘found’ response.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_303"><code class="sig-name">HTTPRedirectHandler.http_error_303(req, fp, code, msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_303" data-pagefind-title="urllib.request.HTTPRedirectHandler.http_error_303" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPRedirectHandler.http_error_303(req, fp, code, msg, hdrs)</code></dt>
   <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301()</code></a>, but called for the ‘see other’ response.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_307"><code class="sig-name">HTTPRedirectHandler.http_error_307(req, fp, code, msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_307" data-pagefind-title="urllib.request.HTTPRedirectHandler.http_error_307" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPRedirectHandler.http_error_307(req, fp, code, msg, hdrs)</code></dt>
   <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301()</code></a>, but called for the ‘temporary redirect’
 response. It does not allow changing the request method from <code>POST</code>
 to <code>GET</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_308"><code class="sig-name">HTTPRedirectHandler.http_error_308(req, fp, code, msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.HTTPRedirectHandler.http_error_308" data-pagefind-title="urllib.request.HTTPRedirectHandler.http_error_308" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPRedirectHandler.http_error_308(req, fp, code, msg, hdrs)</code></dt>
   <dd><p>The same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPRedirectHandler.http_error_301"><code class="xref py method docutils literal">http_error_301()</code></a>, but called for the ‘permanent redirect’
 response. It does not allow changing the request method from <code>POST</code>
 to <code>GET</code>.</p>
@@ -1377,7 +1379,7 @@ to <code>GET</code>.</p>
 <h2 id="httpcookieprocessor-objects">HTTPCookieProcessor Objects</h2>
 <p><a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPCookieProcessor"><code class="xref py class docutils literal">HTTPCookieProcessor</code></a> instances have one attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.request.HTTPCookieProcessor.cookiejar"><code class="sig-name">HTTPCookieProcessor.cookiejar</code></dt>
+  <dt id="py:attribute:urllib.request.HTTPCookieProcessor.cookiejar" data-pagefind-title="urllib.request.HTTPCookieProcessor.cookiejar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPCookieProcessor.cookiejar</code></dt>
   <dd><p>The <a class="reference internal" href="http.cookiejar.html#py:class:http.cookiejar.CookieJar"><code class="xref py class docutils literal">http.cookiejar.CookieJar</code></a> in which cookies are stored.</p>
 </dd>
 </dl>
@@ -1397,7 +1399,7 @@ actually execute the protocol.</p>
 <p>These methods are available on <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgr"><code class="xref py class docutils literal">HTTPPasswordMgr</code></a> and
 <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgrWithDefaultRealm"><code class="xref py class docutils literal">HTTPPasswordMgrWithDefaultRealm</code></a> objects.</p>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPPasswordMgr.add_password"><code class="sig-name">HTTPPasswordMgr.add_password(realm, uri, user, passwd)</code></dt>
+  <dt id="py:method:urllib.request.HTTPPasswordMgr.add_password" data-pagefind-title="urllib.request.HTTPPasswordMgr.add_password" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPPasswordMgr.add_password(realm, uri, user, passwd)</code></dt>
   <dd><p><em>uri</em> can be either a single URI, or a sequence of URIs. <em>realm</em>, <em>user</em> and
 <em>passwd</em> must be strings. This causes <code>(user, passwd)</code> to be used as
 authentication tokens when authentication for <em>realm</em> and a super-URI of any of
@@ -1405,7 +1407,7 @@ the given URIs is given.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPPasswordMgr.find_user_password"><code class="sig-name">HTTPPasswordMgr.find_user_password(realm, authuri)</code></dt>
+  <dt id="py:method:urllib.request.HTTPPasswordMgr.find_user_password" data-pagefind-title="urllib.request.HTTPPasswordMgr.find_user_password" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPPasswordMgr.find_user_password(realm, authuri)</code></dt>
   <dd><p>Get user/password for given realm and URI, if any.  This method will return
 <code>(None, None)</code> if there is no matching user/password.</p>
 <p>For <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgrWithDefaultRealm"><code class="xref py class docutils literal">HTTPPasswordMgrWithDefaultRealm</code></a> objects, the realm <code>None</code> will be
@@ -1417,7 +1419,7 @@ searched if the given <em>realm</em> has no matching user/password.</p>
 <p>This password manager extends <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgrWithDefaultRealm"><code class="xref py class docutils literal">HTTPPasswordMgrWithDefaultRealm</code></a> to support
 tracking URIs for which authentication credentials should always be sent.</p>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.add_password"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.add_password(realm, uri, user, passwd, is_authenticated=False)</code></dt>
+  <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.add_password" data-pagefind-title="urllib.request.HTTPPasswordMgrWithPriorAuth.add_password" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.add_password(realm, uri, user, passwd, is_authenticated=False)</code></dt>
   <dd><p><em>realm</em>, <em>uri</em>, <em>user</em>, <em>passwd</em> are as for
 <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPPasswordMgr.add_password"><code class="xref py method docutils literal">HTTPPasswordMgr.add_password()</code></a>.  <em>is_authenticated</em> sets the initial
 value of the <code>is_authenticated</code> flag for the given URI or list of URIs.
@@ -1425,18 +1427,18 @@ If <em>is_authenticated</em> is specified as <code>True</code>, <em>realm</em> i
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.find_user_password"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.find_user_password(realm, authuri)</code></dt>
+  <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.find_user_password" data-pagefind-title="urllib.request.HTTPPasswordMgrWithPriorAuth.find_user_password" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.find_user_password(realm, authuri)</code></dt>
   <dd><p>Same as for <a class="reference internal" href="urllib.request.html#py:class:urllib.request.HTTPPasswordMgrWithDefaultRealm"><code class="xref py class docutils literal">HTTPPasswordMgrWithDefaultRealm</code></a> objects</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.update_authenticated"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.update_authenticated(self, uri, is_authenticated=False)</code></dt>
+  <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.update_authenticated" data-pagefind-title="urllib.request.HTTPPasswordMgrWithPriorAuth.update_authenticated" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.update_authenticated(self, uri, is_authenticated=False)</code></dt>
   <dd><p>Update the <code>is_authenticated</code> flag for the given <em>uri</em> or list
 of URIs.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.is_authenticated"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.is_authenticated(self, authuri)</code></dt>
+  <dt id="py:method:urllib.request.HTTPPasswordMgrWithPriorAuth.is_authenticated" data-pagefind-title="urllib.request.HTTPPasswordMgrWithPriorAuth.is_authenticated" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPPasswordMgrWithPriorAuth.is_authenticated(self, authuri)</code></dt>
   <dd><p>Returns the current state of the <code>is_authenticated</code> flag for
 the given URI.</p>
 </dd>
@@ -1444,7 +1446,7 @@ the given URI.</p>
 <a id="abstract-basic-auth-handler"></a>
 <h2 id="abstractbasicauthhandler-objects">AbstractBasicAuthHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.AbstractBasicAuthHandler.http_error_auth_reqed"><code class="sig-name">AbstractBasicAuthHandler.http_error_auth_reqed(authreq, host, req, headers)</code></dt>
+  <dt id="py:method:urllib.request.AbstractBasicAuthHandler.http_error_auth_reqed" data-pagefind-title="urllib.request.AbstractBasicAuthHandler.http_error_auth_reqed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AbstractBasicAuthHandler.http_error_auth_reqed(authreq, host, req, headers)</code></dt>
   <dd><p>Handle an authentication request by getting a user/password pair, and re-trying
 the request.  <em>authreq</em> should be the name of the header where the information
 about the realm is included in the request, <em>host</em> specifies the URL and path to
@@ -1459,21 +1461,21 @@ authority must not contain a userinfo component (so, <code>"python.org"</code> a
 <a id="http-basic-auth-handler"></a>
 <h2 id="httpbasicauthhandler-objects">HTTPBasicAuthHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPBasicAuthHandler.http_error_401"><code class="sig-name">HTTPBasicAuthHandler.http_error_401(req, fp, code,  msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.HTTPBasicAuthHandler.http_error_401" data-pagefind-title="urllib.request.HTTPBasicAuthHandler.http_error_401" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPBasicAuthHandler.http_error_401(req, fp, code,  msg, hdrs)</code></dt>
   <dd><p>Retry the request with authentication information, if available.</p>
 </dd>
 </dl>
 <a id="proxy-basic-auth-handler"></a>
 <h2 id="proxybasicauthhandler-objects">ProxyBasicAuthHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.ProxyBasicAuthHandler.http_error_407"><code class="sig-name">ProxyBasicAuthHandler.http_error_407(req, fp, code,  msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.ProxyBasicAuthHandler.http_error_407" data-pagefind-title="urllib.request.ProxyBasicAuthHandler.http_error_407" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ProxyBasicAuthHandler.http_error_407(req, fp, code,  msg, hdrs)</code></dt>
   <dd><p>Retry the request with authentication information, if available.</p>
 </dd>
 </dl>
 <a id="abstract-digest-auth-handler"></a>
 <h2 id="abstractdigestauthhandler-objects">AbstractDigestAuthHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.AbstractDigestAuthHandler.http_error_auth_reqed"><code class="sig-name">AbstractDigestAuthHandler.http_error_auth_reqed(authreq, host, req, headers)</code></dt>
+  <dt id="py:method:urllib.request.AbstractDigestAuthHandler.http_error_auth_reqed" data-pagefind-title="urllib.request.AbstractDigestAuthHandler.http_error_auth_reqed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AbstractDigestAuthHandler.http_error_auth_reqed(authreq, host, req, headers)</code></dt>
   <dd><p><em>authreq</em> should be the name of the header where the information about the realm
 is included in the request, <em>host</em> should be the host to authenticate to, <em>req</em>
 should be the (failed) <a class="reference internal" href="urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> object, and <em>headers</em> should be the
@@ -1483,21 +1485,21 @@ error headers.</p>
 <a id="http-digest-auth-handler"></a>
 <h2 id="httpdigestauthhandler-objects">HTTPDigestAuthHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPDigestAuthHandler.http_error_401"><code class="sig-name">HTTPDigestAuthHandler.http_error_401(req, fp, code,  msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.HTTPDigestAuthHandler.http_error_401" data-pagefind-title="urllib.request.HTTPDigestAuthHandler.http_error_401" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPDigestAuthHandler.http_error_401(req, fp, code,  msg, hdrs)</code></dt>
   <dd><p>Retry the request with authentication information, if available.</p>
 </dd>
 </dl>
 <a id="proxy-digest-auth-handler"></a>
 <h2 id="proxydigestauthhandler-objects">ProxyDigestAuthHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.ProxyDigestAuthHandler.http_error_407"><code class="sig-name">ProxyDigestAuthHandler.http_error_407(req, fp, code,  msg, hdrs)</code></dt>
+  <dt id="py:method:urllib.request.ProxyDigestAuthHandler.http_error_407" data-pagefind-title="urllib.request.ProxyDigestAuthHandler.http_error_407" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ProxyDigestAuthHandler.http_error_407(req, fp, code,  msg, hdrs)</code></dt>
   <dd><p>Retry the request with authentication information, if available.</p>
 </dd>
 </dl>
 <a id="http-handler-objects"></a>
 <h2 id="httphandler-objects">HTTPHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPHandler.http_open"><code class="sig-name">HTTPHandler.http_open(req)</code></dt>
+  <dt id="py:method:urllib.request.HTTPHandler.http_open" data-pagefind-title="urllib.request.HTTPHandler.http_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPHandler.http_open(req)</code></dt>
   <dd><p>Send an HTTP request, which can be either GET or POST, depending on
 <code>req.data</code>.</p>
 </dd>
@@ -1505,7 +1507,7 @@ error headers.</p>
 <a id="https-handler-objects"></a>
 <h2 id="httpshandler-objects">HTTPSHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPSHandler.https_open"><code class="sig-name">HTTPSHandler.https_open(req)</code></dt>
+  <dt id="py:method:urllib.request.HTTPSHandler.https_open" data-pagefind-title="urllib.request.HTTPSHandler.https_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPSHandler.https_open(req)</code></dt>
   <dd><p>Send an HTTPS request, which can be either GET or POST, depending on
 <code>req.data</code>.</p>
 </dd>
@@ -1513,7 +1515,7 @@ error headers.</p>
 <a id="file-handler-objects"></a>
 <h2 id="filehandler-objects">FileHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.FileHandler.file_open"><code class="sig-name">FileHandler.file_open(req)</code></dt>
+  <dt id="py:method:urllib.request.FileHandler.file_open" data-pagefind-title="urllib.request.FileHandler.file_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FileHandler.file_open(req)</code></dt>
   <dd><p>Open the file locally, if there is no host name, or the host name is
 <code>'localhost'</code>.</p>
 <div class="versionchanged">
@@ -1526,7 +1528,7 @@ hostname is given, a <a class="reference internal" href="urllib.error.html#py:ex
 <a id="data-handler-objects"></a>
 <h2 id="datahandler-objects">DataHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.DataHandler.data_open"><code class="sig-name">DataHandler.data_open(req)</code></dt>
+  <dt id="py:method:urllib.request.DataHandler.data_open" data-pagefind-title="urllib.request.DataHandler.data_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DataHandler.data_open(req)</code></dt>
   <dd><p>Read a data URL. This kind of URL contains the content encoded in the URL
 itself. The data URL syntax is specified in <span class="target" id="index-10"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2397.html"><strong>RFC 2397</strong></a>. This implementation
 ignores white spaces in base64 encoded data URLs so the URL may be wrapped
@@ -1538,7 +1540,7 @@ implementation will raise a <a class="reference internal" href="exceptions.html#
 <a id="ftp-handler-objects"></a>
 <h2 id="ftphandler-objects">FTPHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.FTPHandler.ftp_open"><code class="sig-name">FTPHandler.ftp_open(req)</code></dt>
+  <dt id="py:method:urllib.request.FTPHandler.ftp_open" data-pagefind-title="urllib.request.FTPHandler.ftp_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTPHandler.ftp_open(req)</code></dt>
   <dd><p>Open the FTP file indicated by <em>req</em>. The login is always done with empty
 username and password.</p>
 </dd>
@@ -1548,26 +1550,26 @@ username and password.</p>
 <p><a class="reference internal" href="urllib.request.html#py:class:urllib.request.CacheFTPHandler"><code class="xref py class docutils literal">CacheFTPHandler</code></a> objects are <a class="reference internal" href="urllib.request.html#py:class:urllib.request.FTPHandler"><code class="xref py class docutils literal">FTPHandler</code></a> objects with the
 following additional methods:</p>
 <dl class="py method">
-  <dt id="py:method:urllib.request.CacheFTPHandler.setTimeout"><code class="sig-name">CacheFTPHandler.setTimeout(t)</code></dt>
+  <dt id="py:method:urllib.request.CacheFTPHandler.setTimeout" data-pagefind-title="urllib.request.CacheFTPHandler.setTimeout" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CacheFTPHandler.setTimeout(t)</code></dt>
   <dd><p>Set timeout of connections to <em>t</em> seconds.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.CacheFTPHandler.setMaxConns"><code class="sig-name">CacheFTPHandler.setMaxConns(m)</code></dt>
+  <dt id="py:method:urllib.request.CacheFTPHandler.setMaxConns" data-pagefind-title="urllib.request.CacheFTPHandler.setMaxConns" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CacheFTPHandler.setMaxConns(m)</code></dt>
   <dd><p>Set maximum number of cached connections to <em>m</em>.</p>
 </dd>
 </dl>
 <a id="unknown-handler-objects"></a>
 <h2 id="unknownhandler-objects">UnknownHandler Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.UnknownHandler.unknown_open"><code class="sig-name">UnknownHandler.unknown_open()</code></dt>
+  <dt id="py:method:urllib.request.UnknownHandler.unknown_open" data-pagefind-title="urllib.request.UnknownHandler.unknown_open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">UnknownHandler.unknown_open()</code></dt>
   <dd><p>Raise a <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a> exception.</p>
 </dd>
 </dl>
 <a id="http-error-processor-objects"></a>
 <h2 id="httperrorprocessor-objects">HTTPErrorProcessor Objects</h2>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPErrorProcessor.http_response"><code class="sig-name">HTTPErrorProcessor.http_response(request, response)</code></dt>
+  <dt id="py:method:urllib.request.HTTPErrorProcessor.http_response" data-pagefind-title="urllib.request.HTTPErrorProcessor.http_response" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPErrorProcessor.http_response(request, response)</code></dt>
   <dd><p>Process HTTP error responses.</p>
 <p>For 200 error codes, the response object is returned immediately.</p>
 <p>For non-200 error codes, this simply passes the job on to the
@@ -1577,7 +1579,7 @@ Eventually, <a class="reference internal" href="urllib.request.html#py:class:url
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.request.HTTPErrorProcessor.https_response"><code class="sig-name">HTTPErrorProcessor.https_response(request, response)</code></dt>
+  <dt id="py:method:urllib.request.HTTPErrorProcessor.https_response" data-pagefind-title="urllib.request.HTTPErrorProcessor.https_response" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HTTPErrorProcessor.https_response(request, response)</code></dt>
   <dd><p>Process HTTPS error responses.</p>
 <p>The behavior is same as <a class="reference internal" href="urllib.request.html#py:method:urllib.request.HTTPErrorProcessor.http_response"><code class="xref py method docutils literal">http_response()</code></a>.</p>
 </dd>
@@ -1746,7 +1748,7 @@ environment settings:</p>
 <code>urllib</code> (as opposed to <code>urllib2</code>).  They might become deprecated at
 some point in the future.</p>
 <dl class="py function">
-  <dt id="py:function:urllib.request.urlretrieve"><code class="sig-name">urlretrieve(url, filename=None, reporthook=None, data=None)</code></dt>
+  <dt id="py:function:urllib.request.urlretrieve" data-pagefind-title="urllib.request.urlretrieve" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlretrieve(url, filename=None, reporthook=None, data=None)</code></dt>
   <dd><p>Copy a network object denoted by a URL to a local file. If the URL
 points to a local file, the object will not be copied unless filename is supplied.
 Return a tuple <code>(filename, headers)</code> where <em>filename</em> is the
@@ -1787,7 +1789,7 @@ to assume that the download was successful.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.request.urlcleanup"><code class="sig-name">urlcleanup()</code></dt>
+  <dt id="py:function:urllib.request.urlcleanup" data-pagefind-title="urllib.request.urlcleanup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlcleanup()</code></dt>
   <dd><p>Cleans up temporary files that may have been left behind by previous
 calls to <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve()</code></a>.</p>
 </dd>
@@ -1841,7 +1843,7 @@ using the <a class="reference internal" href="ftplib.html#py:module:ftplib" titl
 </ul>
 <h1 id="urllib-response-response-classes-used-by-urllib"><a class="reference internal" href="urllib.request.html#py:module:urllib.response" title="urllib.response: Response classes used by urllib."><code class="xref py module docutils literal">urllib.response</code></a> — Response classes used by urllib</h1>
 <dl class="py module">
-  <dt id="py:module:urllib.response"><code class="sig-name">urllib.response</code></dt>
+  <dt id="py:module:urllib.response" data-pagefind-title="urllib.response" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urllib.response</code></dt>
   <dd></dd>
 </dl>
 <p>The <a class="reference internal" href="urllib.request.html#py:module:urllib.response" title="urllib.response: Response classes used by urllib."><code class="xref py module docutils literal">urllib.response</code></a> module defines functions and classes which define a
@@ -1849,19 +1851,19 @@ minimal file-like interface, including <code>read()</code> and <code>readline()<
 Functions defined by this module are used internally by the <a class="reference internal" href="urllib.request.html#py:module:urllib.request" title="urllib.request: Extensible library for opening URLs."><code class="xref py module docutils literal">urllib.request</code></a> module.
 The typical response object is a <a class="reference internal" href="urllib.request.html#py:class:urllib.response.addinfourl"><code class="xref py class docutils literal">urllib.response.addinfourl</code></a> instance:</p>
 <dl class="py class">
-  <dt id="py:class:urllib.response.addinfourl"><em class="property">class</em> <code class="sig-name">addinfourl</code></dt>
+  <dt id="py:class:urllib.response.addinfourl" data-pagefind-title="urllib.response.addinfourl" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">addinfourl</code></dt>
   <dd><dl class="py attribute">
-  <dt id="py:attribute:urllib.response.addinfourl.url"><code class="sig-name">url</code></dt>
+  <dt id="py:attribute:urllib.response.addinfourl.url" data-pagefind-title="urllib.response.addinfourl.url" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">url</code></dt>
   <dd><p>URL of the resource retrieved, commonly used to determine if a redirect was followed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.response.addinfourl.headers"><code class="sig-name">headers</code></dt>
+  <dt id="py:attribute:urllib.response.addinfourl.headers" data-pagefind-title="urllib.response.addinfourl.headers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">headers</code></dt>
   <dd><p>Returns the headers of the response in the form of an <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> instance.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.response.addinfourl.status"><code class="sig-name">status</code></dt>
+  <dt id="py:attribute:urllib.response.addinfourl.status" data-pagefind-title="urllib.response.addinfourl.status" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">status</code></dt>
   <dd><div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
@@ -1869,7 +1871,7 @@ The typical response object is a <a class="reference internal" href="urllib.requ
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.response.addinfourl.geturl"><code class="sig-name">geturl()</code></dt>
+  <dt id="py:method:urllib.response.addinfourl.geturl" data-pagefind-title="urllib.response.addinfourl.geturl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">geturl()</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.9:</span></p>
 <p>Deprecated in favor of <a class="reference internal" href="urllib.request.html#py:attribute:urllib.response.addinfourl.url"><code class="xref py attribute docutils literal">url</code></a>.</p>
@@ -1877,7 +1879,7 @@ The typical response object is a <a class="reference internal" href="urllib.requ
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.response.addinfourl.info"><code class="sig-name">info()</code></dt>
+  <dt id="py:method:urllib.response.addinfourl.info" data-pagefind-title="urllib.response.addinfourl.info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">info()</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.9:</span></p>
 <p>Deprecated in favor of <a class="reference internal" href="urllib.request.html#py:attribute:urllib.response.addinfourl.headers"><code class="xref py attribute docutils literal">headers</code></a>.</p>
@@ -1885,7 +1887,7 @@ The typical response object is a <a class="reference internal" href="urllib.requ
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:urllib.response.addinfourl.code"><code class="sig-name">code</code></dt>
+  <dt id="py:attribute:urllib.response.addinfourl.code" data-pagefind-title="urllib.response.addinfourl.code" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">code</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.9:</span></p>
 <p>Deprecated in favor of <a class="reference internal" href="urllib.request.html#py:attribute:urllib.response.addinfourl.status"><code class="xref py attribute docutils literal">status</code></a>.</p>
@@ -1893,7 +1895,7 @@ The typical response object is a <a class="reference internal" href="urllib.requ
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.response.addinfourl.getcode"><code class="sig-name">getcode()</code></dt>
+  <dt id="py:method:urllib.response.addinfourl.getcode" data-pagefind-title="urllib.response.addinfourl.getcode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getcode()</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.9:</span></p>
 <p>Deprecated in favor of <a class="reference internal" href="urllib.request.html#py:attribute:urllib.response.addinfourl.status"><code class="xref py attribute docutils literal">status</code></a>.</p>

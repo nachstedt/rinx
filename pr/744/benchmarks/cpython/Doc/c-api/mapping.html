@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapping Protocol — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -241,7 +243,7 @@
 <p>See also <a class="reference internal" href="object.html#c:function:PyObject_GetItem"><code class="xref c function docutils literal">PyObject_GetItem()</code></a>, <a class="reference internal" href="object.html#c:function:PyObject_SetItem"><code class="xref c function docutils literal">PyObject_SetItem()</code></a> and
 <a class="reference internal" href="object.html#c:function:PyObject_DelItem"><code class="xref c function docutils literal">PyObject_DelItem()</code></a>.</p>
 <dl class="c function">
-  <dt id="c:function:PyMapping_Check"><code class="sig-name">int PyMapping_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyMapping_Check" data-pagefind-title="PyMapping_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_Check(PyObject *o)</code></dt>
   <dd><p>Return <code>1</code> if the object provides the mapping protocol or supports slicing,
 and <code>0</code> otherwise.  Note that it returns <code>1</code> for Python classes with
 a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a> method, since in general it is impossible to
@@ -249,22 +251,22 @@ determine what type of keys the class supports. This function always succeeds.</
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_Size"><code class="sig-name">Py_ssize_t PyMapping_Size(PyObject *o)</code></dt>
-  <dt id="c:function:PyMapping_Length"><code class="sig-name">Py_ssize_t PyMapping_Length(PyObject *o)</code></dt>
+  <dt id="c:function:PyMapping_Size" data-pagefind-title="PyMapping_Size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyMapping_Size(PyObject *o)</code></dt>
+  <dt id="c:function:PyMapping_Length" data-pagefind-title="PyMapping_Length" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyMapping_Length(PyObject *o)</code></dt>
   <dd><span id="index-0"></span>
 <p>Returns the number of keys in object <em>o</em> on success, and <code>-1</code> on failure.
 This is equivalent to the Python expression <code>len(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_GetItemString"><code class="sig-name">PyObject* PyMapping_GetItemString(PyObject *o, const char *key)</code></dt>
+  <dt id="c:function:PyMapping_GetItemString" data-pagefind-title="PyMapping_GetItemString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMapping_GetItemString(PyObject *o, const char *key)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_GetItem"><code class="xref c function docutils literal">PyObject_GetItem()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_GetOptionalItem"><code class="sig-name">int PyMapping_GetOptionalItem(PyObject *obj, PyObject *key, PyObject **result)</code></dt>
+  <dt id="c:function:PyMapping_GetOptionalItem" data-pagefind-title="PyMapping_GetOptionalItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_GetOptionalItem(PyObject *obj, PyObject *key, PyObject **result)</code></dt>
   <dd><p>Variant of <a class="reference internal" href="object.html#c:function:PyObject_GetItem"><code class="xref c function docutils literal">PyObject_GetItem()</code></a> which doesn’t raise
 <a class="reference internal" href="../library/exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if the key is not found.</p>
 <p>If the key is found, return <code>1</code> and set <em>*result</em> to a new
@@ -279,7 +281,7 @@ set <em>*result</em> to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_GetOptionalItemString"><code class="sig-name">int PyMapping_GetOptionalItemString(PyObject *obj, const char *key, PyObject **result)</code></dt>
+  <dt id="c:function:PyMapping_GetOptionalItemString" data-pagefind-title="PyMapping_GetOptionalItemString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_GetOptionalItemString(PyObject *obj, const char *key, PyObject **result)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="mapping.html#c:function:PyMapping_GetOptionalItem"><code class="xref c function docutils literal">PyMapping_GetOptionalItem()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
@@ -289,26 +291,26 @@ rather than a :c:expr:`PyObject*`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_SetItemString"><code class="sig-name">int PyMapping_SetItemString(PyObject *o, const char *key, PyObject *v)</code></dt>
+  <dt id="c:function:PyMapping_SetItemString" data-pagefind-title="PyMapping_SetItemString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_SetItemString(PyObject *o, const char *key, PyObject *v)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_SetItem"><code class="xref c function docutils literal">PyObject_SetItem()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_DelItem"><code class="sig-name">int PyMapping_DelItem(PyObject *o, PyObject *key)</code></dt>
+  <dt id="c:function:PyMapping_DelItem" data-pagefind-title="PyMapping_DelItem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_DelItem(PyObject *o, PyObject *key)</code></dt>
   <dd><p>This is an alias of <a class="reference internal" href="object.html#c:function:PyObject_DelItem"><code class="xref c function docutils literal">PyObject_DelItem()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_DelItemString"><code class="sig-name">int PyMapping_DelItemString(PyObject *o, const char *key)</code></dt>
+  <dt id="c:function:PyMapping_DelItemString" data-pagefind-title="PyMapping_DelItemString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_DelItemString(PyObject *o, const char *key)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_DelItem"><code class="xref c function docutils literal">PyObject_DelItem()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_HasKeyWithError"><code class="sig-name">int PyMapping_HasKeyWithError(PyObject *o, PyObject *key)</code></dt>
+  <dt id="c:function:PyMapping_HasKeyWithError" data-pagefind-title="PyMapping_HasKeyWithError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_HasKeyWithError(PyObject *o, PyObject *key)</code></dt>
   <dd><p>Return <code>1</code> if the mapping object has the key <em>key</em> and <code>0</code> otherwise.
 This is equivalent to the Python expression <code>key in o</code>.
 On failure, return <code>-1</code>.</p>
@@ -318,7 +320,7 @@ On failure, return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_HasKeyStringWithError"><code class="sig-name">int PyMapping_HasKeyStringWithError(PyObject *o, const char *key)</code></dt>
+  <dt id="c:function:PyMapping_HasKeyStringWithError" data-pagefind-title="PyMapping_HasKeyStringWithError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_HasKeyStringWithError(PyObject *o, const char *key)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="mapping.html#c:function:PyMapping_HasKeyWithError"><code class="xref c function docutils literal">PyMapping_HasKeyWithError()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
@@ -328,7 +330,7 @@ rather than a :c:expr:`PyObject*`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_HasKey"><code class="sig-name">int PyMapping_HasKey(PyObject *o, PyObject *key)</code></dt>
+  <dt id="c:function:PyMapping_HasKey" data-pagefind-title="PyMapping_HasKey" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_HasKey(PyObject *o, PyObject *key)</code></dt>
   <dd><p>Return <code>1</code> if the mapping object has the key <em>key</em> and <code>0</code> otherwise.
 This is equivalent to the Python expression <code>key in o</code>.
 This function always succeeds.</p>
@@ -342,7 +344,7 @@ For proper error handling, use <a class="reference internal" href="mapping.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_HasKeyString"><code class="sig-name">int PyMapping_HasKeyString(PyObject *o, const char *key)</code></dt>
+  <dt id="c:function:PyMapping_HasKeyString" data-pagefind-title="PyMapping_HasKeyString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMapping_HasKeyString(PyObject *o, const char *key)</code></dt>
   <dd><p>This is the same as <a class="reference internal" href="mapping.html#c:function:PyMapping_HasKey"><code class="xref c function docutils literal">PyMapping_HasKey()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
@@ -358,7 +360,7 @@ For proper error handling, use <a class="reference internal" href="mapping.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_Keys"><code class="sig-name">PyObject* PyMapping_Keys(PyObject *o)</code></dt>
+  <dt id="c:function:PyMapping_Keys" data-pagefind-title="PyMapping_Keys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMapping_Keys(PyObject *o)</code></dt>
   <dd><p>On success, return a list of the keys in object <em>o</em>.  On failure, return
 <code>NULL</code>.</p>
 <div class="versionchanged">
@@ -368,7 +370,7 @@ For proper error handling, use <a class="reference internal" href="mapping.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_Values"><code class="sig-name">PyObject* PyMapping_Values(PyObject *o)</code></dt>
+  <dt id="c:function:PyMapping_Values" data-pagefind-title="PyMapping_Values" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMapping_Values(PyObject *o)</code></dt>
   <dd><p>On success, return a list of the values in object <em>o</em>.  On failure, return
 <code>NULL</code>.</p>
 <div class="versionchanged">
@@ -378,7 +380,7 @@ For proper error handling, use <a class="reference internal" href="mapping.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMapping_Items"><code class="sig-name">PyObject* PyMapping_Items(PyObject *o)</code></dt>
+  <dt id="c:function:PyMapping_Items" data-pagefind-title="PyMapping_Items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMapping_Items(PyObject *o)</code></dt>
   <dd><p>On success, return a list of the items in object <em>o</em>, where each item is a
 tuple containing a key-value pair.  On failure, return <code>NULL</code>.</p>
 <div class="versionchanged">

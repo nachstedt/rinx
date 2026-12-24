@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unicode Objects and Codecs — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -327,21 +329,21 @@ See <span class="target" id="index-1"></span><a class="pep reference external" h
 <p>These are the basic Unicode object types used for the Unicode implementation in
 Python:</p>
 <dl class="c member">
-  <dt id="c:member:PyUnicode_Type"><code class="sig-name">PyTypeObject PyUnicode_Type</code></dt>
+  <dt id="c:member:PyUnicode_Type" data-pagefind-title="PyUnicode_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyUnicode_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python Unicode type.
 It is exposed to Python code as <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyUnicodeIter_Type"><code class="sig-name">PyTypeObject PyUnicodeIter_Type</code></dt>
+  <dt id="c:member:PyUnicodeIter_Type" data-pagefind-title="PyUnicodeIter_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyUnicodeIter_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python Unicode
 iterator type. It is used to iterate over Unicode string objects.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:Py_UCS4"><code class="sig-name">Py_UCS4</code></dt>
-  <dt id="c:type:Py_UCS2"><code class="sig-name">Py_UCS2</code></dt>
-  <dt id="c:type:Py_UCS1"><code class="sig-name">Py_UCS1</code></dt>
+  <dt id="c:type:Py_UCS4" data-pagefind-title="Py_UCS4" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4</code></dt>
+  <dt id="c:type:Py_UCS2" data-pagefind-title="Py_UCS2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS2</code></dt>
+  <dt id="c:type:Py_UCS1" data-pagefind-title="Py_UCS1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS1</code></dt>
   <dd><p>These types are typedefs for unsigned integer types wide enough to contain
 characters of 32 bits, 16 bits and 8 bits, respectively.  When dealing with
 single Unicode characters, use <a class="reference internal" href="unicode.html#c:type:Py_UCS4"><code class="xref c type docutils literal">Py_UCS4</code></a>.</p>
@@ -351,9 +353,9 @@ single Unicode characters, use <a class="reference internal" href="unicode.html#
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyASCIIObject"><code class="sig-name">PyASCIIObject</code></dt>
-  <dt id="c:type:PyCompactUnicodeObject"><code class="sig-name">PyCompactUnicodeObject</code></dt>
-  <dt id="c:type:PyUnicodeObject"><code class="sig-name">PyUnicodeObject</code></dt>
+  <dt id="c:type:PyASCIIObject" data-pagefind-title="PyASCIIObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyASCIIObject</code></dt>
+  <dt id="c:type:PyCompactUnicodeObject" data-pagefind-title="PyCompactUnicodeObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyCompactUnicodeObject</code></dt>
+  <dt id="c:type:PyUnicodeObject" data-pagefind-title="PyUnicodeObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyUnicodeObject</code></dt>
   <dd><p>These subtypes of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represent a Python Unicode object.  In
 almost all cases, they shouldn’t be used directly, since all API functions
 that deal with Unicode objects take and return <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> pointers.</p>
@@ -365,19 +367,19 @@ that deal with Unicode objects take and return <a class="reference internal" hre
 <p>The following APIs are C macros and static inlined functions for fast checks and
 access to internal read-only data of Unicode objects:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Check"><code class="sig-name">int PyUnicode_Check(PyObject *obj)</code></dt>
+  <dt id="c:function:PyUnicode_Check" data-pagefind-title="PyUnicode_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_Check(PyObject *obj)</code></dt>
   <dd><p>Return true if the object <em>obj</em> is a Unicode object or an instance of a Unicode
 subtype.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_CheckExact"><code class="sig-name">int PyUnicode_CheckExact(PyObject *obj)</code></dt>
+  <dt id="c:function:PyUnicode_CheckExact" data-pagefind-title="PyUnicode_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_CheckExact(PyObject *obj)</code></dt>
   <dd><p>Return true if the object <em>obj</em> is a Unicode object, but not an instance of a
 subtype.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_GET_LENGTH"><code class="sig-name">Py_ssize_t PyUnicode_GET_LENGTH(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_GET_LENGTH" data-pagefind-title="PyUnicode_GET_LENGTH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_GET_LENGTH(PyObject *unicode)</code></dt>
   <dd><p>Return the length of the Unicode string, in code points.  <em>unicode</em> has to be a
 Unicode object in the “canonical” representation (not checked).</p>
 <div class="versionadded">
@@ -386,9 +388,9 @@ Unicode object in the “canonical” representation (not checked).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_1BYTE_DATA"><code class="sig-name">Py_UCS1* PyUnicode_1BYTE_DATA(PyObject *unicode)</code></dt>
-  <dt id="c:function:PyUnicode_2BYTE_DATA"><code class="sig-name">Py_UCS2* PyUnicode_2BYTE_DATA(PyObject *unicode)</code></dt>
-  <dt id="c:function:PyUnicode_4BYTE_DATA"><code class="sig-name">Py_UCS4* PyUnicode_4BYTE_DATA(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_1BYTE_DATA" data-pagefind-title="PyUnicode_1BYTE_DATA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS1* PyUnicode_1BYTE_DATA(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_2BYTE_DATA" data-pagefind-title="PyUnicode_2BYTE_DATA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS2* PyUnicode_2BYTE_DATA(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_4BYTE_DATA" data-pagefind-title="PyUnicode_4BYTE_DATA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4* PyUnicode_4BYTE_DATA(PyObject *unicode)</code></dt>
   <dd><p>Return a pointer to the canonical representation cast to UCS1, UCS2 or UCS4
 integer types for direct character access.  No checks are performed if the
 canonical representation has the correct character size; use
@@ -399,9 +401,9 @@ canonical representation has the correct character size; use
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyUnicode_1BYTE_KIND"><code class="sig-name">PyUnicode_1BYTE_KIND</code></dt>
-  <dt id="c:macro:PyUnicode_2BYTE_KIND"><code class="sig-name">PyUnicode_2BYTE_KIND</code></dt>
-  <dt id="c:macro:PyUnicode_4BYTE_KIND"><code class="sig-name">PyUnicode_4BYTE_KIND</code></dt>
+  <dt id="c:macro:PyUnicode_1BYTE_KIND" data-pagefind-title="PyUnicode_1BYTE_KIND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyUnicode_1BYTE_KIND</code></dt>
+  <dt id="c:macro:PyUnicode_2BYTE_KIND" data-pagefind-title="PyUnicode_2BYTE_KIND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyUnicode_2BYTE_KIND</code></dt>
+  <dt id="c:macro:PyUnicode_4BYTE_KIND" data-pagefind-title="PyUnicode_4BYTE_KIND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyUnicode_4BYTE_KIND</code></dt>
   <dd><p>Return values of the <a class="reference internal" href="unicode.html#c:function:PyUnicode_KIND"><code class="xref c function docutils literal">PyUnicode_KIND()</code></a> macro.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -413,7 +415,7 @@ canonical representation has the correct character size; use
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_KIND"><code class="sig-name">int PyUnicode_KIND(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_KIND" data-pagefind-title="PyUnicode_KIND" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_KIND(PyObject *unicode)</code></dt>
   <dd><p>Return one of the PyUnicode kind constants (see above) that indicate how many
 bytes per character this Unicode object uses to store its data.  <em>unicode</em> has to
 be a Unicode object in the “canonical” representation (not checked).</p>
@@ -423,7 +425,7 @@ be a Unicode object in the “canonical” representation (not checked).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DATA"><code class="sig-name">void* PyUnicode_DATA(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_DATA" data-pagefind-title="PyUnicode_DATA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyUnicode_DATA(PyObject *unicode)</code></dt>
   <dd><p>Return a void pointer to the raw Unicode buffer.  <em>unicode</em> has to be a Unicode
 object in the “canonical” representation (not checked).</p>
 <div class="versionadded">
@@ -432,7 +434,7 @@ object in the “canonical” representation (not checked).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_WRITE"><code class="sig-name">void PyUnicode_WRITE(int kind, void *data, Py_ssize_t index, Py_UCS4 value)</code></dt>
+  <dt id="c:function:PyUnicode_WRITE" data-pagefind-title="PyUnicode_WRITE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyUnicode_WRITE(int kind, void *data, Py_ssize_t index, Py_UCS4 value)</code></dt>
   <dd><p>Write the code point <em>value</em> to the given zero-based <em>index</em> in a string.</p>
 <p>The <em>kind</em> value and <em>data</em> pointer must have been obtained from a
 string using <a class="reference internal" href="unicode.html#c:function:PyUnicode_KIND"><code class="xref c function docutils literal">PyUnicode_KIND()</code></a> and <a class="reference internal" href="unicode.html#c:function:PyUnicode_DATA"><code class="xref c function docutils literal">PyUnicode_DATA()</code></a>
@@ -447,7 +449,7 @@ and is intended for usage in loops.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_READ"><code class="sig-name">Py_UCS4 PyUnicode_READ(int kind, void *data, Py_ssize_t index)</code></dt>
+  <dt id="c:function:PyUnicode_READ" data-pagefind-title="PyUnicode_READ" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 PyUnicode_READ(int kind, void *data, Py_ssize_t index)</code></dt>
   <dd><p>Read a code point from a canonical representation <em>data</em> (as obtained with
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_DATA"><code class="xref c function docutils literal">PyUnicode_DATA()</code></a>).  No checks or ready calls are performed.</p>
 <div class="versionadded">
@@ -456,7 +458,7 @@ and is intended for usage in loops.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_READ_CHAR"><code class="sig-name">Py_UCS4 PyUnicode_READ_CHAR(PyObject *unicode, Py_ssize_t index)</code></dt>
+  <dt id="c:function:PyUnicode_READ_CHAR" data-pagefind-title="PyUnicode_READ_CHAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 PyUnicode_READ_CHAR(PyObject *unicode, Py_ssize_t index)</code></dt>
   <dd><p>Read a character from a Unicode object <em>unicode</em>, which must be in the “canonical”
 representation.  This is less efficient than <a class="reference internal" href="unicode.html#c:function:PyUnicode_READ"><code class="xref c function docutils literal">PyUnicode_READ()</code></a> if you
 do multiple consecutive reads.</p>
@@ -466,7 +468,7 @@ do multiple consecutive reads.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_MAX_CHAR_VALUE"><code class="sig-name">Py_UCS4 PyUnicode_MAX_CHAR_VALUE(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_MAX_CHAR_VALUE" data-pagefind-title="PyUnicode_MAX_CHAR_VALUE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 PyUnicode_MAX_CHAR_VALUE(PyObject *unicode)</code></dt>
   <dd><p>Return the maximum code point that is suitable for creating another string
 based on <em>unicode</em>, which must be in the “canonical” representation.  This is
 always an approximation but more efficient than iterating over the string.</p>
@@ -476,7 +478,7 @@ always an approximation but more efficient than iterating over the string.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_IsIdentifier"><code class="sig-name">int PyUnicode_IsIdentifier(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_IsIdentifier" data-pagefind-title="PyUnicode_IsIdentifier" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_IsIdentifier(PyObject *unicode)</code></dt>
   <dd><p>Return <code>1</code> if the string is a valid identifier according to the language
 definition, section <a href="../reference/lexical_analysis.html#identifiers">Names (identifiers and keywords)</a>. Return <code>0</code> otherwise.</p>
 <div class="versionchanged">
@@ -487,7 +489,7 @@ is not ready.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_IS_ASCII"><code class="sig-name">unsigned int PyUnicode_IS_ASCII(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_IS_ASCII" data-pagefind-title="PyUnicode_IS_ASCII" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned int PyUnicode_IS_ASCII(PyObject *unicode)</code></dt>
   <dd><p>Return true if the string only contains ASCII characters.
 Equivalent to <a class="reference internal" href="../library/stdtypes.html#py:method:str.isascii"><code class="xref py method docutils literal">str.isascii()</code></a>.</p>
 <div class="versionadded">
@@ -500,125 +502,125 @@ Equivalent to <a class="reference internal" href="../library/stdtypes.html#py:me
 are available through these macros which are mapped to C functions depending on
 the Python configuration.</p>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISSPACE"><code class="sig-name">int Py_UNICODE_ISSPACE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISSPACE" data-pagefind-title="Py_UNICODE_ISSPACE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISSPACE(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is a whitespace character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISLOWER"><code class="sig-name">int Py_UNICODE_ISLOWER(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISLOWER" data-pagefind-title="Py_UNICODE_ISLOWER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISLOWER(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is a lowercase character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISUPPER"><code class="sig-name">int Py_UNICODE_ISUPPER(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISUPPER" data-pagefind-title="Py_UNICODE_ISUPPER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISUPPER(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is an uppercase character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISTITLE"><code class="sig-name">int Py_UNICODE_ISTITLE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISTITLE" data-pagefind-title="Py_UNICODE_ISTITLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISTITLE(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is a titlecase character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISLINEBREAK"><code class="sig-name">int Py_UNICODE_ISLINEBREAK(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISLINEBREAK" data-pagefind-title="Py_UNICODE_ISLINEBREAK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISLINEBREAK(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is a linebreak character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISDECIMAL"><code class="sig-name">int Py_UNICODE_ISDECIMAL(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISDECIMAL" data-pagefind-title="Py_UNICODE_ISDECIMAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISDECIMAL(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is a decimal character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISDIGIT"><code class="sig-name">int Py_UNICODE_ISDIGIT(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISDIGIT" data-pagefind-title="Py_UNICODE_ISDIGIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISDIGIT(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is a digit character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISNUMERIC"><code class="sig-name">int Py_UNICODE_ISNUMERIC(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISNUMERIC" data-pagefind-title="Py_UNICODE_ISNUMERIC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISNUMERIC(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is a numeric character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISALPHA"><code class="sig-name">int Py_UNICODE_ISALPHA(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISALPHA" data-pagefind-title="Py_UNICODE_ISALPHA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISALPHA(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is an alphabetic character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISALNUM"><code class="sig-name">int Py_UNICODE_ISALNUM(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISALNUM" data-pagefind-title="Py_UNICODE_ISALNUM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISALNUM(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is an alphanumeric character.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_ISPRINTABLE"><code class="sig-name">int Py_UNICODE_ISPRINTABLE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_ISPRINTABLE" data-pagefind-title="Py_UNICODE_ISPRINTABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_ISPRINTABLE(Py_UCS4 ch)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether <em>ch</em> is a printable character,
 in the sense of <a class="reference internal" href="../library/stdtypes.html#py:method:str.isprintable"><code class="xref py method docutils literal">str.isprintable()</code></a>.</p>
 </dd>
 </dl>
 <p>These APIs can be used for fast direct character conversions:</p>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_TOLOWER"><code class="sig-name">Py_UCS4 Py_UNICODE_TOLOWER(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_TOLOWER" data-pagefind-title="Py_UNICODE_TOLOWER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 Py_UNICODE_TOLOWER(Py_UCS4 ch)</code></dt>
   <dd><p>Return the character <em>ch</em> converted to lower case.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_TOUPPER"><code class="sig-name">Py_UCS4 Py_UNICODE_TOUPPER(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_TOUPPER" data-pagefind-title="Py_UNICODE_TOUPPER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 Py_UNICODE_TOUPPER(Py_UCS4 ch)</code></dt>
   <dd><p>Return the character <em>ch</em> converted to upper case.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_TOTITLE"><code class="sig-name">Py_UCS4 Py_UNICODE_TOTITLE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_TOTITLE" data-pagefind-title="Py_UNICODE_TOTITLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 Py_UNICODE_TOTITLE(Py_UCS4 ch)</code></dt>
   <dd><p>Return the character <em>ch</em> converted to title case.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_TODECIMAL"><code class="sig-name">int Py_UNICODE_TODECIMAL(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_TODECIMAL" data-pagefind-title="Py_UNICODE_TODECIMAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_TODECIMAL(Py_UCS4 ch)</code></dt>
   <dd><p>Return the character <em>ch</em> converted to a decimal positive integer.  Return
 <code>-1</code> if this is not possible.  This function does not raise exceptions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_TODIGIT"><code class="sig-name">int Py_UNICODE_TODIGIT(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_TODIGIT" data-pagefind-title="Py_UNICODE_TODIGIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_TODIGIT(Py_UCS4 ch)</code></dt>
   <dd><p>Return the character <em>ch</em> converted to a single digit integer. Return <code>-1</code> if
 this is not possible.  This function does not raise exceptions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_TONUMERIC"><code class="sig-name">double Py_UNICODE_TONUMERIC(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_TONUMERIC" data-pagefind-title="Py_UNICODE_TONUMERIC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double Py_UNICODE_TONUMERIC(Py_UCS4 ch)</code></dt>
   <dd><p>Return the character <em>ch</em> converted to a double. Return <code>-1.0</code> if this is not
 possible.  This function does not raise exceptions.</p>
 </dd>
 </dl>
 <p>These APIs can be used to work with surrogates:</p>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_IS_SURROGATE"><code class="sig-name">int Py_UNICODE_IS_SURROGATE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_IS_SURROGATE" data-pagefind-title="Py_UNICODE_IS_SURROGATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_IS_SURROGATE(Py_UCS4 ch)</code></dt>
   <dd><p>Check if <em>ch</em> is a surrogate (<code>0xD800 &lt;= ch &lt;= 0xDFFF</code>).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_IS_HIGH_SURROGATE"><code class="sig-name">int Py_UNICODE_IS_HIGH_SURROGATE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_IS_HIGH_SURROGATE" data-pagefind-title="Py_UNICODE_IS_HIGH_SURROGATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_IS_HIGH_SURROGATE(Py_UCS4 ch)</code></dt>
   <dd><p>Check if <em>ch</em> is a high surrogate (<code>0xD800 &lt;= ch &lt;= 0xDBFF</code>).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_IS_LOW_SURROGATE"><code class="sig-name">int Py_UNICODE_IS_LOW_SURROGATE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_IS_LOW_SURROGATE" data-pagefind-title="Py_UNICODE_IS_LOW_SURROGATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int Py_UNICODE_IS_LOW_SURROGATE(Py_UCS4 ch)</code></dt>
   <dd><p>Check if <em>ch</em> is a low surrogate (<code>0xDC00 &lt;= ch &lt;= 0xDFFF</code>).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_HIGH_SURROGATE"><code class="sig-name">Py_UCS4 Py_UNICODE_HIGH_SURROGATE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_HIGH_SURROGATE" data-pagefind-title="Py_UNICODE_HIGH_SURROGATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 Py_UNICODE_HIGH_SURROGATE(Py_UCS4 ch)</code></dt>
   <dd><p>Return the high UTF-16 surrogate (<code>0xD800</code> to <code>0xDBFF</code>) for a Unicode
 code point in the range <code>[0x10000; 0x10FFFF]</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_LOW_SURROGATE"><code class="sig-name">Py_UCS4 Py_UNICODE_LOW_SURROGATE(Py_UCS4 ch)</code></dt>
+  <dt id="c:function:Py_UNICODE_LOW_SURROGATE" data-pagefind-title="Py_UNICODE_LOW_SURROGATE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 Py_UNICODE_LOW_SURROGATE(Py_UCS4 ch)</code></dt>
   <dd><p>Return the low UTF-16 surrogate (<code>0xDC00</code> to <code>0xDFFF</code>) for a Unicode
 code point in the range <code>[0x10000; 0x10FFFF]</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:Py_UNICODE_JOIN_SURROGATES"><code class="sig-name">Py_UCS4 Py_UNICODE_JOIN_SURROGATES(Py_UCS4 high, Py_UCS4 low)</code></dt>
+  <dt id="c:function:Py_UNICODE_JOIN_SURROGATES" data-pagefind-title="Py_UNICODE_JOIN_SURROGATES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 Py_UNICODE_JOIN_SURROGATES(Py_UCS4 high, Py_UCS4 low)</code></dt>
   <dd><p>Join two surrogate code points and return a single <a class="reference internal" href="unicode.html#c:type:Py_UCS4"><code class="xref c type docutils literal">Py_UCS4</code></a> value.
 <em>high</em> and <em>low</em> are respectively the leading and trailing surrogates in a
 surrogate pair. <em>high</em> must be in the range <code>[0xD800; 0xDBFF]</code> and <em>low</em> must
@@ -629,7 +631,7 @@ be in the range <code>[0xDC00; 0xDFFF]</code>.</p>
 <p>To create Unicode objects and access their basic sequence properties, use these
 APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_New"><code class="sig-name">PyObject* PyUnicode_New(Py_ssize_t size, Py_UCS4 maxchar)</code></dt>
+  <dt id="c:function:PyUnicode_New" data-pagefind-title="PyUnicode_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_New(Py_ssize_t size, Py_UCS4 maxchar)</code></dt>
   <dd><p>Create a new Unicode object.  <em>maxchar</em> should be the true maximum code point
 to be placed in the string.  As an approximation, it can be rounded up to the
 nearest value in the sequence 127, 255, 65535, 1114111.</p>
@@ -662,7 +664,7 @@ functions below.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromKindAndData"><code class="sig-name">PyObject* PyUnicode_FromKindAndData(int kind, const void *buffer, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicode_FromKindAndData" data-pagefind-title="PyUnicode_FromKindAndData" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_FromKindAndData(int kind, const void *buffer, Py_ssize_t size)</code></dt>
   <dd><p>Create a new Unicode object with the given <em>kind</em> (possible values are
 <a class="reference internal" href="unicode.html#c:macro:PyUnicode_1BYTE_KIND"><code class="xref c macro docutils literal">PyUnicode_1BYTE_KIND</code></a> etc., as returned by
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_KIND"><code class="xref c function docutils literal">PyUnicode_KIND()</code></a>).  The <em>buffer</em> must point to an array of <em>size</em>
@@ -678,7 +680,7 @@ the UCS1 range, it will be transformed into UCS1
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromStringAndSize"><code class="sig-name">PyObject* PyUnicode_FromStringAndSize(const char *str, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicode_FromStringAndSize" data-pagefind-title="PyUnicode_FromStringAndSize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_FromStringAndSize(const char *str, Py_ssize_t size)</code></dt>
   <dd><p>Create a Unicode object from the char buffer <em>str</em>.  The bytes will be
 interpreted as being UTF-8 encoded.  The buffer is copied into the new
 object.
@@ -698,13 +700,13 @@ not allowed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromString"><code class="sig-name">PyObject *PyUnicode_FromString(const char *str)</code></dt>
+  <dt id="c:function:PyUnicode_FromString" data-pagefind-title="PyUnicode_FromString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyUnicode_FromString(const char *str)</code></dt>
   <dd><p>Create a Unicode object from a UTF-8 encoded null-terminated char buffer
 <em>str</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromFormat"><code class="sig-name">PyObject* PyUnicode_FromFormat(const char *format, ...)</code></dt>
+  <dt id="c:function:PyUnicode_FromFormat" data-pagefind-title="PyUnicode_FromFormat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_FromFormat(const char *format, ...)</code></dt>
   <dd><p>Take a C <a href="#" class="broken-link"><code class="xref c function docutils literal">printf()</code></a>-style <em>format</em> string and a variable number of
 arguments, calculate the size of the resulting Python Unicode string and return
 a string with the values formatted into it.  The variable arguments must be C
@@ -1029,13 +1031,13 @@ copied as-is to the result string, and any extra arguments discarded.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromFormatV"><code class="sig-name">PyObject* PyUnicode_FromFormatV(const char *format, va_list vargs)</code></dt>
+  <dt id="c:function:PyUnicode_FromFormatV" data-pagefind-title="PyUnicode_FromFormatV" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_FromFormatV(const char *format, va_list vargs)</code></dt>
   <dd><p>Identical to <a class="reference internal" href="unicode.html#c:function:PyUnicode_FromFormat"><code class="xref c function docutils literal">PyUnicode_FromFormat()</code></a> except that it takes exactly two
 arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromObject"><code class="sig-name">PyObject* PyUnicode_FromObject(PyObject *obj)</code></dt>
+  <dt id="c:function:PyUnicode_FromObject" data-pagefind-title="PyUnicode_FromObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_FromObject(PyObject *obj)</code></dt>
   <dd><p>Copy an instance of a Unicode subtype to a new true Unicode object if
 necessary. If <em>obj</em> is already a true Unicode object (not a subtype),
 return a new <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the object.</p>
@@ -1043,14 +1045,14 @@ return a new <a class="reference internal" href="../glossary.html#term-strong-re
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromOrdinal"><code class="sig-name">PyObject* PyUnicode_FromOrdinal(int ordinal)</code></dt>
+  <dt id="c:function:PyUnicode_FromOrdinal" data-pagefind-title="PyUnicode_FromOrdinal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_FromOrdinal(int ordinal)</code></dt>
   <dd><p>Create a Unicode Object from the given Unicode code point <em>ordinal</em>.</p>
 <p>The ordinal must be in <code>range(0x110000)</code>. A <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
 raised in the case it is not.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromEncodedObject"><code class="sig-name">PyObject* PyUnicode_FromEncodedObject(PyObject *obj, const char *encoding, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_FromEncodedObject" data-pagefind-title="PyUnicode_FromEncodedObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_FromEncodedObject(PyObject *obj, const char *encoding, const char *errors)</code></dt>
   <dd><p>Decode an encoded object <em>obj</em> to a Unicode object.</p>
 <p><a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> and other
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a>
@@ -1064,7 +1066,7 @@ decref’ing the returned objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Append"><code class="sig-name">void PyUnicode_Append(PyObject **p_left, PyObject *right)</code></dt>
+  <dt id="c:function:PyUnicode_Append" data-pagefind-title="PyUnicode_Append" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyUnicode_Append(PyObject **p_left, PyObject *right)</code></dt>
   <dd><p>Append the string <em>right</em> to the end of <em>p_left</em>.
 <em>p_left</em> must point to a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to a Unicode object;
 <code class="xref c function docutils literal">PyUnicode_Append()</code> releases (“steals”) this reference.</p>
@@ -1073,13 +1075,13 @@ decref’ing the returned objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AppendAndDel"><code class="sig-name">void PyUnicode_AppendAndDel(PyObject **p_left, PyObject *right)</code></dt>
+  <dt id="c:function:PyUnicode_AppendAndDel" data-pagefind-title="PyUnicode_AppendAndDel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyUnicode_AppendAndDel(PyObject **p_left, PyObject *right)</code></dt>
   <dd><p>The function is similar to <a class="reference internal" href="unicode.html#c:function:PyUnicode_Append"><code class="xref c function docutils literal">PyUnicode_Append()</code></a>, with the only
 difference being that it decrements the reference count of <em>right</em> by one.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_BuildEncodingMap"><code class="sig-name">PyObject* PyUnicode_BuildEncodingMap(PyObject* string)</code></dt>
+  <dt id="c:function:PyUnicode_BuildEncodingMap" data-pagefind-title="PyUnicode_BuildEncodingMap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_BuildEncodingMap(PyObject* string)</code></dt>
   <dd><p>Return a mapping suitable for decoding a custom single-byte encoding.
 Given a Unicode string <em>string</em> of up to 256 characters representing an encoding
 table, returns either a compact internal mapping object or a dictionary
@@ -1091,7 +1093,7 @@ return <code>NULL</code> on invalid input.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_GetDefaultEncoding"><code class="sig-name">const char* PyUnicode_GetDefaultEncoding(void)</code></dt>
+  <dt id="c:function:PyUnicode_GetDefaultEncoding" data-pagefind-title="PyUnicode_GetDefaultEncoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyUnicode_GetDefaultEncoding(void)</code></dt>
   <dd><p>Return the name of the default string encoding, <code>"utf-8"</code>.
 See <a class="reference internal" href="../library/sys.html#py:function:sys.getdefaultencoding"><code class="xref py function docutils literal">sys.getdefaultencoding()</code></a>.</p>
 <p>The returned string does not need to be freed, and is valid
@@ -1099,7 +1101,7 @@ until interpreter shutdown.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_GetLength"><code class="sig-name">Py_ssize_t PyUnicode_GetLength(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_GetLength" data-pagefind-title="PyUnicode_GetLength" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_GetLength(PyObject *unicode)</code></dt>
   <dd><p>Return the length of the Unicode object, in code points.</p>
 <p>On error, set an exception and return <code>-1</code>.</p>
 <div class="versionadded">
@@ -1108,7 +1110,7 @@ until interpreter shutdown.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_CopyCharacters"><code class="sig-name">Py_ssize_t PyUnicode_CopyCharacters(PyObject *to, Py_ssize_t to_start, PyObject *from, Py_ssize_t from_start, Py_ssize_t how_many)</code></dt>
+  <dt id="c:function:PyUnicode_CopyCharacters" data-pagefind-title="PyUnicode_CopyCharacters" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_CopyCharacters(PyObject *to, Py_ssize_t to_start, PyObject *from, Py_ssize_t from_start, Py_ssize_t how_many)</code></dt>
   <dd><p>Copy characters from one Unicode object into another.  This function performs
 character conversion when necessary and falls back to <code class="xref c function docutils literal">memcpy()</code> if
 possible.  Returns <code>-1</code> and sets an exception on error, otherwise returns
@@ -1121,7 +1123,7 @@ See <a class="reference internal" href="unicode.html#c:function:PyUnicode_New"><
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Resize"><code class="sig-name">int PyUnicode_Resize(PyObject **unicode, Py_ssize_t length);</code></dt>
+  <dt id="c:function:PyUnicode_Resize" data-pagefind-title="PyUnicode_Resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_Resize(PyObject **unicode, Py_ssize_t length);</code></dt>
   <dd><p>Resize a Unicode object <em>*unicode</em> to the new <em>length</em> in code points.</p>
 <p>Try to resize the string in place (which is usually faster than allocating
 a new string and copying characters), or create a new string.</p>
@@ -1133,7 +1135,7 @@ string in canonical representation.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Fill"><code class="sig-name">Py_ssize_t PyUnicode_Fill(PyObject *unicode, Py_ssize_t start, Py_ssize_t length, Py_UCS4 fill_char)</code></dt>
+  <dt id="c:function:PyUnicode_Fill" data-pagefind-title="PyUnicode_Fill" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_Fill(PyObject *unicode, Py_ssize_t start, Py_ssize_t length, Py_UCS4 fill_char)</code></dt>
   <dd><p>Fill a string with a character: write <em>fill_char</em> into
 <code>unicode[start:start+length]</code>.</p>
 <p>Fail if <em>fill_char</em> is bigger than the string maximum character, or if the
@@ -1148,7 +1150,7 @@ exception on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_WriteChar"><code class="sig-name">int PyUnicode_WriteChar(PyObject *unicode, Py_ssize_t index, Py_UCS4 character)</code></dt>
+  <dt id="c:function:PyUnicode_WriteChar" data-pagefind-title="PyUnicode_WriteChar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_WriteChar(PyObject *unicode, Py_ssize_t index, Py_UCS4 character)</code></dt>
   <dd><p>Write a <em>character</em> to the string <em>unicode</em> at the zero-based <em>index</em>.
 Return <code>0</code> on success, <code>-1</code> on error with an exception set.</p>
 <p>This function checks that <em>unicode</em> is a Unicode object, that the index is
@@ -1163,7 +1165,7 @@ See <a class="reference internal" href="unicode.html#c:function:PyUnicode_New"><
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_ReadChar"><code class="sig-name">Py_UCS4 PyUnicode_ReadChar(PyObject *unicode, Py_ssize_t index)</code></dt>
+  <dt id="c:function:PyUnicode_ReadChar" data-pagefind-title="PyUnicode_ReadChar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4 PyUnicode_ReadChar(PyObject *unicode, Py_ssize_t index)</code></dt>
   <dd><p>Read a character from a string.  This function checks that <em>unicode</em> is a
 Unicode object and the index is not out of bounds, in contrast to
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_READ_CHAR"><code class="xref c function docutils literal">PyUnicode_READ_CHAR()</code></a>, which performs no error checking.</p>
@@ -1174,7 +1176,7 @@ Unicode object and the index is not out of bounds, in contrast to
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Substring"><code class="sig-name">PyObject* PyUnicode_Substring(PyObject *unicode, Py_ssize_t start, Py_ssize_t end)</code></dt>
+  <dt id="c:function:PyUnicode_Substring" data-pagefind-title="PyUnicode_Substring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Substring(PyObject *unicode, Py_ssize_t start, Py_ssize_t end)</code></dt>
   <dd><p>Return a substring of <em>unicode</em>, from character index <em>start</em> (included) to
 character index <em>end</em> (excluded).  Negative indices are not supported.
 On error, set an exception and return <code>NULL</code>.</p>
@@ -1184,7 +1186,7 @@ On error, set an exception and return <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsUCS4"><code class="sig-name">Py_UCS4* PyUnicode_AsUCS4(PyObject *unicode, Py_UCS4 *buffer, Py_ssize_t buflen, int copy_null)</code></dt>
+  <dt id="c:function:PyUnicode_AsUCS4" data-pagefind-title="PyUnicode_AsUCS4" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4* PyUnicode_AsUCS4(PyObject *unicode, Py_UCS4 *buffer, Py_ssize_t buflen, int copy_null)</code></dt>
   <dd><p>Copy the string <em>unicode</em> into a UCS4 buffer, including a null character, if
 <em>copy_null</em> is set.  Returns <code>NULL</code> and sets an exception on error (in
 particular, a <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> if <em>buflen</em> is smaller than the length of
@@ -1195,7 +1197,7 @@ particular, a <a class="reference internal" href="../library/exceptions.html#py:
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsUCS4Copy"><code class="sig-name">Py_UCS4* PyUnicode_AsUCS4Copy(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsUCS4Copy" data-pagefind-title="PyUnicode_AsUCS4Copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UCS4* PyUnicode_AsUCS4Copy(PyObject *unicode)</code></dt>
   <dd><p>Copy the string <em>unicode</em> into a new UCS4 buffer that is allocated using
 <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>.  If this fails, <code>NULL</code> is returned with a
 <a class="reference internal" href="../library/exceptions.html#py:exception:MemoryError"><code class="xref py exception docutils literal">MemoryError</code></a> set.  The returned buffer always has an extra
@@ -1209,7 +1211,7 @@ null code point appended.</p>
 <p>The current locale encoding can be used to decode text from the operating
 system.</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeLocaleAndSize"><code class="sig-name">PyObject* PyUnicode_DecodeLocaleAndSize(const char *str, Py_ssize_t length, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeLocaleAndSize" data-pagefind-title="PyUnicode_DecodeLocaleAndSize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeLocaleAndSize(const char *str, Py_ssize_t length, const char *errors)</code></dt>
   <dd><p>Decode a string from UTF-8 on Android and VxWorks, or from the current
 locale encoding on other platforms. The supported
 error handlers are <code>"strict"</code> and <code>"surrogateescape"</code>
@@ -1236,7 +1238,7 @@ used for <code>strict</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeLocale"><code class="sig-name">PyObject* PyUnicode_DecodeLocale(const char *str, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeLocale" data-pagefind-title="PyUnicode_DecodeLocale" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeLocale(const char *str, const char *errors)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeLocaleAndSize"><code class="xref c function docutils literal">PyUnicode_DecodeLocaleAndSize()</code></a>, but compute the string
 length using <code class="xref c function docutils literal">strlen()</code>.</p>
 <div class="versionadded">
@@ -1245,7 +1247,7 @@ length using <code class="xref c function docutils literal">strlen()</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_EncodeLocale"><code class="sig-name">PyObject* PyUnicode_EncodeLocale(PyObject *unicode, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_EncodeLocale" data-pagefind-title="PyUnicode_EncodeLocale" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_EncodeLocale(PyObject *unicode, const char *errors)</code></dt>
   <dd><p>Encode a Unicode object to UTF-8 on Android and VxWorks, or to the current
 locale encoding on other platforms. The
 supported error handlers are <code>"strict"</code> and <code>"surrogateescape"</code>
@@ -1279,7 +1281,7 @@ error handler</span></a> (<span class="target" id="index-4"></span><a class="pep
 converter should be used, passing <code class="xref c function docutils literal">PyUnicode_FSConverter()</code> as the
 conversion function:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FSConverter"><code class="sig-name">int PyUnicode_FSConverter(PyObject* obj, void* result)</code></dt>
+  <dt id="c:function:PyUnicode_FSConverter" data-pagefind-title="PyUnicode_FSConverter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_FSConverter(PyObject* obj, void* result)</code></dt>
   <dd><p><a href="arg.html#arg-parsing">PyArg_Parse* converter</a>: encode <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects – obtained directly or
 through the <a class="reference internal" href="../library/os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a> interface – to <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> using
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_EncodeFSDefault"><code class="xref c function docutils literal">PyUnicode_EncodeFSDefault()</code></a>; <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects are output as-is.
@@ -1306,7 +1308,7 @@ stored in the variable referred by <em>result</em> and returns <code>1</code>.</
 converter should be used, passing <code class="xref c function docutils literal">PyUnicode_FSDecoder()</code> as the
 conversion function:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FSDecoder"><code class="sig-name">int PyUnicode_FSDecoder(PyObject* obj, void* result)</code></dt>
+  <dt id="c:function:PyUnicode_FSDecoder" data-pagefind-title="PyUnicode_FSDecoder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_FSDecoder(PyObject* obj, void* result)</code></dt>
   <dd><p><a href="arg.html#arg-parsing">PyArg_Parse* converter</a>: decode <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects – obtained either
 directly or indirectly through the <a class="reference internal" href="../library/os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a> interface – to
 <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> using <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeFSDefaultAndSize"><code class="xref c function docutils literal">PyUnicode_DecodeFSDefaultAndSize()</code></a>; <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
@@ -1331,7 +1333,7 @@ to the object referred to by <em>result</em> and return <code>1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeFSDefaultAndSize"><code class="sig-name">PyObject* PyUnicode_DecodeFSDefaultAndSize(const char *str, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeFSDefaultAndSize" data-pagefind-title="PyUnicode_DecodeFSDefaultAndSize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeFSDefaultAndSize(const char *str, Py_ssize_t size)</code></dt>
   <dd><p>Decode a string from the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.</p>
 <p>If you need to decode a string from the current locale encoding, use
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeLocaleAndSize"><code class="xref c function docutils literal">PyUnicode_DecodeLocaleAndSize()</code></a>.</p>
@@ -1346,7 +1348,7 @@ to the object referred to by <em>result</em> and return <code>1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeFSDefault"><code class="sig-name">PyObject* PyUnicode_DecodeFSDefault(const char *str)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeFSDefault" data-pagefind-title="PyUnicode_DecodeFSDefault" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeFSDefault(const char *str)</code></dt>
   <dd><p>Decode a null-terminated string from the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and
 error handler</span></a>.</p>
 <p>If the string length is known, use
@@ -1358,7 +1360,7 @@ error handler</span></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_EncodeFSDefault"><code class="sig-name">PyObject* PyUnicode_EncodeFSDefault(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_EncodeFSDefault" data-pagefind-title="PyUnicode_EncodeFSDefault" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_EncodeFSDefault(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object to the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error
 handler</span></a>, and return <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>. Note that the resulting <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 object can contain null bytes.</p>
@@ -1380,7 +1382,7 @@ object can contain null bytes.</p>
 <h3 id="wchar-t-support">wchar_t Support</h3>
 <p><a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> support for platforms which support it:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FromWideChar"><code class="sig-name">PyObject* PyUnicode_FromWideChar(const wchar_t *wstr, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicode_FromWideChar" data-pagefind-title="PyUnicode_FromWideChar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_FromWideChar(const wchar_t *wstr, Py_ssize_t size)</code></dt>
   <dd><p>Create a Unicode object from the <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> buffer <em>wstr</em> of the given <em>size</em>.
 Passing <code>-1</code> as the <em>size</em> indicates that the function must itself compute the length,
 using <code class="xref c function docutils literal">wcslen()</code>.
@@ -1388,7 +1390,7 @@ Return <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsWideChar"><code class="sig-name">Py_ssize_t PyUnicode_AsWideChar(PyObject *unicode, wchar_t *wstr, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicode_AsWideChar" data-pagefind-title="PyUnicode_AsWideChar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_AsWideChar(PyObject *unicode, wchar_t *wstr, Py_ssize_t size)</code></dt>
   <dd><p>Copy the Unicode object contents into the <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> buffer <em>wstr</em>.  At most
 <em>size</em> <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> characters are copied (excluding a possibly trailing
 null termination character).  Return the number of <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> characters
@@ -1404,7 +1406,7 @@ when used with most C functions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsWideCharString"><code class="sig-name">wchar_t* PyUnicode_AsWideCharString(PyObject *unicode, Py_ssize_t *size)</code></dt>
+  <dt id="c:function:PyUnicode_AsWideCharString" data-pagefind-title="PyUnicode_AsWideCharString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wchar_t* PyUnicode_AsWideCharString(PyObject *unicode, Py_ssize_t *size)</code></dt>
   <dd><p>Convert the Unicode object to a wide character string. The output string
 always ends with a null character. If <em>size</em> is not <code>NULL</code>, write the number
 of wide characters (excluding the trailing null termination character) into
@@ -1445,7 +1447,7 @@ generic ones are documented for simplicity.</p>
 <h3 id="generic-codecs">Generic Codecs</h3>
 <p>The following macro is provided:</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_UNICODE_REPLACEMENT_CHARACTER"><code class="sig-name">Py_UNICODE_REPLACEMENT_CHARACTER</code></dt>
+  <dt id="c:macro:Py_UNICODE_REPLACEMENT_CHARACTER" data-pagefind-title="Py_UNICODE_REPLACEMENT_CHARACTER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UNICODE_REPLACEMENT_CHARACTER</code></dt>
   <dd><p>The Unicode code point <code>U+FFFD</code> (replacement character).</p>
 <p>This Unicode character is used as the replacement character during
 decoding if the <em>errors</em> argument is set to “replace”.</p>
@@ -1453,7 +1455,7 @@ decoding if the <em>errors</em> argument is set to “replace”.</p>
 </dl>
 <p>These are the generic codec APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Decode"><code class="sig-name">PyObject* PyUnicode_Decode(const char *str, Py_ssize_t size, const char *encoding, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_Decode" data-pagefind-title="PyUnicode_Decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Decode(const char *str, Py_ssize_t size, const char *encoding, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the encoded string <em>str</em>.
 <em>encoding</em> and <em>errors</em> have the same meaning as the parameters of the same name
 in the <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> built-in function.  The codec to be used is looked up
@@ -1462,7 +1464,7 @@ the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsEncodedString"><code class="sig-name">PyObject* PyUnicode_AsEncodedString(PyObject *unicode, const char *encoding, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_AsEncodedString" data-pagefind-title="PyUnicode_AsEncodedString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsEncodedString(PyObject *unicode, const char *encoding, const char *errors)</code></dt>
   <dd><p>Encode a Unicode object and return the result as Python bytes object.
 <em>encoding</em> and <em>errors</em> have the same meaning as the parameters of the same
 name in the Unicode <a class="reference internal" href="../library/stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">encode()</code></a> method. The codec to be used is looked up
@@ -1473,13 +1475,13 @@ the codec.</p>
 <h3 id="utf-8-codecs">UTF-8 Codecs</h3>
 <p>These are the UTF-8 codec APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUTF8"><code class="sig-name">PyObject* PyUnicode_DecodeUTF8(const char *str, Py_ssize_t size, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUTF8" data-pagefind-title="PyUnicode_DecodeUTF8" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUTF8(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the UTF-8 encoded string
 <em>str</em>. Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUTF8Stateful"><code class="sig-name">PyObject* PyUnicode_DecodeUTF8Stateful(const char *str, Py_ssize_t size, const char *errors, Py_ssize_t *consumed)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUTF8Stateful" data-pagefind-title="PyUnicode_DecodeUTF8Stateful" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUTF8Stateful(const char *str, Py_ssize_t size, const char *errors, Py_ssize_t *consumed)</code></dt>
   <dd><p>If <em>consumed</em> is <code>NULL</code>, behave like <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeUTF8"><code class="xref c function docutils literal">PyUnicode_DecodeUTF8()</code></a>. If
 <em>consumed</em> is not <code>NULL</code>, trailing incomplete UTF-8 byte sequences will not be
 treated as an error. Those bytes will not be decoded and the number of bytes
@@ -1487,7 +1489,7 @@ that have been decoded will be stored in <em>consumed</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsUTF8String"><code class="sig-name">PyObject* PyUnicode_AsUTF8String(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsUTF8String" data-pagefind-title="PyUnicode_AsUTF8String" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsUTF8String(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using UTF-8 and return the result as Python bytes
 object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
@@ -1496,7 +1498,7 @@ raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsUTF8AndSize"><code class="sig-name">const char* PyUnicode_AsUTF8AndSize(PyObject *unicode, Py_ssize_t *size)</code></dt>
+  <dt id="c:function:PyUnicode_AsUTF8AndSize" data-pagefind-title="PyUnicode_AsUTF8AndSize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyUnicode_AsUTF8AndSize(PyObject *unicode, Py_ssize_t *size)</code></dt>
   <dd><p>Return a pointer to the UTF-8 encoding of the Unicode object, and
 store the size of the encoded representation (in bytes) in <em>size</em>.  The
 <em>size</em> argument can be <code>NULL</code>; in this case no size will be stored.  The
@@ -1524,7 +1526,7 @@ pointers to it become invalid when the Unicode object is garbage collected.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsUTF8"><code class="sig-name">const char* PyUnicode_AsUTF8(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsUTF8" data-pagefind-title="PyUnicode_AsUTF8" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const char* PyUnicode_AsUTF8(PyObject *unicode)</code></dt>
   <dd><p>As <a class="reference internal" href="unicode.html#c:function:PyUnicode_AsUTF8AndSize"><code class="xref c function docutils literal">PyUnicode_AsUTF8AndSize()</code></a>, but does not store the size.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
@@ -1547,7 +1549,7 @@ instead.</p>
 <h3 id="utf-32-codecs">UTF-32 Codecs</h3>
 <p>These are the UTF-32 codec APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUTF32"><code class="sig-name">PyObject* PyUnicode_DecodeUTF32(const char *str, Py_ssize_t size, const char *errors, int *byteorder)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUTF32" data-pagefind-title="PyUnicode_DecodeUTF32" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUTF32(const char *str, Py_ssize_t size, const char *errors, int *byteorder)</code></dt>
   <dd><p>Decode <em>size</em> bytes from a UTF-32 encoded buffer string and return the
 corresponding Unicode object.  <em>errors</em> (if non-<code>NULL</code>) defines the error
 handling. It defaults to “strict”.</p>
@@ -1568,7 +1570,7 @@ of input data.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUTF32Stateful"><code class="sig-name">PyObject* PyUnicode_DecodeUTF32Stateful(const char *str, Py_ssize_t size, const char *errors, int *byteorder, Py_ssize_t *consumed)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUTF32Stateful" data-pagefind-title="PyUnicode_DecodeUTF32Stateful" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUTF32Stateful(const char *str, Py_ssize_t size, const char *errors, int *byteorder, Py_ssize_t *consumed)</code></dt>
   <dd><p>If <em>consumed</em> is <code>NULL</code>, behave like <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeUTF32"><code class="xref c function docutils literal">PyUnicode_DecodeUTF32()</code></a>. If
 <em>consumed</em> is not <code>NULL</code>, <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeUTF32Stateful"><code class="xref c function docutils literal">PyUnicode_DecodeUTF32Stateful()</code></a> will not treat
 trailing incomplete UTF-32 byte sequences (such as a number of bytes not divisible
@@ -1577,7 +1579,7 @@ that have been decoded will be stored in <em>consumed</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsUTF32String"><code class="sig-name">PyObject* PyUnicode_AsUTF32String(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsUTF32String" data-pagefind-title="PyUnicode_AsUTF32String" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsUTF32String(PyObject *unicode)</code></dt>
   <dd><p>Return a Python byte string using the UTF-32 encoding in native byte
 order. The string always starts with a BOM mark.  Error handling is “strict”.
 Return <code>NULL</code> if an exception was raised by the codec.</p>
@@ -1586,7 +1588,7 @@ Return <code>NULL</code> if an exception was raised by the codec.</p>
 <h3 id="utf-16-codecs">UTF-16 Codecs</h3>
 <p>These are the UTF-16 codec APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUTF16"><code class="sig-name">PyObject* PyUnicode_DecodeUTF16(const char *str, Py_ssize_t size, const char *errors, int *byteorder)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUTF16" data-pagefind-title="PyUnicode_DecodeUTF16" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUTF16(const char *str, Py_ssize_t size, const char *errors, int *byteorder)</code></dt>
   <dd><p>Decode <em>size</em> bytes from a UTF-16 encoded buffer string and return the
 corresponding Unicode object.  <em>errors</em> (if non-<code>NULL</code>) defines the error
 handling. It defaults to “strict”.</p>
@@ -1608,7 +1610,7 @@ of input data.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUTF16Stateful"><code class="sig-name">PyObject* PyUnicode_DecodeUTF16Stateful(const char *str, Py_ssize_t size, const char *errors, int *byteorder, Py_ssize_t *consumed)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUTF16Stateful" data-pagefind-title="PyUnicode_DecodeUTF16Stateful" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUTF16Stateful(const char *str, Py_ssize_t size, const char *errors, int *byteorder, Py_ssize_t *consumed)</code></dt>
   <dd><p>If <em>consumed</em> is <code>NULL</code>, behave like <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeUTF16"><code class="xref c function docutils literal">PyUnicode_DecodeUTF16()</code></a>. If
 <em>consumed</em> is not <code>NULL</code>, <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeUTF16Stateful"><code class="xref c function docutils literal">PyUnicode_DecodeUTF16Stateful()</code></a> will not treat
 trailing incomplete UTF-16 byte sequences (such as an odd number of bytes or a
@@ -1617,7 +1619,7 @@ number of bytes that have been decoded will be stored in <em>consumed</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsUTF16String"><code class="sig-name">PyObject* PyUnicode_AsUTF16String(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsUTF16String" data-pagefind-title="PyUnicode_AsUTF16String" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsUTF16String(PyObject *unicode)</code></dt>
   <dd><p>Return a Python byte string using the UTF-16 encoding in native byte
 order. The string always starts with a BOM mark.  Error handling is “strict”.
 Return <code>NULL</code> if an exception was raised by the codec.</p>
@@ -1626,13 +1628,13 @@ Return <code>NULL</code> if an exception was raised by the codec.</p>
 <h3 id="utf-7-codecs">UTF-7 Codecs</h3>
 <p>These are the UTF-7 codec APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUTF7"><code class="sig-name">PyObject* PyUnicode_DecodeUTF7(const char *str, Py_ssize_t size, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUTF7" data-pagefind-title="PyUnicode_DecodeUTF7" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUTF7(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the UTF-7 encoded string
 <em>str</em>.  Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUTF7Stateful"><code class="sig-name">PyObject* PyUnicode_DecodeUTF7Stateful(const char *str, Py_ssize_t size, const char *errors, Py_ssize_t *consumed)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUTF7Stateful" data-pagefind-title="PyUnicode_DecodeUTF7Stateful" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUTF7Stateful(const char *str, Py_ssize_t size, const char *errors, Py_ssize_t *consumed)</code></dt>
   <dd><p>If <em>consumed</em> is <code>NULL</code>, behave like <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeUTF7"><code class="xref c function docutils literal">PyUnicode_DecodeUTF7()</code></a>.  If
 <em>consumed</em> is not <code>NULL</code>, trailing incomplete UTF-7 base-64 sections will not
 be treated as an error.  Those bytes will not be decoded and the number of
@@ -1642,13 +1644,13 @@ bytes that have been decoded will be stored in <em>consumed</em>.</p>
 <h3 id="unicode-escape-codecs">Unicode-Escape Codecs</h3>
 <p>These are the “Unicode Escape” codec APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeUnicodeEscape"><code class="sig-name">PyObject* PyUnicode_DecodeUnicodeEscape(const char *str, Py_ssize_t size, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeUnicodeEscape" data-pagefind-title="PyUnicode_DecodeUnicodeEscape" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeUnicodeEscape(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the Unicode-Escape encoded
 string <em>str</em>.  Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsUnicodeEscapeString"><code class="sig-name">PyObject* PyUnicode_AsUnicodeEscapeString(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsUnicodeEscapeString" data-pagefind-title="PyUnicode_AsUnicodeEscapeString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsUnicodeEscapeString(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using Unicode-Escape and return the result as a
 bytes object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
@@ -1657,13 +1659,13 @@ raised by the codec.</p>
 <h3 id="raw-unicode-escape-codecs">Raw-Unicode-Escape Codecs</h3>
 <p>These are the “Raw Unicode Escape” codec APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeRawUnicodeEscape"><code class="sig-name">PyObject* PyUnicode_DecodeRawUnicodeEscape(const char *str, Py_ssize_t size, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeRawUnicodeEscape" data-pagefind-title="PyUnicode_DecodeRawUnicodeEscape" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeRawUnicodeEscape(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the Raw-Unicode-Escape
 encoded string <em>str</em>.  Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsRawUnicodeEscapeString"><code class="sig-name">PyObject* PyUnicode_AsRawUnicodeEscapeString(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsRawUnicodeEscapeString" data-pagefind-title="PyUnicode_AsRawUnicodeEscapeString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsRawUnicodeEscapeString(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using Raw-Unicode-Escape and return the result as
 a bytes object.  Error handling is “strict”.  Return <code>NULL</code> if an exception
 was raised by the codec.</p>
@@ -1673,13 +1675,13 @@ was raised by the codec.</p>
 <p>These are the Latin-1 codec APIs: Latin-1 corresponds to the first 256 Unicode
 ordinals and only these are accepted by the codecs during encoding.</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeLatin1"><code class="sig-name">PyObject* PyUnicode_DecodeLatin1(const char *str, Py_ssize_t size, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeLatin1" data-pagefind-title="PyUnicode_DecodeLatin1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeLatin1(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the Latin-1 encoded string
 <em>str</em>.  Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsLatin1String"><code class="sig-name">PyObject* PyUnicode_AsLatin1String(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsLatin1String" data-pagefind-title="PyUnicode_AsLatin1String" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsLatin1String(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using Latin-1 and return the result as Python bytes
 object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
@@ -1689,13 +1691,13 @@ raised by the codec.</p>
 <p>These are the ASCII codec APIs.  Only 7-bit ASCII data is accepted. All other
 codes generate errors.</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeASCII"><code class="sig-name">PyObject* PyUnicode_DecodeASCII(const char *str, Py_ssize_t size, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeASCII" data-pagefind-title="PyUnicode_DecodeASCII" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeASCII(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the ASCII encoded string
 <em>str</em>.  Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsASCIIString"><code class="sig-name">PyObject* PyUnicode_AsASCIIString(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsASCIIString" data-pagefind-title="PyUnicode_AsASCIIString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsASCIIString(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using ASCII and return the result as Python bytes
 object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
@@ -1709,7 +1711,7 @@ decode characters.  The mapping objects provided must support the
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a> mapping interface; dictionaries and sequences work well.</p>
 <p>These are the mapping codec APIs:</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeCharmap"><code class="sig-name">PyObject* PyUnicode_DecodeCharmap(const char *str, Py_ssize_t length, PyObject *mapping, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeCharmap" data-pagefind-title="PyUnicode_DecodeCharmap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeCharmap(const char *str, Py_ssize_t length, PyObject *mapping, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the encoded string <em>str</em>
 using the given <em>mapping</em> object.  Return <code>NULL</code> if an exception was raised
 by the codec.</p>
@@ -1723,7 +1725,7 @@ an error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsCharmapString"><code class="sig-name">PyObject* PyUnicode_AsCharmapString(PyObject *unicode, PyObject *mapping)</code></dt>
+  <dt id="c:function:PyUnicode_AsCharmapString" data-pagefind-title="PyUnicode_AsCharmapString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsCharmapString(PyObject *unicode, PyObject *mapping)</code></dt>
   <dd><p>Encode a Unicode object using the given <em>mapping</em> object and return the
 result as a bytes object.  Error handling is “strict”.  Return <code>NULL</code> if an
 exception was raised by the codec.</p>
@@ -1735,7 +1737,7 @@ ordinals (ones which cause a <a class="reference internal" href="../library/exce
 </dl>
 <p>The following codec API is special in that maps Unicode to Unicode.</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Translate"><code class="sig-name">PyObject* PyUnicode_Translate(PyObject *unicode, PyObject *table, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_Translate" data-pagefind-title="PyUnicode_Translate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Translate(PyObject *unicode, PyObject *table, const char *errors)</code></dt>
   <dd><p>Translate a string by applying a character mapping table to it and return the
 resulting Unicode object. Return <code>NULL</code> if an exception was raised by the
 codec.</p>
@@ -1754,13 +1756,13 @@ use the Win32 MBCS converters to implement the conversions.  Note that MBCS (or
 DBCS) is a class of encodings, not just one.  The target encoding is defined by
 the user settings on the machine running the codec.</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeMBCS"><code class="sig-name">PyObject* PyUnicode_DecodeMBCS(const char *str, Py_ssize_t size, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeMBCS" data-pagefind-title="PyUnicode_DecodeMBCS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeMBCS(const char *str, Py_ssize_t size, const char *errors)</code></dt>
   <dd><p>Create a Unicode object by decoding <em>size</em> bytes of the MBCS encoded string <em>str</em>.
 Return <code>NULL</code> if an exception was raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeMBCSStateful"><code class="sig-name">PyObject* PyUnicode_DecodeMBCSStateful(const char *str, Py_ssize_t size, const char *errors, Py_ssize_t *consumed)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeMBCSStateful" data-pagefind-title="PyUnicode_DecodeMBCSStateful" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeMBCSStateful(const char *str, Py_ssize_t size, const char *errors, Py_ssize_t *consumed)</code></dt>
   <dd><p>If <em>consumed</em> is <code>NULL</code>, behave like <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeMBCS"><code class="xref c function docutils literal">PyUnicode_DecodeMBCS()</code></a>. If
 <em>consumed</em> is not <code>NULL</code>, <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeMBCSStateful"><code class="xref c function docutils literal">PyUnicode_DecodeMBCSStateful()</code></a> will not decode
 trailing lead byte and the number of bytes that have been decoded will be stored
@@ -1768,20 +1770,20 @@ in <em>consumed</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_DecodeCodePageStateful"><code class="sig-name">PyObject* PyUnicode_DecodeCodePageStateful(int code_page, const char *str, Py_ssize_t size, const char *errors, Py_ssize_t *consumed)</code></dt>
+  <dt id="c:function:PyUnicode_DecodeCodePageStateful" data-pagefind-title="PyUnicode_DecodeCodePageStateful" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_DecodeCodePageStateful(int code_page, const char *str, Py_ssize_t size, const char *errors, Py_ssize_t *consumed)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="unicode.html#c:function:PyUnicode_DecodeMBCSStateful"><code class="xref c function docutils literal">PyUnicode_DecodeMBCSStateful()</code></a>, except uses the code page
 specified by <em>code_page</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_AsMBCSString"><code class="sig-name">PyObject* PyUnicode_AsMBCSString(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_AsMBCSString" data-pagefind-title="PyUnicode_AsMBCSString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_AsMBCSString(PyObject *unicode)</code></dt>
   <dd><p>Encode a Unicode object using MBCS and return the result as Python bytes
 object.  Error handling is “strict”.  Return <code>NULL</code> if an exception was
 raised by the codec.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_EncodeCodePage"><code class="sig-name">PyObject* PyUnicode_EncodeCodePage(int code_page, PyObject *unicode, const char *errors)</code></dt>
+  <dt id="c:function:PyUnicode_EncodeCodePage" data-pagefind-title="PyUnicode_EncodeCodePage" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_EncodeCodePage(int code_page, PyObject *unicode, const char *errors)</code></dt>
   <dd><p>Encode the Unicode object using the specified code page and return a Python
 bytes object.  Return <code>NULL</code> if an exception was raised by the codec. Use
 <code class="xref c macro docutils literal">CP_ACP</code> code page to get the MBCS encoder.</p>
@@ -1797,12 +1799,12 @@ bytes object.  Return <code>NULL</code> if an exception was raised by the codec.
 integers as appropriate.</p>
 <p>They all return <code>NULL</code> or <code>-1</code> if an exception occurs.</p>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Concat"><code class="sig-name">PyObject* PyUnicode_Concat(PyObject *left, PyObject *right)</code></dt>
+  <dt id="c:function:PyUnicode_Concat" data-pagefind-title="PyUnicode_Concat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Concat(PyObject *left, PyObject *right)</code></dt>
   <dd><p>Concat two strings giving a new Unicode string.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Split"><code class="sig-name">PyObject* PyUnicode_Split(PyObject *unicode, PyObject *sep, Py_ssize_t maxsplit)</code></dt>
+  <dt id="c:function:PyUnicode_Split" data-pagefind-title="PyUnicode_Split" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Split(PyObject *unicode, PyObject *sep, Py_ssize_t maxsplit)</code></dt>
   <dd><p>Split a string giving a list of Unicode strings.  If <em>sep</em> is <code>NULL</code>, splitting
 will be done at all whitespace substrings.  Otherwise, splits occur at the given
 separator.  At most <em>maxsplit</em> splits will be done.  If negative, no limit is
@@ -1812,7 +1814,7 @@ set.  Separators are not included in the resulting list.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_RSplit"><code class="sig-name">PyObject* PyUnicode_RSplit(PyObject *unicode, PyObject *sep, Py_ssize_t maxsplit)</code></dt>
+  <dt id="c:function:PyUnicode_RSplit" data-pagefind-title="PyUnicode_RSplit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_RSplit(PyObject *unicode, PyObject *sep, Py_ssize_t maxsplit)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="unicode.html#c:function:PyUnicode_Split"><code class="xref c function docutils literal">PyUnicode_Split()</code></a>, but splitting will be done beginning
 at the end of the string.</p>
 <p>On error, return <code>NULL</code> with an exception set.</p>
@@ -1820,14 +1822,14 @@ at the end of the string.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Splitlines"><code class="sig-name">PyObject* PyUnicode_Splitlines(PyObject *unicode, int keepends)</code></dt>
+  <dt id="c:function:PyUnicode_Splitlines" data-pagefind-title="PyUnicode_Splitlines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Splitlines(PyObject *unicode, int keepends)</code></dt>
   <dd><p>Split a Unicode string at line breaks, returning a list of Unicode strings.
 CRLF is considered to be one line break.  If <em>keepends</em> is <code>0</code>, the Line break
 characters are not included in the resulting strings.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Partition"><code class="sig-name">PyObject* PyUnicode_Partition(PyObject *unicode, PyObject *sep)</code></dt>
+  <dt id="c:function:PyUnicode_Partition" data-pagefind-title="PyUnicode_Partition" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Partition(PyObject *unicode, PyObject *sep)</code></dt>
   <dd><p>Split a Unicode string at the first occurrence of <em>sep</em>, and return
 a 3-tuple containing the part before the separator, the separator itself,
 and the part after the separator. If the separator is not found,
@@ -1838,7 +1840,7 @@ return a 3-tuple containing the string itself, followed by two empty strings.</p
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_RPartition"><code class="sig-name">PyObject* PyUnicode_RPartition(PyObject *unicode, PyObject *sep)</code></dt>
+  <dt id="c:function:PyUnicode_RPartition" data-pagefind-title="PyUnicode_RPartition" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_RPartition(PyObject *unicode, PyObject *sep)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="unicode.html#c:function:PyUnicode_Partition"><code class="xref c function docutils literal">PyUnicode_Partition()</code></a>, but split a Unicode string at the
 last occurrence of <em>sep</em>. If the separator is not found, return a 3-tuple
 containing two empty strings, followed by the string itself.</p>
@@ -1848,20 +1850,20 @@ containing two empty strings, followed by the string itself.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Join"><code class="sig-name">PyObject* PyUnicode_Join(PyObject *separator, PyObject *seq)</code></dt>
+  <dt id="c:function:PyUnicode_Join" data-pagefind-title="PyUnicode_Join" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Join(PyObject *separator, PyObject *seq)</code></dt>
   <dd><p>Join a sequence of strings using the given <em>separator</em> and return the resulting
 Unicode string.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Tailmatch"><code class="sig-name">Py_ssize_t PyUnicode_Tailmatch(PyObject *unicode, PyObject *substr, Py_ssize_t start, Py_ssize_t end, int direction)</code></dt>
+  <dt id="c:function:PyUnicode_Tailmatch" data-pagefind-title="PyUnicode_Tailmatch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_Tailmatch(PyObject *unicode, PyObject *substr, Py_ssize_t start, Py_ssize_t end, int direction)</code></dt>
   <dd><p>Return <code>1</code> if <em>substr</em> matches <code>unicode[start:end]</code> at the given tail end
 (<em>direction</em> == <code>-1</code> means to do a prefix match, <em>direction</em> == <code>1</code> a suffix match),
 <code>0</code> otherwise. Return <code>-1</code> if an error occurred.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Find"><code class="sig-name">Py_ssize_t PyUnicode_Find(PyObject *unicode, PyObject *substr, Py_ssize_t start, Py_ssize_t end, int direction)</code></dt>
+  <dt id="c:function:PyUnicode_Find" data-pagefind-title="PyUnicode_Find" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_Find(PyObject *unicode, PyObject *substr, Py_ssize_t start, Py_ssize_t end, int direction)</code></dt>
   <dd><p>Return the first position of <em>substr</em> in <code>unicode[start:end]</code> using the given
 <em>direction</em> (<em>direction</em> == <code>1</code> means to do a forward search, <em>direction</em> == <code>-1</code> a
 backward search).  The return value is the index of the first match; a value of
@@ -1870,7 +1872,7 @@ occurred and an exception has been set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_FindChar"><code class="sig-name">Py_ssize_t PyUnicode_FindChar(PyObject *unicode, Py_UCS4 ch, Py_ssize_t start, Py_ssize_t end, int direction)</code></dt>
+  <dt id="c:function:PyUnicode_FindChar" data-pagefind-title="PyUnicode_FindChar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_FindChar(PyObject *unicode, Py_UCS4 ch, Py_ssize_t start, Py_ssize_t end, int direction)</code></dt>
   <dd><p>Return the first position of the character <em>ch</em> in <code>unicode[start:end]</code> using
 the given <em>direction</em> (<em>direction</em> == <code>1</code> means to do a forward search,
 <em>direction</em> == <code>-1</code> a backward search).  The return value is the index of the
@@ -1886,20 +1888,20 @@ indicates that an error occurred and an exception has been set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Count"><code class="sig-name">Py_ssize_t PyUnicode_Count(PyObject *unicode, PyObject *substr, Py_ssize_t start, Py_ssize_t end)</code></dt>
+  <dt id="c:function:PyUnicode_Count" data-pagefind-title="PyUnicode_Count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyUnicode_Count(PyObject *unicode, PyObject *substr, Py_ssize_t start, Py_ssize_t end)</code></dt>
   <dd><p>Return the number of non-overlapping occurrences of <em>substr</em> in
 <code>unicode[start:end]</code>.  Return <code>-1</code> if an error occurred.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Replace"><code class="sig-name">PyObject* PyUnicode_Replace(PyObject *unicode, PyObject *substr, PyObject *replstr, Py_ssize_t maxcount)</code></dt>
+  <dt id="c:function:PyUnicode_Replace" data-pagefind-title="PyUnicode_Replace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Replace(PyObject *unicode, PyObject *substr, PyObject *replstr, Py_ssize_t maxcount)</code></dt>
   <dd><p>Replace at most <em>maxcount</em> occurrences of <em>substr</em> in <em>unicode</em> with <em>replstr</em> and
 return the resulting Unicode object. <em>maxcount</em> == <code>-1</code> means replace all
 occurrences.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Compare"><code class="sig-name">int PyUnicode_Compare(PyObject *left, PyObject *right)</code></dt>
+  <dt id="c:function:PyUnicode_Compare" data-pagefind-title="PyUnicode_Compare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_Compare(PyObject *left, PyObject *right)</code></dt>
   <dd><p>Compare two strings and return <code>-1</code>, <code>0</code>, <code>1</code> for less than, equal, and greater than,
 respectively.</p>
 <p>This function returns <code>-1</code> upon failure, so one should call
@@ -1911,7 +1913,7 @@ respectively.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Equal"><code class="sig-name">int PyUnicode_Equal(PyObject *a, PyObject *b)</code></dt>
+  <dt id="c:function:PyUnicode_Equal" data-pagefind-title="PyUnicode_Equal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_Equal(PyObject *a, PyObject *b)</code></dt>
   <dd><p>Test if two strings are equal:</p>
 <ul>
 <li><p>Return <code>1</code> if <em>a</em> is equal to <em>b</em>.</p>
@@ -1935,7 +1937,7 @@ respectively.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_EqualToUTF8AndSize"><code class="sig-name">int PyUnicode_EqualToUTF8AndSize(PyObject *unicode, const char *string, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicode_EqualToUTF8AndSize" data-pagefind-title="PyUnicode_EqualToUTF8AndSize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_EqualToUTF8AndSize(PyObject *unicode, const char *string, Py_ssize_t size)</code></dt>
   <dd><p>Compare a Unicode object with a char buffer which is interpreted as
 being UTF-8 or ASCII encoded and return true (<code>1</code>) if they are equal,
 or false (<code>0</code>) otherwise.
@@ -1949,7 +1951,7 @@ false (<code>0</code>) is returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_EqualToUTF8"><code class="sig-name">int PyUnicode_EqualToUTF8(PyObject *unicode, const char *string)</code></dt>
+  <dt id="c:function:PyUnicode_EqualToUTF8" data-pagefind-title="PyUnicode_EqualToUTF8" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_EqualToUTF8(PyObject *unicode, const char *string)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="unicode.html#c:function:PyUnicode_EqualToUTF8AndSize"><code class="xref c function docutils literal">PyUnicode_EqualToUTF8AndSize()</code></a>, but compute <em>string</em>
 length using <code class="xref c function docutils literal">strlen()</code>.
 If the Unicode object contains null characters, false (<code>0</code>) is returned.</p>
@@ -1959,7 +1961,7 @@ If the Unicode object contains null characters, false (<code>0</code>) is return
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_CompareWithASCIIString"><code class="sig-name">int PyUnicode_CompareWithASCIIString(PyObject *unicode, const char *string)</code></dt>
+  <dt id="c:function:PyUnicode_CompareWithASCIIString" data-pagefind-title="PyUnicode_CompareWithASCIIString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_CompareWithASCIIString(PyObject *unicode, const char *string)</code></dt>
   <dd><p>Compare a Unicode object, <em>unicode</em>, with <em>string</em> and return <code>-1</code>, <code>0</code>, <code>1</code> for less
 than, equal, and greater than, respectively. It is best to pass only
 ASCII-encoded strings, but the function interprets the input string as
@@ -1968,7 +1970,7 @@ ISO-8859-1 if it contains non-ASCII characters.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_RichCompare"><code class="sig-name">PyObject* PyUnicode_RichCompare(PyObject *left,  PyObject *right, int op)</code></dt>
+  <dt id="c:function:PyUnicode_RichCompare" data-pagefind-title="PyUnicode_RichCompare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_RichCompare(PyObject *left,  PyObject *right, int op)</code></dt>
   <dd><p>Rich compare two Unicode strings and return one of the following:</p>
 <ul>
 <li><p><code>NULL</code> in case an exception was raised</p>
@@ -1983,13 +1985,13 @@ ISO-8859-1 if it contains non-ASCII characters.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Format"><code class="sig-name">PyObject* PyUnicode_Format(PyObject *format, PyObject *args)</code></dt>
+  <dt id="c:function:PyUnicode_Format" data-pagefind-title="PyUnicode_Format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_Format(PyObject *format, PyObject *args)</code></dt>
   <dd><p>Return a new string object from <em>format</em> and <em>args</em>; this is analogous to
 <code>format % args</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_Contains"><code class="sig-name">int PyUnicode_Contains(PyObject *unicode, PyObject *substr)</code></dt>
+  <dt id="c:function:PyUnicode_Contains" data-pagefind-title="PyUnicode_Contains" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_Contains(PyObject *unicode, PyObject *substr)</code></dt>
   <dd><p>Check whether <em>substr</em> is contained in <em>unicode</em> and return true or false
 accordingly.</p>
 <p><em>substr</em> has to coerce to a one element Unicode string. <code>-1</code> is returned
@@ -1997,7 +1999,7 @@ if there was an error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_InternInPlace"><code class="sig-name">void PyUnicode_InternInPlace(PyObject **p_unicode)</code></dt>
+  <dt id="c:function:PyUnicode_InternInPlace" data-pagefind-title="PyUnicode_InternInPlace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyUnicode_InternInPlace(PyObject **p_unicode)</code></dt>
   <dd><p>Intern the argument :c:expr:`*p_unicode` in place.  The argument must be the address of a
 pointer variable pointing to a Python Unicode string object.  If there is an
 existing interned string that is the same as :c:expr:`*p_unicode`, it sets :c:expr:`*p_unicode` to
@@ -2018,7 +2020,7 @@ You must keep a reference to the result to benefit from interning.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_InternFromString"><code class="sig-name">PyObject* PyUnicode_InternFromString(const char *str)</code></dt>
+  <dt id="c:function:PyUnicode_InternFromString" data-pagefind-title="PyUnicode_InternFromString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicode_InternFromString(const char *str)</code></dt>
   <dd><p>A combination of <a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString()</code></a> and
 <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternInPlace"><code class="xref c function docutils literal">PyUnicode_InternInPlace()</code></a>, meant for statically allocated strings.</p>
 <p>Return a new (“owned”) reference to either a new Unicode string object
@@ -2032,7 +2034,7 @@ from user input, prefer calling <a class="reference internal" href="unicode.html
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_CHECK_INTERNED"><code class="sig-name">unsigned int PyUnicode_CHECK_INTERNED(PyObject *str)</code></dt>
+  <dt id="c:function:PyUnicode_CHECK_INTERNED" data-pagefind-title="PyUnicode_CHECK_INTERNED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned int PyUnicode_CHECK_INTERNED(PyObject *str)</code></dt>
   <dd><p>Return a non-zero value if <em>str</em> is interned, zero if not.
 The <em>str</em> argument must be a string; this is not checked.
 This function always succeeds.</p>
@@ -2054,14 +2056,14 @@ object.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyUnicodeWriter"><code class="sig-name">PyUnicodeWriter</code></dt>
+  <dt id="c:type:PyUnicodeWriter" data-pagefind-title="PyUnicodeWriter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyUnicodeWriter</code></dt>
   <dd><p>A Unicode writer instance.</p>
 <p>The instance must be destroyed by <a class="reference internal" href="unicode.html#c:function:PyUnicodeWriter_Finish"><code class="xref c function docutils literal">PyUnicodeWriter_Finish()</code></a> on
 success, or <a class="reference internal" href="unicode.html#c:function:PyUnicodeWriter_Discard"><code class="xref c function docutils literal">PyUnicodeWriter_Discard()</code></a> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_Create"><code class="sig-name">PyUnicodeWriter* PyUnicodeWriter_Create(Py_ssize_t length)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_Create" data-pagefind-title="PyUnicodeWriter_Create" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyUnicodeWriter* PyUnicodeWriter_Create(Py_ssize_t length)</code></dt>
   <dd><p>Create a Unicode writer instance.</p>
 <p><em>length</em> must be greater than or equal to <code>0</code>.</p>
 <p>If <em>length</em> is greater than <code>0</code>, preallocate an internal buffer of
@@ -2070,28 +2072,28 @@ success, or <a class="reference internal" href="unicode.html#c:function:PyUnicod
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_Finish"><code class="sig-name">PyObject* PyUnicodeWriter_Finish(PyUnicodeWriter *writer)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_Finish" data-pagefind-title="PyUnicodeWriter_Finish" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnicodeWriter_Finish(PyUnicodeWriter *writer)</code></dt>
   <dd><p>Return the final Python <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object and destroy the writer instance.</p>
 <p>Set an exception and return <code>NULL</code> on error.</p>
 <p>The writer instance is invalid after this call.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_Discard"><code class="sig-name">void PyUnicodeWriter_Discard(PyUnicodeWriter *writer)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_Discard" data-pagefind-title="PyUnicodeWriter_Discard" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyUnicodeWriter_Discard(PyUnicodeWriter *writer)</code></dt>
   <dd><p>Discard the internal Unicode buffer and destroy the writer instance.</p>
 <p>If <em>writer</em> is <code>NULL</code>, no operation is performed.</p>
 <p>The writer instance is invalid after this call.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_WriteChar"><code class="sig-name">int PyUnicodeWriter_WriteChar(PyUnicodeWriter *writer, Py_UCS4 ch)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_WriteChar" data-pagefind-title="PyUnicodeWriter_WriteChar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_WriteChar(PyUnicodeWriter *writer, Py_UCS4 ch)</code></dt>
   <dd><p>Write the single Unicode character <em>ch</em> into <em>writer</em>.</p>
 <p>On success, return <code>0</code>.
 On error, set an exception, leave the writer unchanged, and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_WriteUTF8"><code class="sig-name">int PyUnicodeWriter_WriteUTF8(PyUnicodeWriter *writer, const char *str, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_WriteUTF8" data-pagefind-title="PyUnicodeWriter_WriteUTF8" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_WriteUTF8(PyUnicodeWriter *writer, const char *str, Py_ssize_t size)</code></dt>
   <dd><p>Decode the string <em>str</em> from UTF-8 in strict mode and write the output into <em>writer</em>.</p>
 <p><em>size</em> is the string length in bytes. If <em>size</em> is equal to <code>-1</code>, call
 <code>strlen(str)</code> to get the string length.</p>
@@ -2101,7 +2103,7 @@ On error, set an exception, leave the writer unchanged, and return <code>-1</cod
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_WriteASCII"><code class="sig-name">int PyUnicodeWriter_WriteASCII(PyUnicodeWriter *writer, const char *str, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_WriteASCII" data-pagefind-title="PyUnicodeWriter_WriteASCII" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_WriteASCII(PyUnicodeWriter *writer, const char *str, Py_ssize_t size)</code></dt>
   <dd><p>Write the ASCII string <em>str</em> into <em>writer</em>.</p>
 <p><em>size</em> is the string length in bytes. If <em>size</em> is equal to <code>-1</code>, call
 <code>strlen(str)</code> to get the string length.</p>
@@ -2115,7 +2117,7 @@ On error, set an exception, leave the writer unchanged, and return <code>-1</cod
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_WriteWideChar"><code class="sig-name">int PyUnicodeWriter_WriteWideChar(PyUnicodeWriter *writer, const wchar_t *str, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_WriteWideChar" data-pagefind-title="PyUnicodeWriter_WriteWideChar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_WriteWideChar(PyUnicodeWriter *writer, const wchar_t *str, Py_ssize_t size)</code></dt>
   <dd><p>Write the wide string <em>str</em> into <em>writer</em>.</p>
 <p><em>size</em> is a number of wide characters. If <em>size</em> is equal to <code>-1</code>, call
 <code>wcslen(str)</code> to get the string length.</p>
@@ -2124,7 +2126,7 @@ On error, set an exception, leave the writer unchanged, and return <code>-1</cod
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_WriteUCS4"><code class="sig-name">int PyUnicodeWriter_WriteUCS4(PyUnicodeWriter *writer, Py_UCS4 *str, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_WriteUCS4" data-pagefind-title="PyUnicodeWriter_WriteUCS4" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_WriteUCS4(PyUnicodeWriter *writer, Py_UCS4 *str, Py_ssize_t size)</code></dt>
   <dd><p>Writer the UCS4 string <em>str</em> into <em>writer</em>.</p>
 <p><em>size</em> is a number of UCS4 characters.</p>
 <p>On success, return <code>0</code>.
@@ -2132,21 +2134,21 @@ On error, set an exception, leave the writer unchanged, and return <code>-1</cod
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_WriteStr"><code class="sig-name">int PyUnicodeWriter_WriteStr(PyUnicodeWriter *writer, PyObject *obj)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_WriteStr" data-pagefind-title="PyUnicodeWriter_WriteStr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_WriteStr(PyUnicodeWriter *writer, PyObject *obj)</code></dt>
   <dd><p>Call <a class="reference internal" href="object.html#c:function:PyObject_Str"><code class="xref c function docutils literal">PyObject_Str()</code></a> on <em>obj</em> and write the output into <em>writer</em>.</p>
 <p>On success, return <code>0</code>.
 On error, set an exception, leave the writer unchanged, and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_WriteRepr"><code class="sig-name">int PyUnicodeWriter_WriteRepr(PyUnicodeWriter *writer, PyObject *obj)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_WriteRepr" data-pagefind-title="PyUnicodeWriter_WriteRepr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_WriteRepr(PyUnicodeWriter *writer, PyObject *obj)</code></dt>
   <dd><p>Call <a class="reference internal" href="object.html#c:function:PyObject_Repr"><code class="xref c function docutils literal">PyObject_Repr()</code></a> on <em>obj</em> and write the output into <em>writer</em>.</p>
 <p>On success, return <code>0</code>.
 On error, set an exception, leave the writer unchanged, and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_WriteSubstring"><code class="sig-name">int PyUnicodeWriter_WriteSubstring(PyUnicodeWriter *writer, PyObject *str, Py_ssize_t start, Py_ssize_t end)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_WriteSubstring" data-pagefind-title="PyUnicodeWriter_WriteSubstring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_WriteSubstring(PyUnicodeWriter *writer, PyObject *str, Py_ssize_t start, Py_ssize_t end)</code></dt>
   <dd><p>Write the substring <code>str[start:end]</code> into <em>writer</em>.</p>
 <p><em>str</em> must be Python <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object. <em>start</em> must be greater than or
 equal to 0, and less than or equal to <em>end</em>. <em>end</em> must be less than or
@@ -2156,14 +2158,14 @@ On error, set an exception, leave the writer unchanged, and return <code>-1</cod
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_Format"><code class="sig-name">int PyUnicodeWriter_Format(PyUnicodeWriter *writer, const char *format, ...)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_Format" data-pagefind-title="PyUnicodeWriter_Format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_Format(PyUnicodeWriter *writer, const char *format, ...)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="unicode.html#c:function:PyUnicode_FromFormat"><code class="xref c function docutils literal">PyUnicode_FromFormat()</code></a>, but write the output directly into <em>writer</em>.</p>
 <p>On success, return <code>0</code>.
 On error, set an exception, leave the writer unchanged, and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicodeWriter_DecodeUTF8Stateful"><code class="sig-name">int PyUnicodeWriter_DecodeUTF8Stateful(PyUnicodeWriter *writer, const char *string, Py_ssize_t length, const char *errors, Py_ssize_t *consumed)</code></dt>
+  <dt id="c:function:PyUnicodeWriter_DecodeUTF8Stateful" data-pagefind-title="PyUnicodeWriter_DecodeUTF8Stateful" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicodeWriter_DecodeUTF8Stateful(PyUnicodeWriter *writer, const char *string, Py_ssize_t length, const char *errors, Py_ssize_t *consumed)</code></dt>
   <dd><p>Decode the string <em>str</em> from UTF-8 with <em>errors</em> error handler and write the
 output into <em>writer</em>.</p>
 <p><em>size</em> is the string length in bytes. If <em>size</em> is equal to <code>-1</code>, call
@@ -2182,7 +2184,7 @@ On error, set an exception, leave the writer unchanged, and return <code>-1</cod
 <h2 id="deprecated-api">Deprecated API</h2>
 <p>The following API is deprecated.</p>
 <dl class="c type">
-  <dt id="c:type:Py_UNICODE"><code class="sig-name">Py_UNICODE</code></dt>
+  <dt id="c:type:Py_UNICODE" data-pagefind-title="Py_UNICODE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UNICODE</code></dt>
   <dd><p>This is a typedef of <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a>, which is a 16-bit type or 32-bit type
 depending on the platform.
 Please use <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> directly instead.</p>
@@ -2199,7 +2201,7 @@ build time.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_READY"><code class="sig-name">int PyUnicode_READY(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_READY" data-pagefind-title="PyUnicode_READY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyUnicode_READY(PyObject *unicode)</code></dt>
   <dd><p>Do nothing and return <code>0</code>.
 This API is kept only for backward compatibility, but there are no plans
 to remove it.</p>
@@ -2215,7 +2217,7 @@ the old API (<code class="xref c function docutils literal">PyUnicode_FromUnicod
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnicode_IS_READY"><code class="sig-name">unsigned int PyUnicode_IS_READY(PyObject *unicode)</code></dt>
+  <dt id="c:function:PyUnicode_IS_READY" data-pagefind-title="PyUnicode_IS_READY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unsigned int PyUnicode_IS_READY(PyObject *unicode)</code></dt>
   <dd><p>Do nothing and return <code>1</code>.
 This API is kept only for backward compatibility, but there are no plans
 to remove it.</p>

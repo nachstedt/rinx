@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>email.contentmanager: Managing MIME Content — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -447,7 +449,7 @@
       
       <h1 id="email-contentmanager-managing-mime-content"><code class="xref py module docutils literal">email.contentmanager</code>: Managing MIME Content</h1>
 <dl class="py module">
-  <dt id="py:module:email.contentmanager"><code class="sig-name">email.contentmanager</code></dt>
+  <dt id="py:module:email.contentmanager" data-pagefind-title="email.contentmanager" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.contentmanager</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -465,12 +467,12 @@
 <p>[1]_</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:email.contentmanager.ContentManager"><em class="property">class</em> <code class="sig-name">ContentManager()</code></dt>
+  <dt id="py:class:email.contentmanager.ContentManager" data-pagefind-title="email.contentmanager.ContentManager" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ContentManager()</code></dt>
   <dd><p>Base class for content managers.  Provides the standard registry mechanisms
 to register converters between MIME content and other representations, as
 well as the <code>get_content</code> and <code>set_content</code> dispatch methods.</p>
 <dl class="py method">
-  <dt id="py:method:email.contentmanager.ContentManager.get_content"><code class="sig-name">get_content(msg, *args, **kw)</code></dt>
+  <dt id="py:method:email.contentmanager.ContentManager.get_content" data-pagefind-title="email.contentmanager.ContentManager.get_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_content(msg, *args, **kw)</code></dt>
   <dd><p>Look up a handler function based on the <code>mimetype</code> of <em>msg</em> (see next
 paragraph), call it, passing through all arguments, and return the result
 of the call.  The expectation is that the handler will extract the
@@ -491,7 +493,7 @@ full MIME type.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.contentmanager.ContentManager.set_content"><code class="sig-name">set_content(msg, obj, *args, **kw)</code></dt>
+  <dt id="py:method:email.contentmanager.ContentManager.set_content" data-pagefind-title="email.contentmanager.ContentManager.set_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_content(msg, obj, *args, **kw)</code></dt>
   <dd><p>If the <code>maintype</code> is <code>multipart</code>, raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>; otherwise
 look up a handler function based on the type of <em>obj</em> (see next
 paragraph), call <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.clear_content"><code class="xref py method docutils literal">clear_content()</code></a> on the
@@ -525,13 +527,13 @@ also <a class="reference internal" href="email.message.html#py:class:email.messa
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.contentmanager.ContentManager.add_get_handler"><code class="sig-name">add_get_handler(key, handler)</code></dt>
+  <dt id="py:method:email.contentmanager.ContentManager.add_get_handler" data-pagefind-title="email.contentmanager.ContentManager.add_get_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_get_handler(key, handler)</code></dt>
   <dd><p>Record the function <em>handler</em> as the handler for <em>key</em>.  For the possible
 values of <em>key</em>, see <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.get_content"><code class="xref py method docutils literal">get_content()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.contentmanager.ContentManager.add_set_handler"><code class="sig-name">add_set_handler(typekey, handler)</code></dt>
+  <dt id="py:method:email.contentmanager.ContentManager.add_set_handler" data-pagefind-title="email.contentmanager.ContentManager.add_set_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_set_handler(typekey, handler)</code></dt>
   <dd><p>Record <em>handler</em> as the function to call when an object of a type
 matching <em>typekey</em> is passed to <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.set_content"><code class="xref py method docutils literal">set_content()</code></a>.  For the possible
 values of <em>typekey</em>, see <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.set_content"><code class="xref py method docutils literal">set_content()</code></a>.</p>
@@ -546,7 +548,7 @@ values of <em>typekey</em>, see <a class="reference internal" href="email.conten
 <a class="reference internal" href="email.policy.html#py:attribute:email.policy.EmailPolicy.content_manager"><code class="xref py attribute docutils literal">content_manager</code></a> provided by
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">EmailPolicy</code></a> and its derivatives.</p>
 <dl class="py data">
-  <dt id="py:data:email.contentmanager.raw_data_manager"><code class="sig-name">raw_data_manager</code></dt>
+  <dt id="py:data:email.contentmanager.raw_data_manager" data-pagefind-title="email.contentmanager.raw_data_manager" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">raw_data_manager</code></dt>
   <dd><p>This content manager provides only a minimum interface beyond that provided
 by <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">Message</code></a> itself:  it deals only with text, raw
 byte strings, and <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">Message</code></a> objects.  Nevertheless, it
@@ -557,7 +559,7 @@ controlling the headers added to a part and controlling the content transfer
 encoding, and it enables the use of the various <code>add_</code> methods, thereby
 simplifying the creation of multipart messages.</p>
 <dl class="py method">
-  <dt id="py:method:email.contentmanager.get_content"><code class="sig-name">get_content(msg, errors='replace')</code></dt>
+  <dt id="py:method:email.contentmanager.get_content" data-pagefind-title="email.contentmanager.get_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_content(msg, errors='replace')</code></dt>
   <dd><p>Return the payload of the part as either a string (for <code>text</code> parts), an
 <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> object (for <code>message/rfc822</code>
 parts), or a <code>bytes</code> object (for all other non-multipart types).  Raise
@@ -568,7 +570,7 @@ decoding the payload to unicode.  The default error handler is
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:email.contentmanager.set_content"><code class="sig-name">set_content(msg, &lt;'str'&gt;, subtype="plain", charset='utf-8', cte=None, disposition=None, filename=None, cid=None, params=None, headers=None)</code></dt>
+  <dt id="py:method:email.contentmanager.set_content" data-pagefind-title="email.contentmanager.set_content" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_content(msg, &lt;'str'&gt;, subtype="plain", charset='utf-8', cte=None, disposition=None, filename=None, cid=None, params=None, headers=None)</code></dt>
   <dt><code class="sig-name">set_content(msg, &lt;'bytes'&gt;, maintype, subtype, cte="base64", disposition=None, filename=None, cid=None, params=None, headers=None)</code></dt>
   <dt><code class="sig-name">set_content(msg, &lt;'EmailMessage'&gt;, cte=None, disposition=None, filename=None, cid=None, params=None, headers=None)</code></dt>
   <dd><p>Add headers and payload to <em>msg</em>:</p>

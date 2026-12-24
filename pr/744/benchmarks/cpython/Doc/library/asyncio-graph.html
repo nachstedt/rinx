@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Call Graph Introspection — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -468,7 +470,7 @@ and debuggers.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="py function">
-  <dt id="py:function:asyncio.print_call_graph"><code class="sig-name">print_call_graph(future=None, /, *, file=None, depth=1, limit=None)</code></dt>
+  <dt id="py:function:asyncio.print_call_graph" data-pagefind-title="asyncio.print_call_graph" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">print_call_graph(future=None, /, *, file=None, depth=1, limit=None)</code></dt>
   <dd><p>Print the async call graph for the current task or the provided
 <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> or <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a>.</p>
 <p>This function prints entries starting from the top frame and going
@@ -515,14 +517,14 @@ to <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class=
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.format_call_graph"><code class="sig-name">format_call_graph(future=None, /, *, depth=1, limit=None)</code></dt>
+  <dt id="py:function:asyncio.format_call_graph" data-pagefind-title="asyncio.format_call_graph" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">format_call_graph(future=None, /, *, depth=1, limit=None)</code></dt>
   <dd><p>Like <a class="reference internal" href="asyncio-graph.html#py:function:asyncio.print_call_graph"><code class="xref py function docutils literal">print_call_graph()</code></a>, but returns a string.
 If <em>future</em> is <code>None</code> and there’s no current task,
 the function returns an empty string.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.capture_call_graph"><code class="sig-name">capture_call_graph(future=None, /, *, depth=1, limit=None)</code></dt>
+  <dt id="py:function:asyncio.capture_call_graph" data-pagefind-title="asyncio.capture_call_graph" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">capture_call_graph(future=None, /, *, depth=1, limit=None)</code></dt>
   <dd><p>Capture the async call graph for the current task or the provided
 <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> or <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a>.</p>
 <p>The function receives an optional <em>future</em> argument.
@@ -559,7 +561,7 @@ involved, the following two functions should be used to inform asyncio
 about how exactly such intermediate future objects are connected with
 the tasks they wrap or control.</p>
 <dl class="py function">
-  <dt id="py:function:asyncio.future_add_to_awaited_by"><code class="sig-name">future_add_to_awaited_by(future, waiter, /)</code></dt>
+  <dt id="py:function:asyncio.future_add_to_awaited_by" data-pagefind-title="asyncio.future_add_to_awaited_by" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">future_add_to_awaited_by(future, waiter, /)</code></dt>
   <dd><p>Record that <em>future</em> is awaited on by <em>waiter</em>.</p>
 <p>Both <em>future</em> and <em>waiter</em> must be instances of
 <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> or <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> or their subclasses,
@@ -570,7 +572,7 @@ with the same arguments.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.future_discard_from_awaited_by"><code class="sig-name">future_discard_from_awaited_by(future, waiter, /)</code></dt>
+  <dt id="py:function:asyncio.future_discard_from_awaited_by" data-pagefind-title="asyncio.future_discard_from_awaited_by" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">future_discard_from_awaited_by(future, waiter, /)</code></dt>
   <dd><p>Record that <em>future</em> is no longer awaited on by <em>waiter</em>.</p>
 <p>Both <em>future</em> and <em>waiter</em> must be instances of
 <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> or <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> or their subclasses, otherwise

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>codecs — Codec registry and base classes — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="codecs-codec-registry-and-base-classes"><code class="xref py module docutils literal">codecs</code> — Codec registry and base classes</h1>
 <dl class="py module">
-  <dt id="py:module:codecs"><code class="sig-name">codecs</code></dt>
+  <dt id="py:module:codecs" data-pagefind-title="codecs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">codecs</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -405,7 +407,7 @@ types, but some module features are restricted to be used specifically with
 <p>The module defines the following functions for encoding and decoding with
 any codec:</p>
 <dl class="py function">
-  <dt id="py:function:codecs.encode"><code class="sig-name">encode(obj, encoding='utf-8', errors='strict')</code></dt>
+  <dt id="py:function:codecs.encode" data-pagefind-title="codecs.encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode(obj, encoding='utf-8', errors='strict')</code></dt>
   <dd><p>Encodes <em>obj</em> using the codec registered for <em>encoding</em>.</p>
 <p><em>Errors</em> may be given to set the desired error handling scheme. The
 default error handler is <code>'strict'</code> meaning that encoding errors raise
@@ -415,7 +417,7 @@ information on codec error handling.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.decode"><code class="sig-name">decode(obj, encoding='utf-8', errors='strict')</code></dt>
+  <dt id="py:function:codecs.decode" data-pagefind-title="codecs.decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decode(obj, encoding='utf-8', errors='strict')</code></dt>
   <dd><p>Decodes <em>obj</em> using the codec registered for <em>encoding</em>.</p>
 <p><em>Errors</em> may be given to set the desired error handling scheme. The
 default error handler is <code>'strict'</code> meaning that decoding errors raise
@@ -425,7 +427,7 @@ information on codec error handling.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.charmap_build"><code class="sig-name">charmap_build(string)</code></dt>
+  <dt id="py:function:codecs.charmap_build" data-pagefind-title="codecs.charmap_build" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">charmap_build(string)</code></dt>
   <dd><p>Return a mapping suitable for encoding with a custom single-byte encoding.
 Given a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> <em>string</em> of up to 256 characters representing a
 decoding table, returns either a compact internal mapping object
@@ -435,7 +437,7 @@ to byte values. Raises a <a class="reference internal" href="exceptions.html#py:
 </dl>
 <p>The full details for each codec can also be looked up directly:</p>
 <dl class="py function">
-  <dt id="py:function:codecs.lookup"><code class="sig-name">lookup(encoding, /)</code></dt>
+  <dt id="py:function:codecs.lookup" data-pagefind-title="codecs.lookup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lookup(encoding, /)</code></dt>
   <dd><p>Looks up the codec info in the Python codec registry and returns a
 <a class="reference internal" href="codecs.html#py:class:codecs.CodecInfo"><code class="xref py class docutils literal">CodecInfo</code></a> object as defined below.</p>
 <p>Encodings are first looked up in the registry’s cache. If not found, the list of
@@ -445,17 +447,17 @@ is stored in the cache and returned to the caller.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:codecs.CodecInfo"><em class="property">class</em> <code class="sig-name">CodecInfo(encode, decode, streamreader=None, streamwriter=None, incrementalencoder=None, incrementaldecoder=None, name=None)</code></dt>
+  <dt id="py:class:codecs.CodecInfo" data-pagefind-title="codecs.CodecInfo" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CodecInfo(encode, decode, streamreader=None, streamwriter=None, incrementalencoder=None, incrementaldecoder=None, name=None)</code></dt>
   <dd><p>Codec details when looking up the codec registry. The constructor
 arguments are stored in attributes of the same name:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:codecs.CodecInfo.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:codecs.CodecInfo.name" data-pagefind-title="codecs.CodecInfo.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The name of the encoding.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:codecs.CodecInfo.encode"><code class="sig-name">encode</code></dt>
-  <dt id="py:attribute:codecs.CodecInfo.decode"><code class="sig-name">decode</code></dt>
+  <dt id="py:attribute:codecs.CodecInfo.encode" data-pagefind-title="codecs.CodecInfo.encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode</code></dt>
+  <dt id="py:attribute:codecs.CodecInfo.decode" data-pagefind-title="codecs.CodecInfo.decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decode</code></dt>
   <dd><p>The stateless encoding and decoding functions. These must be
 functions or methods which have the same interface as
 the <a class="reference internal" href="codecs.html#py:method:codecs.Codec.encode"><code class="xref py method docutils literal">encode()</code></a> and <a class="reference internal" href="codecs.html#py:method:codecs.Codec.decode"><code class="xref py method docutils literal">decode()</code></a> methods of Codec
@@ -464,8 +466,8 @@ The functions or methods are expected to work in a stateless mode.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:codecs.CodecInfo.incrementalencoder"><code class="sig-name">incrementalencoder</code></dt>
-  <dt id="py:attribute:codecs.CodecInfo.incrementaldecoder"><code class="sig-name">incrementaldecoder</code></dt>
+  <dt id="py:attribute:codecs.CodecInfo.incrementalencoder" data-pagefind-title="codecs.CodecInfo.incrementalencoder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">incrementalencoder</code></dt>
+  <dt id="py:attribute:codecs.CodecInfo.incrementaldecoder" data-pagefind-title="codecs.CodecInfo.incrementaldecoder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">incrementaldecoder</code></dt>
   <dd><p>Incremental encoder and decoder classes or factory functions.
 These have to provide the interface defined by the base classes
 <a class="reference internal" href="codecs.html#py:class:codecs.IncrementalEncoder"><code class="xref py class docutils literal">IncrementalEncoder</code></a> and <a class="reference internal" href="codecs.html#py:class:codecs.IncrementalDecoder"><code class="xref py class docutils literal">IncrementalDecoder</code></a>,
@@ -473,8 +475,8 @@ respectively. Incremental codecs can maintain state.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:codecs.CodecInfo.streamwriter"><code class="sig-name">streamwriter</code></dt>
-  <dt id="py:attribute:codecs.CodecInfo.streamreader"><code class="sig-name">streamreader</code></dt>
+  <dt id="py:attribute:codecs.CodecInfo.streamwriter" data-pagefind-title="codecs.CodecInfo.streamwriter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">streamwriter</code></dt>
+  <dt id="py:attribute:codecs.CodecInfo.streamreader" data-pagefind-title="codecs.CodecInfo.streamreader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">streamreader</code></dt>
   <dd><p>Stream writer and reader classes or factory functions. These have to
 provide the interface defined by the base classes
 <a class="reference internal" href="codecs.html#py:class:codecs.StreamWriter"><code class="xref py class docutils literal">StreamWriter</code></a> and <a class="reference internal" href="codecs.html#py:class:codecs.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a>, respectively.
@@ -486,19 +488,19 @@ Stream codecs can maintain state.</p>
 <p>To simplify access to the various codec components, the module provides
 these additional functions which use <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup()</code></a> for the codec lookup:</p>
 <dl class="py function">
-  <dt id="py:function:codecs.getencoder"><code class="sig-name">getencoder(encoding)</code></dt>
+  <dt id="py:function:codecs.getencoder" data-pagefind-title="codecs.getencoder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getencoder(encoding)</code></dt>
   <dd><p>Look up the codec for the given encoding and return its encoder function.</p>
 <p>Raises a <a class="reference internal" href="exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> in case the encoding cannot be found.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.getdecoder"><code class="sig-name">getdecoder(encoding)</code></dt>
+  <dt id="py:function:codecs.getdecoder" data-pagefind-title="codecs.getdecoder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getdecoder(encoding)</code></dt>
   <dd><p>Look up the codec for the given encoding and return its decoder function.</p>
 <p>Raises a <a class="reference internal" href="exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> in case the encoding cannot be found.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.getincrementalencoder"><code class="sig-name">getincrementalencoder(encoding)</code></dt>
+  <dt id="py:function:codecs.getincrementalencoder" data-pagefind-title="codecs.getincrementalencoder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getincrementalencoder(encoding)</code></dt>
   <dd><p>Look up the codec for the given encoding and return its incremental encoder
 class or factory function.</p>
 <p>Raises a <a class="reference internal" href="exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> in case the encoding cannot be found or the codec
@@ -506,7 +508,7 @@ doesn’t support an incremental encoder.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.getincrementaldecoder"><code class="sig-name">getincrementaldecoder(encoding)</code></dt>
+  <dt id="py:function:codecs.getincrementaldecoder" data-pagefind-title="codecs.getincrementaldecoder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getincrementaldecoder(encoding)</code></dt>
   <dd><p>Look up the codec for the given encoding and return its incremental decoder
 class or factory function.</p>
 <p>Raises a <a class="reference internal" href="exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> in case the encoding cannot be found or the codec
@@ -514,14 +516,14 @@ doesn’t support an incremental decoder.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.getreader"><code class="sig-name">getreader(encoding)</code></dt>
+  <dt id="py:function:codecs.getreader" data-pagefind-title="codecs.getreader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getreader(encoding)</code></dt>
   <dd><p>Look up the codec for the given encoding and return its <a class="reference internal" href="codecs.html#py:class:codecs.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a>
 class or factory function.</p>
 <p>Raises a <a class="reference internal" href="exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> in case the encoding cannot be found.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.getwriter"><code class="sig-name">getwriter(encoding)</code></dt>
+  <dt id="py:function:codecs.getwriter" data-pagefind-title="codecs.getwriter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getwriter(encoding)</code></dt>
   <dd><p>Look up the codec for the given encoding and return its <a class="reference internal" href="codecs.html#py:class:codecs.StreamWriter"><code class="xref py class docutils literal">StreamWriter</code></a>
 class or factory function.</p>
 <p>Raises a <a class="reference internal" href="exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> in case the encoding cannot be found.</p>
@@ -530,7 +532,7 @@ class or factory function.</p>
 <p>Custom codecs are made available by registering a suitable codec search
 function:</p>
 <dl class="py function">
-  <dt id="py:function:codecs.register"><code class="sig-name">register(search_function, /)</code></dt>
+  <dt id="py:function:codecs.register" data-pagefind-title="codecs.register" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register(search_function, /)</code></dt>
   <dd><p>Register a codec search function. Search functions are expected to take one
 argument, being the encoding name in all lower case letters with hyphens
 and spaces converted to underscores, and return a <a class="reference internal" href="codecs.html#py:class:codecs.CodecInfo"><code class="xref py class docutils literal">CodecInfo</code></a> object.
@@ -543,7 +545,7 @@ In case a search function cannot find a given encoding, it should return
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.unregister"><code class="sig-name">unregister(search_function, /)</code></dt>
+  <dt id="py:function:codecs.unregister" data-pagefind-title="codecs.unregister" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unregister(search_function, /)</code></dt>
   <dd><p>Unregister a codec search function and clear the registry’s cache.
 If the search function is not registered, do nothing.</p>
 <div class="versionadded">
@@ -556,7 +558,7 @@ recommended approach for working with encoded text files, this module
 provides additional utility functions and classes that allow the use of a
 wider range of codecs when working with binary files:</p>
 <dl class="py function">
-  <dt id="py:function:codecs.open"><code class="sig-name">open(filename, mode='r', encoding=None, errors='strict', buffering=-1)</code></dt>
+  <dt id="py:function:codecs.open" data-pagefind-title="codecs.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, mode='r', encoding=None, errors='strict', buffering=-1)</code></dt>
   <dd><p>Open an encoded file using the given <em>mode</em> and return an instance of
 <a class="reference internal" href="codecs.html#py:class:codecs.StreamReaderWriter"><code class="xref py class docutils literal">StreamReaderWriter</code></a>, providing transparent encoding/decoding.
 The default file mode is <code>'r'</code>, meaning to open the file in read mode.</p>
@@ -586,7 +588,7 @@ It defaults to -1 which means that the default buffer size will be used.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.EncodedFile"><code class="sig-name">EncodedFile(file, data_encoding, file_encoding=None, errors='strict')</code></dt>
+  <dt id="py:function:codecs.EncodedFile" data-pagefind-title="codecs.EncodedFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EncodedFile(file, data_encoding, file_encoding=None, errors='strict')</code></dt>
   <dd><p>Return a <a class="reference internal" href="codecs.html#py:class:codecs.StreamRecoder"><code class="xref py class docutils literal">StreamRecoder</code></a> instance, a wrapped version of <em>file</em>
 which provides transparent transcoding. The original file is closed
 when the wrapped version is closed.</p>
@@ -602,7 +604,7 @@ error occurs.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.iterencode"><code class="sig-name">iterencode(iterator, encoding, errors='strict', **kwargs)</code></dt>
+  <dt id="py:function:codecs.iterencode" data-pagefind-title="codecs.iterencode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iterencode(iterator, encoding, errors='strict', **kwargs)</code></dt>
   <dd><p>Uses an incremental encoder to iteratively encode the input provided by
 <em>iterator</em>. <em>iterator</em> must yield <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects.
 This function is a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>. The <em>errors</em> argument (as well as any
@@ -613,7 +615,7 @@ to encode. Therefore it does not support bytes-to-bytes encoders such as
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.iterdecode"><code class="sig-name">iterdecode(iterator, encoding, errors='strict', **kwargs)</code></dt>
+  <dt id="py:function:codecs.iterdecode" data-pagefind-title="codecs.iterdecode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iterdecode(iterator, encoding, errors='strict', **kwargs)</code></dt>
   <dd><p>Uses an incremental decoder to iteratively decode the input provided by
 <em>iterator</em>. <em>iterator</em> must yield <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects.
 This function is a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>. The <em>errors</em> argument (as well as any
@@ -625,7 +627,7 @@ to decode. Therefore it does not support text-to-text encoders such as
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.readbuffer_encode"><code class="sig-name">readbuffer_encode(buffer, errors=None, /)</code></dt>
+  <dt id="py:function:codecs.readbuffer_encode" data-pagefind-title="codecs.readbuffer_encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readbuffer_encode(buffer, errors=None, /)</code></dt>
   <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> containing the raw bytes of <em>buffer</em>, a
 <a href="../c-api/buffer.html#bufferobjects">buffer-compatible object</a> or <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
 (encoded to UTF-8 before processing), and their length in bytes.</p>
@@ -640,16 +642,16 @@ to decode. Therefore it does not support text-to-text encoders such as
 <p>The module also provides the following constants which are useful for reading
 and writing to platform dependent files:</p>
 <dl class="py data">
-  <dt id="py:data:codecs.BOM"><code class="sig-name">BOM</code></dt>
-  <dt id="py:data:codecs.BOM_BE"><code class="sig-name">BOM_BE</code></dt>
-  <dt id="py:data:codecs.BOM_LE"><code class="sig-name">BOM_LE</code></dt>
-  <dt id="py:data:codecs.BOM_UTF8"><code class="sig-name">BOM_UTF8</code></dt>
-  <dt id="py:data:codecs.BOM_UTF16"><code class="sig-name">BOM_UTF16</code></dt>
-  <dt id="py:data:codecs.BOM_UTF16_BE"><code class="sig-name">BOM_UTF16_BE</code></dt>
-  <dt id="py:data:codecs.BOM_UTF16_LE"><code class="sig-name">BOM_UTF16_LE</code></dt>
-  <dt id="py:data:codecs.BOM_UTF32"><code class="sig-name">BOM_UTF32</code></dt>
-  <dt id="py:data:codecs.BOM_UTF32_BE"><code class="sig-name">BOM_UTF32_BE</code></dt>
-  <dt id="py:data:codecs.BOM_UTF32_LE"><code class="sig-name">BOM_UTF32_LE</code></dt>
+  <dt id="py:data:codecs.BOM" data-pagefind-title="codecs.BOM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM</code></dt>
+  <dt id="py:data:codecs.BOM_BE" data-pagefind-title="codecs.BOM_BE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_BE</code></dt>
+  <dt id="py:data:codecs.BOM_LE" data-pagefind-title="codecs.BOM_LE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_LE</code></dt>
+  <dt id="py:data:codecs.BOM_UTF8" data-pagefind-title="codecs.BOM_UTF8" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_UTF8</code></dt>
+  <dt id="py:data:codecs.BOM_UTF16" data-pagefind-title="codecs.BOM_UTF16" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_UTF16</code></dt>
+  <dt id="py:data:codecs.BOM_UTF16_BE" data-pagefind-title="codecs.BOM_UTF16_BE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_UTF16_BE</code></dt>
+  <dt id="py:data:codecs.BOM_UTF16_LE" data-pagefind-title="codecs.BOM_UTF16_LE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_UTF16_LE</code></dt>
+  <dt id="py:data:codecs.BOM_UTF32" data-pagefind-title="codecs.BOM_UTF32" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_UTF32</code></dt>
+  <dt id="py:data:codecs.BOM_UTF32_BE" data-pagefind-title="codecs.BOM_UTF32_BE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_UTF32_BE</code></dt>
+  <dt id="py:data:codecs.BOM_UTF32_LE" data-pagefind-title="codecs.BOM_UTF32_LE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOM_UTF32_LE</code></dt>
   <dd><p>These constants define various byte sequences,
 being Unicode byte order marks (BOMs) for several encodings. They are
 used in UTF-16 and UTF-32 data streams to indicate the byte order used,
@@ -836,7 +838,7 @@ translating.</p>
 <p>The set of allowed values can be extended by registering a new named error
 handler:</p>
 <dl class="py function">
-  <dt id="py:function:codecs.register_error"><code class="sig-name">register_error(name, error_handler, /)</code></dt>
+  <dt id="py:function:codecs.register_error" data-pagefind-title="codecs.register_error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_error(name, error_handler, /)</code></dt>
   <dd><p>Register the error handling function <em>error_handler</em> under the name <em>name</em>.
 The <em>error_handler</em> argument will be called during encoding and decoding
 in case of an error, when <em>name</em> is specified as the errors parameter.</p>
@@ -859,7 +861,7 @@ replacement from the error handler will be put into the output directly.</p>
 <p>Previously registered error handlers (including the standard error handlers)
 can be looked up by name:</p>
 <dl class="py function">
-  <dt id="py:function:codecs.lookup_error"><code class="sig-name">lookup_error(name, /)</code></dt>
+  <dt id="py:function:codecs.lookup_error" data-pagefind-title="codecs.lookup_error" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lookup_error(name, /)</code></dt>
   <dd><p>Return the error handler previously registered under the name <em>name</em>.</p>
 <p>Raises a <a class="reference internal" href="exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> in case the handler cannot be found.</p>
 </dd>
@@ -867,27 +869,27 @@ can be looked up by name:</p>
 <p>The following standard error handlers are also made available as module level
 functions:</p>
 <dl class="py function">
-  <dt id="py:function:codecs.strict_errors"><code class="sig-name">strict_errors(exception)</code></dt>
+  <dt id="py:function:codecs.strict_errors" data-pagefind-title="codecs.strict_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">strict_errors(exception)</code></dt>
   <dd><p>Implements the <code>'strict'</code> error handling.</p>
 <p>Each encoding or decoding error raises a <a class="reference internal" href="exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.ignore_errors"><code class="sig-name">ignore_errors(exception)</code></dt>
+  <dt id="py:function:codecs.ignore_errors" data-pagefind-title="codecs.ignore_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ignore_errors(exception)</code></dt>
   <dd><p>Implements the <code>'ignore'</code> error handling.</p>
 <p>Malformed data is ignored; encoding or decoding is continued without
 further notice.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.replace_errors"><code class="sig-name">replace_errors(exception)</code></dt>
+  <dt id="py:function:codecs.replace_errors" data-pagefind-title="codecs.replace_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">replace_errors(exception)</code></dt>
   <dd><p>Implements the <code>'replace'</code> error handling.</p>
 <p>Substitutes <code>?</code> (ASCII character) for encoding errors or <code>�</code> (U+FFFD,
 the official REPLACEMENT CHARACTER) for decoding errors.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.backslashreplace_errors"><code class="sig-name">backslashreplace_errors(exception)</code></dt>
+  <dt id="py:function:codecs.backslashreplace_errors" data-pagefind-title="codecs.backslashreplace_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">backslashreplace_errors(exception)</code></dt>
   <dd><p>Implements the <code>'backslashreplace'</code> error handling.</p>
 <p>Malformed data is replaced by a backslashed escape sequence.
 On encoding, use the hexadecimal form of Unicode code point with formats
@@ -901,7 +903,7 @@ byte value with format :samp:`\\x{hh}`.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.xmlcharrefreplace_errors"><code class="sig-name">xmlcharrefreplace_errors(exception)</code></dt>
+  <dt id="py:function:codecs.xmlcharrefreplace_errors" data-pagefind-title="codecs.xmlcharrefreplace_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">xmlcharrefreplace_errors(exception)</code></dt>
   <dd><p>Implements the <code>'xmlcharrefreplace'</code> error handling (for encoding within
 <a class="reference internal" href="../glossary.html#term-text-encoding"><span class="xref std std-term">text encoding</span></a> only).</p>
 <p>The unencodable character is replaced by an appropriate XML/HTML numeric
@@ -910,7 +912,7 @@ format :samp:`&amp;#{num};` .</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.namereplace_errors"><code class="sig-name">namereplace_errors(exception)</code></dt>
+  <dt id="py:function:codecs.namereplace_errors" data-pagefind-title="codecs.namereplace_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">namereplace_errors(exception)</code></dt>
   <dd><p>Implements the <code>'namereplace'</code> error handling (for encoding within
 <a class="reference internal" href="../glossary.html#term-text-encoding"><span class="xref std std-term">text encoding</span></a> only).</p>
 <p>The unencodable character is replaced by a <code>\N{...}</code> escape sequence. The
@@ -927,9 +929,9 @@ will be converted to byte sequence <code>\N{LATIN SMALL LETTER SHARP S}</code> .
 <p>The base <a class="reference internal" href="codecs.html#py:class:codecs.Codec"><code class="xref py class docutils literal">Codec</code></a> class defines these methods which also define the
 function interfaces of the stateless encoder and decoder:</p>
 <dl class="py class">
-  <dt id="py:class:codecs.Codec"><em class="property">class</em> <code class="sig-name">Codec</code></dt>
+  <dt id="py:class:codecs.Codec" data-pagefind-title="codecs.Codec" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Codec</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:codecs.Codec.encode"><code class="sig-name">encode(input, errors='strict')</code></dt>
+  <dt id="py:method:codecs.Codec.encode" data-pagefind-title="codecs.Codec.encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode(input, errors='strict')</code></dt>
   <dd><p>Encodes the object <em>input</em> and returns a tuple (output object, length consumed).
 For instance, <a class="reference internal" href="../glossary.html#term-text-encoding"><span class="xref std std-term">text encoding</span></a> converts
 a string object to a bytes object using a particular
@@ -944,7 +946,7 @@ of the output object type in this situation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.Codec.decode"><code class="sig-name">decode(input, errors='strict')</code></dt>
+  <dt id="py:method:codecs.Codec.decode" data-pagefind-title="codecs.Codec.decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decode(input, errors='strict')</code></dt>
   <dd><p>Decodes the object <em>input</em> and returns a tuple (output object, length
 consumed). For instance, for a <a class="reference internal" href="../glossary.html#term-text-encoding"><span class="xref std std-term">text encoding</span></a>, decoding converts
 a bytes object encoded using a particular
@@ -981,7 +983,7 @@ encoded/decoded with the stateless encoder/decoder.</p>
 steps. It defines the following methods which every incremental encoder must
 define in order to be compatible with the Python codec registry.</p>
 <dl class="py class">
-  <dt id="py:class:codecs.IncrementalEncoder"><em class="property">class</em> <code class="sig-name">IncrementalEncoder(errors='strict')</code></dt>
+  <dt id="py:class:codecs.IncrementalEncoder" data-pagefind-title="codecs.IncrementalEncoder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">IncrementalEncoder(errors='strict')</code></dt>
   <dd><p>Constructor for an <a class="reference internal" href="codecs.html#py:class:codecs.IncrementalEncoder"><code class="xref py class docutils literal">IncrementalEncoder</code></a> instance.</p>
 <p>All incremental encoders must provide this constructor interface. They are free
 to add additional keyword arguments, but only the ones defined here are used by
@@ -994,21 +996,21 @@ Assigning to this attribute makes it possible to switch between different error
 handling strategies during the lifetime of the <a class="reference internal" href="codecs.html#py:class:codecs.IncrementalEncoder"><code class="xref py class docutils literal">IncrementalEncoder</code></a>
 object.</p>
 <dl class="py method">
-  <dt id="py:method:codecs.IncrementalEncoder.encode"><code class="sig-name">encode(object, final=False)</code></dt>
+  <dt id="py:method:codecs.IncrementalEncoder.encode" data-pagefind-title="codecs.IncrementalEncoder.encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode(object, final=False)</code></dt>
   <dd><p>Encodes <em>object</em> (taking the current state of the encoder into account)
 and returns the resulting encoded object. If this is the last call to
 <a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.encode"><code class="xref py method docutils literal">encode()</code></a> <em>final</em> must be true (the default is false).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.IncrementalEncoder.reset"><code class="sig-name">reset()</code></dt>
+  <dt id="py:method:codecs.IncrementalEncoder.reset" data-pagefind-title="codecs.IncrementalEncoder.reset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset()</code></dt>
   <dd><p>Reset the encoder to the initial state. The output is discarded: call
 <code>.encode(object, final=True)</code>, passing an empty byte or text string
 if necessary, to reset the encoder and to get the output.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.IncrementalEncoder.getstate"><code class="sig-name">getstate()</code></dt>
+  <dt id="py:method:codecs.IncrementalEncoder.getstate" data-pagefind-title="codecs.IncrementalEncoder.getstate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getstate()</code></dt>
   <dd><p>Return the current state of the encoder which must be an integer. The
 implementation should make sure that <code>0</code> is the most common
 state. (States that are more complicated than integers can be converted
@@ -1017,7 +1019,7 @@ of the resulting string into an integer.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.IncrementalEncoder.setstate"><code class="sig-name">setstate(state)</code></dt>
+  <dt id="py:method:codecs.IncrementalEncoder.setstate" data-pagefind-title="codecs.IncrementalEncoder.setstate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setstate(state)</code></dt>
   <dd><p>Set the state of the encoder to <em>state</em>. <em>state</em> must be an encoder state
 returned by <a class="reference internal" href="codecs.html#py:method:codecs.IncrementalEncoder.getstate"><code class="xref py method docutils literal">getstate()</code></a>.</p>
 </dd>
@@ -1030,7 +1032,7 @@ returned by <a class="reference internal" href="codecs.html#py:method:codecs.Inc
 steps. It defines the following methods which every incremental decoder must
 define in order to be compatible with the Python codec registry.</p>
 <dl class="py class">
-  <dt id="py:class:codecs.IncrementalDecoder"><em class="property">class</em> <code class="sig-name">IncrementalDecoder(errors='strict')</code></dt>
+  <dt id="py:class:codecs.IncrementalDecoder" data-pagefind-title="codecs.IncrementalDecoder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">IncrementalDecoder(errors='strict')</code></dt>
   <dd><p>Constructor for an <a class="reference internal" href="codecs.html#py:class:codecs.IncrementalDecoder"><code class="xref py class docutils literal">IncrementalDecoder</code></a> instance.</p>
 <p>All incremental decoders must provide this constructor interface. They are free
 to add additional keyword arguments, but only the ones defined here are used by
@@ -1043,7 +1045,7 @@ Assigning to this attribute makes it possible to switch between different error
 handling strategies during the lifetime of the <a class="reference internal" href="codecs.html#py:class:codecs.IncrementalDecoder"><code class="xref py class docutils literal">IncrementalDecoder</code></a>
 object.</p>
 <dl class="py method">
-  <dt id="py:method:codecs.IncrementalDecoder.decode"><code class="sig-name">decode(object, final=False)</code></dt>
+  <dt id="py:method:codecs.IncrementalDecoder.decode" data-pagefind-title="codecs.IncrementalDecoder.decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decode(object, final=False)</code></dt>
   <dd><p>Decodes <em>object</em> (taking the current state of the decoder into account)
 and returns the resulting decoded object. If this is the last call to
 <a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.decode"><code class="xref py method docutils literal">decode()</code></a> <em>final</em> must be true (the default is false). If <em>final</em> is
@@ -1054,12 +1056,12 @@ stateless case (which might raise an exception).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.IncrementalDecoder.reset"><code class="sig-name">reset()</code></dt>
+  <dt id="py:method:codecs.IncrementalDecoder.reset" data-pagefind-title="codecs.IncrementalDecoder.reset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset()</code></dt>
   <dd><p>Reset the decoder to the initial state.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.IncrementalDecoder.getstate"><code class="sig-name">getstate()</code></dt>
+  <dt id="py:method:codecs.IncrementalDecoder.getstate" data-pagefind-title="codecs.IncrementalDecoder.getstate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getstate()</code></dt>
   <dd><p>Return the current state of the decoder. This must be a tuple with two
 items, the first must be the buffer containing the still undecoded
 input. The second must be an integer and can be additional state
@@ -1074,7 +1076,7 @@ and encoding the bytes of the resulting string into an integer.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.IncrementalDecoder.setstate"><code class="sig-name">setstate(state)</code></dt>
+  <dt id="py:method:codecs.IncrementalDecoder.setstate" data-pagefind-title="codecs.IncrementalDecoder.setstate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setstate(state)</code></dt>
   <dd><p>Set the state of the decoder to <em>state</em>. <em>state</em> must be a decoder state
 returned by <a class="reference internal" href="codecs.html#py:method:codecs.IncrementalDecoder.getstate"><code class="xref py method docutils literal">getstate()</code></a>.</p>
 </dd>
@@ -1091,7 +1093,7 @@ easily. See <code class="xref py module docutils literal">encodings.utf_8</code>
 following methods which every stream writer must define in order to be
 compatible with the Python codec registry.</p>
 <dl class="py class">
-  <dt id="py:class:codecs.StreamWriter"><em class="property">class</em> <code class="sig-name">StreamWriter(stream, errors='strict')</code></dt>
+  <dt id="py:class:codecs.StreamWriter" data-pagefind-title="codecs.StreamWriter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">StreamWriter(stream, errors='strict')</code></dt>
   <dd><p>Constructor for a <a class="reference internal" href="codecs.html#py:class:codecs.StreamWriter"><code class="xref py class docutils literal">StreamWriter</code></a> instance.</p>
 <p>All stream writers must provide this constructor interface. They are free to add
 additional keyword arguments, but only the ones defined here are used by the
@@ -1105,12 +1107,12 @@ the standard error handlers the underlying stream codec may support.</p>
 Assigning to this attribute makes it possible to switch between different error
 handling strategies during the lifetime of the <a class="reference internal" href="codecs.html#py:class:codecs.StreamWriter"><code class="xref py class docutils literal">StreamWriter</code></a> object.</p>
 <dl class="py method">
-  <dt id="py:method:codecs.StreamWriter.write"><code class="sig-name">write(object)</code></dt>
+  <dt id="py:method:codecs.StreamWriter.write" data-pagefind-title="codecs.StreamWriter.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(object)</code></dt>
   <dd><p>Writes the object’s contents encoded to the stream.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.StreamWriter.writelines"><code class="sig-name">writelines(list)</code></dt>
+  <dt id="py:method:codecs.StreamWriter.writelines" data-pagefind-title="codecs.StreamWriter.writelines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">writelines(list)</code></dt>
   <dd><p>Writes the concatenated iterable of strings to the stream (possibly by reusing
 the <a class="reference internal" href="codecs.html#py:method:codecs.StreamWriter.write"><code class="xref py method docutils literal">write()</code></a> method). Infinite or
 very large iterables are not supported. The standard bytes-to-bytes codecs
@@ -1118,7 +1120,7 @@ do not support this method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.StreamWriter.reset"><code class="sig-name">reset()</code></dt>
+  <dt id="py:method:codecs.StreamWriter.reset" data-pagefind-title="codecs.StreamWriter.reset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset()</code></dt>
   <dd><p>Resets the codec buffers used for keeping internal state.</p>
 <p>Calling this method should ensure that the data on the output is put into
 a clean state that allows appending of new fresh data without having to
@@ -1135,7 +1137,7 @@ all other methods and attributes from the underlying stream.</p>
 following methods which every stream reader must define in order to be
 compatible with the Python codec registry.</p>
 <dl class="py class">
-  <dt id="py:class:codecs.StreamReader"><em class="property">class</em> <code class="sig-name">StreamReader(stream, errors='strict')</code></dt>
+  <dt id="py:class:codecs.StreamReader" data-pagefind-title="codecs.StreamReader" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">StreamReader(stream, errors='strict')</code></dt>
   <dd><p>Constructor for a <a class="reference internal" href="codecs.html#py:class:codecs.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a> instance.</p>
 <p>All stream readers must provide this constructor interface. They are free to add
 additional keyword arguments, but only the ones defined here are used by the
@@ -1151,7 +1153,7 @@ handling strategies during the lifetime of the <a class="reference internal" hre
 <p>The set of allowed values for the <em>errors</em> argument can be extended with
 <a class="reference internal" href="codecs.html#py:function:codecs.register_error"><code class="xref py function docutils literal">register_error()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:codecs.StreamReader.read"><code class="sig-name">read(size=-1, chars=-1, firstline=False)</code></dt>
+  <dt id="py:method:codecs.StreamReader.read" data-pagefind-title="codecs.StreamReader.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read(size=-1, chars=-1, firstline=False)</code></dt>
   <dd><p>Decodes data from the stream and returns the resulting object.</p>
 <p>The <em>chars</em> argument indicates the number of decoded
 code points or bytes to return. The <a href="#" class="broken-link"><code class="xref py function docutils literal">read()</code></a> method will
@@ -1173,7 +1175,7 @@ available on the stream, these should be read too.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.StreamReader.readline"><code class="sig-name">readline(size=None, keepends=True)</code></dt>
+  <dt id="py:method:codecs.StreamReader.readline" data-pagefind-title="codecs.StreamReader.readline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readline(size=None, keepends=True)</code></dt>
   <dd><p>Read one line from the input stream and return the decoded data.</p>
 <p><em>size</em>, if given, is passed as size argument to the stream’s
 <a class="reference internal" href="codecs.html#py:method:codecs.StreamReader.read"><code class="xref py method docutils literal">read()</code></a> method.</p>
@@ -1182,7 +1184,7 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.StreamReader.readlines"><code class="sig-name">readlines(sizehint=None, keepends=True)</code></dt>
+  <dt id="py:method:codecs.StreamReader.readlines" data-pagefind-title="codecs.StreamReader.readlines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readlines(sizehint=None, keepends=True)</code></dt>
   <dd><p>Read all lines available on the input stream and return them as a list of
 lines.</p>
 <p>Line-endings are implemented using the codec’s <a href="#" class="broken-link"><code class="xref py method docutils literal">decode()</code></a> method and
@@ -1192,7 +1194,7 @@ are included in the list entries if <em>keepends</em> is true.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:codecs.StreamReader.reset"><code class="sig-name">reset()</code></dt>
+  <dt id="py:method:codecs.StreamReader.reset" data-pagefind-title="codecs.StreamReader.reset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset()</code></dt>
   <dd><p>Resets the codec buffers used for keeping internal state.</p>
 <p>Note that no stream repositioning should take place. This method is
 primarily intended to be able to recover from decoding errors.</p>
@@ -1209,7 +1211,7 @@ streams which work in both read and write modes.</p>
 <p>The design is such that one can use the factory functions returned by the
 <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup()</code></a> function to construct the instance.</p>
 <dl class="py class">
-  <dt id="py:class:codecs.StreamReaderWriter"><em class="property">class</em> <code class="sig-name">StreamReaderWriter(stream, Reader, Writer, errors='strict')</code></dt>
+  <dt id="py:class:codecs.StreamReaderWriter" data-pagefind-title="codecs.StreamReaderWriter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">StreamReaderWriter(stream, Reader, Writer, errors='strict')</code></dt>
   <dd><p>Creates a <a class="reference internal" href="codecs.html#py:class:codecs.StreamReaderWriter"><code class="xref py class docutils literal">StreamReaderWriter</code></a> instance. <em>stream</em> must be a file-like
 object. <em>Reader</em> and <em>Writer</em> must be factory functions or classes providing the
 <a class="reference internal" href="codecs.html#py:class:codecs.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a> and <a class="reference internal" href="codecs.html#py:class:codecs.StreamWriter"><code class="xref py class docutils literal">StreamWriter</code></a> interface resp. Error handling
@@ -1226,7 +1228,7 @@ which is sometimes useful when dealing with different encoding environments.</p>
 <p>The design is such that one can use the factory functions returned by the
 <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">lookup()</code></a> function to construct the instance.</p>
 <dl class="py class">
-  <dt id="py:class:codecs.StreamRecoder"><em class="property">class</em> <code class="sig-name">StreamRecoder(stream, encode, decode, Reader, Writer, errors='strict')</code></dt>
+  <dt id="py:class:codecs.StreamRecoder" data-pagefind-title="codecs.StreamRecoder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">StreamRecoder(stream, encode, decode, Reader, Writer, errors='strict')</code></dt>
   <dd><p>Creates a <a class="reference internal" href="codecs.html#py:class:codecs.StreamRecoder"><code class="xref py class docutils literal">StreamRecoder</code></a> instance which implements a two-way conversion:
 <em>encode</em> and <em>decode</em> work on the frontend — the data visible to
 code calling <a class="reference internal" href="codecs.html#py:method:codecs.StreamReader.read"><code class="xref py method docutils literal">read()</code></a> and <a class="reference internal" href="codecs.html#py:method:codecs.StreamWriter.write"><code class="xref py method docutils literal">write()</code></a>,
@@ -2501,7 +2503,7 @@ but are not available as named codecs through <a class="reference internal" href
 They are used internally (for example, by <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>) and behave similarly to the
 <code>string_escape</code> codec that was removed in Python 3.</p>
 <dl class="py function">
-  <dt id="py:function:codecs.codecs.escape_encode"><code class="sig-name">codecs.escape_encode(input, errors=None)</code></dt>
+  <dt id="py:function:codecs.codecs.escape_encode" data-pagefind-title="codecs.codecs.escape_encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">codecs.escape_encode(input, errors=None)</code></dt>
   <dd><p>Encode <em>input</em> using escape sequences. Similar to how <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> on bytes
 produces escaped byte values.</p>
 <p><em>input</em> must be a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
@@ -2510,7 +2512,7 @@ object and <em>length</em> is the number of bytes consumed.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:codecs.codecs.escape_decode"><code class="sig-name">codecs.escape_decode(input, errors=None)</code></dt>
+  <dt id="py:function:codecs.codecs.escape_decode" data-pagefind-title="codecs.codecs.escape_decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">codecs.escape_decode(input, errors=None)</code></dt>
   <dd><p>Decode <em>input</em> from escape sequences back to the original bytes.</p>
 <p><em>input</em> must be a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>.</p>
 <p>Returns a tuple <code>(output, length)</code> where <em>output</em> is a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
@@ -2559,12 +2561,12 @@ operand.</p>
 </div>
 <h2 id="encodings-encodings-package"><a class="reference internal" href="codecs.html#py:module:encodings" title="encodings: Encodings package"><code class="xref py module docutils literal">encodings</code></a> — Encodings package</h2>
 <dl class="py module">
-  <dt id="py:module:encodings"><code class="sig-name">encodings</code></dt>
+  <dt id="py:module:encodings" data-pagefind-title="encodings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encodings</code></dt>
   <dd></dd>
 </dl>
 <p>This module implements the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:encodings.normalize_encoding"><code class="sig-name">normalize_encoding(encoding)</code></dt>
+  <dt id="py:function:encodings.normalize_encoding" data-pagefind-title="encodings.normalize_encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">normalize_encoding(encoding)</code></dt>
   <dd><p>Normalize encoding name <em>encoding</em>.</p>
 <p>Normalization works as follows: all non-alphanumeric characters except the
 dot used for Python package names are collapsed and replaced with a single
@@ -2579,7 +2581,7 @@ For example, <code>'  -;#'</code> becomes <code>'_'</code>.</p>
 purposes; <a class="reference internal" href="codecs.html#py:function:codecs.lookup"><code class="xref py function docutils literal">codecs.lookup()</code></a> should be used instead.</p>
 </div>
 <dl class="py function">
-  <dt id="py:function:encodings.search_function"><code class="sig-name">search_function(encoding)</code></dt>
+  <dt id="py:function:encodings.search_function" data-pagefind-title="encodings.search_function" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">search_function(encoding)</code></dt>
   <dd><p>Search for the codec module corresponding to the given encoding name
 <em>encoding</em>.</p>
 <p>This function first normalizes the <em>encoding</em> using
@@ -2593,7 +2595,7 @@ are registered for future use.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:encodings.win32_code_page_search_function"><code class="sig-name">win32_code_page_search_function(encoding)</code></dt>
+  <dt id="py:function:encodings.win32_code_page_search_function" data-pagefind-title="encodings.win32_code_page_search_function" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">win32_code_page_search_function(encoding)</code></dt>
   <dd><p>Search for a Windows code page encoding <em>encoding</em> of the form <code>cpXXXX</code>.</p>
 <p>If the code page is valid and supported, return a <a class="reference internal" href="codecs.html#py:class:codecs.CodecInfo"><code class="xref py class docutils literal">codecs.CodecInfo</code></a>
 object for it.</p>
@@ -2608,13 +2610,13 @@ object for it.</p>
 </dl>
 <p>This module implements the following exception:</p>
 <dl class="py exception">
-  <dt id="py:exception:encodings.CodecRegistryError"><em class="property">exception</em> <code class="sig-name">CodecRegistryError</code></dt>
+  <dt id="py:exception:encodings.CodecRegistryError" data-pagefind-title="encodings.CodecRegistryError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">CodecRegistryError</code></dt>
   <dd><p>Raised when a codec is invalid or incompatible.</p>
 </dd>
 </dl>
 <h2 id="encodings-idna-internationalized-domain-names-in-applications"><a class="reference internal" href="codecs.html#py:module:encodings.idna" title="encodings.idna: Internationalized Domain Names implementation"><code class="xref py module docutils literal">encodings.idna</code></a> — Internationalized Domain Names in Applications</h2>
 <dl class="py module">
-  <dt id="py:module:encodings.idna"><code class="sig-name">encodings.idna</code></dt>
+  <dt id="py:module:encodings.idna" data-pagefind-title="encodings.idna" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encodings.idna</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -2657,25 +2659,25 @@ performs certain normalizations on host names, to achieve case-insensitivity of
 international domain names, and to unify similar characters. The nameprep
 functions can be used directly if desired.</p>
 <dl class="py function">
-  <dt id="py:function:encodings.idna.nameprep"><code class="sig-name">nameprep(label)</code></dt>
+  <dt id="py:function:encodings.idna.nameprep" data-pagefind-title="encodings.idna.nameprep" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">nameprep(label)</code></dt>
   <dd><p>Return the nameprepped version of <em>label</em>. The implementation currently assumes
 query strings, so <code>AllowUnassigned</code> is true.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:encodings.idna.ToASCII"><code class="sig-name">ToASCII(label)</code></dt>
+  <dt id="py:function:encodings.idna.ToASCII" data-pagefind-title="encodings.idna.ToASCII" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ToASCII(label)</code></dt>
   <dd><p>Convert a label to ASCII, as specified in <span class="target" id="index-13"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3490.html"><strong>RFC 3490</strong></a>. <code>UseSTD3ASCIIRules</code> is
 assumed to be false.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:encodings.idna.ToUnicode"><code class="sig-name">ToUnicode(label)</code></dt>
+  <dt id="py:function:encodings.idna.ToUnicode" data-pagefind-title="encodings.idna.ToUnicode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ToUnicode(label)</code></dt>
   <dd><p>Convert a label to Unicode, as specified in <span class="target" id="index-14"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3490.html"><strong>RFC 3490</strong></a>.</p>
 </dd>
 </dl>
 <h2 id="encodings-mbcs-windows-ansi-codepage"><a class="reference internal" href="codecs.html#py:module:encodings.mbcs" title="encodings.mbcs: Windows ANSI codepage"><code class="xref py module docutils literal">encodings.mbcs</code></a> — Windows ANSI codepage</h2>
 <dl class="py module">
-  <dt id="py:module:encodings.mbcs"><code class="sig-name">encodings.mbcs</code></dt>
+  <dt id="py:module:encodings.mbcs" data-pagefind-title="encodings.mbcs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encodings.mbcs</code></dt>
   <dd></dd>
 </dl>
 <p>This module implements the ANSI codepage (CP_ACP).</p>
@@ -2694,7 +2696,7 @@ to encode, and <code>'ignore'</code> to decode.</p>
 </div>
 <h2 id="encodings-utf-8-sig-utf-8-codec-with-bom-signature"><a class="reference internal" href="codecs.html#py:module:encodings.utf_8_sig" title="encodings.utf_8_sig: UTF-8 codec with BOM signature"><code class="xref py module docutils literal">encodings.utf_8_sig</code></a> — UTF-8 codec with BOM signature</h2>
 <dl class="py module">
-  <dt id="py:module:encodings.utf_8_sig"><code class="sig-name">encodings.utf_8_sig</code></dt>
+  <dt id="py:module:encodings.utf_8_sig" data-pagefind-title="encodings.utf_8_sig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encodings.utf_8_sig</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">

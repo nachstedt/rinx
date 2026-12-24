@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ftplib — FTP protocol client — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -440,7 +442,7 @@
       
       <h1 id="ftplib-ftp-protocol-client"><code class="xref py module docutils literal">ftplib</code> — FTP protocol client</h1>
 <dl class="py module">
-  <dt id="py:module:ftplib"><code class="sig-name">ftplib</code></dt>
+  <dt id="py:module:ftplib" data-pagefind-title="ftplib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ftplib</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/ftplib.py`</p>
@@ -484,7 +486,7 @@ as mirroring other FTP servers.  It is also used by the module
 <h2 id="reference">Reference</h2>
 <h3 id="ftp-objects">FTP objects</h3>
 <dl class="py class">
-  <dt id="py:class:ftplib.FTP"><em class="property">class</em> <code class="sig-name">FTP(host='', user='', passwd='', acct='', timeout=None, source_address=None, *, encoding='utf-8')</code></dt>
+  <dt id="py:class:ftplib.FTP" data-pagefind-title="ftplib.FTP" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FTP(host='', user='', passwd='', acct='', timeout=None, source_address=None, *, encoding='utf-8')</code></dt>
   <dd><p>Return a new instance of the <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> class.</p>
 <dl>
 <dt>:param str host:</dt>
@@ -555,7 +557,7 @@ The methods are named for the command which is used followed by
 <code>lines</code> for the text version or <code>binary</code> for the binary version.</p>
 <p><a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> instances have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.set_debuglevel"><code class="sig-name">FTP.set_debuglevel(level)</code></dt>
+  <dt id="py:method:ftplib.FTP.set_debuglevel" data-pagefind-title="ftplib.FTP.set_debuglevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.set_debuglevel(level)</code></dt>
   <dd><p>Set the instance’s debugging level as an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.
 This controls the amount of debugging output printed.
 The debug levels are:</p>
@@ -572,7 +574,7 @@ logging each line sent and received on the control connection.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.connect"><code class="sig-name">FTP.connect(host='', port=0, timeout=None, source_address=None)</code></dt>
+  <dt id="py:method:ftplib.FTP.connect" data-pagefind-title="ftplib.FTP.connect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.connect(host='', port=0, timeout=None, source_address=None)</code></dt>
   <dd><p>Connect to the given host and port.
 This function should be called only once for each instance;
 it should not be called if a <em>host</em> argument was given
@@ -611,14 +613,14 @@ It is rarely needed to specify a different port number.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.getwelcome"><code class="sig-name">FTP.getwelcome()</code></dt>
+  <dt id="py:method:ftplib.FTP.getwelcome" data-pagefind-title="ftplib.FTP.getwelcome" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.getwelcome()</code></dt>
   <dd><p>Return the welcome message sent by the server in reply to the initial
 connection.  (This message sometimes contains disclaimers or help information
 that may be relevant to the user.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.login"><code class="sig-name">FTP.login(user='anonymous', passwd='', acct='')</code></dt>
+  <dt id="py:method:ftplib.FTP.login" data-pagefind-title="ftplib.FTP.login" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.login(user='anonymous', passwd='', acct='')</code></dt>
   <dd><p>Log on to the connected FTP server.
 This function should be called only once for each instance,
 after a connection has been established;
@@ -639,13 +641,13 @@ Most FTP commands are only allowed after the client has logged in.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.abort"><code class="sig-name">FTP.abort()</code></dt>
+  <dt id="py:method:ftplib.FTP.abort" data-pagefind-title="ftplib.FTP.abort" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.abort()</code></dt>
   <dd><p>Abort a file transfer that is in progress.  Using this does not always work, but
 it’s worth a try.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.sendcmd"><code class="sig-name">FTP.sendcmd(cmd)</code></dt>
+  <dt id="py:method:ftplib.FTP.sendcmd" data-pagefind-title="ftplib.FTP.sendcmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.sendcmd(cmd)</code></dt>
   <dd><p>Send a simple command string to the server and return the response string.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -654,7 +656,7 @@ it’s worth a try.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.voidcmd"><code class="sig-name">FTP.voidcmd(cmd)</code></dt>
+  <dt id="py:method:ftplib.FTP.voidcmd" data-pagefind-title="ftplib.FTP.voidcmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.voidcmd(cmd)</code></dt>
   <dd><p>Send a simple command string to the server and handle the response.  Return
 the response string if the response code corresponds to success (codes in
 the range 200–299).  Raise <a class="reference internal" href="ftplib.html#py:exception:ftplib.error_reply"><code class="xref py exception docutils literal">error_reply</code></a> otherwise.</p>
@@ -665,7 +667,7 @@ the range 200–299).  Raise <a class="reference internal" href="ftplib.html#py:
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.retrbinary"><code class="sig-name">FTP.retrbinary(cmd, callback, blocksize=8192, rest=None)</code></dt>
+  <dt id="py:method:ftplib.FTP.retrbinary" data-pagefind-title="ftplib.FTP.retrbinary" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.retrbinary(cmd, callback, blocksize=8192, rest=None)</code></dt>
   <dd><p>Retrieve a file in binary transfer mode.</p>
 <dl>
 <dt>:param str cmd:</dt>
@@ -694,7 +696,7 @@ See the documentation for the <em>rest</em> parameter of the <a class="reference
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.retrlines"><code class="sig-name">FTP.retrlines(cmd, callback=None)</code></dt>
+  <dt id="py:method:ftplib.FTP.retrlines" data-pagefind-title="ftplib.FTP.retrlines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.retrlines(cmd, callback=None)</code></dt>
   <dd><p>Retrieve a file or directory listing in the encoding specified by the
 <em>encoding</em> parameter at initialization.
 <em>cmd</em> should be an appropriate <code>RETR</code> command (see <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.retrbinary"><code class="xref py method docutils literal">retrbinary()</code></a>) or
@@ -707,13 +709,13 @@ prints the line to <a class="reference internal" href="sys.html#py:data:sys.stdo
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.set_pasv"><code class="sig-name">FTP.set_pasv(val)</code></dt>
+  <dt id="py:method:ftplib.FTP.set_pasv" data-pagefind-title="ftplib.FTP.set_pasv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.set_pasv(val)</code></dt>
   <dd><p>Enable “passive” mode if <em>val</em> is true, otherwise disable passive mode.
 Passive mode is on by default.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.storbinary"><code class="sig-name">FTP.storbinary(cmd, fp, blocksize=8192, callback=None, rest=None)</code></dt>
+  <dt id="py:method:ftplib.FTP.storbinary" data-pagefind-title="ftplib.FTP.storbinary" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.storbinary(cmd, fp, blocksize=8192, callback=None, rest=None)</code></dt>
   <dd><p>Store a file in binary transfer mode.</p>
 <dl>
 <dt>:param str cmd:</dt>
@@ -751,7 +753,7 @@ See the documentation for the <em>rest</em> parameter of the <a class="reference
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.storlines"><code class="sig-name">FTP.storlines(cmd, fp, callback=None)</code></dt>
+  <dt id="py:method:ftplib.FTP.storlines" data-pagefind-title="ftplib.FTP.storlines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.storlines(cmd, fp, callback=None)</code></dt>
   <dd><p>Store a file in line mode.  <em>cmd</em> should be an appropriate
 <code>STOR</code> command (see <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.storbinary"><code class="xref py method docutils literal">storbinary()</code></a>).  Lines are read until EOF from the
 <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>fp</em> (opened in binary mode) using its <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline()</code></a>
@@ -760,7 +762,7 @@ parameter callable that is called on each line after it is sent.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.transfercmd"><code class="sig-name">FTP.transfercmd(cmd, rest=None)</code></dt>
+  <dt id="py:method:ftplib.FTP.transfercmd" data-pagefind-title="ftplib.FTP.transfercmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.transfercmd(cmd, rest=None)</code></dt>
   <dd><p>Initiate a transfer over the data connection.  If the transfer is active, send an
 <code>EPRT</code> or  <code>PORT</code> command and the transfer command specified by <em>cmd</em>, and
 accept the connection.  If the server is passive, send an <code>EPSV</code> or <code>PASV</code>
@@ -778,7 +780,7 @@ will be raised.  If this happens, simply call <a class="reference internal" href
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.ntransfercmd"><code class="sig-name">FTP.ntransfercmd(cmd, rest=None)</code></dt>
+  <dt id="py:method:ftplib.FTP.ntransfercmd" data-pagefind-title="ftplib.FTP.ntransfercmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.ntransfercmd(cmd, rest=None)</code></dt>
   <dd><p>Like <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfercmd"><code class="xref py method docutils literal">transfercmd()</code></a>, but returns a tuple of the data connection and the
 expected size of the data.  If the expected size could not be computed, <code>None</code>
 will be returned as the expected size.  <em>cmd</em> and <em>rest</em> means the same thing as
@@ -786,7 +788,7 @@ in <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.transfer
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.mlsd"><code class="sig-name">FTP.mlsd(path="", facts=[])</code></dt>
+  <dt id="py:method:ftplib.FTP.mlsd" data-pagefind-title="ftplib.FTP.mlsd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.mlsd(path="", facts=[])</code></dt>
   <dd><p>List a directory in a standardized format by using <code>MLSD</code> command
 (<span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3659.html"><strong>RFC 3659</strong></a>).  If <em>path</em> is omitted the current directory is assumed.
 <em>facts</em> is a list of strings representing the type of information desired
@@ -801,7 +803,7 @@ but server is not guaranteed to return all requested facts.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.nlst"><code class="sig-name">FTP.nlst(argument[, ...])</code></dt>
+  <dt id="py:method:ftplib.FTP.nlst" data-pagefind-title="ftplib.FTP.nlst" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.nlst(argument[, ...])</code></dt>
   <dd><p>Return a list of file names as returned by the <code>NLST</code> command.  The
 optional <em>argument</em> is a directory to list (default is the current server
 directory).  Multiple arguments can be used to pass non-standard options to
@@ -813,7 +815,7 @@ the <code>NLST</code> command.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.dir"><code class="sig-name">FTP.dir(argument[, ...])</code></dt>
+  <dt id="py:method:ftplib.FTP.dir" data-pagefind-title="ftplib.FTP.dir" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.dir(argument[, ...])</code></dt>
   <dd><p>Produce a directory listing as returned by the <code>LIST</code> command, printing it to
 standard output.  The optional <em>argument</em> is a directory to list (default is the
 current server directory).  Multiple arguments can be used to pass non-standard
@@ -827,39 +829,39 @@ as a <em>callback</em> function as for <a class="reference internal" href="ftpli
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.rename"><code class="sig-name">FTP.rename(fromname, toname)</code></dt>
+  <dt id="py:method:ftplib.FTP.rename" data-pagefind-title="ftplib.FTP.rename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.rename(fromname, toname)</code></dt>
   <dd><p>Rename file <em>fromname</em> on the server to <em>toname</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.delete"><code class="sig-name">FTP.delete(filename)</code></dt>
+  <dt id="py:method:ftplib.FTP.delete" data-pagefind-title="ftplib.FTP.delete" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.delete(filename)</code></dt>
   <dd><p>Remove the file named <em>filename</em> from the server.  If successful, returns the
 text of the response, otherwise raises <a class="reference internal" href="ftplib.html#py:exception:ftplib.error_perm"><code class="xref py exception docutils literal">error_perm</code></a> on permission errors or
 <a class="reference internal" href="ftplib.html#py:exception:ftplib.error_reply"><code class="xref py exception docutils literal">error_reply</code></a> on other errors.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.cwd"><code class="sig-name">FTP.cwd(pathname)</code></dt>
+  <dt id="py:method:ftplib.FTP.cwd" data-pagefind-title="ftplib.FTP.cwd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.cwd(pathname)</code></dt>
   <dd><p>Set the current directory on the server.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.mkd"><code class="sig-name">FTP.mkd(pathname)</code></dt>
+  <dt id="py:method:ftplib.FTP.mkd" data-pagefind-title="ftplib.FTP.mkd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.mkd(pathname)</code></dt>
   <dd><p>Create a new directory on the server.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.pwd"><code class="sig-name">FTP.pwd()</code></dt>
+  <dt id="py:method:ftplib.FTP.pwd" data-pagefind-title="ftplib.FTP.pwd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.pwd()</code></dt>
   <dd><p>Return the pathname of the current directory on the server.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.rmd"><code class="sig-name">FTP.rmd(dirname)</code></dt>
+  <dt id="py:method:ftplib.FTP.rmd" data-pagefind-title="ftplib.FTP.rmd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.rmd(dirname)</code></dt>
   <dd><p>Remove the directory named <em>dirname</em> on the server.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.size"><code class="sig-name">FTP.size(filename)</code></dt>
+  <dt id="py:method:ftplib.FTP.size" data-pagefind-title="ftplib.FTP.size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.size(filename)</code></dt>
   <dd><p>Request the size of the file named <em>filename</em> on the server.  On success, the
 size of the file is returned as an integer, otherwise <code>None</code> is returned.
 Note that the <code>SIZE</code> command is not  standardized, but is supported by many
@@ -867,7 +869,7 @@ common server implementations.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.quit"><code class="sig-name">FTP.quit()</code></dt>
+  <dt id="py:method:ftplib.FTP.quit" data-pagefind-title="ftplib.FTP.quit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.quit()</code></dt>
   <dd><p>Send a <code>QUIT</code> command to the server and close the connection. This is the
 “polite” way to close a connection, but it may raise an exception if the server
 responds with an error to the <code>QUIT</code> command.  This implies a call to the
@@ -876,7 +878,7 @@ subsequent calls (see below).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP.close"><code class="sig-name">FTP.close()</code></dt>
+  <dt id="py:method:ftplib.FTP.close" data-pagefind-title="ftplib.FTP.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP.close()</code></dt>
   <dd><p>Close the connection unilaterally.  This should not be applied to an already
 closed connection such as after a successful call to <a class="reference internal" href="ftplib.html#py:method:ftplib.FTP.quit"><code class="xref py method docutils literal">quit()</code></a>.
 After this call the <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> instance should not be used any more (after
@@ -888,7 +890,7 @@ connection by issuing another <a class="reference internal" href="ftplib.html#py
 </dl>
 <h3 id="ftp-tls-objects">FTP_TLS objects</h3>
 <dl class="py class">
-  <dt id="py:class:ftplib.FTP_TLS"><em class="property">class</em> <code class="sig-name">FTP_TLS(host='', user='', passwd='', acct='', *, context=None, timeout=None, source_address=None, encoding='utf-8')</code></dt>
+  <dt id="py:class:ftplib.FTP_TLS" data-pagefind-title="ftplib.FTP_TLS" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FTP_TLS(host='', user='', passwd='', acct='', *, context=None, timeout=None, source_address=None, encoding='utf-8')</code></dt>
   <dd><p>An <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> subclass which adds TLS support to FTP as described in
 <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4217.html"><strong>RFC 4217</strong></a>.
 Connect to port 21 implicitly securing the FTP control connection
@@ -976,12 +978,12 @@ Latin-1 to UTF-8 to follow <span class="target" id="index-6"></span><a class="rf
 <p><code class="xref py class docutils literal">FTP_TLS</code> class inherits from <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a>,
 defining these additional methods and attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ftplib.FTP_TLS.ssl_version"><code class="sig-name">FTP_TLS.ssl_version</code></dt>
+  <dt id="py:attribute:ftplib.FTP_TLS.ssl_version" data-pagefind-title="ftplib.FTP_TLS.ssl_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP_TLS.ssl_version</code></dt>
   <dd><p>The SSL version to use (defaults to <a class="reference internal" href="ssl.html#py:data:ssl.PROTOCOL_SSLv23"><code class="xref py data docutils literal">ssl.PROTOCOL_SSLv23</code></a>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP_TLS.auth"><code class="sig-name">FTP_TLS.auth()</code></dt>
+  <dt id="py:method:ftplib.FTP_TLS.auth" data-pagefind-title="ftplib.FTP_TLS.auth" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP_TLS.auth()</code></dt>
   <dd><p>Set up a secure control connection by using TLS or SSL, depending on what
 is specified in the <a class="reference internal" href="ftplib.html#py:attribute:ftplib.FTP_TLS.ssl_version"><code class="xref py attribute docutils literal">ssl_version</code></a> attribute.</p>
 <div class="versionchanged">
@@ -993,7 +995,7 @@ is specified in the <a class="reference internal" href="ftplib.html#py:attribute
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP_TLS.ccc"><code class="sig-name">FTP_TLS.ccc()</code></dt>
+  <dt id="py:method:ftplib.FTP_TLS.ccc" data-pagefind-title="ftplib.FTP_TLS.ccc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP_TLS.ccc()</code></dt>
   <dd><p>Revert control channel back to plaintext.  This can be useful to take
 advantage of firewalls that know how to handle NAT with non-secure FTP
 without opening fixed ports.</p>
@@ -1003,12 +1005,12 @@ without opening fixed ports.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP_TLS.prot_p"><code class="sig-name">FTP_TLS.prot_p()</code></dt>
+  <dt id="py:method:ftplib.FTP_TLS.prot_p" data-pagefind-title="ftplib.FTP_TLS.prot_p" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP_TLS.prot_p()</code></dt>
   <dd><p>Set up secure data connection.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ftplib.FTP_TLS.prot_c"><code class="sig-name">FTP_TLS.prot_c()</code></dt>
+  <dt id="py:method:ftplib.FTP_TLS.prot_c" data-pagefind-title="ftplib.FTP_TLS.prot_c" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FTP_TLS.prot_c()</code></dt>
   <dd><p>Set up clear text data connection.</p>
 </dd>
 </dl>
@@ -1016,31 +1018,31 @@ without opening fixed ports.</p>
 </dl>
 <h3 id="module-variables">Module variables</h3>
 <dl class="py exception">
-  <dt id="py:exception:ftplib.error_reply"><em class="property">exception</em> <code class="sig-name">error_reply</code></dt>
+  <dt id="py:exception:ftplib.error_reply" data-pagefind-title="ftplib.error_reply" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error_reply</code></dt>
   <dd><p>Exception raised when an unexpected reply is received from the server.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ftplib.error_temp"><em class="property">exception</em> <code class="sig-name">error_temp</code></dt>
+  <dt id="py:exception:ftplib.error_temp" data-pagefind-title="ftplib.error_temp" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error_temp</code></dt>
   <dd><p>Exception raised when an error code signifying a temporary error (response
 codes in the range 400–499) is received.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ftplib.error_perm"><em class="property">exception</em> <code class="sig-name">error_perm</code></dt>
+  <dt id="py:exception:ftplib.error_perm" data-pagefind-title="ftplib.error_perm" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error_perm</code></dt>
   <dd><p>Exception raised when an error code signifying a permanent error (response
 codes in the range 500–599) is received.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ftplib.error_proto"><em class="property">exception</em> <code class="sig-name">error_proto</code></dt>
+  <dt id="py:exception:ftplib.error_proto" data-pagefind-title="ftplib.error_proto" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error_proto</code></dt>
   <dd><p>Exception raised when a reply is received from the server that does not fit
 the response specifications of the File Transfer Protocol, i.e. begin with a
 digit in the range 1–5.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:ftplib.all_errors"><code class="sig-name">all_errors</code></dt>
+  <dt id="py:data:ftplib.all_errors" data-pagefind-title="ftplib.all_errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">all_errors</code></dt>
   <dd><p>The set of all exceptions (as a tuple) that methods of <a class="reference internal" href="ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a>
 instances may raise as a result of problems with the FTP connection (as
 opposed to programming errors made by the caller).  This set includes the

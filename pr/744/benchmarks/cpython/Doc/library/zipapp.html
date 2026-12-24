@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>zipapp — Manage executable Python zip archives — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="zipapp-manage-executable-python-zip-archives"><code class="xref py module docutils literal">zipapp</code> — Manage executable Python zip archives</h1>
 <dl class="py module">
-  <dt id="py:module:zipapp"><code class="sig-name">zipapp</code></dt>
+  <dt id="py:module:zipapp" data-pagefind-title="zipapp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">zipapp</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -411,7 +413,7 @@ copied to the target archive (or the contents of its shebang line will be
 displayed if the –info option is specified).</p>
 <p>The following options are understood:</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:zipapp.-o"><a id="std:cmdoption:zipapp.--output"></a><code class="sig-name">-o &lt;output&gt;, --output=&lt;output&gt;</code></dt>
+  <dt id="std:cmdoption:zipapp.-o" data-pagefind-title="zipapp.-o" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:zipapp.--output"></a><code class="sig-name">-o &lt;output&gt;, --output=&lt;output&gt;</code></dt>
   <dd><p>Write the output to a file named <em>output</em>.  If this option is not specified,
 the output filename will be the same as the input <em>source</em>, with the
 extension <code>.pyz</code> added.  If an explicit filename is given, it is used as
@@ -421,14 +423,14 @@ that case, <em>output</em> must not be the same as <em>source</em>).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:zipapp.-p"><a id="std:cmdoption:zipapp.--python"></a><code class="sig-name">-p &lt;interpreter&gt;, --python=&lt;interpreter&gt;</code></dt>
+  <dt id="std:cmdoption:zipapp.-p" data-pagefind-title="zipapp.-p" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:zipapp.--python"></a><code class="sig-name">-p &lt;interpreter&gt;, --python=&lt;interpreter&gt;</code></dt>
   <dd><p>Add a <code>#!</code> line to the archive specifying <em>interpreter</em> as the command
 to run.  Also, on POSIX, make the archive executable.  The default is to
 write no <code>#!</code> line, and not make the file executable.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:zipapp.-m"><a id="std:cmdoption:zipapp.--main"></a><code class="sig-name">-m &lt;mainfn&gt;, --main=&lt;mainfn&gt;</code></dt>
+  <dt id="std:cmdoption:zipapp.-m" data-pagefind-title="zipapp.-m" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:zipapp.--main"></a><code class="sig-name">-m &lt;mainfn&gt;, --main=&lt;mainfn&gt;</code></dt>
   <dd><p>Write a <code>__main__.py</code> file to the archive that executes <em>mainfn</em>.  The
 <em>mainfn</em> argument should have the form “pkg.mod:fn”, where “pkg.mod” is a
 package/module in the archive, and “fn” is a callable in the given module.
@@ -437,7 +439,7 @@ The <code>__main__.py</code> file will execute that callable.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:zipapp.-c"><a id="std:cmdoption:zipapp.--compress"></a><code class="sig-name">-c, --compress</code></dt>
+  <dt id="std:cmdoption:zipapp.-c" data-pagefind-title="zipapp.-c" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:zipapp.--compress"></a><code class="sig-name">-c, --compress</code></dt>
   <dd><p>Compress files with the deflate method, reducing the size of the output
 file. By default, files are stored uncompressed in the archive.</p>
 <p><a class="reference internal" href="zipapp.html#std:cmdoption:zipapp.--compress"><code class="xref std cmdoption docutils literal">--compress</code></a> has no effect when copying an archive.</p>
@@ -447,14 +449,14 @@ file. By default, files are stored uncompressed in the archive.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:zipapp.--info"><code class="sig-name">--info</code></dt>
+  <dt id="std:cmdoption:zipapp.--info" data-pagefind-title="zipapp.--info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--info</code></dt>
   <dd><p>Display the interpreter embedded in the archive, for diagnostic purposes.  In
 this case, any other options are ignored and SOURCE must be an archive, not a
 directory.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:zipapp.-h"><a id="std:cmdoption:zipapp.--help"></a><code class="sig-name">-h, --help</code></dt>
+  <dt id="std:cmdoption:zipapp.-h" data-pagefind-title="zipapp.-h" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:zipapp.--help"></a><code class="sig-name">-h, --help</code></dt>
   <dd><p>Print a short usage message and exit.</p>
 </dd>
 </dl>
@@ -462,7 +464,7 @@ directory.</p>
 <h2 id="python-api">Python API</h2>
 <p>The module defines two convenience functions:</p>
 <dl class="py function">
-  <dt id="py:function:zipapp.create_archive"><code class="sig-name">create_archive(source, target=None, interpreter=None, main=None, filter=None, compressed=False)</code></dt>
+  <dt id="py:function:zipapp.create_archive" data-pagefind-title="zipapp.create_archive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_archive(source, target=None, interpreter=None, main=None, filter=None, compressed=False)</code></dt>
   <dd><p>Create an application archive from <em>source</em>.  The source can be any
 of the following:</p>
 <ul>
@@ -532,7 +534,7 @@ needed by that class.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:zipapp.get_interpreter"><code class="sig-name">get_interpreter(archive)</code></dt>
+  <dt id="py:function:zipapp.get_interpreter" data-pagefind-title="zipapp.get_interpreter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_interpreter(archive)</code></dt>
   <dd><p>Return the interpreter specified in the <code>#!</code> line at the start of the
 archive.  If there is no <code>#!</code> line, return <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.
 The <em>archive</em> argument can be a filename or a file-like object open
