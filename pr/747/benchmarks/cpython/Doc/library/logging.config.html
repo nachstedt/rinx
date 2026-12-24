@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>logging.config — Logging configuration — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -390,7 +392,7 @@
       
       <h1 id="logging-config-logging-configuration"><code class="xref py module docutils literal">logging.config</code> — Logging configuration</h1>
 <dl class="py module">
-  <dt id="py:module:logging.config"><code class="sig-name">logging.config</code></dt>
+  <dt id="py:module:logging.config" data-pagefind-title="logging.config" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logging.config</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -423,7 +425,7 @@ logging module using these functions or by making calls to the main API (defined
 in <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> itself) and defining handlers which are declared either in
 <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> or <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>.</p>
 <dl class="py function">
-  <dt id="py:function:logging.config.dictConfig"><code class="sig-name">dictConfig(config)</code></dt>
+  <dt id="py:function:logging.config.dictConfig" data-pagefind-title="logging.config.dictConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dictConfig(config)</code></dt>
   <dd><p>Takes the logging configuration from a dictionary.  The contents of
 this dictionary are described in <a href="logging.config.html#logging-config-dictschema">Configuration dictionary schema</a>
 below.</p>
@@ -472,7 +474,7 @@ in the default, uncustomized state.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.config.fileConfig"><code class="sig-name">fileConfig(fname, defaults=None, disable_existing_loggers=True, encoding=None)</code></dt>
+  <dt id="py:function:logging.config.fileConfig" data-pagefind-title="logging.config.fileConfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileConfig(fname, defaults=None, disable_existing_loggers=True, encoding=None)</code></dt>
   <dd><p>Reads the logging configuration from a <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a>-format file. The
 format of the file should be as described in
 <a href="logging.config.html#logging-config-fileformat">Configuration file format</a>.
@@ -537,7 +539,7 @@ doesn’t exist or is invalid or empty.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.config.listen"><code class="sig-name">listen(port=DEFAULT_LOGGING_CONFIG_PORT, verify=None)</code></dt>
+  <dt id="py:function:logging.config.listen" data-pagefind-title="logging.config.listen" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">listen(port=DEFAULT_LOGGING_CONFIG_PORT, verify=None)</code></dt>
   <dd><p>Starts up a socket server on the specified port, and listens for new
 configurations. If no port is specified, the module’s default
 <a href="#" class="broken-link"><code class="xref py data docutils literal">DEFAULT_LOGGING_CONFIG_PORT</code></a> is used. Logging configurations will be
@@ -593,7 +595,7 @@ This method allows you to specify <code>disable_existing_loggers</code> as
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.config.stopListening"><code class="sig-name">stopListening()</code></dt>
+  <dt id="py:function:logging.config.stopListening" data-pagefind-title="logging.config.stopListening" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stopListening()</code></dt>
   <dd><p>Stops the listening server which was created with a call to <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a>.
 This is typically called before calling <a href="#" class="broken-link"><code class="xref py method docutils literal">join()</code></a> on the return value from
 <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen()</code></a>.</p>

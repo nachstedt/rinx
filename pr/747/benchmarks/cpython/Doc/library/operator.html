@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>operator — Standard operators as functions — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -350,7 +352,7 @@
       
       <h1 id="operator-standard-operators-as-functions"><code class="xref py module docutils literal">operator</code> — Standard operators as functions</h1>
 <dl class="py module">
-  <dt id="py:module:operator"><code class="sig-name">operator</code></dt>
+  <dt id="py:module:operator" data-pagefind-title="operator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">operator</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -370,18 +372,18 @@ operations, mathematical operations and sequence operations.</p>
 <p>The object comparison functions are useful for all objects, and are named after
 the rich comparison operators they support:</p>
 <dl class="py function">
-  <dt id="py:function:operator.lt"><code class="sig-name">lt(a, b)</code></dt>
-  <dt id="py:function:operator.le"><code class="sig-name">le(a, b)</code></dt>
-  <dt id="py:function:operator.eq"><code class="sig-name">eq(a, b)</code></dt>
-  <dt id="py:function:operator.ne"><code class="sig-name">ne(a, b)</code></dt>
-  <dt id="py:function:operator.ge"><code class="sig-name">ge(a, b)</code></dt>
-  <dt id="py:function:operator.gt"><code class="sig-name">gt(a, b)</code></dt>
-  <dt id="py:function:operator.__lt__"><code class="sig-name">__lt__(a, b)</code></dt>
-  <dt id="py:function:operator.__le__"><code class="sig-name">__le__(a, b)</code></dt>
-  <dt id="py:function:operator.__eq__"><code class="sig-name">__eq__(a, b)</code></dt>
-  <dt id="py:function:operator.__ne__"><code class="sig-name">__ne__(a, b)</code></dt>
-  <dt id="py:function:operator.__ge__"><code class="sig-name">__ge__(a, b)</code></dt>
-  <dt id="py:function:operator.__gt__"><code class="sig-name">__gt__(a, b)</code></dt>
+  <dt id="py:function:operator.lt" data-pagefind-title="operator.lt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lt(a, b)</code></dt>
+  <dt id="py:function:operator.le" data-pagefind-title="operator.le" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">le(a, b)</code></dt>
+  <dt id="py:function:operator.eq" data-pagefind-title="operator.eq" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">eq(a, b)</code></dt>
+  <dt id="py:function:operator.ne" data-pagefind-title="operator.ne" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ne(a, b)</code></dt>
+  <dt id="py:function:operator.ge" data-pagefind-title="operator.ge" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ge(a, b)</code></dt>
+  <dt id="py:function:operator.gt" data-pagefind-title="operator.gt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gt(a, b)</code></dt>
+  <dt id="py:function:operator.__lt__" data-pagefind-title="operator.__lt__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__lt__(a, b)</code></dt>
+  <dt id="py:function:operator.__le__" data-pagefind-title="operator.__le__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__le__(a, b)</code></dt>
+  <dt id="py:function:operator.__eq__" data-pagefind-title="operator.__eq__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__eq__(a, b)</code></dt>
+  <dt id="py:function:operator.__ne__" data-pagefind-title="operator.__ne__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__ne__(a, b)</code></dt>
+  <dt id="py:function:operator.__ge__" data-pagefind-title="operator.__ge__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__ge__(a, b)</code></dt>
+  <dt id="py:function:operator.__gt__" data-pagefind-title="operator.__gt__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__gt__(a, b)</code></dt>
   <dd><p>Perform “rich comparisons” between <em>a</em> and <em>b</em>. Specifically, <code>lt(a, b)</code> is
 equivalent to <code>a &lt; b</code>, <code>le(a, b)</code> is equivalent to <code>a &lt;= b</code>, <code>eq(a,
 b)</code> is equivalent to <code>a == b</code>, <code>ne(a, b)</code> is equivalent to <code>a != b</code>,
@@ -394,8 +396,8 @@ or may not be interpretable as a Boolean value.  See
 <p>The logical operations are also generally applicable to all objects, and support
 truth tests, identity tests, and boolean operations:</p>
 <dl class="py function">
-  <dt id="py:function:operator.not_"><code class="sig-name">not_(obj)</code></dt>
-  <dt id="py:function:operator.__not__"><code class="sig-name">__not__(obj)</code></dt>
+  <dt id="py:function:operator.not_" data-pagefind-title="operator.not_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">not_(obj)</code></dt>
+  <dt id="py:function:operator.__not__" data-pagefind-title="operator.__not__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__not__(obj)</code></dt>
   <dd><p>Return the outcome of :keyword:`not` <em>obj</em>.  (Note that there is no
 <code class="xref py method docutils literal">__not__()</code> method for object instances; only the interpreter core defines
 this operation.  The result is affected by the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__bool__"><code class="xref py method docutils literal">__bool__()</code></a> and
@@ -403,23 +405,23 @@ this operation.  The result is affected by the <a class="reference internal" hre
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.truth"><code class="sig-name">truth(obj)</code></dt>
+  <dt id="py:function:operator.truth" data-pagefind-title="operator.truth" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">truth(obj)</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if <em>obj</em> is true, and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> otherwise.  This is
 equivalent to using the <a class="reference internal" href="functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a> constructor.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.is_"><code class="sig-name">is_(a, b)</code></dt>
+  <dt id="py:function:operator.is_" data-pagefind-title="operator.is_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_(a, b)</code></dt>
   <dd><p>Return <code>a is b</code>.  Tests object identity.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.is_not"><code class="sig-name">is_not(a, b)</code></dt>
+  <dt id="py:function:operator.is_not" data-pagefind-title="operator.is_not" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_not(a, b)</code></dt>
   <dd><p>Return <code>a is not b</code>.  Tests object identity.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.is_none"><code class="sig-name">is_none(a)</code></dt>
+  <dt id="py:function:operator.is_none" data-pagefind-title="operator.is_none" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_none(a)</code></dt>
   <dd><p>Return <code>a is None</code>.  Tests object identity.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -427,7 +429,7 @@ equivalent to using the <a class="reference internal" href="functions.html#py:cl
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.is_not_none"><code class="sig-name">is_not_none(a)</code></dt>
+  <dt id="py:function:operator.is_not_none" data-pagefind-title="operator.is_not_none" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_not_none(a)</code></dt>
   <dd><p>Return <code>a is not None</code>.  Tests object identity.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -436,32 +438,32 @@ equivalent to using the <a class="reference internal" href="functions.html#py:cl
 </dl>
 <p>The mathematical and bitwise operations are the most numerous:</p>
 <dl class="py function">
-  <dt id="py:function:operator.abs"><code class="sig-name">abs(obj)</code></dt>
-  <dt id="py:function:operator.__abs__"><code class="sig-name">__abs__(obj)</code></dt>
+  <dt id="py:function:operator.abs" data-pagefind-title="operator.abs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">abs(obj)</code></dt>
+  <dt id="py:function:operator.__abs__" data-pagefind-title="operator.__abs__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__abs__(obj)</code></dt>
   <dd><p>Return the absolute value of <em>obj</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.add"><code class="sig-name">add(a, b)</code></dt>
-  <dt id="py:function:operator.__add__"><code class="sig-name">__add__(a, b)</code></dt>
+  <dt id="py:function:operator.add" data-pagefind-title="operator.add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add(a, b)</code></dt>
+  <dt id="py:function:operator.__add__" data-pagefind-title="operator.__add__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__add__(a, b)</code></dt>
   <dd><p>Return <code>a + b</code>, for <em>a</em> and <em>b</em> numbers.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.and_"><code class="sig-name">and_(a, b)</code></dt>
-  <dt id="py:function:operator.__and__"><code class="sig-name">__and__(a, b)</code></dt>
+  <dt id="py:function:operator.and_" data-pagefind-title="operator.and_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">and_(a, b)</code></dt>
+  <dt id="py:function:operator.__and__" data-pagefind-title="operator.__and__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__and__(a, b)</code></dt>
   <dd><p>Return the bitwise and of <em>a</em> and <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.floordiv"><code class="sig-name">floordiv(a, b)</code></dt>
-  <dt id="py:function:operator.__floordiv__"><code class="sig-name">__floordiv__(a, b)</code></dt>
+  <dt id="py:function:operator.floordiv" data-pagefind-title="operator.floordiv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">floordiv(a, b)</code></dt>
+  <dt id="py:function:operator.__floordiv__" data-pagefind-title="operator.__floordiv__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__floordiv__(a, b)</code></dt>
   <dd><p>Return <code>a // b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.index"><code class="sig-name">index(a)</code></dt>
-  <dt id="py:function:operator.__index__"><code class="sig-name">__index__(a)</code></dt>
+  <dt id="py:function:operator.index" data-pagefind-title="operator.index" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">index(a)</code></dt>
+  <dt id="py:function:operator.__index__" data-pagefind-title="operator.__index__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__index__(a)</code></dt>
   <dd><p>Return <em>a</em> converted to an integer.  Equivalent to <code>a.__index__()</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -471,34 +473,34 @@ could have been an instance of a subclass of <code>int</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.inv"><code class="sig-name">inv(obj)</code></dt>
-  <dt id="py:function:operator.invert"><code class="sig-name">invert(obj)</code></dt>
-  <dt id="py:function:operator.__inv__"><code class="sig-name">__inv__(obj)</code></dt>
-  <dt id="py:function:operator.__invert__"><code class="sig-name">__invert__(obj)</code></dt>
+  <dt id="py:function:operator.inv" data-pagefind-title="operator.inv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">inv(obj)</code></dt>
+  <dt id="py:function:operator.invert" data-pagefind-title="operator.invert" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">invert(obj)</code></dt>
+  <dt id="py:function:operator.__inv__" data-pagefind-title="operator.__inv__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__inv__(obj)</code></dt>
+  <dt id="py:function:operator.__invert__" data-pagefind-title="operator.__invert__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__invert__(obj)</code></dt>
   <dd><p>Return the bitwise inverse of the number <em>obj</em>.  This is equivalent to <code>~obj</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.lshift"><code class="sig-name">lshift(a, b)</code></dt>
-  <dt id="py:function:operator.__lshift__"><code class="sig-name">__lshift__(a, b)</code></dt>
+  <dt id="py:function:operator.lshift" data-pagefind-title="operator.lshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lshift(a, b)</code></dt>
+  <dt id="py:function:operator.__lshift__" data-pagefind-title="operator.__lshift__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__lshift__(a, b)</code></dt>
   <dd><p>Return <em>a</em> shifted left by <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.mod"><code class="sig-name">mod(a, b)</code></dt>
-  <dt id="py:function:operator.__mod__"><code class="sig-name">__mod__(a, b)</code></dt>
+  <dt id="py:function:operator.mod" data-pagefind-title="operator.mod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mod(a, b)</code></dt>
+  <dt id="py:function:operator.__mod__" data-pagefind-title="operator.__mod__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__mod__(a, b)</code></dt>
   <dd><p>Return <code>a % b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.mul"><code class="sig-name">mul(a, b)</code></dt>
-  <dt id="py:function:operator.__mul__"><code class="sig-name">__mul__(a, b)</code></dt>
+  <dt id="py:function:operator.mul" data-pagefind-title="operator.mul" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mul(a, b)</code></dt>
+  <dt id="py:function:operator.__mul__" data-pagefind-title="operator.__mul__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__mul__(a, b)</code></dt>
   <dd><p>Return <code>a * b</code>, for <em>a</em> and <em>b</em> numbers.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.matmul"><code class="sig-name">matmul(a, b)</code></dt>
-  <dt id="py:function:operator.__matmul__"><code class="sig-name">__matmul__(a, b)</code></dt>
+  <dt id="py:function:operator.matmul" data-pagefind-title="operator.matmul" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">matmul(a, b)</code></dt>
+  <dt id="py:function:operator.__matmul__" data-pagefind-title="operator.__matmul__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__matmul__(a, b)</code></dt>
   <dd><p>Return <code>a @ b</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -506,97 +508,97 @@ could have been an instance of a subclass of <code>int</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.neg"><code class="sig-name">neg(obj)</code></dt>
-  <dt id="py:function:operator.__neg__"><code class="sig-name">__neg__(obj)</code></dt>
+  <dt id="py:function:operator.neg" data-pagefind-title="operator.neg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">neg(obj)</code></dt>
+  <dt id="py:function:operator.__neg__" data-pagefind-title="operator.__neg__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__neg__(obj)</code></dt>
   <dd><p>Return <em>obj</em> negated (<code>-obj</code>).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.or_"><code class="sig-name">or_(a, b)</code></dt>
-  <dt id="py:function:operator.__or__"><code class="sig-name">__or__(a, b)</code></dt>
+  <dt id="py:function:operator.or_" data-pagefind-title="operator.or_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">or_(a, b)</code></dt>
+  <dt id="py:function:operator.__or__" data-pagefind-title="operator.__or__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__or__(a, b)</code></dt>
   <dd><p>Return the bitwise or of <em>a</em> and <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.pos"><code class="sig-name">pos(obj)</code></dt>
-  <dt id="py:function:operator.__pos__"><code class="sig-name">__pos__(obj)</code></dt>
+  <dt id="py:function:operator.pos" data-pagefind-title="operator.pos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pos(obj)</code></dt>
+  <dt id="py:function:operator.__pos__" data-pagefind-title="operator.__pos__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__pos__(obj)</code></dt>
   <dd><p>Return <em>obj</em> positive (<code>+obj</code>).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.pow"><code class="sig-name">pow(a, b)</code></dt>
-  <dt id="py:function:operator.__pow__"><code class="sig-name">__pow__(a, b)</code></dt>
+  <dt id="py:function:operator.pow" data-pagefind-title="operator.pow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pow(a, b)</code></dt>
+  <dt id="py:function:operator.__pow__" data-pagefind-title="operator.__pow__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__pow__(a, b)</code></dt>
   <dd><p>Return <code>a ** b</code>, for <em>a</em> and <em>b</em> numbers.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.rshift"><code class="sig-name">rshift(a, b)</code></dt>
-  <dt id="py:function:operator.__rshift__"><code class="sig-name">__rshift__(a, b)</code></dt>
+  <dt id="py:function:operator.rshift" data-pagefind-title="operator.rshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rshift(a, b)</code></dt>
+  <dt id="py:function:operator.__rshift__" data-pagefind-title="operator.__rshift__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__rshift__(a, b)</code></dt>
   <dd><p>Return <em>a</em> shifted right by <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.sub"><code class="sig-name">sub(a, b)</code></dt>
-  <dt id="py:function:operator.__sub__"><code class="sig-name">__sub__(a, b)</code></dt>
+  <dt id="py:function:operator.sub" data-pagefind-title="operator.sub" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sub(a, b)</code></dt>
+  <dt id="py:function:operator.__sub__" data-pagefind-title="operator.__sub__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__sub__(a, b)</code></dt>
   <dd><p>Return <code>a - b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.truediv"><code class="sig-name">truediv(a, b)</code></dt>
-  <dt id="py:function:operator.__truediv__"><code class="sig-name">__truediv__(a, b)</code></dt>
+  <dt id="py:function:operator.truediv" data-pagefind-title="operator.truediv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">truediv(a, b)</code></dt>
+  <dt id="py:function:operator.__truediv__" data-pagefind-title="operator.__truediv__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__truediv__(a, b)</code></dt>
   <dd><p>Return <code>a / b</code> where 2/3 is .66 rather than 0.  This is also known as
 “true” division.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.xor"><code class="sig-name">xor(a, b)</code></dt>
-  <dt id="py:function:operator.__xor__"><code class="sig-name">__xor__(a, b)</code></dt>
+  <dt id="py:function:operator.xor" data-pagefind-title="operator.xor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">xor(a, b)</code></dt>
+  <dt id="py:function:operator.__xor__" data-pagefind-title="operator.__xor__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__xor__(a, b)</code></dt>
   <dd><p>Return the bitwise exclusive or of <em>a</em> and <em>b</em>.</p>
 </dd>
 </dl>
 <p>Operations which work with sequences (some of them with mappings too) include:</p>
 <dl class="py function">
-  <dt id="py:function:operator.concat"><code class="sig-name">concat(a, b)</code></dt>
-  <dt id="py:function:operator.__concat__"><code class="sig-name">__concat__(a, b)</code></dt>
+  <dt id="py:function:operator.concat" data-pagefind-title="operator.concat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">concat(a, b)</code></dt>
+  <dt id="py:function:operator.__concat__" data-pagefind-title="operator.__concat__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__concat__(a, b)</code></dt>
   <dd><p>Return <code>a + b</code> for <em>a</em> and <em>b</em> sequences.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.contains"><code class="sig-name">contains(a, b)</code></dt>
-  <dt id="py:function:operator.__contains__"><code class="sig-name">__contains__(a, b)</code></dt>
+  <dt id="py:function:operator.contains" data-pagefind-title="operator.contains" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">contains(a, b)</code></dt>
+  <dt id="py:function:operator.__contains__" data-pagefind-title="operator.__contains__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__contains__(a, b)</code></dt>
   <dd><p>Return the outcome of the test <code>b in a</code>. Note the reversed operands.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.countOf"><code class="sig-name">countOf(a, b)</code></dt>
+  <dt id="py:function:operator.countOf" data-pagefind-title="operator.countOf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">countOf(a, b)</code></dt>
   <dd><p>Return the number of occurrences of <em>b</em> in <em>a</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.delitem"><code class="sig-name">delitem(a, b)</code></dt>
-  <dt id="py:function:operator.__delitem__"><code class="sig-name">__delitem__(a, b)</code></dt>
+  <dt id="py:function:operator.delitem" data-pagefind-title="operator.delitem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">delitem(a, b)</code></dt>
+  <dt id="py:function:operator.__delitem__" data-pagefind-title="operator.__delitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__delitem__(a, b)</code></dt>
   <dd><p>Remove the value of <em>a</em> at index <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.getitem"><code class="sig-name">getitem(a, b)</code></dt>
-  <dt id="py:function:operator.__getitem__"><code class="sig-name">__getitem__(a, b)</code></dt>
+  <dt id="py:function:operator.getitem" data-pagefind-title="operator.getitem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getitem(a, b)</code></dt>
+  <dt id="py:function:operator.__getitem__" data-pagefind-title="operator.__getitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__getitem__(a, b)</code></dt>
   <dd><p>Return the value of <em>a</em> at index <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.indexOf"><code class="sig-name">indexOf(a, b)</code></dt>
+  <dt id="py:function:operator.indexOf" data-pagefind-title="operator.indexOf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">indexOf(a, b)</code></dt>
   <dd><p>Return the index of the first of occurrence of <em>b</em> in <em>a</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.setitem"><code class="sig-name">setitem(a, b, c)</code></dt>
-  <dt id="py:function:operator.__setitem__"><code class="sig-name">__setitem__(a, b, c)</code></dt>
+  <dt id="py:function:operator.setitem" data-pagefind-title="operator.setitem" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setitem(a, b, c)</code></dt>
+  <dt id="py:function:operator.__setitem__" data-pagefind-title="operator.__setitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__setitem__(a, b, c)</code></dt>
   <dd><p>Set the value of <em>a</em> at index <em>b</em> to <em>c</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.length_hint"><code class="sig-name">length_hint(obj, default=0)</code></dt>
+  <dt id="py:function:operator.length_hint" data-pagefind-title="operator.length_hint" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">length_hint(obj, default=0)</code></dt>
   <dd><p>Return an estimated length for the object <em>obj</em>. First try to return its
 actual length, then an estimate using <a class="reference internal" href="../reference/datamodel.html#py:method:object.__length_hint__"><code class="xref py method docutils literal">object.__length_hint__()</code></a>, and
 finally return the default value.</p>
@@ -607,8 +609,8 @@ finally return the default value.</p>
 </dl>
 <p>The following operation works with callables:</p>
 <dl class="py function">
-  <dt id="py:function:operator.call"><code class="sig-name">call(obj, /, *args, **kwargs)</code></dt>
-  <dt id="py:function:operator.__call__"><code class="sig-name">__call__(obj, /, *args, **kwargs)</code></dt>
+  <dt id="py:function:operator.call" data-pagefind-title="operator.call" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">call(obj, /, *args, **kwargs)</code></dt>
+  <dt id="py:function:operator.__call__" data-pagefind-title="operator.__call__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__call__(obj, /, *args, **kwargs)</code></dt>
   <dd><p>Return <code>obj(*args, **kwargs)</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -620,7 +622,7 @@ lookups.  These are useful for making fast field extractors as arguments for
 <a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map()</code></a>, <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">itertools.groupby()</code></a>, or other functions that
 expect a function argument.</p>
 <dl class="py function">
-  <dt id="py:function:operator.attrgetter"><code class="sig-name">attrgetter(attr)</code></dt>
+  <dt id="py:function:operator.attrgetter" data-pagefind-title="operator.attrgetter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">attrgetter(attr)</code></dt>
   <dt><code class="sig-name">attrgetter(*attrs)</code></dt>
   <dd><p>Return a callable object that fetches <em>attr</em> from its operand.
 If more than one attribute is requested, returns a tuple of attributes.
@@ -656,7 +658,7 @@ returns <code>(b.name.first, b.name.last)</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.itemgetter"><code class="sig-name">itemgetter(item)</code></dt>
+  <dt id="py:function:operator.itemgetter" data-pagefind-title="operator.itemgetter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">itemgetter(item)</code></dt>
   <dt><code class="sig-name">itemgetter(*items)</code></dt>
   <dd><p>Return a callable object that fetches <em>item</em> from its operand using the
 operand’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a> method.  If multiple items are specified,
@@ -708,7 +710,7 @@ tuple record:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.methodcaller"><code class="sig-name">methodcaller(name, /, *args, **kwargs)</code></dt>
+  <dt id="py:function:operator.methodcaller" data-pagefind-title="operator.methodcaller" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">methodcaller(name, /, *args, **kwargs)</code></dt>
   <dd><p>Return a callable object that calls the method <em>name</em> on its operand.  If
 additional arguments and/or keyword arguments are given, they will be given
 to the method as well.  For example:</p>
@@ -1069,50 +1071,50 @@ will perform the update, so no subsequent assignment is necessary:</p>
 &gt;&gt;&gt; s
 ['h', 'e', 'l', 'l', 'o', ' ', 'w', 'o', 'r', 'l', 'd']</pre></div>
 <dl class="py function">
-  <dt id="py:function:operator.iadd"><code class="sig-name">iadd(a, b)</code></dt>
-  <dt id="py:function:operator.__iadd__"><code class="sig-name">__iadd__(a, b)</code></dt>
+  <dt id="py:function:operator.iadd" data-pagefind-title="operator.iadd" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iadd(a, b)</code></dt>
+  <dt id="py:function:operator.__iadd__" data-pagefind-title="operator.__iadd__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__iadd__(a, b)</code></dt>
   <dd><p><code>a = iadd(a, b)</code> is equivalent to <code>a += b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.iand"><code class="sig-name">iand(a, b)</code></dt>
-  <dt id="py:function:operator.__iand__"><code class="sig-name">__iand__(a, b)</code></dt>
+  <dt id="py:function:operator.iand" data-pagefind-title="operator.iand" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iand(a, b)</code></dt>
+  <dt id="py:function:operator.__iand__" data-pagefind-title="operator.__iand__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__iand__(a, b)</code></dt>
   <dd><p><code>a = iand(a, b)</code> is equivalent to <code>a &amp;= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.iconcat"><code class="sig-name">iconcat(a, b)</code></dt>
-  <dt id="py:function:operator.__iconcat__"><code class="sig-name">__iconcat__(a, b)</code></dt>
+  <dt id="py:function:operator.iconcat" data-pagefind-title="operator.iconcat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iconcat(a, b)</code></dt>
+  <dt id="py:function:operator.__iconcat__" data-pagefind-title="operator.__iconcat__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__iconcat__(a, b)</code></dt>
   <dd><p><code>a = iconcat(a, b)</code> is equivalent to <code>a += b</code> for <em>a</em> and <em>b</em> sequences.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.ifloordiv"><code class="sig-name">ifloordiv(a, b)</code></dt>
-  <dt id="py:function:operator.__ifloordiv__"><code class="sig-name">__ifloordiv__(a, b)</code></dt>
+  <dt id="py:function:operator.ifloordiv" data-pagefind-title="operator.ifloordiv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ifloordiv(a, b)</code></dt>
+  <dt id="py:function:operator.__ifloordiv__" data-pagefind-title="operator.__ifloordiv__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__ifloordiv__(a, b)</code></dt>
   <dd><p><code>a = ifloordiv(a, b)</code> is equivalent to <code>a //= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.ilshift"><code class="sig-name">ilshift(a, b)</code></dt>
-  <dt id="py:function:operator.__ilshift__"><code class="sig-name">__ilshift__(a, b)</code></dt>
+  <dt id="py:function:operator.ilshift" data-pagefind-title="operator.ilshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ilshift(a, b)</code></dt>
+  <dt id="py:function:operator.__ilshift__" data-pagefind-title="operator.__ilshift__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__ilshift__(a, b)</code></dt>
   <dd><p><code>a = ilshift(a, b)</code> is equivalent to <code>a &lt;&lt;= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.imod"><code class="sig-name">imod(a, b)</code></dt>
-  <dt id="py:function:operator.__imod__"><code class="sig-name">__imod__(a, b)</code></dt>
+  <dt id="py:function:operator.imod" data-pagefind-title="operator.imod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">imod(a, b)</code></dt>
+  <dt id="py:function:operator.__imod__" data-pagefind-title="operator.__imod__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__imod__(a, b)</code></dt>
   <dd><p><code>a = imod(a, b)</code> is equivalent to <code>a %= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.imul"><code class="sig-name">imul(a, b)</code></dt>
-  <dt id="py:function:operator.__imul__"><code class="sig-name">__imul__(a, b)</code></dt>
+  <dt id="py:function:operator.imul" data-pagefind-title="operator.imul" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">imul(a, b)</code></dt>
+  <dt id="py:function:operator.__imul__" data-pagefind-title="operator.__imul__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__imul__(a, b)</code></dt>
   <dd><p><code>a = imul(a, b)</code> is equivalent to <code>a *= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.imatmul"><code class="sig-name">imatmul(a, b)</code></dt>
-  <dt id="py:function:operator.__imatmul__"><code class="sig-name">__imatmul__(a, b)</code></dt>
+  <dt id="py:function:operator.imatmul" data-pagefind-title="operator.imatmul" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">imatmul(a, b)</code></dt>
+  <dt id="py:function:operator.__imatmul__" data-pagefind-title="operator.__imatmul__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__imatmul__(a, b)</code></dt>
   <dd><p><code>a = imatmul(a, b)</code> is equivalent to <code>a @= b</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -1120,38 +1122,38 @@ will perform the update, so no subsequent assignment is necessary:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.ior"><code class="sig-name">ior(a, b)</code></dt>
-  <dt id="py:function:operator.__ior__"><code class="sig-name">__ior__(a, b)</code></dt>
+  <dt id="py:function:operator.ior" data-pagefind-title="operator.ior" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ior(a, b)</code></dt>
+  <dt id="py:function:operator.__ior__" data-pagefind-title="operator.__ior__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__ior__(a, b)</code></dt>
   <dd><p><code>a = ior(a, b)</code> is equivalent to <code>a |= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.ipow"><code class="sig-name">ipow(a, b)</code></dt>
-  <dt id="py:function:operator.__ipow__"><code class="sig-name">__ipow__(a, b)</code></dt>
+  <dt id="py:function:operator.ipow" data-pagefind-title="operator.ipow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ipow(a, b)</code></dt>
+  <dt id="py:function:operator.__ipow__" data-pagefind-title="operator.__ipow__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__ipow__(a, b)</code></dt>
   <dd><p><code>a = ipow(a, b)</code> is equivalent to <code>a **= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.irshift"><code class="sig-name">irshift(a, b)</code></dt>
-  <dt id="py:function:operator.__irshift__"><code class="sig-name">__irshift__(a, b)</code></dt>
+  <dt id="py:function:operator.irshift" data-pagefind-title="operator.irshift" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">irshift(a, b)</code></dt>
+  <dt id="py:function:operator.__irshift__" data-pagefind-title="operator.__irshift__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__irshift__(a, b)</code></dt>
   <dd><p><code>a = irshift(a, b)</code> is equivalent to <code>a &gt;&gt;= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.isub"><code class="sig-name">isub(a, b)</code></dt>
-  <dt id="py:function:operator.__isub__"><code class="sig-name">__isub__(a, b)</code></dt>
+  <dt id="py:function:operator.isub" data-pagefind-title="operator.isub" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isub(a, b)</code></dt>
+  <dt id="py:function:operator.__isub__" data-pagefind-title="operator.__isub__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__isub__(a, b)</code></dt>
   <dd><p><code>a = isub(a, b)</code> is equivalent to <code>a -= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.itruediv"><code class="sig-name">itruediv(a, b)</code></dt>
-  <dt id="py:function:operator.__itruediv__"><code class="sig-name">__itruediv__(a, b)</code></dt>
+  <dt id="py:function:operator.itruediv" data-pagefind-title="operator.itruediv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">itruediv(a, b)</code></dt>
+  <dt id="py:function:operator.__itruediv__" data-pagefind-title="operator.__itruediv__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__itruediv__(a, b)</code></dt>
   <dd><p><code>a = itruediv(a, b)</code> is equivalent to <code>a /= b</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:operator.ixor"><code class="sig-name">ixor(a, b)</code></dt>
-  <dt id="py:function:operator.__ixor__"><code class="sig-name">__ixor__(a, b)</code></dt>
+  <dt id="py:function:operator.ixor" data-pagefind-title="operator.ixor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ixor(a, b)</code></dt>
+  <dt id="py:function:operator.__ixor__" data-pagefind-title="operator.__ixor__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__ixor__(a, b)</code></dt>
   <dd><p><code>a = ixor(a, b)</code> is equivalent to <code>a ^= b</code>.</p>
 </dd>
 </dl>

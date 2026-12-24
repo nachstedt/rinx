@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Supporting Cyclic Garbage Collection — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -294,7 +296,7 @@ does <em>not</em> include the <a class="reference internal" href="typeobj.html#c
 </li>
 </ol>
 <dl class="c macro">
-  <dt id="c:macro:PyObject_GC_New"><code class="sig-name">PyObject_GC_New(TYPE, typeobj)</code></dt>
+  <dt id="c:macro:PyObject_GC_New" data-pagefind-title="PyObject_GC_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_GC_New(TYPE, typeobj)</code></dt>
   <dd><p>Analogous to <a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c macro docutils literal">PyObject_New</code></a> but for container objects with the
 <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag set.</p>
 <p>Do not call this directly to allocate memory for an object; call the type’s
@@ -321,7 +323,7 @@ simply calls this macro.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyObject_GC_NewVar"><code class="sig-name">PyObject_GC_NewVar(TYPE, typeobj, size)</code></dt>
+  <dt id="c:macro:PyObject_GC_NewVar" data-pagefind-title="PyObject_GC_NewVar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_GC_NewVar(TYPE, typeobj, size)</code></dt>
   <dd><p>Analogous to <a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a> but for container objects with the
 <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag set.</p>
 <p>Do not call this directly to allocate memory for an object; call the type’s
@@ -348,7 +350,7 @@ simply calls this macro.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_Object_GC_NewWithExtraData"><code class="sig-name">PyObject* PyUnstable_Object_GC_NewWithExtraData(PyTypeObject *type, size_t extra_size)</code></dt>
+  <dt id="c:function:PyUnstable_Object_GC_NewWithExtraData" data-pagefind-title="PyUnstable_Object_GC_NewWithExtraData" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyUnstable_Object_GC_NewWithExtraData(PyTypeObject *type, size_t extra_size)</code></dt>
   <dd><p>Analogous to <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c macro docutils literal">PyObject_GC_New</code></a> but allocates <em>extra_size</em>
 bytes at the end of the object (at offset
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_basicsize"><code class="xref c member docutils literal">tp_basicsize</code></a>).
@@ -373,7 +375,7 @@ instead.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyObject_GC_Resize"><code class="sig-name">PyObject_GC_Resize(TYPE, op, newsize)</code></dt>
+  <dt id="c:macro:PyObject_GC_Resize" data-pagefind-title="PyObject_GC_Resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject_GC_Resize(TYPE, op, newsize)</code></dt>
   <dd><p>Resize an object allocated by <a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a>.
 Returns the resized object of type <code>TYPE*</code> (refers to any C type)
 or <code>NULL</code> on failure.</p>
@@ -383,7 +385,7 @@ and must not be tracked by the collector yet.
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_GC_Track"><code class="sig-name">void PyObject_GC_Track(PyObject *op)</code></dt>
+  <dt id="c:function:PyObject_GC_Track" data-pagefind-title="PyObject_GC_Track" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyObject_GC_Track(PyObject *op)</code></dt>
   <dd><p>Adds the object <em>op</em> to the set of container objects tracked by the
 collector.  The collector can run at unexpected times so objects must be
 valid while being tracked.  This should be called once all the fields
@@ -392,14 +394,14 @@ end of the constructor.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_IS_GC"><code class="sig-name">int PyObject_IS_GC(PyObject *obj)</code></dt>
+  <dt id="c:function:PyObject_IS_GC" data-pagefind-title="PyObject_IS_GC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyObject_IS_GC(PyObject *obj)</code></dt>
   <dd><p>Returns non-zero if the object implements the garbage collector protocol,
 otherwise returns 0.</p>
 <p>The object cannot be tracked by the garbage collector if this function returns 0.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_GC_IsTracked"><code class="sig-name">int PyObject_GC_IsTracked(PyObject *op)</code></dt>
+  <dt id="c:function:PyObject_GC_IsTracked" data-pagefind-title="PyObject_GC_IsTracked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyObject_GC_IsTracked(PyObject *op)</code></dt>
   <dd><p>Returns 1 if the object type of <em>op</em> implements the GC protocol and <em>op</em> is being
 currently tracked by the garbage collector and 0 otherwise.</p>
 <p>This is analogous to the Python function <a class="reference internal" href="../library/gc.html#py:function:gc.is_tracked"><code class="xref py function docutils literal">gc.is_tracked()</code></a>.</p>
@@ -409,7 +411,7 @@ currently tracked by the garbage collector and 0 otherwise.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_GC_IsFinalized"><code class="sig-name">int PyObject_GC_IsFinalized(PyObject *op)</code></dt>
+  <dt id="c:function:PyObject_GC_IsFinalized" data-pagefind-title="PyObject_GC_IsFinalized" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyObject_GC_IsFinalized(PyObject *op)</code></dt>
   <dd><p>Returns 1 if the object type of <em>op</em> implements the GC protocol and <em>op</em> has been
 already finalized by the garbage collector and 0 otherwise.</p>
 <p>This is analogous to the Python function <a class="reference internal" href="../library/gc.html#py:function:gc.is_finalized"><code class="xref py function docutils literal">gc.is_finalized()</code></a>.</p>
@@ -419,7 +421,7 @@ already finalized by the garbage collector and 0 otherwise.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_GC_Del"><code class="sig-name">void PyObject_GC_Del(void *op)</code></dt>
+  <dt id="c:function:PyObject_GC_Del" data-pagefind-title="PyObject_GC_Del" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyObject_GC_Del(void *op)</code></dt>
   <dd><p>Releases memory allocated to an object using <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c macro docutils literal">PyObject_GC_New</code></a> or
 <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_NewVar"><code class="xref c macro docutils literal">PyObject_GC_NewVar</code></a>.</p>
 <p>Do not call this directly to free an object’s memory; call the type’s
@@ -445,7 +447,7 @@ already finalized by the garbage collector and 0 otherwise.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_GC_UnTrack"><code class="sig-name">void PyObject_GC_UnTrack(void *op)</code></dt>
+  <dt id="c:function:PyObject_GC_UnTrack" data-pagefind-title="PyObject_GC_UnTrack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyObject_GC_UnTrack(void *op)</code></dt>
   <dd><p>Remove the object <em>op</em> from the set of container objects tracked by the
 collector.  Note that <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Track"><code class="xref c function docutils literal">PyObject_GC_Track()</code></a> can be called again on
 this object to add it back to the set of tracked objects.  The deallocator
@@ -460,7 +462,7 @@ have been removed from the public C API.</p>
 </div>
 <p>The <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> handler accepts a function parameter of this type:</p>
 <dl class="c type">
-  <dt id="c:type:visitproc"><code class="sig-name">int (*visitproc)(PyObject *object, void *arg)</code></dt>
+  <dt id="c:type:visitproc" data-pagefind-title="visitproc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*visitproc)(PyObject *object, void *arg)</code></dt>
   <dd><p>Type of the visitor function passed to the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> handler.
 The function should be called with an object to traverse as <em>object</em> and
 the third parameter to the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> handler as <em>arg</em>.  The
@@ -471,7 +473,7 @@ visitor functions.</p>
 </dl>
 <p>The <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> handler must have the following type:</p>
 <dl class="c type">
-  <dt id="c:type:traverseproc"><code class="sig-name">int (*traverseproc)(PyObject *self, visitproc visit, void *arg)</code></dt>
+  <dt id="c:type:traverseproc" data-pagefind-title="traverseproc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*traverseproc)(PyObject *self, visitproc visit, void *arg)</code></dt>
   <dd><p>Traversal function for a container object.  Implementations must call the
 <em>visit</em> function for each object directly contained by <em>self</em>, with the
 parameters to <em>visit</em> being the contained object and the <em>arg</em> value passed
@@ -484,7 +486,7 @@ returned immediately.</p>
 provided.  In order to use this macro, the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> implementation
 must name its arguments exactly <em>visit</em> and <em>arg</em>:</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_VISIT"><code class="sig-name">Py_VISIT(o)</code></dt>
+  <dt id="c:macro:Py_VISIT" data-pagefind-title="Py_VISIT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_VISIT(o)</code></dt>
   <dd><p>If the :c:expr:`PyObject *` <em>o</em> is not <code>NULL</code>, call the <em>visit</em> callback, with arguments <em>o</em>
 and <em>arg</em>.  If <em>visit</em> returns a non-zero value, then return it.
 Using this macro, <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> handlers
@@ -502,7 +504,7 @@ look like:</p>
 <p>The <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> handler must be of the <a class="reference internal" href="gcsupport.html#c:type:inquiry"><code class="xref c type docutils literal">inquiry</code></a> type, or <code>NULL</code>
 if the object is immutable.</p>
 <dl class="c type">
-  <dt id="c:type:inquiry"><code class="sig-name">int (*inquiry)(PyObject *self)</code></dt>
+  <dt id="c:type:inquiry" data-pagefind-title="inquiry" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*inquiry)(PyObject *self)</code></dt>
   <dd><p>Drop references that may have created reference cycles.  Immutable objects
 do not have to define this method since they can never directly create
 reference cycles.  Note that the object must still be valid after calling
@@ -515,7 +517,7 @@ in a reference cycle.</p>
 <p>The C-API provides the following functions for controlling
 garbage collection runs.</p>
 <dl class="c function">
-  <dt id="c:function:PyGC_Collect"><code class="sig-name">Py_ssize_t PyGC_Collect(void)</code></dt>
+  <dt id="c:function:PyGC_Collect" data-pagefind-title="PyGC_Collect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyGC_Collect(void)</code></dt>
   <dd><p>Perform a full garbage collection, if the garbage collector is enabled.
 (Note that <a class="reference internal" href="../library/gc.html#py:function:gc.collect"><code class="xref py function docutils literal">gc.collect()</code></a> runs it unconditionally.)</p>
 <p>Returns the number of collected + unreachable objects which cannot
@@ -527,7 +529,7 @@ This function does not raise exceptions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGC_Enable"><code class="sig-name">int PyGC_Enable(void)</code></dt>
+  <dt id="c:function:PyGC_Enable" data-pagefind-title="PyGC_Enable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyGC_Enable(void)</code></dt>
   <dd><p>Enable the garbage collector: similar to <a class="reference internal" href="../library/gc.html#py:function:gc.enable"><code class="xref py function docutils literal">gc.enable()</code></a>.
 Returns the previous state, 0 for disabled and 1 for enabled.</p>
 <div class="versionadded">
@@ -536,7 +538,7 @@ Returns the previous state, 0 for disabled and 1 for enabled.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGC_Disable"><code class="sig-name">int PyGC_Disable(void)</code></dt>
+  <dt id="c:function:PyGC_Disable" data-pagefind-title="PyGC_Disable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyGC_Disable(void)</code></dt>
   <dd><p>Disable the garbage collector: similar to <a class="reference internal" href="../library/gc.html#py:function:gc.disable"><code class="xref py function docutils literal">gc.disable()</code></a>.
 Returns the previous state, 0 for disabled and 1 for enabled.</p>
 <div class="versionadded">
@@ -545,7 +547,7 @@ Returns the previous state, 0 for disabled and 1 for enabled.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyGC_IsEnabled"><code class="sig-name">int PyGC_IsEnabled(void)</code></dt>
+  <dt id="c:function:PyGC_IsEnabled" data-pagefind-title="PyGC_IsEnabled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyGC_IsEnabled(void)</code></dt>
   <dd><p>Query the state of the garbage collector: similar to <a class="reference internal" href="../library/gc.html#py:function:gc.isenabled"><code class="xref py function docutils literal">gc.isenabled()</code></a>.
 Returns the current state, 0 for disabled and 1 for enabled.</p>
 <div class="versionadded">
@@ -557,7 +559,7 @@ Returns the current state, 0 for disabled and 1 for enabled.</p>
 <p>The C-API provides the following interface for querying information about
 the garbage collector.</p>
 <dl class="c function">
-  <dt id="c:function:PyUnstable_GC_VisitObjects"><code class="sig-name">void PyUnstable_GC_VisitObjects(gcvisitobjects_t callback, void *arg)</code></dt>
+  <dt id="c:function:PyUnstable_GC_VisitObjects" data-pagefind-title="PyUnstable_GC_VisitObjects" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyUnstable_GC_VisitObjects(gcvisitobjects_t callback, void *arg)</code></dt>
   <dd><p>Run supplied <em>callback</em> on all live GC-capable objects. <em>arg</em> is passed through to
 all invocations of <em>callback</em>.</p>
 <div class="admonition warning">
@@ -574,7 +576,7 @@ multiple times or not at all.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:gcvisitobjects_t"><code class="sig-name">int (*gcvisitobjects_t)(PyObject *object, void *arg)</code></dt>
+  <dt id="c:type:gcvisitobjects_t" data-pagefind-title="gcvisitobjects_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int (*gcvisitobjects_t)(PyObject *object, void *arg)</code></dt>
   <dd><p>Type of the visitor function to be passed to <a class="reference internal" href="gcsupport.html#c:function:PyUnstable_GC_VisitObjects"><code class="xref c function docutils literal">PyUnstable_GC_VisitObjects()</code></a>.
 <em>arg</em> is the same as the <em>arg</em> passed to <code>PyUnstable_GC_VisitObjects</code>.
 Return <code>1</code> to continue iteration, return <code>0</code> to stop iteration. Other return

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>platform —  Access to underlying platform’s identifying data — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -415,7 +417,7 @@
       
       <h1 id="platform-access-to-underlying-platform-s-identifying-data"><code class="xref py module docutils literal">platform</code> —  Access to underlying platform’s identifying data</h1>
 <dl class="py module">
-  <dt id="py:module:platform"><code class="sig-name">platform</code></dt>
+  <dt id="py:module:platform" data-pagefind-title="platform" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">platform</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -435,7 +437,7 @@ section.</p>
 </div>
 <h2 id="cross-platform">Cross platform</h2>
 <dl class="py function">
-  <dt id="py:function:platform.architecture"><code class="sig-name">architecture(executable=sys.executable, bits='', linkage='')</code></dt>
+  <dt id="py:function:platform.architecture" data-pagefind-title="platform.architecture" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">architecture(executable=sys.executable, bits='', linkage='')</code></dt>
   <dd><p>Queries the given executable (defaults to the Python interpreter binary) for
 various architecture information.</p>
 <p>Returns a tuple <code>(bits, linkage)</code> which contain information about the bit
@@ -461,20 +463,20 @@ reliable to query the <a class="reference internal" href="sys.html#py:data:sys.m
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.machine"><code class="sig-name">machine()</code></dt>
+  <dt id="py:function:platform.machine" data-pagefind-title="platform.machine" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">machine()</code></dt>
   <dd><p>Returns the machine type, e.g. <code>'AMD64'</code>. An empty string is returned if the
 value cannot be determined.</p>
 <p>The output is platform-dependent and may differ in casing and naming conventions.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.node"><code class="sig-name">node()</code></dt>
+  <dt id="py:function:platform.node" data-pagefind-title="platform.node" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">node()</code></dt>
   <dd><p>Returns the computer’s network name (may not be fully qualified!). An empty
 string is returned if the value cannot be determined.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.platform"><code class="sig-name">platform(aliased=False, terse=False)</code></dt>
+  <dt id="py:function:platform.platform" data-pagefind-title="platform.platform" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">platform(aliased=False, terse=False)</code></dt>
   <dd><p>Returns a single string identifying the underlying platform with as much useful
 information as possible.</p>
 <p>The output is intended to be <em>human readable</em> rather than machine parseable. It
@@ -494,7 +496,7 @@ version.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.processor"><code class="sig-name">processor()</code></dt>
+  <dt id="py:function:platform.processor" data-pagefind-title="platform.processor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">processor()</code></dt>
   <dd><p>Returns the (real) processor name, e.g. <code>'amdk6'</code>.</p>
 <p>An empty string is returned if the value cannot be determined. Note that many
 platforms do not provide this information or simply return the same value as for
@@ -502,54 +504,54 @@ platforms do not provide this information or simply return the same value as for
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.python_build"><code class="sig-name">python_build()</code></dt>
+  <dt id="py:function:platform.python_build" data-pagefind-title="platform.python_build" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">python_build()</code></dt>
   <dd><p>Returns a tuple <code>(buildno, builddate)</code> stating the Python build number and
 date as strings.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.python_compiler"><code class="sig-name">python_compiler()</code></dt>
+  <dt id="py:function:platform.python_compiler" data-pagefind-title="platform.python_compiler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">python_compiler()</code></dt>
   <dd><p>Returns a string identifying the compiler used for compiling Python.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.python_branch"><code class="sig-name">python_branch()</code></dt>
+  <dt id="py:function:platform.python_branch" data-pagefind-title="platform.python_branch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">python_branch()</code></dt>
   <dd><p>Returns a string identifying the Python implementation SCM branch.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.python_implementation"><code class="sig-name">python_implementation()</code></dt>
+  <dt id="py:function:platform.python_implementation" data-pagefind-title="platform.python_implementation" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">python_implementation()</code></dt>
   <dd><p>Returns a string identifying the Python implementation. Possible return values
 are: ‘CPython’, ‘IronPython’, ‘Jython’, ‘PyPy’.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.python_revision"><code class="sig-name">python_revision()</code></dt>
+  <dt id="py:function:platform.python_revision" data-pagefind-title="platform.python_revision" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">python_revision()</code></dt>
   <dd><p>Returns a string identifying the Python implementation SCM revision.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.python_version"><code class="sig-name">python_version()</code></dt>
+  <dt id="py:function:platform.python_version" data-pagefind-title="platform.python_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">python_version()</code></dt>
   <dd><p>Returns the Python version as string <code>'major.minor.patchlevel'</code>.</p>
 <p>Note that unlike the Python <code>sys.version</code>, the returned value will always
 include the patchlevel (it defaults to 0).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.python_version_tuple"><code class="sig-name">python_version_tuple()</code></dt>
+  <dt id="py:function:platform.python_version_tuple" data-pagefind-title="platform.python_version_tuple" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">python_version_tuple()</code></dt>
   <dd><p>Returns the Python version as tuple <code>(major, minor, patchlevel)</code> of strings.</p>
 <p>Note that unlike the Python <code>sys.version</code>, the returned value will always
 include the patchlevel (it defaults to <code>'0'</code>).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.release"><code class="sig-name">release()</code></dt>
+  <dt id="py:function:platform.release" data-pagefind-title="platform.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">release()</code></dt>
   <dd><p>Returns the system’s release, e.g. <code>'2.2.0'</code> or <code>'NT'</code>. An empty string is
 returned if the value cannot be determined.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.system"><code class="sig-name">system()</code></dt>
+  <dt id="py:function:platform.system" data-pagefind-title="platform.system" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">system()</code></dt>
   <dd><p>Returns the system/OS name, such as <code>'Linux'</code>, <code>'Darwin'</code>, <code>'Java'</code>,
 <code>'Windows'</code>. An empty string is returned if the value cannot be determined.</p>
 <p>On iOS and Android, this returns the user-facing OS name (i.e, <code>'iOS</code>,
@@ -558,14 +560,14 @@ returned if the value cannot be determined.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.system_alias"><code class="sig-name">system_alias(system, release, version)</code></dt>
+  <dt id="py:function:platform.system_alias" data-pagefind-title="platform.system_alias" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">system_alias(system, release, version)</code></dt>
   <dd><p>Returns <code>(system, release, version)</code> aliased to common marketing names used
 for some systems.  It also does some reordering of the information in some cases
 where it would otherwise cause confusion.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.version"><code class="sig-name">version()</code></dt>
+  <dt id="py:function:platform.version" data-pagefind-title="platform.version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">version()</code></dt>
   <dd><p>Returns the system’s release version, e.g. <code>'#3 on degas'</code>. An empty string is
 returned if the value cannot be determined.</p>
 <p>On iOS and Android, this is the user-facing OS version. To obtain the
@@ -573,7 +575,7 @@ Darwin or Linux kernel version, use <a class="reference internal" href="os.html#
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.uname"><code class="sig-name">uname()</code></dt>
+  <dt id="py:function:platform.uname" data-pagefind-title="platform.uname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">uname()</code></dt>
   <dd><p>Fairly portable uname interface. Returns a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a>
 containing six attributes: <a href="#" class="broken-link"><code class="xref py attribute docutils literal">system</code></a>, <a href="#" class="broken-link"><code class="xref py attribute docutils literal">node</code></a>, <a href="#" class="broken-link"><code class="xref py attribute docutils literal">release</code></a>,
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">version</code></a>, <a href="#" class="broken-link"><code class="xref py attribute docutils literal">machine</code></a>, and <a href="#" class="broken-link"><code class="xref py attribute docutils literal">processor</code></a>.</p>
@@ -593,7 +595,7 @@ containing six attributes: <a href="#" class="broken-link"><code class="xref py 
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.invalidate_caches"><code class="sig-name">invalidate_caches()</code></dt>
+  <dt id="py:function:platform.invalidate_caches" data-pagefind-title="platform.invalidate_caches" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">invalidate_caches()</code></dt>
   <dd><p>Clear out the internal cache of information, such as the <a class="reference internal" href="platform.html#py:function:platform.uname"><code class="xref py function docutils literal">uname()</code></a>.
 This is typically useful when the platform’s <a class="reference internal" href="platform.html#py:function:platform.node"><code class="xref py function docutils literal">node()</code></a> is changed
 by an external process and one needs to retrieve the updated value.</p>
@@ -604,7 +606,7 @@ by an external process and one needs to retrieve the updated value.</p>
 </dl>
 <h2 id="java-platform">Java platform</h2>
 <dl class="py function">
-  <dt id="py:function:platform.java_ver"><code class="sig-name">java_ver(release='', vendor='', vminfo=('','',''), osinfo=('','',''))</code></dt>
+  <dt id="py:function:platform.java_ver" data-pagefind-title="platform.java_ver" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">java_ver(release='', vendor='', vminfo=('','',''), osinfo=('','',''))</code></dt>
   <dd><p>Version interface for Jython.</p>
 <p>Returns a tuple <code>(release, vendor, vminfo, osinfo)</code> with <em>vminfo</em> being a
 tuple <code>(vm_name, vm_release, vm_vendor)</code> and <em>osinfo</em> being a tuple
@@ -620,7 +622,7 @@ the defaults given as parameters (which all default to <code>''</code>).</p>
 </dl>
 <h2 id="windows-platform">Windows platform</h2>
 <dl class="py function">
-  <dt id="py:function:platform.win32_ver"><code class="sig-name">win32_ver(release='', version='', csd='', ptype='')</code></dt>
+  <dt id="py:function:platform.win32_ver" data-pagefind-title="platform.win32_ver" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">win32_ver(release='', version='', csd='', ptype='')</code></dt>
   <dd><p>Get additional version information from the Windows Registry and return a tuple
 <code>(release, version, csd, ptype)</code> referring to OS release, version number,
 CSD level (service pack) and OS type (multi/single processor). Values which
@@ -634,7 +636,7 @@ ranges, etc.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.win32_edition"><code class="sig-name">win32_edition()</code></dt>
+  <dt id="py:function:platform.win32_edition" data-pagefind-title="platform.win32_edition" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">win32_edition()</code></dt>
   <dd><p>Returns a string representing the current Windows edition, or <code>None</code> if the
 value cannot be determined.  Possible values include but are not limited to
 <code>'Enterprise'</code>, <code>'IoTUAP'</code>, <code>'ServerStandard'</code>, and <code>'nanoserver'</code>.</p>
@@ -644,7 +646,7 @@ value cannot be determined.  Possible values include but are not limited to
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:platform.win32_is_iot"><code class="sig-name">win32_is_iot()</code></dt>
+  <dt id="py:function:platform.win32_is_iot" data-pagefind-title="platform.win32_is_iot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">win32_is_iot()</code></dt>
   <dd><p>Return <code>True</code> if the Windows edition returned by <a class="reference internal" href="platform.html#py:function:platform.win32_edition"><code class="xref py function docutils literal">win32_edition()</code></a>
 is recognized as an IoT edition.</p>
 <div class="versionadded">
@@ -654,7 +656,7 @@ is recognized as an IoT edition.</p>
 </dl>
 <h2 id="macos-platform">macOS platform</h2>
 <dl class="py function">
-  <dt id="py:function:platform.mac_ver"><code class="sig-name">mac_ver(release='', versioninfo=('','',''), machine='')</code></dt>
+  <dt id="py:function:platform.mac_ver" data-pagefind-title="platform.mac_ver" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mac_ver(release='', versioninfo=('','',''), machine='')</code></dt>
   <dd><p>Get macOS version information and return it as tuple <code>(release, versioninfo,
 machine)</code> with <em>versioninfo</em> being a tuple <code>(version, dev_stage,
 non_release_version)</code>.</p>
@@ -664,7 +666,7 @@ strings.</p>
 </dl>
 <h2 id="ios-platform">iOS platform</h2>
 <dl class="py function">
-  <dt id="py:function:platform.ios_ver"><code class="sig-name">ios_ver(system='', release='', model='', is_simulator=False)</code></dt>
+  <dt id="py:function:platform.ios_ver" data-pagefind-title="platform.ios_ver" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ios_ver(system='', release='', model='', is_simulator=False)</code></dt>
   <dd><p>Get iOS version information and return it as a
 <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a> with the following attributes:</p>
 <ul>
@@ -685,7 +687,7 @@ parameters.</p>
 </dl>
 <h2 id="unix-platforms">Unix platforms</h2>
 <dl class="py function">
-  <dt id="py:function:platform.libc_ver"><code class="sig-name">libc_ver(executable=sys.executable, lib='', version='', chunksize=16384)</code></dt>
+  <dt id="py:function:platform.libc_ver" data-pagefind-title="platform.libc_ver" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">libc_ver(executable=sys.executable, lib='', version='', chunksize=16384)</code></dt>
   <dd><p>Tries to determine the libc version against which the file executable (defaults
 to the Python interpreter) is linked.  Returns a tuple of strings <code>(lib,
 version)</code> which default to the given parameters in case the lookup fails.</p>
@@ -697,7 +699,7 @@ using <strong class="program">gcc</strong>.</p>
 </dl>
 <h2 id="linux-platforms">Linux platforms</h2>
 <dl class="py function">
-  <dt id="py:function:platform.freedesktop_os_release"><code class="sig-name">freedesktop_os_release()</code></dt>
+  <dt id="py:function:platform.freedesktop_os_release" data-pagefind-title="platform.freedesktop_os_release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">freedesktop_os_release()</code></dt>
   <dd><p>Get operating system identification from <code>os-release</code> file and return
 it as a dict. The <code>os-release</code> file is a <a href="https://www.freedesktop.org/software/systemd/man/os-release.html">freedesktop.org standard</a> and
 is available in most Linux distributions. A noticeable exception is
@@ -729,7 +731,7 @@ Linux distributions.</p>
 </dl>
 <h2 id="android-platform">Android platform</h2>
 <dl class="py function">
-  <dt id="py:function:platform.android_ver"><code class="sig-name">android_ver(release="", api_level=0, manufacturer="", model="", device="", is_emulator=False)</code></dt>
+  <dt id="py:function:platform.android_ver" data-pagefind-title="platform.android_ver" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">android_ver(release="", api_level=0, manufacturer="", model="", device="", is_emulator=False)</code></dt>
   <dd><p>Get Android device information. Returns a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a>
 with the following attributes. Values which cannot be determined are set to
 the defaults given as parameters.</p>
@@ -766,13 +768,13 @@ switch of the interpreter:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">platform</span></span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">terse</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">nonaliased</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-set hl-python"><span class="hl-punctuation hl-section hl-set hl-begin hl-python">{</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">nonaliased</span></span><span class="hl-punctuation hl-separator hl-set hl-python">,</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">terse</span></span><span class="hl-punctuation hl-section hl-set hl-end hl-python">}</span></span> <span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span></pre></div>
 <p>The following options are accepted:</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:platform.--terse"><code class="sig-name">--terse</code></dt>
+  <dt id="std:cmdoption:platform.--terse" data-pagefind-title="platform.--terse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--terse</code></dt>
   <dd><p>Print terse information about the platform. This is equivalent to
 calling <a class="reference internal" href="platform.html#py:function:platform.platform"><code class="xref py function docutils literal">platform.platform()</code></a> with the <em>terse</em> argument set to <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:platform.--nonaliased"><code class="sig-name">--nonaliased</code></dt>
+  <dt id="std:cmdoption:platform.--nonaliased" data-pagefind-title="platform.--nonaliased" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--nonaliased</code></dt>
   <dd><p>Print platform information without system/OS name aliasing. This is
 equivalent to calling <a class="reference internal" href="platform.html#py:function:platform.platform"><code class="xref py function docutils literal">platform.platform()</code></a> with the <em>aliased</em> argument
 set to <code>True</code>.</p>

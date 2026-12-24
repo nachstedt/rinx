@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Command line and environment — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -225,7 +227,7 @@ all consecutive arguments will end up in <a class="reference internal" href="../
 element, subscript zero (<code>sys.argv[0]</code>), is a string reflecting the program’s
 source.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-c"><code class="sig-name">-c &lt;command&gt;</code></dt>
+  <dt id="std:cmdoption:-c" data-pagefind-title="-c" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-c &lt;command&gt;</code></dt>
   <dd><p>Execute the Python code in <em>command</em>.  <em>command</em> can be one or more
 statements separated by newlines, with significant leading whitespace as in
 normal module code.</p>
@@ -244,7 +246,7 @@ level modules).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-m"><code class="sig-name">-m &lt;module-name&gt;</code></dt>
+  <dt id="std:cmdoption:-m" data-pagefind-title="-m" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-m &lt;module-name&gt;</code></dt>
   <dd><p>Search <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> for the named module and execute its contents as
 the <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module.</p>
 <p>Since the argument is a <em>module</em> name, you must not give a file extension
@@ -362,15 +364,15 @@ automatically enabled, if available on your platform (see
 <a id="using-on-generic-options"></a>
 <h3 id="generic-options"><span class="section-number">1.1.2. </span>Generic options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-?"><code class="sig-name">-?</code></dt>
-  <dt id="std:cmdoption:-h"><code class="sig-name">-h</code></dt>
-  <dt id="std:cmdoption:--help"><code class="sig-name">--help</code></dt>
+  <dt id="std:cmdoption:-?" data-pagefind-title="-?" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-?</code></dt>
+  <dt id="std:cmdoption:-h" data-pagefind-title="-h" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-h</code></dt>
+  <dt id="std:cmdoption:--help" data-pagefind-title="--help" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--help</code></dt>
   <dd><p>Print a short description of all command line options and corresponding
 environment variables and exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--help-env"><code class="sig-name">--help-env</code></dt>
+  <dt id="std:cmdoption:--help-env" data-pagefind-title="--help-env" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--help-env</code></dt>
   <dd><p>Print a short description of Python-specific environment variables
 and exit.</p>
 <div class="versionadded">
@@ -379,7 +381,7 @@ and exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--help-xoptions"><code class="sig-name">--help-xoptions</code></dt>
+  <dt id="std:cmdoption:--help-xoptions" data-pagefind-title="--help-xoptions" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--help-xoptions</code></dt>
   <dd><p>Print a description of implementation-specific <a class="reference internal" href="cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X</code></a> options
 and exit.</p>
 <div class="versionadded">
@@ -388,7 +390,7 @@ and exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--help-all"><code class="sig-name">--help-all</code></dt>
+  <dt id="std:cmdoption:--help-all" data-pagefind-title="--help-all" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--help-all</code></dt>
   <dd><p>Print complete usage information and exit.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -396,8 +398,8 @@ and exit.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-V"><code class="sig-name">-V</code></dt>
-  <dt id="std:cmdoption:--version"><code class="sig-name">--version</code></dt>
+  <dt id="std:cmdoption:-V" data-pagefind-title="-V" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-V</code></dt>
+  <dt id="std:cmdoption:--version" data-pagefind-title="--version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--version</code></dt>
   <dd><p>Print the Python version number and exit.  Example output could be:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
@@ -418,7 +420,7 @@ Python 3.8.0b2+ (3.8:0c076caaa8, Apr 20 2019, 21:55:00)
 <a id="using-on-misc-options"></a>
 <h3 id="miscellaneous-options"><span class="section-number">1.1.3. </span>Miscellaneous options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-b"><code class="sig-name">-b</code></dt>
+  <dt id="std:cmdoption:-b" data-pagefind-title="-b" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-b</code></dt>
   <dd><p>Issue a warning when converting <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> to
 <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> without specifying encoding or comparing <code class="xref py class docutils literal">bytes</code> or
 <code class="xref py class docutils literal">bytearray</code> with <code class="xref py class docutils literal">str</code> or <code class="xref py class docutils literal">bytes</code> with <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.
@@ -430,13 +432,13 @@ Issue an error when the option is given twice (<a href="#" class="broken-link"><
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-B"><code class="sig-name">-B</code></dt>
+  <dt id="std:cmdoption:-B" data-pagefind-title="-B" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-B</code></dt>
   <dd><p>If given, Python won’t try to write <code>.pyc</code> files on the
 import of source modules.  See also :envvar:`PYTHONDONTWRITEBYTECODE`.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--check-hash-based-pycs"><code class="sig-name">--check-hash-based-pycs default|always|never</code></dt>
+  <dt id="std:cmdoption:--check-hash-based-pycs" data-pagefind-title="--check-hash-based-pycs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--check-hash-based-pycs default|always|never</code></dt>
   <dd><p>Control the validation behavior of hash-based <code>.pyc</code> files. See
 <a href="../reference/import.html#pyc-invalidation">Cached bytecode invalidation</a>. When set to <code>default</code>, checked and unchecked
 hash-based bytecode cache files are validated according to their default
@@ -449,7 +451,7 @@ option.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-d"><code class="sig-name">-d</code></dt>
+  <dt id="std:cmdoption:-d" data-pagefind-title="-d" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-d</code></dt>
   <dd><p>Turn on parser debugging output (for expert only).
 See also the :envvar:`PYTHONDEBUG` environment variable.</p>
 <p>This option requires a <a href="configure.html#debug-build">debug build of Python</a>, otherwise
@@ -457,14 +459,14 @@ it’s ignored.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-E"><code class="sig-name">-E</code></dt>
+  <dt id="std:cmdoption:-E" data-pagefind-title="-E" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-E</code></dt>
   <dd><p>Ignore all <code>PYTHON*</code> environment variables, e.g.
 :envvar:`PYTHONPATH` and :envvar:`PYTHONHOME`, that might be set.</p>
 <p>See also the <a class="reference internal" href="cmdline.html#std:cmdoption:-P"><code class="xref std cmdoption docutils literal">-P</code></a> and <a class="reference internal" href="cmdline.html#std:cmdoption:-I"><code class="xref std cmdoption docutils literal">-I</code></a> (isolated) options.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-i"><code class="sig-name">-i</code></dt>
+  <dt id="std:cmdoption:-i" data-pagefind-title="-i" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-i</code></dt>
   <dd><p>Enter interactive mode after execution.</p>
 <p>Using the <a class="reference internal" href="cmdline.html#std:cmdoption:-i"><code class="xref std cmdoption docutils literal">-i</code></a> option will enter interactive mode in any of the following circumstances:</p>
 <ul>
@@ -482,7 +484,7 @@ raises an exception.  See also :envvar:`PYTHONINSPECT`.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-I"><code class="sig-name">-I</code></dt>
+  <dt id="std:cmdoption:-I" data-pagefind-title="-I" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-I</code></dt>
   <dd><p>Run Python in isolated mode. This also implies <a class="reference internal" href="cmdline.html#std:cmdoption:-E"><code class="xref std cmdoption docutils literal">-E</code></a>, <a class="reference internal" href="cmdline.html#std:cmdoption:-P"><code class="xref std cmdoption docutils literal">-P</code></a>
 and <a class="reference internal" href="cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-s</code></a> options.</p>
 <p>In isolated mode <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> contains neither the script’s directory nor
@@ -495,7 +497,7 @@ the user from injecting malicious code.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-O"><code class="sig-name">-O</code></dt>
+  <dt id="std:cmdoption:-O" data-pagefind-title="-O" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-O</code></dt>
   <dd><p>Remove assert statements and any code conditional on the value of
 <a class="reference internal" href="../library/constants.html#py:data:__debug__"><code class="xref py data docutils literal">__debug__</code></a>.  Augment the filename for compiled
 (<a class="reference internal" href="../glossary.html#term-bytecode"><span class="xref std std-term">bytecode</span></a>) files by adding <code>.opt-1</code> before the <code>.pyc</code>
@@ -507,7 +509,7 @@ extension (see <span class="target" id="index-1"></span><a class="pep reference 
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-OO"><code class="sig-name">-OO</code></dt>
+  <dt id="std:cmdoption:-OO" data-pagefind-title="-OO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-OO</code></dt>
   <dd><p>Do <a class="reference internal" href="cmdline.html#std:cmdoption:-O"><code class="xref std cmdoption docutils literal">-O</code></a> and also discard docstrings.  Augment the filename
 for compiled (<a class="reference internal" href="../glossary.html#term-bytecode"><span class="xref std std-term">bytecode</span></a>) files by adding <code>.opt-2</code> before the
 <code>.pyc</code> extension (see <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0488/"><strong>PEP 488</strong></a>).</p>
@@ -518,7 +520,7 @@ for compiled (<a class="reference internal" href="../glossary.html#term-bytecode
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-P"><code class="sig-name">-P</code></dt>
+  <dt id="std:cmdoption:-P" data-pagefind-title="-P" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-P</code></dt>
   <dd><p>Don’t prepend a potentially unsafe path to <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>:</p>
 <ul>
 <li><p><code>python -m module</code> command line: Don’t prepend the current working
@@ -539,7 +541,7 @@ and <a class="reference internal" href="cmdline.html#std:cmdoption:-I"><code cla
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-q"><code class="sig-name">-q</code></dt>
+  <dt id="std:cmdoption:-q" data-pagefind-title="-q" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-q</code></dt>
   <dd><p>Don’t display the copyright and version messages even in interactive mode.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -547,7 +549,7 @@ and <a class="reference internal" href="cmdline.html#std:cmdoption:-I"><code cla
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-R"><code class="sig-name">-R</code></dt>
+  <dt id="std:cmdoption:-R" data-pagefind-title="-R" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-R</code></dt>
   <dd><p>Turn on hash randomization. This option only has an effect if the
 :envvar:`PYTHONHASHSEED` environment variable is set to anything other
 than <code>random</code>, since hash randomization is enabled by default.</p>
@@ -572,7 +574,7 @@ seed secret.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-s"><code class="sig-name">-s</code></dt>
+  <dt id="std:cmdoption:-s" data-pagefind-title="-s" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-s</code></dt>
   <dd><p>Don’t add the <a class="reference internal" href="../library/site.html#py:data:site.USER_SITE"><code class="xref py data docutils literal">user site-packages directory</code></a> to
 <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 <p>See also :envvar:`PYTHONNOUSERSITE`.</p>
@@ -583,7 +585,7 @@ seed secret.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-S"><code class="sig-name">-S</code></dt>
+  <dt id="std:cmdoption:-S" data-pagefind-title="-S" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-S</code></dt>
   <dd><p>Disable the import of the module <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> and the site-dependent
 manipulations of <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> that it entails.  Also disable these
 manipulations if <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> is explicitly imported later (call
@@ -591,7 +593,7 @@ manipulations if <a class="reference internal" href="../library/site.html#py:mod
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-u"><code class="sig-name">-u</code></dt>
+  <dt id="std:cmdoption:-u" data-pagefind-title="-u" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-u</code></dt>
   <dd><p>Force the stdout and stderr streams to be unbuffered.  This option has no
 effect on the stdin stream.</p>
 <p>See also :envvar:`PYTHONUNBUFFERED`.</p>
@@ -602,7 +604,7 @@ effect on the stdin stream.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-v"><code class="sig-name">-v</code></dt>
+  <dt id="std:cmdoption:-v" data-pagefind-title="-v" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-v</code></dt>
   <dd><p>Print a message each time a module is initialized, showing the place
 (filename or built-in module) from which it is loaded.  When given twice
 (<a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!-vv</code></a>), print a message for each file that is checked for when
@@ -617,7 +619,7 @@ and :file:`.pth` files being processed.</p>
 </dl>
 <a id="using-on-warnings"></a>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-W"><code class="sig-name">-W arg</code></dt>
+  <dt id="std:cmdoption:-W" data-pagefind-title="-W" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-W arg</code></dt>
   <dd><p>Warning control. Python’s warning machinery by default prints warning
 messages to <a class="reference internal" href="../library/sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>.</p>
 <p>The simplest settings apply a particular action unconditionally to all
@@ -665,13 +667,13 @@ details.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-x"><code class="sig-name">-x</code></dt>
+  <dt id="std:cmdoption:-x" data-pagefind-title="-x" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-x</code></dt>
   <dd><p>Skip the first line of the source, allowing use of non-Unix forms of
 <code>#!cmd</code>.  This is intended for a DOS specific hack only.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:-X"><code class="sig-name">-X</code></dt>
+  <dt id="std:cmdoption:-X" data-pagefind-title="-X" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">-X</code></dt>
   <dd><p>Reserved for various implementation-specific options.  CPython currently
 defines the following possible values:</p>
 <ul>

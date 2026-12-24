@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>importlib.resources – Package resource reading, opening and access — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="importlib-resources-package-resource-reading-opening-and-access"><code class="xref py module docutils literal">importlib.resources</code> – Package resource reading, opening and access</h1>
 <dl class="py module">
-  <dt id="py:module:importlib.resources"><code class="sig-name">importlib.resources</code></dt>
+  <dt id="py:module:importlib.resources" data-pagefind-title="importlib.resources" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">importlib.resources</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/importlib/resources/__init__.py`</p>
@@ -415,13 +417,13 @@ on <a href="https://importlib-resources.readthedocs.io/en/latest/using.html">usi
 <code>get_resource_reader(fullname)</code> method as specified by
 <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:importlib.resources.Anchor"><em class="property">class</em> <code class="sig-name">Anchor</code></dt>
+  <dt id="py:class:importlib.resources.Anchor" data-pagefind-title="importlib.resources.Anchor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Anchor</code></dt>
   <dd><p>Represents an anchor for resources, either a <a class="reference internal" href="types.html#py:class:types.ModuleType"><code class="xref py class docutils literal">module object</code></a> or a module name as a string. Defined as
 <code>Union[str, ModuleType]</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.files"><code class="sig-name">files(anchor: Optional[Anchor] = None)</code></dt>
+  <dt id="py:function:importlib.resources.files" data-pagefind-title="importlib.resources.files" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">files(anchor: Optional[Anchor] = None)</code></dt>
   <dd><p>Returns a <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.Traversable"><code class="xref py class docutils literal">Traversable</code></a> object
 representing the resource container (think directory) and its resources
 (think files). A Traversable may contain other containers (think
@@ -446,7 +448,7 @@ on older Pythons.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.as_file"><code class="sig-name">as_file(traversable)</code></dt>
+  <dt id="py:function:importlib.resources.as_file" data-pagefind-title="importlib.resources.as_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_file(traversable)</code></dt>
   <dd><p>Given a <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.Traversable"><code class="xref py class docutils literal">Traversable</code></a> object representing
 a file or directory, typically from <a class="reference internal" href="importlib.resources.html#py:function:importlib.resources.files"><code class="xref py function docutils literal">importlib.resources.files()</code></a>,
 return a context manager for use in a :keyword:`with` statement.
@@ -496,7 +498,7 @@ For example, to get the text of <code>info/chapter1.txt</code>, use:</p>
 </li>
 </ul>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.open_binary"><code class="sig-name">open_binary(anchor, *path_names)</code></dt>
+  <dt id="py:function:importlib.resources.open_binary" data-pagefind-title="importlib.resources.open_binary" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open_binary(anchor, *path_names)</code></dt>
   <dd><p>Open the named resource for binary reading.</p>
 <p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.</p>
@@ -512,7 +514,7 @@ that is, a binary stream open for reading.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.open_text"><code class="sig-name">open_text(anchor, *path_names, encoding='utf-8', errors='strict')</code></dt>
+  <dt id="py:function:importlib.resources.open_text" data-pagefind-title="importlib.resources.open_text" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open_text(anchor, *path_names, encoding='utf-8', errors='strict')</code></dt>
   <dd><p>Open the named resource for text reading.
 By default, the contents are read as strict UTF-8.</p>
 <p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
@@ -534,7 +536,7 @@ that is, a text stream open for reading.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.read_binary"><code class="sig-name">read_binary(anchor, *path_names)</code></dt>
+  <dt id="py:function:importlib.resources.read_binary" data-pagefind-title="importlib.resources.read_binary" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read_binary(anchor, *path_names)</code></dt>
   <dd><p>Read and return the contents of the named resource as <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
 details on <em>anchor</em> and <em>path_names</em>.</p>
@@ -548,7 +550,7 @@ details on <em>anchor</em> and <em>path_names</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.read_text"><code class="sig-name">read_text(anchor, *path_names, encoding='utf-8', errors='strict')</code></dt>
+  <dt id="py:function:importlib.resources.read_text" data-pagefind-title="importlib.resources.read_text" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read_text(anchor, *path_names, encoding='utf-8', errors='strict')</code></dt>
   <dd><p>Read and return the contents of the named resource as <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.
 By default, the contents are read as strict UTF-8.</p>
 <p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
@@ -568,7 +570,7 @@ This limitation is scheduled to be removed in Python 3.15.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.path"><code class="sig-name">path(anchor, *path_names)</code></dt>
+  <dt id="py:function:importlib.resources.path" data-pagefind-title="importlib.resources.path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">path(anchor, *path_names)</code></dt>
   <dd><p>Provides the path to the <em>resource</em> as an actual file system path.  This
 function returns a context manager for use in a :keyword:`with` statement.
 The context manager provides a <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> object.</p>
@@ -592,7 +594,7 @@ details on <em>anchor</em> and <em>path_names</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.is_resource"><code class="sig-name">is_resource(anchor, *path_names)</code></dt>
+  <dt id="py:function:importlib.resources.is_resource" data-pagefind-title="importlib.resources.is_resource" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_resource(anchor, *path_names)</code></dt>
   <dd><p>Return <code>True</code> if the named resource exists, otherwise <code>False</code>.
 This function does not consider directories to be resources.</p>
 <p>See <a href="importlib.resources.html#importlib-resources-functional">the introduction</a> for
@@ -607,7 +609,7 @@ details on <em>anchor</em> and <em>path_names</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:importlib.resources.contents"><code class="sig-name">contents(anchor, *path_names)</code></dt>
+  <dt id="py:function:importlib.resources.contents" data-pagefind-title="importlib.resources.contents" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">contents(anchor, *path_names)</code></dt>
   <dd><p>Return an iterable over the named items within the package or path.
 The iterable returns names of resources (e.g. files) and non-resources
 (e.g. directories) as <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.

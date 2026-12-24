@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>shelve — Python object persistence — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -365,7 +367,7 @@
       
       <h1 id="shelve-python-object-persistence"><code class="xref py module docutils literal">shelve</code> — Python object persistence</h1>
 <dl class="py module">
-  <dt id="py:module:shelve"><code class="sig-name">shelve</code></dt>
+  <dt id="py:module:shelve" data-pagefind-title="shelve" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shelve</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/shelve.py`</p>
@@ -377,7 +379,7 @@ arbitrary Python objects — anything that the <a class="reference internal" hre
 This includes most class instances, recursive data types, and objects containing
 lots of shared  sub-objects.  The keys are ordinary strings.</p>
 <dl class="py function">
-  <dt id="py:function:shelve.open"><code class="sig-name">open(filename, flag='c', protocol=None, writeback=False)</code></dt>
+  <dt id="py:function:shelve.open" data-pagefind-title="shelve.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(filename, flag='c', protocol=None, writeback=False)</code></dt>
   <dd><p>Open a persistent dictionary.  The filename specified is the base filename for
 the underlying database.  As a side-effect, an extension may be added to the
 filename and more than one file may be created.  By default, the underlying
@@ -429,7 +431,7 @@ can execute arbitrary code.</p>
 transition from dictionary based scripts to those requiring persistent storage.</p>
 <p>Two additional methods are supported:</p>
 <dl class="py method">
-  <dt id="py:method:shelve.Shelf.sync"><code class="sig-name">Shelf.sync()</code></dt>
+  <dt id="py:method:shelve.Shelf.sync" data-pagefind-title="shelve.Shelf.sync" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Shelf.sync()</code></dt>
   <dd><p>Write back all entries in the cache if the shelf was opened with <em>writeback</em>
 set to <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>.  Also empty the cache and synchronize the persistent
 dictionary on disk, if feasible.  This is called automatically when the shelf
@@ -437,7 +439,7 @@ is closed with <a class="reference internal" href="shelve.html#py:method:shelve.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:shelve.Shelf.close"><code class="sig-name">Shelf.close()</code></dt>
+  <dt id="py:method:shelve.Shelf.close" data-pagefind-title="shelve.Shelf.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Shelf.close()</code></dt>
   <dd><p>Synchronize and close the persistent <em>dict</em> object.  Operations on a closed
 shelf will fail with a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 </dd>
@@ -471,7 +473,7 @@ which can cause hard crashes when trying to read from the database.</p>
 </li>
 </ul>
 <dl class="py class">
-  <dt id="py:class:shelve.Shelf"><em class="property">class</em> <code class="sig-name">Shelf(dict, protocol=None, writeback=False, keyencoding='utf-8')</code></dt>
+  <dt id="py:class:shelve.Shelf" data-pagefind-title="shelve.Shelf" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Shelf(dict, protocol=None, writeback=False, keyencoding='utf-8')</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="collections.abc.html#py:class:collections.abc.MutableMapping"><code class="xref py class docutils literal">collections.abc.MutableMapping</code></a> which stores pickled
 values in the <em>dict</em> object.</p>
 <p>By default, pickles created with <a class="reference internal" href="pickle.html#py:data:pickle.DEFAULT_PROTOCOL"><code class="xref py data docutils literal">pickle.DEFAULT_PROTOCOL</code></a> are used
@@ -503,7 +505,7 @@ protocol.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:shelve.BsdDbShelf"><em class="property">class</em> <code class="sig-name">BsdDbShelf(dict, protocol=None, writeback=False, keyencoding='utf-8')</code></dt>
+  <dt id="py:class:shelve.BsdDbShelf" data-pagefind-title="shelve.BsdDbShelf" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BsdDbShelf(dict, protocol=None, writeback=False, keyencoding='utf-8')</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="shelve.html#py:class:shelve.Shelf"><code class="xref py class docutils literal">Shelf</code></a> which exposes <code class="xref py method docutils literal">first()</code>, <code class="xref py method docutils literal">next()</code>,
 <code class="xref py method docutils literal">previous()</code>, <code class="xref py method docutils literal">last()</code> and <code class="xref py method docutils literal">set_location()</code> methods.
 These are available
@@ -516,7 +518,7 @@ interpretation as for the <a class="reference internal" href="shelve.html#py:cla
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:shelve.DbfilenameShelf"><em class="property">class</em> <code class="sig-name">DbfilenameShelf(filename, flag='c', protocol=None, writeback=False)</code></dt>
+  <dt id="py:class:shelve.DbfilenameShelf" data-pagefind-title="shelve.DbfilenameShelf" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DbfilenameShelf(filename, flag='c', protocol=None, writeback=False)</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="shelve.html#py:class:shelve.Shelf"><code class="xref py class docutils literal">Shelf</code></a> which accepts a <em>filename</em> instead of a dict-like
 object.  The underlying file will be opened using <a class="reference internal" href="dbm.html#py:function:dbm.open"><code class="xref py function docutils literal">dbm.open()</code></a>.  By
 default, the file will be created and opened for both read and write.  The

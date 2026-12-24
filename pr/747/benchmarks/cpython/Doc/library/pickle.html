@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>pickle — Python object serialization — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -410,7 +412,7 @@
       
       <h1 id="pickle-python-object-serialization"><code class="xref py module docutils literal">pickle</code> — Python object serialization</h1>
 <dl class="py module">
-  <dt id="py:module:pickle"><code class="sig-name">pickle</code></dt>
+  <dt id="py:module:pickle" data-pagefind-title="pickle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pickle</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -569,7 +571,7 @@ However, if you want more control over serialization and de-serialization,
 you can create a <a class="reference internal" href="pickle.html#py:class:pickle.Pickler"><code class="xref py class docutils literal">Pickler</code></a> or an <a class="reference internal" href="pickle.html#py:class:pickle.Unpickler"><code class="xref py class docutils literal">Unpickler</code></a> object, respectively.</p>
 <p>The <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module provides the following constants:</p>
 <dl class="py data">
-  <dt id="py:data:pickle.HIGHEST_PROTOCOL"><code class="sig-name">HIGHEST_PROTOCOL</code></dt>
+  <dt id="py:data:pickle.HIGHEST_PROTOCOL" data-pagefind-title="pickle.HIGHEST_PROTOCOL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">HIGHEST_PROTOCOL</code></dt>
   <dd><p>An integer, the highest <a href="pickle.html#pickle-protocols">protocol version</a>
 available.  This value can be passed as a <em>protocol</em> value to functions
 <a class="reference internal" href="pickle.html#py:function:pickle.dump"><code class="xref py function docutils literal">dump()</code></a> and <a class="reference internal" href="pickle.html#py:function:pickle.dumps"><code class="xref py function docutils literal">dumps()</code></a> as well as the <a class="reference internal" href="pickle.html#py:class:pickle.Pickler"><code class="xref py class docutils literal">Pickler</code></a>
@@ -577,7 +579,7 @@ constructor.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:pickle.DEFAULT_PROTOCOL"><code class="sig-name">DEFAULT_PROTOCOL</code></dt>
+  <dt id="py:data:pickle.DEFAULT_PROTOCOL" data-pagefind-title="pickle.DEFAULT_PROTOCOL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEFAULT_PROTOCOL</code></dt>
   <dd><p>An integer, the default <a href="pickle.html#pickle-protocols">protocol version</a> used
 for pickling.  May be less than <a class="reference internal" href="pickle.html#py:data:pickle.HIGHEST_PROTOCOL"><code class="xref py data docutils literal">HIGHEST_PROTOCOL</code></a>.  Currently the
 default protocol is 5, introduced in Python 3.8 and incompatible
@@ -601,7 +603,7 @@ from the main pickle stream.</p>
 <p>The <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module provides the following functions to make the pickling
 process more convenient:</p>
 <dl class="py function">
-  <dt id="py:function:pickle.dump"><code class="sig-name">dump(obj, file, protocol=None, *, fix_imports=True, buffer_callback=None)</code></dt>
+  <dt id="py:function:pickle.dump" data-pagefind-title="pickle.dump" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump(obj, file, protocol=None, *, fix_imports=True, buffer_callback=None)</code></dt>
   <dd><p>Write the pickled representation of the object <em>obj</em> to the open
 <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>file</em>.  This is equivalent to
 <code>Pickler(file, protocol).dump(obj)</code>.</p>
@@ -614,7 +616,7 @@ the same meaning as in the <a class="reference internal" href="pickle.html#py:cl
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pickle.dumps"><code class="sig-name">dumps(obj, protocol=None, *, fix_imports=True, buffer_callback=None)</code></dt>
+  <dt id="py:function:pickle.dumps" data-pagefind-title="pickle.dumps" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dumps(obj, protocol=None, *, fix_imports=True, buffer_callback=None)</code></dt>
   <dd><p>Return the pickled representation of the object <em>obj</em> as a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object,
 instead of writing it to a file.</p>
 <p>Arguments <em>protocol</em>, <em>fix_imports</em> and <em>buffer_callback</em> have the same
@@ -626,7 +628,7 @@ meaning as in the <a class="reference internal" href="pickle.html#py:class:pickl
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pickle.load"><code class="sig-name">load(file, *, fix_imports=True, encoding="ASCII", errors="strict", buffers=None)</code></dt>
+  <dt id="py:function:pickle.load" data-pagefind-title="pickle.load" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load(file, *, fix_imports=True, encoding="ASCII", errors="strict", buffers=None)</code></dt>
   <dd><p>Read the pickled representation of an object from the open <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>
 <em>file</em> and return the reconstituted object hierarchy specified therein.
 This is equivalent to <code>Unpickler(file).load()</code>.</p>
@@ -642,7 +644,7 @@ have the same meaning as in the <a class="reference internal" href="pickle.html#
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pickle.loads"><code class="sig-name">loads(data, /, *, fix_imports=True, encoding="ASCII", errors="strict", buffers=None)</code></dt>
+  <dt id="py:function:pickle.loads" data-pagefind-title="pickle.loads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loads(data, /, *, fix_imports=True, encoding="ASCII", errors="strict", buffers=None)</code></dt>
   <dd><p>Return the reconstituted object hierarchy of the pickled representation
 <em>data</em> of an object. <em>data</em> must be a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>.</p>
 <p>The protocol version of the pickle is detected automatically, so no
@@ -658,13 +660,13 @@ have the same meaning as in the <a class="reference internal" href="pickle.html#
 </dl>
 <p>The <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module defines three exceptions:</p>
 <dl class="py exception">
-  <dt id="py:exception:pickle.PickleError"><em class="property">exception</em> <code class="sig-name">PickleError</code></dt>
+  <dt id="py:exception:pickle.PickleError" data-pagefind-title="pickle.PickleError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">PickleError</code></dt>
   <dd><p>Common base class for the other pickling exceptions.  It inherits from
 <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:pickle.PicklingError"><em class="property">exception</em> <code class="sig-name">PicklingError</code></dt>
+  <dt id="py:exception:pickle.PicklingError" data-pagefind-title="pickle.PicklingError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">PicklingError</code></dt>
   <dd><p>Error raised when an unpicklable object is encountered by <a class="reference internal" href="pickle.html#py:class:pickle.Pickler"><code class="xref py class docutils literal">Pickler</code></a>.
 It inherits from <a class="reference internal" href="pickle.html#py:exception:pickle.PickleError"><code class="xref py exception docutils literal">PickleError</code></a>.</p>
 <p>Refer to <a href="pickle.html#pickle-picklable">What can be pickled and unpickled?</a> to learn what kinds of objects can be
@@ -672,7 +674,7 @@ pickled.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:pickle.UnpicklingError"><em class="property">exception</em> <code class="sig-name">UnpicklingError</code></dt>
+  <dt id="py:exception:pickle.UnpicklingError" data-pagefind-title="pickle.UnpicklingError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnpicklingError</code></dt>
   <dd><p>Error raised when there is a problem unpickling an object, such as a data
 corruption or a security violation.  It inherits from <a class="reference internal" href="pickle.html#py:exception:pickle.PickleError"><code class="xref py exception docutils literal">PickleError</code></a>.</p>
 <p>Note that other exceptions may also be raised during unpickling, including
@@ -683,7 +685,7 @@ IndexError.</p>
 <p>The <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module exports three classes, <a class="reference internal" href="pickle.html#py:class:pickle.Pickler"><code class="xref py class docutils literal">Pickler</code></a>,
 <a class="reference internal" href="pickle.html#py:class:pickle.Unpickler"><code class="xref py class docutils literal">Unpickler</code></a> and <a class="reference internal" href="pickle.html#py:class:pickle.PickleBuffer"><code class="xref py class docutils literal">PickleBuffer</code></a>:</p>
 <dl class="py class">
-  <dt id="py:class:pickle.Pickler"><em class="property">class</em> <code class="sig-name">Pickler(file, protocol=None, *, fix_imports=True, buffer_callback=None)</code></dt>
+  <dt id="py:class:pickle.Pickler" data-pagefind-title="pickle.Pickler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Pickler(file, protocol=None, *, fix_imports=True, buffer_callback=None)</code></dt>
   <dd><p>This takes a binary file for writing a pickle data stream.</p>
 <p>The optional <em>protocol</em> argument, an integer, tells the pickler to use
 the given protocol; supported protocols are 0 to <a class="reference internal" href="pickle.html#py:data:pickle.HIGHEST_PROTOCOL"><code class="xref py data docutils literal">HIGHEST_PROTOCOL</code></a>.
@@ -709,13 +711,13 @@ otherwise the buffer is serialized in-band, i.e. inside the pickle stream.</p>
 <p>The <em>buffer_callback</em> argument was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:pickle.Pickler.dump"><code class="sig-name">dump(obj)</code></dt>
+  <dt id="py:method:pickle.Pickler.dump" data-pagefind-title="pickle.Pickler.dump" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump(obj)</code></dt>
   <dd><p>Write the pickled representation of <em>obj</em> to the open file object given in
 the constructor.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pickle.Pickler.persistent_id"><code class="sig-name">persistent_id(obj)</code></dt>
+  <dt id="py:method:pickle.Pickler.persistent_id" data-pagefind-title="pickle.Pickler.persistent_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">persistent_id(obj)</code></dt>
   <dd><p>Do nothing by default.  This exists so a subclass can override it.</p>
 <p>If <a class="reference internal" href="pickle.html#py:method:pickle.Pickler.persistent_id"><code class="xref py method docutils literal">persistent_id()</code></a> returns <code>None</code>, <em>obj</em> is pickled as usual.  Any
 other value causes <a class="reference internal" href="pickle.html#py:class:pickle.Pickler"><code class="xref py class docutils literal">Pickler</code></a> to emit the returned value as a
@@ -731,7 +733,7 @@ of <code class="xref py class docutils literal">Pickler</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pickle.Pickler.dispatch_table"><code class="sig-name">dispatch_table</code></dt>
+  <dt id="py:attribute:pickle.Pickler.dispatch_table" data-pagefind-title="pickle.Pickler.dispatch_table" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dispatch_table</code></dt>
   <dd><p>A pickler object’s dispatch table is a registry of <em>reduction
 functions</em> of the kind which can be declared using
 <a class="reference internal" href="copyreg.html#py:function:copyreg.pickle"><code class="xref py function docutils literal">copyreg.pickle()</code></a>.  It is a mapping whose keys are classes
@@ -754,7 +756,7 @@ default dispatch table for instances of that class.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pickle.Pickler.reducer_override"><code class="sig-name">reducer_override(obj)</code></dt>
+  <dt id="py:method:pickle.Pickler.reducer_override" data-pagefind-title="pickle.Pickler.reducer_override" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reducer_override(obj)</code></dt>
   <dd><p>Special reducer that can be defined in <a class="reference internal" href="pickle.html#py:class:pickle.Pickler"><code class="xref py class docutils literal">Pickler</code></a> subclasses. This
 method has priority over any reducer in the <a class="reference internal" href="pickle.html#py:attribute:pickle.Pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a>.  It
 should conform to the same interface as a <a class="reference internal" href="pickle.html#py:method:object.__reduce__"><code class="xref py method docutils literal">__reduce__()</code></a> method, and
@@ -767,7 +769,7 @@ can optionally return <a class="reference internal" href="constants.html#py:data
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pickle.Pickler.fast"><code class="sig-name">fast</code></dt>
+  <dt id="py:attribute:pickle.Pickler.fast" data-pagefind-title="pickle.Pickler.fast" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fast</code></dt>
   <dd><p>Deprecated. Enable fast mode if set to a true value.  The fast mode
 disables the usage of memo, therefore speeding the pickling process by not
 generating superfluous PUT opcodes.  It should not be used with
@@ -777,7 +779,7 @@ recurse infinitely.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pickle.Pickler.clear_memo"><code class="sig-name">clear_memo()</code></dt>
+  <dt id="py:method:pickle.Pickler.clear_memo" data-pagefind-title="pickle.Pickler.clear_memo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear_memo()</code></dt>
   <dd><p>Clears the pickler’s “memo”.</p>
 <p>The memo is the data structure that remembers which objects the
 pickler has already seen, so that shared or recursive objects
@@ -788,7 +790,7 @@ useful when re-using picklers.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:pickle.Unpickler"><em class="property">class</em> <code class="sig-name">Unpickler(file, *, fix_imports=True, encoding="ASCII", errors="strict", buffers=None)</code></dt>
+  <dt id="py:class:pickle.Unpickler" data-pagefind-title="pickle.Unpickler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Unpickler(file, *, fix_imports=True, encoding="ASCII", errors="strict", buffers=None)</code></dt>
   <dd><p>This takes a binary file for reading a pickle data stream.</p>
 <p>The protocol version of the pickle is detected automatically, so no
 protocol argument is needed.</p>
@@ -821,7 +823,7 @@ given in order to the <em>buffer_callback</em> of a Pickler object.</p>
 <p>The <em>buffers</em> argument was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:pickle.Unpickler.load"><code class="sig-name">load()</code></dt>
+  <dt id="py:method:pickle.Unpickler.load" data-pagefind-title="pickle.Unpickler.load" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load()</code></dt>
   <dd><p>Read the pickled representation of an object from the open file object
 given in the constructor, and return the reconstituted object hierarchy
 specified therein.  Bytes past the pickled representation of the object
@@ -829,7 +831,7 @@ are ignored.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pickle.Unpickler.persistent_load"><code class="sig-name">persistent_load(pid)</code></dt>
+  <dt id="py:method:pickle.Unpickler.persistent_load" data-pagefind-title="pickle.Unpickler.persistent_load" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">persistent_load(pid)</code></dt>
   <dd><p>Raise an <a class="reference internal" href="pickle.html#py:exception:pickle.UnpicklingError"><code class="xref py exception docutils literal">UnpicklingError</code></a> by default.</p>
 <p>If defined, <a class="reference internal" href="pickle.html#py:method:pickle.Unpickler.persistent_load"><code class="xref py method docutils literal">persistent_load()</code></a> should return the object specified by
 the persistent ID <em>pid</em>.  If an invalid persistent ID is encountered, an
@@ -843,7 +845,7 @@ of <code class="xref py class docutils literal">Unpickler</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pickle.Unpickler.find_class"><code class="sig-name">find_class(module, name)</code></dt>
+  <dt id="py:method:pickle.Unpickler.find_class" data-pagefind-title="pickle.Unpickler.find_class" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find_class(module, name)</code></dt>
   <dd><p>Import <em>module</em> if necessary and return the object called <em>name</em> from it,
 where the <em>module</em> and <em>name</em> arguments are <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects.  Note,
 unlike its name suggests, <a class="reference internal" href="pickle.html#py:method:pickle.Unpickler.find_class"><code class="xref py method docutils literal">find_class()</code></a> is also used for finding
@@ -860,7 +862,7 @@ how they can be loaded, potentially reducing security risks. Refer to
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:pickle.PickleBuffer"><em class="property">class</em> <code class="sig-name">PickleBuffer(buffer)</code></dt>
+  <dt id="py:class:pickle.PickleBuffer" data-pagefind-title="pickle.PickleBuffer" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">PickleBuffer(buffer)</code></dt>
   <dd><p>A wrapper for a buffer representing picklable data.  <em>buffer</em> must be a
 <a href="../c-api/buffer.html#bufferobjects">buffer-providing</a> object, such as a
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or a N-dimensional array.</p>
@@ -874,7 +876,7 @@ protocol 5 or higher.  They are eligible for
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:pickle.PickleBuffer.raw"><code class="sig-name">raw()</code></dt>
+  <dt id="py:method:pickle.PickleBuffer.raw" data-pagefind-title="pickle.PickleBuffer.raw" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">raw()</code></dt>
   <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a> of the memory area underlying this buffer.
 The returned object is a one-dimensional, C-contiguous memoryview
 with format <code>B</code> (unsigned bytes).  <a class="reference internal" href="exceptions.html#py:exception:BufferError"><code class="xref py exception docutils literal">BufferError</code></a> is raised if
@@ -882,7 +884,7 @@ the buffer is neither C- nor Fortran-contiguous.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pickle.PickleBuffer.release"><code class="sig-name">release()</code></dt>
+  <dt id="py:method:pickle.PickleBuffer.release" data-pagefind-title="pickle.PickleBuffer.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">release()</code></dt>
   <dd><p>Release the underlying buffer exposed by the PickleBuffer object.</p>
 </dd>
 </dl>
@@ -961,7 +963,7 @@ implementation of this behaviour:</p>
 <p>Classes can alter the default behaviour by providing one or several special
 methods:</p>
 <dl class="py method">
-  <dt id="py:method:object.__getnewargs_ex__"><code class="sig-name">object.__getnewargs_ex__()</code></dt>
+  <dt id="py:method:object.__getnewargs_ex__" data-pagefind-title="object.__getnewargs_ex__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__getnewargs_ex__()</code></dt>
   <dd><p>In protocols 2 and newer, classes that implements the
 <a class="reference internal" href="pickle.html#py:method:object.__getnewargs_ex__"><code class="xref py method docutils literal">__getnewargs_ex__()</code></a> method can dictate the values passed to the
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__()</code></a> method upon unpickling.  The method must return a pair
@@ -979,7 +981,7 @@ compatibility to implement <a class="reference internal" href="pickle.html#py:me
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:object.__getnewargs__"><code class="sig-name">object.__getnewargs__()</code></dt>
+  <dt id="py:method:object.__getnewargs__" data-pagefind-title="object.__getnewargs__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__getnewargs__()</code></dt>
   <dd><p>This method serves a similar purpose as <a class="reference internal" href="pickle.html#py:method:object.__getnewargs_ex__"><code class="xref py method docutils literal">__getnewargs_ex__()</code></a>, but
 supports only positional arguments.  It must return a tuple of arguments
 <code>args</code> which will be passed to the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__new__"><code class="xref py method docutils literal">__new__()</code></a> method upon unpickling.</p>
@@ -993,7 +995,7 @@ defined.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:object.__getstate__"><code class="sig-name">object.__getstate__()</code></dt>
+  <dt id="py:method:object.__getstate__" data-pagefind-title="object.__getstate__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__getstate__()</code></dt>
   <dd><p>Classes can further influence how their instances are pickled by overriding
 the method <a class="reference internal" href="pickle.html#py:method:object.__getstate__"><code class="xref py method docutils literal">__getstate__()</code></a>.  It is called and the returned object
 is pickled as the contents for the instance, instead of a default state.
@@ -1025,7 +1027,7 @@ to slot values described in the previous bullet.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:object.__setstate__"><code class="sig-name">object.__setstate__(state)</code></dt>
+  <dt id="py:method:object.__setstate__" data-pagefind-title="object.__setstate__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__setstate__(state)</code></dt>
   <dd><p>Upon unpickling, if the class defines <a class="reference internal" href="pickle.html#py:method:object.__setstate__"><code class="xref py method docutils literal">__setstate__()</code></a>, it is called with
 the unpickled state.  In that case, there is no requirement for the state
 object to be a dictionary.  Otherwise, the pickled state must be a dictionary
@@ -1061,7 +1063,7 @@ interface (i.e., <a class="reference internal" href="pickle.html#py:method:objec
 using <code class="xref py method docutils literal">__reduce__()</code> is the only option or leads to more efficient pickling
 or both.</p>
 <dl class="py method">
-  <dt id="py:method:object.__reduce__"><code class="sig-name">object.__reduce__()</code></dt>
+  <dt id="py:method:object.__reduce__" data-pagefind-title="object.__reduce__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__reduce__()</code></dt>
   <dd><p>The interface is currently defined as follows.  The <a class="reference internal" href="pickle.html#py:method:object.__reduce__"><code class="xref py method docutils literal">__reduce__()</code></a> method
 takes no argument and shall return either a string or preferably a tuple (the
 returned object is often referred to as the “reduce value”).</p>
@@ -1113,7 +1115,7 @@ priority over <code>obj</code>’s <a class="reference internal" href="pickle.ht
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:object.__reduce_ex__"><code class="sig-name">object.__reduce_ex__(protocol)</code></dt>
+  <dt id="py:method:object.__reduce_ex__" data-pagefind-title="object.__reduce_ex__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">object.__reduce_ex__(protocol)</code></dt>
   <dd><p>Alternatively, a <a class="reference internal" href="pickle.html#py:method:object.__reduce_ex__"><code class="xref py method docutils literal">__reduce_ex__()</code></a> method may be defined.  The only
 difference is this method should take a single integer argument, the protocol
 version.  When defined, pickle will prefer it over the <a class="reference internal" href="pickle.html#py:method:object.__reduce__"><code class="xref py method docutils literal">__reduce__()</code></a>
@@ -1583,7 +1585,7 @@ is a safer option because it does not execute pickle bytecode, see
 </div>
 <p>The following option is accepted:</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:pickle.pickle_file"><code class="sig-name">pickle_file</code></dt>
+  <dt id="std:cmdoption:pickle.pickle_file" data-pagefind-title="pickle.pickle_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pickle_file</code></dt>
   <dd><p>A pickle file to read, or <code>-</code> to indicate reading from standard input.</p>
 </dd>
 </dl>

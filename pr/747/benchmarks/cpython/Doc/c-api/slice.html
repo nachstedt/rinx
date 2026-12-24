@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slice Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -327,19 +329,19 @@
       
       <h1 id="slice-objects">Slice Objects</h1>
 <dl class="c member">
-  <dt id="c:member:PySlice_Type"><code class="sig-name">PyTypeObject PySlice_Type</code></dt>
+  <dt id="c:member:PySlice_Type" data-pagefind-title="PySlice_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PySlice_Type</code></dt>
   <dd><p>The type object for slice objects.  This is the same as <a class="reference internal" href="../library/functions.html#py:class:slice"><code class="xref py class docutils literal">slice</code></a> in the
 Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySlice_Check"><code class="sig-name">int PySlice_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PySlice_Check" data-pagefind-title="PySlice_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySlice_Check(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is a slice object; <em>ob</em> must not be <code>NULL</code>.  This
 function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySlice_New"><code class="sig-name">PyObject* PySlice_New(PyObject *start, PyObject *stop, PyObject *step)</code></dt>
+  <dt id="c:function:PySlice_New" data-pagefind-title="PySlice_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PySlice_New(PyObject *start, PyObject *stop, PyObject *step)</code></dt>
   <dd><p>Return a new slice object with the given values.  The <em>start</em>, <em>stop</em>, and
 <em>step</em> parameters are used as the values of the slice object attributes of
 the same names.  Any of the values may be <code>NULL</code>, in which case the
@@ -349,7 +351,7 @@ the new object could not be allocated.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySlice_GetIndices"><code class="sig-name">int PySlice_GetIndices(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)</code></dt>
+  <dt id="c:function:PySlice_GetIndices" data-pagefind-title="PySlice_GetIndices" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySlice_GetIndices(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)</code></dt>
   <dd><p>Retrieve the start, stop and step indices from the slice object <em>slice</em>,
 assuming a sequence of length <em>length</em>. Treats indices greater than
 <em>length</em> as errors.</p>
@@ -365,7 +367,7 @@ before.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySlice_GetIndicesEx"><code class="sig-name">int PySlice_GetIndicesEx(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step, Py_ssize_t *slicelength)</code></dt>
+  <dt id="c:function:PySlice_GetIndicesEx" data-pagefind-title="PySlice_GetIndicesEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySlice_GetIndicesEx(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step, Py_ssize_t *slicelength)</code></dt>
   <dd><p>Usable replacement for <a class="reference internal" href="slice.html#c:function:PySlice_GetIndices"><code class="xref c function docutils literal">PySlice_GetIndices()</code></a>.  Retrieve the start,
 stop, and step indices from the slice object <em>slice</em> assuming a sequence of
 length <em>length</em>, and store the length of the slice in <em>slicelength</em>.  Out
@@ -410,7 +412,7 @@ between <code>0x03060000</code> and <code>0x03060100</code> (not including)
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySlice_Unpack"><code class="sig-name">int PySlice_Unpack(PyObject *slice, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)</code></dt>
+  <dt id="c:function:PySlice_Unpack" data-pagefind-title="PySlice_Unpack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PySlice_Unpack(PyObject *slice, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)</code></dt>
   <dd><p>Extract the start, stop and step data members from a slice object as
 C integers.  Silently reduce values larger than <code>PY_SSIZE_T_MAX</code> to
 <code>PY_SSIZE_T_MAX</code>, silently boost the start and stop values less than
@@ -423,7 +425,7 @@ values less than <code>-PY_SSIZE_T_MAX</code> to <code>-PY_SSIZE_T_MAX</code>.</
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PySlice_AdjustIndices"><code class="sig-name">Py_ssize_t PySlice_AdjustIndices(Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t step)</code></dt>
+  <dt id="c:function:PySlice_AdjustIndices" data-pagefind-title="PySlice_AdjustIndices" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PySlice_AdjustIndices(Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t step)</code></dt>
   <dd><p>Adjust start/end slice indices assuming a sequence of the specified length.
 Out of bounds indices are clipped in a manner consistent with the handling
 of normal slices.</p>
@@ -436,13 +438,13 @@ code.</p>
 </dl>
 <h2 id="ellipsis-object">Ellipsis Object</h2>
 <dl class="c member">
-  <dt id="c:member:PyEllipsis_Type"><code class="sig-name">PyTypeObject PyEllipsis_Type</code></dt>
+  <dt id="c:member:PyEllipsis_Type" data-pagefind-title="PyEllipsis_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyEllipsis_Type</code></dt>
   <dd><p>The type of Python <a class="reference internal" href="../library/constants.html#py:data:Ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> object.  Same as <a href="#" class="broken-link"><code class="xref py class docutils literal">types.EllipsisType</code></a>
 in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:Py_Ellipsis"><code class="sig-name">PyObject *Py_Ellipsis</code></dt>
+  <dt id="c:member:Py_Ellipsis" data-pagefind-title="Py_Ellipsis" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *Py_Ellipsis</code></dt>
   <dd><p>The Python <code>Ellipsis</code> object.  This object has no methods.  Like
 <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a>, it is an <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a> singleton object.</p>
 <div class="versionchanged">

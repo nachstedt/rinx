@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>base64 — Base16, Base32, Base64, Base85 Data Encodings — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -380,7 +382,7 @@
       
       <h1 id="base64-base16-base32-base64-base85-data-encodings"><code class="xref py module docutils literal">base64</code> — Base16, Base32, Base64, Base85 Data Encodings</h1>
 <dl class="py module">
-  <dt id="py:module:base64"><code class="sig-name">base64</code></dt>
+  <dt id="py:module:base64" data-pagefind-title="base64" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">base64</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/base64.py`</p>
@@ -417,7 +419,7 @@ encoding and decoding functions in this module.  Ascii85/Base85 support added.</
 safely sent by email, used as parts of URLs, or included as part of an HTTP
 POST request.</p>
 <dl class="py function">
-  <dt id="py:function:base64.b64encode"><code class="sig-name">b64encode(s, altchars=None)</code></dt>
+  <dt id="py:function:base64.b64encode" data-pagefind-title="base64.b64encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b64encode(s, altchars=None)</code></dt>
   <dd><p>Encode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>s</em> using Base64 and return the encoded
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <p>Optional <em>altchars</em> must be a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> of length 2 which
@@ -429,7 +431,7 @@ strings.  The default is <code>None</code>, for which the standard Base64 alphab
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b64decode"><code class="sig-name">b64decode(s, altchars=None, validate=False)</code></dt>
+  <dt id="py:function:base64.b64decode" data-pagefind-title="base64.b64decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b64decode(s, altchars=None, validate=False)</code></dt>
   <dd><p>Decode the Base64 encoded <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string
 <em>s</em> and return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <p>Optional <em>altchars</em> must be a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string
@@ -447,19 +449,19 @@ these non-alphabet characters in the input result in a
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.standard_b64encode"><code class="sig-name">standard_b64encode(s)</code></dt>
+  <dt id="py:function:base64.standard_b64encode" data-pagefind-title="base64.standard_b64encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">standard_b64encode(s)</code></dt>
   <dd><p>Encode <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>s</em> using the standard Base64 alphabet
 and return the encoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.standard_b64decode"><code class="sig-name">standard_b64decode(s)</code></dt>
+  <dt id="py:function:base64.standard_b64decode" data-pagefind-title="base64.standard_b64decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">standard_b64decode(s)</code></dt>
   <dd><p>Decode <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string <em>s</em> using the standard
 Base64 alphabet and return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.urlsafe_b64encode"><code class="sig-name">urlsafe_b64encode(s)</code></dt>
+  <dt id="py:function:base64.urlsafe_b64encode" data-pagefind-title="base64.urlsafe_b64encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlsafe_b64encode(s)</code></dt>
   <dd><p>Encode <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>s</em> using the
 URL- and filesystem-safe alphabet, which
 substitutes <code>-</code> instead of <code>+</code> and <code>_</code> instead of <code>/</code> in the
@@ -468,7 +470,7 @@ can still contain <code>=</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.urlsafe_b64decode"><code class="sig-name">urlsafe_b64decode(s)</code></dt>
+  <dt id="py:function:base64.urlsafe_b64decode" data-pagefind-title="base64.urlsafe_b64decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlsafe_b64decode(s)</code></dt>
   <dd><p>Decode <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string <em>s</em>
 using the URL- and filesystem-safe
 alphabet, which substitutes <code>-</code> instead of <code>+</code> and <code>_</code> instead of
@@ -477,13 +479,13 @@ alphabet, which substitutes <code>-</code> instead of <code>+</code> and <code>_
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b32encode"><code class="sig-name">b32encode(s)</code></dt>
+  <dt id="py:function:base64.b32encode" data-pagefind-title="base64.b32encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b32encode(s)</code></dt>
   <dd><p>Encode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>s</em> using Base32 and return the
 encoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b32decode"><code class="sig-name">b32decode(s, casefold=False, map01=None)</code></dt>
+  <dt id="py:function:base64.b32decode" data-pagefind-title="base64.b32decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b32decode(s, casefold=False, map01=None)</code></dt>
   <dd><p>Decode the Base32 encoded <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string <em>s</em> and
 return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <p>Optional <em>casefold</em> is a flag specifying
@@ -501,7 +503,7 @@ input.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b32hexencode"><code class="sig-name">b32hexencode(s)</code></dt>
+  <dt id="py:function:base64.b32hexencode" data-pagefind-title="base64.b32hexencode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b32hexencode(s)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="base64.html#py:function:base64.b32encode"><code class="xref py function docutils literal">b32encode()</code></a> but uses the Extended Hex Alphabet, as defined in
 <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4648.html"><strong>RFC 4648</strong></a>.</p>
 <div class="versionadded">
@@ -510,7 +512,7 @@ input.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b32hexdecode"><code class="sig-name">b32hexdecode(s, casefold=False)</code></dt>
+  <dt id="py:function:base64.b32hexdecode" data-pagefind-title="base64.b32hexdecode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b32hexdecode(s, casefold=False)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="base64.html#py:function:base64.b32decode"><code class="xref py function docutils literal">b32decode()</code></a> but uses the Extended Hex Alphabet, as defined in
 <span class="target" id="index-8"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc4648.html"><strong>RFC 4648</strong></a>.</p>
 <p>This version does not allow the digit 0 (zero) to the letter O (oh) and digit
@@ -523,13 +525,13 @@ interchangeable.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b16encode"><code class="sig-name">b16encode(s)</code></dt>
+  <dt id="py:function:base64.b16encode" data-pagefind-title="base64.b16encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b16encode(s)</code></dt>
   <dd><p>Encode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>s</em> using Base16 and return the
 encoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b16decode"><code class="sig-name">b16decode(s, casefold=False)</code></dt>
+  <dt id="py:function:base64.b16decode" data-pagefind-title="base64.b16decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b16decode(s, casefold=False)</code></dt>
   <dd><p>Decode the Base16 encoded <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string <em>s</em> and
 return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <p>Optional <em>casefold</em> is a flag specifying whether a
@@ -560,7 +562,7 @@ implementation used by the software you intend to work with.</p>
 </ul>
 <p>Refer to the documentation of the individual functions for more information.</p>
 <dl class="py function">
-  <dt id="py:function:base64.a85encode"><code class="sig-name">a85encode(b, *, foldspaces=False, wrapcol=0, pad=False, adobe=False)</code></dt>
+  <dt id="py:function:base64.a85encode" data-pagefind-title="base64.a85encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">a85encode(b, *, foldspaces=False, wrapcol=0, pad=False, adobe=False)</code></dt>
   <dd><p>Encode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>b</em> using Ascii85 and return the
 encoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <p><em>foldspaces</em> is an optional flag that uses the special short sequence ‘y’
@@ -579,7 +581,7 @@ and <code>~&gt;</code>, which is used by the Adobe implementation.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.a85decode"><code class="sig-name">a85decode(b, *, foldspaces=False, adobe=False, ignorechars=b' \t\n\r\v')</code></dt>
+  <dt id="py:function:base64.a85decode" data-pagefind-title="base64.a85decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">a85decode(b, *, foldspaces=False, adobe=False, ignorechars=b' \t\n\r\v')</code></dt>
   <dd><p>Decode the Ascii85 encoded <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string <em>b</em> and
 return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <p><em>foldspaces</em> is a flag that specifies whether the ‘y’ short sequence
@@ -597,7 +599,7 @@ default contains all whitespace characters in ASCII.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b85encode"><code class="sig-name">b85encode(b, pad=False)</code></dt>
+  <dt id="py:function:base64.b85encode" data-pagefind-title="base64.b85encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b85encode(b, pad=False)</code></dt>
   <dd><p>Encode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>b</em> using base85 (as used in e.g.
 git-style binary diffs) and return the encoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <p>If <em>pad</em> is true, the input is padded with <code>b'\0'</code> so its length is a
@@ -608,7 +610,7 @@ multiple of 4 bytes before encoding.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.b85decode"><code class="sig-name">b85decode(b)</code></dt>
+  <dt id="py:function:base64.b85decode" data-pagefind-title="base64.b85decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">b85decode(b)</code></dt>
   <dd><p>Decode the base85-encoded <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string <em>b</em> and
 return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.  Padding is implicitly removed, if
 necessary.</p>
@@ -618,7 +620,7 @@ necessary.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.z85encode"><code class="sig-name">z85encode(s)</code></dt>
+  <dt id="py:function:base64.z85encode" data-pagefind-title="base64.z85encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">z85encode(s)</code></dt>
   <dd><p>Encode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>s</em> using Z85 (as used in ZeroMQ)
 and return the encoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.  See <a href="https://rfc.zeromq.org/spec/32/">Z85  specification</a> for more information.</p>
 <div class="versionadded">
@@ -627,7 +629,7 @@ and return the encoded <a class="reference internal" href="stdtypes.html#py:clas
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.z85decode"><code class="sig-name">z85decode(s)</code></dt>
+  <dt id="py:function:base64.z85decode" data-pagefind-title="base64.z85decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">z85decode(s)</code></dt>
   <dd><p>Decode the Z85-encoded <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or ASCII string <em>s</em> and
 return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.  See <a href="https://rfc.zeromq.org/spec/32/">Z85  specification</a> for more information.</p>
 <div class="versionadded">
@@ -638,14 +640,14 @@ return the decoded <a class="reference internal" href="stdtypes.html#py:class:by
 <a id="base64-legacy"></a>
 <h2 id="legacy-interface">Legacy Interface</h2>
 <dl class="py function">
-  <dt id="py:function:base64.decode"><code class="sig-name">decode(input, output)</code></dt>
+  <dt id="py:function:base64.decode" data-pagefind-title="base64.decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decode(input, output)</code></dt>
   <dd><p>Decode the contents of the binary <em>input</em> file and write the resulting binary
 data to the <em>output</em> file. <em>input</em> and <em>output</em> must be <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file objects</span></a>. <em>input</em> will be read until <code>input.readline()</code> returns an
 empty bytes object.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.decodebytes"><code class="sig-name">decodebytes(s)</code></dt>
+  <dt id="py:function:base64.decodebytes" data-pagefind-title="base64.decodebytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decodebytes(s)</code></dt>
   <dd><p>Decode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>s</em>, which must contain one or more
 lines of base64 encoded data, and return the decoded <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
 <div class="versionadded">
@@ -654,7 +656,7 @@ lines of base64 encoded data, and return the decoded <a class="reference interna
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.encode"><code class="sig-name">encode(input, output)</code></dt>
+  <dt id="py:function:base64.encode" data-pagefind-title="base64.encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode(input, output)</code></dt>
   <dd><p>Encode the contents of the binary <em>input</em> file and write the resulting base64
 encoded data to the <em>output</em> file. <em>input</em> and <em>output</em> must be <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file
 objects</span></a>. <em>input</em> will be read until <code>input.read()</code> returns
@@ -664,7 +666,7 @@ always ends with a newline, as per <span class="target" id="index-9"></span><a c
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:base64.encodebytes"><code class="sig-name">encodebytes(s)</code></dt>
+  <dt id="py:function:base64.encodebytes" data-pagefind-title="base64.encodebytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encodebytes(s)</code></dt>
   <dd><p>Encode the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>s</em>, which can contain arbitrary binary
 data, and return <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> containing the base64-encoded data, with newlines
 (<code>b'\n'</code>) inserted after every 76 bytes of output, and ensuring that

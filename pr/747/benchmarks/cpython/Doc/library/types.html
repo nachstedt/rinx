@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>types — Dynamic type creation and names for built-in types — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -420,7 +422,7 @@
       
       <h1 id="types-dynamic-type-creation-and-names-for-built-in-types"><code class="xref py module docutils literal">types</code> — Dynamic type creation and names for built-in types</h1>
 <dl class="py module">
-  <dt id="py:module:types"><code class="sig-name">types</code></dt>
+  <dt id="py:module:types" data-pagefind-title="types" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">types</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/types.py`</p>
@@ -434,7 +436,7 @@ Python interpreter, but not exposed as builtins like <a class="reference interna
 that are not fundamental enough to be builtins.</p>
 <h2 id="dynamic-type-creation">Dynamic Type Creation</h2>
 <dl class="py function">
-  <dt id="py:function:types.new_class"><code class="sig-name">new_class(name, bases=(), kwds=None, exec_body=None)</code></dt>
+  <dt id="py:function:types.new_class" data-pagefind-title="types.new_class" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">new_class(name, bases=(), kwds=None, exec_body=None)</code></dt>
   <dd><p>Creates a class object dynamically using the appropriate metaclass.</p>
 <p>The first three arguments are the components that make up a class
 definition header: the class name, the base classes (in order), the
@@ -450,7 +452,7 @@ in <code>lambda ns: None</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:types.prepare_class"><code class="sig-name">prepare_class(name, bases=(), kwds=None)</code></dt>
+  <dt id="py:function:types.prepare_class" data-pagefind-title="types.prepare_class" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">prepare_class(name, bases=(), kwds=None)</code></dt>
   <dd><p>Calculates the appropriate metaclass and creates the class namespace.</p>
 <p>The arguments are the components that make up a class definition header:
 the class name, the base classes (in order) and the keyword arguments
@@ -483,7 +485,7 @@ used when the metaclass does not have a <code>__prepare__</code> method.</p>
 </dl>
 </div>
 <dl class="py function">
-  <dt id="py:function:types.resolve_bases"><code class="sig-name">resolve_bases(bases)</code></dt>
+  <dt id="py:function:types.resolve_bases" data-pagefind-title="types.resolve_bases" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">resolve_bases(bases)</code></dt>
   <dd><p>Resolve MRO entries dynamically as specified by <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0560/"><strong>PEP 560</strong></a>.</p>
 <p>This function looks for items in <em>bases</em> that are not instances of
 <a class="reference internal" href="functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a>, and returns a tuple where each such object that has
@@ -497,7 +499,7 @@ the return tuple unchanged.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:types.get_original_bases"><code class="sig-name">get_original_bases(cls, /)</code></dt>
+  <dt id="py:function:types.get_original_bases" data-pagefind-title="types.get_original_bases" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_original_bases(cls, /)</code></dt>
   <dd><p>Return the tuple of objects originally given as the bases of <em>cls</em> before
 the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__mro_entries__"><code class="xref py method docutils literal">__mro_entries__()</code></a> method has been called on any bases
 (following the mechanisms laid out in <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0560/"><strong>PEP 560</strong></a>). This is useful for
@@ -550,7 +552,7 @@ the types that arise only incidentally during processing such as the
 <p>If you instantiate any of these types, note that signatures may vary between Python versions.</p>
 <p>Standard names are defined for the following types:</p>
 <dl class="py data">
-  <dt id="py:data:types.NoneType"><code class="sig-name">NoneType</code></dt>
+  <dt id="py:data:types.NoneType" data-pagefind-title="types.NoneType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NoneType</code></dt>
   <dd><p>The type of <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -558,8 +560,8 @@ the types that arise only incidentally during processing such as the
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.FunctionType"><code class="sig-name">FunctionType</code></dt>
-  <dt id="py:data:types.LambdaType"><code class="sig-name">LambdaType</code></dt>
+  <dt id="py:data:types.FunctionType" data-pagefind-title="types.FunctionType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FunctionType</code></dt>
+  <dt id="py:data:types.LambdaType" data-pagefind-title="types.LambdaType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LambdaType</code></dt>
   <dd><p>The type of user-defined functions and functions created by
 :keyword:`lambda`  expressions.</p>
 <div class="directive-error">
@@ -571,13 +573,13 @@ and is not raised for normal compilation.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.GeneratorType"><code class="sig-name">GeneratorType</code></dt>
+  <dt id="py:data:types.GeneratorType" data-pagefind-title="types.GeneratorType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">GeneratorType</code></dt>
   <dd><p>The type of <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>-iterator objects, created by
 generator functions.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.CoroutineType"><code class="sig-name">CoroutineType</code></dt>
+  <dt id="py:data:types.CoroutineType" data-pagefind-title="types.CoroutineType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CoroutineType</code></dt>
   <dd><p>The type of <a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a> objects, created by
 :keyword:`async def` functions.</p>
 <div class="versionadded">
@@ -586,7 +588,7 @@ generator functions.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.AsyncGeneratorType"><code class="sig-name">AsyncGeneratorType</code></dt>
+  <dt id="py:data:types.AsyncGeneratorType" data-pagefind-title="types.AsyncGeneratorType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AsyncGeneratorType</code></dt>
   <dd><p>The type of <a class="reference internal" href="../glossary.html#term-asynchronous-generator"><span class="xref std std-term">asynchronous generator</span></a>-iterator objects, created by
 asynchronous generator functions.</p>
 <div class="versionadded">
@@ -595,7 +597,7 @@ asynchronous generator functions.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:types.CodeType"><em class="property">class</em> <code class="sig-name">CodeType(**kwargs)</code></dt>
+  <dt id="py:class:types.CodeType" data-pagefind-title="types.CodeType" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CodeType(**kwargs)</code></dt>
   <dd><span id="index-0"></span>
 <p>The type of <a href="../reference/datamodel.html#code-objects">code objects</a> such as returned by <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a>.</p>
 <div class="directive-error">
@@ -608,7 +610,7 @@ instantiation of code objects, and is not raised for normal compilation.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.CellType"><code class="sig-name">CellType</code></dt>
+  <dt id="py:data:types.CellType" data-pagefind-title="types.CellType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CellType</code></dt>
   <dd><p>The type for cell objects: such objects are used as containers for
 a function’s <a class="reference internal" href="../glossary.html#term-closure-variable"><span class="xref std std-term">closure variables</span></a>.</p>
 <div class="versionadded">
@@ -617,20 +619,20 @@ a function’s <a class="reference internal" href="../glossary.html#term-closure
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.MethodType"><code class="sig-name">MethodType</code></dt>
+  <dt id="py:data:types.MethodType" data-pagefind-title="types.MethodType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MethodType</code></dt>
   <dd><p>The type of methods of user-defined class instances.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.BuiltinFunctionType"><code class="sig-name">BuiltinFunctionType</code></dt>
-  <dt id="py:data:types.BuiltinMethodType"><code class="sig-name">BuiltinMethodType</code></dt>
+  <dt id="py:data:types.BuiltinFunctionType" data-pagefind-title="types.BuiltinFunctionType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BuiltinFunctionType</code></dt>
+  <dt id="py:data:types.BuiltinMethodType" data-pagefind-title="types.BuiltinMethodType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BuiltinMethodType</code></dt>
   <dd><p>The type of built-in functions like <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len()</code></a> or <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a>, and
 methods of built-in classes.  (Here, the term “built-in” means “written in
 C”.)</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.WrapperDescriptorType"><code class="sig-name">WrapperDescriptorType</code></dt>
+  <dt id="py:data:types.WrapperDescriptorType" data-pagefind-title="types.WrapperDescriptorType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">WrapperDescriptorType</code></dt>
   <dd><p>The type of methods of some built-in data types and base classes such as
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">object.__init__()</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">object.__lt__()</code></a>.</p>
 <div class="versionadded">
@@ -639,7 +641,7 @@ C”.)</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.MethodWrapperType"><code class="sig-name">MethodWrapperType</code></dt>
+  <dt id="py:data:types.MethodWrapperType" data-pagefind-title="types.MethodWrapperType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MethodWrapperType</code></dt>
   <dd><p>The type of <em>bound</em> methods of some built-in data types and base classes.
 For example it is the type of <code class="code">object().__str__</code>.</p>
 <div class="versionadded">
@@ -648,7 +650,7 @@ For example it is the type of <code class="code">object().__str__</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.NotImplementedType"><code class="sig-name">NotImplementedType</code></dt>
+  <dt id="py:data:types.NotImplementedType" data-pagefind-title="types.NotImplementedType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NotImplementedType</code></dt>
   <dd><p>The type of <a class="reference internal" href="constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -656,7 +658,7 @@ For example it is the type of <code class="code">object().__str__</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.MethodDescriptorType"><code class="sig-name">MethodDescriptorType</code></dt>
+  <dt id="py:data:types.MethodDescriptorType" data-pagefind-title="types.MethodDescriptorType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MethodDescriptorType</code></dt>
   <dd><p>The type of methods of some built-in data types such as <a class="reference internal" href="stdtypes.html#py:method:str.join"><code class="xref py method docutils literal">str.join()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -664,7 +666,7 @@ For example it is the type of <code class="code">object().__str__</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.ClassMethodDescriptorType"><code class="sig-name">ClassMethodDescriptorType</code></dt>
+  <dt id="py:data:types.ClassMethodDescriptorType" data-pagefind-title="types.ClassMethodDescriptorType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ClassMethodDescriptorType</code></dt>
   <dd><p>The type of <em>unbound</em> class methods of some built-in data types such as
 <code>dict.__dict__['fromkeys']</code>.</p>
 <div class="versionadded">
@@ -673,7 +675,7 @@ For example it is the type of <code class="code">object().__str__</code>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:types.ModuleType"><em class="property">class</em> <code class="sig-name">ModuleType(name, doc=None)</code></dt>
+  <dt id="py:class:types.ModuleType" data-pagefind-title="types.ModuleType" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ModuleType(name, doc=None)</code></dt>
   <dd><p>The type of <a class="reference internal" href="../glossary.html#term-module"><span class="xref std std-term">modules</span></a>. The constructor takes the name of the
 module to be created and optionally its <a class="reference internal" href="../glossary.html#term-docstring"><span class="xref std std-term">docstring</span></a>.</p>
 <div class="admonition seealso">
@@ -695,7 +697,7 @@ attributes are set appropriately.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.EllipsisType"><code class="sig-name">EllipsisType</code></dt>
+  <dt id="py:data:types.EllipsisType" data-pagefind-title="types.EllipsisType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EllipsisType</code></dt>
   <dd><p>The type of <a class="reference internal" href="constants.html#py:data:Ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -703,7 +705,7 @@ attributes are set appropriately.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:types.GenericAlias"><em class="property">class</em> <code class="sig-name">GenericAlias(t_origin, t_args)</code></dt>
+  <dt id="py:class:types.GenericAlias" data-pagefind-title="types.GenericAlias" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">GenericAlias(t_origin, t_args)</code></dt>
   <dd><p>The type of <a href="stdtypes.html#types-genericalias">parameterized generics</a> such as
 <code>list[int]</code>.</p>
 <p><code>t_origin</code> should be a non-parameterized generic class, such as <code>list</code>,
@@ -737,7 +739,7 @@ length 1) of types which parameterize <code>t_origin</code>:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:types.UnionType"><em class="property">class</em> <code class="sig-name">UnionType</code></dt>
+  <dt id="py:class:types.UnionType" data-pagefind-title="types.UnionType" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">UnionType</code></dt>
   <dd><p>The type of <a href="stdtypes.html#types-union">union type expressions</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -749,7 +751,7 @@ length 1) of types which parameterize <code>t_origin</code>:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:types.TracebackType"><em class="property">class</em> <code class="sig-name">TracebackType(tb_next, tb_frame, tb_lasti, tb_lineno)</code></dt>
+  <dt id="py:class:types.TracebackType" data-pagefind-title="types.TracebackType" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TracebackType(tb_next, tb_frame, tb_lasti, tb_lineno)</code></dt>
   <dd><p>The type of traceback objects such as found in <code>sys.exception().__traceback__</code>.</p>
 <p>See <a href="../reference/datamodel.html#traceback-objects">the language reference</a> for details of the
 available attributes and operations, and guidance on creating tracebacks
@@ -757,13 +759,13 @@ dynamically.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.FrameType"><code class="sig-name">FrameType</code></dt>
+  <dt id="py:data:types.FrameType" data-pagefind-title="types.FrameType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FrameType</code></dt>
   <dd><p>The type of <a href="../reference/datamodel.html#frame-objects">frame objects</a> such as found in
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:traceback.tb_frame"><code class="xref py attribute docutils literal">tb.tb_frame</code></a> if <code>tb</code> is a traceback object.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.GetSetDescriptorType"><code class="sig-name">GetSetDescriptorType</code></dt>
+  <dt id="py:data:types.GetSetDescriptorType" data-pagefind-title="types.GetSetDescriptorType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">GetSetDescriptorType</code></dt>
   <dd><p>The type of objects defined in extension modules with <code>PyGetSetDef</code>, such
 as <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_locals"><code class="xref py attribute docutils literal">FrameType.f_locals</code></a> or <code>array.array.typecode</code>.
 This type is used as
@@ -772,7 +774,7 @@ descriptor for object attributes; it has the same purpose as the
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:types.MemberDescriptorType"><code class="sig-name">MemberDescriptorType</code></dt>
+  <dt id="py:data:types.MemberDescriptorType" data-pagefind-title="types.MemberDescriptorType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MemberDescriptorType</code></dt>
   <dd><p>The type of objects defined in extension modules with <code>PyMemberDef</code>, such
 as <code>datetime.timedelta.days</code>.  This type is used as descriptor for simple C
 data members which use standard conversion functions; it has the same purpose
@@ -790,7 +792,7 @@ on the class. This allows the slot to appear in the class’s <a class="referenc
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:types.MappingProxyType"><em class="property">class</em> <code class="sig-name">MappingProxyType(mapping)</code></dt>
+  <dt id="py:class:types.MappingProxyType" data-pagefind-title="types.MappingProxyType" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MappingProxyType(mapping)</code></dt>
   <dd><p>Read-only proxy of a mapping. It provides a dynamic view on the mapping’s
 entries, which means that when the mapping changes, the view reflects these
 changes.</p>
@@ -830,30 +832,30 @@ simply delegates to the underlying mapping.</p>
    Return the number of items in the underlying mapping.</pre>
 </div>
 <dl class="py method">
-  <dt id="py:method:types.MappingProxyType.copy"><code class="sig-name">copy()</code></dt>
+  <dt id="py:method:types.MappingProxyType.copy" data-pagefind-title="types.MappingProxyType.copy" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">copy()</code></dt>
   <dd><p>Return a shallow copy of the underlying mapping.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:types.MappingProxyType.get"><code class="sig-name">get(key[, default])</code></dt>
+  <dt id="py:method:types.MappingProxyType.get" data-pagefind-title="types.MappingProxyType.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get(key[, default])</code></dt>
   <dd><p>Return the value for <em>key</em> if <em>key</em> is in the underlying mapping, else
 <em>default</em>.  If <em>default</em> is not given, it defaults to <code>None</code>, so that
 this method never raises a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:types.MappingProxyType.items"><code class="sig-name">items()</code></dt>
+  <dt id="py:method:types.MappingProxyType.items" data-pagefind-title="types.MappingProxyType.items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">items()</code></dt>
   <dd><p>Return a new view of the underlying mapping’s items (<code>(key, value)</code>
 pairs).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:types.MappingProxyType.keys"><code class="sig-name">keys()</code></dt>
+  <dt id="py:method:types.MappingProxyType.keys" data-pagefind-title="types.MappingProxyType.keys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">keys()</code></dt>
   <dd><p>Return a new view of the underlying mapping’s keys.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:types.MappingProxyType.values"><code class="sig-name">values()</code></dt>
+  <dt id="py:method:types.MappingProxyType.values" data-pagefind-title="types.MappingProxyType.values" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">values()</code></dt>
   <dd><p>Return a new view of the underlying mapping’s values.</p>
 </dd>
 </dl>
@@ -876,7 +878,7 @@ pairs).</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:types.CapsuleType"><em class="property">class</em> <code class="sig-name">CapsuleType</code></dt>
+  <dt id="py:class:types.CapsuleType" data-pagefind-title="types.CapsuleType" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">CapsuleType</code></dt>
   <dd><p>The type of <a href="../c-api/capsule.html#capsules">capsule objects</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -885,7 +887,7 @@ pairs).</p>
 </dl>
 <h2 id="additional-utility-classes-and-functions">Additional Utility Classes and Functions</h2>
 <dl class="py class">
-  <dt id="py:class:types.SimpleNamespace"><em class="property">class</em> <code class="sig-name">SimpleNamespace</code></dt>
+  <dt id="py:class:types.SimpleNamespace" data-pagefind-title="types.SimpleNamespace" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SimpleNamespace</code></dt>
   <dd><p>A simple <a class="reference internal" href="functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a> subclass that provides attribute access to its
 namespace, as well as a meaningful repr.</p>
 <p>Unlike <a class="reference internal" href="functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a>, with <code class="xref py class docutils literal">SimpleNamespace</code> you can add and remove
@@ -934,7 +936,7 @@ instead.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:types.DynamicClassAttribute"><code class="sig-name">DynamicClassAttribute(fget=None, fset=None, fdel=None, doc=None)</code></dt>
+  <dt id="py:function:types.DynamicClassAttribute" data-pagefind-title="types.DynamicClassAttribute" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DynamicClassAttribute(fget=None, fset=None, fdel=None, doc=None)</code></dt>
   <dd><p>Route attribute access on a class to __getattr__.</p>
 <p>This is a descriptor, used to define attributes that act differently when
 accessed through an instance and through a class.  Instance access remains
@@ -949,7 +951,7 @@ attributes on the class with the same name (see <a class="reference internal" hr
 </dl>
 <h2 id="coroutine-utility-functions">Coroutine Utility Functions</h2>
 <dl class="py function">
-  <dt id="py:function:types.coroutine"><code class="sig-name">coroutine(gen_func)</code></dt>
+  <dt id="py:function:types.coroutine" data-pagefind-title="types.coroutine" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">coroutine(gen_func)</code></dt>
   <dd><p>This function transforms a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a> function into a
 <a class="reference internal" href="../glossary.html#term-coroutine-function"><span class="xref std std-term">coroutine function</span></a> which returns a generator-based coroutine.
 The generator-based coroutine is still a <a class="reference internal" href="../glossary.html#term-generator-iterator"><span class="xref std std-term">generator iterator</span></a>,

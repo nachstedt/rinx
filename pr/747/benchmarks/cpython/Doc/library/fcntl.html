@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>fcntl — The fcntl and ioctl system calls — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -368,7 +370,7 @@
       
       <h1 id="fcntl-the-fcntl-and-ioctl-system-calls"><code class="xref py module docutils literal">fcntl</code> — The <code>fcntl</code> and <code>ioctl</code> system calls</h1>
 <dl class="py module">
-  <dt id="py:module:fcntl"><code class="sig-name">fcntl</code></dt>
+  <dt id="py:module:fcntl" data-pagefind-title="fcntl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fcntl</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -457,7 +459,7 @@ to query a file descriptor pointing to the same file.</p>
 </div>
 <p>The module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:fcntl.fcntl"><code class="sig-name">fcntl(fd, cmd, arg=0, /)</code></dt>
+  <dt id="py:function:fcntl.fcntl" data-pagefind-title="fcntl.fcntl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fcntl(fd, cmd, arg=0, /)</code></dt>
   <dd><p>Perform the operation <em>cmd</em> on file descriptor <em>fd</em> (file objects providing
 a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno()</code></a> method are accepted as well).  The values used
 for <em>cmd</em> are operating system dependent, and are available as constants
@@ -498,7 +500,7 @@ not only <a class="reference internal" href="stdtypes.html#py:class:bytes"><code
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fcntl.ioctl"><code class="sig-name">ioctl(fd, request, arg=0, mutate_flag=True, /)</code></dt>
+  <dt id="py:function:fcntl.ioctl" data-pagefind-title="fcntl.ioctl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ioctl(fd, request, arg=0, mutate_flag=True, /)</code></dt>
   <dd><p>This function is identical to the <a class="reference internal" href="fcntl.html#py:function:fcntl.fcntl"><code class="xref py function docutils literal">fcntl()</code></a> function, except
 that the argument handling is even more complicated.</p>
 <p>The <em>request</em> parameter is limited to values that can fit in 32-bits
@@ -556,7 +558,7 @@ System calls failing with EINTR are automatically retried.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fcntl.flock"><code class="sig-name">flock(fd, operation, /)</code></dt>
+  <dt id="py:function:fcntl.flock" data-pagefind-title="fcntl.flock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flock(fd, operation, /)</code></dt>
   <dd><p>Perform the lock operation <em>operation</em> on file descriptor <em>fd</em> (file objects providing
 a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno()</code></a> method are accepted as well). See the Unix manual
 :manpage:`flock(2)` for details.  (On some systems, this function is emulated
@@ -569,28 +571,28 @@ using <a href="#" class="broken-link"><code class="xref c function docutils lite
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fcntl.lockf"><code class="sig-name">lockf(fd, cmd, len=0, start=0, whence=0, /)</code></dt>
+  <dt id="py:function:fcntl.lockf" data-pagefind-title="fcntl.lockf" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lockf(fd, cmd, len=0, start=0, whence=0, /)</code></dt>
   <dd><p>This is essentially a wrapper around the <a class="reference internal" href="fcntl.html#py:function:fcntl.fcntl"><code class="xref py function docutils literal">fcntl()</code></a> locking calls.
 <em>fd</em> is the file descriptor (file objects providing a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno()</code></a>
 method are accepted as well) of the file to lock or unlock, and <em>cmd</em>
 is one of the following values:</p>
 <dl class="py data">
-  <dt id="py:data:fcntl.LOCK_UN"><code class="sig-name">LOCK_UN</code></dt>
+  <dt id="py:data:fcntl.LOCK_UN" data-pagefind-title="fcntl.LOCK_UN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LOCK_UN</code></dt>
   <dd><p>Release an existing lock.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:fcntl.LOCK_SH"><code class="sig-name">LOCK_SH</code></dt>
+  <dt id="py:data:fcntl.LOCK_SH" data-pagefind-title="fcntl.LOCK_SH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LOCK_SH</code></dt>
   <dd><p>Acquire a shared lock.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:fcntl.LOCK_EX"><code class="sig-name">LOCK_EX</code></dt>
+  <dt id="py:data:fcntl.LOCK_EX" data-pagefind-title="fcntl.LOCK_EX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LOCK_EX</code></dt>
   <dd><p>Acquire an exclusive lock.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:fcntl.LOCK_NB"><code class="sig-name">LOCK_NB</code></dt>
+  <dt id="py:data:fcntl.LOCK_NB" data-pagefind-title="fcntl.LOCK_NB" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LOCK_NB</code></dt>
   <dd><p>Bitwise OR with any of the other three <code>LOCK_*</code> constants to make
 the request non-blocking.</p>
 </dd>

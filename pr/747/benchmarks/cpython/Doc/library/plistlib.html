@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>plistlib — Generate and parse Apple .plist files — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -355,7 +357,7 @@
       
       <h1 id="plistlib-generate-and-parse-apple-plist-files"><code class="xref py module docutils literal">plistlib</code> — Generate and parse Apple <code>.plist</code> files</h1>
 <dl class="py module">
-  <dt id="py:module:plistlib"><code class="sig-name">plistlib</code></dt>
+  <dt id="py:module:plistlib" data-pagefind-title="plistlib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">plistlib</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -405,7 +407,7 @@ by NSKeyedArchiver and NSKeyedUnarchiver.</p>
 </div>
 <p>This module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:plistlib.load"><code class="sig-name">load(fp, *, fmt=None, dict_type=dict, aware_datetime=False)</code></dt>
+  <dt id="py:function:plistlib.load" data-pagefind-title="plistlib.load" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load(fp, *, fmt=None, dict_type=dict, aware_datetime=False)</code></dt>
   <dd><p>Read a plist file. <em>fp</em> should be a readable and binary file object.
 Return the unpacked root object (which usually is a
 dictionary).</p>
@@ -438,7 +440,7 @@ by the plist parser.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:plistlib.loads"><code class="sig-name">loads(data, *, fmt=None, dict_type=dict, aware_datetime=False)</code></dt>
+  <dt id="py:function:plistlib.loads" data-pagefind-title="plistlib.loads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loads(data, *, fmt=None, dict_type=dict, aware_datetime=False)</code></dt>
   <dd><p>Load a plist from a bytes or string object. See <a class="reference internal" href="plistlib.html#py:function:plistlib.load"><code class="xref py function docutils literal">load()</code></a> for an
 explanation of the keyword arguments.</p>
 <div class="versionadded">
@@ -451,7 +453,7 @@ explanation of the keyword arguments.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:plistlib.dump"><code class="sig-name">dump(value, fp, *, fmt=FMT_XML, sort_keys=True, skipkeys=False, aware_datetime=False)</code></dt>
+  <dt id="py:function:plistlib.dump" data-pagefind-title="plistlib.dump" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump(value, fp, *, fmt=FMT_XML, sort_keys=True, skipkeys=False, aware_datetime=False)</code></dt>
   <dd><p>Write <em>value</em> to a plist file. <em>fp</em> should be a writable, binary
 file object.</p>
 <p>The <em>fmt</em> argument specifies the format of the plist file and can be
@@ -484,7 +486,7 @@ be represented in (binary) plist files.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:plistlib.dumps"><code class="sig-name">dumps(value, *, fmt=FMT_XML, sort_keys=True, skipkeys=False, aware_datetime=False)</code></dt>
+  <dt id="py:function:plistlib.dumps" data-pagefind-title="plistlib.dumps" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dumps(value, *, fmt=FMT_XML, sort_keys=True, skipkeys=False, aware_datetime=False)</code></dt>
   <dd><p>Return <em>value</em> as a plist-formatted bytes object. See
 the documentation for <a class="reference internal" href="plistlib.html#py:function:plistlib.dump"><code class="xref py function docutils literal">dump()</code></a> for an explanation of the keyword
 arguments of this function.</p>
@@ -495,11 +497,11 @@ arguments of this function.</p>
 </dl>
 <p>The following classes are available:</p>
 <dl class="py class">
-  <dt id="py:class:plistlib.UID"><em class="property">class</em> <code class="sig-name">UID(data)</code></dt>
+  <dt id="py:class:plistlib.UID" data-pagefind-title="plistlib.UID" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">UID(data)</code></dt>
   <dd><p>Wraps an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.  This is used when reading or writing NSKeyedArchiver
 encoded data, which contains UID (see PList manual).</p>
 <dl class="py attribute">
-  <dt id="py:attribute:plistlib.UID.data"><code class="sig-name">data</code></dt>
+  <dt id="py:attribute:plistlib.UID.data" data-pagefind-title="plistlib.UID.data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">data</code></dt>
   <dd><p>Int value of the UID.  It must be in the range <code>0 &lt;= data &lt; 2**64</code>.</p>
 </dd>
 </dl>
@@ -510,7 +512,7 @@ encoded data, which contains UID (see PList manual).</p>
 </dl>
 <p>The following constants are available:</p>
 <dl class="py data">
-  <dt id="py:data:plistlib.FMT_XML"><code class="sig-name">FMT_XML</code></dt>
+  <dt id="py:data:plistlib.FMT_XML" data-pagefind-title="plistlib.FMT_XML" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FMT_XML</code></dt>
   <dd><p>The XML format for plist files.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -518,7 +520,7 @@ encoded data, which contains UID (see PList manual).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:plistlib.FMT_BINARY"><code class="sig-name">FMT_BINARY</code></dt>
+  <dt id="py:data:plistlib.FMT_BINARY" data-pagefind-title="plistlib.FMT_BINARY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FMT_BINARY</code></dt>
   <dd><p>The binary format for plist files</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -527,7 +529,7 @@ encoded data, which contains UID (see PList manual).</p>
 </dl>
 <p>The module defines the following exceptions:</p>
 <dl class="py exception">
-  <dt id="py:exception:plistlib.InvalidFileException"><em class="property">exception</em> <code class="sig-name">InvalidFileException</code></dt>
+  <dt id="py:exception:plistlib.InvalidFileException" data-pagefind-title="plistlib.InvalidFileException" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidFileException</code></dt>
   <dd><p>Raised when a file cannot be parsed.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>

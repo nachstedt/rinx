@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>modulefinder — Find modules used by a script — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="modulefinder-find-modules-used-by-a-script"><code class="xref py module docutils literal">modulefinder</code> — Find modules used by a script</h1>
 <dl class="py module">
-  <dt id="py:module:modulefinder"><code class="sig-name">modulefinder</code></dt>
+  <dt id="py:module:modulefinder" data-pagefind-title="modulefinder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">modulefinder</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -389,18 +391,18 @@ the set of modules imported by a script. <code>modulefinder.py</code> can also b
 a script, giving the filename of a Python script as its argument, after which a
 report of the imported modules will be printed.</p>
 <dl class="py function">
-  <dt id="py:function:modulefinder.AddPackagePath"><code class="sig-name">AddPackagePath(pkg_name, path)</code></dt>
+  <dt id="py:function:modulefinder.AddPackagePath" data-pagefind-title="modulefinder.AddPackagePath" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">AddPackagePath(pkg_name, path)</code></dt>
   <dd><p>Record that the package named <em>pkg_name</em> can be found in the specified <em>path</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:modulefinder.ReplacePackage"><code class="sig-name">ReplacePackage(oldname, newname)</code></dt>
+  <dt id="py:function:modulefinder.ReplacePackage" data-pagefind-title="modulefinder.ReplacePackage" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ReplacePackage(oldname, newname)</code></dt>
   <dd><p>Allows specifying that the module named <em>oldname</em> is in fact the package named
 <em>newname</em>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:modulefinder.ModuleFinder"><em class="property">class</em> <code class="sig-name">ModuleFinder(path=None, debug=0, excludes=[], replace_paths=[])</code></dt>
+  <dt id="py:class:modulefinder.ModuleFinder" data-pagefind-title="modulefinder.ModuleFinder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ModuleFinder(path=None, debug=0, excludes=[], replace_paths=[])</code></dt>
   <dd><p>This class provides <a class="reference internal" href="modulefinder.html#py:method:modulefinder.ModuleFinder.run_script"><code class="xref py method docutils literal">run_script()</code></a> and <a class="reference internal" href="modulefinder.html#py:method:modulefinder.ModuleFinder.report"><code class="xref py method docutils literal">report()</code></a> methods to determine
 the set of modules imported by a script. <em>path</em> can be a list of directories to
 search for modules; if not specified, <code>sys.path</code> is used.  <em>debug</em> sets the
@@ -409,20 +411,20 @@ what it’s doing. <em>excludes</em> is a list of module names to exclude from t
 analysis. <em>replace_paths</em> is a list of <code>(oldpath, newpath)</code> tuples that will
 be replaced in module paths.</p>
 <dl class="py method">
-  <dt id="py:method:modulefinder.ModuleFinder.report"><code class="sig-name">report()</code></dt>
+  <dt id="py:method:modulefinder.ModuleFinder.report" data-pagefind-title="modulefinder.ModuleFinder.report" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">report()</code></dt>
   <dd><p>Print a report to standard output that lists the modules imported by the
 script and their paths, as well as modules that are missing or seem to be
 missing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:modulefinder.ModuleFinder.run_script"><code class="sig-name">run_script(pathname)</code></dt>
+  <dt id="py:method:modulefinder.ModuleFinder.run_script" data-pagefind-title="modulefinder.ModuleFinder.run_script" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run_script(pathname)</code></dt>
   <dd><p>Analyze the contents of the <em>pathname</em> file, which must contain Python
 code.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:modulefinder.ModuleFinder.modules"><code class="sig-name">modules</code></dt>
+  <dt id="py:attribute:modulefinder.ModuleFinder.modules" data-pagefind-title="modulefinder.ModuleFinder.modules" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">modules</code></dt>
   <dd><p>A dictionary mapping module names to modules. See
 <a href="modulefinder.html#modulefinder-example">Example usage of ModuleFinder</a>.</p>
 </dd>
