@@ -24,7 +24,10 @@ def _pagefind_tool_impl(ctx):
         ctx.actions.expand_template(
             template = ctx.file._launcher,
             output = executable,
-            substitutions = {"{pagefind}": runfiles_path(ctx.workspace_name, ctx.file.binary.short_path)},
+            substitutions = {
+                "{answer_timeout}": str(ctx.attr.answer_timeout),
+                "{pagefind}": runfiles_path(ctx.workspace_name, ctx.file.binary.short_path),
+            },
             is_executable = True,
         )
     else:
@@ -39,6 +42,10 @@ pagefind_tool = rule(
     doc = "Indexes rendered pages with a Pagefind binary; `run_pagefind` calls it.",
     executable = True,
     attrs = {
+        "answer_timeout": attr.int(
+            default = 600,
+            doc = "Seconds to wait for each of Pagefind's answers. Only a test needs another value.",
+        ),
         "binary": attr.label(
             allow_single_file = True,
             doc = "The Pagefind binary. Without one, the tool only reports that the platform is not supported.",

@@ -313,8 +313,9 @@ without a language makes `pagefind.js` throw. The build then indexes a page
 whose only word is a letter of Linear A, so the bundle works and finds nothing.
 
 For CPython the bundle is 8.5 MB, and a search takes 50 ms (median) on a local
-server. A search loads only the parts it needs. Indexing takes 8 s, against 3 s
-from the command line, which parses pages in parallel: the price of the order.
+server. A search loads only the parts it needs. Indexing takes 6 s and
+about 550 MB of memory at its peak. The command line takes 3 s, as it parses
+pages in parallel: that is the price of the order.
 
 ## Alternatives considered
 

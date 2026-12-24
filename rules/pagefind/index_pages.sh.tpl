@@ -17,6 +17,12 @@
 # Python packages use, takes one page after the other instead: here each page
 # has a directory of its own, added in the order of the site paths.
 #
+# Two pages with one address and the same text would make Pagefind allocate
+# memory without end: it looks for a free name for the second (`build_indexes`
+# in its src/index/mod.rs), and equal pages have equal names however long. Each
+# address is therefore given once, and only in its plain spelling, as
+# `./a.html` and `a.html` are one to Pagefind.
+#
 # Runs on macOS's bash 3.2 and BSD tools too.
 set -euo pipefail
 
@@ -49,6 +55,10 @@ request() {
   printf '%-150s' "{\"message_id\":0,\"payload\":{$1}}"
 }
 
+# Seconds to wait for each of Pagefind's answers. It retries for ever, without a
+# word, when it cannot create a file, as on a full file system.
+answer_timeout={answer_timeout}
+
 # What Pagefind answers, encoded, when it indexed the one page of a directory.
 one_page_indexed="$(printf '%s' \
   '{"message_id":0,"payload":{"type":"IndexedDir","page_count":1}}' | base64 | tr -d '\n')"
@@ -58,10 +68,12 @@ one_page_indexed="$(printf '%s' \
 # Pagefind runs in `$1`, where no configuration file can be, and without the
 # environment, since it reads `PAGEFIND_*`.
 index_pages() {
-  local work="$1" count="$2" number response answered=0
+  local work="$1" count="$2" number response pid asked answered=0
+  local problem="Pagefind failed to build the search index"
   mkfifo "$work/requests" "$work/responses"
   (cd "$work" && exec env -i "$pagefind" --service) \
     < "$work/requests" > "$work/responses" 2> "$work/stderr" &
+  pid=$!
   exec 3> "$work/requests" 4< "$work/responses"
 
   # The input must stay open until the last answer: Pagefind exits at its end.
@@ -75,7 +87,16 @@ index_pages() {
   printf ',' >&3 || true
 
   # One answer per request, in the same order.
-  while ((answered < count + 2)) && IFS= read -r -d , response <&4; do
+  while ((answered < count + 2)); do
+    asked=$SECONDS
+    if ! IFS= read -t "$answer_timeout" -r -d , response <&4; then
+      # Bash 3.2 does not tell a timeout from the end of the answers.
+      if ((SECONDS - asked >= answer_timeout)); then
+        problem="Pagefind stopped answering: nothing for $answer_timeout s"
+        kill -KILL "$pid" 2> /dev/null || true
+      fi
+      break
+    fi
     if ((answered > 0 && answered <= count)) && [[ "$response" != "$one_page_indexed" ]]; then
       echo "error: Pagefind could not index $(sed -n "${answered}p" "$work/names")" >&2
       break
@@ -83,10 +104,10 @@ index_pages() {
     answered=$((answered + 1))
   done
   exec 3>&- 4<&-
-  wait $! || true
+  wait "$pid" 2> /dev/null || true
 
   if ((answered < count + 2)) || [[ ! -f "$work/bundle/pagefind-entry.json" ]]; then
-    echo "error: Pagefind failed to build the search index" >&2
+    echo "error: $problem" >&2
     printf '%s' "${response:-}" | base64 --decode >&2 || true
     echo >&2
     cat "$work/stderr" >&2
@@ -101,8 +122,8 @@ count=0
 previous=""
 while IFS=$'\t' read -r search_file site_path; do
   case "/$site_path/" in
-    // | //* | */../*)
-      echo "error: '$site_path' is not a path below the site root" >&2
+    *//* | */./* | */../*)
+      echo "error: '$site_path' is not a plain path below the site root" >&2
       exit 1
       ;;
   esac
@@ -113,10 +134,17 @@ while IFS=$'\t' read -r search_file site_path; do
   previous="$site_path"
   count=$((count + 1))
   copy="$tmp/site/pages/$count/$site_path"
-  mkdir -p "${copy%/*}"
-  cp "$search_file" "$copy"
+  printf '%s\0' "${copy%/*}" >&5
+  printf '%s\0' "$search_file" "$copy" >&6
   printf '%s\n' "$site_path" >> "$tmp/site/names"
-done < "$tmp/pages"
+done < "$tmp/pages" 5> "$tmp/directories" 6> "$tmp/copies"
+
+# One process for each page would take longer than the indexing. GNU's xargs
+# runs its command even without arguments.
+if ((count > 0)); then
+  xargs -0 mkdir -p < "$tmp/directories"
+  xargs -0 -n 2 -P 4 cp < "$tmp/copies"
+fi
 
 index_pages "$tmp/site" "$count"
 bundle="$tmp/site/bundle"

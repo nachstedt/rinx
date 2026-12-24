@@ -6,8 +6,9 @@ root="$PWD"
 export RUNFILES_DIR="$TEST_SRCDIR"
 tool="$root/$1"
 unsupported="$root/$2"
-action_bundle="$root/$3"
-action_empty_bundle="$root/$4"
+stuck_tool="$root/$3"
+action_bundle="$root/$4"
+action_empty_bundle="$root/$5"
 cd "$TEST_TMPDIR"
 
 fail() {
@@ -114,17 +115,49 @@ printf 'in put/3.html\tc.html\nempty.html\ta.html\n' > some_empty
 # Then only the other one is found
 assert_urls out_some_empty /c.html
 
-# Given a page Pagefind does not index, a path leading out of the site, and
-# two files for one page
-printf 'empty.html\ta.txt\n' > no_html
-printf 'empty.html\t../a.html\n' > outside
-printf 'empty.html\ta.html\nblank.html\ta.html\n' > twice
-for list in no_html outside twice; do
-  # When they are indexed, then the run fails and says why
-  if "$tool" "out_$list" "$list" > log 2>&1; then fail "indexing $list succeeded"; fi
-  grep -q '^error: ' log || fail "$list: no error message: $(cat log)"
+# Given a site path that is not in its one plain spelling
+for site_path in "" /a.html //a.html . ./a.html a/./b.html a/. .. ../a.html \
+  a/../b.html a/.. a//b.html a.html/ a/; do
+  printf 'empty.html\t%s\n' "$site_path" > refused
+  # When it is indexed, then the run fails and names it, without Pagefind
+  if "$stuck_tool" out_refused refused > log 2>&1; then fail "'$site_path' was accepted"; fi
+  grep -qF "error: '$site_path' is not a plain path below the site root" log ||
+    fail "'$site_path': $(cat log)"
+  ! grep -q 'stand-in started' log || fail "'$site_path' reached Pagefind"
 done
-"$tool" out_no_html no_html > log 2>&1 || true
+
+# Given two files for one page, when they are indexed, then the run fails and
+# names the page, without Pagefind, which would never stop allocating memory
+printf 'empty.html\ta.html\nblank.html\ta.html\n' > twice
+if "$stuck_tool" out_twice twice > log 2>&1; then fail "two files for one page were accepted"; fi
+grep -q '^error: two search files are given for a.html$' log || fail "twice: $(cat log)"
+! grep -q 'stand-in started' log || fail "two files for one page reached Pagefind"
+
+# Given names with dots that are plain all the same
+printf 'in put/2.html\t.a/..b/c..html\n' > dots
+# When they are indexed, then they are accepted
+"$tool" out_dots dots
+assert_urls out_dots /.a/..b/c..html
+
+# Given a Pagefind that never answers
+printf 'empty.html\ta.html\n' > one_page
+# When a page is indexed, then the run fails soon and says so
+SECONDS=0
+if "$stuck_tool" out_stuck one_page > log 2>&1; then fail "a stuck Pagefind succeeded"; fi
+((SECONDS < 10)) || fail "a stuck Pagefind was waited for: $SECONDS s"
+grep -q '^error: Pagefind stopped answering: nothing for 1 s$' log || fail "stuck: $(cat log)"
+grep -q 'stand-in started' log || fail "Pagefind's own output is not shown: $(cat log)"
+
+# Given a search file that does not exist, when it is indexed, then the run
+# fails and names it
+printf 'missing.html\ta.html\n' > missing
+if "$tool" out_missing missing > log 2>&1; then fail "a missing search file was accepted"; fi
+grep -q 'missing.html' log || fail "missing: $(cat log)"
+
+# Given a page Pagefind does not index, when it is indexed, then the run fails
+# and shows what Pagefind said
+printf 'empty.html\ta.txt\n' > no_html
+if "$tool" out_no_html no_html > log 2>&1; then fail "indexing no_html succeeded"; fi
 grep -q 'could not index a.txt' log || fail "the page is not named: $(cat log)"
 grep -q 'Found 0 files' log || fail "Pagefind's own output is not shown: $(cat log)"
 
