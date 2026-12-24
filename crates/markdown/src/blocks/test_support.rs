@@ -1,0 +1,80 @@
+//! What the tests of the block rules share.
+
+use super::state::State;
+use super::tokenize::{Options, parse};
+use crate::text::{Slice, Text};
+use crate::tree::{Block, BlockKind, ListKind};
+
+/// How deep blocks may nest in the tests, unless one is about that.
+pub(super) const NESTING: usize = 32;
+
+/// The state before the first line of `text`.
+pub(super) fn state(text: &str) -> State<'_> {
+    State::new(text, NESTING)
+}
+
+/// A piece of a line of the source.
+pub(super) const fn slice(line: usize, column: usize, text: &str) -> Slice<'_> {
+    Slice { line, column, text }
+}
+
+/// The blocks of `text`, one per line, each indented below
+/// the block around it, with the lines it covers and its text.
+pub(super) fn outline(text: &str) -> Vec<String> {
+    let options = Options {
+        nesting_left: NESTING,
+    };
+    let document = parse(text, &options);
+    let mut outline = Vec::new();
+    add_blocks(&document.blocks, 0, &mut outline);
+    outline
+}
+
+/// Adds `blocks`, which stand inside `depth` others.
+fn add_blocks(blocks: &[Block], depth: usize, outline: &mut Vec<String>) {
+    for block in blocks {
+        let lines = format!("{}-{}", block.lines.start, block.lines.end);
+        let with_text = |name: &str, text: &Text| format!("{name} {lines} {:?}", text.joined());
+        let line = match &block.kind {
+            BlockKind::Paragraph(text) => with_text("paragraph", text),
+            BlockKind::Heading { level, text } => {
+                with_text(&format!("heading{}", level.number()), text)
+            }
+            BlockKind::ThematicBreak => format!("hr {lines}"),
+            BlockKind::IndentedCode(text) => with_text("code", text),
+            BlockKind::Fence(fence) => {
+                with_text(&format!("fence {:?}", fence.info.text), &fence.content)
+            }
+            BlockKind::BlockQuote(_) => format!("quote {lines}"),
+            BlockKind::List(list) => {
+                let marker = match list.kind {
+                    ListKind::Bullet(bullet) => bullet.as_char().to_string(),
+                    ListKind::Ordered { start, delimiter } => {
+                        format!("{start}{}", delimiter.as_char())
+                    }
+                };
+                let spacing = if list.tight { "tight" } else { "loose" };
+                format!("list {marker} {spacing} {lines}")
+            }
+            BlockKind::Html(text) => with_text("html", text),
+            BlockKind::TooDeep(text) => with_text("too deep", text),
+        };
+        outline.push(" ".repeat(depth) + &line);
+        match &block.kind {
+            BlockKind::BlockQuote(blocks) => add_blocks(blocks, depth + 1, outline),
+            BlockKind::List(list) => {
+                for item in &list.items {
+                    let lines = &item.lines;
+                    outline.push(format!(
+                        "{}item {}-{}",
+                        " ".repeat(depth + 1),
+                        lines.start,
+                        lines.end
+                    ));
+                    add_blocks(&item.blocks, depth + 2, outline);
+                }
+            }
+            _ => {}
+        }
+    }
+}

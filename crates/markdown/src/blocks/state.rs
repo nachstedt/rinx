@@ -1,0 +1,362 @@
+//! What the block rules share while one text is read (markdown-it's
+//! `StateBlock`).
+
+use super::line_marks::LineMarks;
+use super::quoted_lines::{Layers, Surroundings};
+use super::rule::{Interrupted, Rule};
+use crate::characters::{is_space, tab_width};
+use crate::text::{Slice, Text, TextLine};
+
+/// The state of reading one text.
+#[derive(Debug)]
+pub(super) struct State<'a> {
+    /// The text.
+    pub(super) source: &'a str,
+    /// Where each line of it starts, whatever quotes surround it.
+    line_starts: Vec<usize>,
+    /// The lines as the block being read sees them.
+    pub(super) layers: Layers,
+    /// The first line not read yet.
+    pub(super) line: usize,
+    /// The line before which paragraphs end, even one going on below the
+    /// block around it (`lineMax`).
+    pub(super) line_end: usize,
+    /// The indentation that belongs to the blocks around the one being read
+    /// (`blkIndent`).
+    pub(super) block_indent: usize,
+    /// The indentation outside the innermost list item (`listIndent`).
+    pub(super) list_indent: Option<usize>,
+    /// How many quotes and list items may still nest here.
+    pub(super) nesting_left: usize,
+}
+
+impl<'a> State<'a> {
+    /// The state before the first line of `source`, whose blocks may nest
+    /// `nesting_left` deep.
+    pub(super) fn new(source: &'a str, nesting_left: usize) -> Self {
+        let mut line_starts = Vec::new();
+        let mut lines = Vec::new();
+        let mut begin = 0;
+        for line in source.split_inclusive('\n') {
+            let end = begin + line.trim_end_matches('\n').len();
+            let marks = LineMarks::new(source, begin, end);
+            // As in markdown-it, spaces after the last line ending are no line.
+            if !(marks.is_blank() && end == source.len()) {
+                line_starts.push(begin);
+                lines.push(marks);
+            }
+            begin += line.len();
+        }
+        let layers = Layers::new(lines, source.len());
+        Self {
+            source,
+            line_starts,
+            line: 0,
+            line_end: layers.count(),
+            layers,
+            block_indent: 0,
+            list_indent: None,
+            nesting_left,
+        }
+    }
+
+    /// `line` as the block being read sees it.
+    pub(super) fn marks(&self, line: usize) -> LineMarks {
+        self.layers.get(line)
+    }
+
+    /// Whether `line` is blank.
+    pub(super) fn is_blank(&self, line: usize) -> bool {
+        self.marks(line).is_blank()
+    }
+
+    /// The first line from `line` on that is not blank.
+    pub(super) fn skip_blank_lines(&self, line: usize) -> usize {
+        (line..self.line_end)
+            .find(|&line| !self.is_blank(line))
+            .unwrap_or_else(|| line.max(self.line_end))
+    }
+
+    /// Whether `line` is indented less than the blocks around it require, so
+    /// that it stands outside them.
+    pub(super) fn is_outdented(&self, line: usize) -> bool {
+        self.marks(line).indent < Some(self.block_indent)
+    }
+
+    /// Whether `line` is indented so far that it is code, or goes on with a
+    /// paragraph.
+    pub(super) fn is_code(&self, line: usize) -> bool {
+        self.marks(line).indent >= Some(self.block_indent + 4)
+    }
+
+    /// Whether `line` goes on with the paragraph above it, whatever is
+    /// written on it.
+    pub(super) fn is_lazy(&self, line: usize) -> bool {
+        self.is_code(line) || self.marks(line).indent.is_none()
+    }
+
+    /// What stands on `line` after its indentation.
+    pub(super) fn content(&self, line: usize) -> &'a str {
+        let marks = self.marks(line);
+        &self.source[marks.content..marks.end]
+    }
+
+    /// The first byte of [`content`](Self::content), unless `line` is blank.
+    pub(super) fn first_byte(&self, line: usize) -> Option<u8> {
+        self.content(line).bytes().next()
+    }
+
+    /// Whether a block starting on `line` ends `interrupted`.
+    pub(super) fn ends(&self, interrupted: Interrupted, line: usize) -> bool {
+        Rule::ALL
+            .iter()
+            .any(|rule| rule.can_end(interrupted) && rule.starts(self, line, interrupted))
+    }
+
+    /// What decides which lines a quote ending before `end` finds here.
+    pub(super) const fn surroundings(&self, end: usize) -> Surroundings {
+        Surroundings {
+            block_indent: self.block_indent,
+            list_indent: self.list_indent,
+            end,
+        }
+    }
+
+    /// How many characters stand before byte `at` on `line`.
+    pub(super) fn column(&self, line: usize, at: usize) -> usize {
+        self.source[self.line_starts[line]..at].chars().count()
+    }
+
+    /// The source between bytes `from` and `to`, both on `line`.
+    pub(super) fn slice(&self, line: usize, from: usize, to: usize) -> Slice<'a> {
+        Slice {
+            line,
+            column: self.column(line, from),
+            text: &self.source[from..to],
+        }
+    }
+
+    /// `line` without its first `indent` columns, as far as they are
+    /// indentation or the marker of a list item.
+    pub(super) fn unindented(&self, line: usize, indent: usize) -> TextLine<'a> {
+        let marks = self.marks(line);
+        let mut column = 0;
+        let mut at = marks.begin;
+        for (offset, character) in self.source[marks.begin..marks.end].char_indices() {
+            if column >= indent {
+                break;
+            }
+            let from = marks.begin + offset;
+            column += match character {
+                '\t' => tab_width(column + marks.base),
+                ' ' => 1,
+                _ if from < marks.content => 1,
+                _ => break,
+            };
+            at = from + character.len_utf8();
+        }
+        TextLine {
+            padding: column.saturating_sub(indent),
+            slice: self.slice(line, at, marks.end),
+        }
+    }
+
+    /// The lines from `start` up to `end`, each without its first `indent`
+    /// columns (`getLines`).
+    pub(super) fn unindented_lines(
+        &self,
+        start: usize,
+        end: usize,
+        indent: usize,
+    ) -> Vec<TextLine<'a>> {
+        (start..end)
+            .map(|line| self.unindented(line, indent))
+            .collect()
+    }
+
+    /// The text of the blocks around the one being read, from line `start` up
+    /// to `end`.
+    pub(super) fn text(&self, start: usize, end: usize) -> Text<'a> {
+        Text::new(self.unindented_lines(start, end, self.block_indent))
+    }
+
+    /// The same without the whitespace around it, as a paragraph holds it.
+    pub(super) fn trimmed_text(&self, start: usize, end: usize) -> Text<'a> {
+        Text::trimmed(self.unindented_lines(start, end, self.block_indent))
+    }
+}
+
+/// Where `text` ends without the spaces and tabs at its end, and where the run
+/// of the character `byte` before that starts (`skipSpacesBack`,
+/// `skipCharsStrBack`).
+pub(super) fn trailing_run(text: &str, byte: u8) -> (usize, usize) {
+    let bytes = text.as_bytes();
+    let spaces = bytes.iter().rev().take_while(|&&at| is_space(at)).count();
+    let end = bytes.len() - spaces;
+    let run = bytes[..end].iter().rev().take_while(|&&at| at == byte);
+    (end, end - run.count())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::blocks::test_support::{slice, state};
+
+    #[test]
+    fn test_new_state_has_no_line_for_trailing_spaces() {
+        // Given / When / Then
+        assert_eq!(state("a\n\nb\n").line_end, 3);
+        assert_eq!(state("a\n  ").line_end, 1);
+        assert_eq!(state("a\n  \n").line_end, 2);
+        assert_eq!(state("").line_end, 0);
+    }
+
+    #[test]
+    fn test_skip_blank_lines_ends_with_the_text() {
+        // Given
+        let state = state("a\n\n \nb\n\n");
+
+        // When
+        let found = [0, 1, 3, 4, 9].map(|line| state.skip_blank_lines(line));
+
+        // Then
+        assert_eq!(found, [0, 3, 3, 5, 9]);
+        assert!(state.is_blank(2) && !state.is_blank(3));
+    }
+
+    #[test]
+    fn test_indentation_is_seen_from_the_block_around_the_line() {
+        // Given
+        let mut state = state(" a\n     b\n      c\nd");
+        state.block_indent = 2;
+        let lazy = LineMarks {
+            indent: None,
+            ..state.marks(3)
+        };
+        state.layers.replace(3, lazy);
+
+        // When
+        let outdented = [0, 1, 2, 3].map(|line| state.is_outdented(line));
+        let code = [0, 1, 2, 3].map(|line| state.is_code(line));
+        let lazy = [0, 1, 2, 3].map(|line| state.is_lazy(line));
+
+        // Then
+        assert_eq!(outdented, [true, false, false, true]);
+        assert_eq!(code, [false, false, true, false]);
+        assert_eq!(lazy, [false, false, true, true]);
+    }
+
+    #[test]
+    fn test_content_starts_after_the_indentation() {
+        // Given
+        let state = state("  é a \n\t");
+
+        // When / Then
+        assert_eq!(state.content(0), "é a ");
+        assert_eq!(state.first_byte(0), Some(0xc3));
+        assert_eq!(state.first_byte(1), None);
+    }
+
+    #[test]
+    fn test_ends_asks_the_rules_that_may() {
+        // Given
+        let state = state("# a");
+
+        // When / Then
+        assert!(state.ends(Interrupted::Paragraph, 0));
+        assert!(!state.ends(Interrupted::List, 0));
+    }
+
+    #[test]
+    fn test_surroundings_are_those_of_the_state() {
+        // Given
+        let mut state = state("a");
+        state.block_indent = 4;
+        state.list_indent = Some(2);
+
+        // When
+        let surroundings = state.surroundings(7);
+
+        // Then
+        assert_eq!(
+            surroundings,
+            Surroundings {
+                block_indent: 4,
+                list_indent: Some(2),
+                end: 7
+            }
+        );
+    }
+
+    #[test]
+    fn test_slice_counts_its_column_in_characters() {
+        // Given
+        let state = state("a\néö b");
+
+        // When
+        let found = state.slice(1, 6, 8);
+
+        // Then
+        assert_eq!(found, slice(1, 2, " b"));
+        assert_eq!(state.column(1, 7), 3);
+    }
+
+    #[test]
+    fn test_unindented_takes_off_as_much_as_there_is() {
+        // Given
+        let state = state("   a\n\tb\nc");
+
+        // When
+        let lines = state.unindented_lines(0, 3, 2);
+
+        // Then
+        assert_eq!(
+            lines,
+            [
+                slice(0, 2, " a").into(),
+                TextLine {
+                    padding: 2,
+                    slice: slice(1, 1, "b"),
+                },
+                slice(2, 0, "c").into(),
+            ]
+        );
+        assert_eq!(state.unindented(0, 0), slice(0, 0, "   a").into());
+    }
+
+    #[test]
+    fn test_unindented_takes_off_the_marker_of_an_item() {
+        // Given
+        let mut state = state("- a");
+        let inside = LineMarks {
+            content: 2,
+            ..state.marks(0)
+        };
+        state.layers.replace(0, inside);
+
+        // When
+        let line = state.unindented(0, 2);
+
+        // Then
+        assert_eq!(line, slice(0, 2, "a").into());
+    }
+
+    #[test]
+    fn test_text_is_that_of_the_block_around() {
+        // Given
+        let mut state = state("   a\n    b  ");
+        state.block_indent = 2;
+
+        // When / Then
+        assert_eq!(state.text(0, 2).joined(), " a\n  b  ");
+        assert_eq!(state.trimmed_text(0, 2).joined(), "a\n  b");
+    }
+
+    #[test]
+    fn test_trailing_run_stands_before_the_spaces() {
+        // Given / When / Then
+        assert_eq!(trailing_run("a ## ", b'#'), (4, 2));
+        assert_eq!(trailing_run("a ", b'#'), (1, 1));
+        assert_eq!(trailing_run("", b'#'), (0, 0));
+    }
+}

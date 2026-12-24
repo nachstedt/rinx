@@ -31,7 +31,8 @@ A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
 - **Done:** #1, #2, #3, #4, #5.
-- **Next: #6, the blocks of `rinx_markdown`.**
+- **In progress: #6, the blocks of `rinx_markdown`.** Link definitions and the
+  comparison with the CommonMark examples are missing.
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -72,7 +73,7 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
   block as written, which the error blocks show. Theirs is the one HTML that
   changes, where a directive is not indented by three spaces
 
-### 5. Nested inline content ✅ (this pull request)
+### 5. Nested inline content ✅ (PR #743)
 
 - `Emphasis`, `Strong` and `Hyperlink` hold `Vec<InlineNode>`. The `.ast`
   stores a lone text as a string, as before, so RST's does not change
@@ -92,24 +93,34 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
 Each step fuzzes for 10 minutes and tests that long pathological inputs parse
 in linear time.
 
-### 6. Blocks
+### 6. Blocks 🔶 (this pull request and the next)
 
 - The crate, its `BUILD.bazel` and publishing metadata
-- All CommonMark block rules, with positions through nested quotes and lists
+- All CommonMark block rules, with positions through nested quotes and lists,
+  and link definitions, which markdown-it reads as blocks
+- The blocks of all CommonMark examples, compared with those of markdown-it-py
+- A `markdown` target for `fuzz/run.sh` and CI
+- `THIRD_PARTY.md`: the ported code (MIT) and the examples (CC-BY-SA, not in
+  the published crate)
 
 ### 7. Inlines
 
-- All CommonMark inline rules, and link reference definitions
+- All CommonMark inline rules
 - The CommonMark suite, through an HTML writer in the tests
-- Property tests against `pulldown-cmark`; a `markdown` target for
-  `fuzz/run.sh` and CI
-- `THIRD_PARTY.md`: the ported code (MIT) and the examples (CC-BY-SA, not in
-  the published crate)
+- Property tests against `pulldown-cmark`; the `markdown` fuzz target reads
+  inlines too
+- A growth test with one long line of many inlines, the place of each looked up
+  through `Text::positions`
 
 ### 8. What MyST always enables
 
 - Tables, front matter, roles, `(label)=`, `% comment`, `+++`
 - Footnotes, recognised in order to be refused
+- A table cell with `\|` is a `Text` of several slices of one source line, which
+  `Text` must join without a newline; `Text::lines` is then no longer one entry
+  per line
+- `Options` can turn front matter off, for nested content: a directive's
+  content may start with `---`
 
 ---
 
@@ -125,6 +136,8 @@ written and reported, never dropped.
 - `ParseCtx` carries the format; `parse_blocks` and `scan_inline_text` dispatch
   on it
 - One type for heading levels in both formats
+- One function converts the grammar's `ZeroBasedPosition` to the position of
+  `rinx_ast`, which counts from 1
 - Headings, lists, code, quotes, tables, links to URLs, images
 - New nodes: raw HTML, hard line breaks, link and image titles, cell alignment
 - A link target kind that names nothing: `HyperlinkTarget::Embedded` makes the

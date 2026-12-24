@@ -117,6 +117,15 @@ module does not say which of them the compiler kept.
 The remaining files (`index/`, `fragment/`, `*.pf_meta`, `pagefind-entry.json`)
 are data derived from the site's own pages.
 
+## markdown-it and markdown-it-py
+
+`crates/markdown` is a Rust port of the block rules and character classes of
+[markdown-it-py](https://github.com/executablebooks/markdown-it-py) 4.4 (MIT,
+Copyright (c) 2020 ExecutableBookProject), itself a port of
+[markdown-it](https://github.com/markdown-it/markdown-it) (MIT, Copyright (c)
+2014 Vitaly Puzrin, Alex Kocharin). Both notices are in
+`crates/markdown/LICENSE-markdown-it`, which the published crate contains.
+
 ## Everything else
 
 The remaining dependencies are listed in each crate's `Cargo.toml` and resolved
