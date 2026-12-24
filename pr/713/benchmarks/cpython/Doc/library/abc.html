@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>abc — Abstract Base Classes — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -398,7 +400,7 @@
       
       <h1 id="abc-abstract-base-classes"><code class="xref py module docutils literal">abc</code> — Abstract Base Classes</h1>
 <dl class="py module">
-  <dt id="py:module:abc"><code class="sig-name">abc</code></dt>
+  <dt id="py:module:abc" data-pagefind-title="abc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">abc</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -423,7 +425,7 @@ a class or instance provides a particular interface, for example, if it is
 <p>This module provides the metaclass <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a> for defining ABCs and
 a helper class <a class="reference internal" href="abc.html#py:class:abc.ABC"><code class="xref py class docutils literal">ABC</code></a> to alternatively define ABCs through inheritance:</p>
 <dl class="py class">
-  <dt id="py:class:abc.ABC"><em class="property">class</em> <code class="sig-name">ABC</code></dt>
+  <dt id="py:class:abc.ABC" data-pagefind-title="abc.ABC" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ABC</code></dt>
   <dd><p>A helper class that has <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a> as its metaclass.  With this class,
 an abstract base class can be created by simply deriving from <code class="xref py class docutils literal">ABC</code>
 avoiding sometimes confusing metaclass usage, for example:</p>
@@ -448,7 +450,7 @@ keyword and using <code class="xref py class docutils literal">ABCMeta</code> di
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:abc.ABCMeta"><em class="property">class</em> <code class="sig-name">ABCMeta</code></dt>
+  <dt id="py:class:abc.ABCMeta" data-pagefind-title="abc.ABCMeta" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ABCMeta</code></dt>
   <dd><p>Metaclass for defining Abstract Base Classes (ABCs).</p>
 <p>Use this metaclass to create an ABC.  An ABC can be subclassed directly, and
 then acts as a mix-in class.  You can also register unrelated concrete
@@ -460,7 +462,7 @@ implementations defined by the registering ABC be callable (not even via
 <a href="#" class="broken-link"><code class="xref py function docutils literal">super()</code></a>). [#]_</p>
 <p>Classes created with a metaclass of <code class="xref py class docutils literal">ABCMeta</code> have the following method:</p>
 <dl class="py method">
-  <dt id="py:method:abc.ABCMeta.register"><code class="sig-name">register(subclass)</code></dt>
+  <dt id="py:method:abc.ABCMeta.register" data-pagefind-title="abc.ABCMeta.register" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register(subclass)</code></dt>
   <dd><p>Register <em>subclass</em> as a “virtual subclass” of this ABC. For
 example:</p>
 <div class="highlight hl-code"><pre>
@@ -486,7 +488,7 @@ example:</p>
 </dl>
 <p>You can also override this method in an abstract base class:</p>
 <dl class="py method">
-  <dt id="py:method:abc.ABCMeta.__subclasshook__"><code class="sig-name">__subclasshook__(subclass)</code></dt>
+  <dt id="py:method:abc.ABCMeta.__subclasshook__" data-pagefind-title="abc.ABCMeta.__subclasshook__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__subclasshook__(subclass)</code></dt>
   <dd><p>(Must be defined as a class method.)</p>
 <p>Check whether <em>subclass</em> is considered a subclass of this ABC.  This means
 that you can customize the behavior of <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass()</code></a> further without the
@@ -547,7 +549,7 @@ available as a method of <code>Foo</code>, so it is provided separately.</p>
 </dl>
 <p>The <code class="xref py module docutils literal">abc</code> module also provides the following decorator:</p>
 <dl class="py function">
-  <dt id="py:function:abc.abstractmethod"><code class="sig-name">@abstractmethod</code></dt>
+  <dt id="py:function:abc.abstractmethod" data-pagefind-title="abc.abstractmethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@abstractmethod</code></dt>
   <dd><p>A decorator indicating abstract methods.</p>
 <p>Using this decorator requires that the class’s metaclass is <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a>
 or is derived from it.  A class that has a metaclass derived from
@@ -619,7 +621,7 @@ multiple-inheritance.</p>
 </dl>
 <p>The <code class="xref py module docutils literal">abc</code> module also supports the following legacy decorators:</p>
 <dl class="py function">
-  <dt id="py:function:abc.abstractclassmethod"><code class="sig-name">@abstractclassmethod</code></dt>
+  <dt id="py:function:abc.abstractclassmethod" data-pagefind-title="abc.abstractclassmethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@abstractclassmethod</code></dt>
   <dd><div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
@@ -642,7 +644,7 @@ method:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:abc.abstractstaticmethod"><code class="sig-name">@abstractstaticmethod</code></dt>
+  <dt id="py:function:abc.abstractstaticmethod" data-pagefind-title="abc.abstractstaticmethod" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@abstractstaticmethod</code></dt>
   <dd><div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
@@ -665,7 +667,7 @@ method:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:abc.abstractproperty"><code class="sig-name">@abstractproperty</code></dt>
+  <dt id="py:function:abc.abstractproperty" data-pagefind-title="abc.abstractproperty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@abstractproperty</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.3:</span></p>
 <p>It is now possible to use <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">property.getter()</code></a>,
@@ -707,7 +709,7 @@ updated to create a concrete property in a subclass:</p>
 </dl>
 <p>The <code class="xref py module docutils literal">abc</code> module also provides the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:abc.get_cache_token"><code class="sig-name">get_cache_token()</code></dt>
+  <dt id="py:function:abc.get_cache_token" data-pagefind-title="abc.get_cache_token" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_cache_token()</code></dt>
   <dd><p>Returns the current abstract base class cache token.</p>
 <p>The token is an opaque object (that supports equality testing) identifying
 the current version of the abstract base class cache for virtual subclasses.
@@ -718,7 +720,7 @@ The token changes with every call to <a class="reference internal" href="abc.htm
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:abc.update_abstractmethods"><code class="sig-name">update_abstractmethods(cls)</code></dt>
+  <dt id="py:function:abc.update_abstractmethods" data-pagefind-title="abc.update_abstractmethods" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">update_abstractmethods(cls)</code></dt>
   <dd><p>A function to recalculate an abstract class’s abstraction status. This
 function should be called if a class’s abstract methods have been
 implemented or changed after it was created. Usually, this function should

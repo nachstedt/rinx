@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>configparser — Configuration file parser — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -410,7 +412,7 @@
       
       <h1 id="configparser-configuration-file-parser"><code class="xref py module docutils literal">configparser</code> — Configuration file parser</h1>
 <dl class="py module">
-  <dt id="py:module:configparser"><code class="sig-name">configparser</code></dt>
+  <dt id="py:module:configparser" data-pagefind-title="configparser" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">configparser</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -715,7 +717,7 @@ interpolation.  This means values can be preprocessed before returning them
 from <code>get()</code> calls.</p>
 <span id="index-1"></span>
 <dl class="py class">
-  <dt id="py:class:configparser.BasicInterpolation"><em class="property">class</em> <code class="sig-name">BasicInterpolation()</code></dt>
+  <dt id="py:class:configparser.BasicInterpolation" data-pagefind-title="configparser.BasicInterpolation" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BasicInterpolation()</code></dt>
   <dd><p>The default implementation used by <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>.  It enables
 values to contain format strings which refer to other values in the same
 section, or values in the special default section [1]_.  Additional default
@@ -745,7 +747,7 @@ specific order in the configuration file.</p>
 </dl>
 <span id="index-2"></span>
 <dl class="py class">
-  <dt id="py:class:configparser.ExtendedInterpolation"><em class="property">class</em> <code class="sig-name">ExtendedInterpolation()</code></dt>
+  <dt id="py:class:configparser.ExtendedInterpolation" data-pagefind-title="configparser.ExtendedInterpolation" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ExtendedInterpolation()</code></dt>
   <dd><p>An alternative handler for interpolation which implements a more advanced
 syntax, used for instance in <code>zc.buildout</code>.  Extended interpolation is
 using <code>${section:option}</code> to denote a value from a foreign section.
@@ -1064,7 +1066,7 @@ the dict-compatible form (see the <code>getdecimal()</code> example above).</p>
 these parser attributes.  The defaults are defined on the classes, so they may
 be overridden by subclasses or by attribute assignment.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:configparser.ConfigParser.BOOLEAN_STATES"><code class="sig-name">ConfigParser.BOOLEAN_STATES</code></dt>
+  <dt id="py:attribute:configparser.ConfigParser.BOOLEAN_STATES" data-pagefind-title="configparser.ConfigParser.BOOLEAN_STATES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ConfigParser.BOOLEAN_STATES</code></dt>
   <dd><p>By default when using <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getboolean"><code class="xref py method docutils literal">getboolean()</code></a>, config parsers
 consider the following values <code>True</code>: <code>'1'</code>, <code>'yes'</code>, <code>'true'</code>,
 <code>'on'</code> and the following values <code>False</code>: <code>'0'</code>, <code>'no'</code>, <code>'false'</code>,
@@ -1121,7 +1123,7 @@ canonical form, it should be returned unchanged.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:configparser.ConfigParser.SECTCRE"><code class="sig-name">ConfigParser.SECTCRE</code></dt>
+  <dt id="py:attribute:configparser.ConfigParser.SECTCRE" data-pagefind-title="configparser.ConfigParser.SECTCRE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ConfigParser.SECTCRE</code></dt>
   <dd><p>A compiled regular expression used to parse section headers.  The default
 matches <code>[section]</code> to the name <code>"section"</code>.  Whitespace is considered
 part of the section name, thus <code>[  larch  ]</code> will be read as a section of
@@ -1245,7 +1247,7 @@ interpolation if an option used is not defined elsewhere.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">config</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Section1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>     <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> -&gt; &quot;Life is hard!&quot;</span></span></pre></div>
 <h2 id="configparser-objects">ConfigParser Objects</h2>
 <dl class="py class">
-  <dt id="py:class:configparser.ConfigParser"><em class="property">class</em> <code class="sig-name">ConfigParser(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section=configparser.DEFAULTSECT, interpolation=BasicInterpolation(), converters={}, allow_unnamed_section=False)</code></dt>
+  <dt id="py:class:configparser.ConfigParser" data-pagefind-title="configparser.ConfigParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ConfigParser(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section=configparser.DEFAULTSECT, interpolation=BasicInterpolation(), converters={}, allow_unnamed_section=False)</code></dt>
   <dd><p>The main configuration parser.  When <em>defaults</em> is given, it is initialized
 into the dictionary of intrinsic defaults.  When <em>dict_type</em> is given, it
 will be used to create the dictionary objects for the list of sections, for
@@ -1345,18 +1347,18 @@ insertion order.</p>
 <p>The <em>allow_unnamed_section</em> argument was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.defaults"><code class="sig-name">defaults()</code></dt>
+  <dt id="py:method:configparser.ConfigParser.defaults" data-pagefind-title="configparser.ConfigParser.defaults" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">defaults()</code></dt>
   <dd><p>Return a dictionary containing the instance-wide defaults.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.sections"><code class="sig-name">sections()</code></dt>
+  <dt id="py:method:configparser.ConfigParser.sections" data-pagefind-title="configparser.ConfigParser.sections" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sections()</code></dt>
   <dd><p>Return a list of the sections available; the <em>default section</em> is not
 included in the list.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.add_section"><code class="sig-name">add_section(section)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.add_section" data-pagefind-title="configparser.ConfigParser.add_section" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_section(section)</code></dt>
   <dd><p>Add a section named <em>section</em> to the instance.  If a section by the given
 name already exists, <a class="reference internal" href="configparser.html#py:exception:configparser.DuplicateSectionError"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> is raised.  If the
 <em>default section</em> name is passed, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.  The name
@@ -1368,25 +1370,25 @@ of the section must be a string; if not, <a class="reference internal" href="exc
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.has_section"><code class="sig-name">has_section(section)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.has_section" data-pagefind-title="configparser.ConfigParser.has_section" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_section(section)</code></dt>
   <dd><p>Indicates whether the named <em>section</em> is present in the configuration.
 The <em>default section</em> is not acknowledged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.options"><code class="sig-name">options(section)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.options" data-pagefind-title="configparser.ConfigParser.options" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">options(section)</code></dt>
   <dd><p>Return a list of options available in the specified <em>section</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.has_option"><code class="sig-name">has_option(section, option)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.has_option" data-pagefind-title="configparser.ConfigParser.has_option" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_option(section, option)</code></dt>
   <dd><p>If the given <em>section</em> exists, and contains the given <em>option</em>, return
 <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>; otherwise return <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>.  If the specified
 <em>section</em> is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> or an empty string, DEFAULT is assumed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.read"><code class="sig-name">read(filenames, encoding=None)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.read" data-pagefind-title="configparser.ConfigParser.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read(filenames, encoding=None)</code></dt>
   <dd><p>Attempt to read and parse an iterable of filenames, returning a list of
 filenames which were successfully parsed.</p>
 <p>If <em>filenames</em> is a string, a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object or a
@@ -1425,7 +1427,7 @@ Previously, all files were read using the default encoding for <a class="referen
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.read_file"><code class="sig-name">read_file(f, source=None)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.read_file" data-pagefind-title="configparser.ConfigParser.read_file" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read_file(f, source=None)</code></dt>
   <dd><p>Read and parse configuration data from <em>f</em> which must be an iterable
 yielding Unicode strings (for example files opened in text mode).</p>
 <p>Optional argument <em>source</em> specifies the name of the file being read.  If
@@ -1438,7 +1440,7 @@ not given and <em>f</em> has a <code class="xref py attribute docutils literal">
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.read_string"><code class="sig-name">read_string(string, source='&lt;string&gt;')</code></dt>
+  <dt id="py:method:configparser.ConfigParser.read_string" data-pagefind-title="configparser.ConfigParser.read_string" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read_string(string, source='&lt;string&gt;')</code></dt>
   <dd><p>Parse configuration data from a string.</p>
 <p>Optional argument <em>source</em> specifies a context-specific name of the
 string passed.  If not given, <code>'&lt;string&gt;'</code> is used.  This should
@@ -1449,7 +1451,7 @@ commonly be a filesystem path or a URL.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.read_dict"><code class="sig-name">read_dict(dictionary, source='&lt;dict&gt;')</code></dt>
+  <dt id="py:method:configparser.ConfigParser.read_dict" data-pagefind-title="configparser.ConfigParser.read_dict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read_dict(dictionary, source='&lt;dict&gt;')</code></dt>
   <dd><p>Load configuration from any object that provides a dict-like <code>items()</code>
 method.  Keys are section names, values are dictionaries with keys and
 values that should be present in the section.  If the used dictionary
@@ -1464,7 +1466,7 @@ dictionary passed.  If not given, <code>&lt;dict&gt;</code> is used.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.get"><code class="sig-name">get(section, option, *, raw=False, vars=None[, fallback])</code></dt>
+  <dt id="py:method:configparser.ConfigParser.get" data-pagefind-title="configparser.ConfigParser.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get(section, option, *, raw=False, vars=None[, fallback])</code></dt>
   <dd><p>Get an <em>option</em> value for the named <em>section</em>.  If <em>vars</em> is provided, it
 must be a dictionary.  The <em>option</em> is looked up in <em>vars</em> (if provided),
 <em>section</em>, and in <em>DEFAULTSECT</em> in that order.  If the key is not found
@@ -1482,21 +1484,21 @@ users from trying to use the third argument as the <em>fallback</em> fallback
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.getint"><code class="sig-name">getint(section, option, *, raw=False, vars=None[, fallback])</code></dt>
+  <dt id="py:method:configparser.ConfigParser.getint" data-pagefind-title="configparser.ConfigParser.getint" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getint(section, option, *, raw=False, vars=None[, fallback])</code></dt>
   <dd><p>A convenience method which coerces the <em>option</em> in the specified <em>section</em>
 to an integer.  See <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get()</code></a> for explanation of <em>raw</em>, <em>vars</em> and
 <em>fallback</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.getfloat"><code class="sig-name">getfloat(section, option, *, raw=False, vars=None[, fallback])</code></dt>
+  <dt id="py:method:configparser.ConfigParser.getfloat" data-pagefind-title="configparser.ConfigParser.getfloat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getfloat(section, option, *, raw=False, vars=None[, fallback])</code></dt>
   <dd><p>A convenience method which coerces the <em>option</em> in the specified <em>section</em>
 to a floating-point number.  See <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get()</code></a> for explanation of <em>raw</em>,
 <em>vars</em> and <em>fallback</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.getboolean"><code class="sig-name">getboolean(section, option, *, raw=False, vars=None[, fallback])</code></dt>
+  <dt id="py:method:configparser.ConfigParser.getboolean" data-pagefind-title="configparser.ConfigParser.getboolean" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getboolean(section, option, *, raw=False, vars=None[, fallback])</code></dt>
   <dd><p>A convenience method which coerces the <em>option</em> in the specified <em>section</em>
 to a Boolean value.  Note that the accepted values for the option are
 <code>'1'</code>, <code>'yes'</code>, <code>'true'</code>, and <code>'on'</code>, which cause this method to
@@ -1508,7 +1510,7 @@ case-insensitive manner.  Any other value will cause it to raise
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.items"><code class="sig-name">items(raw=False, vars=None)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.items" data-pagefind-title="configparser.ConfigParser.items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">items(raw=False, vars=None)</code></dt>
   <dt><code class="sig-name">items(section, raw=False, vars=None)</code></dt>
   <dd><p>When <em>section</em> is not given, return a list of <em>section_name</em>,
 <em>section_proxy</em> pairs, including DEFAULTSECT.</p>
@@ -1524,14 +1526,14 @@ interpolation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.set"><code class="sig-name">set(section, option, value)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.set" data-pagefind-title="configparser.ConfigParser.set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set(section, option, value)</code></dt>
   <dd><p>If the given section exists, set the given option to the specified value;
 otherwise raise <a class="reference internal" href="configparser.html#py:exception:configparser.NoSectionError"><code class="xref py exception docutils literal">NoSectionError</code></a>.  <em>option</em> and <em>value</em> must be
 strings; if not, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.write"><code class="sig-name">write(fileobject, space_around_delimiters=True)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.write" data-pagefind-title="configparser.ConfigParser.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(fileobject, space_around_delimiters=True)</code></dt>
   <dd><p>Write a representation of the configuration to the specified <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file
 object</span></a>, which must be opened in text mode (accepting strings).  This
 representation can be parsed by a future <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">read()</code></a> call.  If
@@ -1552,7 +1554,7 @@ What is considered a comment, depends on the given values for
 <em>comment_prefix</em> and <em>inline_comment_prefix</em>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.remove_option"><code class="sig-name">remove_option(section, option)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.remove_option" data-pagefind-title="configparser.ConfigParser.remove_option" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_option(section, option)</code></dt>
   <dd><p>Remove the specified <em>option</em> from the specified <em>section</em>.  If the
 section does not exist, raise <a class="reference internal" href="configparser.html#py:exception:configparser.NoSectionError"><code class="xref py exception docutils literal">NoSectionError</code></a>.  If the option
 existed to be removed, return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>; otherwise return
@@ -1560,13 +1562,13 @@ existed to be removed, return <a class="reference internal" href="constants.html
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.remove_section"><code class="sig-name">remove_section(section)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.remove_section" data-pagefind-title="configparser.ConfigParser.remove_section" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove_section(section)</code></dt>
   <dd><p>Remove the specified <em>section</em> from the configuration.  If the section in
 fact existed, return <code>True</code>.  Otherwise return <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.ConfigParser.optionxform"><code class="sig-name">optionxform(option)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.optionxform" data-pagefind-title="configparser.ConfigParser.optionxform" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">optionxform(option)</code></dt>
   <dd><p>Transforms the option name <em>option</em> as found in an input file or as passed
 in by client code to the form that should be used in the internal
 structures.  The default implementation returns a lower-case version of
@@ -1586,12 +1588,12 @@ names is stripped before <a class="reference internal" href="configparser.html#p
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:configparser.UNNAMED_SECTION"><code class="sig-name">UNNAMED_SECTION</code></dt>
+  <dt id="py:data:configparser.UNNAMED_SECTION" data-pagefind-title="configparser.UNNAMED_SECTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">UNNAMED_SECTION</code></dt>
   <dd><p>A special object representing a section name used to reference the unnamed section (see <a href="configparser.html#unnamed-sections">Unnamed Sections</a>).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:configparser.MAX_INTERPOLATION_DEPTH"><code class="sig-name">MAX_INTERPOLATION_DEPTH</code></dt>
+  <dt id="py:data:configparser.MAX_INTERPOLATION_DEPTH" data-pagefind-title="configparser.MAX_INTERPOLATION_DEPTH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MAX_INTERPOLATION_DEPTH</code></dt>
   <dd><p>The maximum depth for recursive interpolation for <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get()</code></a> when the <em>raw</em>
 parameter is false.  This is relevant only when the default <em>interpolation</em>
 is used.</p>
@@ -1599,7 +1601,7 @@ is used.</p>
 </dl>
 <h2 id="rawconfigparser-objects">RawConfigParser Objects</h2>
 <dl class="py class">
-  <dt id="py:class:configparser.RawConfigParser"><em class="property">class</em> <code class="sig-name">RawConfigParser(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section=configparser.DEFAULTSECT, interpolation=BasicInterpolation(), converters={}, allow_unnamed_section=False)</code></dt>
+  <dt id="py:class:configparser.RawConfigParser" data-pagefind-title="configparser.RawConfigParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">RawConfigParser(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section=configparser.DEFAULTSECT, interpolation=BasicInterpolation(), converters={}, allow_unnamed_section=False)</code></dt>
   <dd><p>Legacy variant of the <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>.  It has interpolation
 disabled by default and allows for non-string section names, option
 names, and values via its unsafe <code>add_section</code> and <code>set</code> methods,
@@ -1630,7 +1632,7 @@ the values to be stored internally.  If you don’t want interpolation, you
 can use <code>ConfigParser(interpolation=None)</code>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:configparser.RawConfigParser.add_section"><code class="sig-name">add_section(section)</code></dt>
+  <dt id="py:method:configparser.RawConfigParser.add_section" data-pagefind-title="configparser.RawConfigParser.add_section" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_section(section)</code></dt>
   <dd><p>Add a section named <em>section</em> or <a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> to the instance.</p>
 <p>If the given section already exists, <a class="reference internal" href="configparser.html#py:exception:configparser.DuplicateSectionError"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> is
 raised. If the <em>default section</em> name is passed, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
@@ -1645,7 +1647,7 @@ sections.  This behaviour is unsupported and may cause internal errors.</p>
 <p>Added support for <a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:configparser.RawConfigParser.set"><code class="sig-name">set(section, option, value)</code></dt>
+  <dt id="py:method:configparser.RawConfigParser.set" data-pagefind-title="configparser.RawConfigParser.set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set(section, option, value)</code></dt>
   <dd><p>If the given section exists, set the given option to the specified value;
 otherwise raise <a class="reference internal" href="configparser.html#py:exception:configparser.NoSectionError"><code class="xref py exception docutils literal">NoSectionError</code></a>.  While it is possible to use
 <a class="reference internal" href="configparser.html#py:class:configparser.RawConfigParser"><code class="xref py class docutils literal">RawConfigParser</code></a> (or <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> with <em>raw</em> parameters
@@ -1662,17 +1664,17 @@ which does not allow such assignments to take place.</p>
 </dl>
 <h2 id="exceptions">Exceptions</h2>
 <dl class="py exception">
-  <dt id="py:exception:configparser.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
+  <dt id="py:exception:configparser.Error" data-pagefind-title="configparser.Error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>Base class for all other <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> exceptions.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.NoSectionError"><em class="property">exception</em> <code class="sig-name">NoSectionError</code></dt>
+  <dt id="py:exception:configparser.NoSectionError" data-pagefind-title="configparser.NoSectionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NoSectionError</code></dt>
   <dd><p>Exception raised when a specified section is not found.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.DuplicateSectionError"><em class="property">exception</em> <code class="sig-name">DuplicateSectionError</code></dt>
+  <dt id="py:exception:configparser.DuplicateSectionError" data-pagefind-title="configparser.DuplicateSectionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">DuplicateSectionError</code></dt>
   <dd><p>Exception raised if <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.add_section"><code class="xref py method docutils literal">add_section()</code></a> is called with the name of a section
 that is already present or in strict parsers when a section if found more
 than once in a single input file, string or dictionary.</p>
@@ -1684,7 +1686,7 @@ than once in a single input file, string or dictionary.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.DuplicateOptionError"><em class="property">exception</em> <code class="sig-name">DuplicateOptionError</code></dt>
+  <dt id="py:exception:configparser.DuplicateOptionError" data-pagefind-title="configparser.DuplicateOptionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">DuplicateOptionError</code></dt>
   <dd><p>Exception raised by strict parsers if a single option appears twice during
 reading from a single file, string or dictionary. This catches misspellings
 and case sensitivity-related errors, e.g. a dictionary may have two keys
@@ -1692,44 +1694,44 @@ representing the same case-insensitive configuration key.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.NoOptionError"><em class="property">exception</em> <code class="sig-name">NoOptionError</code></dt>
+  <dt id="py:exception:configparser.NoOptionError" data-pagefind-title="configparser.NoOptionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NoOptionError</code></dt>
   <dd><p>Exception raised when a specified option is not found in the specified
 section.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.InterpolationError"><em class="property">exception</em> <code class="sig-name">InterpolationError</code></dt>
+  <dt id="py:exception:configparser.InterpolationError" data-pagefind-title="configparser.InterpolationError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InterpolationError</code></dt>
   <dd><p>Base class for exceptions raised when problems occur performing string
 interpolation.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.InterpolationDepthError"><em class="property">exception</em> <code class="sig-name">InterpolationDepthError</code></dt>
+  <dt id="py:exception:configparser.InterpolationDepthError" data-pagefind-title="configparser.InterpolationDepthError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InterpolationDepthError</code></dt>
   <dd><p>Exception raised when string interpolation cannot be completed because the
 number of iterations exceeds <a class="reference internal" href="configparser.html#py:data:configparser.MAX_INTERPOLATION_DEPTH"><code class="xref py data docutils literal">MAX_INTERPOLATION_DEPTH</code></a>.  Subclass of
 <a class="reference internal" href="configparser.html#py:exception:configparser.InterpolationError"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.InterpolationMissingOptionError"><em class="property">exception</em> <code class="sig-name">InterpolationMissingOptionError</code></dt>
+  <dt id="py:exception:configparser.InterpolationMissingOptionError" data-pagefind-title="configparser.InterpolationMissingOptionError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InterpolationMissingOptionError</code></dt>
   <dd><p>Exception raised when an option referenced from a value does not exist.
 Subclass of <a class="reference internal" href="configparser.html#py:exception:configparser.InterpolationError"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.InterpolationSyntaxError"><em class="property">exception</em> <code class="sig-name">InterpolationSyntaxError</code></dt>
+  <dt id="py:exception:configparser.InterpolationSyntaxError" data-pagefind-title="configparser.InterpolationSyntaxError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InterpolationSyntaxError</code></dt>
   <dd><p>Exception raised when the source text into which substitutions are made does
 not conform to the required syntax.  Subclass of <a class="reference internal" href="configparser.html#py:exception:configparser.InterpolationError"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.MissingSectionHeaderError"><em class="property">exception</em> <code class="sig-name">MissingSectionHeaderError</code></dt>
+  <dt id="py:exception:configparser.MissingSectionHeaderError" data-pagefind-title="configparser.MissingSectionHeaderError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MissingSectionHeaderError</code></dt>
   <dd><p>Exception raised when attempting to parse a file which has no section
 headers.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.ParsingError"><em class="property">exception</em> <code class="sig-name">ParsingError</code></dt>
+  <dt id="py:exception:configparser.ParsingError" data-pagefind-title="configparser.ParsingError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ParsingError</code></dt>
   <dd><p>Exception raised when errors occur attempting to parse a file.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
@@ -1739,7 +1741,7 @@ removed.  They have been available using the name <code>source</code> since 3.2.
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.MultilineContinuationError"><em class="property">exception</em> <code class="sig-name">MultilineContinuationError</code></dt>
+  <dt id="py:exception:configparser.MultilineContinuationError" data-pagefind-title="configparser.MultilineContinuationError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">MultilineContinuationError</code></dt>
   <dd><p>Exception raised when a key without a corresponding value is continued with
 an indented line.</p>
 <div class="versionadded">
@@ -1748,7 +1750,7 @@ an indented line.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.UnnamedSectionDisabledError"><em class="property">exception</em> <code class="sig-name">UnnamedSectionDisabledError</code></dt>
+  <dt id="py:exception:configparser.UnnamedSectionDisabledError" data-pagefind-title="configparser.UnnamedSectionDisabledError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnnamedSectionDisabledError</code></dt>
   <dd><p>Exception raised when attempting to use the
 <a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> without enabling it.</p>
 <blockquote>
@@ -1759,7 +1761,7 @@ an indented line.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.InvalidWriteError"><em class="property">exception</em> <code class="sig-name">InvalidWriteError</code></dt>
+  <dt id="py:exception:configparser.InvalidWriteError" data-pagefind-title="configparser.InvalidWriteError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidWriteError</code></dt>
   <dd><p>Exception raised when an attempted <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.write"><code class="xref py method docutils literal">ConfigParser.write()</code></a> would not be parsed
 accurately with a future <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">ConfigParser.read()</code></a> call.</p>
 <p>Ex: Writing a key beginning with the <a class="reference internal" href="configparser.html#py:attribute:configparser.ConfigParser.SECTCRE"><code class="xref py attribute docutils literal">ConfigParser.SECTCRE</code></a> pattern

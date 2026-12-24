@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>unicodedata — Unicode Database — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -363,7 +365,7 @@
       
       <h1 id="unicodedata-unicode-database"><code class="xref py module docutils literal">unicodedata</code> — Unicode Database</h1>
 <dl class="py module">
-  <dt id="py:module:unicodedata"><code class="sig-name">unicodedata</code></dt>
+  <dt id="py:module:unicodedata" data-pagefind-title="unicodedata" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unicodedata</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -392,7 +394,7 @@ following functions:</p>
 this module.</p>
 </div>
 <dl class="py function">
-  <dt id="py:function:unicodedata.lookup"><code class="sig-name">lookup(name)</code></dt>
+  <dt id="py:function:unicodedata.lookup" data-pagefind-title="unicodedata.lookup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lookup(name)</code></dt>
   <dd><p>Look up character by name.  If a character with the given name is found, return
 the corresponding character.  If not found, <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is raised.
 For example:</p>
@@ -411,7 +413,7 @@ For example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.name"><code class="sig-name">name(chr, default=None, /)</code></dt>
+  <dt id="py:function:unicodedata.name" data-pagefind-title="unicodedata.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name(chr, default=None, /)</code></dt>
   <dd><p>Returns the name assigned to the character <em>chr</em> as a string. If no
 name is defined, <em>default</em> is returned, or, if not given, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
 raised. For example:</p>
@@ -423,7 +425,7 @@ raised. For example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.decimal"><code class="sig-name">decimal(chr, default=None, /)</code></dt>
+  <dt id="py:function:unicodedata.decimal" data-pagefind-title="unicodedata.decimal" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decimal(chr, default=None, /)</code></dt>
   <dd><p>Returns the decimal value assigned to the character <em>chr</em> as integer.
 If no such value is defined, <em>default</em> is returned, or, if not given,
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised. For example:</p>
@@ -435,7 +437,7 @@ If no such value is defined, <em>default</em> is returned, or, if not given,
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.digit"><code class="sig-name">digit(chr, default=None, /)</code></dt>
+  <dt id="py:function:unicodedata.digit" data-pagefind-title="unicodedata.digit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">digit(chr, default=None, /)</code></dt>
   <dd><p>Returns the digit value assigned to the character <em>chr</em> as integer.
 If no such value is defined, <em>default</em> is returned, or, if not given,
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised:</p>
@@ -445,7 +447,7 @@ If no such value is defined, <em>default</em> is returned, or, if not given,
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.numeric"><code class="sig-name">numeric(chr, default=None, /)</code></dt>
+  <dt id="py:function:unicodedata.numeric" data-pagefind-title="unicodedata.numeric" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">numeric(chr, default=None, /)</code></dt>
   <dd><p>Returns the numeric value assigned to the character <em>chr</em> as float.
 If no such value is defined, <em>default</em> is returned, or, if not given,
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised:</p>
@@ -455,7 +457,7 @@ If no such value is defined, <em>default</em> is returned, or, if not given,
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.category"><code class="sig-name">category(chr)</code></dt>
+  <dt id="py:function:unicodedata.category" data-pagefind-title="unicodedata.category" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">category(chr)</code></dt>
   <dd><p>Returns the general category assigned to the character <em>chr</em> as
 string. General category names consist of two letters.
 See the <a href="https://www.unicode.org/reports/tr44/tr44-34.html#General_Category_Values">General Category Values section of the Unicode Character
@@ -467,7 +469,7 @@ for a list of category codes. For example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.bidirectional"><code class="sig-name">bidirectional(chr)</code></dt>
+  <dt id="py:function:unicodedata.bidirectional" data-pagefind-title="unicodedata.bidirectional" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bidirectional(chr)</code></dt>
   <dd><p>Returns the bidirectional class assigned to the character <em>chr</em> as
 string. If no such value is defined, an empty string is returned.
 See the <a href="https://www.unicode.org/reports/tr44/tr44-34.html#Bidi_Class_Values">Bidirectional Class Values section of the Unicode Character
@@ -479,7 +481,7 @@ documentation for a list of bidirectional codes. For example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.combining"><code class="sig-name">combining(chr)</code></dt>
+  <dt id="py:function:unicodedata.combining" data-pagefind-title="unicodedata.combining" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">combining(chr)</code></dt>
   <dd><p>Returns the canonical combining class assigned to the character <em>chr</em>
 as integer. Returns <code>0</code> if no combining class is defined.
 See the <a href="https://www.unicode.org/reports/tr44/tr44-34.html#Canonical_Combining_Class_Values">Canonical Combining Class Values section of the Unicode Character
@@ -488,14 +490,14 @@ for more information.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.east_asian_width"><code class="sig-name">east_asian_width(chr)</code></dt>
+  <dt id="py:function:unicodedata.east_asian_width" data-pagefind-title="unicodedata.east_asian_width" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">east_asian_width(chr)</code></dt>
   <dd><p>Returns the east asian width assigned to the character <em>chr</em> as
 string. For a list of widths and or more information, see the
 <a href="https://www.unicode.org/reports/tr11/tr11-43.html">Unicode Standard Annex #11</a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.mirrored"><code class="sig-name">mirrored(chr)</code></dt>
+  <dt id="py:function:unicodedata.mirrored" data-pagefind-title="unicodedata.mirrored" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mirrored(chr)</code></dt>
   <dd><p>Returns the mirrored property assigned to the character <em>chr</em> as
 integer. Returns <code>1</code> if the character has been identified as a “mirrored”
 character in bidirectional text, <code>0</code> otherwise. For example:</p>
@@ -505,7 +507,7 @@ character in bidirectional text, <code>0</code> otherwise. For example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.decomposition"><code class="sig-name">decomposition(chr)</code></dt>
+  <dt id="py:function:unicodedata.decomposition" data-pagefind-title="unicodedata.decomposition" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decomposition(chr)</code></dt>
   <dd><p>Returns the character decomposition mapping assigned to the character
 <em>chr</em> as string. An empty string is returned in case no such mapping is
 defined. For example:</p>
@@ -515,7 +517,7 @@ defined. For example:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.normalize"><code class="sig-name">normalize(form, unistr)</code></dt>
+  <dt id="py:function:unicodedata.normalize" data-pagefind-title="unicodedata.normalize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">normalize(form, unistr)</code></dt>
   <dd><p>Return the normal form <em>form</em> for the Unicode string <em>unistr</em>. Valid values for
 <em>form</em> are ‘NFC’, ‘NFKC’, ‘NFD’, and ‘NFKD’.</p>
 <p>The Unicode standard defines various normalization forms of a Unicode string,
@@ -543,7 +545,7 @@ doesn’t, they may not compare equal.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:unicodedata.is_normalized"><code class="sig-name">is_normalized(form, unistr)</code></dt>
+  <dt id="py:function:unicodedata.is_normalized" data-pagefind-title="unicodedata.is_normalized" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_normalized(form, unistr)</code></dt>
   <dd><p>Return whether the Unicode string <em>unistr</em> is in the normal form <em>form</em>. Valid
 values for <em>form</em> are ‘NFC’, ‘NFKC’, ‘NFD’, and ‘NFKD’.</p>
 <div class="versionadded">
@@ -553,12 +555,12 @@ values for <em>form</em> are ‘NFC’, ‘NFKC’, ‘NFD’, and ‘NFKD’.</
 </dl>
 <p>In addition, the module exposes the following constant:</p>
 <dl class="py data">
-  <dt id="py:data:unicodedata.unidata_version"><code class="sig-name">unidata_version</code></dt>
+  <dt id="py:data:unicodedata.unidata_version" data-pagefind-title="unicodedata.unidata_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unidata_version</code></dt>
   <dd><p>The version of the Unicode database used in this module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:unicodedata.ucd_3_2_0"><code class="sig-name">ucd_3_2_0</code></dt>
+  <dt id="py:data:unicodedata.ucd_3_2_0" data-pagefind-title="unicodedata.ucd_3_2_0" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ucd_3_2_0</code></dt>
   <dd><p>This is an object that has the same methods as the entire module, but uses the
 Unicode database version 3.2 instead, for applications that require this
 specific version of the Unicode database (such as IDNA).</p>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>filecmp — File and Directory Comparisons — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="filecmp-file-and-directory-comparisons"><code class="xref py module docutils literal">filecmp</code> — File and Directory Comparisons</h1>
 <dl class="py module">
-  <dt id="py:module:filecmp"><code class="sig-name">filecmp</code></dt>
+  <dt id="py:module:filecmp" data-pagefind-title="filecmp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filecmp</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -389,7 +391,7 @@ with various optional time/correctness trade-offs. For comparing files,
 see also the <a class="reference internal" href="difflib.html#py:module:difflib" title="difflib: Helpers for computing differences between objects."><code class="xref py module docutils literal">difflib</code></a> module.</p>
 <p>The <a class="reference internal" href="filecmp.html#py:module:filecmp" title="filecmp: Compare files efficiently."><code class="xref py module docutils literal">filecmp</code></a> module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:filecmp.cmp"><code class="sig-name">cmp(f1, f2, shallow=True)</code></dt>
+  <dt id="py:function:filecmp.cmp" data-pagefind-title="filecmp.cmp" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cmp(f1, f2, shallow=True)</code></dt>
   <dd><p>Compare the files named <em>f1</em> and <em>f2</em>, returning <code>True</code> if they seem equal,
 <code>False</code> otherwise.</p>
 <p>If <em>shallow</em> is true and the <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a> signatures (file type, size, and
@@ -404,7 +406,7 @@ file changes.  The entire cache may be cleared using <a class="reference interna
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:filecmp.cmpfiles"><code class="sig-name">cmpfiles(dir1, dir2, common, shallow=True)</code></dt>
+  <dt id="py:function:filecmp.cmpfiles" data-pagefind-title="filecmp.cmpfiles" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cmpfiles(dir1, dir2, common, shallow=True)</code></dt>
   <dd><p>Compare the files in the two directories <em>dir1</em> and <em>dir2</em> whose names are
 given by <em>common</em>.</p>
 <p>Returns three lists of file names: <em>match</em>, <em>mismatch</em>,
@@ -421,7 +423,7 @@ one of the three returned lists.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:filecmp.clear_cache"><code class="sig-name">clear_cache()</code></dt>
+  <dt id="py:function:filecmp.clear_cache" data-pagefind-title="filecmp.clear_cache" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear_cache()</code></dt>
   <dd><p>Clear the filecmp cache. This may be useful if a file is compared so quickly
 after it is modified that it is within the mtime resolution of
 the underlying filesystem.</p>
@@ -433,7 +435,7 @@ the underlying filesystem.</p>
 <a id="dircmp-objects"></a>
 <h2 id="the-dircmp-class">The <a class="reference internal" href="filecmp.html#py:class:filecmp.dircmp"><code class="xref py class docutils literal">dircmp</code></a> class</h2>
 <dl class="py class">
-  <dt id="py:class:filecmp.dircmp"><em class="property">class</em> <code class="sig-name">dircmp(a, b, ignore=None, hide=None, *, shallow=True)</code></dt>
+  <dt id="py:class:filecmp.dircmp" data-pagefind-title="filecmp.dircmp" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">dircmp(a, b, ignore=None, hide=None, *, shallow=True)</code></dt>
   <dd><p>Construct a new directory comparison object, to compare the directories <em>a</em>
 and <em>b</em>.  <em>ignore</em> is a list of names to ignore, and defaults to
 <a class="reference internal" href="filecmp.html#py:data:filecmp.DEFAULT_IGNORES"><code class="xref py data docutils literal">filecmp.DEFAULT_IGNORES</code></a>.  <em>hide</em> is a list of names to hide, and
@@ -447,18 +449,18 @@ parameter.</p>
 </div>
 <p>The <a class="reference internal" href="filecmp.html#py:class:filecmp.dircmp"><code class="xref py class docutils literal">dircmp</code></a> class provides the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:filecmp.dircmp.report"><code class="sig-name">report()</code></dt>
+  <dt id="py:method:filecmp.dircmp.report" data-pagefind-title="filecmp.dircmp.report" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">report()</code></dt>
   <dd><p>Print (to <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a>) a comparison between <em>a</em> and <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:filecmp.dircmp.report_partial_closure"><code class="sig-name">report_partial_closure()</code></dt>
+  <dt id="py:method:filecmp.dircmp.report_partial_closure" data-pagefind-title="filecmp.dircmp.report_partial_closure" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">report_partial_closure()</code></dt>
   <dd><p>Print a comparison between <em>a</em> and <em>b</em> and common immediate
 subdirectories.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:filecmp.dircmp.report_full_closure"><code class="sig-name">report_full_closure()</code></dt>
+  <dt id="py:method:filecmp.dircmp.report_full_closure" data-pagefind-title="filecmp.dircmp.report_full_closure" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">report_full_closure()</code></dt>
   <dd><p>Print a comparison between <em>a</em> and <em>b</em> and common subdirectories
 (recursively).</p>
 </dd>
@@ -470,75 +472,75 @@ compared.</p>
 so there is no speed penalty if only those attributes which are lightweight
 to compute are used.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.left"><code class="sig-name">left</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.left" data-pagefind-title="filecmp.dircmp.left" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">left</code></dt>
   <dd><p>The directory <em>a</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.right"><code class="sig-name">right</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.right" data-pagefind-title="filecmp.dircmp.right" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">right</code></dt>
   <dd><p>The directory <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.left_list"><code class="sig-name">left_list</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.left_list" data-pagefind-title="filecmp.dircmp.left_list" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">left_list</code></dt>
   <dd><p>Files and subdirectories in <em>a</em>, filtered by <em>hide</em> and <em>ignore</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.right_list"><code class="sig-name">right_list</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.right_list" data-pagefind-title="filecmp.dircmp.right_list" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">right_list</code></dt>
   <dd><p>Files and subdirectories in <em>b</em>, filtered by <em>hide</em> and <em>ignore</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.common"><code class="sig-name">common</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.common" data-pagefind-title="filecmp.dircmp.common" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">common</code></dt>
   <dd><p>Files and subdirectories in both <em>a</em> and <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.left_only"><code class="sig-name">left_only</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.left_only" data-pagefind-title="filecmp.dircmp.left_only" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">left_only</code></dt>
   <dd><p>Files and subdirectories only in <em>a</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.right_only"><code class="sig-name">right_only</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.right_only" data-pagefind-title="filecmp.dircmp.right_only" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">right_only</code></dt>
   <dd><p>Files and subdirectories only in <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.common_dirs"><code class="sig-name">common_dirs</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.common_dirs" data-pagefind-title="filecmp.dircmp.common_dirs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">common_dirs</code></dt>
   <dd><p>Subdirectories in both <em>a</em> and <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.common_files"><code class="sig-name">common_files</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.common_files" data-pagefind-title="filecmp.dircmp.common_files" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">common_files</code></dt>
   <dd><p>Files in both <em>a</em> and <em>b</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.common_funny"><code class="sig-name">common_funny</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.common_funny" data-pagefind-title="filecmp.dircmp.common_funny" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">common_funny</code></dt>
   <dd><p>Names in both <em>a</em> and <em>b</em>, such that the type differs between the
 directories, or names for which <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a> reports an error.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.same_files"><code class="sig-name">same_files</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.same_files" data-pagefind-title="filecmp.dircmp.same_files" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">same_files</code></dt>
   <dd><p>Files which are identical in both <em>a</em> and <em>b</em>, using the class’s
 file comparison operator.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.diff_files"><code class="sig-name">diff_files</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.diff_files" data-pagefind-title="filecmp.dircmp.diff_files" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">diff_files</code></dt>
   <dd><p>Files which are in both <em>a</em> and <em>b</em>, whose contents differ according
 to the class’s file comparison operator.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.funny_files"><code class="sig-name">funny_files</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.funny_files" data-pagefind-title="filecmp.dircmp.funny_files" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">funny_files</code></dt>
   <dd><p>Files which are in both <em>a</em> and <em>b</em>, but could not be compared.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:filecmp.dircmp.subdirs"><code class="sig-name">subdirs</code></dt>
+  <dt id="py:attribute:filecmp.dircmp.subdirs" data-pagefind-title="filecmp.dircmp.subdirs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">subdirs</code></dt>
   <dd><p>A dictionary mapping names in <a class="reference internal" href="filecmp.html#py:attribute:filecmp.dircmp.common_dirs"><code class="xref py attribute docutils literal">common_dirs</code></a> to <a class="reference internal" href="filecmp.html#py:class:filecmp.dircmp"><code class="xref py class docutils literal">dircmp</code></a>
 instances (or MyDirCmp instances if this instance is of type MyDirCmp, a
 subclass of <a class="reference internal" href="filecmp.html#py:class:filecmp.dircmp"><code class="xref py class docutils literal">dircmp</code></a>).</p>
@@ -553,7 +555,7 @@ are the same type as <em>self</em>, if <em>self</em> is a subclass of
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:filecmp.DEFAULT_IGNORES"><code class="sig-name">DEFAULT_IGNORES</code></dt>
+  <dt id="py:data:filecmp.DEFAULT_IGNORES" data-pagefind-title="filecmp.DEFAULT_IGNORES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEFAULT_IGNORES</code></dt>
   <dd><div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>pty — Pseudo-terminal utilities — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -380,7 +382,7 @@
       
       <h1 id="pty-pseudo-terminal-utilities"><code class="xref py module docutils literal">pty</code> — Pseudo-terminal utilities</h1>
 <dl class="py module">
-  <dt id="py:module:pty"><code class="sig-name">pty</code></dt>
+  <dt id="py:module:pty" data-pagefind-title="pty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pty</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -405,7 +407,7 @@ tested on Linux, FreeBSD, and macOS (it is supposed to work on other POSIX
 platforms but it’s not been thoroughly tested).</p>
 <p>The <a class="reference internal" href="pty.html#py:module:pty" title="pty: Pseudo-Terminal Handling for Unix. (Unix)"><code class="xref py module docutils literal">pty</code></a> module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:pty.fork"><code class="sig-name">fork()</code></dt>
+  <dt id="py:function:pty.fork" data-pagefind-title="pty.fork" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fork()</code></dt>
   <dd><p>Fork. Connect the child’s controlling terminal to a pseudo-terminal. Return
 value is <code>(pid, fd)</code>. Note that the child  gets <em>pid</em> 0, and the <em>fd</em> is
 <em>invalid</em>. The parent’s return value is the <em>pid</em> of the child, and <em>fd</em> is a
@@ -419,14 +421,14 @@ higher-level system APIs, and that includes using <a class="reference internal" 
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pty.openpty"><code class="sig-name">openpty()</code></dt>
+  <dt id="py:function:pty.openpty" data-pagefind-title="pty.openpty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">openpty()</code></dt>
   <dd><p>Open a new pseudo-terminal pair, using <a class="reference internal" href="os.html#py:function:os.openpty"><code class="xref py function docutils literal">os.openpty()</code></a> if possible, or
 emulation code for generic Unix systems. Return a pair of file descriptors
 <code>(master, slave)</code>, for the master and the slave end, respectively.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:pty.spawn"><code class="sig-name">spawn(argv[, master_read[, stdin_read]])</code></dt>
+  <dt id="py:function:pty.spawn" data-pagefind-title="pty.spawn" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">spawn(argv[, master_read[, stdin_read]])</code></dt>
   <dd><p>Spawn a process, and connect its controlling terminal with the current
 process’s standard io. This is often used to baffle programs which insist on
 reading from the controlling terminal. It is expected that the process

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Introduction — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -331,7 +333,7 @@ defined closer to where they are useful (for example, <a class="reference intern
 Others of a more general utility are defined here.  This is not necessarily a
 complete listing.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_ABS"><code class="sig-name">Py_ABS(x)</code></dt>
+  <dt id="c:macro:Py_ABS" data-pagefind-title="Py_ABS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ABS(x)</code></dt>
   <dd><p>Return the absolute value of <code>x</code>.</p>
 <p>If the result cannot be represented (for example, if <code>x</code> has
 <code class="xref c macro docutils literal">INT_MIN</code> value for :c:expr:`int` type), the behavior is
@@ -342,7 +344,7 @@ undefined.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_ALWAYS_INLINE"><code class="sig-name">Py_ALWAYS_INLINE</code></dt>
+  <dt id="c:macro:Py_ALWAYS_INLINE" data-pagefind-title="Py_ALWAYS_INLINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ALWAYS_INLINE</code></dt>
   <dd><p>Ask the compiler to always inline a static inline function. The compiler can
 ignore it and decide to not inline the function.</p>
 <p>It can be used to inline performance critical static inline functions when
@@ -362,13 +364,13 @@ macro is defined), the <a class="reference internal" href="intro.html#c:macro:Py
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_CHARMASK"><code class="sig-name">Py_CHARMASK(c)</code></dt>
+  <dt id="c:macro:Py_CHARMASK" data-pagefind-title="Py_CHARMASK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_CHARMASK(c)</code></dt>
   <dd><p>Argument must be a character or an integer in the range [-128, 127] or [0,
 255].  This macro returns <code>c</code> cast to an <code>unsigned char</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_DEPRECATED"><code class="sig-name">Py_DEPRECATED(version)</code></dt>
+  <dt id="c:macro:Py_DEPRECATED" data-pagefind-title="Py_DEPRECATED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_DEPRECATED(version)</code></dt>
   <dd><p>Use this for deprecated declarations.  The macro must be placed before the
 symbol name.</p>
 <p>Example:</p>
@@ -381,26 +383,26 @@ symbol name.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_GETENV"><code class="sig-name">Py_GETENV(s)</code></dt>
+  <dt id="c:macro:Py_GETENV" data-pagefind-title="Py_GETENV" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_GETENV(s)</code></dt>
   <dd><p>Like <code>getenv(s)</code>, but returns <code>NULL</code> if <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-E"><code class="xref std cmdoption docutils literal">-E</code></a> was passed on the
 command line (see <a class="reference internal" href="init_config.html#c:member:PyConfig.use_environment"><code class="xref c member docutils literal">PyConfig.use_environment</code></a>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_LOCAL"><code class="sig-name">Py_LOCAL(type)</code></dt>
+  <dt id="c:macro:Py_LOCAL" data-pagefind-title="Py_LOCAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_LOCAL(type)</code></dt>
   <dd><p>Declare a function returning the specified <em>type</em> using a fast-calling
 qualifier for functions that are local to the current file.
 Semantically, this is equivalent to <code>static type</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_LOCAL_INLINE"><code class="sig-name">Py_LOCAL_INLINE(type)</code></dt>
+  <dt id="c:macro:Py_LOCAL_INLINE" data-pagefind-title="Py_LOCAL_INLINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_LOCAL_INLINE(type)</code></dt>
   <dd><p>Equivalent to <a class="reference internal" href="intro.html#c:macro:Py_LOCAL"><code class="xref c macro docutils literal">Py_LOCAL</code></a> but additionally requests the function
 be inlined.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MAX"><code class="sig-name">Py_MAX(x, y)</code></dt>
+  <dt id="c:macro:Py_MAX" data-pagefind-title="Py_MAX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MAX(x, y)</code></dt>
   <dd><p>Return the maximum value between <code>x</code> and <code>y</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -408,7 +410,7 @@ be inlined.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MEMBER_SIZE"><code class="sig-name">Py_MEMBER_SIZE(type, member)</code></dt>
+  <dt id="c:macro:Py_MEMBER_SIZE" data-pagefind-title="Py_MEMBER_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MEMBER_SIZE(type, member)</code></dt>
   <dd><p>Return the size of a structure (<code>type</code>) <code>member</code> in bytes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -416,7 +418,7 @@ be inlined.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MEMCPY"><code class="sig-name">Py_MEMCPY(dest, src, n)</code></dt>
+  <dt id="c:macro:Py_MEMCPY" data-pagefind-title="Py_MEMCPY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MEMCPY(dest, src, n)</code></dt>
   <dd><p>This is a <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> alias to <code class="xref c function docutils literal">memcpy()</code>.
 Use <code class="xref c function docutils literal">memcpy()</code> directly instead.</p>
 <div class="deprecated">
@@ -426,7 +428,7 @@ Use <code class="xref c function docutils literal">memcpy()</code> directly inst
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MIN"><code class="sig-name">Py_MIN(x, y)</code></dt>
+  <dt id="c:macro:Py_MIN" data-pagefind-title="Py_MIN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MIN(x, y)</code></dt>
   <dd><p>Return the minimum value between <code>x</code> and <code>y</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -434,7 +436,7 @@ Use <code class="xref c function docutils literal">memcpy()</code> directly inst
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_NO_INLINE"><code class="sig-name">Py_NO_INLINE</code></dt>
+  <dt id="c:macro:Py_NO_INLINE" data-pagefind-title="Py_NO_INLINE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_NO_INLINE</code></dt>
   <dd><p>Disable inlining on a function. For example, it reduces the C stack
 consumption: useful on LTO+PGO builds which heavily inline code (see
 33720).</p>
@@ -447,7 +449,7 @@ consumption: useful on LTO+PGO builds which heavily inline code (see
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_STRINGIFY"><code class="sig-name">Py_STRINGIFY(x)</code></dt>
+  <dt id="c:macro:Py_STRINGIFY" data-pagefind-title="Py_STRINGIFY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_STRINGIFY(x)</code></dt>
   <dd><p>Convert <code>x</code> to a C string.  E.g. <code>Py_STRINGIFY(123)</code> returns
 <code>"123"</code>.</p>
 <div class="versionadded">
@@ -456,7 +458,7 @@ consumption: useful on LTO+PGO builds which heavily inline code (see
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_UNREACHABLE"><code class="sig-name">Py_UNREACHABLE()</code></dt>
+  <dt id="c:macro:Py_UNREACHABLE" data-pagefind-title="Py_UNREACHABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UNREACHABLE()</code></dt>
   <dd><p>Use this when you have a code path that cannot be reached by design.
 For example, in the <code>default:</code> clause in a <code>switch</code> statement for which
 all possible values are covered in <code>case</code> statements.  Use this in places
@@ -477,7 +479,7 @@ be reported to caller, <a class="reference internal" href="sys.html#c:function:P
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_UNUSED"><code class="sig-name">Py_UNUSED(arg)</code></dt>
+  <dt id="c:macro:Py_UNUSED" data-pagefind-title="Py_UNUSED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_UNUSED(arg)</code></dt>
   <dd><p>Use this for unused arguments in a function definition to silence compiler
 warnings. Example: <code>int func(int a, int Py_UNUSED(b)) { return a; }</code>.</p>
 <div class="versionadded">
@@ -486,7 +488,7 @@ warnings. Example: <code>int func(int a, int Py_UNUSED(b)) { return a; }</code>.
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_BUILD_ASSERT"><code class="sig-name">Py_BUILD_ASSERT(cond)</code></dt>
+  <dt id="c:macro:Py_BUILD_ASSERT" data-pagefind-title="Py_BUILD_ASSERT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_BUILD_ASSERT(cond)</code></dt>
   <dd><p>Asserts a compile-time condition <em>cond</em>, as a statement.
 The build will fail if the condition is false or cannot be evaluated at compile time.</p>
 <p>For example:</p>
@@ -498,7 +500,7 @@ The build will fail if the condition is false or cannot be evaluated at compile 
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_BUILD_ASSERT_EXPR"><code class="sig-name">Py_BUILD_ASSERT_EXPR(cond)</code></dt>
+  <dt id="c:macro:Py_BUILD_ASSERT_EXPR" data-pagefind-title="Py_BUILD_ASSERT_EXPR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_BUILD_ASSERT_EXPR(cond)</code></dt>
   <dd><p>Asserts a compile-time condition <em>cond</em>, as an expression that evaluates to <code>0</code>.
 The build will fail if the condition is false or cannot be evaluated at compile time.</p>
 <p>For example:</p>
@@ -511,7 +513,7 @@ The build will fail if the condition is false or cannot be evaluated at compile 
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyDoc_STRVAR"><code class="sig-name">PyDoc_STRVAR(name, str)</code></dt>
+  <dt id="c:macro:PyDoc_STRVAR" data-pagefind-title="PyDoc_STRVAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDoc_STRVAR(name, str)</code></dt>
   <dd><p>Creates a variable with name <em>name</em> that can be used in docstrings.
 If Python is built without docstrings, the value will be empty.</p>
 <p>Use <a class="reference internal" href="intro.html#c:macro:PyDoc_STRVAR"><code class="xref c macro docutils literal">PyDoc_STRVAR</code></a> for docstrings to support building
@@ -528,7 +530,7 @@ Python without docstrings, as specified in <span class="target" id="index-18"></
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyDoc_STR"><code class="sig-name">PyDoc_STR(str)</code></dt>
+  <dt id="c:macro:PyDoc_STR" data-pagefind-title="PyDoc_STR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDoc_STR(str)</code></dt>
   <dd><p>Creates a docstring for the given input string or an empty string
 if docstrings are disabled.</p>
 <p>Use <a class="reference internal" href="intro.html#c:macro:PyDoc_STR"><code class="xref c macro docutils literal">PyDoc_STR</code></a> in specifying docstrings to support
@@ -543,7 +545,7 @@ building Python without docstrings, as specified in <span class="target" id="ind
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyDoc_VAR"><code class="sig-name">PyDoc_VAR(name)</code></dt>
+  <dt id="c:macro:PyDoc_VAR" data-pagefind-title="PyDoc_VAR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyDoc_VAR(name)</code></dt>
   <dd><p>Declares a static character array variable with the given name <em>name</em>.</p>
 <p>For example:</p>
 <div class="highlight hl-code"><pre>
@@ -552,7 +554,7 @@ building Python without docstrings, as specified in <span class="target" id="ind
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_ARRAY_LENGTH"><code class="sig-name">Py_ARRAY_LENGTH(array)</code></dt>
+  <dt id="c:macro:Py_ARRAY_LENGTH" data-pagefind-title="Py_ARRAY_LENGTH" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ARRAY_LENGTH(array)</code></dt>
   <dd><p>Compute the length of a statically allocated C array at compile time.</p>
 <p>The <em>array</em> argument must be a C array with a size known at compile time.
 Passing an array with an unknown size, such as a heap-allocated array,
@@ -803,7 +805,7 @@ data attributes of a new object type, and another is used to describe the value
 of a complex number.  These will  be discussed together with the functions that
 use them.</p>
 <dl class="c type">
-  <dt id="c:type:Py_ssize_t"><code class="sig-name">Py_ssize_t</code></dt>
+  <dt id="c:type:Py_ssize_t" data-pagefind-title="Py_ssize_t" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t</code></dt>
   <dd><p>A signed integral type such that <code>sizeof(Py_ssize_t) == sizeof(size_t)</code>.
 C99 doesn’t define such a thing directly (size_t is an unsigned integral type).
 See <span class="target" id="index-20"></span><a class="pep reference external" href="https://peps.python.org/pep-0353/"><strong>PEP 353</strong></a> for details. <code>PY_SSIZE_T_MAX</code> is the largest positive value
@@ -993,7 +995,7 @@ available that support tracing of reference counts, debugging the memory
 allocator, or low-level profiling of the main interpreter loop.  Only the most
 frequently used builds will be described in the remainder of this section.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_DEBUG"><code class="sig-name">Py_DEBUG</code></dt>
+  <dt id="c:macro:Py_DEBUG" data-pagefind-title="Py_DEBUG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_DEBUG</code></dt>
   <dd></dd>
 </dl>
 <p>Compiling the interpreter with the <code class="xref c macro docutils literal">Py_DEBUG</code> macro defined produces

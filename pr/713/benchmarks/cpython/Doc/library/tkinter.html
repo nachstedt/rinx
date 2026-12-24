@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tkinter — Python interface to Tcl&#x2f;Tk — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -405,7 +407,7 @@
       
       <h1 id="tkinter-python-interface-to-tcl-tk"><code class="xref py module docutils literal">tkinter</code> — Python interface to Tcl/Tk</h1>
 <dl class="py module">
-  <dt id="py:module:tkinter"><code class="sig-name">tkinter</code></dt>
+  <dt id="py:module:tkinter" data-pagefind-title="tkinter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tkinter</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -549,7 +551,7 @@ the modern themed widget set and API:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">tkinter</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-constant hl-language hl-import-all hl-python">*</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">tkinter</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">ttk</span></span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:tkinter.Tk"><em class="property">class</em> <code class="sig-name">Tk(screenName=None, baseName=None, className='Tk', useTk=True, sync=False, use=None)</code></dt>
+  <dt id="py:class:tkinter.Tk" data-pagefind-title="tkinter.Tk" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Tk(screenName=None, baseName=None, className='Tk', useTk=True, sync=False, use=None)</code></dt>
   <dd><p>Construct a toplevel Tk widget, which is usually the main window of an
 application, and initialize a Tcl interpreter for this widget.  Each
 instance has its own associated Tcl interpreter.</p>
@@ -593,7 +595,7 @@ interpreter and calls <a class="reference internal" href="functions.html#py:func
 profile files is the :envvar:`HOME` environment variable or, if that
 isn’t defined, then <a class="reference internal" href="os.html#py:data:os.curdir"><code class="xref py data docutils literal">os.curdir</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tkinter.Tk.tk"><code class="sig-name">tk</code></dt>
+  <dt id="py:attribute:tkinter.Tk.tk" data-pagefind-title="tkinter.Tk.tk" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tk</code></dt>
   <dd><p>The Tk application object created by instantiating <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a>.  This
 provides access to the Tcl interpreter.  Each widget that is attached
 the same instance of <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> has the same value for its <a class="reference internal" href="tkinter.html#py:attribute:tkinter.Tk.tk"><code class="xref py attribute docutils literal">tk</code></a>
@@ -601,7 +603,7 @@ attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tkinter.Tk.master"><code class="sig-name">master</code></dt>
+  <dt id="py:attribute:tkinter.Tk.master" data-pagefind-title="tkinter.Tk.master" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">master</code></dt>
   <dd><p>The widget object that contains this widget.  For <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a>, the
 <em>master</em> is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> because it is the main window.  The terms
 <em>master</em> and <em>parent</em> are similar and sometimes used interchangeably
@@ -612,7 +614,7 @@ string of the widget name whereas <a class="reference internal" href="tkinter.ht
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tkinter.Tk.children"><code class="sig-name">children</code></dt>
+  <dt id="py:attribute:tkinter.Tk.children" data-pagefind-title="tkinter.Tk.children" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">children</code></dt>
   <dd><p>The immediate descendants of this widget as a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> with the
 child widget names as the keys and the child instance objects as the
 values.</p>
@@ -621,7 +623,7 @@ values.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tkinter.Tcl"><code class="sig-name">Tcl(screenName=None, baseName=None, className='Tk', useTk=False)</code></dt>
+  <dt id="py:function:tkinter.Tcl" data-pagefind-title="tkinter.Tcl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Tcl(screenName=None, baseName=None, className='Tk', useTk=False)</code></dt>
   <dd><p>The <a class="reference internal" href="tkinter.html#py:function:tkinter.Tcl"><code class="xref py function docutils literal">Tcl()</code></a> function is a factory function which creates an object much like
 that created by the <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> class, except that it does not initialize the Tk
 subsystem.  This is most often useful when driving the Tcl interpreter in an
@@ -664,7 +666,7 @@ for many of the classic widgets in the main <a class="reference internal" href="
 </dl>
 <p>Additional modules:</p>
 <dl class="py module">
-  <dt id="py:module:_tkinter"><code class="sig-name">_tkinter</code></dt>
+  <dt id="py:module:_tkinter" data-pagefind-title="_tkinter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_tkinter</code></dt>
   <dd></dd>
 </dl>
 <dl>
@@ -1453,7 +1455,7 @@ For sockets, the <a class="reference internal" href="socket.html#py:method:socke
 <a class="reference internal" href="socket.html#py:method:socket.socket.recvfrom"><code class="xref py method docutils literal">recvfrom()</code></a> methods will work fine; for other files,
 use raw reads or <code>os.read(file.fileno(), maxbytecount)</code>.</p>
 <dl class="py method">
-  <dt id="py:method:_tkinter.Widget.tk.createfilehandler"><code class="sig-name">Widget.tk.createfilehandler(file, mask, func)</code></dt>
+  <dt id="py:method:_tkinter.Widget.tk.createfilehandler" data-pagefind-title="_tkinter.Widget.tk.createfilehandler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Widget.tk.createfilehandler(file, mask, func)</code></dt>
   <dd><p>Registers the file handler callback function <em>func</em>. The <em>file</em> argument
 may either be an object with a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno()</code></a> method (such as
 a file or socket object), or an integer file descriptor. The <em>mask</em>
@@ -1464,14 +1466,14 @@ The callback is called as follows:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:_tkinter.Widget.tk.deletefilehandler"><code class="sig-name">Widget.tk.deletefilehandler(file)</code></dt>
+  <dt id="py:method:_tkinter.Widget.tk.deletefilehandler" data-pagefind-title="_tkinter.Widget.tk.deletefilehandler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Widget.tk.deletefilehandler(file)</code></dt>
   <dd><p>Unregisters a file handler.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:_tkinter.READABLE"><code class="sig-name">READABLE</code></dt>
-  <dt id="py:data:_tkinter.WRITABLE"><code class="sig-name">WRITABLE</code></dt>
-  <dt id="py:data:_tkinter.EXCEPTION"><code class="sig-name">EXCEPTION</code></dt>
+  <dt id="py:data:_tkinter.READABLE" data-pagefind-title="_tkinter.READABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">READABLE</code></dt>
+  <dt id="py:data:_tkinter.WRITABLE" data-pagefind-title="_tkinter.WRITABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">WRITABLE</code></dt>
+  <dt id="py:data:_tkinter.EXCEPTION" data-pagefind-title="_tkinter.EXCEPTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EXCEPTION</code></dt>
   <dd><p>Constants used in the <em>mask</em> arguments.</p>
 </dd>
 </dl>

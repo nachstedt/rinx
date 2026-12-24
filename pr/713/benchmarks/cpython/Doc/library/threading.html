@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>threading — Thread-based parallelism — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -400,7 +402,7 @@
       
       <h1 id="threading-thread-based-parallelism"><code class="xref py module docutils literal">threading</code> — Thread-based parallelism</h1>
 <dl class="py module">
-  <dt id="py:module:threading"><code class="sig-name">threading</code></dt>
+  <dt id="py:module:threading" data-pagefind-title="threading" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">threading</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/threading.py`</p>
@@ -501,14 +503,14 @@ feature is not available by default (see <span class="target" id="index-4"></spa
 <h2 id="reference">Reference</h2>
 <p>This module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:threading.active_count"><code class="sig-name">active_count()</code></dt>
+  <dt id="py:function:threading.active_count" data-pagefind-title="threading.active_count" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">active_count()</code></dt>
   <dd><p>Return the number of <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> objects currently alive.  The returned
 count is equal to the length of the list returned by <a class="reference internal" href="threading.html#py:function:threading.enumerate"><code class="xref py function docutils literal">enumerate()</code></a>.</p>
 <p>The function <code>activeCount</code> is a deprecated alias for this function.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.current_thread"><code class="sig-name">current_thread()</code></dt>
+  <dt id="py:function:threading.current_thread" data-pagefind-title="threading.current_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">current_thread()</code></dt>
   <dd><p>Return the current <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> object, corresponding to the caller’s thread
 of control.  If the caller’s thread of control was not created through the
 <code class="xref py module docutils literal">threading</code> module, a dummy thread object with limited functionality is
@@ -517,7 +519,7 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.excepthook"><code class="sig-name">excepthook(args, /)</code></dt>
+  <dt id="py:function:threading.excepthook" data-pagefind-title="threading.excepthook" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">excepthook(args, /)</code></dt>
   <dd><p>Handle uncaught exception raised by <a href="#" class="broken-link"><code class="xref py function docutils literal">Thread.run()</code></a>.</p>
 <p>The <em>args</em> argument has the following attributes:</p>
 <ul>
@@ -552,7 +554,7 @@ hook completes to avoid resurrecting objects.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:threading.__excepthook__"><code class="sig-name">__excepthook__</code></dt>
+  <dt id="py:data:threading.__excepthook__" data-pagefind-title="threading.__excepthook__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__excepthook__</code></dt>
   <dd><p>Holds the original value of <a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook()</code></a>. It is saved so that the
 original value can be restored in case they happen to get replaced with
 broken or alternative objects.</p>
@@ -562,7 +564,7 @@ broken or alternative objects.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.get_ident"><code class="sig-name">get_ident()</code></dt>
+  <dt id="py:function:threading.get_ident" data-pagefind-title="threading.get_ident" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_ident()</code></dt>
   <dd><p>Return the ‘thread identifier’ of the current thread.  This is a nonzero
 integer.  Its value has no direct meaning; it is intended as a magic cookie
 to be used e.g. to index a dictionary of thread-specific data.  Thread
@@ -574,7 +576,7 @@ created.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.get_native_id"><code class="sig-name">get_native_id()</code></dt>
+  <dt id="py:function:threading.get_native_id" data-pagefind-title="threading.get_native_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_native_id()</code></dt>
   <dd><p>Return the native integral Thread ID of the current thread assigned by the kernel.
 This is a non-negative integer.
 Its value may be used to uniquely identify this particular thread system-wide
@@ -593,7 +595,7 @@ Its value may be used to uniquely identify this particular thread system-wide
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.enumerate"><code class="sig-name">enumerate()</code></dt>
+  <dt id="py:function:threading.enumerate" data-pagefind-title="threading.enumerate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enumerate()</code></dt>
   <dd><p>Return a list of all <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> objects currently active.  The list
 includes daemonic threads and dummy thread objects created by
 <a class="reference internal" href="threading.html#py:function:threading.current_thread"><code class="xref py function docutils literal">current_thread()</code></a>.  It excludes terminated threads and threads
@@ -602,7 +604,7 @@ of the result, even when terminated.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.main_thread"><code class="sig-name">main_thread()</code></dt>
+  <dt id="py:function:threading.main_thread" data-pagefind-title="threading.main_thread" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">main_thread()</code></dt>
   <dd><p>Return the main <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> object.  In normal conditions, the
 main thread is the thread from which the Python interpreter was
 started.</p>
@@ -612,7 +614,7 @@ started.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.settrace"><code class="sig-name">settrace(func)</code></dt>
+  <dt id="py:function:threading.settrace" data-pagefind-title="threading.settrace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">settrace(func)</code></dt>
   <dd><span id="index-0"></span>
 <p>Set a trace function for all threads started from the <code class="xref py module docutils literal">threading</code> module.
 The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace()</code></a> for each thread, before its
@@ -620,7 +622,7 @@ The <em>func</em> will be passed to  <a class="reference internal" href="sys.htm
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.settrace_all_threads"><code class="sig-name">settrace_all_threads(func)</code></dt>
+  <dt id="py:function:threading.settrace_all_threads" data-pagefind-title="threading.settrace_all_threads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">settrace_all_threads(func)</code></dt>
   <dd><p>Set a trace function for all threads started from the <code class="xref py module docutils literal">threading</code> module
 and all Python threads that are currently executing.</p>
 <p>The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace()</code></a> for each thread, before its
@@ -631,7 +633,7 @@ and all Python threads that are currently executing.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.gettrace"><code class="sig-name">gettrace()</code></dt>
+  <dt id="py:function:threading.gettrace" data-pagefind-title="threading.gettrace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gettrace()</code></dt>
   <dd><span id="index-1"></span>
 <p>Get the trace function as set by <a class="reference internal" href="threading.html#py:function:threading.settrace"><code class="xref py function docutils literal">settrace()</code></a>.</p>
 <div class="versionadded">
@@ -640,7 +642,7 @@ and all Python threads that are currently executing.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.setprofile"><code class="sig-name">setprofile(func)</code></dt>
+  <dt id="py:function:threading.setprofile" data-pagefind-title="threading.setprofile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setprofile(func)</code></dt>
   <dd><span id="index-2"></span>
 <p>Set a profile function for all threads started from the <code class="xref py module docutils literal">threading</code> module.
 The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile()</code></a> for each thread, before its
@@ -648,7 +650,7 @@ The <em>func</em> will be passed to  <a class="reference internal" href="sys.htm
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.setprofile_all_threads"><code class="sig-name">setprofile_all_threads(func)</code></dt>
+  <dt id="py:function:threading.setprofile_all_threads" data-pagefind-title="threading.setprofile_all_threads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setprofile_all_threads(func)</code></dt>
   <dd><p>Set a profile function for all threads started from the <code class="xref py module docutils literal">threading</code> module
 and all Python threads that are currently executing.</p>
 <p>The <em>func</em> will be passed to  <a class="reference internal" href="sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile()</code></a> for each thread, before its
@@ -659,7 +661,7 @@ and all Python threads that are currently executing.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.getprofile"><code class="sig-name">getprofile()</code></dt>
+  <dt id="py:function:threading.getprofile" data-pagefind-title="threading.getprofile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getprofile()</code></dt>
   <dd><span id="index-3"></span>
 <p>Get the profiler function as set by <a class="reference internal" href="threading.html#py:function:threading.setprofile"><code class="xref py function docutils literal">setprofile()</code></a>.</p>
 <div class="versionadded">
@@ -668,7 +670,7 @@ and all Python threads that are currently executing.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:threading.stack_size"><code class="sig-name">stack_size([size])</code></dt>
+  <dt id="py:function:threading.stack_size" data-pagefind-title="threading.stack_size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stack_size([size])</code></dt>
   <dd><p>Return the thread stack size used when creating new threads.  The optional
 <em>size</em> argument specifies the stack size to be used for subsequently created
 threads, and must be 0 (use platform or configured default) or a positive
@@ -693,7 +695,7 @@ the suggested approach in the absence of more specific information).</p>
 </dl>
 <p>This module also defines the following constant:</p>
 <dl class="py data">
-  <dt id="py:data:threading.TIMEOUT_MAX"><code class="sig-name">TIMEOUT_MAX</code></dt>
+  <dt id="py:data:threading.TIMEOUT_MAX" data-pagefind-title="threading.TIMEOUT_MAX" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">TIMEOUT_MAX</code></dt>
   <dd><p>The maximum value allowed for the <em>timeout</em> parameter of blocking functions
 (<a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire()</code></a>, <a class="reference internal" href="threading.html#py:method:threading.RLock.acquire"><code class="xref py method docutils literal">RLock.acquire()</code></a>, <a class="reference internal" href="threading.html#py:method:threading.Condition.wait"><code class="xref py method docutils literal">Condition.wait()</code></a>, etc.).
 Specifying a timeout greater than this value will raise an
@@ -820,7 +822,7 @@ thread local. They are shared across threads:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mydata</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">number</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">11</span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:threading.local"><em class="property">class</em> <code class="sig-name">local()</code></dt>
+  <dt id="py:class:threading.local" data-pagefind-title="threading.local" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">local()</code></dt>
   <dd><p>A class that represents thread-local data.</p>
 </dd>
 </dl>
@@ -867,7 +869,7 @@ thread objects have limited functionality; they are always considered alive and
 daemonic, and cannot be <a href="threading.html#meth-thread-join">joined</a>.  They are never deleted,
 since it is impossible to detect the termination of alien threads.</p>
 <dl class="py class">
-  <dt id="py:class:threading.Thread"><em class="property">class</em> <code class="sig-name">Thread(group=None, target=None, name=None, args=(), kwargs={}, *, daemon=None, context=None)</code></dt>
+  <dt id="py:class:threading.Thread" data-pagefind-title="threading.Thread" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Thread(group=None, target=None, name=None, args=(), kwargs={}, *, daemon=None, context=None)</code></dt>
   <dd><p>This constructor should always be called with keyword arguments.  Arguments
 are:</p>
 <p><em>group</em> should be <code>None</code>; reserved for future extension when a
@@ -909,7 +911,7 @@ the thread.</p>
 <p>Added the <em>context</em> parameter.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:threading.Thread.start"><code class="sig-name">start()</code></dt>
+  <dt id="py:method:threading.Thread.start" data-pagefind-title="threading.Thread.start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start()</code></dt>
   <dd><p>Start the thread’s activity.</p>
 <p>It must be called at most once per thread object.  It arranges for the
 object’s <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method to be invoked in a separate thread
@@ -926,7 +928,7 @@ operating system thread name limits.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Thread.run"><code class="sig-name">run()</code></dt>
+  <dt id="py:method:threading.Thread.run" data-pagefind-title="threading.Thread.run" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">run()</code></dt>
   <dd><p>Method representing the thread’s activity.</p>
 <p>You may override this method in a subclass.  The standard <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a>
 method invokes the callable object passed to the object’s constructor as
@@ -947,7 +949,7 @@ could achieve the same effect.</p>
 </dl>
 <a id="meth-thread-join"></a>
 <dl class="py method">
-  <dt id="py:method:threading.Thread.join"><code class="sig-name">join(timeout=None)</code></dt>
+  <dt id="py:method:threading.Thread.join" data-pagefind-title="threading.Thread.join" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">join(timeout=None)</code></dt>
   <dd><p>Wait until the thread terminates. This blocks the calling thread until
 the thread whose <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join()</code></a> method is called terminates – either
 normally or through an unhandled exception – or until the optional
@@ -975,7 +977,7 @@ raises a <a class="reference internal" href="exceptions.html#py:exception:Python
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:threading.Thread.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:threading.Thread.name" data-pagefind-title="threading.Thread.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>A string used for identification purposes only. It has no semantics.
 Multiple threads may be given the same name.  The initial name is set by
 the constructor.</p>
@@ -989,8 +991,8 @@ different thread only updates the Python Thread object.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Thread.getName"><code class="sig-name">getName()</code></dt>
-  <dt id="py:method:threading.Thread.setName"><code class="sig-name">setName()</code></dt>
+  <dt id="py:method:threading.Thread.getName" data-pagefind-title="threading.Thread.getName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getName()</code></dt>
+  <dt id="py:method:threading.Thread.setName" data-pagefind-title="threading.Thread.setName" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setName()</code></dt>
   <dd><p>Deprecated getter/setter API for <a class="reference internal" href="threading.html#py:attribute:threading.Thread.name"><code class="xref py attribute docutils literal">name</code></a>; use it directly as a
 property instead.</p>
 <div class="deprecated">
@@ -999,7 +1001,7 @@ property instead.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:threading.Thread.ident"><code class="sig-name">ident</code></dt>
+  <dt id="py:attribute:threading.Thread.ident" data-pagefind-title="threading.Thread.ident" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ident</code></dt>
   <dd><p>The ‘thread identifier’ of this thread or <code>None</code> if the thread has not
 been started.  This is a nonzero integer.  See the <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">get_ident()</code></a>
 function.  Thread identifiers may be recycled when a thread exits and
@@ -1008,7 +1010,7 @@ thread has exited.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:threading.Thread.native_id"><code class="sig-name">native_id</code></dt>
+  <dt id="py:attribute:threading.Thread.native_id" data-pagefind-title="threading.Thread.native_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">native_id</code></dt>
   <dd><p>The Thread ID (<code>TID</code>) of this thread, as assigned by the OS (kernel).
 This is a non-negative integer, or <code>None</code> if the thread has not
 been started. See the <a class="reference internal" href="threading.html#py:function:threading.get_native_id"><code class="xref py function docutils literal">get_native_id()</code></a> function.
@@ -1031,7 +1033,7 @@ has been terminated.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Thread.is_alive"><code class="sig-name">is_alive()</code></dt>
+  <dt id="py:method:threading.Thread.is_alive" data-pagefind-title="threading.Thread.is_alive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_alive()</code></dt>
   <dd><p>Return whether the thread is alive.</p>
 <p>This method returns <code>True</code> just before the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method
 starts until just after the <a class="reference internal" href="threading.html#py:method:threading.Thread.run"><code class="xref py method docutils literal">run()</code></a> method terminates.  The
@@ -1039,7 +1041,7 @@ module function <a class="reference internal" href="threading.html#py:function:t
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:threading.Thread.daemon"><code class="sig-name">daemon</code></dt>
+  <dt id="py:attribute:threading.Thread.daemon" data-pagefind-title="threading.Thread.daemon" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">daemon</code></dt>
   <dd><p>A boolean value indicating whether this thread is a daemon thread (<code>True</code>)
 or not (<code>False</code>).  This must be set before <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start()</code></a> is called,
 otherwise <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.  Its initial value is inherited
@@ -1050,8 +1052,8 @@ therefore all threads created in the main thread default to
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Thread.isDaemon"><code class="sig-name">isDaemon()</code></dt>
-  <dt id="py:method:threading.Thread.setDaemon"><code class="sig-name">setDaemon()</code></dt>
+  <dt id="py:method:threading.Thread.isDaemon" data-pagefind-title="threading.Thread.isDaemon" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isDaemon()</code></dt>
+  <dt id="py:method:threading.Thread.setDaemon" data-pagefind-title="threading.Thread.setDaemon" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setDaemon()</code></dt>
   <dd><p>Deprecated getter/setter API for <a class="reference internal" href="threading.html#py:attribute:threading.Thread.daemon"><code class="xref py attribute docutils literal">daemon</code></a>; use it directly as a
 property instead.</p>
 <div class="deprecated">
@@ -1083,7 +1085,7 @@ call resets the state to unlocked; which one of the waiting threads proceeds
 is not defined, and may vary across implementations.</p>
 <p>All methods are executed atomically.</p>
 <dl class="py class">
-  <dt id="py:class:threading.Lock"><em class="property">class</em> <code class="sig-name">Lock()</code></dt>
+  <dt id="py:class:threading.Lock" data-pagefind-title="threading.Lock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Lock()</code></dt>
   <dd><p>The class implementing primitive lock objects.  Once a thread has acquired a
 lock, subsequent attempts to acquire it block, until it is released; any
 thread may release it.</p>
@@ -1094,7 +1096,7 @@ function which returned an instance of the underlying private lock
 type.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:threading.Lock.acquire"><code class="sig-name">acquire(blocking=True, timeout=-1)</code></dt>
+  <dt id="py:method:threading.Lock.acquire" data-pagefind-title="threading.Lock.acquire" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">acquire(blocking=True, timeout=-1)</code></dt>
   <dd><p>Acquire a lock, blocking or non-blocking.</p>
 <p>When invoked with the <em>blocking</em> argument set to <code>True</code> (the default),
 block until the lock is unlocked, then set it to locked and return <code>True</code>.</p>
@@ -1124,7 +1126,7 @@ underlying threading implementation supports it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Lock.release"><code class="sig-name">release()</code></dt>
+  <dt id="py:method:threading.Lock.release" data-pagefind-title="threading.Lock.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">release()</code></dt>
   <dd><p>Release a lock.  This can be called from any thread, not only the thread
 which has acquired the lock.</p>
 <p>When the lock is locked, reset it to unlocked, and return.  If any other threads
@@ -1135,7 +1137,7 @@ to proceed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Lock.locked"><code class="sig-name">locked()</code></dt>
+  <dt id="py:method:threading.Lock.locked" data-pagefind-title="threading.Lock.locked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locked()</code></dt>
   <dd><p>Return <code>True</code> if the lock is acquired.</p>
 </dd>
 </dl>
@@ -1165,7 +1167,7 @@ the lock to an unlocked state and allows another thread blocked in
 must have a release in the thread that has acquired the lock. Failing to
 call release as many times the lock has been acquired can lead to deadlock.</p>
 <dl class="py class">
-  <dt id="py:class:threading.RLock"><em class="property">class</em> <code class="sig-name">RLock()</code></dt>
+  <dt id="py:class:threading.RLock" data-pagefind-title="threading.RLock" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">RLock()</code></dt>
   <dd><p>This class implements reentrant lock objects.  A reentrant lock must be
 released by the thread that acquired it.  Once a thread has acquired a
 reentrant lock, the same thread may acquire it again without blocking; the
@@ -1174,7 +1176,7 @@ thread must release it once for each time it has acquired it.</p>
 of the most efficient version of the concrete RLock class that is supported
 by the platform.</p>
 <dl class="py method">
-  <dt id="py:method:threading.RLock.acquire"><code class="sig-name">acquire(blocking=True, timeout=-1)</code></dt>
+  <dt id="py:method:threading.RLock.acquire" data-pagefind-title="threading.RLock.acquire" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">acquire(blocking=True, timeout=-1)</code></dt>
   <dd><p>Acquire a lock, blocking or non-blocking.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -1225,7 +1227,7 @@ calling acquire/release directly.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.RLock.release"><code class="sig-name">release()</code></dt>
+  <dt id="py:method:threading.RLock.release" data-pagefind-title="threading.RLock.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">release()</code></dt>
   <dd><p>Release a lock, decrementing the recursion level.  If after the decrement it is
 zero, reset the lock to unlocked (not owned by any thread), and if any other
 threads are blocked waiting for the lock to become unlocked, allow exactly one
@@ -1238,7 +1240,7 @@ not acquired.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.RLock.locked"><code class="sig-name">locked()</code></dt>
+  <dt id="py:method:threading.RLock.locked" data-pagefind-title="threading.RLock.locked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locked()</code></dt>
   <dd><p>Return a boolean indicating whether this object is locked right now.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1305,7 +1307,7 @@ consider whether one state change can be interesting for only one or several
 waiting threads.  E.g. in a typical producer-consumer situation, adding one
 item to the buffer only needs to wake up one consumer thread.</p>
 <dl class="py class">
-  <dt id="py:class:threading.Condition"><em class="property">class</em> <code class="sig-name">Condition(lock=None)</code></dt>
+  <dt id="py:class:threading.Condition" data-pagefind-title="threading.Condition" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Condition(lock=None)</code></dt>
   <dd><p>This class implements condition variable objects.  A condition variable
 allows one or more threads to wait until they are notified by another thread.</p>
 <p>If the <em>lock</em> argument is given and not <code>None</code>, it must be a <a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">Lock</code></a>
@@ -1316,19 +1318,19 @@ a new <a class="reference internal" href="threading.html#py:class:threading.RLoc
 <p>changed from a factory function to a class.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:threading.Condition.acquire"><code class="sig-name">acquire(*args)</code></dt>
+  <dt id="py:method:threading.Condition.acquire" data-pagefind-title="threading.Condition.acquire" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">acquire(*args)</code></dt>
   <dd><p>Acquire the underlying lock. This method calls the corresponding method on
 the underlying lock; the return value is whatever that method returns.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Condition.release"><code class="sig-name">release()</code></dt>
+  <dt id="py:method:threading.Condition.release" data-pagefind-title="threading.Condition.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">release()</code></dt>
   <dd><p>Release the underlying lock. This method calls the corresponding method on
 the underlying lock; there is no return value.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Condition.locked"><code class="sig-name">locked()</code></dt>
+  <dt id="py:method:threading.Condition.locked" data-pagefind-title="threading.Condition.locked" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">locked()</code></dt>
   <dd><p>Return a boolean indicating whether this object is locked right now.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1336,7 +1338,7 @@ the underlying lock; there is no return value.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Condition.wait"><code class="sig-name">wait(timeout=None)</code></dt>
+  <dt id="py:method:threading.Condition.wait" data-pagefind-title="threading.Condition.wait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait(timeout=None)</code></dt>
   <dd><p>Wait until notified or until a timeout occurs. If the calling thread has
 not acquired the lock when this method is called, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is
 raised.</p>
@@ -1363,7 +1365,7 @@ case it is <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Condition.wait_for"><code class="sig-name">wait_for(predicate, timeout=None)</code></dt>
+  <dt id="py:method:threading.Condition.wait_for" data-pagefind-title="threading.Condition.wait_for" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait_for(predicate, timeout=None)</code></dt>
   <dd><p>Wait until a condition evaluates to true.  <em>predicate</em> should be a
 callable which result will be interpreted as a boolean value.
 A <em>timeout</em> may be provided giving the maximum time to wait.</p>
@@ -1385,7 +1387,7 @@ with the lock held.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Condition.notify"><code class="sig-name">notify(n=1)</code></dt>
+  <dt id="py:method:threading.Condition.notify" data-pagefind-title="threading.Condition.notify" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">notify(n=1)</code></dt>
   <dd><p>By default, wake up one thread waiting on this condition, if any.  If the
 calling thread has not acquired the lock when this method is called, a
 <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.</p>
@@ -1401,7 +1403,7 @@ release the lock, its caller should.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Condition.notify_all"><code class="sig-name">notify_all()</code></dt>
+  <dt id="py:method:threading.Condition.notify_all" data-pagefind-title="threading.Condition.notify_all" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">notify_all()</code></dt>
   <dd><p>Wake up all threads waiting on this condition.  This method acts like
 <a class="reference internal" href="threading.html#py:method:threading.Condition.notify"><code class="xref py method docutils literal">notify()</code></a>, but wakes up all waiting threads instead of one. If the
 calling thread has not acquired the lock when this method is called, a
@@ -1423,7 +1425,7 @@ finds that it is zero, it blocks, waiting until some other thread calls
 <a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release()</code></a>.</p>
 <p>Semaphores also support the <a href="threading.html#with-locks">context management protocol</a>.</p>
 <dl class="py class">
-  <dt id="py:class:threading.Semaphore"><em class="property">class</em> <code class="sig-name">Semaphore(value=1)</code></dt>
+  <dt id="py:class:threading.Semaphore" data-pagefind-title="threading.Semaphore" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Semaphore(value=1)</code></dt>
   <dd><p>This class implements semaphore objects.  A semaphore manages an atomic
 counter representing the number of <a class="reference internal" href="threading.html#py:method:threading.Semaphore.release"><code class="xref py method docutils literal">release()</code></a> calls minus the number of
 <a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire()</code></a> calls, plus an initial value.  The <a class="reference internal" href="threading.html#py:method:threading.Semaphore.acquire"><code class="xref py method docutils literal">acquire()</code></a> method
@@ -1437,7 +1439,7 @@ raised.</p>
 <p>changed from a factory function to a class.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:threading.Semaphore.acquire"><code class="sig-name">acquire(blocking=True, timeout=None)</code></dt>
+  <dt id="py:method:threading.Semaphore.acquire" data-pagefind-title="threading.Semaphore.acquire" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">acquire(blocking=True, timeout=None)</code></dt>
   <dd><p>Acquire a semaphore.</p>
 <p>When invoked without arguments:</p>
 <ul>
@@ -1464,7 +1466,7 @@ that interval, return <code>False</code>.  Return <code>True</code> otherwise.</
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Semaphore.release"><code class="sig-name">release(n=1)</code></dt>
+  <dt id="py:method:threading.Semaphore.release" data-pagefind-title="threading.Semaphore.release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">release(n=1)</code></dt>
   <dd><p>Release a semaphore, incrementing the internal counter by <em>n</em>.  When it
 was zero on entry and other threads are waiting for it to become larger
 than zero again, wake up <em>n</em> of those threads.</p>
@@ -1477,7 +1479,7 @@ than zero again, wake up <em>n</em> of those threads.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:threading.BoundedSemaphore"><em class="property">class</em> <code class="sig-name">BoundedSemaphore(value=1)</code></dt>
+  <dt id="py:class:threading.BoundedSemaphore" data-pagefind-title="threading.BoundedSemaphore" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BoundedSemaphore(value=1)</code></dt>
   <dd><p>Class implementing bounded semaphore objects.  A bounded semaphore checks to
 make sure its current value doesn’t exceed its initial value.  If it does,
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised. In most situations semaphores are used to guard
@@ -1517,7 +1519,7 @@ thread signals an event and other threads wait for it.</p>
 <a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set()</code></a> method and reset to false with the <a class="reference internal" href="threading.html#py:method:threading.Event.clear"><code class="xref py method docutils literal">clear()</code></a>
 method.  The <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait()</code></a> method blocks until the flag is true.</p>
 <dl class="py class">
-  <dt id="py:class:threading.Event"><em class="property">class</em> <code class="sig-name">Event()</code></dt>
+  <dt id="py:class:threading.Event" data-pagefind-title="threading.Event" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Event()</code></dt>
   <dd><p>Class implementing event objects.  An event manages a flag that can be set to
 true with the <a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set()</code></a> method and reset to false with the
 <a class="reference internal" href="threading.html#py:method:threading.Event.clear"><code class="xref py method docutils literal">clear()</code></a> method.  The <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait()</code></a> method blocks until the flag is true.
@@ -1527,27 +1529,27 @@ The flag is initially false.</p>
 <p>changed from a factory function to a class.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:threading.Event.is_set"><code class="sig-name">is_set()</code></dt>
+  <dt id="py:method:threading.Event.is_set" data-pagefind-title="threading.Event.is_set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_set()</code></dt>
   <dd><p>Return <code>True</code> if and only if the internal flag is true.</p>
 <p>The method <code>isSet</code> is a deprecated alias for this method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Event.set"><code class="sig-name">set()</code></dt>
+  <dt id="py:method:threading.Event.set" data-pagefind-title="threading.Event.set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set()</code></dt>
   <dd><p>Set the internal flag to true. All threads waiting for it to become true
 are awakened. Threads that call <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait()</code></a> once the flag is true will
 not block at all.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Event.clear"><code class="sig-name">clear()</code></dt>
+  <dt id="py:method:threading.Event.clear" data-pagefind-title="threading.Event.clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear()</code></dt>
   <dd><p>Reset the internal flag to false. Subsequently, threads calling
 <a class="reference internal" href="threading.html#py:method:threading.Event.wait"><code class="xref py method docutils literal">wait()</code></a> will block until <a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">set()</code></a> is called to set the internal
 flag to true again.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Event.wait"><code class="sig-name">wait(timeout=None)</code></dt>
+  <dt id="py:method:threading.Event.wait" data-pagefind-title="threading.Event.wait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait(timeout=None)</code></dt>
   <dd><p>Block as long as the internal flag is false and the timeout, if given,
 has not expired. The return value represents the
 reason that this blocking method returned; <code>True</code> if returning because
@@ -1581,7 +1583,7 @@ the user.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Timer</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">30<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>0</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">hello</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">start</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> after 30 seconds, &quot;hello, world&quot; will be printed</span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:threading.Timer"><em class="property">class</em> <code class="sig-name">Timer(interval, function, args=None, kwargs=None)</code></dt>
+  <dt id="py:class:threading.Timer" data-pagefind-title="threading.Timer" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Timer(interval, function, args=None, kwargs=None)</code></dt>
   <dd><p>Create a timer that will run <em>function</em> with arguments <em>args</em> and  keyword
 arguments <em>kwargs</em>, after <em>interval</em> seconds have passed.
 If <em>args</em> is <code>None</code> (the default) then an empty list will be used.
@@ -1591,7 +1593,7 @@ If <em>kwargs</em> is <code>None</code> (the default) then an empty dict will be
 <p>changed from a factory function to a class.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:threading.Timer.cancel"><code class="sig-name">cancel()</code></dt>
+  <dt id="py:method:threading.Timer.cancel" data-pagefind-title="threading.Timer.cancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancel()</code></dt>
   <dd><p>Stop the timer, and cancel the execution of the timer’s action.  This will
 only work if the timer is still in its waiting stage.</p>
 </dd>
@@ -1625,13 +1627,13 @@ the threads are released simultaneously.</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">connection</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">make_connection</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">process_client_connection</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">connection</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:threading.Barrier"><em class="property">class</em> <code class="sig-name">Barrier(parties, action=None, timeout=None)</code></dt>
+  <dt id="py:class:threading.Barrier" data-pagefind-title="threading.Barrier" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Barrier(parties, action=None, timeout=None)</code></dt>
   <dd><p>Create a barrier object for <em>parties</em> number of threads.  An <em>action</em>, when
 provided, is a callable to be called by one of the threads when they are
 released.  <em>timeout</em> is the default timeout value if none is specified for
 the <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait()</code></a> method.</p>
 <dl class="py method">
-  <dt id="py:method:threading.Barrier.wait"><code class="sig-name">wait(timeout=None)</code></dt>
+  <dt id="py:method:threading.Barrier.wait" data-pagefind-title="threading.Barrier.wait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait(timeout=None)</code></dt>
   <dd><p>Pass the barrier.  When all the threads party to the barrier have called
 this function, they are all released simultaneously.  If a <em>timeout</em> is
 provided, it is used in preference to any that was supplied to the class
@@ -1653,7 +1655,7 @@ barrier is broken or reset while a thread is waiting.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Barrier.reset"><code class="sig-name">reset()</code></dt>
+  <dt id="py:method:threading.Barrier.reset" data-pagefind-title="threading.Barrier.reset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reset()</code></dt>
   <dd><p>Return the barrier to the default, empty state.  Any threads waiting on it
 will receive the <a class="reference internal" href="threading.html#py:exception:threading.BrokenBarrierError"><code class="xref py class docutils literal">BrokenBarrierError</code></a> exception.</p>
 <p>Note that using this function may require some external
@@ -1662,7 +1664,7 @@ barrier is broken it may be better to just leave it and create a new one.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:threading.Barrier.abort"><code class="sig-name">abort()</code></dt>
+  <dt id="py:method:threading.Barrier.abort" data-pagefind-title="threading.Barrier.abort" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">abort()</code></dt>
   <dd><p>Put the barrier into a broken state.  This causes any active or future
 calls to <a class="reference internal" href="threading.html#py:method:threading.Barrier.wait"><code class="xref py method docutils literal">wait()</code></a> to fail with the <a class="reference internal" href="threading.html#py:exception:threading.BrokenBarrierError"><code class="xref py class docutils literal">BrokenBarrierError</code></a>.  Use
 this for example if one of the threads needs to abort, to avoid deadlocking the
@@ -1673,24 +1675,24 @@ awry.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:threading.Barrier.parties"><code class="sig-name">parties</code></dt>
+  <dt id="py:attribute:threading.Barrier.parties" data-pagefind-title="threading.Barrier.parties" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parties</code></dt>
   <dd><p>The number of threads required to pass the barrier.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:threading.Barrier.n_waiting"><code class="sig-name">n_waiting</code></dt>
+  <dt id="py:attribute:threading.Barrier.n_waiting" data-pagefind-title="threading.Barrier.n_waiting" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">n_waiting</code></dt>
   <dd><p>The number of threads currently waiting in the barrier.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:threading.Barrier.broken"><code class="sig-name">broken</code></dt>
+  <dt id="py:attribute:threading.Barrier.broken" data-pagefind-title="threading.Barrier.broken" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">broken</code></dt>
   <dd><p>A boolean that is <code>True</code> if the barrier is in the broken state.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:threading.BrokenBarrierError"><em class="property">exception</em> <code class="sig-name">BrokenBarrierError</code></dt>
+  <dt id="py:exception:threading.BrokenBarrierError" data-pagefind-title="threading.BrokenBarrierError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BrokenBarrierError</code></dt>
   <dd><p>This exception, a subclass of <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>, is raised when the
 <a class="reference internal" href="threading.html#py:class:threading.Barrier"><code class="xref py class docutils literal">Barrier</code></a> object is reset or broken.</p>
 </dd>

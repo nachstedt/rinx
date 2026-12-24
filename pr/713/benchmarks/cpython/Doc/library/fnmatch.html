@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>fnmatch — Unix filename pattern matching — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -363,7 +365,7 @@
       
       <h1 id="fnmatch-unix-filename-pattern-matching"><code class="xref py module docutils literal">fnmatch</code> — Unix filename pattern matching</h1>
 <dl class="py module">
-  <dt id="py:module:fnmatch"><code class="sig-name">fnmatch</code></dt>
+  <dt id="py:module:fnmatch" data-pagefind-title="fnmatch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fnmatch</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/fnmatch.py`</p>
@@ -426,7 +428,7 @@ a <code class="xref py class docutils literal">str</code> filename, and vice-ver
 is used to cache the (typed) compiled regex patterns in the following
 functions: <a class="reference internal" href="fnmatch.html#py:function:fnmatch.fnmatch"><code class="xref py function docutils literal">fnmatch()</code></a>, <a class="reference internal" href="fnmatch.html#py:function:fnmatch.fnmatchcase"><code class="xref py function docutils literal">fnmatchcase()</code></a>, <a class="reference internal" href="fnmatch.html#py:function:fnmatch.filter"><code class="xref py function docutils literal">filter()</code></a>, <a class="reference internal" href="fnmatch.html#py:function:fnmatch.filterfalse"><code class="xref py function docutils literal">filterfalse()</code></a>.</p>
 <dl class="py function">
-  <dt id="py:function:fnmatch.fnmatch"><code class="sig-name">fnmatch(name, pat)</code></dt>
+  <dt id="py:function:fnmatch.fnmatch" data-pagefind-title="fnmatch.fnmatch" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fnmatch(name, pat)</code></dt>
   <dd><p>Test whether the filename string <em>name</em> matches the pattern string <em>pat</em>,
 returning <code>True</code> or <code>False</code>.  Both parameters are case-normalized
 using <a class="reference internal" href="os.path.html#py:function:os.path.normcase"><code class="xref py function docutils literal">os.path.normcase()</code></a>. <a class="reference internal" href="fnmatch.html#py:function:fnmatch.fnmatchcase"><code class="xref py function docutils literal">fnmatchcase()</code></a> can be used to perform a
@@ -444,14 +446,14 @@ extension <code>.txt</code>:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fnmatch.fnmatchcase"><code class="sig-name">fnmatchcase(name, pat)</code></dt>
+  <dt id="py:function:fnmatch.fnmatchcase" data-pagefind-title="fnmatch.fnmatchcase" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fnmatchcase(name, pat)</code></dt>
   <dd><p>Test whether the filename string <em>name</em> matches the pattern string <em>pat</em>,
 returning <code>True</code> or <code>False</code>;
 the comparison is case-sensitive and does not apply <a class="reference internal" href="os.path.html#py:function:os.path.normcase"><code class="xref py function docutils literal">os.path.normcase()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fnmatch.filter"><code class="sig-name">filter(names, pat)</code></dt>
+  <dt id="py:function:fnmatch.filter" data-pagefind-title="fnmatch.filter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filter(names, pat)</code></dt>
   <dd><p>Construct a list from those elements of the <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterable</span></a> of filename
 strings <em>names</em> that match the pattern string <em>pat</em>.
 It is the same as <code>[n for n in names if fnmatch(n, pat)]</code>,
@@ -459,7 +461,7 @@ but implemented more efficiently.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fnmatch.filterfalse"><code class="sig-name">filterfalse(names, pat)</code></dt>
+  <dt id="py:function:fnmatch.filterfalse" data-pagefind-title="fnmatch.filterfalse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">filterfalse(names, pat)</code></dt>
   <dd><p>Construct a list from those elements of the <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterable</span></a> of filename
 strings <em>names</em> that do not match the pattern string <em>pat</em>.
 It is the same as <code>[n for n in names if not fnmatch(n, pat)]</code>,
@@ -470,7 +472,7 @@ but implemented more efficiently.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:fnmatch.translate"><code class="sig-name">translate(pat)</code></dt>
+  <dt id="py:function:fnmatch.translate" data-pagefind-title="fnmatch.translate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">translate(pat)</code></dt>
   <dd><p>Return the shell-style pattern <em>pat</em> converted to a regular expression for
 using with <a class="reference internal" href="re.html#py:function:re.match"><code class="xref py function docutils literal">re.match()</code></a>. The pattern is expected to be a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
 <p>Example:</p>

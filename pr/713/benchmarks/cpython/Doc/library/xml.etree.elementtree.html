@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>xml.etree.ElementTree — The ElementTree XML API — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -415,7 +417,7 @@
       
       <h1 id="xml-etree-elementtree-the-elementtree-xml-api"><code class="xref py module docutils literal">xml.etree.ElementTree</code> — The ElementTree XML API</h1>
 <dl class="py module">
-  <dt id="py:module:xml.etree.ElementTree"><code class="sig-name">xml.etree.ElementTree</code></dt>
+  <dt id="py:module:xml.etree.ElementTree" data-pagefind-title="xml.etree.ElementTree" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">xml.etree.ElementTree</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -917,7 +919,7 @@ preceded by a tag name.</p>
 <a id="elementtree-functions"></a>
 <h3 id="functions">Functions</h3>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.canonicalize"><code class="sig-name">canonicalize(xml_data=None, *, out=None, from_file=None, **options)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.canonicalize" data-pagefind-title="xml.etree.ElementTree.canonicalize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">canonicalize(xml_data=None, *, out=None, from_file=None, **options)</code></dt>
   <dd><p><a href="https://www.w3.org/TR/xml-c14n2/">C14N 2.0</a> transformation function.</p>
 <p>Canonicalization is a way to normalise XML output in a way that allows
 byte-by-byte comparisons and digital signatures.  It reduces the freedom
@@ -981,7 +983,7 @@ strings, no ordering is expected.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.Comment"><code class="sig-name">Comment(text=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.Comment" data-pagefind-title="xml.etree.ElementTree.Comment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Comment(text=None)</code></dt>
   <dd><p>Comment element factory.  This factory function creates a special element
 that will be serialized as an XML comment by the standard serializer.  The
 comment string can be either a bytestring or a Unicode string.  <em>text</em> is a
@@ -994,7 +996,7 @@ the tree using one of the <a class="reference internal" href="xml.etree.elementt
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.dump"><code class="sig-name">dump(elem)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.dump" data-pagefind-title="xml.etree.ElementTree.dump" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump(elem)</code></dt>
   <dd><p>Writes an element tree or element structure to sys.stdout.  This function
 should be used for debugging only.</p>
 <p>The exact output format is implementation dependent.  In this version, it’s
@@ -1008,7 +1010,7 @@ by the user.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.fromstring"><code class="sig-name">fromstring(text, parser=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.fromstring" data-pagefind-title="xml.etree.ElementTree.fromstring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fromstring(text, parser=None)</code></dt>
   <dd><p>Parses an XML section from a string constant.  Same as <a class="reference internal" href="xml.etree.elementtree.html#py:function:xml.etree.ElementTree.XML"><code class="xref py function docutils literal">XML()</code></a>.  <em>text</em>
 is a string containing XML data.  <em>parser</em> is an optional parser instance.
 If not given, the standard <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.XMLParser"><code class="xref py class docutils literal">XMLParser</code></a> parser is used.
@@ -1016,7 +1018,7 @@ Returns an <a class="reference internal" href="xml.etree.elementtree.html#py:cla
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.fromstringlist"><code class="sig-name">fromstringlist(sequence, parser=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.fromstringlist" data-pagefind-title="xml.etree.ElementTree.fromstringlist" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fromstringlist(sequence, parser=None)</code></dt>
   <dd><p>Parses an XML document from a sequence of string fragments.  <em>sequence</em> is a
 list or other sequence containing XML data fragments.  <em>parser</em> is an
 optional parser instance.  If not given, the standard <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.XMLParser"><code class="xref py class docutils literal">XMLParser</code></a>
@@ -1027,7 +1029,7 @@ parser is used.  Returns an <a class="reference internal" href="xml.etree.elemen
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.indent"><code class="sig-name">indent(tree, space="  ", level=0)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.indent" data-pagefind-title="xml.etree.ElementTree.indent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">indent(tree, space="  ", level=0)</code></dt>
   <dd><p>Appends whitespace to the subtree to indent the tree visually.
 This can be used to generate pretty-printed XML output.
 <em>tree</em> can be an Element or ElementTree.  <em>space</em> is the whitespace
@@ -1040,13 +1042,13 @@ already indented tree, pass the initial indentation level as <em>level</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.iselement"><code class="sig-name">iselement(element)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.iselement" data-pagefind-title="xml.etree.ElementTree.iselement" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iselement(element)</code></dt>
   <dd><p>Check if an object appears to be a valid element object.  <em>element</em> is an
 element instance.  Return <code>True</code> if this is an element object.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.iterparse"><code class="sig-name">iterparse(source, events=None, parser=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.iterparse" data-pagefind-title="xml.etree.ElementTree.iterparse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iterparse(source, events=None, parser=None)</code></dt>
   <dd><p>Parses an XML section into an element tree incrementally, and reports what’s
 going on to the user.  <em>source</em> is a filename or <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>
 containing XML data.  <em>events</em> is a sequence of events to report back.  The
@@ -1090,7 +1092,7 @@ present.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.parse"><code class="sig-name">parse(source, parser=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.parse" data-pagefind-title="xml.etree.ElementTree.parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse(source, parser=None)</code></dt>
   <dd><p>Parses an XML section into an element tree.  <em>source</em> is a filename or file
 object containing XML data.  <em>parser</em> is an optional parser instance.  If
 not given, the standard <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.XMLParser"><code class="xref py class docutils literal">XMLParser</code></a> parser is used.  Returns an
@@ -1098,7 +1100,7 @@ not given, the standard <a class="reference internal" href="xml.etree.elementtre
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.ProcessingInstruction"><code class="sig-name">ProcessingInstruction(target, text=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.ProcessingInstruction" data-pagefind-title="xml.etree.ElementTree.ProcessingInstruction" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ProcessingInstruction(target, text=None)</code></dt>
   <dd><p>PI element factory.  This factory function creates a special element that
 will be serialized as an XML processing instruction.  <em>target</em> is a string
 containing the PI target.  <em>text</em> is a string containing the PI contents, if
@@ -1111,7 +1113,7 @@ they have been inserted into to the tree using one of the
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.register_namespace"><code class="sig-name">register_namespace(prefix, uri)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.register_namespace" data-pagefind-title="xml.etree.ElementTree.register_namespace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_namespace(prefix, uri)</code></dt>
   <dd><p>Registers a namespace prefix.  The registry is global, and any existing
 mapping for either the given prefix or the namespace URI will be removed.
 <em>prefix</em> is a namespace prefix.  <em>uri</em> is a namespace uri.  Tags and
@@ -1123,7 +1125,7 @@ all possible.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.SubElement"><code class="sig-name">SubElement(parent, tag, attrib={}, **extra)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.SubElement" data-pagefind-title="xml.etree.ElementTree.SubElement" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SubElement(parent, tag, attrib={}, **extra)</code></dt>
   <dd><p>Subelement factory.  This function creates an element instance, and appends
 it to an existing element.</p>
 <p>The element name, attribute names, and attribute values can be either
@@ -1134,7 +1136,7 @@ arguments.  Returns an element instance.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.tostring"><code class="sig-name">tostring(element, encoding="us-ascii", method="xml", *, xml_declaration=None, default_namespace=None, short_empty_elements=True)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.tostring" data-pagefind-title="xml.etree.ElementTree.tostring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tostring(element, encoding="us-ascii", method="xml", *, xml_declaration=None, default_namespace=None, short_empty_elements=True)</code></dt>
   <dd><p>Generates a string representation of an XML element, including all
 subelements.  <em>element</em> is an <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a> instance.  <em>encoding</em> [1]_ is
 the output encoding (default is US-ASCII).  Use <code>encoding="unicode"</code> to
@@ -1159,7 +1161,7 @@ specified by the user.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.tostringlist"><code class="sig-name">tostringlist(element, encoding="us-ascii", method="xml", *, xml_declaration=None, default_namespace=None, short_empty_elements=True)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.tostringlist" data-pagefind-title="xml.etree.ElementTree.tostringlist" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tostringlist(element, encoding="us-ascii", method="xml", *, xml_declaration=None, default_namespace=None, short_empty_elements=True)</code></dt>
   <dd><p>Generates a string representation of an XML element, including all
 subelements.  <em>element</em> is an <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a> instance.  <em>encoding</em> [1]_ is
 the output encoding (default is US-ASCII).  Use <code>encoding="unicode"</code> to
@@ -1188,7 +1190,7 @@ specified by the user.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.XML"><code class="sig-name">XML(text, parser=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.XML" data-pagefind-title="xml.etree.ElementTree.XML" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">XML(text, parser=None)</code></dt>
   <dd><p>Parses an XML section from a string constant.  This function can be used to
 embed “XML literals” in Python code.  <em>text</em> is a string containing XML
 data.  <em>parser</em> is an optional parser instance.  If not given, the standard
@@ -1196,7 +1198,7 @@ data.  <em>parser</em> is an optional parser instance.  If not given, the standa
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementTree.XMLID"><code class="sig-name">XMLID(text, parser=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementTree.XMLID" data-pagefind-title="xml.etree.ElementTree.XMLID" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">XMLID(text, parser=None)</code></dt>
   <dd><p>Parses an XML section from a string constant, and also returns a dictionary
 which maps from element id:s to elements.  <em>text</em> is a string containing XML
 data.  <em>parser</em> is an optional parser instance.  If not given, the standard
@@ -1255,11 +1257,11 @@ data.  <em>parser</em> is an optional parser instance.  If not given, the standa
 <a id="elementinclude-functions"></a>
 <h3 id="functions-1">Functions</h3>
 <dl class="py module">
-  <dt id="py:module:xml.etree.ElementInclude"><code class="sig-name">xml.etree.ElementInclude</code></dt>
+  <dt id="py:module:xml.etree.ElementInclude" data-pagefind-title="xml.etree.ElementInclude" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">xml.etree.ElementInclude</code></dt>
   <dd></dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementInclude.default_loader"><code class="sig-name">default_loader(href, parse, encoding=None)</code></dt>
+  <dt id="py:function:xml.etree.ElementInclude.default_loader" data-pagefind-title="xml.etree.ElementInclude.default_loader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">default_loader(href, parse, encoding=None)</code></dt>
   <dd><p>Default loader. This default loader reads an included resource from disk.
 <em>href</em> is a URL.  <em>parse</em> is for parse mode either “xml” or “text”.
 <em>encoding</em> is an optional text encoding.  If not given, encoding is <code>utf-8</code>.
@@ -1270,7 +1272,7 @@ If the loader fails, it can return <code>None</code> or raise an exception.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.etree.ElementInclude.include"><code class="sig-name">include(elem, loader=None, base_url=None, max_depth=6)</code></dt>
+  <dt id="py:function:xml.etree.ElementInclude.include" data-pagefind-title="xml.etree.ElementInclude.include" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">include(elem, loader=None, base_url=None, max_depth=6)</code></dt>
   <dd><p>This function expands XInclude directives in-place in tree pointed by <em>elem</em>.
 <em>elem</em> is either the root <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a> or an
 <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.ElementTree"><code class="xref py class docutils literal">ElementTree</code></a> instance to find such element.
@@ -1293,7 +1295,7 @@ Pass <code>None</code> to disable the limitation.</p>
   <dd></dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xml.etree.ElementTree.Element"><em class="property">class</em> <code class="sig-name">Element(tag, attrib={}, **extra)</code></dt>
+  <dt id="py:class:xml.etree.ElementTree.Element" data-pagefind-title="xml.etree.ElementTree.Element" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Element(tag, attrib={}, **extra)</code></dt>
   <dd><p>Element class.  This class defines the Element interface, and provides a
 reference implementation of this interface.</p>
 <p>The element name, attribute names, and attribute values can be either
@@ -1301,14 +1303,14 @@ bytestrings or Unicode strings.  <em>tag</em> is the element name.  <em>attrib</
 an optional dictionary, containing element attributes.  <em>extra</em> contains
 additional attributes, given as keyword arguments.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.etree.ElementTree.Element.tag"><code class="sig-name">tag</code></dt>
+  <dt id="py:attribute:xml.etree.ElementTree.Element.tag" data-pagefind-title="xml.etree.ElementTree.Element.tag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tag</code></dt>
   <dd><p>A string identifying what kind of data this element represents (the
 element type, in other words).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.etree.ElementTree.Element.text"><code class="sig-name">text</code></dt>
-  <dt id="py:attribute:xml.etree.ElementTree.Element.tail"><code class="sig-name">tail</code></dt>
+  <dt id="py:attribute:xml.etree.ElementTree.Element.text" data-pagefind-title="xml.etree.ElementTree.Element.text" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">text</code></dt>
+  <dt id="py:attribute:xml.etree.ElementTree.Element.tail" data-pagefind-title="xml.etree.ElementTree.Element.tail" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tail</code></dt>
   <dd><p>These attributes can be used to hold additional data associated with
 the element.  Their values are usually strings but may be any
 application-specific object.  If the element is created from
@@ -1330,7 +1332,7 @@ example <code>"".join(element.itertext())</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.etree.ElementTree.Element.attrib"><code class="sig-name">attrib</code></dt>
+  <dt id="py:attribute:xml.etree.ElementTree.Element.attrib" data-pagefind-title="xml.etree.ElementTree.Element.attrib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">attrib</code></dt>
   <dd><p>A dictionary containing the element’s attributes.  Note that while the
 <em>attrib</em> value is always a real mutable Python dictionary, an ElementTree
 implementation may choose to use another internal representation, and
@@ -1340,44 +1342,44 @@ such implementations, use the dictionary methods below whenever possible.</p>
 </dl>
 <p>The following dictionary-like methods work on the element attributes.</p>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.clear"><code class="sig-name">clear()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.clear" data-pagefind-title="xml.etree.ElementTree.Element.clear" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear()</code></dt>
   <dd><p>Resets an element.  This function removes all subelements, clears all
 attributes, and sets the text and tail attributes to <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.get"><code class="sig-name">get(key, default=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.get" data-pagefind-title="xml.etree.ElementTree.Element.get" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get(key, default=None)</code></dt>
   <dd><p>Gets the element attribute named <em>key</em>.</p>
 <p>Returns the attribute value, or <em>default</em> if the attribute was not found.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.items"><code class="sig-name">items()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.items" data-pagefind-title="xml.etree.ElementTree.Element.items" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">items()</code></dt>
   <dd><p>Returns the element attributes as a sequence of (name, value) pairs.  The
 attributes are returned in an arbitrary order.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.keys"><code class="sig-name">keys()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.keys" data-pagefind-title="xml.etree.ElementTree.Element.keys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">keys()</code></dt>
   <dd><p>Returns the elements attribute names as a list.  The names are returned
 in an arbitrary order.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.set"><code class="sig-name">set(key, value)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.set" data-pagefind-title="xml.etree.ElementTree.Element.set" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set(key, value)</code></dt>
   <dd><p>Set the attribute <em>key</em> on the element to <em>value</em>.</p>
 </dd>
 </dl>
 <p>The following methods work on the element’s children (subelements).</p>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.append"><code class="sig-name">append(subelement)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.append" data-pagefind-title="xml.etree.ElementTree.Element.append" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">append(subelement)</code></dt>
   <dd><p>Adds the element <em>subelement</em> to the end of this element’s internal list
 of subelements.  Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if <em>subelement</em> is not an
 <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.extend"><code class="sig-name">extend(subelements)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.extend" data-pagefind-title="xml.etree.ElementTree.Element.extend" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">extend(subelements)</code></dt>
   <dd><p>Appends <em>subelements</em> from an iterable of elements.
 Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if a subelement is not an <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a>.</p>
 <div class="versionadded">
@@ -1386,7 +1388,7 @@ Raises <a class="reference internal" href="exceptions.html#py:exception:TypeErro
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.find"><code class="sig-name">find(match, namespaces=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.find" data-pagefind-title="xml.etree.ElementTree.Element.find" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find(match, namespaces=None)</code></dt>
   <dd><p>Finds the first subelement matching <em>match</em>.  <em>match</em> may be a tag name
 or a <a href="xml.etree.elementtree.html#elementtree-xpath">path</a>.  Returns an element instance
 or <code>None</code>.  <em>namespaces</em> is an optional mapping from namespace prefix
@@ -1395,7 +1397,7 @@ in the expression into the given namespace.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.findall"><code class="sig-name">findall(match, namespaces=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.findall" data-pagefind-title="xml.etree.ElementTree.Element.findall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">findall(match, namespaces=None)</code></dt>
   <dd><p>Finds all matching subelements, by tag name or
 <a href="xml.etree.elementtree.html#elementtree-xpath">path</a>.  Returns a list containing all matching
 elements in document order.  <em>namespaces</em> is an optional mapping from
@@ -1404,7 +1406,7 @@ unprefixed tag names in the expression into the given namespace.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.findtext"><code class="sig-name">findtext(match, default=None, namespaces=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.findtext" data-pagefind-title="xml.etree.ElementTree.Element.findtext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">findtext(match, default=None, namespaces=None)</code></dt>
   <dd><p>Finds text for the first subelement matching <em>match</em>.  <em>match</em> may be
 a tag name or a <a href="xml.etree.elementtree.html#elementtree-xpath">path</a>.  Returns the text content
 of the first matching element, or <em>default</em> if no element was found.
@@ -1415,13 +1417,13 @@ in the expression into the given namespace.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.insert"><code class="sig-name">insert(index, subelement)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.insert" data-pagefind-title="xml.etree.ElementTree.Element.insert" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">insert(index, subelement)</code></dt>
   <dd><p>Inserts <em>subelement</em> at the given position in this element.  Raises
 <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if <em>subelement</em> is not an <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.iter"><code class="sig-name">iter(tag=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.iter" data-pagefind-title="xml.etree.ElementTree.Element.iter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iter(tag=None)</code></dt>
   <dd><p>Creates a tree <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> with the current element as the root.
 The iterator iterates over this element and all elements below it, in
 document (depth first) order.  If <em>tag</em> is not <code>None</code> or <code>'*'</code>, only
@@ -1433,7 +1435,7 @@ tree structure is modified during iteration, the result is undefined.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.iterfind"><code class="sig-name">iterfind(match, namespaces=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.iterfind" data-pagefind-title="xml.etree.ElementTree.Element.iterfind" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iterfind(match, namespaces=None)</code></dt>
   <dd><p>Finds all matching subelements, by tag name or
 <a href="xml.etree.elementtree.html#elementtree-xpath">path</a>.  Returns an iterable yielding all
 matching elements in document order. <em>namespaces</em> is an optional mapping
@@ -1444,7 +1446,7 @@ from namespace prefix to full name.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.itertext"><code class="sig-name">itertext()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.itertext" data-pagefind-title="xml.etree.ElementTree.Element.itertext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">itertext()</code></dt>
   <dd><p>Creates a text iterator.  The iterator loops over this element and all
 subelements, in document order, and returns all inner text.</p>
 <div class="versionadded">
@@ -1453,13 +1455,13 @@ subelements, in document order, and returns all inner text.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.makeelement"><code class="sig-name">makeelement(tag, attrib)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.makeelement" data-pagefind-title="xml.etree.ElementTree.Element.makeelement" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">makeelement(tag, attrib)</code></dt>
   <dd><p>Creates a new element object of the same type as this element.  Do not
 call this method, use the <a class="reference internal" href="xml.etree.elementtree.html#py:function:xml.etree.ElementTree.SubElement"><code class="xref py function docutils literal">SubElement()</code></a> factory function instead.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.Element.remove"><code class="sig-name">remove(subelement)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.Element.remove" data-pagefind-title="xml.etree.ElementTree.Element.remove" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">remove(subelement)</code></dt>
   <dd><p>Removes <em>subelement</em> from the element.  Unlike the find* methods this
 method compares elements based on the instance identity, not on tag value
 or contents.</p>
@@ -1516,48 +1518,48 @@ an order independently from the Element creation:</p>
 <a id="elementtree-elementtree-objects"></a>
 <h3 id="elementtree-objects">ElementTree Objects</h3>
 <dl class="py class">
-  <dt id="py:class:xml.etree.ElementTree.ElementTree"><em class="property">class</em> <code class="sig-name">ElementTree(element=None, file=None)</code></dt>
+  <dt id="py:class:xml.etree.ElementTree.ElementTree" data-pagefind-title="xml.etree.ElementTree.ElementTree" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ElementTree(element=None, file=None)</code></dt>
   <dd><p>ElementTree wrapper class.  This class represents an entire element
 hierarchy, and adds some extra support for serialization to and from
 standard XML.</p>
 <p><em>element</em> is the root element.  The tree is initialized with the contents
 of the XML <em>file</em> if given.</p>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree._setroot"><code class="sig-name">_setroot(element)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree._setroot" data-pagefind-title="xml.etree.ElementTree.ElementTree._setroot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_setroot(element)</code></dt>
   <dd><p>Replaces the root element for this tree.  This discards the current
 contents of the tree, and replaces it with the given element.  Use with
 care.  <em>element</em> is an element instance.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree.find"><code class="sig-name">find(match, namespaces=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree.find" data-pagefind-title="xml.etree.ElementTree.ElementTree.find" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find(match, namespaces=None)</code></dt>
   <dd><p>Same as <a class="reference internal" href="xml.etree.elementtree.html#py:method:xml.etree.ElementTree.Element.find"><code class="xref py method docutils literal">Element.find()</code></a>, starting at the root of the tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree.findall"><code class="sig-name">findall(match, namespaces=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree.findall" data-pagefind-title="xml.etree.ElementTree.ElementTree.findall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">findall(match, namespaces=None)</code></dt>
   <dd><p>Same as <a class="reference internal" href="xml.etree.elementtree.html#py:method:xml.etree.ElementTree.Element.findall"><code class="xref py method docutils literal">Element.findall()</code></a>, starting at the root of the tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree.findtext"><code class="sig-name">findtext(match, default=None, namespaces=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree.findtext" data-pagefind-title="xml.etree.ElementTree.ElementTree.findtext" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">findtext(match, default=None, namespaces=None)</code></dt>
   <dd><p>Same as <a class="reference internal" href="xml.etree.elementtree.html#py:method:xml.etree.ElementTree.Element.findtext"><code class="xref py method docutils literal">Element.findtext()</code></a>, starting at the root of the tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree.getroot"><code class="sig-name">getroot()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree.getroot" data-pagefind-title="xml.etree.ElementTree.ElementTree.getroot" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getroot()</code></dt>
   <dd><p>Returns the root element for this tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree.iter"><code class="sig-name">iter(tag=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree.iter" data-pagefind-title="xml.etree.ElementTree.ElementTree.iter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iter(tag=None)</code></dt>
   <dd><p>Creates and returns a tree iterator for the root element.  The iterator
 loops over all elements in this tree, in section order.  <em>tag</em> is the tag
 to look for (default is to return all elements).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree.iterfind"><code class="sig-name">iterfind(match, namespaces=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree.iterfind" data-pagefind-title="xml.etree.ElementTree.ElementTree.iterfind" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iterfind(match, namespaces=None)</code></dt>
   <dd><p>Same as <a class="reference internal" href="xml.etree.elementtree.html#py:method:xml.etree.ElementTree.Element.iterfind"><code class="xref py method docutils literal">Element.iterfind()</code></a>, starting at the root of the tree.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1565,7 +1567,7 @@ to look for (default is to return all elements).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree.parse"><code class="sig-name">parse(source, parser=None)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree.parse" data-pagefind-title="xml.etree.ElementTree.ElementTree.parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse(source, parser=None)</code></dt>
   <dd><p>Loads an external XML section into this element tree.  <em>source</em> is a file
 name or <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.  <em>parser</em> is an optional parser instance.
 If not given, the standard <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.XMLParser"><code class="xref py class docutils literal">XMLParser</code></a> parser is used.  Returns the
@@ -1573,7 +1575,7 @@ section root element.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.ElementTree.write"><code class="sig-name">write(file, encoding="us-ascii", xml_declaration=None, default_namespace=None, method="xml", *, short_empty_elements=True)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.ElementTree.write" data-pagefind-title="xml.etree.ElementTree.ElementTree.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(file, encoding="us-ascii", xml_declaration=None, default_namespace=None, method="xml", *, short_empty_elements=True)</code></dt>
   <dd><p>Writes the element tree to a file, as XML.  <em>file</em> is a file name, or a
 <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> opened for writing.  <em>encoding</em> [1]_ is the output
 encoding (default is US-ASCII).
@@ -1636,7 +1638,7 @@ by the user.</p>
 <a id="elementtree-qname-objects"></a>
 <h3 id="qname-objects">QName Objects</h3>
 <dl class="py class">
-  <dt id="py:class:xml.etree.ElementTree.QName"><em class="property">class</em> <code class="sig-name">QName(text_or_uri, tag=None)</code></dt>
+  <dt id="py:class:xml.etree.ElementTree.QName" data-pagefind-title="xml.etree.ElementTree.QName" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">QName(text_or_uri, tag=None)</code></dt>
   <dd><p>QName wrapper.  This can be used to wrap a QName attribute value, in order
 to get proper namespace handling on output.  <em>text_or_uri</em> is a string
 containing the QName value, in the form {uri}local, or, if the tag argument
@@ -1648,7 +1650,7 @@ interpreted as a URI, and this argument is interpreted as a local name.
 <a id="elementtree-treebuilder-objects"></a>
 <h3 id="treebuilder-objects">TreeBuilder Objects</h3>
 <dl class="py class">
-  <dt id="py:class:xml.etree.ElementTree.TreeBuilder"><em class="property">class</em> <code class="sig-name">TreeBuilder(element_factory=None, *, comment_factory=None, pi_factory=None, insert_comments=False, insert_pis=False)</code></dt>
+  <dt id="py:class:xml.etree.ElementTree.TreeBuilder" data-pagefind-title="xml.etree.ElementTree.TreeBuilder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TreeBuilder(element_factory=None, *, comment_factory=None, pi_factory=None, insert_comments=False, insert_pis=False)</code></dt>
   <dd><p>Generic element structure builder.  This builder converts a sequence of
 start, data, end, comment and pi method calls to a well-formed element
 structure.  You can use this class to build an element structure using
@@ -1663,31 +1665,31 @@ factories will be used.  When <em>insert_comments</em> and/or <em>insert_pis</em
 comments/pis will be inserted into the tree if they appear within the root
 element (but not outside of it).</p>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.close" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Flushes the builder buffers, and returns the toplevel document
 element.  Returns an <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a> instance.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.data"><code class="sig-name">data(data)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.data" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">data(data)</code></dt>
   <dd><p>Adds text to the current element.  <em>data</em> is a string.  This should be
 either a bytestring, or a Unicode string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.end"><code class="sig-name">end(tag)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.end" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.end" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">end(tag)</code></dt>
   <dd><p>Closes the current element.  <em>tag</em> is the element name.  Returns the
 closed element.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.start"><code class="sig-name">start(tag, attrs)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.start" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start(tag, attrs)</code></dt>
   <dd><p>Opens a new element.  <em>tag</em> is the element name.  <em>attrs</em> is a dictionary
 containing element attributes.  Returns the opened element.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.comment"><code class="sig-name">comment(text)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.comment" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.comment" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">comment(text)</code></dt>
   <dd><p>Creates a comment with the given <em>text</em>.  If <code>insert_comments</code> is true,
 this will also add it to the tree.</p>
 <div class="versionadded">
@@ -1696,7 +1698,7 @@ this will also add it to the tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.pi"><code class="sig-name">pi(target, text)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.pi" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.pi" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pi(target, text)</code></dt>
   <dd><p>Creates a process instruction with the given <em>target</em> name and <em>text</em>.
 If <code>insert_pis</code> is true, this will also add it to the tree.</p>
 <div class="versionadded">
@@ -1707,7 +1709,7 @@ If <code>insert_pis</code> is true, this will also add it to the tree.</p>
 <p>In addition, a custom <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.TreeBuilder"><code class="xref py class docutils literal">TreeBuilder</code></a> object can provide the
 following methods:</p>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.doctype"><code class="sig-name">doctype(name, pubid, system)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.doctype" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.doctype" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">doctype(name, pubid, system)</code></dt>
   <dd><p>Handles a doctype declaration.  <em>name</em> is the doctype name.  <em>pubid</em> is
 the public identifier.  <em>system</em> is the system identifier.  This method
 does not exist on the default <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.TreeBuilder"><code class="xref py class docutils literal">TreeBuilder</code></a> class.</p>
@@ -1717,7 +1719,7 @@ does not exist on the default <a class="reference internal" href="xml.etree.elem
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.start_ns"><code class="sig-name">start_ns(prefix, uri)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.start_ns" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.start_ns" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start_ns(prefix, uri)</code></dt>
   <dd><p>Is called whenever the parser encounters a new namespace declaration,
 before the <code>start()</code> callback for the opening element that defines it.
 <em>prefix</em> is <code>''</code> for the default namespace and the declared
@@ -1728,7 +1730,7 @@ namespace prefix name otherwise.  <em>uri</em> is the namespace URI.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.end_ns"><code class="sig-name">end_ns(prefix)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.TreeBuilder.end_ns" data-pagefind-title="xml.etree.ElementTree.TreeBuilder.end_ns" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">end_ns(prefix)</code></dt>
   <dd><p>Is called after the <code>end()</code> callback of an element that declared
 a namespace prefix mapping, with the name of the <em>prefix</em> that went
 out of scope.</p>
@@ -1740,7 +1742,7 @@ out of scope.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xml.etree.ElementTree.C14NWriterTarget"><em class="property">class</em> <code class="sig-name">C14NWriterTarget(write, *, with_comments=False, strip_text=False, rewrite_prefixes=False, qname_aware_tags=None, qname_aware_attrs=None, exclude_attrs=None, exclude_tags=None)</code></dt>
+  <dt id="py:class:xml.etree.ElementTree.C14NWriterTarget" data-pagefind-title="xml.etree.ElementTree.C14NWriterTarget" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">C14NWriterTarget(write, *, with_comments=False, strip_text=False, rewrite_prefixes=False, qname_aware_tags=None, qname_aware_attrs=None, exclude_attrs=None, exclude_tags=None)</code></dt>
   <dd><p>A <a href="https://www.w3.org/TR/xml-c14n2/">C14N 2.0</a> writer.  Arguments are the
 same as for the <a class="reference internal" href="xml.etree.elementtree.html#py:function:xml.etree.ElementTree.canonicalize"><code class="xref py function docutils literal">canonicalize()</code></a> function.  This class does not build a
 tree but translates the callback events directly into a serialised form
@@ -1753,7 +1755,7 @@ using the <em>write</em> function.</p>
 <a id="elementtree-xmlparser-objects"></a>
 <h3 id="xmlparser-objects">XMLParser Objects</h3>
 <dl class="py class">
-  <dt id="py:class:xml.etree.ElementTree.XMLParser"><em class="property">class</em> <code class="sig-name">XMLParser(*, target=None, encoding=None)</code></dt>
+  <dt id="py:class:xml.etree.ElementTree.XMLParser" data-pagefind-title="xml.etree.ElementTree.XMLParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">XMLParser(*, target=None, encoding=None)</code></dt>
   <dd><p>This class is the low-level building block of the module.  It uses
 <a class="reference internal" href="pyexpat.html#py:module:xml.parsers.expat" title="xml.parsers.expat: An interface to the Expat non-validating XML parser."><code class="xref py module docutils literal">xml.parsers.expat</code></a> for efficient, event-based parsing of XML.  It can
 be fed XML data incrementally with the <a class="reference internal" href="xml.etree.elementtree.html#py:method:xml.etree.ElementTree.XMLParser.feed"><code class="xref py method docutils literal">feed()</code></a> method, and parsing
@@ -1767,19 +1769,19 @@ encoding specified in the XML file.</p>
 The <em>html</em> argument is no longer supported.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.XMLParser.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.XMLParser.close" data-pagefind-title="xml.etree.ElementTree.XMLParser.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Finishes feeding data to the parser.  Returns the result of calling the
 <code>close()</code> method of the <em>target</em> passed during construction; by default,
 this is the toplevel document element.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.XMLParser.feed"><code class="sig-name">feed(data)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.XMLParser.feed" data-pagefind-title="xml.etree.ElementTree.XMLParser.feed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feed(data)</code></dt>
   <dd><p>Feeds data to the parser.  <em>data</em> is encoded data.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.XMLParser.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.XMLParser.flush" data-pagefind-title="xml.etree.ElementTree.XMLParser.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>Triggers parsing of any previously fed unparsed data, which can be
 used to ensure more immediate feedback, in particular with Expat &gt;=2.6.0.
 The implementation of <a class="reference internal" href="xml.etree.elementtree.html#py:method:xml.etree.ElementTree.XMLParser.flush"><code class="xref py method docutils literal">flush()</code></a> temporarily disables reparse deferral
@@ -1839,7 +1841,7 @@ of an XML file:</p>
 <a id="elementtree-xmlpullparser-objects"></a>
 <h3 id="xmlpullparser-objects">XMLPullParser Objects</h3>
 <dl class="py class">
-  <dt id="py:class:xml.etree.ElementTree.XMLPullParser"><em class="property">class</em> <code class="sig-name">XMLPullParser(events=None)</code></dt>
+  <dt id="py:class:xml.etree.ElementTree.XMLPullParser" data-pagefind-title="xml.etree.ElementTree.XMLPullParser" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">XMLPullParser(events=None)</code></dt>
   <dd><p>A pull parser suitable for non-blocking applications.  Its input-side API is
 similar to that of <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.XMLParser"><code class="xref py class docutils literal">XMLParser</code></a>, but instead of pushing calls to a
 callback target, <a class="reference internal" href="xml.etree.elementtree.html#py:class:xml.etree.ElementTree.XMLPullParser"><code class="xref py class docutils literal">XMLPullParser</code></a> collects an internal list of parsing
@@ -1849,12 +1851,12 @@ report back.  The supported events are the strings <code>"start"</code>, <code>"
 are used to get detailed namespace information).  If <em>events</em> is omitted,
 only <code>"end"</code> events are reported.</p>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.XMLPullParser.feed"><code class="sig-name">feed(data)</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.XMLPullParser.feed" data-pagefind-title="xml.etree.ElementTree.XMLPullParser.feed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">feed(data)</code></dt>
   <dd><p>Feed the given bytes data to the parser.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.XMLPullParser.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.XMLPullParser.flush" data-pagefind-title="xml.etree.ElementTree.XMLPullParser.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>Triggers parsing of any previously fed unparsed data, which can be
 used to ensure more immediate feedback, in particular with Expat &gt;=2.6.0.
 The implementation of <a class="reference internal" href="xml.etree.elementtree.html#py:method:xml.etree.ElementTree.XMLPullParser.flush"><code class="xref py method docutils literal">flush()</code></a> temporarily disables reparse deferral
@@ -1871,7 +1873,7 @@ versions.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.XMLPullParser.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.XMLPullParser.close" data-pagefind-title="xml.etree.ElementTree.XMLPullParser.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Signal the parser that the data stream is terminated. Unlike
 <a class="reference internal" href="xml.etree.elementtree.html#py:method:xml.etree.ElementTree.XMLParser.close"><code class="xref py method docutils literal">XMLParser.close()</code></a>, this method always returns <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.
 Any events not yet retrieved when the parser is closed can still be
@@ -1879,7 +1881,7 @@ read with <a class="reference internal" href="xml.etree.elementtree.html#py:meth
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.etree.ElementTree.XMLPullParser.read_events"><code class="sig-name">read_events()</code></dt>
+  <dt id="py:method:xml.etree.ElementTree.XMLPullParser.read_events" data-pagefind-title="xml.etree.ElementTree.XMLPullParser.read_events" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read_events()</code></dt>
   <dd><p>Return an iterator over the events which have been encountered in the
 data fed to the
 parser.  The iterator yields <code>(event, elem)</code> pairs, where <em>event</em> is a
@@ -1923,19 +1925,19 @@ they may or may not be present.</p>
 </dl>
 <h3 id="exceptions">Exceptions</h3>
 <dl class="py class">
-  <dt id="py:class:xml.etree.ElementTree.ParseError"><em class="property">class</em> <code class="sig-name">ParseError</code></dt>
+  <dt id="py:class:xml.etree.ElementTree.ParseError" data-pagefind-title="xml.etree.ElementTree.ParseError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ParseError</code></dt>
   <dd><p>XML parse error, raised by the various parsing methods in this module when
 parsing fails.  The string representation of an instance of this exception
 will contain a user-friendly error message.  In addition, it will have
 the following attributes available:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.etree.ElementTree.ParseError.code"><code class="sig-name">code</code></dt>
+  <dt id="py:attribute:xml.etree.ElementTree.ParseError.code" data-pagefind-title="xml.etree.ElementTree.ParseError.code" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">code</code></dt>
   <dd><p>A numeric error code from the expat parser. See the documentation of
 <a class="reference internal" href="pyexpat.html#py:module:xml.parsers.expat" title="xml.parsers.expat: An interface to the Expat non-validating XML parser."><code class="xref py module docutils literal">xml.parsers.expat</code></a> for the list of error codes and their meanings.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.etree.ElementTree.ParseError.position"><code class="sig-name">position</code></dt>
+  <dt id="py:attribute:xml.etree.ElementTree.ParseError.position" data-pagefind-title="xml.etree.ElementTree.ParseError.position" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">position</code></dt>
   <dd><p>A tuple of <em>line</em>, <em>column</em> numbers, specifying where the error occurred.</p>
 </dd>
 </dl>

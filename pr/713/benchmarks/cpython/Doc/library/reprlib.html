@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>reprlib — Alternate repr() implementation — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -410,7 +412,7 @@
       
       <h1 id="reprlib-alternate-repr-implementation"><code class="xref py module docutils literal">reprlib</code> — Alternate <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> implementation</h1>
 <dl class="py module">
-  <dt id="py:module:reprlib"><code class="sig-name">reprlib</code></dt>
+  <dt id="py:module:reprlib" data-pagefind-title="reprlib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reprlib</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -424,7 +426,7 @@ with limits on the size of the resulting strings. This is used in the Python
 debugger and may be useful in other contexts as well.</p>
 <p>This module provides a class, an instance, and a function:</p>
 <dl class="py class">
-  <dt id="py:class:reprlib.Repr"><em class="property">class</em> <code class="sig-name">Repr(*, maxlevel=6, maxtuple=6, maxlist=6, maxarray=5, maxdict=4, maxset=6, maxfrozenset=6, maxdeque=6, maxstring=30, maxlong=40, maxother=30, fillvalue="...", indent=None)</code></dt>
+  <dt id="py:class:reprlib.Repr" data-pagefind-title="reprlib.Repr" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Repr(*, maxlevel=6, maxtuple=6, maxlist=6, maxarray=5, maxdict=4, maxset=6, maxfrozenset=6, maxdeque=6, maxstring=30, maxlong=40, maxother=30, fillvalue="...", indent=None)</code></dt>
   <dd><p>Class which provides formatting services useful in implementing functions
 similar to the built-in <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>; size limits for  different object types
 are added to avoid the generation of representations which are excessively long.</p>
@@ -446,7 +448,7 @@ attributes.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:reprlib.aRepr"><code class="sig-name">aRepr</code></dt>
+  <dt id="py:data:reprlib.aRepr" data-pagefind-title="reprlib.aRepr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">aRepr</code></dt>
   <dd><p>This is an instance of <a class="reference internal" href="reprlib.html#py:class:reprlib.Repr"><code class="xref py class docutils literal">Repr</code></a> which is used to provide the
 <a class="reference internal" href="reprlib.html#py:function:reprlib.repr"><code class="xref py function docutils literal">repr()</code></a> function described below.  Changing the attributes of this
 object will affect the size limits used by <a class="reference internal" href="reprlib.html#py:function:reprlib.repr"><code class="xref py function docutils literal">repr()</code></a> and the Python
@@ -454,7 +456,7 @@ debugger.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:reprlib.repr"><code class="sig-name">repr(obj)</code></dt>
+  <dt id="py:function:reprlib.repr" data-pagefind-title="reprlib.repr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">repr(obj)</code></dt>
   <dd><p>This is the <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr"><code class="xref py method docutils literal">repr()</code></a> method of <code>aRepr</code>.  It returns a string
 similar to that returned by the built-in function of the same name, but with
 limits on most sizes.</p>
@@ -465,7 +467,7 @@ detecting recursive calls to <a class="reference internal" href="../reference/da
 placeholder string instead.</p>
 <span id="index-0"></span>
 <dl class="py function">
-  <dt id="py:function:reprlib.recursive_repr"><code class="sig-name">@recursive_repr(fillvalue="...")</code></dt>
+  <dt id="py:function:reprlib.recursive_repr" data-pagefind-title="reprlib.recursive_repr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@recursive_repr(fillvalue="...")</code></dt>
   <dd><p>Decorator for <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__()</code></a> methods to detect recursive calls within the
 same thread.  If a recursive call is made, the <em>fillvalue</em> is returned,
 otherwise, the usual <code class="xref py method docutils literal">__repr__()</code> call is made.  For example:</p>
@@ -491,7 +493,7 @@ otherwise, the usual <code class="xref py method docutils literal">__repr__()</c
 size limits for the representations of different object types,  and methods
 which format specific object types.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:reprlib.Repr.fillvalue"><code class="sig-name">Repr.fillvalue</code></dt>
+  <dt id="py:attribute:reprlib.Repr.fillvalue" data-pagefind-title="reprlib.Repr.fillvalue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.fillvalue</code></dt>
   <dd><p>This string is displayed for recursive references. It defaults to
 <code>...</code>.</p>
 <div class="versionadded">
@@ -500,31 +502,31 @@ which format specific object types.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:reprlib.Repr.maxlevel"><code class="sig-name">Repr.maxlevel</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxlevel" data-pagefind-title="reprlib.Repr.maxlevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxlevel</code></dt>
   <dd><p>Depth limit on the creation of recursive representations.  The default is <code>6</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:reprlib.Repr.maxdict"><code class="sig-name">Repr.maxdict</code></dt>
-  <dt id="py:attribute:reprlib.Repr.maxlist"><code class="sig-name">Repr.maxlist</code></dt>
-  <dt id="py:attribute:reprlib.Repr.maxtuple"><code class="sig-name">Repr.maxtuple</code></dt>
-  <dt id="py:attribute:reprlib.Repr.maxset"><code class="sig-name">Repr.maxset</code></dt>
-  <dt id="py:attribute:reprlib.Repr.maxfrozenset"><code class="sig-name">Repr.maxfrozenset</code></dt>
-  <dt id="py:attribute:reprlib.Repr.maxdeque"><code class="sig-name">Repr.maxdeque</code></dt>
-  <dt id="py:attribute:reprlib.Repr.maxarray"><code class="sig-name">Repr.maxarray</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxdict" data-pagefind-title="reprlib.Repr.maxdict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxdict</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxlist" data-pagefind-title="reprlib.Repr.maxlist" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxlist</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxtuple" data-pagefind-title="reprlib.Repr.maxtuple" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxtuple</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxset" data-pagefind-title="reprlib.Repr.maxset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxset</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxfrozenset" data-pagefind-title="reprlib.Repr.maxfrozenset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxfrozenset</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxdeque" data-pagefind-title="reprlib.Repr.maxdeque" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxdeque</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxarray" data-pagefind-title="reprlib.Repr.maxarray" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxarray</code></dt>
   <dd><p>Limits on the number of entries represented for the named object type.  The
 default is <code>4</code> for <a class="reference internal" href="reprlib.html#py:attribute:reprlib.Repr.maxdict"><code class="xref py attribute docutils literal">maxdict</code></a>, <code>5</code> for <a class="reference internal" href="reprlib.html#py:attribute:reprlib.Repr.maxarray"><code class="xref py attribute docutils literal">maxarray</code></a>, and  <code>6</code> for
 the others.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:reprlib.Repr.maxlong"><code class="sig-name">Repr.maxlong</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxlong" data-pagefind-title="reprlib.Repr.maxlong" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxlong</code></dt>
   <dd><p>Maximum number of characters in the representation for an integer.  Digits
 are dropped from the middle.  The default is <code>40</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:reprlib.Repr.maxstring"><code class="sig-name">Repr.maxstring</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxstring" data-pagefind-title="reprlib.Repr.maxstring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxstring</code></dt>
   <dd><p>Limit on the number of characters in the representation of the string.  Note
 that the “normal” representation of the string is used as the character source:
 if escape sequences are needed in the representation, these may be mangled when
@@ -532,14 +534,14 @@ the representation is shortened.  The default is <code>30</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:reprlib.Repr.maxother"><code class="sig-name">Repr.maxother</code></dt>
+  <dt id="py:attribute:reprlib.Repr.maxother" data-pagefind-title="reprlib.Repr.maxother" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.maxother</code></dt>
   <dd><p>This limit is used to control the size of object types for which no specific
 formatting method is available on the <a class="reference internal" href="reprlib.html#py:class:reprlib.Repr"><code class="xref py class docutils literal">Repr</code></a> object. It is applied in a
 similar manner as <a class="reference internal" href="reprlib.html#py:attribute:reprlib.Repr.maxstring"><code class="xref py attribute docutils literal">maxstring</code></a>.  The default is <code>20</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:reprlib.Repr.indent"><code class="sig-name">Repr.indent</code></dt>
+  <dt id="py:attribute:reprlib.Repr.indent" data-pagefind-title="reprlib.Repr.indent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.indent</code></dt>
   <dd><p>If this attribute is set to <code>None</code> (the default), the output is formatted
 with no line breaks or indentation, like the standard <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>.
 For example:</p>
@@ -592,13 +594,13 @@ was set to a string with that number of spaces:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:reprlib.Repr.repr"><code class="sig-name">Repr.repr(obj)</code></dt>
+  <dt id="py:method:reprlib.Repr.repr" data-pagefind-title="reprlib.Repr.repr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.repr(obj)</code></dt>
   <dd><p>The equivalent to the built-in <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> that uses the formatting imposed by
 the instance.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:reprlib.Repr.repr1"><code class="sig-name">Repr.repr1(obj, level)</code></dt>
+  <dt id="py:method:reprlib.Repr.repr1" data-pagefind-title="reprlib.Repr.repr1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Repr.repr1(obj, level)</code></dt>
   <dd><p>Recursive implementation used by <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr"><code class="xref py method docutils literal">repr()</code></a>.  This uses the type of <em>obj</em> to
 determine which formatting method to call, passing it <em>obj</em> and <em>level</em>.  The
 type-specific methods should call <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr1"><code class="xref py method docutils literal">repr1()</code></a> to perform recursive formatting,

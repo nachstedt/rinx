@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>code — Interpreter base classes — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -345,7 +347,7 @@
       
       <h1 id="code-interpreter-base-classes"><code class="xref py module docutils literal">code</code> — Interpreter base classes</h1>
 <dl class="py module">
-  <dt id="py:module:code"><code class="sig-name">code</code></dt>
+  <dt id="py:module:code" data-pagefind-title="code" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">code</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/code.py`</p>
@@ -354,7 +356,7 @@
 Python.  Two classes and convenience functions are included which can be used to
 build applications which provide an interactive interpreter prompt.</p>
 <dl class="py class">
-  <dt id="py:class:code.InteractiveInterpreter"><em class="property">class</em> <code class="sig-name">InteractiveInterpreter(locals=None)</code></dt>
+  <dt id="py:class:code.InteractiveInterpreter" data-pagefind-title="code.InteractiveInterpreter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">InteractiveInterpreter(locals=None)</code></dt>
   <dd><p>This class deals with parsing and interpreter state (the user’s namespace); it
 does not deal with input buffering or prompting or input file naming (the
 filename is always passed in explicitly). The optional <em>locals</em> argument
@@ -369,7 +371,7 @@ module.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:code.InteractiveConsole"><em class="property">class</em> <code class="sig-name">InteractiveConsole(locals=None, filename="&lt;console&gt;", local_exit=False)</code></dt>
+  <dt id="py:class:code.InteractiveConsole" data-pagefind-title="code.InteractiveConsole" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">InteractiveConsole(locals=None, filename="&lt;console&gt;", local_exit=False)</code></dt>
   <dd><p>Closely emulate the behavior of the interactive Python interpreter. This class
 builds on <a class="reference internal" href="code.html#py:class:code.InteractiveInterpreter"><code class="xref py class docutils literal">InteractiveInterpreter</code></a> and adds prompting using the familiar
 <code>sys.ps1</code> and <code>sys.ps2</code>, and input buffering. If <em>local_exit</em> is true,
@@ -382,7 +384,7 @@ instead return to the calling code.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:code.interact"><code class="sig-name">interact(banner=None, readfunc=None, local=None, exitmsg=None, local_exit=False)</code></dt>
+  <dt id="py:function:code.interact" data-pagefind-title="code.interact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">interact(banner=None, readfunc=None, local=None, exitmsg=None, local_exit=False)</code></dt>
   <dd><p>Convenience function to run a read-eval-print loop.  This creates a new
 instance of <a class="reference internal" href="code.html#py:class:code.InteractiveConsole"><code class="xref py class docutils literal">InteractiveConsole</code></a> and sets <em>readfunc</em> to be used as
 the <a class="reference internal" href="code.html#py:method:code.InteractiveConsole.raw_input"><code class="xref py method docutils literal">InteractiveConsole.raw_input()</code></a> method, if provided.  If <em>local</em> is
@@ -403,7 +405,7 @@ after use.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:code.compile_command"><code class="sig-name">compile_command(source, filename="&lt;input&gt;", symbol="single")</code></dt>
+  <dt id="py:function:code.compile_command" data-pagefind-title="code.compile_command" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">compile_command(source, filename="&lt;input&gt;", symbol="single")</code></dt>
   <dd><p>This function is useful for programs that want to emulate Python’s interpreter
 main loop (a.k.a. the read-eval-print loop).  The tricky part is to determine
 when the user has entered an incomplete command that can be completed by
@@ -424,7 +426,7 @@ invalid literal.</p>
 <a id="interpreter-objects"></a>
 <h2 id="interactive-interpreter-objects">Interactive Interpreter Objects</h2>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveInterpreter.runsource"><code class="sig-name">InteractiveInterpreter.runsource(source, filename="&lt;input&gt;", symbol="single")</code></dt>
+  <dt id="py:method:code.InteractiveInterpreter.runsource" data-pagefind-title="code.InteractiveInterpreter.runsource" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveInterpreter.runsource(source, filename="&lt;input&gt;", symbol="single")</code></dt>
   <dd><p>Compile and run some source in the interpreter. Arguments are the same as for
 <a class="reference internal" href="code.html#py:function:code.compile_command"><code class="xref py function docutils literal">compile_command()</code></a>; the default for <em>filename</em> is <code>'&lt;input&gt;'</code>, and for
 <em>symbol</em> is <code>'single'</code>.  One of several things can happen:</p>
@@ -447,7 +449,7 @@ to prompt the next line.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveInterpreter.runcode"><code class="sig-name">InteractiveInterpreter.runcode(code)</code></dt>
+  <dt id="py:method:code.InteractiveInterpreter.runcode" data-pagefind-title="code.InteractiveInterpreter.runcode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveInterpreter.runcode(code)</code></dt>
   <dd><p>Execute a code object. When an exception occurs, <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.showtraceback"><code class="xref py method docutils literal">showtraceback()</code></a> is called
 to display a traceback.  All exceptions are caught except <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a>,
 which is allowed to propagate.</p>
@@ -457,7 +459,7 @@ with it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveInterpreter.showsyntaxerror"><code class="sig-name">InteractiveInterpreter.showsyntaxerror(filename=None)</code></dt>
+  <dt id="py:method:code.InteractiveInterpreter.showsyntaxerror" data-pagefind-title="code.InteractiveInterpreter.showsyntaxerror" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveInterpreter.showsyntaxerror(filename=None)</code></dt>
   <dd><p>Display the syntax error that just occurred.  This does not display a stack
 trace because there isn’t one for syntax errors. If <em>filename</em> is given, it is
 stuffed into the exception instead of the default filename provided by Python’s
@@ -466,7 +468,7 @@ output is written by the <a class="reference internal" href="code.html#py:method
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveInterpreter.showtraceback"><code class="sig-name">InteractiveInterpreter.showtraceback()</code></dt>
+  <dt id="py:method:code.InteractiveInterpreter.showtraceback" data-pagefind-title="code.InteractiveInterpreter.showtraceback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveInterpreter.showtraceback()</code></dt>
   <dd><p>Display the exception that just occurred.  We remove the first stack item
 because it is within the interpreter object implementation. The output is
 written by the <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.write"><code class="xref py method docutils literal">write()</code></a> method.</p>
@@ -478,7 +480,7 @@ of just the primary traceback.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveInterpreter.write"><code class="sig-name">InteractiveInterpreter.write(data)</code></dt>
+  <dt id="py:method:code.InteractiveInterpreter.write" data-pagefind-title="code.InteractiveInterpreter.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveInterpreter.write(data)</code></dt>
   <dd><p>Write a string to the standard error stream (<code>sys.stderr</code>). Derived classes
 should override this to provide the appropriate output handling as needed.</p>
 </dd>
@@ -489,7 +491,7 @@ should override this to provide the appropriate output handling as needed.</p>
 <a class="reference internal" href="code.html#py:class:code.InteractiveInterpreter"><code class="xref py class docutils literal">InteractiveInterpreter</code></a>, and so offers all the methods of the
 interpreter objects as well as the following additions.</p>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveConsole.interact"><code class="sig-name">InteractiveConsole.interact(banner=None, exitmsg=None)</code></dt>
+  <dt id="py:method:code.InteractiveConsole.interact" data-pagefind-title="code.InteractiveConsole.interact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveConsole.interact(banner=None, exitmsg=None)</code></dt>
   <dd><p>Closely emulate the interactive Python console. The optional <em>banner</em> argument
 specify the banner to print before the first interaction; by default it prints a
 banner similar to the one printed by the standard Python interpreter, followed
@@ -509,7 +511,7 @@ Pass the empty string to suppress the exit message. If <em>exitmsg</em> is not g
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveConsole.push"><code class="sig-name">InteractiveConsole.push(line)</code></dt>
+  <dt id="py:method:code.InteractiveConsole.push" data-pagefind-title="code.InteractiveConsole.push" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveConsole.push(line)</code></dt>
   <dd><p>Push a line of source text to the interpreter. The line should not have a
 trailing newline; it may have internal newlines.  The line is appended to a
 buffer and the interpreter’s <a class="reference internal" href="code.html#py:method:code.InteractiveInterpreter.runsource"><code class="xref py method docutils literal">runsource()</code></a> method is called with the
@@ -521,12 +523,12 @@ dealt with in some way (this is the same as <code class="xref py method docutils
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveConsole.resetbuffer"><code class="sig-name">InteractiveConsole.resetbuffer()</code></dt>
+  <dt id="py:method:code.InteractiveConsole.resetbuffer" data-pagefind-title="code.InteractiveConsole.resetbuffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveConsole.resetbuffer()</code></dt>
   <dd><p>Remove any unhandled source text from the input buffer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:code.InteractiveConsole.raw_input"><code class="sig-name">InteractiveConsole.raw_input(prompt="")</code></dt>
+  <dt id="py:method:code.InteractiveConsole.raw_input" data-pagefind-title="code.InteractiveConsole.raw_input" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">InteractiveConsole.raw_input(prompt="")</code></dt>
   <dd><p>Write a prompt and read a line.  The returned line does not include the trailing
 newline.  When the user enters the EOF key sequence, <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a> is raised.
 The base implementation reads from <code>sys.stdin</code>; a subclass may replace this

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bisect — Array bisection algorithm — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -415,7 +417,7 @@
       
       <h1 id="bisect-array-bisection-algorithm"><code class="xref py module docutils literal">bisect</code> — Array bisection algorithm</h1>
 <dl class="py module">
-  <dt id="py:module:bisect"><code class="sig-name">bisect</code></dt>
+  <dt id="py:module:bisect" data-pagefind-title="bisect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bisect</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -452,7 +454,7 @@ may result in the list becoming unsorted.</p>
 <a id="bisect-functions"></a>
 <p>The following functions are provided:</p>
 <dl class="py function">
-  <dt id="py:function:bisect.bisect_left"><code class="sig-name">bisect_left(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
+  <dt id="py:function:bisect.bisect_left" data-pagefind-title="bisect.bisect_left" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bisect_left(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
   <dd><p>Locate the insertion point for <em>x</em> in <em>a</em> to maintain sorted order.
 The parameters <em>lo</em> and <em>hi</em> may be used to specify a subset of the list
 which should be considered; by default the entire list is used.  If <em>x</em> is
@@ -475,8 +477,8 @@ no key function is called.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:bisect.bisect_right"><code class="sig-name">bisect_right(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
-  <dt id="py:function:bisect.bisect"><code class="sig-name">bisect(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
+  <dt id="py:function:bisect.bisect_right" data-pagefind-title="bisect.bisect_right" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bisect_right(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
+  <dt id="py:function:bisect.bisect" data-pagefind-title="bisect.bisect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bisect(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="bisect.html#py:function:bisect.bisect_left"><code class="xref py function docutils literal">bisect_left()</code></a>, but returns an insertion point which comes
 after (to the right of) any existing entries of <em>x</em> in <em>a</em>.</p>
 <p>The returned insertion point <em>ip</em> partitions the array <em>a</em> into two slices
@@ -489,7 +491,7 @@ such that <code>all(elem &lt;= x for elem in a[lo : ip])</code> is true for the 
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:bisect.insort_left"><code class="sig-name">insort_left(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
+  <dt id="py:function:bisect.insort_left" data-pagefind-title="bisect.insort_left" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">insort_left(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
   <dd><p>Insert <em>x</em> in <em>a</em> in sorted order.</p>
 <p>This function first runs <a class="reference internal" href="bisect.html#py:function:bisect.bisect_left"><code class="xref py function docutils literal">bisect_left()</code></a> to locate an insertion point.
 Next, it runs the <a class="reference internal" href="stdtypes.html#py:method:sequence.insert"><code class="xref py method docutils literal">insert()</code></a> method on <em>a</em> to insert <em>x</em> at the
@@ -505,8 +507,8 @@ insertion step.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:bisect.insort_right"><code class="sig-name">insort_right(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
-  <dt id="py:function:bisect.insort"><code class="sig-name">insort(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
+  <dt id="py:function:bisect.insort_right" data-pagefind-title="bisect.insort_right" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">insort_right(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
+  <dt id="py:function:bisect.insort" data-pagefind-title="bisect.insort" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">insort(a, x, lo=0, hi=len(a), *, key=None)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="bisect.html#py:function:bisect.insort_left"><code class="xref py function docutils literal">insort_left()</code></a>, but inserting <em>x</em> in <em>a</em> after any existing
 entries of <em>x</em>.</p>
 <p>This function first runs <a class="reference internal" href="bisect.html#py:function:bisect.bisect_right"><code class="xref py function docutils literal">bisect_right()</code></a> to locate an insertion point.

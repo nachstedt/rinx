@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Memory Management — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -381,7 +383,7 @@ zero bytes.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 <dl class="c function">
-  <dt id="c:function:PyMem_RawMalloc"><code class="sig-name">void* PyMem_RawMalloc(size_t n)</code></dt>
+  <dt id="c:function:PyMem_RawMalloc" data-pagefind-title="PyMem_RawMalloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyMem_RawMalloc(size_t n)</code></dt>
   <dd><p>Allocates <em>n</em> bytes and returns a pointer of type :c:expr:`void*` to the
 allocated memory, or <code>NULL</code> if the request fails.</p>
 <p>Requesting zero bytes returns a distinct non-<code>NULL</code> pointer if possible, as
@@ -390,7 +392,7 @@ been initialized in any way.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_RawCalloc"><code class="sig-name">void* PyMem_RawCalloc(size_t nelem, size_t elsize)</code></dt>
+  <dt id="c:function:PyMem_RawCalloc" data-pagefind-title="PyMem_RawCalloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyMem_RawCalloc(size_t nelem, size_t elsize)</code></dt>
   <dd><p>Allocates <em>nelem</em> elements each whose size in bytes is <em>elsize</em> and returns
 a pointer of type :c:expr:`void*` to the allocated memory, or <code>NULL</code> if the
 request fails. The memory is initialized to zeros.</p>
@@ -403,7 +405,7 @@ called instead.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_RawRealloc"><code class="sig-name">void* PyMem_RawRealloc(void *p, size_t n)</code></dt>
+  <dt id="c:function:PyMem_RawRealloc" data-pagefind-title="PyMem_RawRealloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyMem_RawRealloc(void *p, size_t n)</code></dt>
   <dd><p>Resizes the memory block pointed to by <em>p</em> to <em>n</em> bytes. The contents will
 be unchanged to the minimum of the old and the new sizes.</p>
 <p>If <em>p</em> is <code>NULL</code>, the call is equivalent to <code>PyMem_RawMalloc(n)</code>; else if
@@ -417,7 +419,7 @@ remains a valid pointer to the previous memory area.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_RawFree"><code class="sig-name">void PyMem_RawFree(void *p)</code></dt>
+  <dt id="c:function:PyMem_RawFree" data-pagefind-title="PyMem_RawFree" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMem_RawFree(void *p)</code></dt>
   <dd><p>Frees the memory block pointed to by <em>p</em>, which must have been returned by a
 previous call to <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a> or
 <a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc()</code></a>.  Otherwise, or if <code>PyMem_RawFree(p)</code> has been
@@ -441,7 +443,7 @@ memory from the Python heap.</p>
 <p>The default allocator is now pymalloc instead of system <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>.</p>
 </div>
 <dl class="c function">
-  <dt id="c:function:PyMem_Malloc"><code class="sig-name">void* PyMem_Malloc(size_t n)</code></dt>
+  <dt id="c:function:PyMem_Malloc" data-pagefind-title="PyMem_Malloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyMem_Malloc(size_t n)</code></dt>
   <dd><p>Allocates <em>n</em> bytes and returns a pointer of type :c:expr:`void*` to the
 allocated memory, or <code>NULL</code> if the request fails.</p>
 <p>Requesting zero bytes returns a distinct non-<code>NULL</code> pointer if possible, as
@@ -450,7 +452,7 @@ been initialized in any way.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_Calloc"><code class="sig-name">void* PyMem_Calloc(size_t nelem, size_t elsize)</code></dt>
+  <dt id="c:function:PyMem_Calloc" data-pagefind-title="PyMem_Calloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyMem_Calloc(size_t nelem, size_t elsize)</code></dt>
   <dd><p>Allocates <em>nelem</em> elements each whose size in bytes is <em>elsize</em> and returns
 a pointer of type :c:expr:`void*` to the allocated memory, or <code>NULL</code> if the
 request fails. The memory is initialized to zeros.</p>
@@ -463,7 +465,7 @@ instead.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_Realloc"><code class="sig-name">void* PyMem_Realloc(void *p, size_t n)</code></dt>
+  <dt id="c:function:PyMem_Realloc" data-pagefind-title="PyMem_Realloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyMem_Realloc(void *p, size_t n)</code></dt>
   <dd><p>Resizes the memory block pointed to by <em>p</em> to <em>n</em> bytes. The contents will be
 unchanged to the minimum of the old and the new sizes.</p>
 <p>If <em>p</em> is <code>NULL</code>, the call is equivalent to <code>PyMem_Malloc(n)</code>; else if <em>n</em>
@@ -476,7 +478,7 @@ a valid pointer to the previous memory area.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_Free"><code class="sig-name">void PyMem_Free(void *p)</code></dt>
+  <dt id="c:function:PyMem_Free" data-pagefind-title="PyMem_Free" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMem_Free(void *p)</code></dt>
   <dd><p>Frees the memory block pointed to by <em>p</em>, which must have been returned by a
 previous call to <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc()</code></a> or
 <a class="reference internal" href="memory.html#c:function:PyMem_Calloc"><code class="xref c function docutils literal">PyMem_Calloc()</code></a>.  Otherwise, or if <code>PyMem_Free(p)</code> has been called
@@ -487,14 +489,14 @@ before, undefined behavior occurs.</p>
 <p>The following type-oriented macros are provided for convenience.  Note  that
 <em>TYPE</em> refers to any C type.</p>
 <dl class="c macro">
-  <dt id="c:macro:PyMem_New"><code class="sig-name">PyMem_New(TYPE, n)</code></dt>
+  <dt id="c:macro:PyMem_New" data-pagefind-title="PyMem_New" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMem_New(TYPE, n)</code></dt>
   <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>, but allocates <code>(n * sizeof(TYPE))</code> bytes of
 memory.  Returns a pointer cast to <code>TYPE*</code>.  The memory will not have
 been initialized in any way.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PyMem_Resize"><code class="sig-name">PyMem_Resize(p, TYPE, n)</code></dt>
+  <dt id="c:macro:PyMem_Resize" data-pagefind-title="PyMem_Resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMem_Resize(p, TYPE, n)</code></dt>
   <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc()</code></a>, but the memory block is resized to <code>(n *
 sizeof(TYPE))</code> bytes.  Returns a pointer cast to <code>TYPE*</code>. On return,
 <em>p</em> will be a pointer to the new memory area, or <code>NULL</code> in the event of
@@ -504,7 +506,7 @@ value of <em>p</em> to avoid losing memory when handling errors.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_Del"><code class="sig-name">void PyMem_Del(void *p)</code></dt>
+  <dt id="c:function:PyMem_Del" data-pagefind-title="PyMem_Del" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMem_Del(void *p)</code></dt>
   <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free()</code></a>.</p>
 </dd>
 </dl>
@@ -545,7 +547,7 @@ the <a href="memory.html#customize-memory-allocators">Customize Memory Allocator
 <p>There must be an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> when using these functions.</p>
 </div>
 <dl class="c function">
-  <dt id="c:function:PyObject_Malloc"><code class="sig-name">void* PyObject_Malloc(size_t n)</code></dt>
+  <dt id="c:function:PyObject_Malloc" data-pagefind-title="PyObject_Malloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyObject_Malloc(size_t n)</code></dt>
   <dd><p>Allocates <em>n</em> bytes and returns a pointer of type :c:expr:`void*` to the
 allocated memory, or <code>NULL</code> if the request fails.</p>
 <p>Requesting zero bytes returns a distinct non-<code>NULL</code> pointer if possible, as
@@ -554,7 +556,7 @@ been initialized in any way.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_Calloc"><code class="sig-name">void* PyObject_Calloc(size_t nelem, size_t elsize)</code></dt>
+  <dt id="c:function:PyObject_Calloc" data-pagefind-title="PyObject_Calloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyObject_Calloc(size_t nelem, size_t elsize)</code></dt>
   <dd><p>Allocates <em>nelem</em> elements each whose size in bytes is <em>elsize</em> and returns
 a pointer of type :c:expr:`void*` to the allocated memory, or <code>NULL</code> if the
 request fails. The memory is initialized to zeros.</p>
@@ -567,7 +569,7 @@ instead.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_Realloc"><code class="sig-name">void* PyObject_Realloc(void *p, size_t n)</code></dt>
+  <dt id="c:function:PyObject_Realloc" data-pagefind-title="PyObject_Realloc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void* PyObject_Realloc(void *p, size_t n)</code></dt>
   <dd><p>Resizes the memory block pointed to by <em>p</em> to <em>n</em> bytes. The contents will be
 unchanged to the minimum of the old and the new sizes.</p>
 <p>If <em>p</em> is <code>NULL</code>, the call is equivalent to <code>PyObject_Malloc(n)</code>; else if <em>n</em>
@@ -580,7 +582,7 @@ a valid pointer to the previous memory area.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_Free"><code class="sig-name">void PyObject_Free(void *p)</code></dt>
+  <dt id="c:function:PyObject_Free" data-pagefind-title="PyObject_Free" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyObject_Free(void *p)</code></dt>
   <dd><p>Frees the memory block pointed to by <em>p</em>, which must have been returned by a
 previous call to <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc()</code></a> or
 <a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc()</code></a>.  Otherwise, or if <code>PyObject_Free(p)</code> has been called
@@ -704,7 +706,7 @@ allocator will be used if mimalloc support isn’t available.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyMemAllocatorEx"><code class="sig-name">PyMemAllocatorEx</code></dt>
+  <dt id="c:type:PyMemAllocatorEx" data-pagefind-title="PyMemAllocatorEx" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMemAllocatorEx</code></dt>
   <dd><p>Structure used to describe a memory block allocator. The structure has
 the following fields:</p>
 <table>
@@ -758,10 +760,10 @@ with zeros</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:PyMemAllocatorDomain"><code class="sig-name">PyMemAllocatorDomain</code></dt>
+  <dt id="c:type:PyMemAllocatorDomain" data-pagefind-title="PyMemAllocatorDomain" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyMemAllocatorDomain</code></dt>
   <dd><p>Enum used to identify an allocator domain. Domains:</p>
 <dl class="c macro">
-  <dt id="c:macro:PYMEM_DOMAIN_RAW"><code class="sig-name">PYMEM_DOMAIN_RAW</code></dt>
+  <dt id="c:macro:PYMEM_DOMAIN_RAW" data-pagefind-title="PYMEM_DOMAIN_RAW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PYMEM_DOMAIN_RAW</code></dt>
   <dd><p>Functions:</p>
 <ul>
 <li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a></p>
@@ -776,7 +778,7 @@ with zeros</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PYMEM_DOMAIN_MEM"><code class="sig-name">PYMEM_DOMAIN_MEM</code></dt>
+  <dt id="c:macro:PYMEM_DOMAIN_MEM" data-pagefind-title="PYMEM_DOMAIN_MEM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PYMEM_DOMAIN_MEM</code></dt>
   <dd><p>Functions:</p>
 <ul>
 <li><p><a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>,</p>
@@ -791,7 +793,7 @@ with zeros</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:PYMEM_DOMAIN_OBJ"><code class="sig-name">PYMEM_DOMAIN_OBJ</code></dt>
+  <dt id="c:macro:PYMEM_DOMAIN_OBJ" data-pagefind-title="PYMEM_DOMAIN_OBJ" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PYMEM_DOMAIN_OBJ</code></dt>
   <dd><p>Functions:</p>
 <ul>
 <li><p><a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a></p>
@@ -808,12 +810,12 @@ with zeros</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_GetAllocator"><code class="sig-name">void PyMem_GetAllocator(PyMemAllocatorDomain domain, PyMemAllocatorEx *allocator)</code></dt>
+  <dt id="c:function:PyMem_GetAllocator" data-pagefind-title="PyMem_GetAllocator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMem_GetAllocator(PyMemAllocatorDomain domain, PyMemAllocatorEx *allocator)</code></dt>
   <dd><p>Get the memory block allocator of the specified domain.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_SetAllocator"><code class="sig-name">void PyMem_SetAllocator(PyMemAllocatorDomain domain, PyMemAllocatorEx *allocator)</code></dt>
+  <dt id="c:function:PyMem_SetAllocator" data-pagefind-title="PyMem_SetAllocator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMem_SetAllocator(PyMemAllocatorDomain domain, PyMemAllocatorEx *allocator)</code></dt>
   <dd><p>Set the memory block allocator of the specified domain.</p>
 <p>The new allocator must return a distinct non-<code>NULL</code> pointer when requesting
 zero bytes.</p>
@@ -854,7 +856,7 @@ allocator for some other arbitrary one is <strong>not supported</strong>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMem_SetupDebugHooks"><code class="sig-name">void PyMem_SetupDebugHooks(void)</code></dt>
+  <dt id="c:function:PyMem_SetupDebugHooks" data-pagefind-title="PyMem_SetupDebugHooks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMem_SetupDebugHooks(void)</code></dt>
   <dd><p>Setup <a href="memory.html#pymem-debug-hooks">debug hooks in the Python memory allocators</a>
 to detect memory errors.</p>
 </dd>
@@ -995,7 +997,7 @@ uncover low level bugs within the C code.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 <dl class="c type">
-  <dt id="c:type:PyObjectArenaAllocator"><code class="sig-name">PyObjectArenaAllocator</code></dt>
+  <dt id="c:type:PyObjectArenaAllocator" data-pagefind-title="PyObjectArenaAllocator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObjectArenaAllocator</code></dt>
   <dd><p>Structure used to describe an arena allocator. The structure has
 three fields:</p>
 <table>
@@ -1031,12 +1033,12 @@ three fields:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_GetArenaAllocator"><code class="sig-name">void PyObject_GetArenaAllocator(PyObjectArenaAllocator *allocator)</code></dt>
+  <dt id="c:function:PyObject_GetArenaAllocator" data-pagefind-title="PyObject_GetArenaAllocator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyObject_GetArenaAllocator(PyObjectArenaAllocator *allocator)</code></dt>
   <dd><p>Get the arena allocator.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyObject_SetArenaAllocator"><code class="sig-name">void PyObject_SetArenaAllocator(PyObjectArenaAllocator *allocator)</code></dt>
+  <dt id="c:function:PyObject_SetArenaAllocator" data-pagefind-title="PyObject_SetArenaAllocator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyObject_SetArenaAllocator(PyObjectArenaAllocator *allocator)</code></dt>
   <dd><p>Set the arena allocator.</p>
 </dd>
 </dl>
@@ -1053,7 +1055,7 @@ Initially developed by Daan Leijen for the runtime systems of the Koka and Lean 
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
 <dl class="c function">
-  <dt id="c:function:PyTraceMalloc_Track"><code class="sig-name">int PyTraceMalloc_Track(unsigned int domain, uintptr_t ptr, size_t size)</code></dt>
+  <dt id="c:function:PyTraceMalloc_Track" data-pagefind-title="PyTraceMalloc_Track" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTraceMalloc_Track(unsigned int domain, uintptr_t ptr, size_t size)</code></dt>
   <dd><p>Track an allocated memory block in the <a class="reference internal" href="../library/tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module.</p>
 <p>Return <code>0</code> on success, return <code>-1</code> on error (failed to allocate memory to
 store the trace). Return <code>-2</code> if tracemalloc is disabled.</p>
@@ -1061,7 +1063,7 @@ store the trace). Return <code>-2</code> if tracemalloc is disabled.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyTraceMalloc_Untrack"><code class="sig-name">int PyTraceMalloc_Untrack(unsigned int domain, uintptr_t ptr)</code></dt>
+  <dt id="c:function:PyTraceMalloc_Untrack" data-pagefind-title="PyTraceMalloc_Untrack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyTraceMalloc_Untrack(unsigned int domain, uintptr_t ptr)</code></dt>
   <dd><p>Untrack an allocated memory block in the <a class="reference internal" href="../library/tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module.
 Do nothing if the block was not tracked.</p>
 <p>Return <code>-2</code> if tracemalloc is disabled, otherwise return <code>0</code>.</p>

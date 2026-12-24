@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tomllib — Parse TOML files — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -360,7 +362,7 @@
       
       <h1 id="tomllib-parse-toml-files"><code class="xref py module docutils literal">tomllib</code> — Parse TOML files</h1>
 <dl class="py module">
-  <dt id="py:module:tomllib"><code class="sig-name">tomllib</code></dt>
+  <dt id="py:module:tomllib" data-pagefind-title="tomllib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tomllib</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -395,7 +397,7 @@ existing TOML files.</p>
 </div>
 <p>This module defines the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:tomllib.load"><code class="sig-name">load(fp, /, *, parse_float=float)</code></dt>
+  <dt id="py:function:tomllib.load" data-pagefind-title="tomllib.load" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load(fp, /, *, parse_float=float)</code></dt>
   <dd><p>Read a TOML file. The first argument should be a readable and binary file object.
 Return a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>. Convert TOML types to Python using this
 <a href="tomllib.html#toml-to-py-table">conversion table</a>.</p>
@@ -408,7 +410,7 @@ This can be used to use another datatype or parser for TOML floats
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tomllib.loads"><code class="sig-name">loads(s, /, *, parse_float=float)</code></dt>
+  <dt id="py:function:tomllib.loads" data-pagefind-title="tomllib.loads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loads(s, /, *, parse_float=float)</code></dt>
   <dd><p>Load TOML from a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object. Return a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>. Convert TOML
 types to Python using this <a href="tomllib.html#toml-to-py-table">conversion table</a>. The
 <em>parse_float</em> argument has the same meaning as in <a class="reference internal" href="tomllib.html#py:function:tomllib.load"><code class="xref py function docutils literal">load()</code></a>.</p>
@@ -417,30 +419,30 @@ types to Python using this <a href="tomllib.html#toml-to-py-table">conversion ta
 </dl>
 <p>The following exceptions are available:</p>
 <dl class="py exception">
-  <dt id="py:exception:tomllib.TOMLDecodeError"><em class="property">exception</em> <code class="sig-name">TOMLDecodeError(msg, doc, pos)</code></dt>
+  <dt id="py:exception:tomllib.TOMLDecodeError" data-pagefind-title="tomllib.TOMLDecodeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">TOMLDecodeError(msg, doc, pos)</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> with the following additional attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.TOMLDecodeError.msg"><code class="sig-name">msg</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.msg" data-pagefind-title="tomllib.TOMLDecodeError.msg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">msg</code></dt>
   <dd><p>The unformatted error message.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.TOMLDecodeError.doc"><code class="sig-name">doc</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.doc" data-pagefind-title="tomllib.TOMLDecodeError.doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">doc</code></dt>
   <dd><p>The TOML document being parsed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.TOMLDecodeError.pos"><code class="sig-name">pos</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.pos" data-pagefind-title="tomllib.TOMLDecodeError.pos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pos</code></dt>
   <dd><p>The index of <em>doc</em> where parsing failed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.TOMLDecodeError.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.lineno" data-pagefind-title="tomllib.TOMLDecodeError.lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lineno</code></dt>
   <dd><p>The line corresponding to <em>pos</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.TOMLDecodeError.colno"><code class="sig-name">colno</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.colno" data-pagefind-title="tomllib.TOMLDecodeError.colno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">colno</code></dt>
   <dd><p>The column corresponding to <em>pos</em>.</p>
 </dd>
 </dl>

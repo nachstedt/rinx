@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>enum — Support for enumerations — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -420,7 +422,7 @@
       
       <h1 id="enum-support-for-enumerations"><code class="xref py module docutils literal">enum</code> — Support for enumerations</h1>
 <dl class="py module">
-  <dt id="py:module:enum"><code class="sig-name">enum</code></dt>
+  <dt id="py:module:enum" data-pagefind-title="enum" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enum</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -606,7 +608,7 @@ and export the enum members to the global namespace.</p>
 <hr />
 <h2 id="data-types">Data Types</h2>
 <dl class="py class">
-  <dt id="py:class:enum.EnumType"><em class="property">class</em> <code class="sig-name">EnumType</code></dt>
+  <dt id="py:class:enum.EnumType" data-pagefind-title="enum.EnumType" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EnumType</code></dt>
   <dd><p><em>EnumType</em> is the <a class="reference internal" href="../glossary.html#term-metaclass"><span class="xref std std-term">metaclass</span></a> for <em>enum</em> enumerations.  It is possible
 to subclass <em>EnumType</em> – see <a href="../howto/enum.html#enumtype-examples">Subclassing EnumType</a>
 for details.</p>
@@ -619,7 +621,7 @@ duplicates, providing iteration over the enum class, etc.</p>
 <p>Before 3.11 <code>EnumType</code> was called <code>EnumMeta</code>, which is still available as an alias.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:enum.EnumType.__call__"><code class="sig-name">EnumType.__call__(cls, value, names=None, *, module=None, qualname=None, type=None, start=1, boundary=None)</code></dt>
+  <dt id="py:method:enum.EnumType.__call__" data-pagefind-title="enum.EnumType.__call__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumType.__call__(cls, value, names=None, *, module=None, qualname=None, type=None, start=1, boundary=None)</code></dt>
   <dd><p>This method is called in two different ways:</p>
 <ul>
 <li><p>to look up an existing member:</p>
@@ -645,7 +647,7 @@ does not have any members):</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.EnumType.__contains__"><code class="sig-name">EnumType.__contains__(cls, member)</code></dt>
+  <dt id="py:method:enum.EnumType.__contains__" data-pagefind-title="enum.EnumType.__contains__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumType.__contains__(cls, member)</code></dt>
   <dd><p>Returns <code>True</code> if member belongs to the <code>cls</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">some_var</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">RED</span></span></span>
@@ -661,7 +663,7 @@ non-Enum-member is used in a containment check.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.EnumType.__dir__"><code class="sig-name">EnumType.__dir__(cls)</code></dt>
+  <dt id="py:method:enum.EnumType.__dir__" data-pagefind-title="enum.EnumType.__dir__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumType.__dir__(cls)</code></dt>
   <dd><p>Returns <code>['__class__', '__doc__', '__members__', '__module__']</code> and the
 names of the members in <em>cls</em>:</p>
 <div class="highlight hl-code"><pre>
@@ -670,7 +672,7 @@ names of the members in <em>cls</em>:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.EnumType.__getitem__"><code class="sig-name">EnumType.__getitem__(cls, name)</code></dt>
+  <dt id="py:method:enum.EnumType.__getitem__" data-pagefind-title="enum.EnumType.__getitem__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumType.__getitem__(cls, name)</code></dt>
   <dd><p>Returns the Enum member in <em>cls</em> matching <em>name</em>, or raises a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">BLUE<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span>
@@ -678,7 +680,7 @@ names of the members in <em>cls</em>:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.EnumType.__iter__"><code class="sig-name">EnumType.__iter__(cls)</code></dt>
+  <dt id="py:method:enum.EnumType.__iter__" data-pagefind-title="enum.EnumType.__iter__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumType.__iter__(cls)</code></dt>
   <dd><p>Returns each member in <em>cls</em> in definition order:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">list</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -686,7 +688,7 @@ names of the members in <em>cls</em>:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.EnumType.__len__"><code class="sig-name">EnumType.__len__(cls)</code></dt>
+  <dt id="py:method:enum.EnumType.__len__" data-pagefind-title="enum.EnumType.__len__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumType.__len__(cls)</code></dt>
   <dd><p>Returns the number of member in <em>cls</em>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">len</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -694,12 +696,12 @@ names of the members in <em>cls</em>:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.EnumType.__members__"><code class="sig-name">EnumType.__members__</code></dt>
+  <dt id="py:attribute:enum.EnumType.__members__" data-pagefind-title="enum.EnumType.__members__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumType.__members__</code></dt>
   <dd><p>Returns a mapping of every enum name to its member, including aliases</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.EnumType.__reversed__"><code class="sig-name">EnumType.__reversed__(cls)</code></dt>
+  <dt id="py:method:enum.EnumType.__reversed__" data-pagefind-title="enum.EnumType.__reversed__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumType.__reversed__(cls)</code></dt>
   <dd><p>Returns each member in <em>cls</em> in reverse definition order:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">list</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">reversed</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -709,10 +711,10 @@ names of the members in <em>cls</em>:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.Enum"><em class="property">class</em> <code class="sig-name">Enum</code></dt>
+  <dt id="py:class:enum.Enum" data-pagefind-title="enum.Enum" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Enum</code></dt>
   <dd><p><em>Enum</em> is the base class for all <em>enum</em> enumerations.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.Enum.name"><code class="sig-name">Enum.name</code></dt>
+  <dt id="py:attribute:enum.Enum.name" data-pagefind-title="enum.Enum.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.name</code></dt>
   <dd><p>The name used to define the <code>Enum</code> member:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">BLUE</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">name</span></span></span>
@@ -720,7 +722,7 @@ names of the members in <em>cls</em>:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.Enum.value"><code class="sig-name">Enum.value</code></dt>
+  <dt id="py:attribute:enum.Enum.value" data-pagefind-title="enum.Enum.value" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.value</code></dt>
   <dd><p>The value given to the <code>Enum</code> member:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">RED</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">value</span></span></span>
@@ -741,23 +743,23 @@ total number of mutable/unhashable values in the enum.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.Enum._name_"><code class="sig-name">Enum._name_</code></dt>
+  <dt id="py:attribute:enum.Enum._name_" data-pagefind-title="enum.Enum._name_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum._name_</code></dt>
   <dd><p>Name of the member.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.Enum._value_"><code class="sig-name">Enum._value_</code></dt>
+  <dt id="py:attribute:enum.Enum._value_" data-pagefind-title="enum.Enum._value_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum._value_</code></dt>
   <dd><p>Value of the member, can be set in <a class="reference internal" href="enum.html#py:method:enum.Enum.__new__"><code class="xref py method docutils literal">__new__()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.Enum._order_"><code class="sig-name">Enum._order_</code></dt>
+  <dt id="py:attribute:enum.Enum._order_" data-pagefind-title="enum.Enum._order_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum._order_</code></dt>
   <dd><p>No longer used, kept for backward compatibility.
 (class attribute, removed during class creation).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.Enum._ignore_"><code class="sig-name">Enum._ignore_</code></dt>
+  <dt id="py:attribute:enum.Enum._ignore_" data-pagefind-title="enum.Enum._ignore_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum._ignore_</code></dt>
   <dd><p><code>_ignore_</code> is only used during creation and is removed from the
 enumeration once creation is complete.</p>
 <p><code>_ignore_</code> is a list of names that will not become members, and whose
@@ -766,7 +768,7 @@ names will also be removed from the completed enumeration.  See
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum.__dir__"><code class="sig-name">Enum.__dir__(self)</code></dt>
+  <dt id="py:method:enum.Enum.__dir__" data-pagefind-title="enum.Enum.__dir__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.__dir__(self)</code></dt>
   <dd><p>Returns <code>['__class__', '__doc__', '__module__', 'name', 'value']</code> and
 any public methods defined on <em>self.__class__</em>:</p>
 <div class="highlight hl-code"><pre>
@@ -789,7 +791,7 @@ any public methods defined on <em>self.__class__</em>:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum._generate_next_value_"><code class="sig-name">Enum._generate_next_value_(name, start, count, last_values)</code></dt>
+  <dt id="py:method:enum.Enum._generate_next_value_" data-pagefind-title="enum.Enum._generate_next_value_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum._generate_next_value_(name, start, count, last_values)</code></dt>
   <dd><blockquote>
 <p>:name: The name of the member being defined (e.g. ‘RED’).
 :start: The start value for the Enum; the default is 1.
@@ -812,7 +814,7 @@ any public methods defined on <em>self.__class__</em>:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum.__init__"><code class="sig-name">Enum.__init__(self, *args, **kwds)</code></dt>
+  <dt id="py:method:enum.Enum.__init__" data-pagefind-title="enum.Enum.__init__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.__init__(self, *args, **kwds)</code></dt>
   <dd><p>By default, does nothing.  If multiple values are given in the member
 assignment, those values become separate arguments to <code>__init__</code>; e.g.</p>
 <blockquote>
@@ -825,13 +827,13 @@ assignment, those values become separate arguments to <code>__init__</code>; e.g
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum.__init_subclass__"><code class="sig-name">Enum.__init_subclass__(cls, **kwds)</code></dt>
+  <dt id="py:method:enum.Enum.__init_subclass__" data-pagefind-title="enum.Enum.__init_subclass__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.__init_subclass__(cls, **kwds)</code></dt>
   <dd><p>A <em>classmethod</em> that is used to further configure subsequent subclasses.
 By default, does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum._missing_"><code class="sig-name">Enum._missing_(cls, value)</code></dt>
+  <dt id="py:method:enum.Enum._missing_" data-pagefind-title="enum.Enum._missing_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum._missing_(cls, value)</code></dt>
   <dd><p>A <em>classmethod</em> for looking up values not found in <em>cls</em>.  By default it
 does nothing, but can be overridden to implement custom search behavior:</p>
 <div class="highlight hl-code"><pre>
@@ -854,7 +856,7 @@ does nothing, but can be overridden to implement custom search behavior:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum.__new__"><code class="sig-name">Enum.__new__(cls, *args, **kwds)</code></dt>
+  <dt id="py:method:enum.Enum.__new__" data-pagefind-title="enum.Enum.__new__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.__new__(cls, *args, **kwds)</code></dt>
   <dd><p>By default, doesn’t exist.  If specified, either in the enum class
 definition or in a mixin class (such as <code>int</code>), all values given
 in the member assignment will be passed; e.g.</p>
@@ -873,7 +875,7 @@ call the appropriate <code>__new__</code> instead.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum.__repr__"><code class="sig-name">Enum.__repr__(self)</code></dt>
+  <dt id="py:method:enum.Enum.__repr__" data-pagefind-title="enum.Enum.__repr__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.__repr__(self)</code></dt>
   <dd><p>Returns the string used for <em>repr()</em> calls.  By default, returns the
 <em>Enum</em> name, member name, and value, but can be overridden:</p>
 <div class="highlight hl-code"><pre>
@@ -891,7 +893,7 @@ call the appropriate <code>__new__</code> instead.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum.__str__"><code class="sig-name">Enum.__str__(self)</code></dt>
+  <dt id="py:method:enum.Enum.__str__" data-pagefind-title="enum.Enum.__str__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.__str__(self)</code></dt>
   <dd><p>Returns the string used for <em>str()</em> calls.  By default, returns the
 <em>Enum</em> name and member name, but can be overridden:</p>
 <div class="highlight hl-code"><pre>
@@ -908,7 +910,7 @@ call the appropriate <code>__new__</code> instead.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum.__format__"><code class="sig-name">Enum.__format__(self)</code></dt>
+  <dt id="py:method:enum.Enum.__format__" data-pagefind-title="enum.Enum.__format__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum.__format__(self)</code></dt>
   <dd><p>Returns the string used for <em>format()</em> and <em>f-string</em> calls.  By default,
 returns <a class="reference internal" href="enum.html#py:method:enum.Enum.__str__"><code class="xref py method docutils literal">__str__()</code></a> return value, but can be overridden:</p>
 <div class="highlight hl-code"><pre>
@@ -934,7 +936,7 @@ starting with <code>1</code>.</p>
 <p>Added <a href="../howto/enum.html#enum-dataclass-support">Dataclass support</a></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:enum.Enum._add_alias_"><code class="sig-name">Enum._add_alias_</code></dt>
+  <dt id="py:method:enum.Enum._add_alias_" data-pagefind-title="enum.Enum._add_alias_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum._add_alias_</code></dt>
   <dd><p>Adds a new name as an alias to an existing member:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">RED</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">_add_alias_</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">ERROR<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -947,7 +949,7 @@ starting with <code>1</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Enum._add_value_alias_"><code class="sig-name">Enum._add_value_alias_</code></dt>
+  <dt id="py:method:enum.Enum._add_value_alias_" data-pagefind-title="enum.Enum._add_value_alias_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Enum._add_value_alias_</code></dt>
   <dd><p>Adds a new value as an alias to an existing member:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">RED</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">_add_value_alias_</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -962,7 +964,7 @@ starting with <code>1</code>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.IntEnum"><em class="property">class</em> <code class="sig-name">IntEnum</code></dt>
+  <dt id="py:class:enum.IntEnum" data-pagefind-title="enum.IntEnum" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">IntEnum</code></dt>
   <dd><p><em>IntEnum</em> is the same as <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>, but its members are also integers and can be
 used anywhere that an integer can be used.  If any integer operation is performed
 with an <em>IntEnum</em> member, the resulting value loses its enumeration status.</p>
@@ -997,7 +999,7 @@ better support the <em>replacement of existing constants</em> use-case.
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.StrEnum"><em class="property">class</em> <code class="sig-name">StrEnum</code></dt>
+  <dt id="py:class:enum.StrEnum" data-pagefind-title="enum.StrEnum" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">StrEnum</code></dt>
   <dd><p><em>StrEnum</em> is the same as <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>, but its members are also strings and
 can be used in most of the same places that a string can be used. The result
 of any string operation performed on or with a <em>StrEnum</em> member is not part
@@ -1040,12 +1042,12 @@ name as the value.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.Flag"><em class="property">class</em> <code class="sig-name">Flag</code></dt>
+  <dt id="py:class:enum.Flag" data-pagefind-title="enum.Flag" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Flag</code></dt>
   <dd><p><code>Flag</code> is the same as <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>, but its members support the bitwise
 operators <code>&amp;</code> (<em>AND</em>), <code>|</code> (<em>OR</em>), <code>^</code> (<em>XOR</em>), and <code>~</code> (<em>INVERT</em>);
 the results of those operations are (aliases of) members of the enumeration.</p>
 <dl class="py method">
-  <dt id="py:method:enum.Flag.__contains__"><code class="sig-name">__contains__(self, value)</code></dt>
+  <dt id="py:method:enum.Flag.__contains__" data-pagefind-title="enum.Flag.__contains__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__contains__(self, value)</code></dt>
   <dd><p>Returns <em>True</em> if value is in self:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">enum</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Flag</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">auto</span></span></span>
@@ -1067,7 +1069,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Flag.__iter__"><code class="sig-name">__iter__(self):</code></dt>
+  <dt id="py:method:enum.Flag.__iter__" data-pagefind-title="enum.Flag.__iter__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__iter__(self):</code></dt>
   <dd><p>Returns all contained non-alias members:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">list</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">RED</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1080,7 +1082,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Flag.__len__"><code class="sig-name">__len__(self):</code></dt>
+  <dt id="py:method:enum.Flag.__len__" data-pagefind-title="enum.Flag.__len__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__len__(self):</code></dt>
   <dd><p>Returns number of members in flag:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">len</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">GREEN</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1093,7 +1095,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Flag.__bool__"><code class="sig-name">__bool__(self):</code></dt>
+  <dt id="py:method:enum.Flag.__bool__" data-pagefind-title="enum.Flag.__bool__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__bool__(self):</code></dt>
   <dd><p>Returns <em>True</em> if any members in flag, <em>False</em> otherwise:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">bool</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">GREEN</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1106,7 +1108,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Flag.__or__"><code class="sig-name">__or__(self, other)</code></dt>
+  <dt id="py:method:enum.Flag.__or__" data-pagefind-title="enum.Flag.__or__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__or__(self, other)</code></dt>
   <dd><p>Returns current flag binary or’ed with other:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">RED</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">GREEN</span></span></span>
@@ -1114,7 +1116,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Flag.__and__"><code class="sig-name">__and__(self, other)</code></dt>
+  <dt id="py:method:enum.Flag.__and__" data-pagefind-title="enum.Flag.__and__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__and__(self, other)</code></dt>
   <dd><p>Returns current flag binary and’ed with other:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">purple</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">&amp;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">white</span></span></span>
@@ -1124,7 +1126,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Flag.__xor__"><code class="sig-name">__xor__(self, other)</code></dt>
+  <dt id="py:method:enum.Flag.__xor__" data-pagefind-title="enum.Flag.__xor__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__xor__(self, other)</code></dt>
   <dd><p>Returns current flag binary xor’ed with other:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">purple</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">^</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">white</span></span></span>
@@ -1134,7 +1136,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Flag.__invert__"><code class="sig-name">__invert__(self):</code></dt>
+  <dt id="py:method:enum.Flag.__invert__" data-pagefind-title="enum.Flag.__invert__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__invert__(self):</code></dt>
   <dd><p>Returns all the flags in <em>type(self)</em> that are not in <em>self</em>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">~</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">white</span></span></span>
@@ -1146,7 +1148,7 @@ the results of those operations are (aliases of) members of the enumeration.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:enum.Flag._numeric_repr_"><code class="sig-name">_numeric_repr_</code></dt>
+  <dt id="py:method:enum.Flag._numeric_repr_" data-pagefind-title="enum.Flag._numeric_repr_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_numeric_repr_</code></dt>
   <dd><p>Function used to format any remaining unnamed numeric values.  Default is
 the value’s repr; common choices are <a class="reference internal" href="functions.html#py:function:hex"><code class="xref py function docutils literal">hex()</code></a> and <a class="reference internal" href="functions.html#py:function:oct"><code class="xref py function docutils literal">oct()</code></a>.</p>
 </dd>
@@ -1169,7 +1171,7 @@ is now:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.IntFlag"><em class="property">class</em> <code class="sig-name">IntFlag</code></dt>
+  <dt id="py:class:enum.IntFlag" data-pagefind-title="enum.IntFlag" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">IntFlag</code></dt>
   <dd><p><code>IntFlag</code> is the same as <a class="reference internal" href="enum.html#py:class:enum.Flag"><code class="xref py class docutils literal">Flag</code></a>, but its members are also integers and can be
 used anywhere that an integer can be used.</p>
 <blockquote>
@@ -1218,7 +1220,7 @@ This matches the existing <a class="reference internal" href="enum.html#py:class
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.ReprEnum"><em class="property">class</em> <code class="sig-name">ReprEnum</code></dt>
+  <dt id="py:class:enum.ReprEnum" data-pagefind-title="enum.ReprEnum" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ReprEnum</code></dt>
   <dd><p><code class="xref py class docutils literal">ReprEnum</code> uses the <a class="reference internal" href="enum.html#py:method:enum.Enum.__repr__"><code class="xref py method docutils literal">repr()</code></a> of <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>,
 but the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> of the mixed-in data type:</p>
 <ul>
@@ -1236,11 +1238,11 @@ of the mixed-in data type instead of using the
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.EnumCheck"><em class="property">class</em> <code class="sig-name">EnumCheck</code></dt>
+  <dt id="py:class:enum.EnumCheck" data-pagefind-title="enum.EnumCheck" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EnumCheck</code></dt>
   <dd><p><em>EnumCheck</em> contains the options used by the <a class="reference internal" href="enum.html#py:function:enum.verify"><code class="xref py function docutils literal">verify()</code></a> decorator to ensure
 various constraints; failed constraints result in a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.EnumCheck.UNIQUE"><code class="sig-name">UNIQUE</code></dt>
+  <dt id="py:attribute:enum.EnumCheck.UNIQUE" data-pagefind-title="enum.EnumCheck.UNIQUE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">UNIQUE</code></dt>
   <dd><p>Ensure that each value has only one name:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">enum</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">Enum</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">verify</span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-variable hl-other hl-constant hl-python">UNIQUE</span></span></span>
@@ -1256,7 +1258,7 @@ various constraints; failed constraints result in a <a class="reference internal
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.EnumCheck.CONTINUOUS"><code class="sig-name">CONTINUOUS</code></dt>
+  <dt id="py:attribute:enum.EnumCheck.CONTINUOUS" data-pagefind-title="enum.EnumCheck.CONTINUOUS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CONTINUOUS</code></dt>
   <dd><p>Ensure that there are no missing values between the lowest-valued member
 and the highest-valued member:</p>
 <div class="highlight hl-code"><pre>
@@ -1272,7 +1274,7 @@ and the highest-valued member:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.EnumCheck.NAMED_FLAGS"><code class="sig-name">NAMED_FLAGS</code></dt>
+  <dt id="py:attribute:enum.EnumCheck.NAMED_FLAGS" data-pagefind-title="enum.EnumCheck.NAMED_FLAGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NAMED_FLAGS</code></dt>
   <dd><p>Ensure that any flag groups/masks contain only named flags – useful when
 values are specified instead of being generated by <a href="#" class="broken-link"><code class="xref py function docutils literal">auto()</code></a>:</p>
 <div class="highlight hl-code"><pre>
@@ -1299,11 +1301,11 @@ values are specified instead of being generated by <a href="#" class="broken-lin
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.FlagBoundary"><em class="property">class</em> <code class="sig-name">FlagBoundary</code></dt>
+  <dt id="py:class:enum.FlagBoundary" data-pagefind-title="enum.FlagBoundary" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FlagBoundary</code></dt>
   <dd><p><code>FlagBoundary</code> controls how out-of-range values are handled in <a class="reference internal" href="enum.html#py:class:enum.Flag"><code class="xref py class docutils literal">Flag</code></a> and its
 subclasses.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.FlagBoundary.STRICT"><code class="sig-name">STRICT</code></dt>
+  <dt id="py:attribute:enum.FlagBoundary.STRICT" data-pagefind-title="enum.FlagBoundary.STRICT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">STRICT</code></dt>
   <dd><p>Out-of-range values cause a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> to be raised. This is the
 default for <a class="reference internal" href="enum.html#py:class:enum.Flag"><code class="xref py class docutils literal">Flag</code></a>:</p>
 <div class="highlight hl-code"><pre>
@@ -1322,7 +1324,7 @@ default for <a class="reference internal" href="enum.html#py:class:enum.Flag"><c
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.FlagBoundary.CONFORM"><code class="sig-name">CONFORM</code></dt>
+  <dt id="py:attribute:enum.FlagBoundary.CONFORM" data-pagefind-title="enum.FlagBoundary.CONFORM" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CONFORM</code></dt>
   <dd><p>Out-of-range values have invalid values removed, leaving a valid <a class="reference internal" href="enum.html#py:class:enum.Flag"><code class="xref py class docutils literal">Flag</code></a>
 value:</p>
 <div class="highlight hl-code"><pre>
@@ -1337,7 +1339,7 @@ value:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.FlagBoundary.EJECT"><code class="sig-name">EJECT</code></dt>
+  <dt id="py:attribute:enum.FlagBoundary.EJECT" data-pagefind-title="enum.FlagBoundary.EJECT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EJECT</code></dt>
   <dd><p>Out-of-range values lose their <a class="reference internal" href="enum.html#py:class:enum.Flag"><code class="xref py class docutils literal">Flag</code></a> membership and revert to <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1353,7 +1355,7 @@ value:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.FlagBoundary.KEEP"><code class="sig-name">KEEP</code></dt>
+  <dt id="py:attribute:enum.FlagBoundary.KEEP" data-pagefind-title="enum.FlagBoundary.KEEP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">KEEP</code></dt>
   <dd><p>Out-of-range values are kept, and the <a class="reference internal" href="enum.html#py:class:enum.Flag"><code class="xref py class docutils literal">Flag</code></a> membership is kept.
 This is the default for <a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">IntFlag</code></a>:</p>
 <div class="highlight hl-code"><pre>
@@ -1373,7 +1375,7 @@ This is the default for <a class="reference internal" href="enum.html#py:class:e
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:enum.EnumDict"><em class="property">class</em> <code class="sig-name">EnumDict</code></dt>
+  <dt id="py:class:enum.EnumDict" data-pagefind-title="enum.EnumDict" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EnumDict</code></dt>
   <dd><p><em>EnumDict</em> is a subclass of <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> that is used as the namespace
 for defining enum classes (see <a href="../reference/datamodel.html#prepare">Preparing the class namespace</a>).
 It is exposed to allow subclasses of <a class="reference internal" href="enum.html#py:class:enum.EnumType"><code class="xref py class docutils literal">EnumType</code></a> with advanced
@@ -1385,7 +1387,7 @@ private names and internal classes will not be handled correctly.</p>
 It may be possible to bypass the checks using other <code class="xref py class docutils literal">dict</code>
 operations like <a class="reference internal" href="../reference/datamodel.html#py:method:object.__ior__"><code class="xref py method docutils literal">|=</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:enum.EnumDict.member_names"><code class="sig-name">EnumDict.member_names</code></dt>
+  <dt id="py:attribute:enum.EnumDict.member_names" data-pagefind-title="enum.EnumDict.member_names" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">EnumDict.member_names</code></dt>
   <dd><p>A list of member names.</p>
 </dd>
 </dl>
@@ -1456,7 +1458,7 @@ of the <a class="reference internal" href="enum.html#py:class:enum.Enum"><code c
 <hr />
 <h2 id="utilities-and-decorators">Utilities and Decorators</h2>
 <dl class="py class">
-  <dt id="py:class:enum.auto"><em class="property">class</em> <code class="sig-name">auto</code></dt>
+  <dt id="py:class:enum.auto" data-pagefind-title="enum.auto" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">auto</code></dt>
   <dd><p><em>auto</em> can be used in place of a value.  If used, the <em>Enum</em> machinery will
 call an <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a>’s <a class="reference internal" href="enum.html#py:method:enum.Enum._generate_next_value_"><code class="xref py method docutils literal">_generate_next_value_()</code></a> to get an appropriate value.
 For <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">Enum</code></a> and <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> that appropriate value will be the last value plus
@@ -1491,7 +1493,7 @@ member is an incompatible type.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:enum.property"><code class="sig-name">@property</code></dt>
+  <dt id="py:function:enum.property" data-pagefind-title="enum.property" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@property</code></dt>
   <dd><p>A decorator similar to the built-in <em>property</em>, but specifically for
 enumerations.  It allows member attributes to have the same names as members
 themselves.</p>
@@ -1508,7 +1510,7 @@ names <code>value</code> and <code>name</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:enum.unique"><code class="sig-name">@unique</code></dt>
+  <dt id="py:function:enum.unique" data-pagefind-title="enum.unique" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@unique</code></dt>
   <dd><p>A :keyword:`class` decorator specifically for enumerations.  It searches an
 enumeration’s <a class="reference internal" href="enum.html#py:attribute:enum.EnumType.__members__"><code class="xref py attribute docutils literal">__members__</code></a>, gathering any aliases it finds; if any are
 found <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised with the details:</p>
@@ -1527,7 +1529,7 @@ found <a class="reference internal" href="exceptions.html#py:exception:ValueErro
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:enum.verify"><code class="sig-name">@verify</code></dt>
+  <dt id="py:function:enum.verify" data-pagefind-title="enum.verify" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@verify</code></dt>
   <dd><p>A :keyword:`class` decorator specifically for enumerations.  Members from
 <a class="reference internal" href="enum.html#py:class:enum.EnumCheck"><code class="xref py class docutils literal">EnumCheck</code></a> are used to specify which constraints should be checked
 on the decorated enumeration.</p>
@@ -1537,7 +1539,7 @@ on the decorated enumeration.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:enum.member"><code class="sig-name">@member</code></dt>
+  <dt id="py:function:enum.member" data-pagefind-title="enum.member" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@member</code></dt>
   <dd><p>A decorator for use in enums: its target will become a member.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -1545,7 +1547,7 @@ on the decorated enumeration.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:enum.nonmember"><code class="sig-name">@nonmember</code></dt>
+  <dt id="py:function:enum.nonmember" data-pagefind-title="enum.nonmember" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@nonmember</code></dt>
   <dd><p>A decorator for use in enums: its target will not become a member.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -1553,7 +1555,7 @@ on the decorated enumeration.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:enum.global_enum"><code class="sig-name">@global_enum</code></dt>
+  <dt id="py:function:enum.global_enum" data-pagefind-title="enum.global_enum" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@global_enum</code></dt>
   <dd><p>A decorator to change the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str()</code></a> and <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> of an enum
 to show its members as belonging to the module instead of its class.
 Should only be used when the enum members are exported
@@ -1564,7 +1566,7 @@ to the module global namespace (see <a class="reference internal" href="re.html#
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:enum.show_flag_values"><code class="sig-name">show_flag_values(value)</code></dt>
+  <dt id="py:function:enum.show_flag_values" data-pagefind-title="enum.show_flag_values" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">show_flag_values(value)</code></dt>
   <dd><p>Return a list of all power-of-two integers contained in a flag <em>value</em>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>

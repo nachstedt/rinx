@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>getopt — C-style parser for command line options — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -323,7 +325,7 @@
       
       <h1 id="getopt-c-style-parser-for-command-line-options"><code class="xref py module docutils literal">getopt</code> — C-style parser for command line options</h1>
 <dl class="py module">
-  <dt id="py:module:getopt"><code class="sig-name">getopt</code></dt>
+  <dt id="py:module:getopt" data-pagefind-title="getopt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getopt</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/getopt.py`</p>
@@ -350,7 +352,7 @@ additional details.</p>
 <p>This module provides two functions and an
 exception:</p>
 <dl class="py function">
-  <dt id="py:function:getopt.getopt"><code class="sig-name">getopt(args, shortopts, longopts=[])</code></dt>
+  <dt id="py:function:getopt.getopt" data-pagefind-title="getopt.getopt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getopt(args, shortopts, longopts=[])</code></dt>
   <dd><p>Parses command line options and parameter list.  <em>args</em> is the argument list to
 be parsed, without the leading reference to the running program. Typically, this
 means <code>sys.argv[1:]</code>. <em>shortopts</em> is the string of option letters that the
@@ -391,7 +393,7 @@ allowing multiple occurrences.  Long and short options may be mixed.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:getopt.gnu_getopt"><code class="sig-name">gnu_getopt(args, shortopts, longopts=[])</code></dt>
+  <dt id="py:function:getopt.gnu_getopt" data-pagefind-title="getopt.gnu_getopt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">gnu_getopt(args, shortopts, longopts=[])</code></dt>
   <dd><p>This function works like <a class="reference internal" href="getopt.html#py:function:getopt.getopt"><code class="xref py function docutils literal">getopt()</code></a>, except that GNU style scanning mode is
 used by default. This means that option and non-option arguments may be
 intermixed. The <a class="reference internal" href="getopt.html#py:function:getopt.getopt"><code class="xref py function docutils literal">getopt()</code></a> function stops processing options as soon as a
@@ -412,7 +414,7 @@ program arguments after the last option.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:getopt.GetoptError"><em class="property">exception</em> <code class="sig-name">GetoptError</code></dt>
+  <dt id="py:exception:getopt.GetoptError" data-pagefind-title="getopt.GetoptError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">GetoptError</code></dt>
   <dd><p>This is raised when an unrecognized option is found in the argument list or when
 an option requiring an argument is given none. The argument to the exception is
 a string indicating the cause of the error.  For long options, an argument given
@@ -423,7 +425,7 @@ related option; if there is no specific option to which the exception relates,
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:getopt.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:getopt.error" data-pagefind-title="getopt.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>Alias for <a class="reference internal" href="getopt.html#py:exception:getopt.GetoptError"><code class="xref py exception docutils literal">GetoptError</code></a>; for backward compatibility.</p>
 </dd>
 </dl>

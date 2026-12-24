@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Floating-Point Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -279,41 +281,41 @@
 <h1 id="floating-point-objects">Floating-Point Objects</h1>
 <span id="index-0"></span>
 <dl class="c type">
-  <dt id="c:type:PyFloatObject"><code class="sig-name">PyFloatObject</code></dt>
+  <dt id="c:type:PyFloatObject" data-pagefind-title="PyFloatObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyFloatObject</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python floating-point object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyFloat_Type"><code class="sig-name">PyTypeObject PyFloat_Type</code></dt>
+  <dt id="c:member:PyFloat_Type" data-pagefind-title="PyFloat_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyFloat_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python floating-point
 type.  This is the same object as <a class="reference internal" href="../library/functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_Check"><code class="sig-name">int PyFloat_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PyFloat_Check" data-pagefind-title="PyFloat_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyFloat_Check(PyObject *p)</code></dt>
   <dd><p>Return true if its argument is a <a class="reference internal" href="float.html#c:type:PyFloatObject"><code class="xref c type docutils literal">PyFloatObject</code></a> or a subtype of
 <a class="reference internal" href="float.html#c:type:PyFloatObject"><code class="xref c type docutils literal">PyFloatObject</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_CheckExact"><code class="sig-name">int PyFloat_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PyFloat_CheckExact" data-pagefind-title="PyFloat_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyFloat_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if its argument is a <a class="reference internal" href="float.html#c:type:PyFloatObject"><code class="xref c type docutils literal">PyFloatObject</code></a>, but not a subtype of
 <a class="reference internal" href="float.html#c:type:PyFloatObject"><code class="xref c type docutils literal">PyFloatObject</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_FromString"><code class="sig-name">PyObject* PyFloat_FromString(PyObject *str)</code></dt>
+  <dt id="c:function:PyFloat_FromString" data-pagefind-title="PyFloat_FromString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyFloat_FromString(PyObject *str)</code></dt>
   <dd><p>Create a <a class="reference internal" href="float.html#c:type:PyFloatObject"><code class="xref c type docutils literal">PyFloatObject</code></a> object based on the string value in <em>str</em>, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_FromDouble"><code class="sig-name">PyObject* PyFloat_FromDouble(double v)</code></dt>
+  <dt id="c:function:PyFloat_FromDouble" data-pagefind-title="PyFloat_FromDouble" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyFloat_FromDouble(double v)</code></dt>
   <dd><p>Create a <a class="reference internal" href="float.html#c:type:PyFloatObject"><code class="xref c type docutils literal">PyFloatObject</code></a> object from <em>v</em>, or <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_AsDouble"><code class="sig-name">double PyFloat_AsDouble(PyObject *pyfloat)</code></dt>
+  <dt id="c:function:PyFloat_AsDouble" data-pagefind-title="PyFloat_AsDouble" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyFloat_AsDouble(PyObject *pyfloat)</code></dt>
   <dd><p>Return a C :c:expr:`double` representation of the contents of <em>pyfloat</em>.  If
 <em>pyfloat</em> is not a Python floating-point object but has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__()</code></a>
 method, this method will first be called to convert <em>pyfloat</em> into a float.
@@ -327,30 +329,30 @@ This method returns <code>-1.0</code> upon failure, so one should call
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_AS_DOUBLE"><code class="sig-name">double PyFloat_AS_DOUBLE(PyObject *pyfloat)</code></dt>
+  <dt id="c:function:PyFloat_AS_DOUBLE" data-pagefind-title="PyFloat_AS_DOUBLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyFloat_AS_DOUBLE(PyObject *pyfloat)</code></dt>
   <dd><p>Return a C :c:expr:`double` representation of the contents of <em>pyfloat</em>, but
 without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_GetInfo"><code class="sig-name">PyObject* PyFloat_GetInfo(void)</code></dt>
+  <dt id="c:function:PyFloat_GetInfo" data-pagefind-title="PyFloat_GetInfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyFloat_GetInfo(void)</code></dt>
   <dd><p>Return a structseq instance which contains information about the
 precision, minimum and maximum values of a float. It’s a thin wrapper
 around the header file :file:`float.h`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_GetMax"><code class="sig-name">double PyFloat_GetMax()</code></dt>
+  <dt id="c:function:PyFloat_GetMax" data-pagefind-title="PyFloat_GetMax" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyFloat_GetMax()</code></dt>
   <dd><p>Return the maximum representable finite float <em>DBL_MAX</em> as C :c:expr:`double`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_GetMin"><code class="sig-name">double PyFloat_GetMin()</code></dt>
+  <dt id="c:function:PyFloat_GetMin" data-pagefind-title="PyFloat_GetMin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyFloat_GetMin()</code></dt>
   <dd><p>Return the minimum normalized positive float <em>DBL_MIN</em> as C :c:expr:`double`.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_INFINITY"><code class="sig-name">Py_INFINITY</code></dt>
+  <dt id="c:macro:Py_INFINITY" data-pagefind-title="Py_INFINITY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_INFINITY</code></dt>
   <dd><p>This macro expands a to constant expression of type :c:expr:`double`, that
 represents the positive infinity.</p>
 <p>On most platforms, this is equivalent to the <code class="xref c macro docutils literal">INFINITY</code> macro from
@@ -358,7 +360,7 @@ the C11 standard <code>&lt;math.h&gt;</code> header.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_NAN"><code class="sig-name">Py_NAN</code></dt>
+  <dt id="c:macro:Py_NAN" data-pagefind-title="Py_NAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_NAN</code></dt>
   <dd><p>This macro expands a to constant expression of type :c:expr:`double`, that
 represents a quiet not-a-number (qNaN) value.</p>
 <p>On most platforms, this is equivalent to the <code class="xref c macro docutils literal">NAN</code> macro from
@@ -366,7 +368,7 @@ the C11 standard <code>&lt;math.h&gt;</code> header.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_HUGE_VAL"><code class="sig-name">Py_HUGE_VAL</code></dt>
+  <dt id="c:macro:Py_HUGE_VAL" data-pagefind-title="Py_HUGE_VAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_HUGE_VAL</code></dt>
   <dd><p>Equivalent to <code class="xref c macro docutils literal">INFINITY</code>.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
@@ -375,27 +377,27 @@ the C11 standard <code>&lt;math.h&gt;</code> header.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MATH_E"><code class="sig-name">Py_MATH_E</code></dt>
+  <dt id="c:macro:Py_MATH_E" data-pagefind-title="Py_MATH_E" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MATH_E</code></dt>
   <dd><p>The definition (accurate for a :c:expr:`double` type) of the <a class="reference internal" href="../library/math.html#py:data:math.e"><code class="xref py data docutils literal">math.e</code></a> constant.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MATH_El"><code class="sig-name">Py_MATH_El</code></dt>
+  <dt id="c:macro:Py_MATH_El" data-pagefind-title="Py_MATH_El" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MATH_El</code></dt>
   <dd><p>High precision (long double) definition of <a class="reference internal" href="../library/math.html#py:data:math.e"><code class="xref py data docutils literal">e</code></a> constant.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MATH_PI"><code class="sig-name">Py_MATH_PI</code></dt>
+  <dt id="c:macro:Py_MATH_PI" data-pagefind-title="Py_MATH_PI" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MATH_PI</code></dt>
   <dd><p>The definition (accurate for a :c:expr:`double` type) of the <a class="reference internal" href="../library/math.html#py:data:math.pi"><code class="xref py data docutils literal">math.pi</code></a> constant.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MATH_PIl"><code class="sig-name">Py_MATH_PIl</code></dt>
+  <dt id="c:macro:Py_MATH_PIl" data-pagefind-title="Py_MATH_PIl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MATH_PIl</code></dt>
   <dd><p>High precision (long double) definition of <a class="reference internal" href="../library/math.html#py:data:math.pi"><code class="xref py data docutils literal">pi</code></a> constant.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_MATH_TAU"><code class="sig-name">Py_MATH_TAU</code></dt>
+  <dt id="c:macro:Py_MATH_TAU" data-pagefind-title="Py_MATH_TAU" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MATH_TAU</code></dt>
   <dd><p>The definition (accurate for a :c:expr:`double` type) of the <a class="reference internal" href="../library/math.html#py:data:math.tau"><code class="xref py data docutils literal">math.tau</code></a> constant.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -403,13 +405,13 @@ the C11 standard <code>&lt;math.h&gt;</code> header.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_RETURN_NAN"><code class="sig-name">Py_RETURN_NAN</code></dt>
+  <dt id="c:macro:Py_RETURN_NAN" data-pagefind-title="Py_RETURN_NAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_RETURN_NAN</code></dt>
   <dd><p>Return <a class="reference internal" href="../library/math.html#py:data:math.nan"><code class="xref py data docutils literal">math.nan</code></a> from a function.</p>
 <p>On most platforms, this is equivalent to <code>return PyFloat_FromDouble(NAN)</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_RETURN_INF"><code class="sig-name">Py_RETURN_INF(sign)</code></dt>
+  <dt id="c:macro:Py_RETURN_INF" data-pagefind-title="Py_RETURN_INF" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_RETURN_INF(sign)</code></dt>
   <dd><p>Return <a class="reference internal" href="../library/math.html#py:data:math.inf"><code class="xref py data docutils literal">math.inf</code></a> or <a class="reference internal" href="../library/math.html#py:data:math.inf"><code class="xref py data docutils literal">-math.inf</code></a> from a function,
 depending on the sign of <em>sign</em>.</p>
 <p>On most platforms, this is equivalent to the following:</p>
@@ -418,7 +420,7 @@ depending on the sign of <em>sign</em>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_IS_FINITE"><code class="sig-name">Py_IS_FINITE(X)</code></dt>
+  <dt id="c:macro:Py_IS_FINITE" data-pagefind-title="Py_IS_FINITE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_IS_FINITE(X)</code></dt>
   <dd><p>Return <code>1</code> if the given floating-point number <em>X</em> is finite,
 that is, it is normal, subnormal or zero, but not infinite or NaN.
 Return <code>0</code> otherwise.</p>
@@ -429,7 +431,7 @@ Return <code>0</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_IS_INFINITY"><code class="sig-name">Py_IS_INFINITY(X)</code></dt>
+  <dt id="c:macro:Py_IS_INFINITY" data-pagefind-title="Py_IS_INFINITY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_IS_INFINITY(X)</code></dt>
   <dd><p>Return <code>1</code> if the given floating-point number <em>X</em> is positive or negative
 infinity.  Return <code>0</code> otherwise.</p>
 <div class="deprecated">
@@ -439,7 +441,7 @@ infinity.  Return <code>0</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:Py_IS_NAN"><code class="sig-name">Py_IS_NAN(X)</code></dt>
+  <dt id="c:macro:Py_IS_NAN" data-pagefind-title="Py_IS_NAN" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_IS_NAN(X)</code></dt>
   <dd><p>Return <code>1</code> if the given floating-point number <em>X</em> is a not-a-number (NaN)
 value.  Return <code>0</code> otherwise.</p>
 <div class="deprecated">
@@ -488,17 +490,17 @@ most likely <a class="reference internal" href="../library/exceptions.html#py:ex
 </li>
 </ul>
 <dl class="c function">
-  <dt id="c:function:PyFloat_Pack2"><code class="sig-name">int PyFloat_Pack2(double x, char *p, int le)</code></dt>
+  <dt id="c:function:PyFloat_Pack2" data-pagefind-title="PyFloat_Pack2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyFloat_Pack2(double x, char *p, int le)</code></dt>
   <dd><p>Pack a C double as the IEEE 754 binary16 half-precision format.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_Pack4"><code class="sig-name">int PyFloat_Pack4(double x, char *p, int le)</code></dt>
+  <dt id="c:function:PyFloat_Pack4" data-pagefind-title="PyFloat_Pack4" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyFloat_Pack4(double x, char *p, int le)</code></dt>
   <dd><p>Pack a C double as the IEEE 754 binary32 single precision format.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_Pack8"><code class="sig-name">int PyFloat_Pack8(double x, char *p, int le)</code></dt>
+  <dt id="c:function:PyFloat_Pack8" data-pagefind-title="PyFloat_Pack8" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyFloat_Pack8(double x, char *p, int le)</code></dt>
   <dd><p>Pack a C double as the IEEE 754 binary64 double precision format.</p>
 </dd>
 </dl>
@@ -515,17 +517,17 @@ on little endian processor.</p>
 <p>Note that on a non-IEEE platform this will refuse to unpack a bytes string that
 represents a NaN or infinity.</p>
 <dl class="c function">
-  <dt id="c:function:PyFloat_Unpack2"><code class="sig-name">double PyFloat_Unpack2(const char *p, int le)</code></dt>
+  <dt id="c:function:PyFloat_Unpack2" data-pagefind-title="PyFloat_Unpack2" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyFloat_Unpack2(const char *p, int le)</code></dt>
   <dd><p>Unpack the IEEE 754 binary16 half-precision format as a C double.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_Unpack4"><code class="sig-name">double PyFloat_Unpack4(const char *p, int le)</code></dt>
+  <dt id="c:function:PyFloat_Unpack4" data-pagefind-title="PyFloat_Unpack4" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyFloat_Unpack4(const char *p, int le)</code></dt>
   <dd><p>Unpack the IEEE 754 binary32 single precision format as a C double.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyFloat_Unpack8"><code class="sig-name">double PyFloat_Unpack8(const char *p, int le)</code></dt>
+  <dt id="c:function:PyFloat_Unpack8" data-pagefind-title="PyFloat_Unpack8" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">double PyFloat_Unpack8(const char *p, int le)</code></dt>
   <dd><p>Unpack the IEEE 754 binary64 double precision format as a C double.</p>
 </dd>
 </dl>

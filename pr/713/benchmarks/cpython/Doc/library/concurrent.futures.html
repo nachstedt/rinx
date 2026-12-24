@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>concurrent.futures — Launching parallel tasks — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -415,7 +417,7 @@
       
       <h1 id="concurrent-futures-launching-parallel-tasks"><code class="xref py module docutils literal">concurrent.futures</code> — Launching parallel tasks</h1>
 <dl class="py module">
-  <dt id="py:module:concurrent.futures"><code class="sig-name">concurrent.futures</code></dt>
+  <dt id="py:module:concurrent.futures" data-pagefind-title="concurrent.futures" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">concurrent.futures</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -441,11 +443,11 @@ by the abstract <a class="reference internal" href="concurrent.futures.html#py:c
 </div>
 <h2 id="executor-objects">Executor Objects</h2>
 <dl class="py class">
-  <dt id="py:class:concurrent.futures.Executor"><em class="property">class</em> <code class="sig-name">Executor</code></dt>
+  <dt id="py:class:concurrent.futures.Executor" data-pagefind-title="concurrent.futures.Executor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Executor</code></dt>
   <dd><p>An abstract class that provides methods to execute calls asynchronously.  It
 should not be used directly, but through its concrete subclasses.</p>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Executor.submit"><code class="sig-name">submit(fn, /, *args, **kwargs)</code></dt>
+  <dt id="py:method:concurrent.futures.Executor.submit" data-pagefind-title="concurrent.futures.Executor.submit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">submit(fn, /, *args, **kwargs)</code></dt>
   <dd><p>Schedules the callable, <em>fn</em>, to be executed as <code>fn(*args, **kwargs)</code>
 and returns a <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> object representing the execution of the
 callable.</p>
@@ -456,7 +458,7 @@ callable.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Executor.map"><code class="sig-name">map(fn, *iterables, timeout=None, chunksize=1, buffersize=None)</code></dt>
+  <dt id="py:method:concurrent.futures.Executor.map" data-pagefind-title="concurrent.futures.Executor.map" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">map(fn, *iterables, timeout=None, chunksize=1, buffersize=None)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map(fn, *iterables)</code></a> except:</p>
 <ul>
 <li><p>The <em>iterables</em> are collected immediately rather than lazily, unless a
@@ -494,7 +496,7 @@ performance compared to the default size of 1.  With
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Executor.shutdown"><code class="sig-name">shutdown(wait=True, *, cancel_futures=False)</code></dt>
+  <dt id="py:method:concurrent.futures.Executor.shutdown" data-pagefind-title="concurrent.futures.Executor.shutdown" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shutdown(wait=True, *, cancel_futures=False)</code></dt>
   <dd><p>Signal the executor that it should free any resources that it is using
 when the currently pending futures are done executing.  Calls to
 <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.submit"><code class="xref py method docutils literal">Executor.submit()</code></a> and <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.map"><code class="xref py method docutils literal">Executor.map()</code></a> made after shutdown will
@@ -564,7 +566,7 @@ the results of another <a class="reference internal" href="concurrent.futures.ht
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">executor</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ThreadPoolExecutor</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">max_workers</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">executor</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">submit</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">wait_on_future</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:concurrent.futures.ThreadPoolExecutor"><em class="property">class</em> <code class="sig-name">ThreadPoolExecutor(max_workers=None, thread_name_prefix='', initializer=None, initargs=())</code></dt>
+  <dt id="py:class:concurrent.futures.ThreadPoolExecutor" data-pagefind-title="concurrent.futures.ThreadPoolExecutor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ThreadPoolExecutor(max_workers=None, thread_name_prefix='', initializer=None, initargs=())</code></dt>
   <dd><p>An <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Executor"><code class="xref py class docutils literal">Executor</code></a> subclass that uses a pool of at most <em>max_workers</em>
 threads to execute calls asynchronously.</p>
 <p>All threads enqueued to <code>ThreadPoolExecutor</code> will be joined before the
@@ -688,7 +690,7 @@ efficient alternative is to serialize with <a class="reference internal" href="p
 the bytes over a shared <a class="reference internal" href="socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> or
 <a class="reference internal" href="os.html#py:function:os.pipe"><code class="xref py function docutils literal">pipe</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:concurrent.futures.InterpreterPoolExecutor"><em class="property">class</em> <code class="sig-name">InterpreterPoolExecutor(max_workers=None, thread_name_prefix='', initializer=None, initargs=())</code></dt>
+  <dt id="py:class:concurrent.futures.InterpreterPoolExecutor" data-pagefind-title="concurrent.futures.InterpreterPoolExecutor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">InterpreterPoolExecutor(max_workers=None, thread_name_prefix='', initializer=None, initargs=())</code></dt>
   <dd><p>A <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ThreadPoolExecutor"><code class="xref py class docutils literal">ThreadPoolExecutor</code></a> subclass that executes calls asynchronously
 using a pool of at most <em>max_workers</em> threads.  Each thread runs
 tasks in its own interpreter.  The worker interpreters are isolated
@@ -738,7 +740,7 @@ per <a class="reference internal" href="multiprocessing.html#py:class:multiproce
 and <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.map"><code class="xref py method docutils literal">map()</code></a> on a <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a>. A function defined
 in a REPL or a lambda should not be expected to work.</p>
 <dl class="py class">
-  <dt id="py:class:concurrent.futures.ProcessPoolExecutor"><em class="property">class</em> <code class="sig-name">ProcessPoolExecutor(max_workers=None, mp_context=None, initializer=None, initargs=(), max_tasks_per_child=None)</code></dt>
+  <dt id="py:class:concurrent.futures.ProcessPoolExecutor" data-pagefind-title="concurrent.futures.ProcessPoolExecutor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ProcessPoolExecutor(max_workers=None, mp_context=None, initializer=None, initargs=(), max_tasks_per_child=None)</code></dt>
   <dd><p>An <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Executor"><code class="xref py class docutils literal">Executor</code></a> subclass that executes calls asynchronously using a pool
 of at most <em>max_workers</em> processes.  If <em>max_workers</em> is <code>None</code> or not
 given, it will default to <a class="reference internal" href="os.html#py:function:os.process_cpu_count"><code class="xref py function docutils literal">os.process_cpu_count()</code></a>.
@@ -805,7 +807,7 @@ require the <em>fork</em> start method for <a class="reference internal" href="c
 explicitly pass <code>mp_context=multiprocessing.get_context("fork")</code>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.ProcessPoolExecutor.terminate_workers"><code class="sig-name">terminate_workers()</code></dt>
+  <dt id="py:method:concurrent.futures.ProcessPoolExecutor.terminate_workers" data-pagefind-title="concurrent.futures.ProcessPoolExecutor.terminate_workers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">terminate_workers()</code></dt>
   <dd><p>Attempt to terminate all living worker processes immediately by calling
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.terminate"><code class="xref py method docutils literal">Process.terminate</code></a> on each of them.
 Internally, it will also call <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.shutdown"><code class="xref py method docutils literal">Executor.shutdown()</code></a> to ensure that all
@@ -818,7 +820,7 @@ executor.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.ProcessPoolExecutor.kill_workers"><code class="sig-name">kill_workers()</code></dt>
+  <dt id="py:method:concurrent.futures.ProcessPoolExecutor.kill_workers" data-pagefind-title="concurrent.futures.ProcessPoolExecutor.kill_workers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">kill_workers()</code></dt>
   <dd><p>Attempt to kill all living worker processes immediately by calling
 <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.Process.kill"><code class="xref py method docutils literal">Process.kill</code></a> on each of them.
 Internally, it will also call <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.shutdown"><code class="xref py method docutils literal">Executor.shutdown()</code></a> to ensure that all
@@ -870,12 +872,12 @@ executor.</p>
 <p>The <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> class encapsulates the asynchronous execution of a callable.
 <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> instances are created by <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.submit"><code class="xref py method docutils literal">Executor.submit()</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:concurrent.futures.Future"><em class="property">class</em> <code class="sig-name">Future</code></dt>
+  <dt id="py:class:concurrent.futures.Future" data-pagefind-title="concurrent.futures.Future" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Future</code></dt>
   <dd><p>Encapsulates the asynchronous execution of a callable.  <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a>
 instances are created by <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.submit"><code class="xref py method docutils literal">Executor.submit()</code></a> and should not be created
 directly except for testing.</p>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.cancel"><code class="sig-name">cancel()</code></dt>
+  <dt id="py:method:concurrent.futures.Future.cancel" data-pagefind-title="concurrent.futures.Future.cancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancel()</code></dt>
   <dd><p>Attempt to cancel the call.  If the call is currently being executed or
 finished running and cannot be cancelled then the method will return
 <code>False</code>, otherwise the call will be cancelled and the method will
@@ -883,24 +885,24 @@ return <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.cancelled"><code class="sig-name">cancelled()</code></dt>
+  <dt id="py:method:concurrent.futures.Future.cancelled" data-pagefind-title="concurrent.futures.Future.cancelled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancelled()</code></dt>
   <dd><p>Return <code>True</code> if the call was successfully cancelled.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.running"><code class="sig-name">running()</code></dt>
+  <dt id="py:method:concurrent.futures.Future.running" data-pagefind-title="concurrent.futures.Future.running" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">running()</code></dt>
   <dd><p>Return <code>True</code> if the call is currently being executed and cannot be
 cancelled.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.done"><code class="sig-name">done()</code></dt>
+  <dt id="py:method:concurrent.futures.Future.done" data-pagefind-title="concurrent.futures.Future.done" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">done()</code></dt>
   <dd><p>Return <code>True</code> if the call was successfully cancelled or finished
 running.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.result"><code class="sig-name">result(timeout=None)</code></dt>
+  <dt id="py:method:concurrent.futures.Future.result" data-pagefind-title="concurrent.futures.Future.result" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">result(timeout=None)</code></dt>
   <dd><p>Return the value returned by the call. If the call hasn’t yet completed
 then this method will wait up to <em>timeout</em> seconds.  If the call hasn’t
 completed in <em>timeout</em> seconds, then a
@@ -913,7 +915,7 @@ will be raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.exception"><code class="sig-name">exception(timeout=None)</code></dt>
+  <dt id="py:method:concurrent.futures.Future.exception" data-pagefind-title="concurrent.futures.Future.exception" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exception(timeout=None)</code></dt>
   <dd><p>Return the exception raised by the call.  If the call hasn’t yet
 completed then this method will wait up to <em>timeout</em> seconds.  If the
 call hasn’t completed in <em>timeout</em> seconds, then a
@@ -926,7 +928,7 @@ will be raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.add_done_callback"><code class="sig-name">add_done_callback(fn)</code></dt>
+  <dt id="py:method:concurrent.futures.Future.add_done_callback" data-pagefind-title="concurrent.futures.Future.add_done_callback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add_done_callback(fn)</code></dt>
   <dd><p>Attaches the callable <em>fn</em> to the future.  <em>fn</em> will be called, with the
 future as its only argument, when the future is cancelled or finishes
 running.</p>
@@ -942,7 +944,7 @@ called immediately.</p>
 <p>The following <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> methods are meant for use in unit tests and
 <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Executor"><code class="xref py class docutils literal">Executor</code></a> implementations.</p>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.set_running_or_notify_cancel"><code class="sig-name">set_running_or_notify_cancel()</code></dt>
+  <dt id="py:method:concurrent.futures.Future.set_running_or_notify_cancel" data-pagefind-title="concurrent.futures.Future.set_running_or_notify_cancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_running_or_notify_cancel()</code></dt>
   <dd><p>This method should only be called by <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Executor"><code class="xref py class docutils literal">Executor</code></a> implementations
 before executing the work associated with the <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> and by unit
 tests.</p>
@@ -959,7 +961,7 @@ called.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.set_result"><code class="sig-name">set_result(result)</code></dt>
+  <dt id="py:method:concurrent.futures.Future.set_result" data-pagefind-title="concurrent.futures.Future.set_result" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_result(result)</code></dt>
   <dd><p>Sets the result of the work associated with the <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> to
 <em>result</em>.</p>
 <p>This method should only be used by <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Executor"><code class="xref py class docutils literal">Executor</code></a> implementations and
@@ -973,7 +975,7 @@ already done.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.futures.Future.set_exception"><code class="sig-name">set_exception(exception)</code></dt>
+  <dt id="py:method:concurrent.futures.Future.set_exception" data-pagefind-title="concurrent.futures.Future.set_exception" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_exception(exception)</code></dt>
   <dd><p>Sets the result of the work associated with the <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> to the
 <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py class docutils literal">Exception</code></a> <em>exception</em>.</p>
 <p>This method should only be used by <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Executor"><code class="xref py class docutils literal">Executor</code></a> implementations and
@@ -990,7 +992,7 @@ already done.</p>
 </dl>
 <h2 id="module-functions">Module Functions</h2>
 <dl class="py function">
-  <dt id="py:function:concurrent.futures.wait"><code class="sig-name">wait(fs, timeout=None, return_when=ALL_COMPLETED)</code></dt>
+  <dt id="py:function:concurrent.futures.wait" data-pagefind-title="concurrent.futures.wait" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wait(fs, timeout=None, return_when=ALL_COMPLETED)</code></dt>
   <dd><p>Wait for the <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> instances (possibly created by different
 <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Executor"><code class="xref py class docutils literal">Executor</code></a> instances) given by <em>fs</em> to complete. Duplicate futures
 given to <em>fs</em> are removed and will be returned only once. Returns a named
@@ -1015,7 +1017,7 @@ the following constants:</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:concurrent.futures.FIRST_COMPLETED"><code class="sig-name">FIRST_COMPLETED</code></dt>
+  <dt id="py:data:concurrent.futures.FIRST_COMPLETED" data-pagefind-title="concurrent.futures.FIRST_COMPLETED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FIRST_COMPLETED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1024,7 +1026,7 @@ the following constants:</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:concurrent.futures.FIRST_EXCEPTION"><code class="sig-name">FIRST_EXCEPTION</code></dt>
+  <dt id="py:data:concurrent.futures.FIRST_EXCEPTION" data-pagefind-title="concurrent.futures.FIRST_EXCEPTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">FIRST_EXCEPTION</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1035,7 +1037,7 @@ then it is equivalent to <a class="reference internal" href="concurrent.futures.
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:concurrent.futures.ALL_COMPLETED"><code class="sig-name">ALL_COMPLETED</code></dt>
+  <dt id="py:data:concurrent.futures.ALL_COMPLETED" data-pagefind-title="concurrent.futures.ALL_COMPLETED" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ALL_COMPLETED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1047,7 +1049,7 @@ then it is equivalent to <a class="reference internal" href="concurrent.futures.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:concurrent.futures.as_completed"><code class="sig-name">as_completed(fs, timeout=None)</code></dt>
+  <dt id="py:function:concurrent.futures.as_completed" data-pagefind-title="concurrent.futures.as_completed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">as_completed(fs, timeout=None)</code></dt>
   <dd><p>Returns an iterator over the <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">Future</code></a> instances (possibly created by
 different <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Executor"><code class="xref py class docutils literal">Executor</code></a> instances) given by <em>fs</em> that yields futures as
 they complete (finished or cancelled futures). Any futures given by <em>fs</em> that
@@ -1070,12 +1072,12 @@ standard library.</p>
 </div>
 <h2 id="exception-classes">Exception classes</h2>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.futures.CancelledError"><em class="property">exception</em> <code class="sig-name">CancelledError</code></dt>
+  <dt id="py:exception:concurrent.futures.CancelledError" data-pagefind-title="concurrent.futures.CancelledError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">CancelledError</code></dt>
   <dd><p>Raised when a future is cancelled.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.futures.TimeoutError"><em class="property">exception</em> <code class="sig-name">TimeoutError</code></dt>
+  <dt id="py:exception:concurrent.futures.TimeoutError" data-pagefind-title="concurrent.futures.TimeoutError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">TimeoutError</code></dt>
   <dd><p>A deprecated alias of <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a>,
 raised when a future operation exceeds the given timeout.</p>
 <div class="versionchanged">
@@ -1085,7 +1087,7 @@ raised when a future operation exceeds the given timeout.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.futures.BrokenExecutor"><em class="property">exception</em> <code class="sig-name">BrokenExecutor</code></dt>
+  <dt id="py:exception:concurrent.futures.BrokenExecutor" data-pagefind-title="concurrent.futures.BrokenExecutor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BrokenExecutor</code></dt>
   <dd><p>Derived from <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>, this exception class is raised
 when an executor is broken for some reason, and cannot be used
 to submit or execute new tasks.</p>
@@ -1095,7 +1097,7 @@ to submit or execute new tasks.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.futures.InvalidStateError"><em class="property">exception</em> <code class="sig-name">InvalidStateError</code></dt>
+  <dt id="py:exception:concurrent.futures.InvalidStateError" data-pagefind-title="concurrent.futures.InvalidStateError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InvalidStateError</code></dt>
   <dd><p>Raised when an operation is performed on a future that is not allowed
 in the current state.</p>
 <div class="versionadded">
@@ -1104,7 +1106,7 @@ in the current state.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.futures.thread.BrokenThreadPool"><em class="property">exception</em> <code class="sig-name">BrokenThreadPool</code></dt>
+  <dt id="py:exception:concurrent.futures.thread.BrokenThreadPool" data-pagefind-title="concurrent.futures.thread.BrokenThreadPool" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BrokenThreadPool</code></dt>
   <dd><p>Derived from <a class="reference internal" href="concurrent.futures.html#py:exception:concurrent.futures.BrokenExecutor"><code class="xref py exception docutils literal">BrokenExecutor</code></a>, this exception
 class is raised when one of the workers
 of a <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ThreadPoolExecutor"><code class="xref py class docutils literal">ThreadPoolExecutor</code></a>
@@ -1115,7 +1117,7 @@ has failed initializing.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.futures.interpreter.BrokenInterpreterPool"><em class="property">exception</em> <code class="sig-name">BrokenInterpreterPool</code></dt>
+  <dt id="py:exception:concurrent.futures.interpreter.BrokenInterpreterPool" data-pagefind-title="concurrent.futures.interpreter.BrokenInterpreterPool" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BrokenInterpreterPool</code></dt>
   <dd><p>Derived from <a class="reference internal" href="concurrent.futures.html#py:exception:concurrent.futures.thread.BrokenThreadPool"><code class="xref py exception docutils literal">BrokenThreadPool</code></a>,
 this exception class is raised when one of the workers
 of a <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.InterpreterPoolExecutor"><code class="xref py class docutils literal">InterpreterPoolExecutor</code></a>
@@ -1126,7 +1128,7 @@ has failed initializing.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.futures.interpreter.ExecutionFailed"><em class="property">exception</em> <code class="sig-name">ExecutionFailed</code></dt>
+  <dt id="py:exception:concurrent.futures.interpreter.ExecutionFailed" data-pagefind-title="concurrent.futures.interpreter.ExecutionFailed" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ExecutionFailed</code></dt>
   <dd><p>Raised from <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.InterpreterPoolExecutor"><code class="xref py class docutils literal">InterpreterPoolExecutor</code></a> when
 the given initializer fails or from
 <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Executor.submit"><code class="xref py method docutils literal">submit()</code></a> when there’s an uncaught
@@ -1137,7 +1139,7 @@ exception from the submitted task.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.futures.process.BrokenProcessPool"><em class="property">exception</em> <code class="sig-name">BrokenProcessPool</code></dt>
+  <dt id="py:exception:concurrent.futures.process.BrokenProcessPool" data-pagefind-title="concurrent.futures.process.BrokenProcessPool" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BrokenProcessPool</code></dt>
   <dd><p>Derived from <a class="reference internal" href="concurrent.futures.html#py:exception:concurrent.futures.BrokenExecutor"><code class="xref py exception docutils literal">BrokenExecutor</code></a> (formerly
 <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>), this exception class is raised when one of the
 workers of a <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a>

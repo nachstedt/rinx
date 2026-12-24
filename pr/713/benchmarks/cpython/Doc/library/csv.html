@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>csv — CSV File Reading and Writing — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="csv-csv-file-reading-and-writing"><code class="xref py module docutils literal">csv</code> — CSV File Reading and Writing</h1>
 <dl class="py module">
-  <dt id="py:module:csv"><code class="sig-name">csv</code></dt>
+  <dt id="py:module:csv" data-pagefind-title="csv" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">csv</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -417,7 +419,7 @@ using the <a class="reference internal" href="csv.html#py:class:csv.DictReader">
 <p>The <a class="reference internal" href="csv.html#py:module:csv" title="csv: Write and read tabular data to and from delimited files."><code class="xref py module docutils literal">csv</code></a> module defines the following functions:</p>
 <span id="index-1"></span>
 <dl class="py function">
-  <dt id="py:function:csv.reader"><code class="sig-name">reader(csvfile, /, dialect='excel', **fmtparams)</code></dt>
+  <dt id="py:function:csv.reader" data-pagefind-title="csv.reader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reader(csvfile, /, dialect='excel', **fmtparams)</code></dt>
   <dd><p>Return a <a href="csv.html#reader-objects">reader object</a> that will process
 lines from the given <em>csvfile</em>.  A csvfile must be an iterable of
 strings, each in the reader’s defined csv format.
@@ -446,7 +448,7 @@ option is specified (in which case unquoted fields are transformed into floats).
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:csv.writer"><code class="sig-name">writer(csvfile, /, dialect='excel', **fmtparams)</code></dt>
+  <dt id="py:function:csv.writer" data-pagefind-title="csv.writer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">writer(csvfile, /, dialect='excel', **fmtparams)</code></dt>
   <dd><p>Return a writer object responsible for converting the user’s data into delimited
 strings on the given file-like object.  <em>csvfile</em> can be any object with a
 <a class="reference internal" href="io.html#py:method:io.TextIOBase.write"><code class="xref py method docutils literal">write()</code></a> method.  If <em>csvfile</em> is a file object, it should be opened with
@@ -474,7 +476,7 @@ All other non-string data are stringified with <a href="#" class="broken-link"><
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:csv.register_dialect"><code class="sig-name">register_dialect(name, /, dialect='excel', **fmtparams)</code></dt>
+  <dt id="py:function:csv.register_dialect" data-pagefind-title="csv.register_dialect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_dialect(name, /, dialect='excel', **fmtparams)</code></dt>
   <dd><p>Associate <em>dialect</em> with <em>name</em>.  <em>name</em> must be a string. The
 dialect can be specified either by passing a sub-class of <a class="reference internal" href="csv.html#py:class:csv.Dialect"><code class="xref py class docutils literal">Dialect</code></a>, or
 by <em>fmtparams</em> keyword arguments, or both, with keyword arguments overriding
@@ -483,25 +485,25 @@ parameters, see section <a href="csv.html#csv-fmt-params">Dialects and Formattin
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:csv.unregister_dialect"><code class="sig-name">unregister_dialect(name)</code></dt>
+  <dt id="py:function:csv.unregister_dialect" data-pagefind-title="csv.unregister_dialect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unregister_dialect(name)</code></dt>
   <dd><p>Delete the dialect associated with <em>name</em> from the dialect registry.  An
 <a class="reference internal" href="csv.html#py:exception:csv.Error"><code class="xref py exception docutils literal">Error</code></a> is raised if <em>name</em> is not a registered dialect name.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:csv.get_dialect"><code class="sig-name">get_dialect(name)</code></dt>
+  <dt id="py:function:csv.get_dialect" data-pagefind-title="csv.get_dialect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_dialect(name)</code></dt>
   <dd><p>Return the dialect associated with <em>name</em>.  An <a class="reference internal" href="csv.html#py:exception:csv.Error"><code class="xref py exception docutils literal">Error</code></a> is raised if
 <em>name</em> is not a registered dialect name.  This function returns an immutable
 <a class="reference internal" href="csv.html#py:class:csv.Dialect"><code class="xref py class docutils literal">Dialect</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:csv.list_dialects"><code class="sig-name">list_dialects()</code></dt>
+  <dt id="py:function:csv.list_dialects" data-pagefind-title="csv.list_dialects" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">list_dialects()</code></dt>
   <dd><p>Return the names of all registered dialects.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:csv.field_size_limit"><code class="sig-name">field_size_limit()</code></dt>
+  <dt id="py:function:csv.field_size_limit" data-pagefind-title="csv.field_size_limit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">field_size_limit()</code></dt>
   <dt><code class="sig-name">field_size_limit(new_limit)</code></dt>
   <dd><p>Returns the current maximum field size allowed by the parser. If <em>new_limit</em> is
 given, this becomes the new limit.</p>
@@ -509,7 +511,7 @@ given, this becomes the new limit.</p>
 </dl>
 <p>The <a class="reference internal" href="csv.html#py:module:csv" title="csv: Write and read tabular data to and from delimited files."><code class="xref py module docutils literal">csv</code></a> module defines the following classes:</p>
 <dl class="py class">
-  <dt id="py:class:csv.DictReader"><em class="property">class</em> <code class="sig-name">DictReader(f, fieldnames=None, restkey=None, restval=None, dialect='excel', *args, **kwds)</code></dt>
+  <dt id="py:class:csv.DictReader" data-pagefind-title="csv.DictReader" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DictReader(f, fieldnames=None, restkey=None, restval=None, dialect='excel', *args, **kwds)</code></dt>
   <dd><p>Create an object that operates like a regular reader but maps the
 information in each row to a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> whose keys are given by the
 optional <em>fieldnames</em> parameter.</p>
@@ -551,7 +553,7 @@ to <code>None</code>).</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:csv.DictWriter"><em class="property">class</em> <code class="sig-name">DictWriter(f, fieldnames, restval='', extrasaction='raise', dialect='excel', *args, **kwds)</code></dt>
+  <dt id="py:class:csv.DictWriter" data-pagefind-title="csv.DictWriter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DictWriter(f, fieldnames, restval='', extrasaction='raise', dialect='excel', *args, **kwds)</code></dt>
   <dd><p>Create an object which operates like a regular writer but maps dictionaries
 onto output rows.  The <em>fieldnames</em> parameter is a <a class="reference internal" href="collections.abc.html#py:module:collections.abc" title="collections.abc: Abstract base classes for containers"><code class="xref py module docutils literal">sequence</code></a> of keys that identify the order in which values in the
 dictionary passed to the <a class="reference internal" href="csv.html#py:method:csv.csvwriter.writerow"><code class="xref py method docutils literal">writerow()</code></a> method are written to file
@@ -583,7 +585,7 @@ of the <a class="reference internal" href="csv.html#py:class:csv.DictWriter"><co
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:csv.Dialect"><em class="property">class</em> <code class="sig-name">Dialect</code></dt>
+  <dt id="py:class:csv.Dialect" data-pagefind-title="csv.Dialect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Dialect</code></dt>
   <dd><p>The <a class="reference internal" href="csv.html#py:class:csv.Dialect"><code class="xref py class docutils literal">Dialect</code></a> class is a container class whose attributes contain
 information for how to handle doublequotes, whitespace, delimiters, etc.
 Due to the lack of a strict CSV specification, different applications
@@ -600,19 +602,19 @@ classes through their initializer (<code>__init__</code>) functions like this:</
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:csv.excel"><em class="property">class</em> <code class="sig-name">excel()</code></dt>
+  <dt id="py:class:csv.excel" data-pagefind-title="csv.excel" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">excel()</code></dt>
   <dd><p>The <a class="reference internal" href="csv.html#py:class:csv.excel"><code class="xref py class docutils literal">excel</code></a> class defines the usual properties of an Excel-generated CSV
 file.  It is registered with the dialect name <code>'excel'</code>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:csv.excel_tab"><em class="property">class</em> <code class="sig-name">excel_tab()</code></dt>
+  <dt id="py:class:csv.excel_tab" data-pagefind-title="csv.excel_tab" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">excel_tab()</code></dt>
   <dd><p>The <a class="reference internal" href="csv.html#py:class:csv.excel_tab"><code class="xref py class docutils literal">excel_tab</code></a> class defines the usual properties of an Excel-generated
 TAB-delimited file.  It is registered with the dialect name <code>'excel-tab'</code>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:csv.unix_dialect"><em class="property">class</em> <code class="sig-name">unix_dialect()</code></dt>
+  <dt id="py:class:csv.unix_dialect" data-pagefind-title="csv.unix_dialect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">unix_dialect()</code></dt>
   <dd><p>The <a class="reference internal" href="csv.html#py:class:csv.unix_dialect"><code class="xref py class docutils literal">unix_dialect</code></a> class defines the usual properties of a CSV file
 generated on UNIX systems, i.e. using <code>'\n'</code> as line terminator and quoting
 all fields.  It is registered with the dialect name <code>'unix'</code>.</p>
@@ -622,11 +624,11 @@ all fields.  It is registered with the dialect name <code>'unix'</code>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:csv.Sniffer"><em class="property">class</em> <code class="sig-name">Sniffer()</code></dt>
+  <dt id="py:class:csv.Sniffer" data-pagefind-title="csv.Sniffer" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Sniffer()</code></dt>
   <dd><p>The <a class="reference internal" href="csv.html#py:class:csv.Sniffer"><code class="xref py class docutils literal">Sniffer</code></a> class is used to deduce the format of a CSV file.</p>
 <p>The <a class="reference internal" href="csv.html#py:class:csv.Sniffer"><code class="xref py class docutils literal">Sniffer</code></a> class provides two methods:</p>
 <dl class="py method">
-  <dt id="py:method:csv.Sniffer.sniff"><code class="sig-name">sniff(sample, delimiters=None)</code></dt>
+  <dt id="py:method:csv.Sniffer.sniff" data-pagefind-title="csv.Sniffer.sniff" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sniff(sample, delimiters=None)</code></dt>
   <dd><p>Analyze the given <em>sample</em> and return a <a class="reference internal" href="csv.html#py:class:csv.Dialect"><code class="xref py class docutils literal">Dialect</code></a> subclass
 reflecting the parameters found.  If the optional <em>delimiters</em> parameter
 is given, it is interpreted as a string containing possible valid
@@ -634,7 +636,7 @@ delimiter characters.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:csv.Sniffer.has_header"><code class="sig-name">has_header(sample)</code></dt>
+  <dt id="py:method:csv.Sniffer.has_header" data-pagefind-title="csv.Sniffer.has_header" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">has_header(sample)</code></dt>
   <dd><p>Analyze the sample text (presumed to be in CSV format) and return
 <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the first row appears to be a series of column headers.
 Inspecting each column, one of two key criteria will be considered to
@@ -667,19 +669,19 @@ negatives.</p>
 <a id="csv-constants"></a>
 <p>The <a class="reference internal" href="csv.html#py:module:csv" title="csv: Write and read tabular data to and from delimited files."><code class="xref py module docutils literal">csv</code></a> module defines the following constants:</p>
 <dl class="py data">
-  <dt id="py:data:csv.QUOTE_ALL"><code class="sig-name">QUOTE_ALL</code></dt>
+  <dt id="py:data:csv.QUOTE_ALL" data-pagefind-title="csv.QUOTE_ALL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">QUOTE_ALL</code></dt>
   <dd><p>Instructs <a href="#" class="broken-link"><code class="xref py class docutils literal">writer</code></a> objects to quote all fields.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:csv.QUOTE_MINIMAL"><code class="sig-name">QUOTE_MINIMAL</code></dt>
+  <dt id="py:data:csv.QUOTE_MINIMAL" data-pagefind-title="csv.QUOTE_MINIMAL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">QUOTE_MINIMAL</code></dt>
   <dd><p>Instructs <a href="#" class="broken-link"><code class="xref py class docutils literal">writer</code></a> objects to only quote those fields which contain
 special characters such as <em>delimiter</em>, <em>quotechar</em>, <code>'\r'</code>, <code>'\n'</code>
 or any of the characters in <em>lineterminator</em>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:csv.QUOTE_NONNUMERIC"><code class="sig-name">QUOTE_NONNUMERIC</code></dt>
+  <dt id="py:data:csv.QUOTE_NONNUMERIC" data-pagefind-title="csv.QUOTE_NONNUMERIC" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">QUOTE_NONNUMERIC</code></dt>
   <dd><p>Instructs <a href="#" class="broken-link"><code class="xref py class docutils literal">writer</code></a> objects to quote all non-numeric fields.</p>
 <p>Instructs <a href="#" class="broken-link"><code class="xref py class docutils literal">reader</code></a> objects to convert all non-quoted fields to type <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>.</p>
 <div class="admonition note">
@@ -693,7 +695,7 @@ They cannot be read in the <a class="reference internal" href="csv.html#py:data:
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:csv.QUOTE_NONE"><code class="sig-name">QUOTE_NONE</code></dt>
+  <dt id="py:data:csv.QUOTE_NONE" data-pagefind-title="csv.QUOTE_NONE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">QUOTE_NONE</code></dt>
   <dd><p>Instructs <a href="#" class="broken-link"><code class="xref py class docutils literal">writer</code></a> objects to never quote fields.
 When the current <em>delimiter</em>, <em>quotechar</em>, <em>escapechar</em>, <code>'\r'</code>, <code>'\n'</code>
 or any of the characters in <em>lineterminator</em> occurs in output data
@@ -705,7 +707,7 @@ Set <em>quotechar</em> to <code>None</code> to prevent its escaping.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:csv.QUOTE_NOTNULL"><code class="sig-name">QUOTE_NOTNULL</code></dt>
+  <dt id="py:data:csv.QUOTE_NOTNULL" data-pagefind-title="csv.QUOTE_NOTNULL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">QUOTE_NOTNULL</code></dt>
   <dd><p>Instructs <a href="#" class="broken-link"><code class="xref py class docutils literal">writer</code></a> objects to quote all fields which are not
 <code>None</code>.  This is similar to <a class="reference internal" href="csv.html#py:data:csv.QUOTE_ALL"><code class="xref py data docutils literal">QUOTE_ALL</code></a>, except that if a
 field value is <code>None</code> an empty (unquoted) string is written.</p>
@@ -717,7 +719,7 @@ as <code>None</code> and to otherwise behave as <a class="reference internal" hr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:csv.QUOTE_STRINGS"><code class="sig-name">QUOTE_STRINGS</code></dt>
+  <dt id="py:data:csv.QUOTE_STRINGS" data-pagefind-title="csv.QUOTE_STRINGS" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">QUOTE_STRINGS</code></dt>
   <dd><p>Instructs <a href="#" class="broken-link"><code class="xref py class docutils literal">writer</code></a> objects to always place quotes around fields
 which are strings.  This is similar to <a class="reference internal" href="csv.html#py:data:csv.QUOTE_NONNUMERIC"><code class="xref py data docutils literal">QUOTE_NONNUMERIC</code></a>, except that if a
 field value is <code>None</code> an empty (unquoted) string is written.</p>
@@ -730,7 +732,7 @@ to otherwise behave as <a class="reference internal" href="csv.html#py:data:csv.
 </dl>
 <p>The <a class="reference internal" href="csv.html#py:module:csv" title="csv: Write and read tabular data to and from delimited files."><code class="xref py module docutils literal">csv</code></a> module defines the following exception:</p>
 <dl class="py exception">
-  <dt id="py:exception:csv.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
+  <dt id="py:exception:csv.Error" data-pagefind-title="csv.Error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>Raised by any of the functions when an error is detected.</p>
 </dd>
 </dl>
@@ -747,12 +749,12 @@ formatting parameters, which have the same names as the attributes defined below
 for the <a class="reference internal" href="csv.html#py:class:csv.Dialect"><code class="xref py class docutils literal">Dialect</code></a> class.</p>
 <p>Dialects support the following attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.Dialect.delimiter"><code class="sig-name">Dialect.delimiter</code></dt>
+  <dt id="py:attribute:csv.Dialect.delimiter" data-pagefind-title="csv.Dialect.delimiter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Dialect.delimiter</code></dt>
   <dd><p>A one-character string used to separate fields.  It defaults to <code>','</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.Dialect.doublequote"><code class="sig-name">Dialect.doublequote</code></dt>
+  <dt id="py:attribute:csv.Dialect.doublequote" data-pagefind-title="csv.Dialect.doublequote" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Dialect.doublequote</code></dt>
   <dd><p>Controls how instances of <em>quotechar</em> appearing inside a field should
 themselves be quoted.  When <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>, the character is doubled. When
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>, the <em>escapechar</em> is used as a prefix to the <em>quotechar</em>.  It
@@ -762,7 +764,7 @@ defaults to <a class="reference internal" href="constants.html#py:data:True"><co
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.Dialect.escapechar"><code class="sig-name">Dialect.escapechar</code></dt>
+  <dt id="py:attribute:csv.Dialect.escapechar" data-pagefind-title="csv.Dialect.escapechar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Dialect.escapechar</code></dt>
   <dd><p>A one-character string used by the writer to escape characters that
 require escaping:</p>
 <blockquote>
@@ -786,7 +788,7 @@ the following character. It defaults to <a class="reference internal" href="cons
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.Dialect.lineterminator"><code class="sig-name">Dialect.lineterminator</code></dt>
+  <dt id="py:attribute:csv.Dialect.lineterminator" data-pagefind-title="csv.Dialect.lineterminator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Dialect.lineterminator</code></dt>
   <dd><p>The string used to terminate lines produced by the <a href="#" class="broken-link"><code class="xref py class docutils literal">writer</code></a>. It defaults
 to <code>'\r\n'</code>.</p>
 <div class="admonition note">
@@ -798,7 +800,7 @@ future.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.Dialect.quotechar"><code class="sig-name">Dialect.quotechar</code></dt>
+  <dt id="py:attribute:csv.Dialect.quotechar" data-pagefind-title="csv.Dialect.quotechar" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Dialect.quotechar</code></dt>
   <dd><p>A one-character string used to quote fields containing special characters,
 such as the <em>delimiter</em> or the <em>quotechar</em>, or which contain new-line
 characters (<code>'\r'</code>, <code>'\n'</code> or any of the characters in <em>lineterminator</em>).
@@ -812,7 +814,7 @@ to <a class="reference internal" href="csv.html#py:data:csv.QUOTE_NONE"><code cl
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.Dialect.quoting"><code class="sig-name">Dialect.quoting</code></dt>
+  <dt id="py:attribute:csv.Dialect.quoting" data-pagefind-title="csv.Dialect.quoting" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Dialect.quoting</code></dt>
   <dd><p>Controls when quotes should be generated by the writer and recognised by the
 reader.  It can take on any of the <a href="csv.html#csv-constants">QUOTE_* constants</a>
 and defaults to <a class="reference internal" href="csv.html#py:data:csv.QUOTE_MINIMAL"><code class="xref py data docutils literal">QUOTE_MINIMAL</code></a> if <em>quotechar</em> is not <code>None</code>,
@@ -820,14 +822,14 @@ and <a class="reference internal" href="csv.html#py:data:csv.QUOTE_NONE"><code c
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.Dialect.skipinitialspace"><code class="sig-name">Dialect.skipinitialspace</code></dt>
+  <dt id="py:attribute:csv.Dialect.skipinitialspace" data-pagefind-title="csv.Dialect.skipinitialspace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Dialect.skipinitialspace</code></dt>
   <dd><p>When <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>, spaces immediately following the <em>delimiter</em> are ignored.
 The default is <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>.  When combining <code>delimiter=' '</code> with
 <code>skipinitialspace=True</code>, unquoted empty fields are not allowed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.Dialect.strict"><code class="sig-name">Dialect.strict</code></dt>
+  <dt id="py:attribute:csv.Dialect.strict" data-pagefind-title="csv.Dialect.strict" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Dialect.strict</code></dt>
   <dd><p>When <code>True</code>, raise exception <a class="reference internal" href="csv.html#py:exception:csv.Error"><code class="xref py exception docutils literal">Error</code></a> on bad CSV input.
 The default is <code>False</code>.</p>
 </dd>
@@ -836,7 +838,7 @@ The default is <code>False</code>.</p>
 <p>Reader objects (<a class="reference internal" href="csv.html#py:class:csv.DictReader"><code class="xref py class docutils literal">DictReader</code></a> instances and objects returned by the
 <a class="reference internal" href="csv.html#py:function:csv.reader"><code class="xref py function docutils literal">reader()</code></a> function) have the following public methods:</p>
 <dl class="py method">
-  <dt id="py:method:csv.csvreader.__next__"><code class="sig-name">csvreader.__next__()</code></dt>
+  <dt id="py:method:csv.csvreader.__next__" data-pagefind-title="csv.csvreader.__next__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">csvreader.__next__()</code></dt>
   <dd><p>Return the next row of the reader’s iterable object as a list (if the object
 was returned from <a class="reference internal" href="csv.html#py:function:csv.reader"><code class="xref py function docutils literal">reader()</code></a>) or a dict (if it is a <a class="reference internal" href="csv.html#py:class:csv.DictReader"><code class="xref py class docutils literal">DictReader</code></a>
 instance), parsed according to the current <a class="reference internal" href="csv.html#py:class:csv.Dialect"><code class="xref py class docutils literal">Dialect</code></a>.  Usually you
@@ -845,19 +847,19 @@ should call this as <code>next(reader)</code>.</p>
 </dl>
 <p>Reader objects have the following public attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.csvreader.dialect"><code class="sig-name">csvreader.dialect</code></dt>
+  <dt id="py:attribute:csv.csvreader.dialect" data-pagefind-title="csv.csvreader.dialect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">csvreader.dialect</code></dt>
   <dd><p>A read-only description of the dialect in use by the parser.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.csvreader.line_num"><code class="sig-name">csvreader.line_num</code></dt>
+  <dt id="py:attribute:csv.csvreader.line_num" data-pagefind-title="csv.csvreader.line_num" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">csvreader.line_num</code></dt>
   <dd><p>The number of lines read from the source iterator. This is not the same as the
 number of records returned, as records can span multiple lines.</p>
 </dd>
 </dl>
 <p>DictReader objects have the following public attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.DictReader.fieldnames"><code class="sig-name">DictReader.fieldnames</code></dt>
+  <dt id="py:attribute:csv.DictReader.fieldnames" data-pagefind-title="csv.DictReader.fieldnames" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DictReader.fieldnames</code></dt>
   <dd><p>If not passed as a parameter when creating the object, this attribute is
 initialized upon first access or when the first record is read from the
 file.</p>
@@ -872,7 +874,7 @@ first) for <a class="reference internal" href="csv.html#py:class:csv.DictWriter"
 out surrounded by parens. This may cause some problems for other programs which
 read CSV files (assuming they support complex numbers at all).</p>
 <dl class="py method">
-  <dt id="py:method:csv.csvwriter.writerow"><code class="sig-name">csvwriter.writerow(row, /)</code></dt>
+  <dt id="py:method:csv.csvwriter.writerow" data-pagefind-title="csv.csvwriter.writerow" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">csvwriter.writerow(row, /)</code></dt>
   <dd><p>Write the <em>row</em> parameter to the writer’s file object, formatted according
 to the current <a class="reference internal" href="csv.html#py:class:csv.Dialect"><code class="xref py class docutils literal">Dialect</code></a>. Return the return value of the call to the
 <em>write</em> method of the underlying file object.</p>
@@ -883,7 +885,7 @@ to the current <a class="reference internal" href="csv.html#py:class:csv.Dialect
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:csv.csvwriter.writerows"><code class="sig-name">csvwriter.writerows(rows, /)</code></dt>
+  <dt id="py:method:csv.csvwriter.writerows" data-pagefind-title="csv.csvwriter.writerows" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">csvwriter.writerows(rows, /)</code></dt>
   <dd><p>Write all elements in <em>rows</em> (an iterable of <em>row</em> objects as described
 above) to the writer’s file object, formatted according to the current
 dialect.</p>
@@ -891,13 +893,13 @@ dialect.</p>
 </dl>
 <p>Writer objects have the following public attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:csv.csvwriter.dialect"><code class="sig-name">csvwriter.dialect</code></dt>
+  <dt id="py:attribute:csv.csvwriter.dialect" data-pagefind-title="csv.csvwriter.dialect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">csvwriter.dialect</code></dt>
   <dd><p>A read-only description of the dialect in use by the writer.</p>
 </dd>
 </dl>
 <p>DictWriter objects have the following public method:</p>
 <dl class="py method">
-  <dt id="py:method:csv.DictWriter.writeheader"><code class="sig-name">DictWriter.writeheader()</code></dt>
+  <dt id="py:method:csv.DictWriter.writeheader" data-pagefind-title="csv.DictWriter.writeheader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DictWriter.writeheader()</code></dt>
   <dd><p>Write a row with the field names (as specified in the constructor) to
 the writer’s file object, formatted according to the current dialect. Return
 the return value of the <a class="reference internal" href="csv.html#py:method:csv.csvwriter.writerow"><code class="xref py method docutils literal">csvwriter.writerow()</code></a> call used internally.</p>

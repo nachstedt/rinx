@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tkinter.messagebox — Tkinter message prompts — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -368,7 +370,7 @@
       
       <h1 id="tkinter-messagebox-tkinter-message-prompts"><code class="xref py module docutils literal">tkinter.messagebox</code> — Tkinter message prompts</h1>
 <dl class="py module">
-  <dt id="py:module:tkinter.messagebox"><code class="sig-name">tkinter.messagebox</code></dt>
+  <dt id="py:module:tkinter.messagebox" data-pagefind-title="tkinter.messagebox" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tkinter.messagebox</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/tkinter/messagebox.py`</p>
@@ -383,7 +385,7 @@ limited to:</p>
 <img src="../../_images/Doc/library/tk_msg.png" alt="tk_msg.png" />
 </figure>
 <dl class="py class">
-  <dt id="py:class:tkinter.messagebox.Message"><em class="property">class</em> <code class="sig-name">Message(master=None, **options)</code></dt>
+  <dt id="py:class:tkinter.messagebox.Message" data-pagefind-title="tkinter.messagebox.Message" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Message(master=None, **options)</code></dt>
   <dd><p>Create a message window with an application-specified message, an icon
 and a set of buttons.
 Each of the buttons in the message window is identified by a unique symbolic name (see the <em>type</em> options).</p>
@@ -434,7 +436,7 @@ to be displayed.</p>
 </dl>
 </blockquote>
 <dl class="py method">
-  <dt id="py:method:tkinter.messagebox.Message.show"><code class="sig-name">show(**options)</code></dt>
+  <dt id="py:method:tkinter.messagebox.Message.show" data-pagefind-title="tkinter.messagebox.Message.show" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">show(**options)</code></dt>
   <dd><p>Display a message window and wait for the user to select one of the buttons. Then return the symbolic name of the selected button.
 Keyword arguments can override options specified in the constructor.</p>
 </dd>
@@ -443,51 +445,51 @@ Keyword arguments can override options specified in the constructor.</p>
 </dl>
 <p><strong>Information message box</strong></p>
 <dl class="py function">
-  <dt id="py:function:tkinter.messagebox.showinfo"><code class="sig-name">showinfo(title=None, message=None, **options)</code></dt>
+  <dt id="py:function:tkinter.messagebox.showinfo" data-pagefind-title="tkinter.messagebox.showinfo" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">showinfo(title=None, message=None, **options)</code></dt>
   <dd><p>Creates and displays an information message box with the specified title
 and message.</p>
 </dd>
 </dl>
 <p><strong>Warning message boxes</strong></p>
 <dl class="py function">
-  <dt id="py:function:tkinter.messagebox.showwarning"><code class="sig-name">showwarning(title=None, message=None, **options)</code></dt>
+  <dt id="py:function:tkinter.messagebox.showwarning" data-pagefind-title="tkinter.messagebox.showwarning" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">showwarning(title=None, message=None, **options)</code></dt>
   <dd><p>Creates and displays a warning message box with the specified title
 and message.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tkinter.messagebox.showerror"><code class="sig-name">showerror(title=None, message=None, **options)</code></dt>
+  <dt id="py:function:tkinter.messagebox.showerror" data-pagefind-title="tkinter.messagebox.showerror" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">showerror(title=None, message=None, **options)</code></dt>
   <dd><p>Creates and displays an error message box with the specified title
 and message.</p>
 </dd>
 </dl>
 <p><strong>Question message boxes</strong></p>
 <dl class="py function">
-  <dt id="py:function:tkinter.messagebox.askquestion"><code class="sig-name">askquestion(title=None, message=None, *, type=YESNO, **options)</code></dt>
+  <dt id="py:function:tkinter.messagebox.askquestion" data-pagefind-title="tkinter.messagebox.askquestion" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">askquestion(title=None, message=None, *, type=YESNO, **options)</code></dt>
   <dd><p>Ask a question. By default shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a>.
 Returns the symbolic name of the selected button.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tkinter.messagebox.askokcancel"><code class="sig-name">askokcancel(title=None, message=None, **options)</code></dt>
+  <dt id="py:function:tkinter.messagebox.askokcancel" data-pagefind-title="tkinter.messagebox.askokcancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">askokcancel(title=None, message=None, **options)</code></dt>
   <dd><p>Ask if operation should proceed. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.OK"><code class="xref py data docutils literal">OK</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.
 Returns <code>True</code> if the answer is ok and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tkinter.messagebox.askretrycancel"><code class="sig-name">askretrycancel(title=None, message=None, **options)</code></dt>
+  <dt id="py:function:tkinter.messagebox.askretrycancel" data-pagefind-title="tkinter.messagebox.askretrycancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">askretrycancel(title=None, message=None, **options)</code></dt>
   <dd><p>Ask if operation should be retried. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.RETRY"><code class="xref py data docutils literal">RETRY</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.
 Return <code>True</code> if the answer is yes and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tkinter.messagebox.askyesno"><code class="sig-name">askyesno(title=None, message=None, **options)</code></dt>
+  <dt id="py:function:tkinter.messagebox.askyesno" data-pagefind-title="tkinter.messagebox.askyesno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">askyesno(title=None, message=None, **options)</code></dt>
   <dd><p>Ask a question. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a>.
 Returns <code>True</code> if the answer is yes and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tkinter.messagebox.askyesnocancel"><code class="sig-name">askyesnocancel(title=None, message=None, **options)</code></dt>
+  <dt id="py:function:tkinter.messagebox.askyesnocancel" data-pagefind-title="tkinter.messagebox.askyesnocancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">askyesnocancel(title=None, message=None, **options)</code></dt>
   <dd><p>Ask a question. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.
 Return <code>True</code> if the answer is yes, <code>None</code> if cancelled, and <code>False</code>
 otherwise.</p>
@@ -496,37 +498,37 @@ otherwise.</p>
 <a id="messagebox-buttons"></a>
 <p>Symbolic names of buttons:</p>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.ABORT"><code class="sig-name">ABORT</code></dt>
+  <dt id="py:data:tkinter.messagebox.ABORT" data-pagefind-title="tkinter.messagebox.ABORT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ABORT</code></dt>
   <dd><p class="value">Value: 'abort'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.RETRY"><code class="sig-name">RETRY</code></dt>
+  <dt id="py:data:tkinter.messagebox.RETRY" data-pagefind-title="tkinter.messagebox.RETRY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">RETRY</code></dt>
   <dd><p class="value">Value: 'retry'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.IGNORE"><code class="sig-name">IGNORE</code></dt>
+  <dt id="py:data:tkinter.messagebox.IGNORE" data-pagefind-title="tkinter.messagebox.IGNORE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">IGNORE</code></dt>
   <dd><p class="value">Value: 'ignore'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.OK"><code class="sig-name">OK</code></dt>
+  <dt id="py:data:tkinter.messagebox.OK" data-pagefind-title="tkinter.messagebox.OK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OK</code></dt>
   <dd><p class="value">Value: 'ok'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.CANCEL"><code class="sig-name">CANCEL</code></dt>
+  <dt id="py:data:tkinter.messagebox.CANCEL" data-pagefind-title="tkinter.messagebox.CANCEL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">CANCEL</code></dt>
   <dd><p class="value">Value: 'cancel'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.YES"><code class="sig-name">YES</code></dt>
+  <dt id="py:data:tkinter.messagebox.YES" data-pagefind-title="tkinter.messagebox.YES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">YES</code></dt>
   <dd><p class="value">Value: 'yes'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.NO"><code class="sig-name">NO</code></dt>
+  <dt id="py:data:tkinter.messagebox.NO" data-pagefind-title="tkinter.messagebox.NO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">NO</code></dt>
   <dd><p class="value">Value: 'no'</p></dd>
 </dl>
 <a id="messagebox-types"></a>
 <p>Predefined sets of buttons:</p>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.ABORTRETRYIGNORE"><code class="sig-name">ABORTRETRYIGNORE</code></dt>
+  <dt id="py:data:tkinter.messagebox.ABORTRETRYIGNORE" data-pagefind-title="tkinter.messagebox.ABORTRETRYIGNORE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ABORTRETRYIGNORE</code></dt>
   <dd><p class="value">Value: 'abortretryignore'</p><p>Displays three buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.ABORT"><code class="xref py data docutils literal">ABORT</code></a>,
 <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.RETRY"><code class="xref py data docutils literal">RETRY</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.IGNORE"><code class="xref py data docutils literal">IGNORE</code></a>.</p>
 </dd>
@@ -537,25 +539,25 @@ otherwise.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.OKCANCEL"><code class="sig-name">OKCANCEL</code></dt>
+  <dt id="py:data:tkinter.messagebox.OKCANCEL" data-pagefind-title="tkinter.messagebox.OKCANCEL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">OKCANCEL</code></dt>
   <dd><p class="value">Value: 'okcancel'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.OK"><code class="xref py data docutils literal">OK</code></a> and
 <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.RETRYCANCEL"><code class="sig-name">RETRYCANCEL</code></dt>
+  <dt id="py:data:tkinter.messagebox.RETRYCANCEL" data-pagefind-title="tkinter.messagebox.RETRYCANCEL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">RETRYCANCEL</code></dt>
   <dd><p class="value">Value: 'retrycancel'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.RETRY"><code class="xref py data docutils literal">RETRY</code></a> and
 <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.YESNO"><code class="sig-name">YESNO</code></dt>
+  <dt id="py:data:tkinter.messagebox.YESNO" data-pagefind-title="tkinter.messagebox.YESNO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">YESNO</code></dt>
   <dd><p class="value">Value: 'yesno'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a> and
 <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.YESNOCANCEL"><code class="sig-name">YESNOCANCEL</code></dt>
+  <dt id="py:data:tkinter.messagebox.YESNOCANCEL" data-pagefind-title="tkinter.messagebox.YESNOCANCEL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">YESNOCANCEL</code></dt>
   <dd><p class="value">Value: 'yesnocancel'</p><p>Displays three buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a>,
 <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
 </dd>
@@ -563,19 +565,19 @@ otherwise.</p>
 <a id="messagebox-icons"></a>
 <p>Icon images:</p>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.ERROR"><code class="sig-name">ERROR</code></dt>
+  <dt id="py:data:tkinter.messagebox.ERROR" data-pagefind-title="tkinter.messagebox.ERROR" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">ERROR</code></dt>
   <dd><p class="value">Value: 'error'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.INFO"><code class="sig-name">INFO</code></dt>
+  <dt id="py:data:tkinter.messagebox.INFO" data-pagefind-title="tkinter.messagebox.INFO" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">INFO</code></dt>
   <dd><p class="value">Value: 'info'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.QUESTION"><code class="sig-name">QUESTION</code></dt>
+  <dt id="py:data:tkinter.messagebox.QUESTION" data-pagefind-title="tkinter.messagebox.QUESTION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">QUESTION</code></dt>
   <dd><p class="value">Value: 'question'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.WARNING"><code class="sig-name">WARNING</code></dt>
+  <dt id="py:data:tkinter.messagebox.WARNING" data-pagefind-title="tkinter.messagebox.WARNING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">WARNING</code></dt>
   <dd><p class="value">Value: 'warning'</p></dd>
 </dl>
 

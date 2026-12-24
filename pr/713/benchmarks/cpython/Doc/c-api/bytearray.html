@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Byte Array Objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -294,63 +296,63 @@
 <h1 id="byte-array-objects">Byte Array Objects</h1>
 <span id="index-0"></span>
 <dl class="c type">
-  <dt id="c:type:PyByteArrayObject"><code class="sig-name">PyByteArrayObject</code></dt>
+  <dt id="c:type:PyByteArrayObject" data-pagefind-title="PyByteArrayObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyByteArrayObject</code></dt>
   <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python bytearray object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:PyByteArray_Type"><code class="sig-name">PyTypeObject PyByteArray_Type</code></dt>
+  <dt id="c:member:PyByteArray_Type" data-pagefind-title="PyByteArray_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyByteArray_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python bytearray type;
 it is the same object as <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <h2 id="type-check-macros">Type check macros</h2>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_Check"><code class="sig-name">int PyByteArray_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyByteArray_Check" data-pagefind-title="PyByteArray_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyByteArray_Check(PyObject *o)</code></dt>
   <dd><p>Return true if the object <em>o</em> is a bytearray object or an instance of a
 subtype of the bytearray type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_CheckExact"><code class="sig-name">int PyByteArray_CheckExact(PyObject *o)</code></dt>
+  <dt id="c:function:PyByteArray_CheckExact" data-pagefind-title="PyByteArray_CheckExact" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyByteArray_CheckExact(PyObject *o)</code></dt>
   <dd><p>Return true if the object <em>o</em> is a bytearray object, but not an instance of a
 subtype of the bytearray type.  This function always succeeds.</p>
 </dd>
 </dl>
 <h2 id="direct-api-functions">Direct API functions</h2>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_FromObject"><code class="sig-name">PyObject* PyByteArray_FromObject(PyObject *o)</code></dt>
+  <dt id="c:function:PyByteArray_FromObject" data-pagefind-title="PyByteArray_FromObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyByteArray_FromObject(PyObject *o)</code></dt>
   <dd><p>Return a new bytearray object from any object, <em>o</em>, that implements the
 <a href="buffer.html#bufferobjects">buffer protocol</a>.</p>
 <p>On failure, return <code>NULL</code> with an exception set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_FromStringAndSize"><code class="sig-name">PyObject* PyByteArray_FromStringAndSize(const char *string, Py_ssize_t len)</code></dt>
+  <dt id="c:function:PyByteArray_FromStringAndSize" data-pagefind-title="PyByteArray_FromStringAndSize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyByteArray_FromStringAndSize(const char *string, Py_ssize_t len)</code></dt>
   <dd><p>Create a new bytearray object from <em>string</em> and its length, <em>len</em>.</p>
 <p>On failure, return <code>NULL</code> with an exception set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_Concat"><code class="sig-name">PyObject* PyByteArray_Concat(PyObject *a, PyObject *b)</code></dt>
+  <dt id="c:function:PyByteArray_Concat" data-pagefind-title="PyByteArray_Concat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyByteArray_Concat(PyObject *a, PyObject *b)</code></dt>
   <dd><p>Concat bytearrays <em>a</em> and <em>b</em> and return a new bytearray with the result.</p>
 <p>On failure, return <code>NULL</code> with an exception set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_Size"><code class="sig-name">Py_ssize_t PyByteArray_Size(PyObject *bytearray)</code></dt>
+  <dt id="c:function:PyByteArray_Size" data-pagefind-title="PyByteArray_Size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyByteArray_Size(PyObject *bytearray)</code></dt>
   <dd><p>Return the size of <em>bytearray</em> after checking for a <code>NULL</code> pointer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_AsString"><code class="sig-name">char* PyByteArray_AsString(PyObject *bytearray)</code></dt>
+  <dt id="c:function:PyByteArray_AsString" data-pagefind-title="PyByteArray_AsString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">char* PyByteArray_AsString(PyObject *bytearray)</code></dt>
   <dd><p>Return the contents of <em>bytearray</em> as a char array after checking for a
 <code>NULL</code> pointer.  The returned array always has an extra
 null byte appended.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_Resize"><code class="sig-name">int PyByteArray_Resize(PyObject *bytearray, Py_ssize_t len)</code></dt>
+  <dt id="c:function:PyByteArray_Resize" data-pagefind-title="PyByteArray_Resize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyByteArray_Resize(PyObject *bytearray, Py_ssize_t len)</code></dt>
   <dd><p>Resize the internal buffer of <em>bytearray</em> to <em>len</em>.
 Failure is a <code>-1</code> return with an exception set.</p>
 <div class="versionchanged">
@@ -362,12 +364,12 @@ Failure is a <code>-1</code> return with an exception set.</p>
 <h2 id="macros">Macros</h2>
 <p>These macros trade safety for speed and they don’t check pointers.</p>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_AS_STRING"><code class="sig-name">char* PyByteArray_AS_STRING(PyObject *bytearray)</code></dt>
+  <dt id="c:function:PyByteArray_AS_STRING" data-pagefind-title="PyByteArray_AS_STRING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">char* PyByteArray_AS_STRING(PyObject *bytearray)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="bytearray.html#c:function:PyByteArray_AsString"><code class="xref c function docutils literal">PyByteArray_AsString()</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyByteArray_GET_SIZE"><code class="sig-name">Py_ssize_t PyByteArray_GET_SIZE(PyObject *bytearray)</code></dt>
+  <dt id="c:function:PyByteArray_GET_SIZE" data-pagefind-title="PyByteArray_GET_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_ssize_t PyByteArray_GET_SIZE(PyObject *bytearray)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="bytearray.html#c:function:PyByteArray_Size"><code class="xref c function docutils literal">PyByteArray_Size()</code></a>, but without error checking.</p>
 </dd>
 </dl>

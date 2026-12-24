@@ -2156,3 +2156,24 @@ Domain-Object Type Mismatches (148):
     1  Doc/whatsnew/3.9: 'Py_mod_exec' (c:member -> c:macro)
 
 399 warning occurrence(s) suppressed by whitelist (65 entr(y/ies)).
+
+Search Quality:
+---------------
+set           kind   queries  first  top five  first*  top five*
+development   api         14     14        14      14         14
+development   prose        8      4         8       4          8
+check         api          4      4         4       4          4
+check         prose        4      3         3       3          3
+second-check  api          4      3         4       3          4
+second-check  prose        5      4         5       4          5
+second-check  mixed        6      5         6       5          6
+* counting further pages that answer an ambiguous name
+
+  2nd or later: 'list comprehension' at 2, after Doc/glossary.html
+  2nd or later: 'virtual environment' at 2, after Doc/glossary.html
+  2nd or later: 'with statement' at 3, after Doc/library/contextlib.html
+  2nd or later: 'install packages' at 4, after Doc/library/venv.html
+  2nd or later: 'catching exceptions' at 9, after Doc/library/warnings.html
+  2nd or later: 'Counter' at 2, after Doc/library/typing.html
+  2nd or later: 'generator' at 2, after Doc/library/email.generator.html
+  2nd or later: 'os.path.join absolute path' at 2, after Doc/library/pathlib.html
