@@ -91,20 +91,28 @@ rinx neither links nor redistributes it. The consuming Bazel build downloads
 the binary for its own platform and runs it as a separate program.
 
 Parts of what it writes are program code, though, and are **published with
-every site that has a search index**, in its `_search/` directory:
-`pagefind.js`, `pagefind-worker.js` and the WebAssembly modules
-(`wasm.*.pagefind`). These are Pagefind's (MIT, "Copyright 2022 Pagefind") and
-contain code of others, chiefly:
+every site that has a search**, in its `_search/` directory: `pagefind.js`,
+`pagefind-worker.js` and the WebAssembly modules (`wasm.*.pagefind`). These are
+Pagefind's (MIT) and contain code of others:
 
-- [`fflate`](https://github.com/101arrowz/fflate) (MIT, "Copyright (c) 2020
-  Arjun Barrett"), in both scripts;
-- the [Snowball](https://snowballstem.org/) stemmers, as `pagefind_stem`
-  (MIT and BSD-3-Clause), and [`minicbor`](https://crates.io/crates/minicbor)
-  (Blue Oak Model License 1.0.0), in the WebAssembly modules.
+- [`fflate`](https://github.com/101arrowz/fflate) (MIT), in both scripts;
+- in the WebAssembly modules, the [Snowball](https://snowballstem.org/)
+  stemmers and `rust-stemmers`, as `pagefind_stem` (BSD-3-Clause and MIT),
+  [`minicbor`](https://crates.io/crates/minicbor) (Blue Oak Model License
+  1.0.0), nine small crates and the Rust standard library (all usable under
+  MIT), and tables of Unicode data (Unicode-3.0).
 
-Those licences ask for their notices to accompany copies, and the files
-Pagefind writes contain none. Whoever publishes a site with a search index may
-want to reproduce them.
+Those licences ask for their notices to accompany copies, and Pagefind writes
+none. rinx therefore puts them beside the code, as `_search/LICENSES.txt`, a
+copy of [`rules/pagefind/LICENSES.txt`](rules/pagefind/LICENSES.txt). Whoever
+publishes the site has nothing to do but to keep that file.
+
+It was made from Pagefind's source at its tag, and an upgrade needs it checked
+again: the crates are those of `cargo tree --locked --target
+wasm32-unknown-unknown -e normal,no-proc-macro` in `pagefind_web/`, and what the
+scripts bundle is imported in `pagefind_web_js/lib/`. For the projects inside
+the Rust standard library it only names the list Rust publishes, since the
+module does not say which of them the compiler kept.
 
 The remaining files (`index/`, `fragment/`, `*.pf_meta`, `pagefind-entry.json`)
 are data derived from the site's own pages.

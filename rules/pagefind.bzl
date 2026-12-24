@@ -26,6 +26,7 @@ def _pagefind_tool_impl(ctx):
             output = executable,
             substitutions = {
                 "{answer_timeout}": str(ctx.attr.answer_timeout),
+                "{licenses}": runfiles_path(ctx.workspace_name, ctx.file._licenses.short_path),
                 "{pagefind}": runfiles_path(ctx.workspace_name, ctx.file.binary.short_path),
             },
             is_executable = True,
@@ -34,7 +35,7 @@ def _pagefind_tool_impl(ctx):
         ctx.actions.write(executable, _UNSUPPORTED, is_executable = True)
     return [DefaultInfo(
         executable = executable,
-        runfiles = ctx.runfiles(files = ctx.files.binary),
+        runfiles = ctx.runfiles(files = ctx.files.binary + [ctx.file._licenses]),
     )]
 
 pagefind_tool = rule(
@@ -53,6 +54,10 @@ pagefind_tool = rule(
         "_launcher": attr.label(
             allow_single_file = True,
             default = "//rules/pagefind:index_pages.sh.tpl",
+        ),
+        "_licenses": attr.label(
+            allow_single_file = True,
+            default = "//rules/pagefind:LICENSES.txt",
         ),
     },
 )

@@ -45,6 +45,16 @@ assert_bundle_files() {
     [[ ! -e "$file" ]] || fail "$file was not deleted"
   done
   ls "$1"/pagefind.*.pf_meta "$1"/index/*.pf_index > /dev/null
+  assert_notices "$1"
+}
+
+# The notices of the projects the bundle's program code is made of, which were
+# collected from one version of Pagefind: `rules/pagefind/LICENSES.txt`.
+assert_notices() {
+  local version
+  version="$(sed 's/^{"version":"\([^"]*\)".*/\1/' "$1/pagefind-entry.json")"
+  grep -qF "written by Pagefind $version (" "$1/LICENSES.txt" ||
+    fail "$1/LICENSES.txt is missing, or not for Pagefind $version"
 }
 
 # Given pages whose names have spaces and non-ASCII letters, one read-only,

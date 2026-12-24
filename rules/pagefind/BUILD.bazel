@@ -31,4 +31,9 @@ pagefind_tool(
     visibility = ["//visibility:public"],
 )
 
-exports_files(["index_pages.sh.tpl"])
+exports_files([
+    # The notices published with every index, which each upgrade of Pagefind
+    # needs checked against its lock file (see THIRD_PARTY.md).
+    "LICENSES.txt",
+    "index_pages.sh.tpl",
+])
