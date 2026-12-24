@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buttons — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Boxes and buttons</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Boxes and buttons"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="admonitions.html">Admonitions</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="seealso.html">See also</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="version_changes.html">Version changes</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="dropdown.html">Dropdowns</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="grid.html">Grids</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="button_link.html">Buttons</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Buttons"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="button_link.html#options">Options</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="button_link.html#colours">Colours</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="button_link.html#place-and-width">Place and width</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="button_link.html#a-clickable-box">A clickable box</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="button_link.html#what-rinx-reports">What rinx reports</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="button_link.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="grid.html">&larr; Grids</a>
+        <a class="next" href="../structure/index.html">Structure &rarr;</a>
+      </nav>
+      
+      <a id="button-link-index"></a>
+<h1 id="buttons">Buttons</h1>
+<p><code>.. button-link::</code> draws a link to a web address as a button. The argument is
+the address and the content is the label. It comes from sphinx-design and needs
+no setup.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> button-link<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> https://www.sphinx-doc.org/</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>color<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> primary</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Read the <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>Sphinx<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span> documentation</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://www.sphinx-doc.org/"><span>Read the <em>Sphinx</em> documentation</span></a>
+</p>
+</div>
+</div>
+<p>The label is inline markup. Without one, the button shows its address:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> button-link<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> https://docutils.sourceforge.io/</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap" href="https://docutils.sourceforge.io/"><span>https://docutils.sourceforge.io/</span></a>
+</p>
+</div>
+</div>
+<h2 id="options">Options</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 24.00%" />
+<col style="width: 76.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:color:</code></p>
+</td>
+<td><p>One of eleven colours: <code>primary</code>, <code>secondary</code>, <code>success</code>,
+<code>info</code>, <code>warning</code>, <code>danger</code>, <code>light</code>, <code>muted</code>, <code>dark</code>,
+<code>white</code> or <code>black</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:outline:</code></p>
+</td>
+<td><p>Draws the colour as a border instead of a fill.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:shadow:</code></p>
+</td>
+<td><p>Raises the button.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:align:</code></p>
+</td>
+<td><p><code>left</code>, <code>center</code>, <code>right</code> or <code>justify</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:expand:</code></p>
+</td>
+<td><p>Fills the width available.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:tooltip:</code></p>
+</td>
+<td><p>Text shown when hovering.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:click-parent:</code></p>
+</td>
+<td><p>Makes the whole box around the button clickable.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:class:</code></p>
+</td>
+<td><p>Classes for your own stylesheet.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="colours">Colours</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> button-link<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> https://example.com/</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>color<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> success</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Filled</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> button-link<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> https://example.com/</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>color<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> success</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>outline<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Outlined</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> button-link<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> https://example.com/</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>color<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> success</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>shadow<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Raised</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success" href="https://example.com/"><span>Filled</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-success" href="https://example.com/"><span>Outlined</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success sd-shadow-sm" href="https://example.com/"><span>Raised</span></a>
+</p>
+</div>
+</div>
+<p>All eleven:</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-3 sd-row-cols-md-4 sd-row-cols-lg-4 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://example.com/"><span>primary</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-secondary" href="https://example.com/"><span>secondary</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success" href="https://example.com/"><span>success</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-info" href="https://example.com/"><span>info</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-warning" href="https://example.com/"><span>warning</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-danger" href="https://example.com/"><span>danger</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-light" href="https://example.com/"><span>light</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-muted" href="https://example.com/"><span>muted</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-dark" href="https://example.com/"><span>dark</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-white" href="https://example.com/"><span>white</span></a></span>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-black" href="https://example.com/"><span>black</span></a></span>
+</p>
+</div>
+</div>
+</div>
+<h2 id="place-and-width">Place and width</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> button-link<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> https://example.com/</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>color<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> info</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>align<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> center</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>tooltip<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> Opens the orchard&#39;s calendar</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Hover over me</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> button-link<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> https://example.com/</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>color<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> info</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>expand<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   As wide as the page</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p class="sd-text-center">
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-info" href="https://example.com/" title="Opens the orchard's calendar"><span>Hover over me</span></a>
+</p>
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-info" href="https://example.com/"><span>As wide as the page</span></a></span>
+</p>
+</div>
+</div>
+<h2 id="a-clickable-box">A clickable box</h2>
+<p>With <code>:click-parent:</code>, a click anywhere in the surrounding
+<a class="reference internal" href="grid.html"><span class="doc">grid cell</span></a> follows the link:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> grid<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> 2</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>gutter<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 3</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> grid-item<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>outline<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>padding<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 3</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      <span class="hl-markup hl-bold hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">**</span>Pick your own.<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">**</span></span> Every weekend in September.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> button-link<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> https://example.com/</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">         <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>color<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> primary</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">         :click-parent:</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">         Book a tree</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> grid-item<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>outline<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>padding<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 3</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      <span class="hl-markup hl-bold hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">**</span>Cider evening.<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">**</span></span> No link here, so nothing happens.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-column sd-p-3 sd-border-1 docutils">
+<p><strong>Pick your own.</strong> Every weekend in September.</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary sd-stretched-link" href="https://example.com/"><span>Book a tree</span></a>
+</p>
+</div>
+<div class="sd-col sd-d-flex-column sd-p-3 sd-border-1 docutils">
+<p><strong>Cider evening.</strong> No link here, so nothing happens.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<h2 id="what-rinx-reports">What rinx reports</h2>
+<p>The button is drawn in every case but the first:</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 50.00%" />
+<col style="width: 50.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Written</p>
+</th>
+<th><p>Reported as</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>No address</p>
+</td>
+<td><p><code>directive.missing-argument</code>, with the source shown in its place</p>
+</td>
+</tr>
+<tr>
+<td><p>A colour or an alignment that does not exist</p>
+</td>
+<td><p><code>button-link.invalid-color</code>, <code>button-link.invalid-align</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>:outline:</code> without a <code>:color:</code>, which draws nothing</p>
+</td>
+<td><p><code>button-link.unusable-outline</code></p>
+</td>
+</tr>
+<tr>
+<td><p>A reference in the label, which is shown as its text</p>
+</td>
+<td><p><code>button-link.nested-reference</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../diagnostics.html#diagnostics">Diagnostic codes</a> explains every code.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<p>Compared with sphinx-design:</p>
+<ul>
+<li><p><code>.. button-ref::</code> is not supported, and neither is <code>:ref-type:</code>, which
+only has a meaning there.</p>
+</li>
+<li><p><code>:outline:</code> without <code>:color:</code> is reported.</p>
+</li>
+<li><p>A reference inside the label renders as its text.</p>
+</li>
+<li><p>The link does not carry the classes <code>reference external</code>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="grid.html">&larr; Grids</a>
+        <a class="next" href="../structure/index.html">Structure &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
