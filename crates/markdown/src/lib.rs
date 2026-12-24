@@ -32,9 +32,11 @@ mod inline_tree;
 mod inlines;
 mod link_syntax;
 mod normalize;
+mod punycode;
 mod text;
 mod tree;
 mod unescape;
+mod url;
 
 pub use blocks::{Options, parse};
 pub use definitions::{LinkDefinition, LinkDefinitions, LinkLabel, LinkTitle};
@@ -49,3 +51,4 @@ pub use tree::{
     Block, BlockKind, Bullet, Delimiter, Document, Fence, FenceCharacter, HeadingLevel, List,
     ListItem, ListKind,
 };
+pub use url::{normalize_link, normalize_link_text};

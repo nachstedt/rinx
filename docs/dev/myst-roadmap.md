@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3, #4, #5, #6.
-- **Next: #7, the inlines of `rinx_markdown`.**
+- **Done:** #1, #2, #3, #4, #5, #6, #7.
+- **Next: #8, what MyST always enables.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -102,7 +102,7 @@ in linear time.
 - `THIRD_PARTY.md`: the ported code (MIT) and the examples (CC-BY-SA, not in
   the published crate)
 
-### 7. Inlines 🔶 (this pull request and the next)
+### 7. Inlines ✅ (this pull request and the one before)
 
 - All CommonMark inline rules, with the place of each node, its markers,
   destination and label
