@@ -1,8 +1,8 @@
 #!/bin/bash
 # test_search.sh
 # Tests that `search` on rinx_site is on by default and load-bearing: the site
-# writes search_symbols.js and search.html, and `:ref:` links the page; with
-# `search = False` neither is an output and that link is broken; and a
+# writes search_symbols.js, search.html and search.js, and `:ref:` links the
+# page; with `search = False` none is an output and that link is broken; and a
 # document that would be written to the search page fails the build while
 # analyzing, naming the document and the way out (ADR-053).
 
@@ -46,7 +46,7 @@ if ! OUTPUT=$($BAZEL build //docs:site 2>&1); then
     exit 1
 fi
 OUTPUTS=$(site_outputs //docs:site)
-for file in search_symbols.js search.html; do
+for file in search_symbols.js search.html search.js; do
     if ! grep -q "_site_out/$file\$" <<< "$OUTPUTS"; then
         echo "ERROR: $file is not an output of a site with search."
         exit 1
