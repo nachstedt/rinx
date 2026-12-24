@@ -198,7 +198,10 @@ root + encodeURI(path).replace(/[?#]/g, encodeURIComponent)
 ```
 
 The site-root files are `search.js`, `search_symbols.js`, `search.html` (the
-full list, reading `?q=`) and `_search/`, Pagefind's bundle.
+full list, reading `?q=`) and `_search/`, Pagefind's bundle. `search.html`
+loads `search.js` from its own body and carries the root and its address on the
+element for the results, so it also works with a template that ignores
+`search`. With one that loads the script too, the page loads it twice.
 
 For CPython the file has 20,181 entries and 524 pages: **1.29 MB, 225 KB
 gzipped**. Chrome fetches and evaluates it in 40 ms and prepares it in 30 ms;

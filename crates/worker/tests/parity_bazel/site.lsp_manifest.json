@@ -3,7 +3,8 @@
   "site": {
     "label": "//:site",
     "config": {"source": "rinx.toml"},
-    "entity_schema": null
+    "entity_schema": null,
+    "search": true
   },
   "inventories": [],
   "libraries": [

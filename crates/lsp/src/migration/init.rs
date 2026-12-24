@@ -210,9 +210,23 @@ mod tests {
         // When
         let plan = |root: &Path| init_from_sphinx(root, &InitOptions::default()).expect("a plan");
 
+        let without_search = plan(&taken);
+        let with_search = plan(&free);
+
         // Then
-        assert!(created(&plan(&taken), &taken, "BUILD.bazel").contains("    search = False,\n"));
-        assert!(!created(&plan(&free), &free, "BUILD.bazel").contains("search ="));
+        assert!(created(&without_search, &taken, "BUILD.bazel").contains("    search = False,\n"));
+        assert_eq!(
+            without_search.findings,
+            [MigrationFinding::SearchPageTaken {
+                path: taken.join("search.rst")
+            }]
+        );
+        assert!(!created(&with_search, &free, "BUILD.bazel").contains("search ="));
+        assert!(
+            with_search.findings.is_empty(),
+            "{:?}",
+            with_search.findings
+        );
     }
 
     #[test]

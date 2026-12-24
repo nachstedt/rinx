@@ -97,7 +97,8 @@ the editor shows. A `conf.py` run is still asked for them.
 
 A search needs no attribute, being on by default as in Sphinx. Only a project
 whose `search.rst` lies in the workspace's root gets `search = False`, since
-that document and the search page would be one file (ADR-053).
+that document and the search page would be one file (ADR-053), and a finding
+says so.
 
 `init` never overwrites a file, and `--dry-run` reports without writing. The
 entity benchmark uses that to copy its outside sources in before migrating.

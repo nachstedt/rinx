@@ -274,6 +274,7 @@ mod tests {
             heading(1, "Reference"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![]), section("Reference", vec![])],
         };
 
@@ -299,6 +300,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -326,6 +328,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -361,6 +364,7 @@ mod tests {
             heading(2, "Setup"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Guide", vec![section("Setup", vec![])])],
         };
 
@@ -385,6 +389,7 @@ mod tests {
             heading(2, "Setup"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Guide", vec![section("Setup", vec![])])],
         };
 
@@ -410,6 +415,7 @@ mod tests {
             heading(2, "Details"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![
                 section("Basics", vec![]),
                 section("Advanced", vec![section("Details", vec![])]),
@@ -444,6 +450,7 @@ mod tests {
             heading(2, "Details"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![
                 section("Basics", vec![]),
                 section("Advanced", vec![section("Details", vec![])]),
@@ -470,6 +477,7 @@ mod tests {
             heading(2, "Details"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Advanced", vec![section("Details", vec![])])],
         };
 
@@ -498,6 +506,7 @@ mod tests {
             heading(2, "Details"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Advanced", vec![section("Details", vec![])])],
         };
 
@@ -522,6 +531,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -550,6 +560,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -581,6 +592,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -599,6 +611,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -632,6 +645,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -660,6 +674,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -685,6 +700,7 @@ mod tests {
             heading(1, "Overview"),
         ];
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 

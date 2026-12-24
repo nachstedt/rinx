@@ -270,6 +270,63 @@ fn test_search_symbols_do_not_depend_on_the_order_of_the_documents() {
     assert_eq!(one.symbols(), other.symbols());
 }
 
+/// The sections `search_symbols.js` lists for the document `text` alone.
+fn sections_of(name: &str, text: &str) -> Vec<(String, String)> {
+    let site = Site::indexed(name, &[("a.rst", text)], &["--search"]);
+    let symbols = argument(&site.symbols());
+    let html = site.page("a.rst").0;
+    symbols["entries"]
+        .as_array()
+        .expect("entries")
+        .iter()
+        .map(|entry| {
+            let (title, id) = (entry[0].as_str().unwrap(), entry[3].as_str().unwrap());
+            assert!(html.contains(&format!("id=\"{id}\"")), "{id}: {html}");
+            (title.to_string(), id.to_string())
+        })
+        .collect()
+}
+
+fn listed(title: &str, id: &str) -> (String, String) {
+    (title.to_string(), id.to_string())
+}
+
+#[test]
+fn test_a_title_is_no_section_though_its_id_is_not_that_of_its_displayed_text() {
+    // Given — an apostrophe, typeset after the id was made of the typed one
+    let text = "What's new\n==========\n\nBelow\n-----\n\nOlder\n=====\n";
+
+    // When / Then
+    assert_eq!(
+        sections_of("title_apostrophe", text),
+        [listed("Below", "below"), listed("Older", "older")]
+    );
+}
+
+#[test]
+fn test_a_subsection_titled_like_its_page_is_a_section() {
+    // Given — the page's lone title typed otherwise than the section below it
+    let text = "What's new\n==========\n\nWhat’s new\n----------\n";
+
+    // When / Then
+    assert_eq!(
+        sections_of("title_repeated", text),
+        [listed("What’s new", "whats-new")]
+    );
+}
+
+#[test]
+fn test_a_title_whose_id_an_earlier_label_took_is_no_section() {
+    // Given
+    let text = ".. _setup:\n\nA paragraph.\n\nSetup\n=====\n\nOther\n=====\n";
+
+    // When / Then
+    assert_eq!(
+        sections_of("title_id_taken", text),
+        [listed("Other", "other")]
+    );
+}
+
 #[test]
 fn test_every_kind_of_page_offers_the_search() {
     // Given

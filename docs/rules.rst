@@ -391,6 +391,15 @@ the same way: it holds ``json_url`` and ``script``, the script's path relative
 to the page. When ``versions.json`` cannot be fetched, which is the case for a
 build opened from disk, the menu stays hidden.
 
+Search in a custom template
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A template gets the ``search`` variable, which is undefined in a site with
+``search = False``. It holds three paths relative to the page: ``script`` is
+``search.js``, ``page_href`` is the search page, and ``root`` is the site's root
+and always ends in ``/``. A template that ignores it still gets a working
+search page, which ``:ref:`search``` links.
+
 rinx_inventory
 --------------
 

@@ -94,8 +94,14 @@ pub(super) fn build_document_outline(
         }
     }
 
+    let title_section = first_level_one_id(nodes, ids)
+        .filter(|id| sections.iter().any(|section| section.id == **id))
+        .cloned();
     DocumentAnalysis {
-        outline: DocumentOutline { sections },
+        outline: DocumentOutline {
+            sections,
+            title_section,
+        },
         toctree_sections,
     }
 }
@@ -112,6 +118,17 @@ pub(super) struct DocumentAnalysis {
     /// written inside — `None` when it was written before the first section,
     /// or directly under a lone title heading.
     pub toctree_sections: Vec<Option<SectionId>>,
+}
+
+/// The id of the first level-1 heading, whose text is the document's title.
+fn first_level_one_id<'a>(
+    nodes: &[Node],
+    ids: &'a std::collections::BTreeMap<usize, SectionId>,
+) -> Option<&'a SectionId> {
+    let position = nodes
+        .iter()
+        .position(|node| matches!(node, Node::Heading { level: 1, .. }))?;
+    ids.get(&position)
 }
 
 /// The id of the document's title heading, when [`unwrap_single_title`]
@@ -387,6 +404,43 @@ mod tests {
 
         // Then
         assert_eq!(shape(&outline.sections), "Part One,Part Two");
+    }
+
+    #[test]
+    fn test_build_document_outline_records_which_section_is_the_title() {
+        for (nodes, expected) in [
+            // The first of several level-1 headings.
+            (
+                vec![
+                    heading(1, "Part One"),
+                    heading(2, "A"),
+                    heading(1, "Part Two"),
+                ],
+                Some("part-one"),
+            ),
+            // A lone one is no section, though one below it repeats it.
+            (vec![heading(1, "Guide"), heading(2, "Guide")], None),
+            // No heading at all.
+            (vec![paragraph("Prose.")], None),
+        ] {
+            // Given / When
+            let outline = build_document_outline(&nodes, &DocumentAnchors::of(&nodes)).outline;
+
+            // Then
+            let title = outline.title_section.as_ref().map(SectionId::as_str);
+            assert_eq!(title, expected);
+        }
+    }
+
+    #[test]
+    fn test_first_level_one_id_passes_over_a_deeper_heading() {
+        // Given
+        let nodes = vec![heading(2, "Preface"), heading(1, "Guide")];
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // When / Then
+        let id = first_level_one_id(&nodes, anchors.sections()).map(SectionId::as_str);
+        assert_eq!(id, Some("guide"));
     }
 
     #[test]

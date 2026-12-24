@@ -9,9 +9,9 @@ use std::fs;
 
 use anyhow::{Context, Result};
 use rinx_ast::{ObjectType, PyObjectType};
-use rinx_index::{DomainIndex, ProjectIndex, SEARCH_PAGE};
+use rinx_index::ProjectIndex;
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, write_inventory};
-use rinx_renderer::{MODINDEX_PATH, MODINDEX_TITLE, config};
+use rinx_renderer::config;
 
 use super::artifact_json::read_artifact;
 use super::cli_args::flag_value;
@@ -51,21 +51,14 @@ pub(crate) fn cmd_inventory(args: &[String]) -> Result<()> {
     Ok(())
 }
 
-/// Every target the site defines, as Sphinx would list it — including the
-/// module index's two labels and the search page's when the index says the
-/// site writes them.
+/// Every target the site defines, as Sphinx would list it, the pages it writes
+/// besides its documents' among them.
 fn build_inventory(index: &ProjectIndex, project: &str, version: &str) -> Inventory {
     let mut entries = document_entries(index);
     entries.extend(label_entries(index));
     entries.extend(term_entries(index));
     entries.extend(domain_object_entries(index));
-    entries.push(genindex_entry());
-    if index.domain_indices.contains(&DomainIndex::PyModindex) {
-        entries.extend(modindex_entries());
-    }
-    if index.search {
-        entries.push(search_entry());
-    }
+    entries.extend(special_page_entries(index));
     Inventory {
         project: project.to_string(),
         version: version.to_string(),
@@ -143,43 +136,20 @@ fn domain_object_priority(object_type: ObjectType) -> i32 {
     }
 }
 
-/// The general index page, which every site has — Sphinx lists its own
-/// special pages as labels the same way.
-fn genindex_entry() -> InventoryEntry {
-    InventoryEntry {
-        name: "genindex".to_string(),
-        entry_type: entry_type("std:label"),
-        priority: HIDDEN_FROM_SEARCH,
-        uri: "genindex.html".to_string(),
-        display_name: Some("Index".to_string()),
-    }
-}
-
-/// The Python Module Index's two labels, spelled as Sphinx spells them: the
-/// generic `modindex` and the domain's own `py-modindex`.
-fn modindex_entries() -> [InventoryEntry; 2] {
-    [
-        ("modindex", "Module Index"),
-        ("py-modindex", MODINDEX_TITLE),
-    ]
-    .map(|(name, title)| InventoryEntry {
-        name: name.to_string(),
-        entry_type: entry_type("std:label"),
-        priority: HIDDEN_FROM_SEARCH,
-        uri: MODINDEX_PATH.to_string(),
-        display_name: Some(title.to_string()),
-    })
-}
-
-/// The search page's label, as Sphinx always lists it.
-fn search_entry() -> InventoryEntry {
-    InventoryEntry {
-        name: "search".to_string(),
-        entry_type: entry_type("std:label"),
-        priority: HIDDEN_FROM_SEARCH,
-        uri: SEARCH_PAGE.path.to_string(),
-        display_name: Some(SEARCH_PAGE.title.to_string()),
-    }
+/// One `std:label` per page the site writes that no document is, as Sphinx
+/// lists its own — unless a document defines the label, which is then listed
+/// in its place: `special_page` is what this site's `:ref:` asks too.
+fn special_page_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
+    index
+        .special_pages()
+        .map(|(label, page)| InventoryEntry {
+            name: label.to_string(),
+            entry_type: entry_type("std:label"),
+            priority: HIDDEN_FROM_SEARCH,
+            uri: page.path.to_string(),
+            display_name: Some(page.title.to_string()),
+        })
+        .collect()
 }
 
 /// A document path without its source extension, which is what Sphinx calls
@@ -200,7 +170,7 @@ fn entry_type(raw: &str) -> EntryType {
 mod tests {
     use super::*;
     use rinx_ast::{CObjectType, StdObjectType, TargetName, TermName};
-    use rinx_index::TermLocation;
+    use rinx_index::{DomainIndex, TermLocation};
     use rinx_inventory::read_inventory;
 
     fn find<'a>(inventory: &'a Inventory, entry_type: &str, name: &str) -> &'a InventoryEntry {
@@ -450,6 +420,53 @@ mod tests {
                 .iter()
                 .all(|entry| !entry.name.contains("modindex"))
         );
+    }
+
+    #[test]
+    fn test_build_inventory_lists_a_label_of_its_own_instead_of_a_special_page() {
+        for name in ["genindex", "modindex", "py-modindex", "search"] {
+            // Given — a site writing every special page, and a document
+            // defining the label of one
+            let mut index = ProjectIndex {
+                search: true,
+                domain_indices: [DomainIndex::PyModindex].into(),
+                ..ProjectIndex::default()
+            };
+            index
+                .targets
+                .insert(TargetName::new(name), "guide.rst".to_string());
+
+            // When
+            let inventory = build_inventory(&index, "Demo", "1.0");
+
+            // Then — once, where a `:ref:` of this site leads
+            let uris: Vec<&str> = inventory
+                .entries
+                .iter()
+                .filter(|entry| entry.name == name)
+                .map(|entry| entry.uri.as_str())
+                .collect();
+            assert_eq!(uris, [format!("guide.html#{name}")], "{name}");
+        }
+    }
+
+    #[test]
+    fn test_build_inventory_lists_a_special_page_whose_label_documents_contest() {
+        // Given
+        let mut index = ProjectIndex {
+            search: true,
+            ..ProjectIndex::default()
+        };
+        index.ambiguous_definitions.targets.insert(
+            TargetName::new("search"),
+            ["a.rst".to_string(), "b.rst".to_string()].into(),
+        );
+
+        // When
+        let inventory = build_inventory(&index, "Demo", "1.0");
+
+        // Then
+        assert_eq!(find(&inventory, "std:label", "search").uri, "search.html");
     }
 
     #[test]

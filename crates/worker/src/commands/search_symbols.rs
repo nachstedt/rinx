@@ -9,9 +9,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 
 use anyhow::{Context, Result};
-use rinx_ast::{AnchorIdAllocator, Domain, ObjectType, Registry};
+use rinx_ast::{Domain, ObjectType, Registry};
 use rinx_entity::EntitySchema;
-use rinx_index::{DocumentOutline, GenIndexEntry, OutlineSection, ProjectIndex};
+use rinx_index::{GenIndexEntry, OutlineSection, ProjectIndex};
 use serde::ser::SerializeSeq;
 use serde::{Serialize, Serializer};
 
@@ -302,15 +302,16 @@ impl<'a> Collector<'_, 'a> {
         }
     }
 
-    /// Adds every heading but those that are their page's title.
+    /// Adds every heading but those that are their page's title, whose
+    /// sections are added all the same.
     fn add_sections(&mut self, index: &ProjectIndex) {
         for (doc_path, outline) in &index.document_outlines {
-            match title_section(outline, index.document_title(doc_path)) {
-                Some((title, rest)) => {
-                    self.add_section_list(doc_path, &title.children);
-                    self.add_section_list(doc_path, rest);
+            for section in &outline.sections {
+                if outline.title_section.as_ref() == Some(&section.id) {
+                    self.add_section_list(doc_path, &section.children);
+                } else {
+                    self.add_section_list(doc_path, std::slice::from_ref(section));
                 }
-                None => self.add_section_list(doc_path, &outline.sections),
             }
         }
     }
@@ -366,22 +367,6 @@ impl<'a> Collector<'_, 'a> {
             self.add(EntryKind::IndexEntry, &target, None);
         }
     }
-}
-
-/// The section of `outline` that is the page's title, with the sections after
-/// it, when the outline holds it: a document with a single level-1 heading
-/// leaves it out, one with several starts with it.
-///
-/// A first subsection may be titled like its document, so the text alone does
-/// not tell. The page's title is the first heading to be given an id, so only
-/// a later one of the same text has a number after it.
-fn title_section<'o>(
-    outline: &'o DocumentOutline,
-    title: Option<&str>,
-) -> Option<(&'o OutlineSection, &'o [OutlineSection])> {
-    let (first, rest) = outline.sections.split_first()?;
-    let first_id = AnchorIdAllocator::default().allocate_section(&first.title);
-    (Some(first.title.as_str()) == title && first.id == first_id).then_some((first, rest))
 }
 
 /// An index entry as one line: `primary`, or `primary; subentry`.

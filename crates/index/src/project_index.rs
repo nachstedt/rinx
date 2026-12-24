@@ -529,6 +529,7 @@ mod tests {
         fresh.document_outlines.insert(
             "guide.rst".to_string(),
             crate::DocumentOutline {
+                title_section: None,
                 sections: vec![crate::OutlineSection {
                     title: "Setup".to_string(),
                     id: rinx_ast::SectionId::from_title("Setup"),

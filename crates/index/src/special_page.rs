@@ -29,7 +29,18 @@ pub const SEARCH_PAGE: SpecialPage = SpecialPage {
     title: "Search Page",
 };
 
+/// Every label naming a special page, some of which a site may not write.
+const LABELS: [&str; 4] = ["genindex", "modindex", "py-modindex", "search"];
+
 impl ProjectIndex {
+    /// Every special page this site writes, with the label naming it: those
+    /// [`Self::special_page`] finds, so none whose label a document defines.
+    pub fn special_pages(&self) -> impl Iterator<Item = (&'static str, SpecialPage)> {
+        LABELS
+            .into_iter()
+            .filter_map(|label| Some((label, self.special_page(&TargetName::new(label))?)))
+    }
+
     /// The special page the label `name` names, if this site writes it.
     ///
     /// `genindex` always exists. `modindex` — Sphinx's generic spelling,
@@ -37,10 +48,15 @@ impl ProjectIndex {
     /// `domain_indices` enables the Python Module Index: Sphinx predefines
     /// them unconditionally and links a page it may never write, where this
     /// build reports the link broken instead. `search` exists only for a site
-    /// with [`Self::search`], for the same reason. A label a document defines is
-    /// looked up before this, so it wins.
+    /// with [`Self::search`], for the same reason.
+    ///
+    /// A label one document defines wins over a special page of its name, which
+    /// is `None` here then. One several documents define does not.
     #[must_use]
     pub fn special_page(&self, name: &TargetName) -> Option<SpecialPage> {
+        if self.targets.contains_key(name) {
+            return None;
+        }
         let modindex = DomainIndex::PyModindex;
         match name.as_str() {
             "genindex" => Some(GENINDEX),
@@ -132,6 +148,39 @@ mod tests {
                 title: "Search Page",
             })
         );
+    }
+
+    #[test]
+    fn test_special_page_gives_way_to_a_label_one_document_defines() {
+        // Given
+        let mut defined = ProjectIndex::default();
+        defined
+            .targets
+            .insert(TargetName::new("genindex"), "guide.rst".to_string());
+        let mut contested = ProjectIndex::default();
+        contested.ambiguous_definitions.targets.insert(
+            TargetName::new("genindex"),
+            ["a.rst".to_string(), "b.rst".to_string()].into(),
+        );
+
+        // When / Then
+        let name = TargetName::new("genindex");
+        assert_eq!(defined.special_page(&name), None);
+        assert!(contested.special_page(&name).is_some());
+    }
+
+    #[test]
+    fn test_special_pages_lists_those_the_site_writes() {
+        // Given
+        let mut all = index_with_modindex();
+        all.search = true;
+        let labels = |index: &ProjectIndex| -> Vec<&str> {
+            index.special_pages().map(|(label, _)| label).collect()
+        };
+
+        // When / Then
+        assert_eq!(labels(&all), LABELS);
+        assert_eq!(labels(&ProjectIndex::default()), ["genindex"]);
     }
 
     #[test]

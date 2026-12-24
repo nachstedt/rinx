@@ -1,7 +1,9 @@
 use super::*;
 use rinx_ast::{CObjectType, EntityId, ObjectName, PyObjectType, SectionId, StdObjectType};
 use rinx_ast::{TargetName, TermName};
-use rinx_index::{EntityRecord, GenIndexRedirect, GenIndexRedirectKind, TermLocation};
+use rinx_index::{
+    DocumentOutline, EntityRecord, GenIndexRedirect, GenIndexRedirectKind, TermLocation,
+};
 use serde_json::{Value, json};
 
 const FUNCTION: ObjectType = ObjectType::Py(PyObjectType::Function);
@@ -32,9 +34,13 @@ fn section(title: &str, id: &str, children: Vec<OutlineSection>) -> OutlineSecti
 }
 
 fn outline(index: &mut ProjectIndex, doc_path: &str, sections: Vec<OutlineSection>) {
-    index
-        .document_outlines
-        .insert(doc_path.to_string(), DocumentOutline { sections });
+    index.document_outlines.insert(
+        doc_path.to_string(),
+        DocumentOutline {
+            sections,
+            title_section: None,
+        },
+    );
 }
 
 fn index_entry(primary: &str, subentry: Option<&str>, anchor: &str) -> GenIndexEntry {
@@ -365,44 +371,29 @@ fn test_sections_of_one_title_are_each_listed_at_their_own_id() {
 #[test]
 fn test_a_title_heading_is_left_out_but_not_the_sections_below_it() {
     // Given — several level-1 headings, the first of them the page's title,
-    // also where its text yields no id of its own
-    for (title, id) in [("Guide", "guide"), ("指南", "section-1")] {
-        let mut index = index_of(&[("a.rst", Some(title))]);
-        outline(
-            &mut index,
-            "a.rst",
-            vec![
-                section(title, id, vec![section("Setup", "setup", vec![])]),
-                section("Appendix", "appendix", vec![]),
-            ],
-        );
-
-        // When
-        let entries = labelled(&index);
-
-        // Then
-        assert_eq!(
-            entries,
-            [
-                row("section", "Appendix", "appendix"),
-                row("section", "Setup", "setup"),
-            ],
-            "{title}"
-        );
-    }
-}
-
-#[test]
-fn test_title_section_is_none_for_a_first_section_titled_like_its_document() {
-    // Given — a lone title, which the outline leaves out, and a section
-    // repeating it
-    let outline = DocumentOutline {
-        sections: vec![section("json", "json-1", vec![])],
-    };
+    // and a section below it repeating it
+    let mut index = index_of(&[("a.rst", Some("Guide"))]);
+    let sections = vec![
+        section("Guide", "guide", vec![section("Guide", "guide-1", vec![])]),
+        section("Appendix", "appendix", vec![]),
+    ];
+    let title_section = Some(sections[0].id.clone());
+    index.document_outlines.insert(
+        "a.rst".to_string(),
+        DocumentOutline {
+            sections,
+            title_section,
+        },
+    );
 
     // When / Then
-    assert!(title_section(&outline, Some("json")).is_none());
-    assert!(title_section(&DocumentOutline::default(), Some("json")).is_none());
+    assert_eq!(
+        labelled(&index),
+        [
+            row("section", "Appendix", "appendix"),
+            row("section", "Guide", "guide-1"),
+        ]
+    );
 }
 
 #[test]

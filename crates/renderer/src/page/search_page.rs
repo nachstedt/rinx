@@ -1,4 +1,4 @@
-//! Renders the search page (`search.html`): the frame `search.js` fills with
+//! Renders the search page (`search.html`): what `search.js` fills with
 //! the results of the query in the page's address, for a reader who wants the
 //! whole list rather than the dialog's first rows
 //! (`docs/decisions/053-search.md`).
@@ -6,26 +6,29 @@
 use anyhow::Result;
 use rinx_index::{ProjectIndex, SEARCH_PAGE};
 
-use super::layout::site_root;
+use super::layout::{SEARCH_SCRIPT, site_root};
 use crate::config::SiteConfig;
 
 /// The page's heading and title.
 const TITLE: &str = "Search";
 
-/// The page's body. The script finds the `<div>` by its attribute, and reads
-/// from it the way to the site root and to this page: the same values as the
-/// template's `search`, here as well for a site whose own template has no
-/// markup of the search.
+/// The page's body. It is all a search needs, so that the page also works in a
+/// site whose own template ignores `search`: it loads the script itself, which
+/// finds the `<div>` by its attribute and reads from it the way to the site
+/// root and to this page. All three are the values the template gets, whose
+/// own markup may load the script a second time.
 fn body() -> String {
     let path = SEARCH_PAGE.path;
     let root = site_root(path);
+    let script = crate::css_relative_path(path, SEARCH_SCRIPT);
     let page_href = crate::css_relative_path(path, path);
     format!(
         "<h1>{TITLE}</h1>\n\
          <div class=\"search-results-page\" data-search-page data-root=\"{root}\" \
          data-page=\"{page_href}\"></div>\n\
          <noscript><p>Searching this documentation needs JavaScript, which is turned off in \
-         your browser.</p></noscript>\n"
+         your browser.</p></noscript>\n\
+         <script defer src=\"{script}\"></script>\n"
     )
 }
 
@@ -82,6 +85,11 @@ mod tests {
                        data-root=\"./\" data-page=\"search.html\"></div>";
         assert!(html.contains(element), "{html}");
         assert!(html.contains("<noscript><p>"), "{html}");
+        // The template shows the body alone, so nothing else loads it.
+        assert!(
+            html.contains("<script defer src=\"search.js\"></script>"),
+            "{html}"
+        );
     }
 
     #[test]

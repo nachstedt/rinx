@@ -25,6 +25,13 @@ pub struct DocumentOutline {
     /// represented by the document's own entry in a toctree — so this holds
     /// its children instead of the heading itself.
     pub sections: Vec<OutlineSection>,
+    /// The one of `sections` that is the document's title, where there are
+    /// several level-1 headings and so the title is a section as well.
+    ///
+    /// Recorded rather than told from the texts: a section below the title may
+    /// repeat it, and an id is not the slug of the text a reader sees.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title_section: Option<SectionId>,
 }
 
 /// One section within a document, and the sections nested under it.
@@ -73,6 +80,7 @@ mod tests {
     fn test_outline_with_a_section_is_not_empty() {
         // Given
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![section("Overview", vec![])],
         };
 
@@ -84,6 +92,7 @@ mod tests {
     fn test_outline_round_trips_through_json() {
         // Given — a nested outline, since the recursion is what serializes.
         let outline = DocumentOutline {
+            title_section: None,
             sections: vec![
                 section("Overview", vec![section("Details", vec![])]),
                 section("Reference", vec![]),
@@ -96,6 +105,30 @@ mod tests {
 
         // Then
         assert_eq!(restored, outline);
+    }
+
+    #[test]
+    fn test_outline_writes_its_title_section_only_where_there_is_one() {
+        // Given
+        let plain = DocumentOutline::default();
+        let titled = DocumentOutline {
+            sections: vec![section("Overview", vec![])],
+            title_section: Some(SectionId::from_title("Overview")),
+        };
+
+        // When
+        let json = serde_json::to_string(&plain).expect("serializes");
+        let restored: DocumentOutline =
+            serde_json::from_str(&serde_json::to_string(&titled).expect("serializes"))
+                .expect("deserializes");
+
+        // Then — so an index written before the field existed still loads
+        assert_eq!(json, r#"{"sections":[]}"#);
+        assert_eq!(
+            serde_json::from_str::<DocumentOutline>(&json).unwrap(),
+            plain
+        );
+        assert_eq!(restored, titled);
     }
 
     #[test]
