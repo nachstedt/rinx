@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Event Loop — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -493,7 +495,7 @@ the event loop behavior.</p>
 <p>The following low-level functions can be used to get, set, or create
 an event loop:</p>
 <dl class="py function">
-  <dt id="py:function:asyncio.get_running_loop"><code class="sig-name">get_running_loop()</code></dt>
+  <dt id="py:function:asyncio.get_running_loop" data-pagefind-title="asyncio.get_running_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_running_loop()</code></dt>
   <dd><p>Return the running event loop in the current OS thread.</p>
 <p>Raise a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if there is no running event loop.</p>
 <p>This function can only be called from a coroutine or a callback.</p>
@@ -503,7 +505,7 @@ an event loop:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.get_event_loop"><code class="sig-name">get_event_loop()</code></dt>
+  <dt id="py:function:asyncio.get_event_loop" data-pagefind-title="asyncio.get_event_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_event_loop()</code></dt>
   <dd><p>Get the current event loop.</p>
 <p>When called from a coroutine or a callback (e.g. scheduled with
 call_soon or similar API), this function will always return the
@@ -531,12 +533,12 @@ loop set by <a class="reference internal" href="asyncio-eventloop.html#py:functi
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.set_event_loop"><code class="sig-name">set_event_loop(loop)</code></dt>
+  <dt id="py:function:asyncio.set_event_loop" data-pagefind-title="asyncio.set_event_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_event_loop(loop)</code></dt>
   <dd><p>Set <em>loop</em> as the current event loop for the current OS thread.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio.new_event_loop"><code class="sig-name">new_event_loop()</code></dt>
+  <dt id="py:function:asyncio.new_event_loop" data-pagefind-title="asyncio.new_event_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">new_event_loop()</code></dt>
   <dd><p>Create and return a new event loop object.</p>
 </dd>
 </dl>
@@ -589,7 +591,7 @@ loop APIs.</p>
 </div>
 <h3 id="running-and-stopping-the-loop"><a class="toc-backref" href="#toc-entry-1">Running and stopping the loop</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.run_until_complete"><code class="sig-name">loop.run_until_complete(future)</code></dt>
+  <dt id="py:method:asyncio.loop.run_until_complete" data-pagefind-title="asyncio.loop.run_until_complete" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.run_until_complete(future)</code></dt>
   <dd><p>Run until the <em>future</em> (an instance of <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a>) has
 completed.</p>
 <p>If the argument is a <a href="asyncio-task.html#coroutine">coroutine object</a> it
@@ -598,7 +600,7 @@ is implicitly scheduled to run as a <a class="reference internal" href="asyncio-
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.run_forever"><code class="sig-name">loop.run_forever()</code></dt>
+  <dt id="py:method:asyncio.loop.run_forever" data-pagefind-title="asyncio.loop.run_forever" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.run_forever()</code></dt>
   <dd><p>Run the event loop until <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.stop"><code class="xref py method docutils literal">stop()</code></a> is called.</p>
 <p>If <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.stop"><code class="xref py method docutils literal">stop()</code></a> is called before <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.run_forever"><code class="xref py method docutils literal">run_forever()</code></a> is called,
 the loop will poll the I/O selector once with a timeout of zero,
@@ -612,22 +614,22 @@ case; instead, they will run the next time <a class="reference internal" href="a
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.stop"><code class="sig-name">loop.stop()</code></dt>
+  <dt id="py:method:asyncio.loop.stop" data-pagefind-title="asyncio.loop.stop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.stop()</code></dt>
   <dd><p>Stop the event loop.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.is_running"><code class="sig-name">loop.is_running()</code></dt>
+  <dt id="py:method:asyncio.loop.is_running" data-pagefind-title="asyncio.loop.is_running" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.is_running()</code></dt>
   <dd><p>Return <code>True</code> if the event loop is currently running.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.is_closed"><code class="sig-name">loop.is_closed()</code></dt>
+  <dt id="py:method:asyncio.loop.is_closed" data-pagefind-title="asyncio.loop.is_closed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.is_closed()</code></dt>
   <dd><p>Return <code>True</code> if the event loop was closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.close"><code class="sig-name">loop.close()</code></dt>
+  <dt id="py:method:asyncio.loop.close" data-pagefind-title="asyncio.loop.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.close()</code></dt>
   <dd><p>Close the event loop.</p>
 <p>The loop must not be running when this function is called.
 Any pending callbacks will be discarded.</p>
@@ -638,7 +640,7 @@ should be called after the event loop is closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.shutdown_asyncgens"><em class="property">async</em> <code class="sig-name">loop.shutdown_asyncgens()</code></dt>
+  <dt id="py:method:asyncio.loop.shutdown_asyncgens" data-pagefind-title="asyncio.loop.shutdown_asyncgens" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.shutdown_asyncgens()</code></dt>
   <dd><p>Schedule all currently open <a class="reference internal" href="../glossary.html#term-asynchronous-generator"><span class="xref std std-term">asynchronous generator</span></a> objects to
 close with an <a class="reference internal" href="../reference/expressions.html#py:method:agen.aclose"><code class="xref py method docutils literal">aclose()</code></a> call.  After calling this method,
 the event loop will issue a warning if a new asynchronous generator
@@ -659,7 +661,7 @@ asynchronous generators.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.shutdown_default_executor"><em class="property">async</em> <code class="sig-name">loop.shutdown_default_executor(timeout=None)</code></dt>
+  <dt id="py:method:asyncio.loop.shutdown_default_executor" data-pagefind-title="asyncio.loop.shutdown_default_executor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.shutdown_default_executor(timeout=None)</code></dt>
   <dd><p>Schedule the closure of the default executor and wait for it to join all of
 the threads in the <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ThreadPoolExecutor"><code class="xref py class docutils literal">ThreadPoolExecutor</code></a>.
 Once this method has been called,
@@ -688,7 +690,7 @@ as the latter handles default executor shutdown automatically.</p>
 </dl>
 <h3 id="scheduling-callbacks"><a class="toc-backref" href="#toc-entry-2">Scheduling callbacks</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.call_soon"><code class="sig-name">loop.call_soon(callback, *args, context=None)</code></dt>
+  <dt id="py:method:asyncio.loop.call_soon" data-pagefind-title="asyncio.loop.call_soon" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.call_soon(callback, *args, context=None)</code></dt>
   <dd><p>Schedule the <em>callback</em> <a class="reference internal" href="../glossary.html#term-callback"><span class="xref std std-term">callback</span></a> to be called with
 <em>args</em> arguments at the next iteration of the event loop.</p>
 <p>Return an instance of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.Handle"><code class="xref py class docutils literal">asyncio.Handle</code></a>,
@@ -702,7 +704,7 @@ Callbacks use the current context when no <em>context</em> is provided.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.call_soon_threadsafe"><code class="sig-name">loop.call_soon_threadsafe(callback, *args, context=None)</code></dt>
+  <dt id="py:method:asyncio.loop.call_soon_threadsafe" data-pagefind-title="asyncio.loop.call_soon_threadsafe" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.call_soon_threadsafe(callback, *args, context=None)</code></dt>
   <dd><p>A thread-safe variant of <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">call_soon()</code></a>. When scheduling callbacks from
 another thread, this function <em>must</em> be used, since <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">call_soon()</code></a> is not
 thread-safe.</p>
@@ -739,7 +741,7 @@ messages.</p>
 to be called at some point in the future.  Event loop uses monotonic
 clocks to track time.</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.call_later"><code class="sig-name">loop.call_later(delay, callback, *args, context=None)</code></dt>
+  <dt id="py:method:asyncio.loop.call_later" data-pagefind-title="asyncio.loop.call_later" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.call_later(delay, callback, *args, context=None)</code></dt>
   <dd><p>Schedule <em>callback</em> to be called after the given <em>delay</em>
 number of seconds (can be either an int or a float).</p>
 <p>An instance of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.TimerHandle"><code class="xref py class docutils literal">asyncio.TimerHandle</code></a> is returned which can
@@ -773,7 +775,7 @@ This has been fixed in Python 3.8.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.call_at"><code class="sig-name">loop.call_at(when, callback, *args, context=None)</code></dt>
+  <dt id="py:method:asyncio.loop.call_at" data-pagefind-title="asyncio.loop.call_at" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.call_at(when, callback, *args, context=None)</code></dt>
   <dd><p>Schedule <em>callback</em> to be called at the given absolute timestamp
 <em>when</em> (an int or a float), using the same time reference as
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.time"><code class="xref py method docutils literal">loop.time()</code></a>.</p>
@@ -800,7 +802,7 @@ one day.  This has been fixed in Python 3.8.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.time"><code class="sig-name">loop.time()</code></dt>
+  <dt id="py:method:asyncio.loop.time" data-pagefind-title="asyncio.loop.time" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.time()</code></dt>
   <dd><p>Return the current time, as a <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> value, according to
 the event loop’s internal monotonic clock.</p>
 </dd>
@@ -819,7 +821,7 @@ should not exceed one day.  This has been fixed in Python 3.8.</p>
 </div>
 <h3 id="creating-futures-and-tasks"><a class="toc-backref" href="#toc-entry-4">Creating Futures and Tasks</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.create_future"><code class="sig-name">loop.create_future()</code></dt>
+  <dt id="py:method:asyncio.loop.create_future" data-pagefind-title="asyncio.loop.create_future" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.create_future()</code></dt>
   <dd><p>Create an <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">asyncio.Future</code></a> object attached to the event loop.</p>
 <p>This is the preferred way to create Futures in asyncio. This lets
 third-party event loops provide alternative implementations of
@@ -830,7 +832,7 @@ the Future object (with better performance or instrumentation).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.create_task"><code class="sig-name">loop.create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)</code></dt>
+  <dt id="py:method:asyncio.loop.create_task" data-pagefind-title="asyncio.loop.create_task" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)</code></dt>
   <dd><p>Schedule the execution of <a href="asyncio-task.html#coroutine">coroutine</a> <em>coro</em>.
 Return a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> object.</p>
 <p>Third-party event loops can use their own subclass of <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a>
@@ -872,7 +874,7 @@ while still passing on other arbitrary keyword arguments (to avoid breaking back
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.set_task_factory"><code class="sig-name">loop.set_task_factory(factory)</code></dt>
+  <dt id="py:method:asyncio.loop.set_task_factory" data-pagefind-title="asyncio.loop.set_task_factory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.set_task_factory(factory)</code></dt>
   <dd><p>Set a task factory that will be used by
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_task"><code class="xref py method docutils literal">loop.create_task()</code></a>.</p>
 <p>If <em>factory</em> is <code>None</code> the default task factory will be set.
@@ -896,13 +898,13 @@ to task factories if it is <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.get_task_factory"><code class="sig-name">loop.get_task_factory()</code></dt>
+  <dt id="py:method:asyncio.loop.get_task_factory" data-pagefind-title="asyncio.loop.get_task_factory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.get_task_factory()</code></dt>
   <dd><p>Return a task factory or <code>None</code> if the default one is in use.</p>
 </dd>
 </dl>
 <h3 id="opening-network-connections"><a class="toc-backref" href="#toc-entry-5">Opening network connections</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.create_connection"><em class="property">async</em> <code class="sig-name">loop.create_connection(protocol_factory, host=None, port=None, *, ssl=None, family=0, proto=0, flags=0, sock=None, local_addr=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, happy_eyeballs_delay=None, interleave=None, all_errors=False)</code></dt>
+  <dt id="py:method:asyncio.loop.create_connection" data-pagefind-title="asyncio.loop.create_connection" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.create_connection(protocol_factory, host=None, port=None, *, ssl=None, family=0, proto=0, flags=0, sock=None, local_addr=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, happy_eyeballs_delay=None, interleave=None, all_errors=False)</code></dt>
   <dd><p>Open a streaming transport connection to a given
 address specified by <em>host</em> and <em>port</em>.</p>
 <p>The socket family can be either <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> or
@@ -1046,7 +1048,7 @@ that can be used directly in async/await code.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.create_datagram_endpoint"><em class="property">async</em> <code class="sig-name">loop.create_datagram_endpoint(protocol_factory, local_addr=None, remote_addr=None, *, family=0, proto=0, flags=0, reuse_port=None, allow_broadcast=None, sock=None)</code></dt>
+  <dt id="py:method:asyncio.loop.create_datagram_endpoint" data-pagefind-title="asyncio.loop.create_datagram_endpoint" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.create_datagram_endpoint(protocol_factory, local_addr=None, remote_addr=None, *, family=0, proto=0, flags=0, reuse_port=None, allow_broadcast=None, sock=None)</code></dt>
   <dd><p>Create a datagram connection.</p>
 <p>The socket family can be either <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a>,
 <a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>, or <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>,
@@ -1132,7 +1134,7 @@ socket address.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.create_unix_connection"><em class="property">async</em> <code class="sig-name">loop.create_unix_connection(protocol_factory, path=None, *, ssl=None, sock=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)</code></dt>
+  <dt id="py:method:asyncio.loop.create_unix_connection" data-pagefind-title="asyncio.loop.create_unix_connection" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.create_unix_connection(protocol_factory, path=None, *, ssl=None, sock=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)</code></dt>
   <dd><p>Create a Unix connection.</p>
 <p>The socket family will be <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>; socket
 type will be <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a>.</p>
@@ -1161,7 +1163,7 @@ The <em>path</em> parameter can now be a <a class="reference internal" href="../
 <h3 id="creating-network-servers"><a class="toc-backref" href="#toc-entry-6">Creating network servers</a></h3>
 <a id="loop-create-server"></a>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.create_server"><em class="property">async</em> <code class="sig-name">loop.create_server(protocol_factory, host=None, port=None, *, family=socket.AF_UNSPEC, flags=socket.AI_PASSIVE, sock=None, backlog=100, ssl=None, reuse_address=None, reuse_port=None, keep_alive=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True)</code></dt>
+  <dt id="py:method:asyncio.loop.create_server" data-pagefind-title="asyncio.loop.create_server" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.create_server(protocol_factory, host=None, port=None, *, family=socket.AF_UNSPEC, flags=socket.AI_PASSIVE, sock=None, backlog=100, ssl=None, reuse_address=None, reuse_port=None, keep_alive=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True)</code></dt>
   <dd><p>Create a TCP server (socket type <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a>) listening
 on <em>port</em> of the <em>host</em> address.</p>
 <p>Returns a <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.Server"><code class="xref py class docutils literal">Server</code></a> object.</p>
@@ -1273,7 +1275,7 @@ that can be used in an async/await code.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.create_unix_server"><em class="property">async</em> <code class="sig-name">loop.create_unix_server(protocol_factory, path=None, *, sock=None, backlog=100, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True, cleanup_socket=True)</code></dt>
+  <dt id="py:method:asyncio.loop.create_unix_server" data-pagefind-title="asyncio.loop.create_unix_server" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.create_unix_server(protocol_factory, path=None, *, sock=None, backlog=100, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True, cleanup_socket=True)</code></dt>
   <dd><p>Similar to <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">loop.create_server()</code></a> but works with the
 <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket family.</p>
 <p><em>path</em> is the name of a Unix domain socket, and is required,
@@ -1305,7 +1307,7 @@ The <em>path</em> parameter can now be a <a class="reference internal" href="pat
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.connect_accepted_socket"><em class="property">async</em> <code class="sig-name">loop.connect_accepted_socket(protocol_factory, sock, *, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)</code></dt>
+  <dt id="py:method:asyncio.loop.connect_accepted_socket" data-pagefind-title="asyncio.loop.connect_accepted_socket" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.connect_accepted_socket(protocol_factory, sock, *, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)</code></dt>
   <dd><p>Wrap an already accepted connection into a transport/protocol pair.</p>
 <p>This method can be used by servers that accept connections outside
 of asyncio but that use asyncio to handle them.</p>
@@ -1351,7 +1353,7 @@ to complete before aborting the connection. <code>30.0</code> seconds if <code>N
 </dl>
 <h3 id="transferring-files"><a class="toc-backref" href="#toc-entry-7">Transferring files</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sendfile"><em class="property">async</em> <code class="sig-name">loop.sendfile(transport, file, offset=0, count=None, *, fallback=True)</code></dt>
+  <dt id="py:method:asyncio.loop.sendfile" data-pagefind-title="asyncio.loop.sendfile" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sendfile(transport, file, offset=0, count=None, *, fallback=True)</code></dt>
   <dd><p>Send a <em>file</em> over a <em>transport</em>.  Return the total number of bytes
 sent.</p>
 <p>The method uses high-performance <a href="#" class="broken-link"><code class="xref py method docutils literal">os.sendfile()</code></a> if available.</p>
@@ -1374,7 +1376,7 @@ the <em>sendfile</em> syscall and <em>fallback</em> is <code>False</code>.</p>
 </dl>
 <h3 id="tls-upgrade"><a class="toc-backref" href="#toc-entry-8">TLS Upgrade</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.start_tls"><em class="property">async</em> <code class="sig-name">loop.start_tls(transport, protocol, sslcontext, *, server_side=False, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)</code></dt>
+  <dt id="py:method:asyncio.loop.start_tls" data-pagefind-title="asyncio.loop.start_tls" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.start_tls(transport, protocol, sslcontext, *, server_side=False, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)</code></dt>
   <dd><p>Upgrade an existing transport-based connection to TLS.</p>
 <p>Create a TLS coder/decoder instance and insert it between the <em>transport</em>
 and the <em>protocol</em>. The coder/decoder implements both <em>transport</em>-facing
@@ -1419,7 +1421,7 @@ to complete before aborting the connection. <code>30.0</code> seconds if <code>N
 </dl>
 <h3 id="watching-file-descriptors"><a class="toc-backref" href="#toc-entry-9">Watching file descriptors</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.add_reader"><code class="sig-name">loop.add_reader(fd, callback, *args)</code></dt>
+  <dt id="py:method:asyncio.loop.add_reader" data-pagefind-title="asyncio.loop.add_reader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.add_reader(fd, callback, *args)</code></dt>
   <dd><p>Start monitoring the <em>fd</em> file descriptor for read availability and
 invoke <em>callback</em> with the specified arguments once <em>fd</em> is available for
 reading.</p>
@@ -1428,13 +1430,13 @@ reading.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.remove_reader"><code class="sig-name">loop.remove_reader(fd)</code></dt>
+  <dt id="py:method:asyncio.loop.remove_reader" data-pagefind-title="asyncio.loop.remove_reader" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.remove_reader(fd)</code></dt>
   <dd><p>Stop monitoring the <em>fd</em> file descriptor for read availability. Returns
 <code>True</code> if <em>fd</em> was previously being monitored for reads.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.add_writer"><code class="sig-name">loop.add_writer(fd, callback, *args)</code></dt>
+  <dt id="py:method:asyncio.loop.add_writer" data-pagefind-title="asyncio.loop.add_writer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.add_writer(fd, callback, *args)</code></dt>
   <dd><p>Start monitoring the <em>fd</em> file descriptor for write availability and
 invoke <em>callback</em> with the specified arguments once <em>fd</em> is available for
 writing.</p>
@@ -1444,7 +1446,7 @@ writing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.remove_writer"><code class="sig-name">loop.remove_writer(fd)</code></dt>
+  <dt id="py:method:asyncio.loop.remove_writer" data-pagefind-title="asyncio.loop.remove_writer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.remove_writer(fd)</code></dt>
   <dd><p>Stop monitoring the <em>fd</em> file descriptor for write availability. Returns
 <code>True</code> if <em>fd</em> was previously being monitored for writes.</p>
 </dd>
@@ -1459,7 +1461,7 @@ However, there are some use cases when performance is not critical, and
 working with <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket</code></a> objects directly is more
 convenient.</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_recv"><em class="property">async</em> <code class="sig-name">loop.sock_recv(sock, nbytes)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_recv" data-pagefind-title="asyncio.loop.sock_recv" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_recv(sock, nbytes)</code></dt>
   <dd><p>Receive up to <em>nbytes</em> from <em>sock</em>.  Asynchronous version of
 <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">socket.recv()</code></a>.</p>
 <p>Return the received data as a bytes object.</p>
@@ -1473,7 +1475,7 @@ Since Python 3.7 this is an <code>async def</code> method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_recv_into"><em class="property">async</em> <code class="sig-name">loop.sock_recv_into(sock, buf)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_recv_into" data-pagefind-title="asyncio.loop.sock_recv_into" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_recv_into(sock, buf)</code></dt>
   <dd><p>Receive data from <em>sock</em> into the <em>buf</em> buffer.  Modeled after the blocking
 <a class="reference internal" href="socket.html#py:method:socket.socket.recv_into"><code class="xref py method docutils literal">socket.recv_into()</code></a> method.</p>
 <p>Return the number of bytes written to the buffer.</p>
@@ -1484,7 +1486,7 @@ Since Python 3.7 this is an <code>async def</code> method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_recvfrom"><em class="property">async</em> <code class="sig-name">loop.sock_recvfrom(sock, bufsize)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_recvfrom" data-pagefind-title="asyncio.loop.sock_recvfrom" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_recvfrom(sock, bufsize)</code></dt>
   <dd><p>Receive a datagram of up to <em>bufsize</em> from <em>sock</em>.  Asynchronous version of
 <a class="reference internal" href="socket.html#py:method:socket.socket.recvfrom"><code class="xref py method docutils literal">socket.recvfrom()</code></a>.</p>
 <p>Return a tuple of (received data, remote address).</p>
@@ -1495,7 +1497,7 @@ Since Python 3.7 this is an <code>async def</code> method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_recvfrom_into"><em class="property">async</em> <code class="sig-name">loop.sock_recvfrom_into(sock, buf, nbytes=0)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_recvfrom_into" data-pagefind-title="asyncio.loop.sock_recvfrom_into" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_recvfrom_into(sock, buf, nbytes=0)</code></dt>
   <dd><p>Receive a datagram of up to <em>nbytes</em> from <em>sock</em> into <em>buf</em>.
 Asynchronous version of
 <a class="reference internal" href="socket.html#py:method:socket.socket.recvfrom_into"><code class="xref py method docutils literal">socket.recvfrom_into()</code></a>.</p>
@@ -1507,7 +1509,7 @@ Asynchronous version of
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_sendall"><em class="property">async</em> <code class="sig-name">loop.sock_sendall(sock, data)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_sendall" data-pagefind-title="asyncio.loop.sock_sendall" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_sendall(sock, data)</code></dt>
   <dd><p>Send <em>data</em> to the <em>sock</em> socket. Asynchronous version of
 <a class="reference internal" href="socket.html#py:method:socket.socket.sendall"><code class="xref py method docutils literal">socket.sendall()</code></a>.</p>
 <p>This method continues to send to the socket until either all data
@@ -1525,7 +1527,7 @@ Since Python 3.7, this is an <code>async def</code> method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_sendto"><em class="property">async</em> <code class="sig-name">loop.sock_sendto(sock, data, address)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_sendto" data-pagefind-title="asyncio.loop.sock_sendto" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_sendto(sock, data, address)</code></dt>
   <dd><p>Send a datagram from <em>sock</em> to <em>address</em>.
 Asynchronous version of
 <a class="reference internal" href="socket.html#py:method:socket.socket.sendto"><code class="xref py method docutils literal">socket.sendto()</code></a>.</p>
@@ -1537,7 +1539,7 @@ Asynchronous version of
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_connect"><em class="property">async</em> <code class="sig-name">loop.sock_connect(sock, address)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_connect" data-pagefind-title="asyncio.loop.sock_connect" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_connect(sock, address)</code></dt>
   <dd><p>Connect <em>sock</em> to a remote socket at <em>address</em>.</p>
 <p>Asynchronous version of <a class="reference internal" href="socket.html#py:method:socket.socket.connect"><code class="xref py method docutils literal">socket.connect()</code></a>.</p>
 <p><em>sock</em> must be a non-blocking socket.</p>
@@ -1557,7 +1559,7 @@ and  <a class="reference internal" href="asyncio-stream.html#py:function:asyncio
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_accept"><em class="property">async</em> <code class="sig-name">loop.sock_accept(sock)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_accept" data-pagefind-title="asyncio.loop.sock_accept" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_accept(sock)</code></dt>
   <dd><p>Accept a connection.  Modeled after the blocking
 <a class="reference internal" href="socket.html#py:method:socket.socket.accept"><code class="xref py method docutils literal">socket.accept()</code></a> method.</p>
 <p>The socket must be bound to an address and listening
@@ -1579,7 +1581,7 @@ Since Python 3.7, this is an <code>async def</code> method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.sock_sendfile"><em class="property">async</em> <code class="sig-name">loop.sock_sendfile(sock, file, offset=0, count=None, *, fallback=True)</code></dt>
+  <dt id="py:method:asyncio.loop.sock_sendfile" data-pagefind-title="asyncio.loop.sock_sendfile" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.sock_sendfile(sock, file, offset=0, count=None, *, fallback=True)</code></dt>
   <dd><p>Send a file using high-performance <a href="#" class="broken-link"><code class="xref py module docutils literal">os.sendfile</code></a> if possible.
 Return the total number of bytes sent.</p>
 <p>Asynchronous version of <a class="reference internal" href="socket.html#py:method:socket.socket.sendfile"><code class="xref py method docutils literal">socket.sendfile()</code></a>.</p>
@@ -1605,12 +1607,12 @@ the file when the platform does not support the sendfile syscall
 </dl>
 <h3 id="dns"><a class="toc-backref" href="#toc-entry-11">DNS</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.getaddrinfo"><em class="property">async</em> <code class="sig-name">loop.getaddrinfo(host, port, *, family=0, type=0, proto=0, flags=0)</code></dt>
+  <dt id="py:method:asyncio.loop.getaddrinfo" data-pagefind-title="asyncio.loop.getaddrinfo" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.getaddrinfo(host, port, *, family=0, type=0, proto=0, flags=0)</code></dt>
   <dd><p>Asynchronous version of <a href="#" class="broken-link"><code class="xref py method docutils literal">socket.getaddrinfo()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.getnameinfo"><em class="property">async</em> <code class="sig-name">loop.getnameinfo(sockaddr, flags=0)</code></dt>
+  <dt id="py:method:asyncio.loop.getnameinfo" data-pagefind-title="asyncio.loop.getnameinfo" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.getnameinfo(sockaddr, flags=0)</code></dt>
   <dd><p>Asynchronous version of <a href="#" class="broken-link"><code class="xref py method docutils literal">socket.getnameinfo()</code></a>.</p>
 </dd>
 </dl>
@@ -1632,7 +1634,7 @@ both methods are coroutines.</p>
 </div>
 <h3 id="working-with-pipes"><a class="toc-backref" href="#toc-entry-12">Working with pipes</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.connect_read_pipe"><em class="property">async</em> <code class="sig-name">loop.connect_read_pipe(protocol_factory, pipe)</code></dt>
+  <dt id="py:method:asyncio.loop.connect_read_pipe" data-pagefind-title="asyncio.loop.connect_read_pipe" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.connect_read_pipe(protocol_factory, pipe)</code></dt>
   <dd><p>Register the read end of <em>pipe</em> in the event loop.</p>
 <p><em>protocol_factory</em> must be a callable returning an
 <a href="asyncio-protocol.html#asyncio-protocol">asyncio protocol</a> implementation.</p>
@@ -1645,7 +1647,7 @@ non-blocking mode.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.connect_write_pipe"><em class="property">async</em> <code class="sig-name">loop.connect_write_pipe(protocol_factory, pipe)</code></dt>
+  <dt id="py:method:asyncio.loop.connect_write_pipe" data-pagefind-title="asyncio.loop.connect_write_pipe" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.connect_write_pipe(protocol_factory, pipe)</code></dt>
   <dd><p>Register the write end of <em>pipe</em> in the event loop.</p>
 <p><em>protocol_factory</em> must be a callable returning an
 <a href="asyncio-protocol.html#asyncio-protocol">asyncio protocol</a> implementation.</p>
@@ -1670,7 +1672,7 @@ Windows.  Use <a class="reference internal" href="asyncio-eventloop.html#py:clas
 <h3 id="unix-signals"><a class="toc-backref" href="#toc-entry-13">Unix signals</a></h3>
 <a id="loop-add-signal-handler"></a>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.add_signal_handler"><code class="sig-name">loop.add_signal_handler(signum, callback, *args)</code></dt>
+  <dt id="py:method:asyncio.loop.add_signal_handler" data-pagefind-title="asyncio.loop.add_signal_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.add_signal_handler(signum, callback, *args)</code></dt>
   <dd><p>Set <em>callback</em> as the handler for the <em>signum</em> signal.</p>
 <p>The callback will be invoked by <em>loop</em>, along with other queued callbacks
 and runnable coroutines of that event loop. Unlike signal handlers
@@ -1684,7 +1686,7 @@ thread.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.remove_signal_handler"><code class="sig-name">loop.remove_signal_handler(sig)</code></dt>
+  <dt id="py:method:asyncio.loop.remove_signal_handler" data-pagefind-title="asyncio.loop.remove_signal_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.remove_signal_handler(sig)</code></dt>
   <dd><p>Remove the handler for the <em>sig</em> signal.</p>
 <p>Return <code>True</code> if the signal handler was removed, or <code>False</code> if
 no handler was set for the given signal.</p>
@@ -1777,7 +1779,7 @@ no handler was set for the given signal.</p>
       default.</pre>
 </div>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.set_default_executor"><code class="sig-name">loop.set_default_executor(executor)</code></dt>
+  <dt id="py:method:asyncio.loop.set_default_executor" data-pagefind-title="asyncio.loop.set_default_executor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.set_default_executor(executor)</code></dt>
   <dd><p>Set <em>executor</em> as the default executor used by <a href="#" class="broken-link"><code class="xref py method docutils literal">run_in_executor()</code></a>.
 <em>executor</em> must be an instance of
 <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ThreadPoolExecutor"><code class="xref py class docutils literal">ThreadPoolExecutor</code></a>, which includes
@@ -1792,7 +1794,7 @@ no handler was set for the given signal.</p>
 <h3 id="error-handling-api"><a class="toc-backref" href="#toc-entry-15">Error Handling API</a></h3>
 <p>Allows customizing how exceptions are handled in the event loop.</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.set_exception_handler"><code class="sig-name">loop.set_exception_handler(handler)</code></dt>
+  <dt id="py:method:asyncio.loop.set_exception_handler" data-pagefind-title="asyncio.loop.set_exception_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.set_exception_handler(handler)</code></dt>
   <dd><p>Set <em>handler</em> as the new event loop exception handler.</p>
 <p>If <em>handler</em> is <code>None</code>, the default exception handler will
 be set.  Otherwise, <em>handler</em> must be a callable with the signature
@@ -1812,7 +1814,7 @@ of the task or handle where the exception originated.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.get_exception_handler"><code class="sig-name">loop.get_exception_handler()</code></dt>
+  <dt id="py:method:asyncio.loop.get_exception_handler" data-pagefind-title="asyncio.loop.get_exception_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.get_exception_handler()</code></dt>
   <dd><p>Return the current exception handler, or <code>None</code> if no custom
 exception handler was set.</p>
 <div class="versionadded">
@@ -1821,7 +1823,7 @@ exception handler was set.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.default_exception_handler"><code class="sig-name">loop.default_exception_handler(context)</code></dt>
+  <dt id="py:method:asyncio.loop.default_exception_handler" data-pagefind-title="asyncio.loop.default_exception_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.default_exception_handler(context)</code></dt>
   <dd><p>Default exception handler.</p>
 <p>This is called when an exception occurs and no exception
 handler is set. This can be called by a custom exception
@@ -1831,7 +1833,7 @@ handler that wants to defer to the default handler behavior.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.call_exception_handler"><code class="sig-name">loop.call_exception_handler(context)</code></dt>
+  <dt id="py:method:asyncio.loop.call_exception_handler" data-pagefind-title="asyncio.loop.call_exception_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.call_exception_handler(context)</code></dt>
   <dd><p>Call the current event loop exception handler.</p>
 <p><em>context</em> is a <code>dict</code> object containing the following keys
 (new keys may be introduced in future Python versions):</p>
@@ -1873,7 +1875,7 @@ the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio
 </dl>
 <h3 id="enabling-debug-mode"><a class="toc-backref" href="#toc-entry-16">Enabling debug mode</a></h3>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.get_debug"><code class="sig-name">loop.get_debug()</code></dt>
+  <dt id="py:method:asyncio.loop.get_debug" data-pagefind-title="asyncio.loop.get_debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.get_debug()</code></dt>
   <dd><p>Get the debug mode (<a class="reference internal" href="functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a>) of the event loop.</p>
 <p>The default value is <code>True</code> if the environment variable
 :envvar:`PYTHONASYNCIODEBUG` is set to a non-empty string, <code>False</code>
@@ -1881,7 +1883,7 @@ otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.set_debug"><code class="sig-name">loop.set_debug(enabled: bool)</code></dt>
+  <dt id="py:method:asyncio.loop.set_debug" data-pagefind-title="asyncio.loop.set_debug" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.set_debug(enabled: bool)</code></dt>
   <dd><p>Set the debug mode of the event loop.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
@@ -1891,7 +1893,7 @@ to enable the debug mode.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:asyncio.loop.slow_callback_duration"><code class="sig-name">loop.slow_callback_duration</code></dt>
+  <dt id="py:attribute:asyncio.loop.slow_callback_duration" data-pagefind-title="asyncio.loop.slow_callback_duration" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loop.slow_callback_duration</code></dt>
   <dd><p>This attribute can be used to set the
 minimum execution duration in seconds that is considered “slow”.
 When debug mode is enabled, “slow” callbacks are logged.</p>
@@ -1916,7 +1918,7 @@ details.</p>
 </div>
 <a id="loop-subprocess-exec"></a>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.subprocess_exec"><em class="property">async</em> <code class="sig-name">loop.subprocess_exec(protocol_factory, *args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)</code></dt>
+  <dt id="py:method:asyncio.loop.subprocess_exec" data-pagefind-title="asyncio.loop.subprocess_exec" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.subprocess_exec(protocol_factory, *args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)</code></dt>
   <dd><p>Create a subprocess from one or more string arguments specified by
 <em>args</em>.</p>
 <p><em>args</em> must be a list of strings represented by:</p>
@@ -2012,7 +2014,7 @@ is killed if it is still running.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.loop.subprocess_shell"><em class="property">async</em> <code class="sig-name">loop.subprocess_shell(protocol_factory, cmd, *, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)</code></dt>
+  <dt id="py:method:asyncio.loop.subprocess_shell" data-pagefind-title="asyncio.loop.subprocess_shell" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">loop.subprocess_shell(protocol_factory, cmd, *, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)</code></dt>
   <dd><p>Create a subprocess from <em>cmd</em>, which can be a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or a
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> string encoded to the
 <a href="os.html#filesystem-encoding">filesystem encoding</a>,
@@ -2040,11 +2042,11 @@ are going to be used to construct shell commands.</p>
 </div>
 <h2 id="callback-handles">Callback Handles</h2>
 <dl class="py class">
-  <dt id="py:class:asyncio.Handle"><em class="property">class</em> <code class="sig-name">Handle</code></dt>
+  <dt id="py:class:asyncio.Handle" data-pagefind-title="asyncio.Handle" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Handle</code></dt>
   <dd><p>A callback wrapper object returned by <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon()</code></a>,
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon_threadsafe"><code class="xref py method docutils literal">loop.call_soon_threadsafe()</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.Handle.get_context"><code class="sig-name">get_context()</code></dt>
+  <dt id="py:method:asyncio.Handle.get_context" data-pagefind-title="asyncio.Handle.get_context" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_context()</code></dt>
   <dd><p>Return the <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> object
 associated with the handle.</p>
 <div class="versionadded">
@@ -2053,13 +2055,13 @@ associated with the handle.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Handle.cancel"><code class="sig-name">cancel()</code></dt>
+  <dt id="py:method:asyncio.Handle.cancel" data-pagefind-title="asyncio.Handle.cancel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancel()</code></dt>
   <dd><p>Cancel the callback.  If the callback has already been canceled
 or executed, this method has no effect.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Handle.cancelled"><code class="sig-name">cancelled()</code></dt>
+  <dt id="py:method:asyncio.Handle.cancelled" data-pagefind-title="asyncio.Handle.cancelled" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cancelled()</code></dt>
   <dd><p>Return <code>True</code> if the callback was cancelled.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -2069,12 +2071,12 @@ or executed, this method has no effect.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:asyncio.TimerHandle"><em class="property">class</em> <code class="sig-name">TimerHandle</code></dt>
+  <dt id="py:class:asyncio.TimerHandle" data-pagefind-title="asyncio.TimerHandle" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TimerHandle</code></dt>
   <dd><p>A callback wrapper object returned by <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_later"><code class="xref py method docutils literal">loop.call_later()</code></a>,
 and <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_at"><code class="xref py method docutils literal">loop.call_at()</code></a>.</p>
 <p>This class is a subclass of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.Handle"><code class="xref py class docutils literal">Handle</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.TimerHandle.when"><code class="sig-name">when()</code></dt>
+  <dt id="py:method:asyncio.TimerHandle.when" data-pagefind-title="asyncio.TimerHandle.when" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">when()</code></dt>
   <dd><p>Return a scheduled callback time as <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> seconds.</p>
 <p>The time is an absolute timestamp, using the same time
 reference as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.time"><code class="xref py method docutils literal">loop.time()</code></a>.</p>
@@ -2091,7 +2093,7 @@ reference as <a class="reference internal" href="asyncio-eventloop.html#py:metho
 and <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.start_unix_server"><code class="xref py function docutils literal">start_unix_server()</code></a> functions.</p>
 <p>Do not instantiate the <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.Server"><code class="xref py class docutils literal">Server</code></a> class directly.</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.Server"><em class="property">class</em> <code class="sig-name">Server</code></dt>
+  <dt id="py:class:asyncio.Server" data-pagefind-title="asyncio.Server" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Server</code></dt>
   <dd><p><em>Server</em> objects are asynchronous context managers.  When used in an
 <code>async with</code> statement, it’s guaranteed that the Server object is
 closed and not accepting new connections when the <code>async with</code>
@@ -2112,7 +2114,7 @@ statement is completed:</p>
 <p>This class was exposed publicly as <code>asyncio.Server</code> in Python 3.9.11, 3.10.3 and 3.11.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:asyncio.Server.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:asyncio.Server.close" data-pagefind-title="asyncio.Server.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Stop serving: close listening sockets and set the <a class="reference internal" href="asyncio-eventloop.html#py:attribute:asyncio.Server.sockets"><code class="xref py attribute docutils literal">sockets</code></a>
 attribute to <code>None</code>.</p>
 <p>The sockets that represent existing incoming client connections
@@ -2123,7 +2125,7 @@ connections are active).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Server.close_clients"><code class="sig-name">close_clients()</code></dt>
+  <dt id="py:method:asyncio.Server.close_clients" data-pagefind-title="asyncio.Server.close_clients" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close_clients()</code></dt>
   <dd><p>Close all existing incoming client connections.</p>
 <p>Calls <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.close"><code class="xref py method docutils literal">close()</code></a> on all associated
 transports.</p>
@@ -2135,7 +2137,7 @@ closing the server to avoid races with new clients connecting.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Server.abort_clients"><code class="sig-name">abort_clients()</code></dt>
+  <dt id="py:method:asyncio.Server.abort_clients" data-pagefind-title="asyncio.Server.abort_clients" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">abort_clients()</code></dt>
   <dd><p>Close all existing incoming client connections immediately,
 without waiting for pending operations to complete.</p>
 <p>Calls <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.abort"><code class="xref py method docutils literal">abort()</code></a> on all associated
@@ -2148,7 +2150,7 @@ closing the server to avoid races with new clients connecting.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Server.get_loop"><code class="sig-name">get_loop()</code></dt>
+  <dt id="py:method:asyncio.Server.get_loop" data-pagefind-title="asyncio.Server.get_loop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_loop()</code></dt>
   <dd><p>Return the event loop associated with the server object.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -2156,7 +2158,7 @@ closing the server to avoid races with new clients connecting.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Server.start_serving"><em class="property">async</em> <code class="sig-name">start_serving()</code></dt>
+  <dt id="py:method:asyncio.Server.start_serving" data-pagefind-title="asyncio.Server.start_serving" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">start_serving()</code></dt>
   <dd><p>Start accepting connections.</p>
 <p>This method is idempotent, so it can be called when
 the server is already serving.</p>
@@ -2172,7 +2174,7 @@ to make the Server start accepting connections.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Server.serve_forever"><em class="property">async</em> <code class="sig-name">serve_forever()</code></dt>
+  <dt id="py:method:asyncio.Server.serve_forever" data-pagefind-title="asyncio.Server.serve_forever" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">serve_forever()</code></dt>
   <dd><p>Start accepting connections until the coroutine is cancelled.
 Cancellation of <code>serve_forever</code> task causes the server
 to be closed.</p>
@@ -2198,7 +2200,7 @@ one <em>Server</em> object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Server.is_serving"><code class="sig-name">is_serving()</code></dt>
+  <dt id="py:method:asyncio.Server.is_serving" data-pagefind-title="asyncio.Server.is_serving" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_serving()</code></dt>
   <dd><p>Return <code>True</code> if the server is accepting new connections.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -2206,13 +2208,13 @@ one <em>Server</em> object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Server.wait_closed"><em class="property">async</em> <code class="sig-name">wait_closed()</code></dt>
+  <dt id="py:method:asyncio.Server.wait_closed" data-pagefind-title="asyncio.Server.wait_closed" data-pagefind-index-attrs="data-pagefind-title"><em class="property">async</em> <code class="sig-name">wait_closed()</code></dt>
   <dd><p>Wait until the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.Server.close"><code class="xref py method docutils literal">close()</code></a> method completes and all active
 connections have finished.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:asyncio.Server.sockets"><code class="sig-name">sockets</code></dt>
+  <dt id="py:attribute:asyncio.Server.sockets" data-pagefind-title="asyncio.Server.sockets" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sockets</code></dt>
   <dd><p>List of socket-like objects, <code>asyncio.trsock.TransportSocket</code>, which
 the server is listening on.</p>
 <div class="versionchanged">
@@ -2232,7 +2234,7 @@ of that list is returned.</p>
 <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> and <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a>.</p>
 <p>By default asyncio is configured to use <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.EventLoop"><code class="xref py class docutils literal">EventLoop</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.SelectorEventLoop"><em class="property">class</em> <code class="sig-name">SelectorEventLoop</code></dt>
+  <dt id="py:class:asyncio.SelectorEventLoop" data-pagefind-title="asyncio.SelectorEventLoop" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SelectorEventLoop</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">AbstractEventLoop</code></a> based on the
 <a class="reference internal" href="selectors.html#py:module:selectors" title="selectors: High-level I/O multiplexing."><code class="xref py module docutils literal">selectors</code></a> module.</p>
 <p>Uses the most efficient <em>selector</em> available for the given
@@ -2254,7 +2256,7 @@ exact selector implementation to be used:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:asyncio.ProactorEventLoop"><em class="property">class</em> <code class="sig-name">ProactorEventLoop</code></dt>
+  <dt id="py:class:asyncio.ProactorEventLoop" data-pagefind-title="asyncio.ProactorEventLoop" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ProactorEventLoop</code></dt>
   <dd><p>A subclass of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">AbstractEventLoop</code></a> for Windows that uses “I/O Completion Ports” (IOCP).</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -2267,7 +2269,7 @@ exact selector implementation to be used:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:asyncio.EventLoop"><em class="property">class</em> <code class="sig-name">EventLoop</code></dt>
+  <dt id="py:class:asyncio.EventLoop" data-pagefind-title="asyncio.EventLoop" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">EventLoop</code></dt>
   <dd><blockquote>
 <p>An alias to the most efficient available subclass of <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">AbstractEventLoop</code></a> for the given
 platform.</p>
@@ -2279,7 +2281,7 @@ platform.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:asyncio.AbstractEventLoop"><em class="property">class</em> <code class="sig-name">AbstractEventLoop</code></dt>
+  <dt id="py:class:asyncio.AbstractEventLoop" data-pagefind-title="asyncio.AbstractEventLoop" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">AbstractEventLoop</code></dt>
   <dd><p>Abstract base class for asyncio-compliant event loops.</p>
 <p>The <a href="asyncio-eventloop.html#asyncio-event-loop-methods">Event Loop Methods</a> section lists all
 methods that an alternative implementation of <code>AbstractEventLoop</code>

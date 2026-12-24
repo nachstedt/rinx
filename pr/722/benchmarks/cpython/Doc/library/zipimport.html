@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>zipimport — Import modules from Zip archives — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -380,7 +382,7 @@
       
       <h1 id="zipimport-import-modules-from-zip-archives"><code class="xref py module docutils literal">zipimport</code> — Import modules from Zip archives</h1>
 <dl class="py module">
-  <dt id="py:module:zipimport"><code class="sig-name">zipimport</code></dt>
+  <dt id="py:module:zipimport" data-pagefind-title="zipimport" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">zipimport</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -434,7 +436,7 @@ implement.</p>
 </div>
 <p>This module defines an exception:</p>
 <dl class="py exception">
-  <dt id="py:exception:zipimport.ZipImportError"><em class="property">exception</em> <code class="sig-name">ZipImportError</code></dt>
+  <dt id="py:exception:zipimport.ZipImportError" data-pagefind-title="zipimport.ZipImportError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ZipImportError</code></dt>
   <dd><p>Exception raised by zipimporter objects. It’s a subclass of <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>,
 so it can be caught as <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>, too.</p>
 </dd>
@@ -442,7 +444,7 @@ so it can be caught as <a class="reference internal" href="exceptions.html#py:ex
 <h2 id="zipimporter-objects">zipimporter Objects</h2>
 <p><a class="reference internal" href="zipimport.html#py:class:zipimport.zipimporter"><code class="xref py class docutils literal">zipimporter</code></a> is the class for importing ZIP files.</p>
 <dl class="py class">
-  <dt id="py:class:zipimport.zipimporter"><em class="property">class</em> <code class="sig-name">zipimporter(archivepath)</code></dt>
+  <dt id="py:class:zipimport.zipimporter" data-pagefind-title="zipimport.zipimporter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">zipimporter(archivepath)</code></dt>
   <dd><p>Create a new zipimporter instance. <em>archivepath</em> must be a path to a ZIP
 file, or to a specific path within a ZIP file.  For example, an <em>archivepath</em>
 of :file:`foo/bar.zip/lib` will look for modules in the :file:`lib` directory
@@ -455,7 +457,7 @@ archive.</p>
 now removed.  Use <a class="reference internal" href="zipimport.html#py:method:zipimport.zipimporter.find_spec"><code class="xref py method docutils literal">find_spec()</code></a> instead.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.create_module"><code class="sig-name">create_module(spec)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.create_module" data-pagefind-title="zipimport.zipimporter.create_module" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_module(spec)</code></dt>
   <dd><p>Implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">importlib.abc.Loader.create_module()</code></a> that returns
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> to explicitly request the default semantics.</p>
 <div class="versionadded">
@@ -464,7 +466,7 @@ now removed.  Use <a class="reference internal" href="zipimport.html#py:method:z
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.exec_module"><code class="sig-name">exec_module(module)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.exec_module" data-pagefind-title="zipimport.zipimporter.exec_module" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">exec_module(module)</code></dt>
   <dd><p>Implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">importlib.abc.Loader.exec_module()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -472,7 +474,7 @@ now removed.  Use <a class="reference internal" href="zipimport.html#py:method:z
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.find_spec"><code class="sig-name">find_spec(fullname, target=None)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.find_spec" data-pagefind-title="zipimport.zipimporter.find_spec" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">find_spec(fullname, target=None)</code></dt>
   <dd><p>An implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.PathEntryFinder.find_spec"><code class="xref py method docutils literal">importlib.abc.PathEntryFinder.find_spec()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -480,13 +482,13 @@ now removed.  Use <a class="reference internal" href="zipimport.html#py:method:z
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.get_code"><code class="sig-name">get_code(fullname)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.get_code" data-pagefind-title="zipimport.zipimporter.get_code" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_code(fullname)</code></dt>
   <dd><p>Return the code object for the specified module. Raise
 <a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn’t be imported.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.get_data"><code class="sig-name">get_data(pathname)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.get_data" data-pagefind-title="zipimport.zipimporter.get_data" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_data(pathname)</code></dt>
   <dd><p>Return the data associated with <em>pathname</em>. Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the
 file wasn’t found.</p>
 <div class="versionchanged">
@@ -496,7 +498,7 @@ file wasn’t found.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.get_filename"><code class="sig-name">get_filename(fullname)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.get_filename" data-pagefind-title="zipimport.zipimporter.get_filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_filename(fullname)</code></dt>
   <dd><p>Return the value <code>__file__</code> would be set to if the specified module
 was imported. Raise <a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn’t be
 imported.</p>
@@ -506,7 +508,7 @@ imported.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.get_source"><code class="sig-name">get_source(fullname)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.get_source" data-pagefind-title="zipimport.zipimporter.get_source" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_source(fullname)</code></dt>
   <dd><p>Return the source code for the specified module. Raise
 <a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn’t be found, return
 <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if the archive does contain the module, but has no source
@@ -514,13 +516,13 @@ for it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.is_package"><code class="sig-name">is_package(fullname)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.is_package" data-pagefind-title="zipimport.zipimporter.is_package" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_package(fullname)</code></dt>
   <dd><p>Return <code>True</code> if the module specified by <em>fullname</em> is a package. Raise
 <a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> if the module couldn’t be found.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.load_module"><code class="sig-name">load_module(fullname)</code></dt>
+  <dt id="py:method:zipimport.zipimporter.load_module" data-pagefind-title="zipimport.zipimporter.load_module" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load_module(fullname)</code></dt>
   <dd><p>Load the module specified by <em>fullname</em>. <em>fullname</em> must be the fully
 qualified (dotted) module name. Returns the imported module on success,
 raises <a class="reference internal" href="zipimport.html#py:exception:zipimport.ZipImportError"><code class="xref py exception docutils literal">ZipImportError</code></a> on failure.</p>
@@ -533,7 +535,7 @@ raises <a class="reference internal" href="zipimport.html#py:exception:zipimport
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zipimport.zipimporter.invalidate_caches"><code class="sig-name">invalidate_caches()</code></dt>
+  <dt id="py:method:zipimport.zipimporter.invalidate_caches" data-pagefind-title="zipimport.zipimporter.invalidate_caches" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">invalidate_caches()</code></dt>
   <dd><p>Clear out the internal cache of information about files found within
 the ZIP archive.</p>
 <div class="versionadded">
@@ -542,13 +544,13 @@ the ZIP archive.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:zipimport.zipimporter.archive"><code class="sig-name">archive</code></dt>
+  <dt id="py:attribute:zipimport.zipimporter.archive" data-pagefind-title="zipimport.zipimporter.archive" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">archive</code></dt>
   <dd><p>The file name of the importer’s associated ZIP file, without a possible
 subpath.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:zipimport.zipimporter.prefix"><code class="sig-name">prefix</code></dt>
+  <dt id="py:attribute:zipimport.zipimporter.prefix" data-pagefind-title="zipimport.zipimporter.prefix" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">prefix</code></dt>
   <dd><p>The subpath within the ZIP file where modules are searched.  This is the
 empty string for zipimporter objects which point to the root of the ZIP
 file.</p>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pickle buffer objects — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -321,19 +323,19 @@
 </div>
 <p>A <a class="reference internal" href="../library/pickle.html#py:class:pickle.PickleBuffer"><code class="xref py class docutils literal">pickle.PickleBuffer</code></a> object wraps a <a href="buffer.html#bufferobjects">buffer-providing object</a> for out-of-band data transfer with the <a class="reference internal" href="../library/pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a> module.</p>
 <dl class="c member">
-  <dt id="c:member:PyPickleBuffer_Type"><code class="sig-name">PyTypeObject PyPickleBuffer_Type</code></dt>
+  <dt id="c:member:PyPickleBuffer_Type" data-pagefind-title="PyPickleBuffer_Type" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyTypeObject PyPickleBuffer_Type</code></dt>
   <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python pickle buffer type.
 This is the same object as <a class="reference internal" href="../library/pickle.html#py:class:pickle.PickleBuffer"><code class="xref py class docutils literal">pickle.PickleBuffer</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyPickleBuffer_Check"><code class="sig-name">int PyPickleBuffer_Check(PyObject *op)</code></dt>
+  <dt id="c:function:PyPickleBuffer_Check" data-pagefind-title="PyPickleBuffer_Check" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyPickleBuffer_Check(PyObject *op)</code></dt>
   <dd><p>Return true if <em>op</em> is a pickle buffer instance.
 This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyPickleBuffer_FromObject"><code class="sig-name">PyObject *PyPickleBuffer_FromObject(PyObject *obj)</code></dt>
+  <dt id="c:function:PyPickleBuffer_FromObject" data-pagefind-title="PyPickleBuffer_FromObject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject *PyPickleBuffer_FromObject(PyObject *obj)</code></dt>
   <dd><p>Create a pickle buffer from the object <em>obj</em>.</p>
 <p>This function will fail if <em>obj</em> doesn’t support the <a href="buffer.html#bufferobjects">buffer protocol</a>.</p>
 <p>On success, return a new pickle buffer instance.
@@ -342,7 +344,7 @@ On failure, set an exception and return <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyPickleBuffer_GetBuffer"><code class="sig-name">const Py_buffer *PyPickleBuffer_GetBuffer(PyObject *picklebuf)</code></dt>
+  <dt id="c:function:PyPickleBuffer_GetBuffer" data-pagefind-title="PyPickleBuffer_GetBuffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">const Py_buffer *PyPickleBuffer_GetBuffer(PyObject *picklebuf)</code></dt>
   <dd><p>Get a pointer to the underlying <a class="reference internal" href="buffer.html#c:type:Py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> that the pickle buffer wraps.</p>
 <p>The returned pointer is valid as long as <em>picklebuf</em> is alive and has not been
 released. The caller must not modify or free the returned <a class="reference internal" href="buffer.html#c:type:Py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a>.
@@ -352,7 +354,7 @@ On failure, set an exception and return <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyPickleBuffer_Release"><code class="sig-name">int PyPickleBuffer_Release(PyObject *picklebuf)</code></dt>
+  <dt id="c:function:PyPickleBuffer_Release" data-pagefind-title="PyPickleBuffer_Release" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyPickleBuffer_Release(PyObject *picklebuf)</code></dt>
   <dd><p>Release the underlying buffer held by the pickle buffer.</p>
 <p>Return <code>0</code> on success. On failure, set an exception and return <code>-1</code>.</p>
 <p>Analogous to calling <a class="reference internal" href="../library/pickle.html#py:method:pickle.PickleBuffer.release"><code class="xref py method docutils literal">pickle.PickleBuffer.release()</code></a> in Python.</p>

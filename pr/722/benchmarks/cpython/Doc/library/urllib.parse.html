@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>urllib.parse — Parse URLs into components — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -460,7 +462,7 @@
       
       <h1 id="urllib-parse-parse-urls-into-components"><code class="xref py module docutils literal">urllib.parse</code> — Parse URLs into components</h1>
 <dl class="py module">
-  <dt id="py:module:urllib.parse"><code class="sig-name">urllib.parse</code></dt>
+  <dt id="py:module:urllib.parse" data-pagefind-title="urllib.parse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urllib.parse</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/urllib/parse.py`</p>
@@ -497,7 +499,7 @@ The use of <code>netloc</code> is continued for backward compatibility.</p>
 <p>The URL parsing functions focus on splitting a URL string into its components,
 or on combining URL components into a URL string.</p>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.urlparse"><code class="sig-name">urlparse(urlstring, scheme='', allow_fragments=True)</code></dt>
+  <dt id="py:function:urllib.parse.urlparse" data-pagefind-title="urllib.parse.urlparse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlparse(urlstring, scheme='', allow_fragments=True)</code></dt>
   <dd><p>Parse a URL into six components, returning a 6-item <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a>.  This
 corresponds to the general structure of a URL:
 <code>scheme://netloc/path;parameters?query#fragment</code>.
@@ -716,7 +718,7 @@ now raise <a class="reference internal" href="exceptions.html#py:exception:Value
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.parse_qs"><code class="sig-name">parse_qs(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&amp;')</code></dt>
+  <dt id="py:function:urllib.parse.parse_qs" data-pagefind-title="urllib.parse.parse_qs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse_qs(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&amp;')</code></dt>
   <dd><p>Parse a query string given as a string argument (data of type
 :mimetype:`application/x-www-form-urlencoded`).  Data are returned as a
 dictionary.  The dictionary keys are the unique query variable names and the
@@ -763,7 +765,7 @@ strings and byte-like objects and <code>None</code> is now deprecated.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.parse_qsl"><code class="sig-name">parse_qsl(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&amp;')</code></dt>
+  <dt id="py:function:urllib.parse.parse_qsl" data-pagefind-title="urllib.parse.parse_qsl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse_qsl(qs, keep_blank_values=False, strict_parsing=False, encoding='utf-8', errors='replace', max_num_fields=None, separator='&amp;')</code></dt>
   <dd><p>Parse a query string given as a string argument (data of type
 :mimetype:`application/x-www-form-urlencoded`).  Data are returned as a list of
 name, value pairs.</p>
@@ -803,7 +805,7 @@ separator key, with <code>&amp;</code> as the default separator.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.urlunparse"><code class="sig-name">urlunparse(parts)</code></dt>
+  <dt id="py:function:urllib.parse.urlunparse" data-pagefind-title="urllib.parse.urlunparse" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlunparse(parts)</code></dt>
   <dd><p>Construct a URL from a tuple as returned by <code>urlparse()</code>. The <em>parts</em>
 argument can be any six-item iterable. This may result in a slightly
 different, but equivalent URL, if the URL that was parsed originally had
@@ -812,7 +814,7 @@ states that these are equivalent).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.urlsplit"><code class="sig-name">urlsplit(urlstring, scheme='', allow_fragments=True)</code></dt>
+  <dt id="py:function:urllib.parse.urlsplit" data-pagefind-title="urllib.parse.urlsplit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlsplit(urlstring, scheme='', allow_fragments=True)</code></dt>
   <dd><p>This is similar to <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlparse"><code class="xref py function docutils literal">urlparse()</code></a>, but does not split the params from the URL.
 This should generally be used instead of <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlparse"><code class="xref py function docutils literal">urlparse()</code></a> if the more recent URL
 syntax allowing parameters to be applied to each segment of the <em>path</em> portion
@@ -964,7 +966,7 @@ now raise <a class="reference internal" href="exceptions.html#py:exception:Value
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.urlunsplit"><code class="sig-name">urlunsplit(parts)</code></dt>
+  <dt id="py:function:urllib.parse.urlunsplit" data-pagefind-title="urllib.parse.urlunsplit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlunsplit(parts)</code></dt>
   <dd><p>Combine the elements of a tuple as returned by <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlsplit"><code class="xref py function docutils literal">urlsplit()</code></a> into a
 complete URL as a string. The <em>parts</em> argument can be any five-item
 iterable. This may result in a slightly different, but equivalent URL, if the
@@ -973,7 +975,7 @@ with an empty query; the RFC states that these are equivalent).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.urljoin"><code class="sig-name">urljoin(base, url, allow_fragments=True)</code></dt>
+  <dt id="py:function:urllib.parse.urljoin" data-pagefind-title="urllib.parse.urljoin" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urljoin(base, url, allow_fragments=True)</code></dt>
   <dd><p>Construct a full (“absolute”) URL by combining a “base URL” (<em>base</em>) with
 another URL (<em>url</em>).  Informally, this uses components of the base URL, in
 particular the addressing scheme, the network location and (part of) the
@@ -1013,7 +1015,7 @@ URL.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.urldefrag"><code class="sig-name">urldefrag(url)</code></dt>
+  <dt id="py:function:urllib.parse.urldefrag" data-pagefind-title="urllib.parse.urldefrag" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urldefrag(url)</code></dt>
   <dd><p>If <em>url</em> contains a fragment identifier, return a modified version of <em>url</em>
 with no fragment identifier, and the fragment identifier as a separate
 string.  If there is no fragment identifier in <em>url</em>, return <em>url</em> unmodified
@@ -1065,7 +1067,7 @@ object.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.unwrap"><code class="sig-name">unwrap(url)</code></dt>
+  <dt id="py:function:urllib.parse.unwrap" data-pagefind-title="urllib.parse.unwrap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unwrap(url)</code></dt>
   <dd><p>Extract the url from a wrapped URL (that is, a string formatted as
 <code>&lt;URL:scheme://host/path&gt;</code>, <code>&lt;scheme://host/path&gt;</code>, <code>URL:scheme://host/path</code>
 or <code>scheme://host/path</code>). If <em>url</em> is not a wrapped URL, it is returned
@@ -1135,7 +1137,7 @@ These subclasses add the attributes listed in the documentation for
 those functions, the encoding and decoding support described in the
 previous section, as well as an additional method:</p>
 <dl class="py method">
-  <dt id="py:method:urllib.parse.urllib.parse.SplitResult.geturl"><code class="sig-name">urllib.parse.SplitResult.geturl()</code></dt>
+  <dt id="py:method:urllib.parse.urllib.parse.SplitResult.geturl" data-pagefind-title="urllib.parse.urllib.parse.SplitResult.geturl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urllib.parse.SplitResult.geturl()</code></dt>
   <dd><p>Return the re-combined version of the original URL as a string. This may
 differ from the original URL in that the scheme may be normalized to lower
 case and empty components may be dropped. Specifically, empty parameters,
@@ -1161,7 +1163,7 @@ parsing function:</p>
 <p>The following classes provide the implementations of the structured parse
 results when operating on <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects:</p>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.DefragResult"><em class="property">class</em> <code class="sig-name">DefragResult(url, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.DefragResult" data-pagefind-title="urllib.parse.DefragResult" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DefragResult(url, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urldefrag"><code class="xref py function docutils literal">urldefrag()</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
 data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode()</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.DefragResultBytes"><code class="xref py class docutils literal">DefragResultBytes</code></a>
 instance.</p>
@@ -1171,14 +1173,14 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.ParseResult"><em class="property">class</em> <code class="sig-name">ParseResult(scheme, netloc, path, params, query, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.ParseResult" data-pagefind-title="urllib.parse.ParseResult" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ParseResult(scheme, netloc, path, params, query, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlparse"><code class="xref py function docutils literal">urlparse()</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
 data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode()</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.ParseResultBytes"><code class="xref py class docutils literal">ParseResultBytes</code></a>
 instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.SplitResult"><em class="property">class</em> <code class="sig-name">SplitResult(scheme, netloc, path, query, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.SplitResult" data-pagefind-title="urllib.parse.SplitResult" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SplitResult(scheme, netloc, path, query, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlsplit"><code class="xref py function docutils literal">urlsplit()</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
 data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode()</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.SplitResultBytes"><code class="xref py class docutils literal">SplitResultBytes</code></a>
 instance.</p>
@@ -1187,7 +1189,7 @@ instance.</p>
 <p>The following classes provide the implementations of the parse results when
 operating on <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> objects:</p>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.DefragResultBytes"><em class="property">class</em> <code class="sig-name">DefragResultBytes(url, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.DefragResultBytes" data-pagefind-title="urllib.parse.DefragResultBytes" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DefragResultBytes(url, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urldefrag"><code class="xref py function docutils literal">urldefrag()</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode()</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.DefragResult"><code class="xref py class docutils literal">DefragResult</code></a>
 instance.</p>
@@ -1197,7 +1199,7 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.ParseResultBytes"><em class="property">class</em> <code class="sig-name">ParseResultBytes(scheme, netloc, path, params, query, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.ParseResultBytes" data-pagefind-title="urllib.parse.ParseResultBytes" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">ParseResultBytes(scheme, netloc, path, params, query, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlparse"><code class="xref py function docutils literal">urlparse()</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode()</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.ParseResult"><code class="xref py class docutils literal">ParseResult</code></a>
 instance.</p>
@@ -1207,7 +1209,7 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.SplitResultBytes"><em class="property">class</em> <code class="sig-name">SplitResultBytes(scheme, netloc, path, query, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.SplitResultBytes" data-pagefind-title="urllib.parse.SplitResultBytes" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SplitResultBytes(scheme, netloc, path, query, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlsplit"><code class="xref py function docutils literal">urlsplit()</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
 data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode()</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.SplitResult"><code class="xref py class docutils literal">SplitResult</code></a>
 instance.</p>
@@ -1223,7 +1225,7 @@ encoding non-ASCII text. They also support reversing these operations to
 recreate the original data from the contents of a URL component if that
 task isn’t already covered by the URL parsing functions above.</p>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.quote"><code class="sig-name">quote(string, safe='/', encoding=None, errors=None)</code></dt>
+  <dt id="py:function:urllib.parse.quote" data-pagefind-title="urllib.parse.quote" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">quote(string, safe='/', encoding=None, errors=None)</code></dt>
   <dd><p>Replace special characters in <em>string</em> using the :samp:`%{xx}` escape. Letters,
 digits, and the characters <code>'_.-~'</code> are never quoted. By default, this
 function is intended for quoting the path section of a URL. The optional
@@ -1248,7 +1250,7 @@ non-ASCII characters, as accepted by the <a class="reference internal" href="std
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.quote_plus"><code class="sig-name">quote_plus(string, safe='', encoding=None, errors=None)</code></dt>
+  <dt id="py:function:urllib.parse.quote_plus" data-pagefind-title="urllib.parse.quote_plus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">quote_plus(string, safe='', encoding=None, errors=None)</code></dt>
   <dd><p>Like <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.quote"><code class="xref py function docutils literal">quote()</code></a>, but also replace spaces with plus signs, as required for
 quoting HTML form values when building up a query string to go into a URL.
 Plus signs in the original string are escaped unless they are included in
@@ -1257,7 +1259,7 @@ Plus signs in the original string are escaped unless they are included in
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.quote_from_bytes"><code class="sig-name">quote_from_bytes(bytes, safe='/')</code></dt>
+  <dt id="py:function:urllib.parse.quote_from_bytes" data-pagefind-title="urllib.parse.quote_from_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">quote_from_bytes(bytes, safe='/')</code></dt>
   <dd><p>Like <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.quote"><code class="xref py function docutils literal">quote()</code></a>, but accepts a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object rather than a
 <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, and does not perform string-to-bytes encoding.</p>
 <p>Example: <code>quote_from_bytes(b'a&amp;\xef')</code> yields
@@ -1265,7 +1267,7 @@ Plus signs in the original string are escaped unless they are included in
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.unquote"><code class="sig-name">unquote(string, encoding='utf-8', errors='replace')</code></dt>
+  <dt id="py:function:urllib.parse.unquote" data-pagefind-title="urllib.parse.unquote" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unquote(string, encoding='utf-8', errors='replace')</code></dt>
   <dd><p>Replace :samp:`%{xx}` escapes with their single-character equivalent.
 The optional <em>encoding</em> and <em>errors</em> parameters specify how to decode
 percent-encoded sequences into Unicode characters, as accepted by the
@@ -1282,7 +1284,7 @@ by a placeholder character.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.unquote_plus"><code class="sig-name">unquote_plus(string, encoding='utf-8', errors='replace')</code></dt>
+  <dt id="py:function:urllib.parse.unquote_plus" data-pagefind-title="urllib.parse.unquote_plus" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unquote_plus(string, encoding='utf-8', errors='replace')</code></dt>
   <dd><p>Like <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.unquote"><code class="xref py function docutils literal">unquote()</code></a>, but also replace plus signs with spaces, as required
 for unquoting HTML form values.</p>
 <p><em>string</em> must be a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
@@ -1290,7 +1292,7 @@ for unquoting HTML form values.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.unquote_to_bytes"><code class="sig-name">unquote_to_bytes(string)</code></dt>
+  <dt id="py:function:urllib.parse.unquote_to_bytes" data-pagefind-title="urllib.parse.unquote_to_bytes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unquote_to_bytes(string)</code></dt>
   <dd><p>Replace :samp:`%{xx}` escapes with their single-octet equivalent, and return a
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
 <p><em>string</em> may be either a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.</p>
@@ -1300,7 +1302,7 @@ are encoded into UTF-8 bytes.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:urllib.parse.urlencode"><code class="sig-name">urlencode(query, doseq=False, safe='', encoding=None, errors=None, quote_via=quote_plus)</code></dt>
+  <dt id="py:function:urllib.parse.urlencode" data-pagefind-title="urllib.parse.urlencode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">urlencode(query, doseq=False, safe='', encoding=None, errors=None, quote_via=quote_plus)</code></dt>
   <dd><p>Convert a mapping object or a sequence of two-element tuples, which may
 contain <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects, to a percent-encoded ASCII
 text string.  If the resultant string is to be used as a <em>data</em> for POST

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>sys.monitoring — Execution event monitoring — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -425,7 +427,7 @@
       
       <h1 id="sys-monitoring-execution-event-monitoring"><code class="xref py module docutils literal">sys.monitoring</code> — Execution event monitoring</h1>
 <dl class="py module">
-  <dt id="py:module:sys.monitoring"><code class="sig-name">sys.monitoring</code></dt>
+  <dt id="py:module:sys.monitoring" data-pagefind-title="sys.monitoring" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sys.monitoring</code></dt>
   <dd></dd>
 </dl>
 <div class="versionadded">
@@ -463,25 +465,25 @@ monitor each other. This restriction may be lifted in the future.</p>
 Identifiers are integers in the range 0 to 5 inclusive.</p>
 <h3 id="registering-and-using-tools">Registering and using tools</h3>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.use_tool_id"><code class="sig-name">use_tool_id(tool_id: int, name: str, /) -&gt; None</code></dt>
+  <dt id="py:function:sys.monitoring.use_tool_id" data-pagefind-title="sys.monitoring.use_tool_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">use_tool_id(tool_id: int, name: str, /) -&gt; None</code></dt>
   <dd><p>Must be called before <em>tool_id</em> can be used.
 <em>tool_id</em> must be in the range 0 to 5 inclusive.
 Raises a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>tool_id</em> is in use.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.clear_tool_id"><code class="sig-name">clear_tool_id(tool_id: int, /) -&gt; None</code></dt>
+  <dt id="py:function:sys.monitoring.clear_tool_id" data-pagefind-title="sys.monitoring.clear_tool_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">clear_tool_id(tool_id: int, /) -&gt; None</code></dt>
   <dd><p>Unregister all events and callback functions associated with <em>tool_id</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.free_tool_id"><code class="sig-name">free_tool_id(tool_id: int, /) -&gt; None</code></dt>
+  <dt id="py:function:sys.monitoring.free_tool_id" data-pagefind-title="sys.monitoring.free_tool_id" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">free_tool_id(tool_id: int, /) -&gt; None</code></dt>
   <dd><p>Should be called once a tool no longer requires <em>tool_id</em>.
 Will call <a class="reference internal" href="sys.monitoring.html#py:function:sys.monitoring.clear_tool_id"><code class="xref py function docutils literal">clear_tool_id()</code></a> before releasing <em>tool_id</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.get_tool"><code class="sig-name">get_tool(tool_id: int, /) -&gt; str | None</code></dt>
+  <dt id="py:function:sys.monitoring.get_tool" data-pagefind-title="sys.monitoring.get_tool" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_tool(tool_id: int, /) -&gt; str | None</code></dt>
   <dd><p>Returns the name of the tool if <em>tool_id</em> is in use,
 otherwise it returns <code>None</code>.
 <em>tool_id</em> must be in the range 0 to 5 inclusive.</p>
@@ -716,12 +718,12 @@ even if it is turned on both globally and locally.</p>
 <h3 id="setting-events-globally">Setting events globally</h3>
 <p>Events can be controlled globally by modifying the set of events being monitored.</p>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.get_events"><code class="sig-name">get_events(tool_id: int, /) -&gt; int</code></dt>
+  <dt id="py:function:sys.monitoring.get_events" data-pagefind-title="sys.monitoring.get_events" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_events(tool_id: int, /) -&gt; int</code></dt>
   <dd><p>Returns the <code>int</code> representing all the active events.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.set_events"><code class="sig-name">set_events(tool_id: int, event_set: int, /) -&gt; None</code></dt>
+  <dt id="py:function:sys.monitoring.set_events" data-pagefind-title="sys.monitoring.set_events" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_events(tool_id: int, event_set: int, /) -&gt; None</code></dt>
   <dd><p>Activates all events which are set in <em>event_set</em>.
 Raises a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>tool_id</em> is not in use.</p>
 </dd>
@@ -733,12 +735,12 @@ defined below which accept a <a class="reference internal" href="types.html#py:c
 to accept a look-alike object from functions which are not defined
 in Python (see <a href="../c-api/monitoring.html#c-api-monitoring">Monitoring C API</a>).</p>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.get_local_events"><code class="sig-name">get_local_events(tool_id: int, code: CodeType, /) -&gt; int</code></dt>
+  <dt id="py:function:sys.monitoring.get_local_events" data-pagefind-title="sys.monitoring.get_local_events" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_local_events(tool_id: int, code: CodeType, /) -&gt; int</code></dt>
   <dd><p>Returns all the <a href="sys.monitoring.html#monitoring-event-local">local events</a> for <em>code</em></p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.set_local_events"><code class="sig-name">set_local_events(tool_id: int, code: CodeType, event_set: int, /) -&gt; None</code></dt>
+  <dt id="py:function:sys.monitoring.set_local_events" data-pagefind-title="sys.monitoring.set_local_events" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_local_events(tool_id: int, code: CodeType, event_set: int, /) -&gt; None</code></dt>
   <dd><p>Activates all the <a href="sys.monitoring.html#monitoring-event-local">local events</a> for <em>code</em>
 which are set in <em>event_set</em>. Raises a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>tool_id</em> is not
 in use.</p>
@@ -746,7 +748,7 @@ in use.</p>
 </dl>
 <h3 id="disabling-events">Disabling events</h3>
 <dl class="py data">
-  <dt id="py:data:sys.monitoring.DISABLE"><code class="sig-name">DISABLE</code></dt>
+  <dt id="py:data:sys.monitoring.DISABLE" data-pagefind-title="sys.monitoring.DISABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DISABLE</code></dt>
   <dd><p>A special value that can be returned from a callback function to disable
 events for the current code location.</p>
 </dd>
@@ -764,7 +766,7 @@ except for a few breakpoints.</p>
 by the interpreter in a non-specific location (that is, no traceback will be
 provided).</p>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.restart_events"><code class="sig-name">restart_events() -&gt; None</code></dt>
+  <dt id="py:function:sys.monitoring.restart_events" data-pagefind-title="sys.monitoring.restart_events" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">restart_events() -&gt; None</code></dt>
   <dd><p>Enable all the events that were disabled by <a class="reference internal" href="sys.monitoring.html#py:data:sys.monitoring.DISABLE"><code class="xref py data docutils literal">sys.monitoring.DISABLE</code></a>
 for all tools.</p>
 </dd>
@@ -772,7 +774,7 @@ for all tools.</p>
 <a id="callbacks"></a>
 <h2 id="registering-callback-functions">Registering callback functions</h2>
 <dl class="py function">
-  <dt id="py:function:sys.monitoring.register_callback"><code class="sig-name">register_callback(tool_id: int, event: int, func: Callable | None, /) -&gt; Callable | None</code></dt>
+  <dt id="py:function:sys.monitoring.register_callback" data-pagefind-title="sys.monitoring.register_callback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_callback(tool_id: int, event: int, func: Callable | None, /) -&gt; Callable | None</code></dt>
   <dd><p>Registers the callable <em>func</em> for the <em>event</em> with the given <em>tool_id</em></p>
 <p>If another callback was registered for the given <em>tool_id</em> and <em>event</em>,
 it is unregistered and returned.
@@ -792,7 +794,7 @@ and local events by your code then the callback needs to be written to handle
 either trigger.</p>
 <h3 id="callback-function-arguments">Callback function arguments</h3>
 <dl class="py data">
-  <dt id="py:data:sys.monitoring.MISSING"><code class="sig-name">MISSING</code></dt>
+  <dt id="py:data:sys.monitoring.MISSING" data-pagefind-title="sys.monitoring.MISSING" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">MISSING</code></dt>
   <dd><p>A special value that is passed to a callback function to indicate
 that there are no arguments to the call.</p>
 </dd>

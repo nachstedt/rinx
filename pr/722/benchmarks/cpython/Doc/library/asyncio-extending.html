@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Extending — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -493,13 +495,13 @@ or <a class="reference internal" href="asyncio-task.html#py:function:asyncio.cre
 for the sake of getting a complex and highly optimized code for free.</p>
 <p>For this purpose the following, <em>private</em> constructors are listed:</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.Future.__init__"><code class="sig-name">Future.__init__(*, loop=None)</code></dt>
+  <dt id="py:method:asyncio.Future.__init__" data-pagefind-title="asyncio.Future.__init__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Future.__init__(*, loop=None)</code></dt>
   <dd><p>Create a built-in future instance.</p>
 <p><em>loop</em> is an optional event loop instance.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.Task.__init__"><code class="sig-name">Task.__init__(coro, *, loop=None, name=None, context=None)</code></dt>
+  <dt id="py:method:asyncio.Task.__init__" data-pagefind-title="asyncio.Task.__init__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Task.__init__(coro, *, loop=None, name=None, context=None)</code></dt>
   <dd><p>Create a built-in task instance.</p>
 <p><em>loop</em> is an optional event loop instance. The rest of arguments are described in
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_task"><code class="xref py method docutils literal">loop.create_task()</code></a> description.</p>
@@ -513,26 +515,26 @@ for the sake of getting a complex and highly optimized code for free.</p>
 <p>A third party task implementation should call the following functions to keep a task
 visible by <a class="reference internal" href="asyncio-task.html#py:function:asyncio.all_tasks"><code class="xref py function docutils literal">asyncio.all_tasks()</code></a> and <a class="reference internal" href="asyncio-task.html#py:function:asyncio.current_task"><code class="xref py function docutils literal">asyncio.current_task()</code></a>:</p>
 <dl class="py function">
-  <dt id="py:function:asyncio._register_task"><code class="sig-name">_register_task(task)</code></dt>
+  <dt id="py:function:asyncio._register_task" data-pagefind-title="asyncio._register_task" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_register_task(task)</code></dt>
   <dd><p>Register a new <em>task</em> as managed by <em>asyncio</em>.</p>
 <p>Call the function from a task constructor.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio._unregister_task"><code class="sig-name">_unregister_task(task)</code></dt>
+  <dt id="py:function:asyncio._unregister_task" data-pagefind-title="asyncio._unregister_task" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_unregister_task(task)</code></dt>
   <dd><p>Unregister a <em>task</em> from <em>asyncio</em> internal structures.</p>
 <p>The function should be called when a task is about to finish.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio._enter_task"><code class="sig-name">_enter_task(loop, task)</code></dt>
+  <dt id="py:function:asyncio._enter_task" data-pagefind-title="asyncio._enter_task" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_enter_task(loop, task)</code></dt>
   <dd><p>Switch the current task to the <em>task</em> argument.</p>
 <p>Call the function just before executing a portion of embedded <em>coroutine</em>
 (<a class="reference internal" href="../reference/datamodel.html#py:method:coroutine.send"><code class="xref py method docutils literal">coroutine.send()</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:coroutine.throw"><code class="xref py method docutils literal">coroutine.throw()</code></a>).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:asyncio._leave_task"><code class="sig-name">_leave_task(loop, task)</code></dt>
+  <dt id="py:function:asyncio._leave_task" data-pagefind-title="asyncio._leave_task" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_leave_task(loop, task)</code></dt>
   <dd><p>Switch the current task back from <em>task</em> to <code>None</code>.</p>
 <p>Call the function just after <a class="reference internal" href="../reference/datamodel.html#py:method:coroutine.send"><code class="xref py method docutils literal">coroutine.send()</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:coroutine.throw"><code class="xref py method docutils literal">coroutine.throw()</code></a>
 execution.</p>

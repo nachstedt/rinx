@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>json — JSON encoder and decoder — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -385,7 +387,7 @@
       
       <h1 id="json-json-encoder-and-decoder"><code class="xref py module docutils literal">json</code> — JSON encoder and decoder</h1>
 <dl class="py module">
-  <dt id="py:module:json"><code class="sig-name">json</code></dt>
+  <dt id="py:module:json" data-pagefind-title="json" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">json</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -525,7 +527,7 @@ default.  Order is only lost if the underlying containers are unordered.</p>
 </div>
 <h2 id="basic-usage">Basic Usage</h2>
 <dl class="py function">
-  <dt id="py:function:json.dump"><code class="sig-name">dump(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)</code></dt>
+  <dt id="py:function:json.dump" data-pagefind-title="json.dump" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dump(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)</code></dt>
   <dd><p>Serialize <em>obj</em> as a JSON formatted stream to <em>fp</em> (a <code>.write()</code>-supporting
 <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a>) using this <a href="json.html#py-to-json-table">Python-to-JSON conversion table</a>.</p>
 <div class="admonition note">
@@ -633,7 +635,7 @@ Default <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:json.dumps"><code class="sig-name">dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)</code></dt>
+  <dt id="py:function:json.dumps" data-pagefind-title="json.dumps" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)</code></dt>
   <dd><p>Serialize <em>obj</em> to a JSON formatted <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> using this <a href="json.html#py-to-json-table">conversion
 table</a>.  The arguments have the same meaning as in
 <a class="reference internal" href="json.html#py:function:json.dump"><code class="xref py function docutils literal">dump()</code></a>.</p>
@@ -649,7 +651,7 @@ keys.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:json.load"><code class="sig-name">load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)</code></dt>
+  <dt id="py:function:json.load" data-pagefind-title="json.load" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)</code></dt>
   <dd><p>Deserialize <em>fp</em> to a Python object
 using the <a href="json.html#json-to-py-table">JSON-to-Python conversion table</a>.</p>
 <dl>
@@ -760,7 +762,7 @@ of service attacks.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:json.loads"><code class="sig-name">loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)</code></dt>
+  <dt id="py:function:json.loads" data-pagefind-title="json.loads" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)</code></dt>
   <dd><p>Identical to <a class="reference internal" href="json.html#py:function:json.load"><code class="xref py function docutils literal">load()</code></a>, but instead of a file-like object,
 deserialize <em>s</em> (a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>
 instance containing a JSON document) to a Python object using this
@@ -778,7 +780,7 @@ input encoding should be UTF-8, UTF-16 or UTF-32.</p>
 </dl>
 <h2 id="encoders-and-decoders">Encoders and Decoders</h2>
 <dl class="py class">
-  <dt id="py:class:json.JSONDecoder"><em class="property">class</em> <code class="sig-name">JSONDecoder(*, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, strict=True, object_pairs_hook=None)</code></dt>
+  <dt id="py:class:json.JSONDecoder" data-pagefind-title="json.JSONDecoder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">JSONDecoder(*, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, strict=True, object_pairs_hook=None)</code></dt>
   <dd><p>Simple JSON decoder.</p>
 <p>Performs the following translations in decoding by default:</p>
 <a id="json-to-py-table"></a>
@@ -879,7 +881,7 @@ those with character codes in the 0–31 range, including <code>'\t'</code> (tab
 <p>All parameters are now <a href="../glossary.html#keyword-only-parameter">keyword-only</a>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:json.JSONDecoder.decode"><code class="sig-name">decode(s)</code></dt>
+  <dt id="py:method:json.JSONDecoder.decode" data-pagefind-title="json.JSONDecoder.decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">decode(s)</code></dt>
   <dd><p>Return the Python representation of <em>s</em> (a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> instance
 containing a JSON document).</p>
 <p><a class="reference internal" href="json.html#py:exception:json.JSONDecodeError"><code class="xref py exception docutils literal">JSONDecodeError</code></a> will be raised if the given JSON document is not
@@ -887,7 +889,7 @@ valid.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:json.JSONDecoder.raw_decode"><code class="sig-name">raw_decode(s)</code></dt>
+  <dt id="py:method:json.JSONDecoder.raw_decode" data-pagefind-title="json.JSONDecoder.raw_decode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">raw_decode(s)</code></dt>
   <dd><p>Decode a JSON document from <em>s</em> (a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> beginning with a
 JSON document) and return a 2-tuple of the Python representation
 and the index in <em>s</em> where the document ended.</p>
@@ -898,7 +900,7 @@ extraneous data at the end.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:json.JSONEncoder"><em class="property">class</em> <code class="sig-name">JSONEncoder(*, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)</code></dt>
+  <dt id="py:class:json.JSONEncoder" data-pagefind-title="json.JSONEncoder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">JSONEncoder(*, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)</code></dt>
   <dd><p>Extensible JSON encoder for Python data structures.</p>
 <p>Supports the following objects and types by default:</p>
 <a id="py-to-json-table"></a>
@@ -1011,7 +1013,7 @@ is raised.</p>
 <p>All parameters are now <a href="../glossary.html#keyword-only-parameter">keyword-only</a>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:json.JSONEncoder.default"><code class="sig-name">default(o)</code></dt>
+  <dt id="py:method:json.JSONEncoder.default" data-pagefind-title="json.JSONEncoder.default" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">default(o)</code></dt>
   <dd><p>Implement this method in a subclass such that it returns a serializable
 object for <em>o</em>, or calls the base implementation (to raise a
 <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>).</p>
@@ -1030,7 +1032,7 @@ object for <em>o</em>, or calls the base implementation (to raise a
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:json.JSONEncoder.encode"><code class="sig-name">encode(o)</code></dt>
+  <dt id="py:method:json.JSONEncoder.encode" data-pagefind-title="json.JSONEncoder.encode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode(o)</code></dt>
   <dd><p>Return a JSON string representation of a Python data structure, <em>o</em>.  For
 example:</p>
 <div class="highlight hl-code"><pre>
@@ -1039,7 +1041,7 @@ example:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:json.JSONEncoder.iterencode"><code class="sig-name">iterencode(o)</code></dt>
+  <dt id="py:method:json.JSONEncoder.iterencode" data-pagefind-title="json.JSONEncoder.iterencode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iterencode(o)</code></dt>
   <dd><p>Encode the given object, <em>o</em>, and yield each string representation as
 available.  For example:</p>
 <div class="highlight hl-code"><pre>
@@ -1051,30 +1053,30 @@ available.  For example:</p>
 </dl>
 <h2 id="exceptions">Exceptions</h2>
 <dl class="py exception">
-  <dt id="py:exception:json.JSONDecodeError"><em class="property">exception</em> <code class="sig-name">JSONDecodeError(msg, doc, pos)</code></dt>
+  <dt id="py:exception:json.JSONDecodeError" data-pagefind-title="json.JSONDecodeError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">JSONDecodeError(msg, doc, pos)</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> with the following additional attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:json.JSONDecodeError.msg"><code class="sig-name">msg</code></dt>
+  <dt id="py:attribute:json.JSONDecodeError.msg" data-pagefind-title="json.JSONDecodeError.msg" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">msg</code></dt>
   <dd><p>The unformatted error message.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:json.JSONDecodeError.doc"><code class="sig-name">doc</code></dt>
+  <dt id="py:attribute:json.JSONDecodeError.doc" data-pagefind-title="json.JSONDecodeError.doc" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">doc</code></dt>
   <dd><p>The JSON document being parsed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:json.JSONDecodeError.pos"><code class="sig-name">pos</code></dt>
+  <dt id="py:attribute:json.JSONDecodeError.pos" data-pagefind-title="json.JSONDecodeError.pos" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pos</code></dt>
   <dd><p>The start index of <em>doc</em> where parsing failed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:json.JSONDecodeError.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:json.JSONDecodeError.lineno" data-pagefind-title="json.JSONDecodeError.lineno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lineno</code></dt>
   <dd><p>The line corresponding to <em>pos</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:json.JSONDecodeError.colno"><code class="sig-name">colno</code></dt>
+  <dt id="py:attribute:json.JSONDecodeError.colno" data-pagefind-title="json.JSONDecodeError.colno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">colno</code></dt>
   <dd><p>The column corresponding to <em>pos</em>.</p>
 </dd>
 </dl>
@@ -1182,7 +1184,7 @@ when serializing instances of “exotic” numerical types such as
 <a id="json-commandline"></a>
 <h2 id="command-line-interface">Command-line interface</h2>
 <dl class="py module">
-  <dt id="py:module:json.tool"><code class="sig-name">json.tool</code></dt>
+  <dt id="py:module:json.tool" data-pagefind-title="json.tool" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">json.tool</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/json/tool.py`</p>
@@ -1215,7 +1217,7 @@ the CLI as <code>python -m json.tool</code> remains supported.</p>
 </div>
 <h3 id="command-line-options">Command-line options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:json.infile"><code class="sig-name">infile</code></dt>
+  <dt id="std:cmdoption:json.infile" data-pagefind-title="json.infile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">infile</code></dt>
   <dd><p>The JSON file to be validated or pretty-printed:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
@@ -1235,13 +1237,13 @@ $ python -m json mp_films.json
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:json.outfile"><code class="sig-name">outfile</code></dt>
+  <dt id="std:cmdoption:json.outfile" data-pagefind-title="json.outfile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">outfile</code></dt>
   <dd><p>Write the output of the <em>infile</em> to the given <em>outfile</em>. Otherwise, write it
 to <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:json.--sort-keys"><code class="sig-name">--sort-keys</code></dt>
+  <dt id="std:cmdoption:json.--sort-keys" data-pagefind-title="json.--sort-keys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--sort-keys</code></dt>
   <dd><p>Sort the output of dictionaries alphabetically by key.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -1249,7 +1251,7 @@ to <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class=
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:json.--no-ensure-ascii"><code class="sig-name">--no-ensure-ascii</code></dt>
+  <dt id="std:cmdoption:json.--no-ensure-ascii" data-pagefind-title="json.--no-ensure-ascii" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--no-ensure-ascii</code></dt>
   <dd><p>Disable escaping of non-ascii characters, see <a class="reference internal" href="json.html#py:function:json.dumps"><code class="xref py function docutils literal">json.dumps()</code></a> for more information.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -1257,7 +1259,7 @@ to <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class=
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:json.--json-lines"><code class="sig-name">--json-lines</code></dt>
+  <dt id="std:cmdoption:json.--json-lines" data-pagefind-title="json.--json-lines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">--json-lines</code></dt>
   <dd><p>Parse every input line as separate JSON object.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -1265,7 +1267,7 @@ to <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class=
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:json.--indent"><a id="std:cmdoption:json.--tab"></a><a id="std:cmdoption:json.--no-indent"></a><a id="std:cmdoption:json.--compact"></a><code class="sig-name">--indent, --tab, --no-indent, --compact</code></dt>
+  <dt id="std:cmdoption:json.--indent" data-pagefind-title="json.--indent" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:json.--tab"></a><a id="std:cmdoption:json.--no-indent"></a><a id="std:cmdoption:json.--compact"></a><code class="sig-name">--indent, --tab, --no-indent, --compact</code></dt>
   <dd><p>Mutually exclusive options for whitespace control.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -1273,7 +1275,7 @@ to <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class=
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:json.-h"><a id="std:cmdoption:json.--help"></a><code class="sig-name">-h, --help</code></dt>
+  <dt id="std:cmdoption:json.-h" data-pagefind-title="json.-h" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:json.--help"></a><code class="sig-name">-h, --help</code></dt>
   <dd><p>Show the help message.</p>
 </dd>
 </dl>

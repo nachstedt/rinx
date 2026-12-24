@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>struct — Interpret bytes as packed binary data — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -355,7 +357,7 @@
       
       <h1 id="struct-interpret-bytes-as-packed-binary-data"><code class="xref py module docutils literal">struct</code> — Interpret bytes as packed binary data</h1>
 <dl class="py module">
-  <dt id="py:module:struct"><code class="sig-name">struct</code></dt>
+  <dt id="py:module:struct" data-pagefind-title="struct" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">struct</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/struct.py`</p>
@@ -389,27 +391,27 @@ they can be read/filled without additional copying from a <a class="reference in
 <h2 id="functions-and-exceptions">Functions and Exceptions</h2>
 <p>The module defines the following exception and functions:</p>
 <dl class="py exception">
-  <dt id="py:exception:struct.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
+  <dt id="py:exception:struct.error" data-pagefind-title="struct.error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error</code></dt>
   <dd><p>Exception raised on various occasions; argument is a string describing what
 is wrong.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:struct.pack"><code class="sig-name">pack(format, v1, v2, ...)</code></dt>
+  <dt id="py:function:struct.pack" data-pagefind-title="struct.pack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pack(format, v1, v2, ...)</code></dt>
   <dd><p>Return a bytes object containing the values <em>v1</em>, <em>v2</em>, … packed according
 to the format string <em>format</em>.  The arguments must match the values required by
 the format exactly.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:struct.pack_into"><code class="sig-name">pack_into(format, buffer, offset, v1, v2, ...)</code></dt>
+  <dt id="py:function:struct.pack_into" data-pagefind-title="struct.pack_into" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pack_into(format, buffer, offset, v1, v2, ...)</code></dt>
   <dd><p>Pack the values <em>v1</em>, <em>v2</em>, … according to the format string <em>format</em> and
 write the packed bytes into the writable buffer <em>buffer</em> starting at
 position <em>offset</em>.  Note that <em>offset</em> is a required argument.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:struct.unpack"><code class="sig-name">unpack(format, buffer)</code></dt>
+  <dt id="py:function:struct.unpack" data-pagefind-title="struct.unpack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unpack(format, buffer)</code></dt>
   <dd><p>Unpack from the buffer <em>buffer</em> (presumably packed by <code>pack(format, ...)</code>)
 according to the format string <em>format</em>.  The result is a tuple even if it
 contains exactly one item.  The buffer’s size in bytes must match the
@@ -417,7 +419,7 @@ size required by the format, as reflected by <a class="reference internal" href=
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:struct.unpack_from"><code class="sig-name">unpack_from(format, /, buffer, offset=0)</code></dt>
+  <dt id="py:function:struct.unpack_from" data-pagefind-title="struct.unpack_from" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unpack_from(format, /, buffer, offset=0)</code></dt>
   <dd><p>Unpack from <em>buffer</em> starting at position <em>offset</em>, according to the format
 string <em>format</em>.  The result is a tuple even if it contains exactly one
 item.  The buffer’s size in bytes, starting at position <em>offset</em>, must be at
@@ -425,7 +427,7 @@ least the size required by the format, as reflected by <a class="reference inter
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:struct.iter_unpack"><code class="sig-name">iter_unpack(format, buffer)</code></dt>
+  <dt id="py:function:struct.iter_unpack" data-pagefind-title="struct.iter_unpack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iter_unpack(format, buffer)</code></dt>
   <dd><p>Iteratively unpack from the buffer <em>buffer</em> according to the format
 string <em>format</em>.  This function returns an iterator which will read
 equally sized chunks from the buffer until all its contents have been
@@ -438,7 +440,7 @@ required by the format, as reflected by <a class="reference internal" href="stru
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:struct.calcsize"><code class="sig-name">calcsize(format)</code></dt>
+  <dt id="py:function:struct.calcsize" data-pagefind-title="struct.calcsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">calcsize(format)</code></dt>
   <dd><p>Return the size of the struct (and hence of the bytes object produced by
 <code>pack(format, ...)</code>) corresponding to the format string <em>format</em>.</p>
 </dd>
@@ -1131,7 +1133,7 @@ below were executed on a 32-bit machine:</p>
 <h2 id="classes">Classes</h2>
 <p>The <a class="reference internal" href="struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> module also defines the following type:</p>
 <dl class="py class">
-  <dt id="py:class:struct.Struct"><em class="property">class</em> <code class="sig-name">Struct(format)</code></dt>
+  <dt id="py:class:struct.Struct" data-pagefind-title="struct.Struct" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Struct(format)</code></dt>
   <dd><p>Return a new Struct object which writes and reads binary data according to
 the format string <em>format</em>.  Creating a <code>Struct</code> object once and calling its
 methods is more efficient than calling module-level functions with the
@@ -1145,31 +1147,31 @@ instance.</p>
 </div>
 <p>Compiled Struct objects support the following methods and attributes:</p>
 <dl class="py method">
-  <dt id="py:method:struct.Struct.pack"><code class="sig-name">pack(v1, v2, ...)</code></dt>
+  <dt id="py:method:struct.Struct.pack" data-pagefind-title="struct.Struct.pack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pack(v1, v2, ...)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.pack"><code class="xref py function docutils literal">pack()</code></a> function, using the compiled format.
 (<code>len(result)</code> will equal <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:struct.Struct.pack_into"><code class="sig-name">pack_into(buffer, offset, v1, v2, ...)</code></dt>
+  <dt id="py:method:struct.Struct.pack_into" data-pagefind-title="struct.Struct.pack_into" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pack_into(buffer, offset, v1, v2, ...)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.pack_into"><code class="xref py function docutils literal">pack_into()</code></a> function, using the compiled format.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:struct.Struct.unpack"><code class="sig-name">unpack(buffer)</code></dt>
+  <dt id="py:method:struct.Struct.unpack" data-pagefind-title="struct.Struct.unpack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unpack(buffer)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack"><code class="xref py function docutils literal">unpack()</code></a> function, using the compiled format.
 The buffer’s size in bytes must equal <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:struct.Struct.unpack_from"><code class="sig-name">unpack_from(buffer, offset=0)</code></dt>
+  <dt id="py:method:struct.Struct.unpack_from" data-pagefind-title="struct.Struct.unpack_from" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">unpack_from(buffer, offset=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack_from"><code class="xref py function docutils literal">unpack_from()</code></a> function, using the compiled format.
 The buffer’s size in bytes, starting at position <em>offset</em>, must be at least
 <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:struct.Struct.iter_unpack"><code class="sig-name">iter_unpack(buffer)</code></dt>
+  <dt id="py:method:struct.Struct.iter_unpack" data-pagefind-title="struct.Struct.iter_unpack" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iter_unpack(buffer)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.iter_unpack"><code class="xref py function docutils literal">iter_unpack()</code></a> function, using the compiled format.
 The buffer’s size in bytes must be a multiple of <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 <div class="versionadded">
@@ -1178,7 +1180,7 @@ The buffer’s size in bytes must be a multiple of <a class="reference internal"
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:struct.Struct.format"><code class="sig-name">format</code></dt>
+  <dt id="py:attribute:struct.Struct.format" data-pagefind-title="struct.Struct.format" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">format</code></dt>
   <dd><p>The format string used to construct this Struct object.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
@@ -1187,7 +1189,7 @@ The buffer’s size in bytes must be a multiple of <a class="reference internal"
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:struct.Struct.size"><code class="sig-name">size</code></dt>
+  <dt id="py:attribute:struct.Struct.size" data-pagefind-title="struct.Struct.size" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">size</code></dt>
   <dd><p>The calculated size of the struct (and hence of the bytes object produced
 by the <a class="reference internal" href="struct.html#py:method:struct.Struct.pack"><code class="xref py method docutils literal">pack()</code></a> method) corresponding to <a class="reference internal" href="struct.html#py:attribute:struct.Struct.format"><code class="xref py attribute docutils literal">format</code></a>.</p>
 </dd>

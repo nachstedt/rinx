@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>sysconfig — Provide access to Python’s configuration information — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -445,7 +447,7 @@
       
       <h1 id="sysconfig-provide-access-to-python-s-configuration-information"><code class="xref py module docutils literal">sysconfig</code> — Provide access to Python’s configuration information</h1>
 <dl class="py module">
-  <dt id="py:module:sysconfig"><code class="sig-name">sysconfig</code></dt>
+  <dt id="py:module:sysconfig" data-pagefind-title="sysconfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sysconfig</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -473,7 +475,7 @@ third-party C extensions compiled using <code>setuptools</code>.</p>
 can be accessed using <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars()</code></a> or <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_var"><code class="xref py function docutils literal">get_config_var()</code></a>.</p>
 <p>Notice that on Windows, it’s a much smaller set.</p>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_config_vars"><code class="sig-name">get_config_vars(*args)</code></dt>
+  <dt id="py:function:sysconfig.get_config_vars" data-pagefind-title="sysconfig.get_config_vars" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_config_vars(*args)</code></dt>
   <dd><p>With no arguments, return a dictionary of all configuration variables
 relevant for the current platform.</p>
 <p>With arguments, return a list of values that result from looking up each
@@ -482,7 +484,7 @@ argument in the configuration variable dictionary.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_config_var"><code class="sig-name">get_config_var(name)</code></dt>
+  <dt id="py:function:sysconfig.get_config_var" data-pagefind-title="sysconfig.get_config_var" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_config_var(name)</code></dt>
   <dd><p>Return the value of a single variable <em>name</em>. Equivalent to
 <code>get_config_vars().get(name)</code>.</p>
 <p>If <em>name</em> is not found, return <code>None</code>.</p>
@@ -941,13 +943,13 @@ be installed to, say, :file:`/mnt/{@server}/export/lib/python2.{X}`.</p>
 <h2 id="installation-path-functions">Installation path functions</h2>
 <p><a class="reference internal" href="sysconfig.html#py:module:sysconfig" title="sysconfig: Python's configuration information"><code class="xref py module docutils literal">sysconfig</code></a> provides some functions to determine these installation paths.</p>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_scheme_names"><code class="sig-name">get_scheme_names()</code></dt>
+  <dt id="py:function:sysconfig.get_scheme_names" data-pagefind-title="sysconfig.get_scheme_names" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_scheme_names()</code></dt>
   <dd><p>Return a tuple containing all schemes currently supported in
 <a class="reference internal" href="sysconfig.html#py:module:sysconfig" title="sysconfig: Python's configuration information"><code class="xref py module docutils literal">sysconfig</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_default_scheme"><code class="sig-name">get_default_scheme()</code></dt>
+  <dt id="py:function:sysconfig.get_default_scheme" data-pagefind-title="sysconfig.get_default_scheme" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_default_scheme()</code></dt>
   <dd><p>Return the default scheme name for the current platform.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -962,7 +964,7 @@ the <em>venv</em> scheme is returned.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_preferred_scheme"><code class="sig-name">get_preferred_scheme(key)</code></dt>
+  <dt id="py:function:sysconfig.get_preferred_scheme" data-pagefind-title="sysconfig.get_preferred_scheme" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_preferred_scheme(key)</code></dt>
   <dd><p>Return a preferred scheme name for an installation layout specified by <em>key</em>.</p>
 <p><em>key</em> must be either <code>"prefix"</code>, <code>"home"</code>, or <code>"user"</code>.</p>
 <p>The return value is a scheme name listed in <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_scheme_names"><code class="xref py function docutils literal">get_scheme_names()</code></a>. It
@@ -979,7 +981,7 @@ the <em>venv</em> scheme is returned.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig._get_preferred_schemes"><code class="sig-name">_get_preferred_schemes()</code></dt>
+  <dt id="py:function:sysconfig._get_preferred_schemes" data-pagefind-title="sysconfig._get_preferred_schemes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">_get_preferred_schemes()</code></dt>
   <dd><p>Return a dict containing preferred scheme names on the current platform.
 Python implementers and redistributors may add their preferred schemes to
 the <code>_INSTALL_SCHEMES</code> module-level global value, and modify this function
@@ -994,13 +996,13 @@ mix with those by the other.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_path_names"><code class="sig-name">get_path_names()</code></dt>
+  <dt id="py:function:sysconfig.get_path_names" data-pagefind-title="sysconfig.get_path_names" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_path_names()</code></dt>
   <dd><p>Return a tuple containing all path names currently supported in
 <a class="reference internal" href="sysconfig.html#py:module:sysconfig" title="sysconfig: Python's configuration information"><code class="xref py module docutils literal">sysconfig</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_path"><code class="sig-name">get_path(name, [scheme, [vars, [expand]]])</code></dt>
+  <dt id="py:function:sysconfig.get_path" data-pagefind-title="sysconfig.get_path" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_path(name, [scheme, [vars, [expand]]])</code></dt>
   <dd><p>Return an installation path corresponding to the path <em>name</em>, from the
 install scheme named <em>scheme</em>.</p>
 <p><em>name</em> has to be a value from the list returned by <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path_names"><code class="xref py function docutils literal">get_path_names()</code></a>.</p>
@@ -1021,7 +1023,7 @@ variables.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_paths"><code class="sig-name">get_paths([scheme, [vars, [expand]]])</code></dt>
+  <dt id="py:function:sysconfig.get_paths" data-pagefind-title="sysconfig.get_paths" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_paths([scheme, [vars, [expand]]])</code></dt>
   <dd><p>Return a dictionary containing all installation paths corresponding to an
 installation scheme. See <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path"><code class="xref py function docutils literal">get_path()</code></a> for more information.</p>
 <p>If <em>scheme</em> is not provided, will use the default scheme for the current
@@ -1035,13 +1037,13 @@ update the dictionary used to expand the paths.</p>
 </dl>
 <h2 id="other-functions">Other functions</h2>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_python_version"><code class="sig-name">get_python_version()</code></dt>
+  <dt id="py:function:sysconfig.get_python_version" data-pagefind-title="sysconfig.get_python_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_python_version()</code></dt>
   <dd><p>Return the <code>MAJOR.MINOR</code> Python version number as a string.  Similar to
 <code>'%d.%d' % sys.version_info[:2]</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_platform"><code class="sig-name">get_platform()</code></dt>
+  <dt id="py:function:sysconfig.get_platform" data-pagefind-title="sysconfig.get_platform" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_platform()</code></dt>
   <dd><p>Return a string that identifies the current platform.</p>
 <p>This is used mainly to distinguish platform-specific build directories and
 platform-specific built distributions.  Typically includes the OS name and
@@ -1073,14 +1075,14 @@ version isn’t particularly important.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.is_python_build"><code class="sig-name">is_python_build()</code></dt>
+  <dt id="py:function:sysconfig.is_python_build" data-pagefind-title="sysconfig.is_python_build" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">is_python_build()</code></dt>
   <dd><p>Return <code>True</code> if the running Python interpreter was built from source and
 is being run from its built location, and not from a location resulting from
 e.g. running <code>make install</code> or installing via a binary installer.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.parse_config_h"><code class="sig-name">parse_config_h(fp[, vars])</code></dt>
+  <dt id="py:function:sysconfig.parse_config_h" data-pagefind-title="sysconfig.parse_config_h" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">parse_config_h(fp[, vars])</code></dt>
   <dd><p>Parse a :file:`config.h`-style file.</p>
 <p><em>fp</em> is a file-like object pointing to the :file:`config.h`-like file.</p>
 <p>A dictionary containing name/value pairs is returned.  If an optional
@@ -1089,12 +1091,12 @@ dictionary, and updated with the values read in the file.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_config_h_filename"><code class="sig-name">get_config_h_filename()</code></dt>
+  <dt id="py:function:sysconfig.get_config_h_filename" data-pagefind-title="sysconfig.get_config_h_filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_config_h_filename()</code></dt>
   <dd><p>Return the path of :file:`pyconfig.h`.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sysconfig.get_makefile_filename"><code class="sig-name">get_makefile_filename()</code></dt>
+  <dt id="py:function:sysconfig.get_makefile_filename" data-pagefind-title="sysconfig.get_makefile_filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">get_makefile_filename()</code></dt>
   <dd><p>Return the path of :file:`Makefile`.</p>
 </dd>
 </dl>

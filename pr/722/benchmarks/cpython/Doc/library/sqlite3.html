@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>sqlite3 — DB-API 2.0 interface for SQLite databases — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -375,7 +377,7 @@
       
       <h1 id="sqlite3-db-api-2-0-interface-for-sqlite-databases"><code class="xref py module docutils literal">sqlite3</code> — DB-API 2.0 interface for SQLite databases</h1>
 <dl class="py module">
-  <dt id="py:module:sqlite3"><code class="sig-name">sqlite3</code></dt>
+  <dt id="py:module:sqlite3" data-pagefind-title="sqlite3" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqlite3</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -573,7 +575,7 @@ inserted data and retrieved values from it in multiple ways.</p>
 <a id="sqlite3-module-functions"></a>
 <h3 id="module-functions">Module functions</h3>
 <dl class="py function">
-  <dt id="py:function:sqlite3.connect"><code class="sig-name">connect(database, timeout=5.0, detect_types=0, isolation_level="DEFERRED", check_same_thread=True, factory=sqlite3.Connection, cached_statements=128, uri=False, *, autocommit=sqlite3.LEGACY_TRANSACTION_CONTROL)</code></dt>
+  <dt id="py:function:sqlite3.connect" data-pagefind-title="sqlite3.connect" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">connect(database, timeout=5.0, detect_types=0, isolation_level="DEFERRED", check_same_thread=True, factory=sqlite3.Connection, cached_statements=128, uri=False, *, autocommit=sqlite3.LEGACY_TRANSACTION_CONTROL)</code></dt>
   <dd><p>Open a connection to an SQLite database.</p>
 <dl>
 <dt>:param database:</dt>
@@ -687,7 +689,7 @@ They will become keyword-only parameters in Python 3.15.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sqlite3.complete_statement"><code class="sig-name">complete_statement(statement)</code></dt>
+  <dt id="py:function:sqlite3.complete_statement" data-pagefind-title="sqlite3.complete_statement" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">complete_statement(statement)</code></dt>
   <dd><p>Return <code>True</code> if the string <em>statement</em> appears to contain
 one or more complete SQL statements.
 No syntactic verification or parsing of any kind is performed,
@@ -707,7 +709,7 @@ for real-world use.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sqlite3.enable_callback_tracebacks"><code class="sig-name">enable_callback_tracebacks(flag, /)</code></dt>
+  <dt id="py:function:sqlite3.enable_callback_tracebacks" data-pagefind-title="sqlite3.enable_callback_tracebacks" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enable_callback_tracebacks(flag, /)</code></dt>
   <dd><p>Enable or disable callback tracebacks.
 By default you will not get any tracebacks in user-defined functions,
 aggregates, converters, authorizer callbacks etc. If you want to debug them,
@@ -723,7 +725,7 @@ introspection of the failed callback.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sqlite3.register_adapter"><code class="sig-name">register_adapter(type, adapter, /)</code></dt>
+  <dt id="py:function:sqlite3.register_adapter" data-pagefind-title="sqlite3.register_adapter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_adapter(type, adapter, /)</code></dt>
   <dd><p>Register an <em>adapter</em> <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> to adapt the Python type <em>type</em>
 into an SQLite type.
 The adapter is called with a Python object of type <em>type</em> as its sole
@@ -732,7 +734,7 @@ argument, and must return a value of a
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:sqlite3.register_converter"><code class="sig-name">register_converter(typename, converter, /)</code></dt>
+  <dt id="py:function:sqlite3.register_converter" data-pagefind-title="sqlite3.register_converter" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">register_converter(typename, converter, /)</code></dt>
   <dd><p>Register the <em>converter</em> <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> to convert SQLite objects of type
 <em>typename</em> into a Python object of a specific type.
 The converter is invoked for all SQLite values of type <em>typename</em>;
@@ -747,14 +749,14 @@ case-insensitively.</p>
 <a id="sqlite3-module-constants"></a>
 <h3 id="module-constants">Module constants</h3>
 <dl class="py data">
-  <dt id="py:data:sqlite3.LEGACY_TRANSACTION_CONTROL"><code class="sig-name">LEGACY_TRANSACTION_CONTROL</code></dt>
+  <dt id="py:data:sqlite3.LEGACY_TRANSACTION_CONTROL" data-pagefind-title="sqlite3.LEGACY_TRANSACTION_CONTROL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">LEGACY_TRANSACTION_CONTROL</code></dt>
   <dd><p>Set <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.autocommit"><code class="xref py attribute docutils literal">autocommit</code></a> to this constant to select
 old style (pre-Python 3.12) transaction control behaviour.
 See <a href="sqlite3.html#sqlite3-transaction-control-isolation-level">Transaction control via the isolation_level attribute</a> for more information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sqlite3.PARSE_DECLTYPES"><code class="sig-name">PARSE_DECLTYPES</code></dt>
+  <dt id="py:data:sqlite3.PARSE_DECLTYPES" data-pagefind-title="sqlite3.PARSE_DECLTYPES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PARSE_DECLTYPES</code></dt>
   <dd><p>Pass this flag value to the <em>detect_types</em> parameter of
 <a class="reference internal" href="sqlite3.html#py:function:sqlite3.connect"><code class="xref py function docutils literal">connect()</code></a> to look up a converter function using
 the declared types for each column.
@@ -780,7 +782,7 @@ Use <code class="xref py data docutils literal">PARSE_COLNAMES</code> to enforce
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sqlite3.PARSE_COLNAMES"><code class="sig-name">PARSE_COLNAMES</code></dt>
+  <dt id="py:data:sqlite3.PARSE_COLNAMES" data-pagefind-title="sqlite3.PARSE_COLNAMES" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PARSE_COLNAMES</code></dt>
   <dd><p>Pass this flag value to the <em>detect_types</em> parameter of
 <a class="reference internal" href="sqlite3.html#py:function:sqlite3.connect"><code class="xref py function docutils literal">connect()</code></a> to look up a converter function by
 using the type name, parsed from the query column name,
@@ -796,9 +798,9 @@ and the type name must be wrapped in square brackets (<code>[]</code>).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sqlite3.SQLITE_OK"><code class="sig-name">SQLITE_OK</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DENY"><code class="sig-name">SQLITE_DENY</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_IGNORE"><code class="sig-name">SQLITE_IGNORE</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_OK" data-pagefind-title="sqlite3.SQLITE_OK" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_OK</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DENY" data-pagefind-title="sqlite3.SQLITE_DENY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DENY</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_IGNORE" data-pagefind-title="sqlite3.SQLITE_IGNORE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_IGNORE</code></dt>
   <dd><p>Flags that should be returned by the <em>authorizer_callback</em> <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a>
 passed to <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.set_authorizer"><code class="xref py method docutils literal">Connection.set_authorizer()</code></a>, to indicate whether:</p>
 <ul>
@@ -812,13 +814,13 @@ passed to <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Con
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sqlite3.apilevel"><code class="sig-name">apilevel</code></dt>
+  <dt id="py:data:sqlite3.apilevel" data-pagefind-title="sqlite3.apilevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">apilevel</code></dt>
   <dd><p>String constant stating the supported DB-API level. Required by the DB-API.
 Hard-coded to <code>"2.0"</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sqlite3.paramstyle"><code class="sig-name">paramstyle</code></dt>
+  <dt id="py:data:sqlite3.paramstyle" data-pagefind-title="sqlite3.paramstyle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">paramstyle</code></dt>
   <dd><p>String constant stating the type of parameter marker formatting expected by
 the <code class="xref py module docutils literal">sqlite3</code> module. Required by the DB-API. Hard-coded to
 <code>"qmark"</code>.</p>
@@ -829,18 +831,18 @@ the <code class="xref py module docutils literal">sqlite3</code> module. Require
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sqlite3.sqlite_version"><code class="sig-name">sqlite_version</code></dt>
+  <dt id="py:data:sqlite3.sqlite_version" data-pagefind-title="sqlite3.sqlite_version" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqlite_version</code></dt>
   <dd><p>Version number of the runtime SQLite library as a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">string</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sqlite3.sqlite_version_info"><code class="sig-name">sqlite_version_info</code></dt>
+  <dt id="py:data:sqlite3.sqlite_version_info" data-pagefind-title="sqlite3.sqlite_version_info" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqlite_version_info</code></dt>
   <dd><p>Version number of the runtime SQLite library as a <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> of
 <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">integers</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:sqlite3.threadsafety"><code class="sig-name">threadsafety</code></dt>
+  <dt id="py:data:sqlite3.threadsafety" data-pagefind-title="sqlite3.threadsafety" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">threadsafety</code></dt>
   <dd><p>Integer constant required by the DB-API 2.0, stating the level of thread
 safety the <code class="xref py module docutils literal">sqlite3</code> module supports. This attribute is set based on
 the default <a href="https://sqlite.org/threadsafe.html">threading mode</a> the
@@ -917,22 +919,22 @@ connections and cursors</p>
 </dl>
 <a id="sqlite3-dbconfig-constants"></a>
 <dl class="py data">
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_DEFENSIVE"><code class="sig-name">SQLITE_DBCONFIG_DEFENSIVE</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_DQS_DDL"><code class="sig-name">SQLITE_DBCONFIG_DQS_DDL</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_DQS_DML"><code class="sig-name">SQLITE_DBCONFIG_DQS_DML</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_FKEY"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_FKEY</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_QPSG"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_QPSG</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_TRIGGER"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_TRIGGER</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_VIEW"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_VIEW</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_LEGACY_ALTER_TABLE"><code class="sig-name">SQLITE_DBCONFIG_LEGACY_ALTER_TABLE</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_LEGACY_FILE_FORMAT"><code class="sig-name">SQLITE_DBCONFIG_LEGACY_FILE_FORMAT</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE"><code class="sig-name">SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_RESET_DATABASE"><code class="sig-name">SQLITE_DBCONFIG_RESET_DATABASE</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_TRIGGER_EQP"><code class="sig-name">SQLITE_DBCONFIG_TRIGGER_EQP</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_TRUSTED_SCHEMA"><code class="sig-name">SQLITE_DBCONFIG_TRUSTED_SCHEMA</code></dt>
-  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_WRITABLE_SCHEMA"><code class="sig-name">SQLITE_DBCONFIG_WRITABLE_SCHEMA</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_DEFENSIVE" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_DEFENSIVE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_DEFENSIVE</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_DQS_DDL" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_DQS_DDL" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_DQS_DDL</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_DQS_DML" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_DQS_DML" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_DQS_DML</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_FKEY" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_ENABLE_FKEY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_FKEY</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_FTS3_TOKENIZER</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_QPSG" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_ENABLE_QPSG" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_QPSG</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_TRIGGER" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_ENABLE_TRIGGER" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_TRIGGER</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_ENABLE_VIEW" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_ENABLE_VIEW" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_ENABLE_VIEW</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_LEGACY_ALTER_TABLE" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_LEGACY_ALTER_TABLE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_LEGACY_ALTER_TABLE</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_LEGACY_FILE_FORMAT" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_LEGACY_FILE_FORMAT" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_LEGACY_FILE_FORMAT</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_RESET_DATABASE" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_RESET_DATABASE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_RESET_DATABASE</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_TRIGGER_EQP" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_TRIGGER_EQP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_TRIGGER_EQP</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_TRUSTED_SCHEMA" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_TRUSTED_SCHEMA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_TRUSTED_SCHEMA</code></dt>
+  <dt id="py:data:sqlite3.SQLITE_DBCONFIG_WRITABLE_SCHEMA" data-pagefind-title="sqlite3.SQLITE_DBCONFIG_WRITABLE_SCHEMA" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">SQLITE_DBCONFIG_WRITABLE_SCHEMA</code></dt>
   <dd><p>These constants are used for the <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.setconfig"><code class="xref py method docutils literal">Connection.setconfig()</code></a>
 and <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.getconfig"><code class="xref py method docutils literal">getconfig()</code></a> methods.</p>
 <p>The availability of these constants varies depending on the version of SQLite
@@ -958,7 +960,7 @@ Python was compiled with.</p>
 <a id="sqlite3-connection-objects"></a>
 <h3 id="connection-objects">Connection objects</h3>
 <dl class="py class">
-  <dt id="py:class:sqlite3.Connection"><em class="property">class</em> <code class="sig-name">Connection</code></dt>
+  <dt id="py:class:sqlite3.Connection" data-pagefind-title="sqlite3.Connection" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Connection</code></dt>
   <dd><p>Each open SQLite database is represented by a <code>Connection</code> object,
 which is created using <a class="reference internal" href="sqlite3.html#py:function:sqlite3.connect"><code class="xref py function docutils literal">sqlite3.connect()</code></a>.
 Their main purpose is creating <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> objects,
@@ -979,7 +981,7 @@ a <code class="xref py class docutils literal">Connection</code> object is delet
 </div>
 <p>An SQLite database connection has the following attributes and methods:</p>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.cursor"><code class="sig-name">cursor(factory=Cursor)</code></dt>
+  <dt id="py:method:sqlite3.Connection.cursor" data-pagefind-title="sqlite3.Connection.cursor" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">cursor(factory=Cursor)</code></dt>
   <dd><p>Create and return a <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> object.
 The cursor method accepts a single optional parameter <em>factory</em>. If
 supplied, this must be a <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> returning
@@ -987,7 +989,7 @@ an instance of <a class="reference internal" href="sqlite3.html#py:class:sqlite3
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.blobopen"><code class="sig-name">blobopen(table, column, rowid, /, *, readonly=False, name="main")</code></dt>
+  <dt id="py:method:sqlite3.Connection.blobopen" data-pagefind-title="sqlite3.Connection.blobopen" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">blobopen(table, column, rowid, /, *, readonly=False, name="main")</code></dt>
   <dd><p>Open a <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Blob"><code class="xref py class docutils literal">Blob</code></a> handle to an existing
 :abbr:`BLOB (Binary Large OBject)`.</p>
 <dl>
@@ -1025,7 +1027,7 @@ Use the SQL function <code>zeroblob</code> to create a blob with a fixed size.</
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.commit"><code class="sig-name">commit()</code></dt>
+  <dt id="py:method:sqlite3.Connection.commit" data-pagefind-title="sqlite3.Connection.commit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">commit()</code></dt>
   <dd><p>Commit any pending transaction to the database.
 If <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.autocommit"><code class="xref py attribute docutils literal">autocommit</code></a> is <code>True</code>, or there is no open transaction,
 this method does nothing.
@@ -1034,7 +1036,7 @@ opened if a pending transaction was committed by this method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.rollback"><code class="sig-name">rollback()</code></dt>
+  <dt id="py:method:sqlite3.Connection.rollback" data-pagefind-title="sqlite3.Connection.rollback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rollback()</code></dt>
   <dd><p>Roll back to the start of any pending transaction.
 If <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.autocommit"><code class="xref py attribute docutils literal">autocommit</code></a> is <code>True</code>, or there is no open transaction,
 this method does nothing.
@@ -1043,7 +1045,7 @@ opened if a pending transaction was rolled back by this method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:sqlite3.Connection.close" data-pagefind-title="sqlite3.Connection.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the database connection.
 If <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.autocommit"><code class="xref py attribute docutils literal">autocommit</code></a> is <code>False</code>,
 any pending transaction is implicitly rolled back.
@@ -1054,28 +1056,28 @@ to avoid losing pending changes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.execute"><code class="sig-name">execute(sql, parameters=(), /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.execute" data-pagefind-title="sqlite3.Connection.execute" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">execute(sql, parameters=(), /)</code></dt>
   <dd><p>Create a new <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> object and call
 <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Cursor.execute"><code class="xref py method docutils literal">execute()</code></a> on it with the given <em>sql</em> and <em>parameters</em>.
 Return the new cursor object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.executemany"><code class="sig-name">executemany(sql, parameters, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.executemany" data-pagefind-title="sqlite3.Connection.executemany" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">executemany(sql, parameters, /)</code></dt>
   <dd><p>Create a new <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> object and call
 <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Cursor.executemany"><code class="xref py method docutils literal">executemany()</code></a> on it with the given <em>sql</em> and <em>parameters</em>.
 Return the new cursor object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.executescript"><code class="sig-name">executescript(sql_script, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.executescript" data-pagefind-title="sqlite3.Connection.executescript" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">executescript(sql_script, /)</code></dt>
   <dd><p>Create a new <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> object and call
 <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Cursor.executescript"><code class="xref py method docutils literal">executescript()</code></a> on it with the given <em>sql_script</em>.
 Return the new cursor object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.create_function"><code class="sig-name">create_function(name, narg, func, *, deterministic=False)</code></dt>
+  <dt id="py:method:sqlite3.Connection.create_function" data-pagefind-title="sqlite3.Connection.create_function" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_function(name, narg, func, *, deterministic=False)</code></dt>
   <dd><p>Create or remove a user-defined SQL function.</p>
 <dl>
 <dt>:param str name:</dt>
@@ -1122,7 +1124,7 @@ These parameters will become positional-only in Python 3.15.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.create_aggregate"><code class="sig-name">create_aggregate(name, n_arg, aggregate_class)</code></dt>
+  <dt id="py:method:sqlite3.Connection.create_aggregate" data-pagefind-title="sqlite3.Connection.create_aggregate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_aggregate(name, n_arg, aggregate_class)</code></dt>
   <dd><p>Create or remove a user-defined SQL aggregate function.</p>
 <dl>
 <dt>:param str name:</dt>
@@ -1176,7 +1178,7 @@ These parameters will become positional-only in Python 3.15.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.create_window_function"><code class="sig-name">create_window_function(name, num_params, aggregate_class, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.create_window_function" data-pagefind-title="sqlite3.Connection.create_window_function" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_window_function(name, num_params, aggregate_class, /)</code></dt>
   <dd><p>Create or remove a user-defined aggregate window function.</p>
 <dl>
 <dt>:param str name:</dt>
@@ -1261,7 +1263,7 @@ which does not support aggregate window functions.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.create_collation"><code class="sig-name">create_collation(name, callable, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.create_collation" data-pagefind-title="sqlite3.Connection.create_collation" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">create_collation(name, callable, /)</code></dt>
   <dd><p>Create a collation named <em>name</em> using the collating function <em>callable</em>.
 <em>callable</em> is passed two <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">string</code></a> arguments,
 and it should return an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">integer</code></a>:</p>
@@ -1301,14 +1303,14 @@ ASCII characters were allowed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.interrupt"><code class="sig-name">interrupt()</code></dt>
+  <dt id="py:method:sqlite3.Connection.interrupt" data-pagefind-title="sqlite3.Connection.interrupt" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">interrupt()</code></dt>
   <dd><p>Call this method from a different thread to abort any queries that might
 be executing on the connection.
 Aborted queries will raise an <a class="reference internal" href="sqlite3.html#py:exception:sqlite3.OperationalError"><code class="xref py exception docutils literal">OperationalError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.set_authorizer"><code class="sig-name">set_authorizer(authorizer_callback)</code></dt>
+  <dt id="py:method:sqlite3.Connection.set_authorizer" data-pagefind-title="sqlite3.Connection.set_authorizer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_authorizer(authorizer_callback)</code></dt>
   <dd><p>Register <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> <em>authorizer_callback</em> to be invoked
 for each attempt to access a column of a table in the database.
 The callback should return one of <a class="reference internal" href="sqlite3.html#py:data:sqlite3.SQLITE_OK"><code class="xref py data docutils literal">SQLITE_OK</code></a>,
@@ -1337,7 +1339,7 @@ The parameter will become positional-only in Python 3.15.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.set_progress_handler"><code class="sig-name">set_progress_handler(progress_handler, n)</code></dt>
+  <dt id="py:method:sqlite3.Connection.set_progress_handler" data-pagefind-title="sqlite3.Connection.set_progress_handler" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_progress_handler(progress_handler, n)</code></dt>
   <dd><p>Register <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> <em>progress_handler</em> to be invoked for every <em>n</em>
 instructions of the SQLite virtual machine. This is useful if you want to
 get called from SQLite during long-running operations, for example to update
@@ -1355,7 +1357,7 @@ The parameter will become positional-only in Python 3.15.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.set_trace_callback"><code class="sig-name">set_trace_callback(trace_callback)</code></dt>
+  <dt id="py:method:sqlite3.Connection.set_trace_callback" data-pagefind-title="sqlite3.Connection.set_trace_callback" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">set_trace_callback(trace_callback)</code></dt>
   <dd><p>Register <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> <em>trace_callback</em> to be invoked
 for each SQL statement that is actually executed by the SQLite backend.</p>
 <p>The only argument passed to the callback is the statement (as
@@ -1384,7 +1386,7 @@ The parameter will become positional-only in Python 3.15.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.enable_load_extension"><code class="sig-name">enable_load_extension(enabled, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.enable_load_extension" data-pagefind-title="sqlite3.Connection.enable_load_extension" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enable_load_extension(enabled, /)</code></dt>
   <dd><p>Enable the SQLite engine to load SQLite extensions from shared libraries
 if <em>enabled</em> is <code>True</code>;
 else, disallow loading SQLite extensions.
@@ -1438,7 +1440,7 @@ to <strong class="program">configure</strong>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.load_extension"><code class="sig-name">load_extension(path, /, *, entrypoint=None)</code></dt>
+  <dt id="py:method:sqlite3.Connection.load_extension" data-pagefind-title="sqlite3.Connection.load_extension" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load_extension(path, /, *, entrypoint=None)</code></dt>
   <dd><p>Load an SQLite extension from a shared library.
 Enable extension loading with <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.enable_load_extension"><code class="xref py method docutils literal">enable_load_extension()</code></a> before
 calling this method.</p>
@@ -1472,7 +1474,7 @@ see the SQLite docs <a href="https://www.sqlite.org/loadext.html#loading_an_exte
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.iterdump"><code class="sig-name">iterdump(*, filter=None)</code></dt>
+  <dt id="py:method:sqlite3.Connection.iterdump" data-pagefind-title="sqlite3.Connection.iterdump" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">iterdump(*, filter=None)</code></dt>
   <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> to dump the database as SQL source code.
 Useful when saving an in-memory database for later restoration.
 Similar to the <code>.dump</code> command in the <strong class="program">sqlite3</strong> shell.</p>
@@ -1501,7 +1503,7 @@ If <code>None</code> (the default), all database objects will be included.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.backup"><code class="sig-name">backup(target, *, pages=-1, progress=None, name="main", sleep=0.250)</code></dt>
+  <dt id="py:method:sqlite3.Connection.backup" data-pagefind-title="sqlite3.Connection.backup" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">backup(target, *, pages=-1, progress=None, name="main", sleep=0.250)</code></dt>
   <dd><p>Create a backup of an SQLite database.</p>
 <p>Works even if the database is being accessed by other clients
 or concurrently by the same connection.</p>
@@ -1566,7 +1568,7 @@ to back up remaining pages.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.getlimit"><code class="sig-name">getlimit(category, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.getlimit" data-pagefind-title="sqlite3.Connection.getlimit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getlimit(category, /)</code></dt>
   <dd><p>Get a connection runtime limit.</p>
 <dl>
 <dt>:param int category:</dt>
@@ -1590,7 +1592,7 @@ for <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.setlimit"><code class="sig-name">setlimit(category, limit, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.setlimit" data-pagefind-title="sqlite3.Connection.setlimit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setlimit(category, limit, /)</code></dt>
   <dd><p>Set a connection runtime limit.
 Attempts to increase a limit above its hard upper bound are silently
 truncated to the hard upper bound. Regardless of whether or not the limit
@@ -1623,7 +1625,7 @@ for <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.getconfig"><code class="sig-name">getconfig(op, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.getconfig" data-pagefind-title="sqlite3.Connection.getconfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getconfig(op, /)</code></dt>
   <dd><p>Query a boolean connection configuration option.</p>
 <dl>
 <dt>:param int op:</dt>
@@ -1637,7 +1639,7 @@ for <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.setconfig"><code class="sig-name">setconfig(op, enable=True, /)</code></dt>
+  <dt id="py:method:sqlite3.Connection.setconfig" data-pagefind-title="sqlite3.Connection.setconfig" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setconfig(op, enable=True, /)</code></dt>
   <dd><p>Set a boolean connection configuration option.</p>
 <dl>
 <dt>:param int op:</dt>
@@ -1654,7 +1656,7 @@ for <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.serialize"><code class="sig-name">serialize(*, name="main")</code></dt>
+  <dt id="py:method:sqlite3.Connection.serialize" data-pagefind-title="sqlite3.Connection.serialize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">serialize(*, name="main")</code></dt>
   <dd><p>Serialize a database into a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.  For an
 ordinary on-disk database file, the serialization is just a copy of the
 disk file.  For an in-memory database or a “temp” database, the
@@ -1678,7 +1680,7 @@ serialize API.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Connection.deserialize"><code class="sig-name">deserialize(data, /, *, name="main")</code></dt>
+  <dt id="py:method:sqlite3.Connection.deserialize" data-pagefind-title="sqlite3.Connection.deserialize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">deserialize(data, /, *, name="main")</code></dt>
   <dd><p>Deserialize a <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.serialize"><code class="xref py method docutils literal">serialized</code></a> database into a
 <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection"><code class="xref py class docutils literal">Connection</code></a>.
 This method causes the database connection to disconnect from database
@@ -1714,7 +1716,7 @@ deserialize API.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Connection.autocommit"><code class="sig-name">autocommit</code></dt>
+  <dt id="py:attribute:sqlite3.Connection.autocommit" data-pagefind-title="sqlite3.Connection.autocommit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">autocommit</code></dt>
   <dd><p>This attribute controls <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0249/"><strong>PEP 249</strong></a>-compliant transaction behaviour.
 <code class="xref py attribute docutils literal">autocommit</code> has three allowed values:</p>
 <ul>
@@ -1746,7 +1748,7 @@ and changing it to <code>True</code> will commit any pending transaction.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Connection.in_transaction"><code class="sig-name">in_transaction</code></dt>
+  <dt id="py:attribute:sqlite3.Connection.in_transaction" data-pagefind-title="sqlite3.Connection.in_transaction" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">in_transaction</code></dt>
   <dd><p>This read-only attribute corresponds to the low-level SQLite
 <a href="https://www.sqlite.org/lang_transaction.html#implicit_versus_explicit_transactions">autocommit mode</a>.</p>
 <p><code>True</code> if a transaction is active (there are uncommitted changes),
@@ -1757,7 +1759,7 @@ and changing it to <code>True</code> will commit any pending transaction.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Connection.isolation_level"><code class="sig-name">isolation_level</code></dt>
+  <dt id="py:attribute:sqlite3.Connection.isolation_level" data-pagefind-title="sqlite3.Connection.isolation_level" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isolation_level</code></dt>
   <dd><p>Controls the <a href="sqlite3.html#sqlite3-transaction-control-isolation-level">legacy transaction handling mode</a> of <code class="xref py module docutils literal">sqlite3</code>.
 If set to <code>None</code>, transactions are never implicitly opened.
 If set to one of <code>"DEFERRED"</code>, <code>"IMMEDIATE"</code>, or <code>"EXCLUSIVE"</code>,
@@ -1775,7 +1777,7 @@ set to <a class="reference internal" href="sqlite3.html#py:data:sqlite3.LEGACY_T
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Connection.row_factory"><code class="sig-name">row_factory</code></dt>
+  <dt id="py:attribute:sqlite3.Connection.row_factory" data-pagefind-title="sqlite3.Connection.row_factory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">row_factory</code></dt>
   <dd><p>The initial <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Cursor.row_factory"><code class="xref py attribute docutils literal">row_factory</code></a>
 for <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> objects created from this connection.
 Assigning to this attribute does not affect the <code class="xref py attribute docutils literal">row_factory</code>
@@ -1786,7 +1788,7 @@ meaning each row is returned as a <a class="reference internal" href="stdtypes.h
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Connection.text_factory"><code class="sig-name">text_factory</code></dt>
+  <dt id="py:attribute:sqlite3.Connection.text_factory" data-pagefind-title="sqlite3.Connection.text_factory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">text_factory</code></dt>
   <dd><p>A <a class="reference internal" href="../glossary.html#term-callable"><span class="xref std std-term">callable</span></a> that accepts a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> parameter
 and returns a text representation of it.
 The callable is invoked for SQLite values with the <code>TEXT</code> data type.
@@ -1795,7 +1797,7 @@ By default, this attribute is set to <a class="reference internal" href="stdtype
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Connection.total_changes"><code class="sig-name">total_changes</code></dt>
+  <dt id="py:attribute:sqlite3.Connection.total_changes" data-pagefind-title="sqlite3.Connection.total_changes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">total_changes</code></dt>
   <dd><p>Return the total number of database rows that have been modified, inserted, or
 deleted since the database connection was opened.</p>
 </dd>
@@ -1818,12 +1820,12 @@ you can simply iterate over the cursor to fetch the resulting rows:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">row</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </blockquote>
 <dl class="py class">
-  <dt id="py:class:sqlite3.Cursor"><em class="property">class</em> <code class="sig-name">Cursor</code></dt>
+  <dt id="py:class:sqlite3.Cursor" data-pagefind-title="sqlite3.Cursor" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Cursor</code></dt>
   <dd><p>A <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> instance has the following attributes and methods.</p>
 <span id="index-0"></span>
 <span id="index-1"></span>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.execute"><code class="sig-name">execute(sql, parameters=(), /)</code></dt>
+  <dt id="py:method:sqlite3.Cursor.execute" data-pagefind-title="sqlite3.Cursor.execute" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">execute(sql, parameters=(), /)</code></dt>
   <dd><p>Execute a single SQL statement,
 optionally binding Python values using
 <a href="sqlite3.html#sqlite3-placeholders">placeholders</a>.</p>
@@ -1862,7 +1864,7 @@ and <em>parameters</em> is a sequence instead of a <a class="reference internal"
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.executemany"><code class="sig-name">executemany(sql, parameters, /)</code></dt>
+  <dt id="py:method:sqlite3.Cursor.executemany" data-pagefind-title="sqlite3.Cursor.executemany" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">executemany(sql, parameters, /)</code></dt>
   <dd><p>For every item in <em>parameters</em>,
 repeatedly execute the <a href="sqlite3.html#sqlite3-placeholders">parameterized</a>
 :abbr:`DML (Data Manipulation Language)` SQL statement <em>sql</em>.</p>
@@ -1909,7 +1911,7 @@ instead of <a class="reference internal" href="stdtypes.html#py:class:dict"><cod
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.executescript"><code class="sig-name">executescript(sql_script, /)</code></dt>
+  <dt id="py:method:sqlite3.Cursor.executescript" data-pagefind-title="sqlite3.Cursor.executescript" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">executescript(sql_script, /)</code></dt>
   <dd><p>Execute the SQL statements in <em>sql_script</em>.
 If the <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.autocommit"><code class="xref py attribute docutils literal">autocommit</code></a> is
 <a class="reference internal" href="sqlite3.html#py:data:sqlite3.LEGACY_TRANSACTION_CONTROL"><code class="xref py data docutils literal">LEGACY_TRANSACTION_CONTROL</code></a>
@@ -1931,7 +1933,7 @@ any transaction control must be added to <em>sql_script</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.fetchone"><code class="sig-name">fetchone()</code></dt>
+  <dt id="py:method:sqlite3.Cursor.fetchone" data-pagefind-title="sqlite3.Cursor.fetchone" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fetchone()</code></dt>
   <dd><p>If <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Cursor.row_factory"><code class="xref py attribute docutils literal">row_factory</code></a> is <code>None</code>,
 return the next row query result set as a <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a>.
 Else, pass it to the row factory and return its result.
@@ -1939,7 +1941,7 @@ Return <code>None</code> if no more data is available.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.fetchmany"><code class="sig-name">fetchmany(size=cursor.arraysize)</code></dt>
+  <dt id="py:method:sqlite3.Cursor.fetchmany" data-pagefind-title="sqlite3.Cursor.fetchmany" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fetchmany(size=cursor.arraysize)</code></dt>
   <dd><p>Return the next set of rows of a query result as a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>.
 Return an empty list if no more rows are available.</p>
 <p>The number of rows to fetch per call is specified by the <em>size</em> parameter.
@@ -1958,7 +1960,7 @@ value from one <a class="reference internal" href="sqlite3.html#py:method:sqlite
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.fetchall"><code class="sig-name">fetchall()</code></dt>
+  <dt id="py:method:sqlite3.Cursor.fetchall" data-pagefind-title="sqlite3.Cursor.fetchall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fetchall()</code></dt>
   <dd><p>Return all (remaining) rows of a query result as a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>.
 Return an empty list if no rows are available.
 Note that the <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Cursor.arraysize"><code class="xref py attribute docutils literal">arraysize</code></a> attribute can affect the performance of
@@ -1966,24 +1968,24 @@ this operation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:sqlite3.Cursor.close" data-pagefind-title="sqlite3.Cursor.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the cursor now (rather than whenever <code>__del__</code> is called).</p>
 <p>The cursor will be unusable from this point forward; a <a class="reference internal" href="sqlite3.html#py:exception:sqlite3.ProgrammingError"><code class="xref py exception docutils literal">ProgrammingError</code></a>
 exception will be raised if any operation is attempted with the cursor.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.setinputsizes"><code class="sig-name">setinputsizes(sizes, /)</code></dt>
+  <dt id="py:method:sqlite3.Cursor.setinputsizes" data-pagefind-title="sqlite3.Cursor.setinputsizes" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setinputsizes(sizes, /)</code></dt>
   <dd><p>Required by the DB-API. Does nothing in <code class="xref py module docutils literal">sqlite3</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Cursor.setoutputsize"><code class="sig-name">setoutputsize(size, column=None, /)</code></dt>
+  <dt id="py:method:sqlite3.Cursor.setoutputsize" data-pagefind-title="sqlite3.Cursor.setoutputsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setoutputsize(size, column=None, /)</code></dt>
   <dd><p>Required by the DB-API. Does nothing in <code class="xref py module docutils literal">sqlite3</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Cursor.arraysize"><code class="sig-name">arraysize</code></dt>
+  <dt id="py:attribute:sqlite3.Cursor.arraysize" data-pagefind-title="sqlite3.Cursor.arraysize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">arraysize</code></dt>
   <dd><p>Read/write attribute that controls the number of rows returned by <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Cursor.fetchmany"><code class="xref py method docutils literal">fetchmany()</code></a>.
 The default value is 1 which means a single row would be fetched per call.</p>
 <div class="versionchanged">
@@ -1993,7 +1995,7 @@ The default value is 1 which means a single row would be fetched per call.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Cursor.connection"><code class="sig-name">connection</code></dt>
+  <dt id="py:attribute:sqlite3.Cursor.connection" data-pagefind-title="sqlite3.Cursor.connection" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">connection</code></dt>
   <dd><p>Read-only attribute that provides the SQLite database <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection"><code class="xref py class docutils literal">Connection</code></a>
 belonging to the cursor.  A <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Cursor"><code class="xref py class docutils literal">Cursor</code></a> object created by
 calling <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.cursor"><code class="xref py method docutils literal">con.cursor()</code></a> will have a
@@ -2007,7 +2009,7 @@ True
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Cursor.description"><code class="sig-name">description</code></dt>
+  <dt id="py:attribute:sqlite3.Cursor.description" data-pagefind-title="sqlite3.Cursor.description" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">description</code></dt>
   <dd><p>Read-only attribute that provides the column names of the last query. To
 remain compatible with the Python DB API, it returns a 7-tuple for each
 column where the last six items of each tuple are <code>None</code>.</p>
@@ -2015,7 +2017,7 @@ column where the last six items of each tuple are <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Cursor.lastrowid"><code class="sig-name">lastrowid</code></dt>
+  <dt id="py:attribute:sqlite3.Cursor.lastrowid" data-pagefind-title="sqlite3.Cursor.lastrowid" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">lastrowid</code></dt>
   <dd><p>Read-only attribute that provides the row id of the last inserted row. It
 is only updated after successful <code>INSERT</code> or <code>REPLACE</code> statements
 using the <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Cursor.execute"><code class="xref py method docutils literal">execute()</code></a> method.  For other statements, after
@@ -2033,7 +2035,7 @@ the value of <code>lastrowid</code> is left unchanged.  The initial value of
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Cursor.rowcount"><code class="sig-name">rowcount</code></dt>
+  <dt id="py:attribute:sqlite3.Cursor.rowcount" data-pagefind-title="sqlite3.Cursor.rowcount" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">rowcount</code></dt>
   <dd><p>Read-only attribute that provides the number of modified rows for
 <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, and <code>REPLACE</code> statements;
 is <code>-1</code> for other statements,
@@ -2045,7 +2047,7 @@ This means that any resulting rows must be fetched in order for
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Cursor.row_factory"><code class="sig-name">row_factory</code></dt>
+  <dt id="py:attribute:sqlite3.Cursor.row_factory" data-pagefind-title="sqlite3.Cursor.row_factory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">row_factory</code></dt>
   <dd><p>Control how a row fetched from this <code class="xref py class docutils literal">Cursor</code> is represented.
 If <code>None</code>, a row is represented as a <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a>.
 Can be set to the included <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Row"><code class="xref py class docutils literal">sqlite3.Row</code></a>;
@@ -2065,7 +2067,7 @@ Assigning to this attribute does not affect
 <a id="sqlite3-row-objects"></a>
 <h3 id="row-objects">Row objects</h3>
 <dl class="py class">
-  <dt id="py:class:sqlite3.Row"><em class="property">class</em> <code class="sig-name">Row</code></dt>
+  <dt id="py:class:sqlite3.Row" data-pagefind-title="sqlite3.Row" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Row</code></dt>
   <dd><p>A <code class="xref py class docutils literal">Row</code> instance serves as a highly optimized
 <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Connection.row_factory"><code class="xref py attribute docutils literal">row_factory</code></a> for <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection"><code class="xref py class docutils literal">Connection</code></a> objects.
 It supports iteration, equality testing, <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len()</code></a>,
@@ -2074,7 +2076,7 @@ and <a class="reference internal" href="../glossary.html#term-mapping"><span cla
 if they have identical column names and values.</p>
 <p>See <a href="sqlite3.html#sqlite3-howto-row-factory">How to create and use row factories</a> for more details.</p>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Row.keys"><code class="sig-name">keys</code></dt>
+  <dt id="py:method:sqlite3.Row.keys" data-pagefind-title="sqlite3.Row.keys" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">keys</code></dt>
   <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> of column names as <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">strings</code></a>.
 Immediately after a query,
 it is the first member of each tuple in <a class="reference internal" href="sqlite3.html#py:attribute:sqlite3.Cursor.description"><code class="xref py attribute docutils literal">Cursor.description</code></a>.</p>
@@ -2089,7 +2091,7 @@ it is the first member of each tuple in <a class="reference internal" href="sqli
 <a id="sqlite3-blob-objects"></a>
 <h3 id="blob-objects">Blob objects</h3>
 <dl class="py class">
-  <dt id="py:class:sqlite3.Blob"><em class="property">class</em> <code class="sig-name">Blob</code></dt>
+  <dt id="py:class:sqlite3.Blob" data-pagefind-title="sqlite3.Blob" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Blob</code></dt>
   <dd><div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
@@ -2119,7 +2121,7 @@ handle is closed after use.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">greeting</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> outputs &quot;b&#39;Hello, world!&#39;&quot;</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">con</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Blob.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:sqlite3.Blob.close" data-pagefind-title="sqlite3.Blob.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Close the blob.</p>
 <p>The blob will be unusable from this point onward.  An
 <a class="reference internal" href="sqlite3.html#py:exception:sqlite3.Error"><code class="xref py class docutils literal">Error</code></a> (or subclass) exception will be raised if any
@@ -2127,7 +2129,7 @@ further operation is attempted with the blob.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Blob.read"><code class="sig-name">read(length=-1, /)</code></dt>
+  <dt id="py:method:sqlite3.Blob.read" data-pagefind-title="sqlite3.Blob.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read(length=-1, /)</code></dt>
   <dd><p>Read <em>length</em> bytes of data from the blob at the current offset position.
 If the end of the blob is reached, the data up to
 :abbr:`EOF (End of File)` will be returned.  When <em>length</em> is not
@@ -2136,19 +2138,19 @@ the blob.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Blob.write"><code class="sig-name">write(data, /)</code></dt>
+  <dt id="py:method:sqlite3.Blob.write" data-pagefind-title="sqlite3.Blob.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(data, /)</code></dt>
   <dd><p>Write <em>data</em> to the blob at the current offset.  This function cannot
 change the blob length.  Writing beyond the end of the blob will raise
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Blob.tell"><code class="sig-name">tell()</code></dt>
+  <dt id="py:method:sqlite3.Blob.tell" data-pagefind-title="sqlite3.Blob.tell" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tell()</code></dt>
   <dd><p>Return the current access position of the blob.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:sqlite3.Blob.seek"><code class="sig-name">seek(offset, origin=os.SEEK_SET, /)</code></dt>
+  <dt id="py:method:sqlite3.Blob.seek" data-pagefind-title="sqlite3.Blob.seek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seek(offset, origin=os.SEEK_SET, /)</code></dt>
   <dd><p>Set the current access position of the blob to <em>offset</em>.  The <em>origin</em>
 argument defaults to <a class="reference internal" href="os.html#py:data:os.SEEK_SET"><code class="xref py data docutils literal">os.SEEK_SET</code></a> (absolute blob positioning).
 Other values for <em>origin</em> are <a class="reference internal" href="os.html#py:data:os.SEEK_CUR"><code class="xref py data docutils literal">os.SEEK_CUR</code></a> (seek relative to the
@@ -2160,7 +2162,7 @@ end).</p>
 </dl>
 <h3 id="prepareprotocol-objects">PrepareProtocol objects</h3>
 <dl class="py class">
-  <dt id="py:class:sqlite3.PrepareProtocol"><em class="property">class</em> <code class="sig-name">PrepareProtocol</code></dt>
+  <dt id="py:class:sqlite3.PrepareProtocol" data-pagefind-title="sqlite3.PrepareProtocol" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">PrepareProtocol</code></dt>
   <dd><p>The PrepareProtocol type’s single purpose is to act as a <span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0246/"><strong>PEP 246</strong></a> style
 adaption protocol for objects that can <a href="sqlite3.html#sqlite3-conform">adapt themselves</a> to <a href="sqlite3.html#sqlite3-types">native SQLite types</a>.</p>
 </dd>
@@ -2169,7 +2171,7 @@ adaption protocol for objects that can <a href="sqlite3.html#sqlite3-conform">ad
 <h3 id="exceptions">Exceptions</h3>
 <p>The exception hierarchy is defined by the DB-API 2.0 (<span class="target" id="index-10"></span><a class="pep reference external" href="https://peps.python.org/pep-0249/"><strong>PEP 249</strong></a>).</p>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.Warning"><em class="property">exception</em> <code class="sig-name">Warning</code></dt>
+  <dt id="py:exception:sqlite3.Warning" data-pagefind-title="sqlite3.Warning" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Warning</code></dt>
   <dd><p>This exception is not currently raised by the <code class="xref py module docutils literal">sqlite3</code> module,
 but may be raised by applications using <code class="xref py module docutils literal">sqlite3</code>,
 for example if a user-defined function truncates data while inserting.
@@ -2177,14 +2179,14 @@ for example if a user-defined function truncates data while inserting.
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
+  <dt id="py:exception:sqlite3.Error" data-pagefind-title="sqlite3.Error" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>The base class of the other exceptions in this module.
 Use this to catch all errors with one single :keyword:`except` statement.
 <code>Error</code> is a subclass of <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>.</p>
 <p>If the exception originated from within the SQLite library,
 the following two attributes are added to the exception:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Error.sqlite_errorcode"><code class="sig-name">sqlite_errorcode</code></dt>
+  <dt id="py:attribute:sqlite3.Error.sqlite_errorcode" data-pagefind-title="sqlite3.Error.sqlite_errorcode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqlite_errorcode</code></dt>
   <dd><p>The numeric error code from the
 <a href="https://sqlite.org/rescode.html">SQLite API</a></p>
 <div class="versionadded">
@@ -2193,7 +2195,7 @@ the following two attributes are added to the exception:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:sqlite3.Error.sqlite_errorname"><code class="sig-name">sqlite_errorname</code></dt>
+  <dt id="py:attribute:sqlite3.Error.sqlite_errorname" data-pagefind-title="sqlite3.Error.sqlite_errorname" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">sqlite_errorname</code></dt>
   <dd><p>The symbolic name of the numeric error code
 from the <a href="https://sqlite.org/rescode.html">SQLite API</a></p>
 <div class="versionadded">
@@ -2204,7 +2206,7 @@ from the <a href="https://sqlite.org/rescode.html">SQLite API</a></p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.InterfaceError"><em class="property">exception</em> <code class="sig-name">InterfaceError</code></dt>
+  <dt id="py:exception:sqlite3.InterfaceError" data-pagefind-title="sqlite3.InterfaceError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InterfaceError</code></dt>
   <dd><p>Exception raised for misuse of the low-level SQLite C API.
 In other words, if this exception is raised, it probably indicates a bug in the
 <code class="xref py module docutils literal">sqlite3</code> module.
@@ -2212,7 +2214,7 @@ In other words, if this exception is raised, it probably indicates a bug in the
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.DatabaseError"><em class="property">exception</em> <code class="sig-name">DatabaseError</code></dt>
+  <dt id="py:exception:sqlite3.DatabaseError" data-pagefind-title="sqlite3.DatabaseError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">DatabaseError</code></dt>
   <dd><p>Exception raised for errors that are related to the database.
 This serves as the base exception for several types of database errors.
 It is only raised implicitly through the specialised subclasses.
@@ -2220,14 +2222,14 @@ It is only raised implicitly through the specialised subclasses.
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.DataError"><em class="property">exception</em> <code class="sig-name">DataError</code></dt>
+  <dt id="py:exception:sqlite3.DataError" data-pagefind-title="sqlite3.DataError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">DataError</code></dt>
   <dd><p>Exception raised for errors caused by problems with the processed data,
 like numeric values out of range, and strings which are too long.
 <code>DataError</code> is a subclass of <a class="reference internal" href="sqlite3.html#py:exception:sqlite3.DatabaseError"><code class="xref py exception docutils literal">DatabaseError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.OperationalError"><em class="property">exception</em> <code class="sig-name">OperationalError</code></dt>
+  <dt id="py:exception:sqlite3.OperationalError" data-pagefind-title="sqlite3.OperationalError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">OperationalError</code></dt>
   <dd><p>Exception raised for errors that are related to the database’s operation,
 and not necessarily under the control of the programmer.
 For example, the database path is not found,
@@ -2236,13 +2238,13 @@ or a transaction could not be processed.
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.IntegrityError"><em class="property">exception</em> <code class="sig-name">IntegrityError</code></dt>
+  <dt id="py:exception:sqlite3.IntegrityError" data-pagefind-title="sqlite3.IntegrityError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">IntegrityError</code></dt>
   <dd><p>Exception raised when the relational integrity of the database is affected,
 e.g. a foreign key check fails.  It is a subclass of <a class="reference internal" href="sqlite3.html#py:exception:sqlite3.DatabaseError"><code class="xref py exception docutils literal">DatabaseError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.InternalError"><em class="property">exception</em> <code class="sig-name">InternalError</code></dt>
+  <dt id="py:exception:sqlite3.InternalError" data-pagefind-title="sqlite3.InternalError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">InternalError</code></dt>
   <dd><p>Exception raised when SQLite encounters an internal error.
 If this is raised, it may indicate that there is a problem with the runtime
 SQLite library.
@@ -2250,7 +2252,7 @@ SQLite library.
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.ProgrammingError"><em class="property">exception</em> <code class="sig-name">ProgrammingError</code></dt>
+  <dt id="py:exception:sqlite3.ProgrammingError" data-pagefind-title="sqlite3.ProgrammingError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">ProgrammingError</code></dt>
   <dd><p>Exception raised for <code class="xref py module docutils literal">sqlite3</code> API programming errors,
 for example supplying the wrong number of bindings to a query,
 or trying to operate on a closed <a class="reference internal" href="sqlite3.html#py:class:sqlite3.Connection"><code class="xref py class docutils literal">Connection</code></a>.
@@ -2258,7 +2260,7 @@ or trying to operate on a closed <a class="reference internal" href="sqlite3.htm
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:sqlite3.NotSupportedError"><em class="property">exception</em> <code class="sig-name">NotSupportedError</code></dt>
+  <dt id="py:exception:sqlite3.NotSupportedError" data-pagefind-title="sqlite3.NotSupportedError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">NotSupportedError</code></dt>
   <dd><p>Exception raised in case a method or database API is not supported by the
 underlying SQLite library. For example, setting <em>deterministic</em> to
 <code>True</code> in <a class="reference internal" href="sqlite3.html#py:method:sqlite3.Connection.create_function"><code class="xref py method docutils literal">create_function()</code></a>, if the underlying SQLite library
@@ -2406,12 +2408,12 @@ The argument signature is as follows:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sqlite3</span></span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">h</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">v</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">filename</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sql</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span></pre></div>
 <p>Type <code>.quit</code> or CTRL-D to exit the shell.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:python--m-sqlite3-[-h]-[-v]-[filename]-[sql].-h"><a id="std:cmdoption:python--m-sqlite3-[-h]-[-v]-[filename]-[sql].--help"></a><code class="sig-name">-h, --help</code></dt>
+  <dt id="std:cmdoption:python--m-sqlite3-[-h]-[-v]-[filename]-[sql].-h" data-pagefind-title="python--m-sqlite3-[-h]-[-v]-[filename]-[sql].-h" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:python--m-sqlite3-[-h]-[-v]-[filename]-[sql].--help"></a><code class="sig-name">-h, --help</code></dt>
   <dd><p>Print CLI help.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:python--m-sqlite3-[-h]-[-v]-[filename]-[sql].-v"><a id="std:cmdoption:python--m-sqlite3-[-h]-[-v]-[filename]-[sql].--version"></a><code class="sig-name">-v, --version</code></dt>
+  <dt id="std:cmdoption:python--m-sqlite3-[-h]-[-v]-[filename]-[sql].-v" data-pagefind-title="python--m-sqlite3-[-h]-[-v]-[filename]-[sql].-v" data-pagefind-index-attrs="data-pagefind-title"><a id="std:cmdoption:python--m-sqlite3-[-h]-[-v]-[filename]-[sql].--version"></a><code class="sig-name">-v, --version</code></dt>
   <dd><p>Print underlying SQLite library version.</p>
 </dd>
 </dl>

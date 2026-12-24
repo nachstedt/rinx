@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data marshalling support — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -262,12 +264,12 @@ binary mode.</p>
 <p>The module supports several versions of the data format; see
 the <a class="reference internal" href="../library/marshal.html#py:module:marshal" title="marshal: Convert Python objects to streams of bytes and back (with different constraints)."><code class="xref py module docutils literal">Python module documentation</code></a> for details.</p>
 <dl class="c macro">
-  <dt id="c:macro:Py_MARSHAL_VERSION"><code class="sig-name">Py_MARSHAL_VERSION</code></dt>
+  <dt id="c:macro:Py_MARSHAL_VERSION" data-pagefind-title="Py_MARSHAL_VERSION" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">Py_MARSHAL_VERSION</code></dt>
   <dd><p>The current format version. See <a class="reference internal" href="../library/marshal.html#py:data:marshal.version"><code class="xref py data docutils literal">marshal.version</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMarshal_WriteLongToFile"><code class="sig-name">void PyMarshal_WriteLongToFile(long value, FILE *file, int version)</code></dt>
+  <dt id="c:function:PyMarshal_WriteLongToFile" data-pagefind-title="PyMarshal_WriteLongToFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMarshal_WriteLongToFile(long value, FILE *file, int version)</code></dt>
   <dd><p>Marshal a :c:expr:`long` integer, <em>value</em>, to <em>file</em>.  This will only write
 the least-significant 32 bits of <em>value</em>; regardless of the size of the
 native :c:expr:`long` type.  <em>version</em> indicates the file format.</p>
@@ -276,7 +278,7 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurre
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMarshal_WriteObjectToFile"><code class="sig-name">void PyMarshal_WriteObjectToFile(PyObject *value, FILE *file, int version)</code></dt>
+  <dt id="c:function:PyMarshal_WriteObjectToFile" data-pagefind-title="PyMarshal_WriteObjectToFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">void PyMarshal_WriteObjectToFile(PyObject *value, FILE *file, int version)</code></dt>
   <dd><p>Marshal a Python object, <em>value</em>, to <em>file</em>.
 <em>version</em> indicates the file format.</p>
 <p>This function can fail, in which case it sets the error indicator.
@@ -284,14 +286,14 @@ Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurre
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMarshal_WriteObjectToString"><code class="sig-name">PyObject* PyMarshal_WriteObjectToString(PyObject *value, int version)</code></dt>
+  <dt id="c:function:PyMarshal_WriteObjectToString" data-pagefind-title="PyMarshal_WriteObjectToString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMarshal_WriteObjectToString(PyObject *value, int version)</code></dt>
   <dd><p>Return a bytes object containing the marshalled representation of <em>value</em>.
 <em>version</em> indicates the file format.</p>
 </dd>
 </dl>
 <p>The following functions allow marshalled values to be read back in.</p>
 <dl class="c function">
-  <dt id="c:function:PyMarshal_ReadLongFromFile"><code class="sig-name">long PyMarshal_ReadLongFromFile(FILE *file)</code></dt>
+  <dt id="c:function:PyMarshal_ReadLongFromFile" data-pagefind-title="PyMarshal_ReadLongFromFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">long PyMarshal_ReadLongFromFile(FILE *file)</code></dt>
   <dd><p>Return a C :c:expr:`long` from the data stream in a :c:expr:`FILE*` opened
 for reading.  Only a 32-bit value can be read in using this function,
 regardless of the native size of :c:expr:`long`.</p>
@@ -300,7 +302,7 @@ regardless of the native size of :c:expr:`long`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMarshal_ReadShortFromFile"><code class="sig-name">int PyMarshal_ReadShortFromFile(FILE *file)</code></dt>
+  <dt id="c:function:PyMarshal_ReadShortFromFile" data-pagefind-title="PyMarshal_ReadShortFromFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">int PyMarshal_ReadShortFromFile(FILE *file)</code></dt>
   <dd><p>Return a C :c:expr:`short` from the data stream in a :c:expr:`FILE*` opened
 for reading.  Only a 16-bit value can be read in using this function,
 regardless of the native size of :c:expr:`short`.</p>
@@ -309,7 +311,7 @@ regardless of the native size of :c:expr:`short`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMarshal_ReadObjectFromFile"><code class="sig-name">PyObject* PyMarshal_ReadObjectFromFile(FILE *file)</code></dt>
+  <dt id="c:function:PyMarshal_ReadObjectFromFile" data-pagefind-title="PyMarshal_ReadObjectFromFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMarshal_ReadObjectFromFile(FILE *file)</code></dt>
   <dd><p>Return a Python object from the data stream in a :c:expr:`FILE*` opened for
 reading.</p>
 <p>On error, sets the appropriate exception (<a class="reference internal" href="../library/exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>
@@ -317,7 +319,7 @@ or <a class="reference internal" href="../library/exceptions.html#py:exception:T
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMarshal_ReadLastObjectFromFile"><code class="sig-name">PyObject* PyMarshal_ReadLastObjectFromFile(FILE *file)</code></dt>
+  <dt id="c:function:PyMarshal_ReadLastObjectFromFile" data-pagefind-title="PyMarshal_ReadLastObjectFromFile" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMarshal_ReadLastObjectFromFile(FILE *file)</code></dt>
   <dd><p>Return a Python object from the data stream in a :c:expr:`FILE*` opened for
 reading.  Unlike <a class="reference internal" href="marshal.html#c:function:PyMarshal_ReadObjectFromFile"><code class="xref c function docutils literal">PyMarshal_ReadObjectFromFile()</code></a>, this function
 assumes that no further objects will be read from the file, allowing it to
@@ -330,7 +332,7 @@ or <a class="reference internal" href="../library/exceptions.html#py:exception:T
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:PyMarshal_ReadObjectFromString"><code class="sig-name">PyObject* PyMarshal_ReadObjectFromString(const char *data, Py_ssize_t len)</code></dt>
+  <dt id="c:function:PyMarshal_ReadObjectFromString" data-pagefind-title="PyMarshal_ReadObjectFromString" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">PyObject* PyMarshal_ReadObjectFromString(const char *data, Py_ssize_t len)</code></dt>
   <dd><p>Return a Python object from the data stream in a byte buffer
 containing <em>len</em> bytes pointed to by <em>data</em>.</p>
 <p>On error, sets the appropriate exception (<a class="reference internal" href="../library/exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>

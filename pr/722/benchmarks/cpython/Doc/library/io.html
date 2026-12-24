@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>io — Core tools for working with streams — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -400,7 +402,7 @@
       
       <h1 id="io-core-tools-for-working-with-streams"><code class="xref py module docutils literal">io</code> — Core tools for working with streams</h1>
 <dl class="py module">
-  <dt id="py:module:io"><code class="sig-name">io</code></dt>
+  <dt id="py:module:io" data-pagefind-title="io" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">io</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -547,14 +549,14 @@ please consider using UTF-8 by default (i.e. <code>encoding="utf-8"</code>) for
 new APIs.</p>
 <h2 id="high-level-module-interface">High-level Module Interface</h2>
 <dl class="py data">
-  <dt id="py:data:io.DEFAULT_BUFFER_SIZE"><code class="sig-name">DEFAULT_BUFFER_SIZE</code></dt>
+  <dt id="py:data:io.DEFAULT_BUFFER_SIZE" data-pagefind-title="io.DEFAULT_BUFFER_SIZE" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">DEFAULT_BUFFER_SIZE</code></dt>
   <dd><p>An int containing the default buffer size used by the module’s buffered I/O
 classes.  <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> uses the file’s blksize (as obtained by
 <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>) if possible.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:io.open"><code class="sig-name">open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)</code></dt>
+  <dt id="py:function:io.open" data-pagefind-title="io.open" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)</code></dt>
   <dd><p>This is an alias for the builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> function.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -567,7 +569,7 @@ classes.  <a class="reference internal" href="functions.html#py:function:open"><
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:io.open_code"><code class="sig-name">open_code(path)</code></dt>
+  <dt id="py:function:io.open_code" data-pagefind-title="io.open_code" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">open_code(path)</code></dt>
   <dd><p>Opens the provided file with mode <code>'rb'</code>. This function should be used
 when the intent is to treat the contents as executable code.</p>
 <p><em>path</em> should be a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> and an absolute path.</p>
@@ -582,7 +584,7 @@ additional validation or preprocessing of the file.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:io.text_encoding"><code class="sig-name">text_encoding(encoding, stacklevel=2, /)</code></dt>
+  <dt id="py:function:io.text_encoding" data-pagefind-title="io.text_encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">text_encoding(encoding, stacklevel=2, /)</code></dt>
   <dd><p>This is a helper function for callables that use <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> or
 <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a> and have an <code>encoding=None</code> parameter.</p>
 <p>This function returns <em>encoding</em> if it is not <code>None</code>.
@@ -611,13 +613,13 @@ For example:</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:io.BlockingIOError"><em class="property">exception</em> <code class="sig-name">BlockingIOError</code></dt>
+  <dt id="py:exception:io.BlockingIOError" data-pagefind-title="io.BlockingIOError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">BlockingIOError</code></dt>
   <dd><p>This is a compatibility alias for the builtin <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a>
 exception.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:io.UnsupportedOperation"><em class="property">exception</em> <code class="sig-name">UnsupportedOperation</code></dt>
+  <dt id="py:exception:io.UnsupportedOperation" data-pagefind-title="io.UnsupportedOperation" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">UnsupportedOperation</code></dt>
   <dd><p>An exception inheriting <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> and <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> that is raised
 when an unsupported operation is called on a stream.</p>
 </dd>
@@ -738,7 +740,7 @@ and <code>readinto1</code></p>
 </table>
 <h3 id="i-o-base-classes">I/O Base Classes</h3>
 <dl class="py class">
-  <dt id="py:class:io.IOBase"><em class="property">class</em> <code class="sig-name">IOBase</code></dt>
+  <dt id="py:class:io.IOBase" data-pagefind-title="io.IOBase" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">IOBase</code></dt>
   <dd><p>The abstract base class for all I/O classes.</p>
 <p>This class provides empty abstract implementations for many methods
 that derived classes can override selectively; the default
@@ -767,7 +769,7 @@ character strings).  See <a class="reference internal" href="io.html#py:method:i
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">file</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">write</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Spam and eggs!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p><a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a> provides these data attributes and methods:</p>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:io.IOBase.close" data-pagefind-title="io.IOBase.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Flush and close this stream. This method has no effect if the file is
 already closed. Once the file is closed, any operation on the file
 (e.g. reading or writing) will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
@@ -776,37 +778,37 @@ only the first call, however, will have an effect.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:io.IOBase.closed"><code class="sig-name">closed</code></dt>
+  <dt id="py:attribute:io.IOBase.closed" data-pagefind-title="io.IOBase.closed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">closed</code></dt>
   <dd><p><code>True</code> if the stream is closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:io.IOBase.fileno" data-pagefind-title="io.IOBase.fileno" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fileno()</code></dt>
   <dd><p>Return the underlying file descriptor (an integer) of the stream if it
 exists.  An <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised if the IO object does not use a file
 descriptor.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:io.IOBase.flush" data-pagefind-title="io.IOBase.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>Flush the write buffers of the stream if applicable.  This does nothing
 for read-only and non-blocking streams.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.isatty"><code class="sig-name">isatty()</code></dt>
+  <dt id="py:method:io.IOBase.isatty" data-pagefind-title="io.IOBase.isatty" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">isatty()</code></dt>
   <dd><p>Return <code>True</code> if the stream is interactive (i.e., connected to
 a terminal/tty device).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.readable"><code class="sig-name">readable()</code></dt>
+  <dt id="py:method:io.IOBase.readable" data-pagefind-title="io.IOBase.readable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readable()</code></dt>
   <dd><p>Return <code>True</code> if the stream can be read from.
 If <code>False</code>, <code class="xref py method docutils literal">read()</code> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.readline"><code class="sig-name">readline(size=-1, /)</code></dt>
+  <dt id="py:method:io.IOBase.readline" data-pagefind-title="io.IOBase.readline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readline(size=-1, /)</code></dt>
   <dd><p>Read and return one line from the stream.  If <em>size</em> is specified, at
 most <em>size</em> bytes will be read.</p>
 <p>The line terminator is always <code>b'\n'</code> for binary files; for text files,
@@ -815,7 +817,7 @@ terminator(s) recognized.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.readlines"><code class="sig-name">readlines(hint=-1, /)</code></dt>
+  <dt id="py:method:io.IOBase.readlines" data-pagefind-title="io.IOBase.readlines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readlines(hint=-1, /)</code></dt>
   <dd><p>Read and return a list of lines from the stream.  <em>hint</em> can be specified
 to control the number of lines read: no more lines will be read if the
 total size (in bytes/characters) of all lines so far exceeds <em>hint</em>.</p>
@@ -826,7 +828,7 @@ line in file: ...</code> without calling <code class="xref py method docutils li
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.seek"><code class="sig-name">seek(offset, whence=os.SEEK_SET, /)</code></dt>
+  <dt id="py:method:io.IOBase.seek" data-pagefind-title="io.IOBase.seek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seek(offset, whence=os.SEEK_SET, /)</code></dt>
   <dd><p>Change the stream position to the given byte <em>offset</em>,
 interpreted relative to the position indicated by <em>whence</em>,
 and return the new absolute position.
@@ -855,18 +857,18 @@ for a file could depend on it being open in text or binary mode.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.seekable"><code class="sig-name">seekable()</code></dt>
+  <dt id="py:method:io.IOBase.seekable" data-pagefind-title="io.IOBase.seekable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seekable()</code></dt>
   <dd><p>Return <code>True</code> if the stream supports random access.  If <code>False</code>,
 <a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek()</code></a>, <a class="reference internal" href="io.html#py:method:io.IOBase.tell"><code class="xref py method docutils literal">tell()</code></a> and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.tell"><code class="sig-name">tell()</code></dt>
+  <dt id="py:method:io.IOBase.tell" data-pagefind-title="io.IOBase.tell" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tell()</code></dt>
   <dd><p>Return the current stream position.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.truncate"><code class="sig-name">truncate(size=None, /)</code></dt>
+  <dt id="py:method:io.IOBase.truncate" data-pagefind-title="io.IOBase.truncate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">truncate(size=None, /)</code></dt>
   <dd><p>Resize the stream to the given <em>size</em> in bytes (or the current position
 if <em>size</em> is not specified).  The current stream position isn’t changed.
 This resizing can extend or reduce the current file size.  In case of
@@ -880,20 +882,20 @@ is returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.writable"><code class="sig-name">writable()</code></dt>
+  <dt id="py:method:io.IOBase.writable" data-pagefind-title="io.IOBase.writable" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">writable()</code></dt>
   <dd><p>Return <code>True</code> if the stream supports writing.  If <code>False</code>,
 <code class="xref py method docutils literal">write()</code> and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.writelines"><code class="sig-name">writelines(lines, /)</code></dt>
+  <dt id="py:method:io.IOBase.writelines" data-pagefind-title="io.IOBase.writelines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">writelines(lines, /)</code></dt>
   <dd><p>Write a list of lines to the stream.  Line separators are not added, so it
 is usual for each of the lines provided to have a line separator at the
 end.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.IOBase.__del__"><code class="sig-name">__del__()</code></dt>
+  <dt id="py:method:io.IOBase.__del__" data-pagefind-title="io.IOBase.__del__" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">__del__()</code></dt>
   <dd><p>Prepare for object destruction. <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a> provides a default
 implementation of this method that calls the instance’s
 <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close()</code></a> method.</p>
@@ -902,7 +904,7 @@ implementation of this method that calls the instance’s
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.RawIOBase"><em class="property">class</em> <code class="sig-name">RawIOBase</code></dt>
+  <dt id="py:class:io.RawIOBase" data-pagefind-title="io.RawIOBase" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">RawIOBase</code></dt>
   <dd><p>Base class for raw binary streams.  It inherits from <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>.</p>
 <p>Raw binary streams typically provide low-level access to an underlying OS
 device or API, and do not try to encapsulate it in high-level primitives
@@ -911,7 +913,7 @@ in this page).</p>
 <p><a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> provides these methods in addition to those from
 <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py method">
-  <dt id="py:method:io.RawIOBase.read"><code class="sig-name">read(size=-1, /)</code></dt>
+  <dt id="py:method:io.RawIOBase.read" data-pagefind-title="io.RawIOBase.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read(size=-1, /)</code></dt>
   <dd><p>Read up to <em>size</em> bytes from the object and return them.  As a convenience,
 if <em>size</em> is unspecified or -1, all bytes until EOF are returned.
 Otherwise, only one system call is ever made.  Fewer than <em>size</em> bytes may
@@ -924,13 +926,13 @@ If the object is in non-blocking mode and no bytes are available,
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.RawIOBase.readall"><code class="sig-name">readall()</code></dt>
+  <dt id="py:method:io.RawIOBase.readall" data-pagefind-title="io.RawIOBase.readall" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readall()</code></dt>
   <dd><p>Read and return all the bytes from the stream until EOF, using multiple
 calls to the stream if necessary.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.RawIOBase.readinto"><code class="sig-name">readinto(b, /)</code></dt>
+  <dt id="py:method:io.RawIOBase.readinto" data-pagefind-title="io.RawIOBase.readinto" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readinto(b, /)</code></dt>
   <dd><p>Read bytes into a pre-allocated, writable
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>b</em>, and return the
 number of bytes read.  For example, <em>b</em> might be a <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.
@@ -939,7 +941,7 @@ are available, <code>None</code> is returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.RawIOBase.write"><code class="sig-name">write(b, /)</code></dt>
+  <dt id="py:method:io.RawIOBase.write" data-pagefind-title="io.RawIOBase.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(b, /)</code></dt>
   <dd><p>Write the given <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>, <em>b</em>, to the
 underlying raw stream, and return the number of
 bytes written.  This can be less than the length of <em>b</em> in
@@ -954,7 +956,7 @@ during the method call.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.BufferedIOBase"><em class="property">class</em> <code class="sig-name">BufferedIOBase</code></dt>
+  <dt id="py:class:io.BufferedIOBase" data-pagefind-title="io.BufferedIOBase" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BufferedIOBase</code></dt>
   <dd><p>Base class for binary streams that support some kind of buffering.
 It inherits from <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>.</p>
 <p>The main difference with <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> is that methods <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a>,
@@ -972,14 +974,14 @@ implementation that defers to <a class="reference internal" href="io.html#py:met
 <p><a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> provides or overrides these data attributes and
 methods in addition to those from <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:io.BufferedIOBase.raw"><code class="sig-name">raw</code></dt>
+  <dt id="py:attribute:io.BufferedIOBase.raw" data-pagefind-title="io.BufferedIOBase.raw" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">raw</code></dt>
   <dd><p>The underlying raw stream (a <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> instance) that
 <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> deals with.  This is not part of the
 <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> API and may not exist on some implementations.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedIOBase.detach"><code class="sig-name">detach()</code></dt>
+  <dt id="py:method:io.BufferedIOBase.detach" data-pagefind-title="io.BufferedIOBase.detach" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">detach()</code></dt>
   <dd><p>Separate the underlying raw stream from the buffer and return it.</p>
 <p>After the raw stream has been detached, the buffer is in an unusable
 state.</p>
@@ -992,7 +994,7 @@ raw stream to return from this method.  They raise
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedIOBase.read"><code class="sig-name">read(size=-1, /)</code></dt>
+  <dt id="py:method:io.BufferedIOBase.read" data-pagefind-title="io.BufferedIOBase.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read(size=-1, /)</code></dt>
   <dd><p>Read and return up to <em>size</em> bytes. If the argument is omitted, <code>None</code>,
 or negative read as much as possible.</p>
 <p>Fewer bytes may be returned than requested. An empty <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object
@@ -1015,7 +1017,7 @@ available. <a class="reference internal" href="io.html#py:module:io" title="io: 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedIOBase.read1"><code class="sig-name">read1(size=-1, /)</code></dt>
+  <dt id="py:method:io.BufferedIOBase.read1" data-pagefind-title="io.BufferedIOBase.read1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read1(size=-1, /)</code></dt>
   <dd><p>Read and return up to <em>size</em> bytes, calling <a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a>
 which may retry if <a class="reference internal" href="errno.html#py:data:errno.EINTR"><code class="xref py data docutils literal">EINTR</code></a> is encountered per
 <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a>. If <em>size</em> is <code>-1</code> or not provided, the implementation will
@@ -1029,7 +1031,7 @@ available. <a class="reference internal" href="io.html#py:module:io" title="io: 
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedIOBase.readinto"><code class="sig-name">readinto(b, /)</code></dt>
+  <dt id="py:method:io.BufferedIOBase.readinto" data-pagefind-title="io.BufferedIOBase.readinto" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readinto(b, /)</code></dt>
   <dd><p>Read bytes into a pre-allocated, writable
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>b</em> and return the number of bytes read.
 For example, <em>b</em> might be a <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.</p>
@@ -1040,7 +1042,7 @@ blocking-mode, and has no data available at the moment.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedIOBase.readinto1"><code class="sig-name">readinto1(b, /)</code></dt>
+  <dt id="py:method:io.BufferedIOBase.readinto1" data-pagefind-title="io.BufferedIOBase.readinto1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readinto1(b, /)</code></dt>
   <dd><p>Read bytes into a pre-allocated, writable
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>b</em>, using at most one call to
 the underlying raw stream’s <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read()</code></a> (or
@@ -1053,7 +1055,7 @@ blocking-mode, and has no data available at the moment.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedIOBase.write"><code class="sig-name">write(b, /)</code></dt>
+  <dt id="py:method:io.BufferedIOBase.write" data-pagefind-title="io.BufferedIOBase.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(b, /)</code></dt>
   <dd><p>Write the given <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>, <em>b</em>, and return the number
 of bytes written (always equal to the length of <em>b</em> in bytes, since if
 the write fails an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> will be raised).  Depending on the
@@ -1071,7 +1073,7 @@ so the implementation should only access <em>b</em> during the method call.</p>
 </dl>
 <h3 id="raw-file-i-o">Raw File I/O</h3>
 <dl class="py class">
-  <dt id="py:class:io.FileIO"><em class="property">class</em> <code class="sig-name">FileIO(name, mode='r', closefd=True, opener=None)</code></dt>
+  <dt id="py:class:io.FileIO" data-pagefind-title="io.FileIO" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FileIO(name, mode='r', closefd=True, opener=None)</code></dt>
   <dd><p>A raw binary stream representing an OS-level file containing bytes data.  It
 inherits from <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a>.</p>
 <p>The <em>name</em> can be one of two things:</p>
@@ -1116,12 +1118,12 @@ The <code>'x'</code> mode was added.</p>
 <p><a class="reference internal" href="io.html#py:class:io.FileIO"><code class="xref py class docutils literal">FileIO</code></a> provides these data attributes in addition to those from
 <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> and <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:io.FileIO.mode"><code class="sig-name">mode</code></dt>
+  <dt id="py:attribute:io.FileIO.mode" data-pagefind-title="io.FileIO.mode" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mode</code></dt>
   <dd><p>The mode as given in the constructor.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:io.FileIO.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:io.FileIO.name" data-pagefind-title="io.FileIO.name" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">name</code></dt>
   <dd><p>The file name.  This is the file descriptor of the file when no name is
 given in the constructor.</p>
 </dd>
@@ -1132,7 +1134,7 @@ given in the constructor.</p>
 <p>Buffered I/O streams provide a higher-level interface to an I/O device
 than raw I/O does.</p>
 <dl class="py class">
-  <dt id="py:class:io.BytesIO"><em class="property">class</em> <code class="sig-name">BytesIO(initial_bytes=b'')</code></dt>
+  <dt id="py:class:io.BytesIO" data-pagefind-title="io.BytesIO" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BytesIO(initial_bytes=b'')</code></dt>
   <dd><p>A binary stream using an in-memory bytes buffer.  It inherits from
 <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>.  The buffer is discarded when the
 <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close()</code></a> method is called.</p>
@@ -1141,7 +1143,7 @@ contains initial data.</p>
 <p><a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a> provides or overrides these methods in addition to those
 from <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> and <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py method">
-  <dt id="py:method:io.BytesIO.getbuffer"><code class="sig-name">getbuffer()</code></dt>
+  <dt id="py:method:io.BytesIO.getbuffer" data-pagefind-title="io.BytesIO.getbuffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getbuffer()</code></dt>
   <dd><p>Return a readable and writable view over the contents of the buffer
 without copying them.  Also, mutating the view will transparently
 update the contents of the buffer:</p>
@@ -1162,12 +1164,12 @@ resized or closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BytesIO.getvalue"><code class="sig-name">getvalue()</code></dt>
+  <dt id="py:method:io.BytesIO.getvalue" data-pagefind-title="io.BytesIO.getvalue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getvalue()</code></dt>
   <dd><p>Return <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> containing the entire contents of the buffer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BytesIO.read1"><code class="sig-name">read1(size=-1, /)</code></dt>
+  <dt id="py:method:io.BytesIO.read1" data-pagefind-title="io.BytesIO.read1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read1(size=-1, /)</code></dt>
   <dd><p>In <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>, this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
@@ -1176,7 +1178,7 @@ resized or closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BytesIO.readinto1"><code class="sig-name">readinto1(b, /)</code></dt>
+  <dt id="py:method:io.BytesIO.readinto1" data-pagefind-title="io.BytesIO.readinto1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readinto1(b, /)</code></dt>
   <dd><p>In <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>, this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -1186,7 +1188,7 @@ resized or closed.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.BufferedReader"><em class="property">class</em> <code class="sig-name">BufferedReader(raw, buffer_size=DEFAULT_BUFFER_SIZE)</code></dt>
+  <dt id="py:class:io.BufferedReader" data-pagefind-title="io.BufferedReader" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BufferedReader(raw, buffer_size=DEFAULT_BUFFER_SIZE)</code></dt>
   <dd><p>A buffered binary stream providing higher-level access to a readable, non
 seekable <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> raw binary stream.  It inherits from
 <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>.</p>
@@ -1199,19 +1201,19 @@ The buffered data can then be returned directly on subsequent reads.</p>
 <p><a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> provides or overrides these methods in addition to
 those from <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> and <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py method">
-  <dt id="py:method:io.BufferedReader.peek"><code class="sig-name">peek(size=0, /)</code></dt>
+  <dt id="py:method:io.BufferedReader.peek" data-pagefind-title="io.BufferedReader.peek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">peek(size=0, /)</code></dt>
   <dd><p>Return bytes from the stream without advancing the position. The number of
 bytes returned may be less or more than requested. If the underlying raw
 stream is non-blocking and the operation would block, returns empty bytes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedReader.read"><code class="sig-name">read(size=-1, /)</code></dt>
+  <dt id="py:method:io.BufferedReader.read" data-pagefind-title="io.BufferedReader.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read(size=-1, /)</code></dt>
   <dd><p>In <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">io.BufferedIOBase.read()</code></a></p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedReader.read1"><code class="sig-name">read1(size=-1, /)</code></dt>
+  <dt id="py:method:io.BufferedReader.read1" data-pagefind-title="io.BufferedReader.read1" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read1(size=-1, /)</code></dt>
   <dd><p>In <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read1"><code class="xref py method docutils literal">io.BufferedIOBase.read1()</code></a></p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
@@ -1222,7 +1224,7 @@ stream is non-blocking and the operation would block, returns empty bytes.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.BufferedWriter"><em class="property">class</em> <code class="sig-name">BufferedWriter(raw, buffer_size=DEFAULT_BUFFER_SIZE)</code></dt>
+  <dt id="py:class:io.BufferedWriter" data-pagefind-title="io.BufferedWriter" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BufferedWriter(raw, buffer_size=DEFAULT_BUFFER_SIZE)</code></dt>
   <dd><p>A buffered binary stream providing higher-level access to a writeable, non
 seekable <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> raw binary stream.  It inherits from
 <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>.</p>
@@ -1245,13 +1247,13 @@ object under various conditions, including:</p>
 <p><a class="reference internal" href="io.html#py:class:io.BufferedWriter"><code class="xref py class docutils literal">BufferedWriter</code></a> provides or overrides these methods in addition to
 those from <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> and <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py method">
-  <dt id="py:method:io.BufferedWriter.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:io.BufferedWriter.flush" data-pagefind-title="io.BufferedWriter.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>Force bytes held in the buffer into the raw stream.  A
 <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> should be raised if the raw stream blocks.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.BufferedWriter.write"><code class="sig-name">write(b, /)</code></dt>
+  <dt id="py:method:io.BufferedWriter.write" data-pagefind-title="io.BufferedWriter.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(b, /)</code></dt>
   <dd><p>Write the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>, <em>b</em>, and return the
 number of bytes written.  When in non-blocking mode, a
 <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> with <a class="reference internal" href="exceptions.html#py:attribute:BlockingIOError.characters_written"><code class="xref py attribute docutils literal">BlockingIOError.characters_written</code></a> set
@@ -1261,7 +1263,7 @@ is raised if the buffer needs to be written out but the raw stream blocks.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.BufferedRandom"><em class="property">class</em> <code class="sig-name">BufferedRandom(raw, buffer_size=DEFAULT_BUFFER_SIZE)</code></dt>
+  <dt id="py:class:io.BufferedRandom" data-pagefind-title="io.BufferedRandom" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BufferedRandom(raw, buffer_size=DEFAULT_BUFFER_SIZE)</code></dt>
   <dd><p>A buffered binary stream providing higher-level access to a seekable
 <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> raw binary stream.  It inherits from <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a>
 and <a class="reference internal" href="io.html#py:class:io.BufferedWriter"><code class="xref py class docutils literal">BufferedWriter</code></a>.</p>
@@ -1274,7 +1276,7 @@ in the first argument.  If the <em>buffer_size</em> is omitted it defaults to
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.BufferedRWPair"><em class="property">class</em> <code class="sig-name">BufferedRWPair(reader, writer, buffer_size=DEFAULT_BUFFER_SIZE, /)</code></dt>
+  <dt id="py:class:io.BufferedRWPair" data-pagefind-title="io.BufferedRWPair" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BufferedRWPair(reader, writer, buffer_size=DEFAULT_BUFFER_SIZE, /)</code></dt>
   <dd><p>A buffered binary stream providing higher-level access to two non seekable
 <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> raw binary streams—one readable, the other writeable.
 It inherits from <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>.</p>
@@ -1294,31 +1296,31 @@ as reader and writer; use <a class="reference internal" href="io.html#py:class:i
 </dl>
 <h3 id="text-i-o-1">Text I/O</h3>
 <dl class="py class">
-  <dt id="py:class:io.TextIOBase"><em class="property">class</em> <code class="sig-name">TextIOBase</code></dt>
+  <dt id="py:class:io.TextIOBase" data-pagefind-title="io.TextIOBase" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TextIOBase</code></dt>
   <dd><p>Base class for text streams.  This class provides a character and line based
 interface to stream I/O.  It inherits from <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>.</p>
 <p><a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a> provides or overrides these data attributes and
 methods in addition to those from <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:io.TextIOBase.encoding"><code class="sig-name">encoding</code></dt>
+  <dt id="py:attribute:io.TextIOBase.encoding" data-pagefind-title="io.TextIOBase.encoding" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encoding</code></dt>
   <dd><p>The name of the encoding used to decode the stream’s bytes into
 strings, and to encode strings into bytes.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:io.TextIOBase.errors"><code class="sig-name">errors</code></dt>
+  <dt id="py:attribute:io.TextIOBase.errors" data-pagefind-title="io.TextIOBase.errors" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">errors</code></dt>
   <dd><p>The error setting of the decoder or encoder.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:io.TextIOBase.newlines"><code class="sig-name">newlines</code></dt>
+  <dt id="py:attribute:io.TextIOBase.newlines" data-pagefind-title="io.TextIOBase.newlines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">newlines</code></dt>
   <dd><p>A string, a tuple of strings, or <code>None</code>, indicating the newlines
 translated so far.  Depending on the implementation and the initial
 constructor flags, this may not be available.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:io.TextIOBase.buffer"><code class="sig-name">buffer</code></dt>
+  <dt id="py:attribute:io.TextIOBase.buffer" data-pagefind-title="io.TextIOBase.buffer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">buffer</code></dt>
   <dd><p>The underlying binary buffer (a <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>
 or <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> instance) that <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a> deals with.
 This is not part of the <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a> API and may not exist
@@ -1326,7 +1328,7 @@ in some implementations.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOBase.detach"><code class="sig-name">detach()</code></dt>
+  <dt id="py:method:io.TextIOBase.detach" data-pagefind-title="io.TextIOBase.detach" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">detach()</code></dt>
   <dd><p>Separate the underlying binary buffer from the <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a> and
 return it.</p>
 <p>After the underlying buffer has been detached, the <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a> is
@@ -1340,20 +1342,20 @@ raise <a class="reference internal" href="io.html#py:exception:io.UnsupportedOpe
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOBase.read"><code class="sig-name">read(size=-1, /)</code></dt>
+  <dt id="py:method:io.TextIOBase.read" data-pagefind-title="io.TextIOBase.read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read(size=-1, /)</code></dt>
   <dd><p>Read and return at most <em>size</em> characters from the stream as a single
 <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.  If <em>size</em> is negative or <code>None</code>, reads until EOF.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOBase.readline"><code class="sig-name">readline(size=-1, /)</code></dt>
+  <dt id="py:method:io.TextIOBase.readline" data-pagefind-title="io.TextIOBase.readline" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">readline(size=-1, /)</code></dt>
   <dd><p>Read until newline or EOF and return a single <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.  If the stream is
 already at EOF, an empty string is returned.</p>
 <p>If <em>size</em> is specified, at most <em>size</em> characters will be read.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOBase.seek"><code class="sig-name">seek(offset, whence=SEEK_SET, /)</code></dt>
+  <dt id="py:method:io.TextIOBase.seek" data-pagefind-title="io.TextIOBase.seek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seek(offset, whence=SEEK_SET, /)</code></dt>
   <dd><p>Change the stream position to the given <em>offset</em>.  Behaviour depends on
 the <em>whence</em> parameter.  The default value for <em>whence</em> is
 <code class="xref py data docutils literal">SEEK_SET</code>.</p>
@@ -1379,14 +1381,14 @@ are unsupported).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOBase.tell"><code class="sig-name">tell()</code></dt>
+  <dt id="py:method:io.TextIOBase.tell" data-pagefind-title="io.TextIOBase.tell" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tell()</code></dt>
   <dd><p>Return the current stream position as an opaque number.  The number
 does not usually represent a number of bytes in the underlying
 binary storage.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOBase.write"><code class="sig-name">write(s, /)</code></dt>
+  <dt id="py:method:io.TextIOBase.write" data-pagefind-title="io.TextIOBase.write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(s, /)</code></dt>
   <dd><p>Write the string <em>s</em> to the stream and return the number of characters
 written.</p>
 </dd>
@@ -1394,7 +1396,7 @@ written.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.TextIOWrapper"><em class="property">class</em> <code class="sig-name">TextIOWrapper(buffer, encoding=None, errors=None, newline=None, line_buffering=False, write_through=False)</code></dt>
+  <dt id="py:class:io.TextIOWrapper" data-pagefind-title="io.TextIOWrapper" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TextIOWrapper(buffer, encoding=None, errors=None, newline=None, line_buffering=False, write_through=False)</code></dt>
   <dd><p>A buffered text stream providing higher-level access to a
 <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> buffered binary stream.  It inherits from
 <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a>.</p>
@@ -1463,12 +1465,12 @@ may be raised if a read operation cannot be completed immediately.</p>
 <p><a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a> provides these data attributes and methods in
 addition to those from <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a> and <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:io.TextIOWrapper.line_buffering"><code class="sig-name">line_buffering</code></dt>
+  <dt id="py:attribute:io.TextIOWrapper.line_buffering" data-pagefind-title="io.TextIOWrapper.line_buffering" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">line_buffering</code></dt>
   <dd><p>Whether line buffering is enabled.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:io.TextIOWrapper.write_through"><code class="sig-name">write_through</code></dt>
+  <dt id="py:attribute:io.TextIOWrapper.write_through" data-pagefind-title="io.TextIOWrapper.write_through" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write_through</code></dt>
   <dd><p>Whether writes are passed immediately to the underlying binary
 buffer.</p>
 <div class="versionadded">
@@ -1477,7 +1479,7 @@ buffer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOWrapper.reconfigure"><code class="sig-name">reconfigure(*, encoding=None, errors=None, newline=None, line_buffering=None, write_through=None)</code></dt>
+  <dt id="py:method:io.TextIOWrapper.reconfigure" data-pagefind-title="io.TextIOWrapper.reconfigure" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reconfigure(*, encoding=None, errors=None, newline=None, line_buffering=None, write_through=None)</code></dt>
   <dd><p>Reconfigure this text stream using new settings for <em>encoding</em>,
 <em>errors</em>, <em>newline</em>, <em>line_buffering</em> and <em>write_through</em>.</p>
 <p>Parameters not specified keep current settings, except
@@ -1498,7 +1500,7 @@ new parameters.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOWrapper.seek"><code class="sig-name">seek(cookie, whence=os.SEEK_SET, /)</code></dt>
+  <dt id="py:method:io.TextIOWrapper.seek" data-pagefind-title="io.TextIOWrapper.seek" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">seek(cookie, whence=os.SEEK_SET, /)</code></dt>
   <dd><p>Set the stream position.
 Return the new stream position as an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.</p>
 <p>Four operations are supported,
@@ -1523,7 +1525,7 @@ and may raise exceptions.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:io.TextIOWrapper.tell"><code class="sig-name">tell()</code></dt>
+  <dt id="py:method:io.TextIOWrapper.tell" data-pagefind-title="io.TextIOWrapper.tell" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tell()</code></dt>
   <dd><p>Return the stream position as an opaque number.
 The return value of <code class="xref py method docutils literal">tell()</code> can be given as input to <a class="reference internal" href="io.html#py:method:io.TextIOWrapper.seek"><code class="xref py method docutils literal">seek()</code></a>,
 to restore a previous stream position.</p>
@@ -1532,7 +1534,7 @@ to restore a previous stream position.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.StringIO"><em class="property">class</em> <code class="sig-name">StringIO(initial_value='', newline='\n')</code></dt>
+  <dt id="py:class:io.StringIO" data-pagefind-title="io.StringIO" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">StringIO(initial_value='', newline='\n')</code></dt>
   <dd><p>A text stream using an in-memory text buffer.  It inherits from
 <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a>.</p>
 <p>The text buffer is discarded when the <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close()</code></a> method is
@@ -1551,7 +1553,7 @@ newlines are written as <code>\n</code> on all platforms.</p>
 <p><a class="reference internal" href="io.html#py:class:io.StringIO"><code class="xref py class docutils literal">StringIO</code></a> provides this method in addition to those from
 <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a> and <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>:</p>
 <dl class="py method">
-  <dt id="py:method:io.StringIO.getvalue"><code class="sig-name">getvalue()</code></dt>
+  <dt id="py:method:io.StringIO.getvalue" data-pagefind-title="io.StringIO.getvalue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getvalue()</code></dt>
   <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> containing the entire contents of the buffer.
 Newlines are decoded as if by <a class="reference internal" href="io.html#py:method:io.TextIOBase.read"><code class="xref py method docutils literal">read()</code></a>, although
 the stream position is not changed.</p>
@@ -1576,7 +1578,7 @@ the stream position is not changed.</p>
 </dl>
 <span id="index-2"></span>
 <dl class="py class">
-  <dt id="py:class:io.IncrementalNewlineDecoder"><em class="property">class</em> <code class="sig-name">IncrementalNewlineDecoder</code></dt>
+  <dt id="py:class:io.IncrementalNewlineDecoder" data-pagefind-title="io.IncrementalNewlineDecoder" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">IncrementalNewlineDecoder</code></dt>
   <dd><p>A helper codec that decodes newlines for <a class="reference internal" href="../glossary.html#term-universal-newlines"><span class="xref std std-term">universal newlines</span></a> mode.
 It inherits from <a class="reference internal" href="codecs.html#py:class:codecs.IncrementalDecoder"><code class="xref py class docutils literal">codecs.IncrementalDecoder</code></a>.</p>
 </dd>
@@ -1586,7 +1588,7 @@ It inherits from <a class="reference internal" href="codecs.html#py:class:codecs
 arguments for simple stream reading or writing operations. They are decorated
 with :deco:`typing.runtime_checkable`.</p>
 <dl class="py class">
-  <dt id="py:class:io.Reader[T]"><em class="property">class</em> <code class="sig-name">Reader[T]</code></dt>
+  <dt id="py:class:io.Reader[T]" data-pagefind-title="io.Reader[T]" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Reader[T]</code></dt>
   <dd><p>Generic protocol for reading from a file or other input stream. <code>T</code> will
 usually be <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, but can be any type that is
 read from the stream.</p>
@@ -1594,7 +1596,7 @@ read from the stream.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:io.Reader[T].read"><code class="sig-name">read()</code></dt>
+  <dt id="py:method:io.Reader[T].read" data-pagefind-title="io.Reader[T].read" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">read()</code></dt>
   <dt><code class="sig-name">read(size, /)</code></dt>
   <dd><p>Read data from the input stream and return it. If <em>size</em> is
 specified, it should be an integer, and at most <em>size</em> items
@@ -1609,7 +1611,7 @@ specified, it should be an integer, and at most <em>size</em> items
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:io.Writer[T]"><em class="property">class</em> <code class="sig-name">Writer[T]</code></dt>
+  <dt id="py:class:io.Writer[T]" data-pagefind-title="io.Writer[T]" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Writer[T]</code></dt>
   <dd><p>Generic protocol for writing to a file or other output stream. <code>T</code> will
 usually be <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, but can be any type that can be
 written to the stream.</p>
@@ -1617,7 +1619,7 @@ written to the stream.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:io.Writer[T].write"><code class="sig-name">write(data, /)</code></dt>
+  <dt id="py:method:io.Writer[T].write" data-pagefind-title="io.Writer[T].write" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">write(data, /)</code></dt>
   <dd><p>Write <em>data</em> to the output stream and return the number of items
 (bytes/characters) written.</p>
 </dd>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>logging.handlers — Logging handlers — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -450,7 +452,7 @@
       
       <h1 id="logging-handlers-logging-handlers"><code class="xref py module docutils literal">logging.handlers</code> — Logging handlers</h1>
 <dl class="py module">
-  <dt id="py:module:logging.handlers"><code class="sig-name">logging.handlers</code></dt>
+  <dt id="py:module:logging.handlers" data-pagefind-title="logging.handlers" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">logging.handlers</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -485,12 +487,12 @@ sends logging output to streams such as <em>sys.stdout</em>, <em>sys.stderr</em>
 file-like object (or, more precisely, any object which supports <a href="#" class="broken-link"><code class="xref py method docutils literal">write()</code></a>
 and <a href="#" class="broken-link"><code class="xref py method docutils literal">flush()</code></a> methods).</p>
 <dl class="py class">
-  <dt id="py:class:logging.StreamHandler"><em class="property">class</em> <code class="sig-name">StreamHandler(stream=None)</code></dt>
+  <dt id="py:class:logging.StreamHandler" data-pagefind-title="logging.StreamHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">StreamHandler(stream=None)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> class. If <em>stream</em> is
 specified, the instance will use it for logging output; otherwise, <em>sys.stderr</em>
 will be used.</p>
 <dl class="py method">
-  <dt id="py:method:logging.StreamHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.StreamHandler.emit" data-pagefind-title="logging.StreamHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>If a formatter is specified, it is used to format the record. The record
 is then written to the stream followed by <a class="reference internal" href="logging.handlers.html#py:attribute:logging.StreamHandler.terminator"><code class="xref py attribute docutils literal">terminator</code></a>. If exception information
 is present, it is formatted using <a class="reference internal" href="traceback.html#py:function:traceback.print_exception"><code class="xref py function docutils literal">traceback.print_exception()</code></a> and
@@ -498,14 +500,14 @@ appended to the stream.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.StreamHandler.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:logging.StreamHandler.flush" data-pagefind-title="logging.StreamHandler.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>Flushes the stream by calling its <a class="reference internal" href="logging.handlers.html#py:method:logging.StreamHandler.flush"><code class="xref py method docutils literal">flush()</code></a> method. Note that the
 <a href="#" class="broken-link"><code class="xref py method docutils literal">close()</code></a> method is inherited from <a class="reference internal" href="logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> and so
 does no output, so an explicit <a class="reference internal" href="logging.handlers.html#py:method:logging.StreamHandler.flush"><code class="xref py method docutils literal">flush()</code></a> call may be needed at times.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.StreamHandler.setStream"><code class="sig-name">setStream(stream)</code></dt>
+  <dt id="py:method:logging.StreamHandler.setStream" data-pagefind-title="logging.StreamHandler.setStream" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setStream(stream)</code></dt>
   <dd><p>Sets the instance’s stream to the specified value, if it is different.
 The old stream is flushed before the new stream is set.</p>
 <p>:param stream: The stream that the handler should use.</p>
@@ -516,7 +518,7 @@ The old stream is flushed before the new stream is set.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.StreamHandler.terminator"><code class="sig-name">terminator</code></dt>
+  <dt id="py:attribute:logging.StreamHandler.terminator" data-pagefind-title="logging.StreamHandler.terminator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">terminator</code></dt>
   <dd><p>String used as the terminator when writing a formatted record to a stream.
 Default value is <code>'\n'</code>.</p>
 <p>If you don’t want a newline termination, you can set the handler instance’s
@@ -535,7 +537,7 @@ Default value is <code>'\n'</code>.</p>
 sends logging output to a disk file.  It inherits the output functionality from
 <a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:logging.FileHandler"><em class="property">class</em> <code class="sig-name">FileHandler(filename, mode='a', encoding=None, delay=False, errors=None)</code></dt>
+  <dt id="py:class:logging.FileHandler" data-pagefind-title="logging.FileHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">FileHandler(filename, mode='a', encoding=None, delay=False, errors=None)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.FileHandler"><code class="xref py class docutils literal">FileHandler</code></a> class. The specified file is
 opened and used as the stream for logging. If <em>mode</em> is not specified,
 <code>'a'</code> is used.  If <em>encoding</em> is not <code>None</code>, it is used to open the file
@@ -552,12 +554,12 @@ for the <em>filename</em> argument.</p>
 <p>The <em>errors</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.FileHandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.FileHandler.close" data-pagefind-title="logging.FileHandler.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Closes the file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.FileHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.FileHandler.emit" data-pagefind-title="logging.FileHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Outputs the record to the file.</p>
 <p>Note that if the file was closed due to logging shutdown at exit and the file
 mode is ‘w’, the record will not be emitted (see 42378).</p>
@@ -574,20 +576,20 @@ mode is ‘w’, the record will not be emitted (see 42378).</p>
 does not do any formatting or output. It is essentially a ‘no-op’ handler
 for use by library developers.</p>
 <dl class="py class">
-  <dt id="py:class:logging.NullHandler"><em class="property">class</em> <code class="sig-name">NullHandler()</code></dt>
+  <dt id="py:class:logging.NullHandler" data-pagefind-title="logging.NullHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">NullHandler()</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> class.</p>
 <dl class="py method">
-  <dt id="py:method:logging.NullHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.NullHandler.emit" data-pagefind-title="logging.NullHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>This method does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.NullHandler.handle"><code class="sig-name">handle(record)</code></dt>
+  <dt id="py:method:logging.NullHandler.handle" data-pagefind-title="logging.NullHandler.handle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">handle(record)</code></dt>
   <dd><p>This method does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.NullHandler.createLock"><code class="sig-name">createLock()</code></dt>
+  <dt id="py:method:logging.NullHandler.createLock" data-pagefind-title="logging.NullHandler.createLock" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">createLock()</code></dt>
   <dd><p>This method returns <code>None</code> for the lock, since there is no
 underlying I/O to which access needs to be serialized.</p>
 </dd>
@@ -613,7 +615,7 @@ exclusive locks - and so there is no need for such a handler. Furthermore,
 <em>ST_INO</em> is not supported under Windows; <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">stat()</code></a> always returns zero
 for this value.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.WatchedFileHandler"><em class="property">class</em> <code class="sig-name">WatchedFileHandler(filename, mode='a', encoding=None, delay=False, errors=None)</code></dt>
+  <dt id="py:class:logging.handlers.WatchedFileHandler" data-pagefind-title="logging.handlers.WatchedFileHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">WatchedFileHandler(filename, mode='a', encoding=None, delay=False, errors=None)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.WatchedFileHandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> class. The specified
 file is opened and used as the stream for logging. If <em>mode</em> is not specified,
 <code>'a'</code> is used.  If <em>encoding</em> is not <code>None</code>, it is used to open the file
@@ -630,7 +632,7 @@ for the <em>filename</em> argument.</p>
 <p>The <em>errors</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.WatchedFileHandler.reopenIfNeeded"><code class="sig-name">reopenIfNeeded()</code></dt>
+  <dt id="py:method:logging.handlers.WatchedFileHandler.reopenIfNeeded" data-pagefind-title="logging.handlers.WatchedFileHandler.reopenIfNeeded" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">reopenIfNeeded()</code></dt>
   <dd><p>Checks to see if the file has changed.  If it has, the existing stream is
 flushed and closed and the file opened again, typically as a precursor to
 outputting the record to the file.</p>
@@ -640,7 +642,7 @@ outputting the record to the file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.WatchedFileHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.WatchedFileHandler.emit" data-pagefind-title="logging.handlers.WatchedFileHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Outputs the record to the file, but first calls <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.WatchedFileHandler.reopenIfNeeded"><code class="xref py method docutils literal">reopenIfNeeded()</code></a> to
 reopen the file if it has changed.</p>
 </dd>
@@ -655,10 +657,10 @@ module, is the base class for the rotating file handlers,
 not need to instantiate this class, but it has attributes and methods you may
 need to override.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.BaseRotatingHandler"><em class="property">class</em> <code class="sig-name">BaseRotatingHandler(filename, mode, encoding=None, delay=False, errors=None)</code></dt>
+  <dt id="py:class:logging.handlers.BaseRotatingHandler" data-pagefind-title="logging.handlers.BaseRotatingHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BaseRotatingHandler(filename, mode, encoding=None, delay=False, errors=None)</code></dt>
   <dd><p>The parameters are as for <a href="#" class="broken-link"><code class="xref py class docutils literal">FileHandler</code></a>. The attributes are:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.handlers.BaseRotatingHandler.namer"><code class="sig-name">namer</code></dt>
+  <dt id="py:attribute:logging.handlers.BaseRotatingHandler.namer" data-pagefind-title="logging.handlers.BaseRotatingHandler.namer" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">namer</code></dt>
   <dd><p>If this attribute is set to a callable, the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BaseRotatingHandler.rotation_filename"><code class="xref py method docutils literal">rotation_filename()</code></a>
 method delegates to this callable. The parameters passed to the callable
 are those passed to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BaseRotatingHandler.rotation_filename"><code class="xref py method docutils literal">rotation_filename()</code></a>.</p>
@@ -687,7 +689,7 @@ fit in with the custom naming scheme.)</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.handlers.BaseRotatingHandler.rotator"><code class="sig-name">BaseRotatingHandler.rotator</code></dt>
+  <dt id="py:attribute:logging.handlers.BaseRotatingHandler.rotator" data-pagefind-title="logging.handlers.BaseRotatingHandler.rotator" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseRotatingHandler.rotator</code></dt>
   <dd><p>If this attribute is set to a callable, the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BaseRotatingHandler.rotate"><code class="xref py method docutils literal">rotate()</code></a> method
 delegates to this callable.  The parameters passed to the callable are
 those passed to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BaseRotatingHandler.rotate"><code class="xref py method docutils literal">rotate()</code></a>.</p>
@@ -697,7 +699,7 @@ those passed to <a class="reference internal" href="logging.handlers.html#py:met
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.BaseRotatingHandler.rotation_filename"><code class="sig-name">BaseRotatingHandler.rotation_filename(default_name)</code></dt>
+  <dt id="py:method:logging.handlers.BaseRotatingHandler.rotation_filename" data-pagefind-title="logging.handlers.BaseRotatingHandler.rotation_filename" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseRotatingHandler.rotation_filename(default_name)</code></dt>
   <dd><p>Modify the filename of a log file when rotating.</p>
 <p>This is provided so that a custom filename can be provided.</p>
 <p>The default implementation calls the ‘namer’ attribute of the handler,
@@ -710,7 +712,7 @@ callable (the default is <code>None</code>), the name is returned unchanged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.BaseRotatingHandler.rotate"><code class="sig-name">BaseRotatingHandler.rotate(source, dest)</code></dt>
+  <dt id="py:method:logging.handlers.BaseRotatingHandler.rotate" data-pagefind-title="logging.handlers.BaseRotatingHandler.rotate" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BaseRotatingHandler.rotate(source, dest)</code></dt>
   <dd><p>When rotating, rotate the current log.</p>
 <p>The default implementation calls the ‘rotator’ attribute of the handler,
 if it’s callable, passing the source and dest arguments to it. If the
@@ -745,7 +747,7 @@ override the methods.</p>
 <p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
 module, supports rotation of disk log files.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.RotatingFileHandler"><em class="property">class</em> <code class="sig-name">RotatingFileHandler(filename, mode='a', maxBytes=0, backupCount=0, encoding=None, delay=False, errors=None)</code></dt>
+  <dt id="py:class:logging.handlers.RotatingFileHandler" data-pagefind-title="logging.handlers.RotatingFileHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">RotatingFileHandler(filename, mode='a', maxBytes=0, backupCount=0, encoding=None, delay=False, errors=None)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> class. The specified
 file is opened and used as the stream for logging. If <em>mode</em> is not specified,
 <code>'a'</code> is used.  If <em>encoding</em> is not <code>None</code>, it is used to open the file
@@ -776,18 +778,18 @@ for the <em>filename</em> argument.</p>
 <p>The <em>errors</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.RotatingFileHandler.doRollover"><code class="sig-name">doRollover()</code></dt>
+  <dt id="py:method:logging.handlers.RotatingFileHandler.doRollover" data-pagefind-title="logging.handlers.RotatingFileHandler.doRollover" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">doRollover()</code></dt>
   <dd><p>Does a rollover, as described above.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.RotatingFileHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.RotatingFileHandler.emit" data-pagefind-title="logging.handlers.RotatingFileHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Outputs the record to the file, catering for rollover as described
 previously.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.RotatingFileHandler.shouldRollover"><code class="sig-name">shouldRollover(record)</code></dt>
+  <dt id="py:method:logging.handlers.RotatingFileHandler.shouldRollover" data-pagefind-title="logging.handlers.RotatingFileHandler.shouldRollover" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shouldRollover(record)</code></dt>
   <dd><p>See if the supplied record would cause the file to exceed the configured size limit.</p>
 </dd>
 </dl>
@@ -799,7 +801,7 @@ previously.</p>
 <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module, supports rotation of disk log files at certain
 timed intervals.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.TimedRotatingFileHandler"><em class="property">class</em> <code class="sig-name">TimedRotatingFileHandler(filename, when='h', interval=1, backupCount=0, encoding=None, delay=False, utc=False, atTime=None, errors=None)</code></dt>
+  <dt id="py:class:logging.handlers.TimedRotatingFileHandler" data-pagefind-title="logging.handlers.TimedRotatingFileHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TimedRotatingFileHandler(filename, when='h', interval=1, backupCount=0, encoding=None, delay=False, utc=False, atTime=None, errors=None)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> class. The
 specified file is opened and used as the stream for logging. On rotating it also
 sets the filename suffix. Rotating happens based on the product of <em>when</em> and
@@ -927,23 +929,23 @@ for the <em>filename</em> argument.</p>
 <p>The <em>errors</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.doRollover"><code class="sig-name">doRollover()</code></dt>
+  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.doRollover" data-pagefind-title="logging.handlers.TimedRotatingFileHandler.doRollover" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">doRollover()</code></dt>
   <dd><p>Does a rollover, as described above.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.emit" data-pagefind-title="logging.handlers.TimedRotatingFileHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Outputs the record to the file, catering for rollover as described above.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.getFilesToDelete"><code class="sig-name">getFilesToDelete()</code></dt>
+  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.getFilesToDelete" data-pagefind-title="logging.handlers.TimedRotatingFileHandler.getFilesToDelete" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getFilesToDelete()</code></dt>
   <dd><p>Returns a list of filenames which should be deleted as part of rollover. These
 are the absolute paths of the oldest backup log files written by the handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.shouldRollover"><code class="sig-name">shouldRollover(record)</code></dt>
+  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.shouldRollover" data-pagefind-title="logging.handlers.TimedRotatingFileHandler.shouldRollover" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shouldRollover(record)</code></dt>
   <dd><p>See if enough time has passed for a rollover to occur and if it has, compute
 the next rollover time.</p>
 </dd>
@@ -955,7 +957,7 @@ the next rollover time.</p>
 <p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 sends logging output to a network socket. The base class uses a TCP socket.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.SocketHandler"><em class="property">class</em> <code class="sig-name">SocketHandler(host, port)</code></dt>
+  <dt id="py:class:logging.handlers.SocketHandler" data-pagefind-title="logging.handlers.SocketHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SocketHandler(host, port)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> class intended to
 communicate with a remote machine whose address is given by <em>host</em> and <em>port</em>.</p>
 <div class="versionchanged">
@@ -964,12 +966,12 @@ communicate with a remote machine whose address is given by <em>host</em> and <e
 using the value in <code>host</code> - otherwise, a TCP socket is created.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SocketHandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.close" data-pagefind-title="logging.handlers.SocketHandler.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Closes the socket.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SocketHandler.emit"><code class="sig-name">emit()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.emit" data-pagefind-title="logging.handlers.SocketHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit()</code></dt>
   <dd><p>Pickles the record’s attribute dictionary and writes it to the socket in
 binary format. If there is an error with the socket, silently drops the
 packet. If the connection was previously lost, re-establishes the
@@ -979,21 +981,21 @@ function.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SocketHandler.handleError"><code class="sig-name">handleError()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.handleError" data-pagefind-title="logging.handlers.SocketHandler.handleError" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">handleError()</code></dt>
   <dd><p>Handles an error which has occurred during <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.SocketHandler.emit"><code class="xref py method docutils literal">emit()</code></a>. The most likely
 cause is a lost connection. Closes the socket so that we can retry on the
 next event.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SocketHandler.makeSocket"><code class="sig-name">makeSocket()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.makeSocket" data-pagefind-title="logging.handlers.SocketHandler.makeSocket" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">makeSocket()</code></dt>
   <dd><p>This is a factory method which allows subclasses to define the precise
 type of socket they want. The default implementation creates a TCP socket
 (<a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">socket.SOCK_STREAM</code></a>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SocketHandler.makePickle"><code class="sig-name">makePickle(record)</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.makePickle" data-pagefind-title="logging.handlers.SocketHandler.makePickle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">makePickle(record)</code></dt>
   <dd><p>Pickles the record’s attribute dictionary in binary format with a length
 prefix, and returns it ready for transmission across the socket. The
 details of this operation are equivalent to:</p>
@@ -1009,7 +1011,7 @@ global objects on the receiving end.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SocketHandler.send"><code class="sig-name">send(packet)</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.send" data-pagefind-title="logging.handlers.SocketHandler.send" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">send(packet)</code></dt>
   <dd><p>Send a pickled byte-string <em>packet</em> to the socket. The format of the sent
 byte-string is as described in the documentation for
 <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.SocketHandler.makePickle"><code class="xref py method docutils literal">makePickle()</code></a>.</p>
@@ -1018,7 +1020,7 @@ is busy.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SocketHandler.createSocket"><code class="sig-name">createSocket()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.createSocket" data-pagefind-title="logging.handlers.SocketHandler.createSocket" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">createSocket()</code></dt>
   <dd><p>Tries to create a socket; on failure, uses an exponential back-off
 algorithm.  On initial failure, the handler will drop the message it was
 trying to send.  When subsequent messages are handled by the same
@@ -1049,7 +1051,7 @@ during the delay period).</p>
 module, inherits from <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> to support sending logging messages
 over UDP sockets.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.DatagramHandler"><em class="property">class</em> <code class="sig-name">DatagramHandler(host, port)</code></dt>
+  <dt id="py:class:logging.handlers.DatagramHandler" data-pagefind-title="logging.handlers.DatagramHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">DatagramHandler(host, port)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.DatagramHandler"><code class="xref py class docutils literal">DatagramHandler</code></a> class intended to
 communicate with a remote machine whose address is given by <em>host</em> and <em>port</em>.</p>
 <div class="admonition note">
@@ -1067,7 +1069,7 @@ address rather than the hostname.</p>
 using the value in <code>host</code> - otherwise, a UDP socket is created.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.DatagramHandler.emit"><code class="sig-name">emit()</code></dt>
+  <dt id="py:method:logging.handlers.DatagramHandler.emit" data-pagefind-title="logging.handlers.DatagramHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit()</code></dt>
   <dd><p>Pickles the record’s attribute dictionary and writes it to the socket in
 binary format. If there is an error with the socket, silently drops the
 packet. To unpickle the record at the receiving end into a
@@ -1076,13 +1078,13 @@ function.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.DatagramHandler.makeSocket"><code class="sig-name">makeSocket()</code></dt>
+  <dt id="py:method:logging.handlers.DatagramHandler.makeSocket" data-pagefind-title="logging.handlers.DatagramHandler.makeSocket" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">makeSocket()</code></dt>
   <dd><p>The factory method of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> is here overridden to create
 a UDP socket (<a class="reference internal" href="socket.html#py:data:socket.SOCK_DGRAM"><code class="xref py data docutils literal">socket.SOCK_DGRAM</code></a>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.DatagramHandler.send"><code class="sig-name">send(s)</code></dt>
+  <dt id="py:method:logging.handlers.DatagramHandler.send" data-pagefind-title="logging.handlers.DatagramHandler.send" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">send(s)</code></dt>
   <dd><p>Send a pickled byte-string to a socket. The format of the sent byte-string
 is as described in the documentation for <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.SocketHandler.makePickle"><code class="xref py method docutils literal">SocketHandler.makePickle()</code></a>.</p>
 </dd>
@@ -1094,7 +1096,7 @@ is as described in the documentation for <a class="reference internal" href="log
 <p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 supports sending logging messages to a remote or local Unix syslog.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.SysLogHandler"><em class="property">class</em> <code class="sig-name">SysLogHandler(address=('localhost', SYSLOG_UDP_PORT), facility=LOG_USER, socktype=socket.SOCK_DGRAM, timeout=None)</code></dt>
+  <dt id="py:class:logging.handlers.SysLogHandler" data-pagefind-title="logging.handlers.SysLogHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SysLogHandler(address=('localhost', SYSLOG_UDP_PORT), facility=LOG_USER, socktype=socket.SOCK_DGRAM, timeout=None)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> class intended to
 communicate with a remote Unix machine whose address is given by <em>address</em> in
 the form of a <code>(host, port)</code> tuple.  If <em>address</em> is not specified,
@@ -1133,12 +1135,12 @@ expect <a class="reference internal" href="logging.handlers.html#py:class:loggin
 <p><em>timeout</em> was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SysLogHandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.close" data-pagefind-title="logging.handlers.SysLogHandler.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Closes the socket to the remote host.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SysLogHandler.createSocket"><code class="sig-name">createSocket()</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.createSocket" data-pagefind-title="logging.handlers.SysLogHandler.createSocket" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">createSocket()</code></dt>
   <dd><p>Tries to create a socket and, if it’s not a datagram socket, connect it
 to the other end. This method is called during handler initialization,
 but it’s not regarded as an error if the other end isn’t listening at
@@ -1150,7 +1152,7 @@ there is no socket at that point.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SysLogHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.emit" data-pagefind-title="logging.handlers.SysLogHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>The record is formatted, and then sent to the syslog server. If exception
 information is present, it is <em>not</em> sent to the server.</p>
 <div class="versionchanged">
@@ -1182,7 +1184,7 @@ be text, not bytes, and is prepended to the message exactly as is.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SysLogHandler.encodePriority"><code class="sig-name">encodePriority(facility, priority)</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.encodePriority" data-pagefind-title="logging.handlers.SysLogHandler.encodePriority" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encodePriority(facility, priority)</code></dt>
   <dd><p>Encodes the facility and priority into an integer. You can pass in strings
 or integers - if strings are passed, internal mapping dictionaries are
 used to convert them to integers.</p>
@@ -1385,7 +1387,7 @@ mirror the values defined in the <code>sys/syslog.h</code> header file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SysLogHandler.mapPriority"><code class="sig-name">mapPriority(levelname)</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.mapPriority" data-pagefind-title="logging.handlers.SysLogHandler.mapPriority" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mapPriority(levelname)</code></dt>
   <dd><p>Maps a logging level name to a syslog priority name.
 You may need to override this if you are using custom levels, or
 if the default algorithm is not suitable for your needs. The
@@ -1403,7 +1405,7 @@ module, supports sending logging messages to a local Windows NT, Windows 2000 or
 Windows XP event log. Before you can use it, you need Mark Hammond’s Win32
 extensions for Python installed.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.NTEventLogHandler"><em class="property">class</em> <code class="sig-name">NTEventLogHandler(appname, dllname=None, logtype='Application')</code></dt>
+  <dt id="py:class:logging.handlers.NTEventLogHandler" data-pagefind-title="logging.handlers.NTEventLogHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">NTEventLogHandler(appname, dllname=None, logtype='Application')</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.NTEventLogHandler"><code class="xref py class docutils literal">NTEventLogHandler</code></a> class. The <em>appname</em> is
 used to define the application name as it appears in the event log. An
 appropriate registry entry is created using this name. The <em>dllname</em> should give
@@ -1417,7 +1419,7 @@ contains the message definitions you want to use in the event log). The
 <em>logtype</em> is one of <code>'Application'</code>, <code>'System'</code> or <code>'Security'</code>, and
 defaults to <code>'Application'</code>.</p>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.NTEventLogHandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.close" data-pagefind-title="logging.handlers.NTEventLogHandler.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>At this point, you can remove the application name from the registry as a
 source of event log entries. However, if you do this, you will not be able
 to see the events as you intended in the Event Log Viewer - it needs to be
@@ -1426,19 +1428,19 @@ not do this.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.NTEventLogHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.emit" data-pagefind-title="logging.handlers.NTEventLogHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Determines the message ID, event category and event type, and then logs
 the message in the NT event log.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.NTEventLogHandler.getEventCategory"><code class="sig-name">getEventCategory(record)</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.getEventCategory" data-pagefind-title="logging.handlers.NTEventLogHandler.getEventCategory" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getEventCategory(record)</code></dt>
   <dd><p>Returns the event category for the record. Override this if you want to
 specify your own categories. This version returns 0.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.NTEventLogHandler.getEventType"><code class="sig-name">getEventType(record)</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.getEventType" data-pagefind-title="logging.handlers.NTEventLogHandler.getEventType" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getEventType(record)</code></dt>
   <dd><p>Returns the event type for the record. Override this if you want to
 specify your own types. This version does a mapping using the handler’s
 typemap attribute, which is set up in <a href="#" class="broken-link"><code class="xref py method docutils literal">__init__()</code></a> to a dictionary
@@ -1449,7 +1451,7 @@ suitable dictionary in the handler’s <em>typemap</em> attribute.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.NTEventLogHandler.getMessageID"><code class="sig-name">getMessageID(record)</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.getMessageID" data-pagefind-title="logging.handlers.NTEventLogHandler.getMessageID" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getMessageID(record)</code></dt>
   <dd><p>Returns the message ID for the record. If you are using your own messages,
 you could do this by having the <em>msg</em> passed to the logger being an ID
 rather than a format string. Then, in here, you could use a dictionary
@@ -1464,7 +1466,7 @@ message ID in :file:`win32service.pyd`.</p>
 <p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 supports sending logging messages to an email address via SMTP.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.SMTPHandler"><em class="property">class</em> <code class="sig-name">SMTPHandler(mailhost, fromaddr, toaddrs, subject, credentials=None, secure=None, timeout=1.0)</code></dt>
+  <dt id="py:class:logging.handlers.SMTPHandler" data-pagefind-title="logging.handlers.SMTPHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">SMTPHandler(mailhost, fromaddr, toaddrs, subject, credentials=None, secure=None, timeout=1.0)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a> class. The instance is
 initialized with the from and to addresses and subject line of the email. The
 <em>toaddrs</em> should be a list of strings. To specify a non-standard SMTP port, use
@@ -1484,12 +1486,12 @@ and certificate file. (This tuple is passed to the
 <p>Added the <em>timeout</em> parameter.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SMTPHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.SMTPHandler.emit" data-pagefind-title="logging.handlers.SMTPHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Formats the record and sends it to the specified addressees.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.SMTPHandler.getSubject"><code class="sig-name">getSubject(record)</code></dt>
+  <dt id="py:method:logging.handlers.SMTPHandler.getSubject" data-pagefind-title="logging.handlers.SMTPHandler.getSubject" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">getSubject(record)</code></dt>
   <dd><p>If you want to specify a subject line which is record-dependent, override
 this method.</p>
 </dd>
@@ -1508,24 +1510,24 @@ records in memory. Whenever each record is added to the buffer, a check is made
 by calling <a href="#" class="broken-link"><code class="xref py method docutils literal">shouldFlush()</code></a> to see if the buffer should be flushed.  If it
 should, then <a href="#" class="broken-link"><code class="xref py method docutils literal">flush()</code></a> is expected to do the flushing.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.BufferingHandler"><em class="property">class</em> <code class="sig-name">BufferingHandler(capacity)</code></dt>
+  <dt id="py:class:logging.handlers.BufferingHandler" data-pagefind-title="logging.handlers.BufferingHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">BufferingHandler(capacity)</code></dt>
   <dd><p>Initializes the handler with a buffer of the specified capacity. Here,
 <em>capacity</em> means the number of logging records buffered.</p>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.BufferingHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.BufferingHandler.emit" data-pagefind-title="logging.handlers.BufferingHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Append the record to the buffer. If <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BufferingHandler.shouldFlush"><code class="xref py method docutils literal">shouldFlush()</code></a> returns true,
 call <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BufferingHandler.flush"><code class="xref py method docutils literal">flush()</code></a> to process the buffer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.BufferingHandler.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:logging.handlers.BufferingHandler.flush" data-pagefind-title="logging.handlers.BufferingHandler.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>For a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.BufferingHandler"><code class="xref py class docutils literal">BufferingHandler</code></a> instance, flushing means that it sets the
 buffer to an empty list. This method can be overwritten to implement more useful
 flushing behavior.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.BufferingHandler.shouldFlush"><code class="sig-name">shouldFlush(record)</code></dt>
+  <dt id="py:method:logging.handlers.BufferingHandler.shouldFlush" data-pagefind-title="logging.handlers.BufferingHandler.shouldFlush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shouldFlush(record)</code></dt>
   <dd><p>Return <code>True</code> if the buffer is up to capacity. This method can be
 overridden to implement custom flushing strategies.</p>
 </dd>
@@ -1533,7 +1535,7 @@ overridden to implement custom flushing strategies.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.MemoryHandler"><em class="property">class</em> <code class="sig-name">MemoryHandler(capacity, flushLevel=ERROR, target=None, flushOnClose=True)</code></dt>
+  <dt id="py:class:logging.handlers.MemoryHandler" data-pagefind-title="logging.handlers.MemoryHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">MemoryHandler(capacity, flushLevel=ERROR, target=None, flushOnClose=True)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.MemoryHandler"><code class="xref py class docutils literal">MemoryHandler</code></a> class. The instance is
 initialized with a buffer size of <em>capacity</em> (number of records buffered).
 If <em>flushLevel</em> is not specified, <a href="#" class="broken-link"><code class="xref py data docutils literal">ERROR</code></a> is used. If no <em>target</em> is
@@ -1547,25 +1549,25 @@ occur when the handler is closed.</p>
 <p>The <em>flushOnClose</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.MemoryHandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.handlers.MemoryHandler.close" data-pagefind-title="logging.handlers.MemoryHandler.close" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">close()</code></dt>
   <dd><p>Calls <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.MemoryHandler.flush"><code class="xref py method docutils literal">flush()</code></a>, sets the target to <code>None</code> and clears the
 buffer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.MemoryHandler.flush"><code class="sig-name">flush()</code></dt>
+  <dt id="py:method:logging.handlers.MemoryHandler.flush" data-pagefind-title="logging.handlers.MemoryHandler.flush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">flush()</code></dt>
   <dd><p>For a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.MemoryHandler"><code class="xref py class docutils literal">MemoryHandler</code></a> instance, flushing means just sending the buffered
 records to the target, if there is one. The buffer is also cleared when
 buffered records are sent to the target. Override if you want different behavior.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.MemoryHandler.setTarget"><code class="sig-name">setTarget(target)</code></dt>
+  <dt id="py:method:logging.handlers.MemoryHandler.setTarget" data-pagefind-title="logging.handlers.MemoryHandler.setTarget" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">setTarget(target)</code></dt>
   <dd><p>Sets the target handler for this handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.MemoryHandler.shouldFlush"><code class="sig-name">shouldFlush(record)</code></dt>
+  <dt id="py:method:logging.handlers.MemoryHandler.shouldFlush" data-pagefind-title="logging.handlers.MemoryHandler.shouldFlush" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shouldFlush(record)</code></dt>
   <dd><p>Checks for buffer full or a record at the <em>flushLevel</em> or higher.</p>
 </dd>
 </dl>
@@ -1577,7 +1579,7 @@ buffered records are sent to the target. Override if you want different behavior
 supports sending logging messages to a web server, using either <code>GET</code> or
 <code>POST</code> semantics.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.HTTPHandler"><em class="property">class</em> <code class="sig-name">HTTPHandler(host, url, method='GET', secure=False, credentials=None, context=None)</code></dt>
+  <dt id="py:class:logging.handlers.HTTPHandler" data-pagefind-title="logging.handlers.HTTPHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">HTTPHandler(host, url, method='GET', secure=False, credentials=None, context=None)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.HTTPHandler"><code class="xref py class docutils literal">HTTPHandler</code></a> class. The <em>host</em> can be
 of the form <code>host:port</code>, should you need to use a specific port number.  If
 no <em>method</em> is specified, <code>GET</code> is used. If <em>secure</em> is true, a HTTPS
@@ -1593,7 +1595,7 @@ password are not passed in cleartext across the wire.</p>
 <p>The <em>context</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.HTTPHandler.mapLogRecord"><code class="sig-name">mapLogRecord(record)</code></dt>
+  <dt id="py:method:logging.handlers.HTTPHandler.mapLogRecord" data-pagefind-title="logging.handlers.HTTPHandler.mapLogRecord" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">mapLogRecord(record)</code></dt>
   <dd><p>Provides a dictionary, based on <code>record</code>, which is to be URL-encoded
 and sent to the web server. The default implementation just returns
 <code>record.__dict__</code>. This method can be overridden if e.g. only a
@@ -1602,7 +1604,7 @@ if more specific customization of what’s sent to the server is required.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.HTTPHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.HTTPHandler.emit" data-pagefind-title="logging.handlers.HTTPHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Sends the record to the web server as a URL-encoded dictionary. The
 <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.HTTPHandler.mapLogRecord"><code class="xref py method docutils literal">mapLogRecord()</code></a> method is used to convert the record to the
 dictionary to be sent.</p>
@@ -1635,7 +1637,7 @@ applications where threads servicing clients need to respond as quickly as
 possible, while any potentially slow operations (such as sending an email via
 <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a>) are done on a separate thread.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.QueueHandler"><em class="property">class</em> <code class="sig-name">QueueHandler(queue)</code></dt>
+  <dt id="py:class:logging.handlers.QueueHandler" data-pagefind-title="logging.handlers.QueueHandler" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">QueueHandler(queue)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> class. The instance is
 initialized with the queue to send messages to. The <em>queue</em> can be any
 queue-like object; it’s used as-is by the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.QueueHandler.enqueue"><code class="xref py method docutils literal">enqueue()</code></a> method, which
@@ -1657,7 +1659,7 @@ items being queued. If those log messages are processed by a
 it will cause a deadlock or infinite recursion.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueHandler.emit" data-pagefind-title="logging.handlers.QueueHandler.emit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Enqueues the result of preparing the LogRecord. Should an exception
 occur (e.g. because a bounded queue has filled up), the
 <a class="reference internal" href="logging.html#py:method:logging.Handler.handleError"><code class="xref py method docutils literal">handleError()</code></a> method is called to handle the
@@ -1667,7 +1669,7 @@ error. This can result in the record silently being dropped (if
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueHandler.prepare"><code class="sig-name">prepare(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueHandler.prepare" data-pagefind-title="logging.handlers.QueueHandler.prepare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">prepare(record)</code></dt>
   <dd><p>Prepares a record for queuing. The object returned by this
 method is enqueued.</p>
 <p>The base implementation formats the record to merge the message,
@@ -1699,14 +1701,14 @@ you use.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueHandler.enqueue"><code class="sig-name">enqueue(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueHandler.enqueue" data-pagefind-title="logging.handlers.QueueHandler.enqueue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enqueue(record)</code></dt>
   <dd><p>Enqueues the record on the queue using <code>put_nowait()</code>; you may
 want to override this if you want to use blocking behaviour, or a
 timeout, or a customized queue implementation.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.handlers.QueueHandler.listener"><code class="sig-name">listener</code></dt>
+  <dt id="py:attribute:logging.handlers.QueueHandler.listener" data-pagefind-title="logging.handlers.QueueHandler.listener" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">listener</code></dt>
   <dd><p>When created via configuration using <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig()</code></a>, this
 attribute will contain a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> instance for use with this
 handler. Otherwise, it will be <code>None</code>.</p>
@@ -1736,7 +1738,7 @@ applications where threads servicing clients need to respond as quickly as
 possible, while any potentially slow operations (such as sending an email via
 <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a>) are done on a separate thread.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.QueueListener"><em class="property">class</em> <code class="sig-name">QueueListener(queue, *handlers, respect_handler_level=False)</code></dt>
+  <dt id="py:class:logging.handlers.QueueListener" data-pagefind-title="logging.handlers.QueueListener" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">QueueListener(queue, *handlers, respect_handler_level=False)</code></dt>
   <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> class. The instance is
 initialized with the queue to send messages to and a list of handlers which
 will handle entries placed on the queue. The queue can be any queue-like
@@ -1766,7 +1768,7 @@ exiting the context, the listener is stopped.
 <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> object.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueListener.dequeue"><code class="sig-name">dequeue(block)</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.dequeue" data-pagefind-title="logging.handlers.QueueListener.dequeue" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dequeue(block)</code></dt>
   <dd><p>Dequeues a record and return it, optionally blocking.</p>
 <p>The base implementation uses <code>get()</code>. You may want to override this
 method if you want to use timeouts or work with custom queue
@@ -1774,7 +1776,7 @@ implementations.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueListener.prepare"><code class="sig-name">prepare(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.prepare" data-pagefind-title="logging.handlers.QueueListener.prepare" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">prepare(record)</code></dt>
   <dd><p>Prepare a record for handling.</p>
 <p>This implementation just returns the passed-in record. You may want to
 override this method if you need to do any custom marshalling or
@@ -1782,7 +1784,7 @@ manipulation of the record before passing it to the handlers.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueListener.handle"><code class="sig-name">handle(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.handle" data-pagefind-title="logging.handlers.QueueListener.handle" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">handle(record)</code></dt>
   <dd><p>Handle a record.</p>
 <p>This just loops through the handlers offering them the record
 to handle. The actual object passed to the handlers is that which
@@ -1790,7 +1792,7 @@ is returned from <a class="reference internal" href="logging.handlers.html#py:me
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueListener.start"><code class="sig-name">start()</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.start" data-pagefind-title="logging.handlers.QueueListener.start" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">start()</code></dt>
   <dd><p>Starts the listener.</p>
 <p>This starts up a background thread to monitor the queue for
 LogRecords to process.</p>
@@ -1802,7 +1804,7 @@ running.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueListener.stop"><code class="sig-name">stop()</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.stop" data-pagefind-title="logging.handlers.QueueListener.stop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">stop()</code></dt>
   <dd><p>Stops the listener.</p>
 <p>This asks the thread to terminate, and then waits for it to do so.
 Note that if you don’t call this before your application exits, there
@@ -1810,7 +1812,7 @@ may be some records still left on the queue, which won’t be processed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.QueueListener.enqueue_sentinel"><code class="sig-name">enqueue_sentinel()</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.enqueue_sentinel" data-pagefind-title="logging.handlers.QueueListener.enqueue_sentinel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">enqueue_sentinel()</code></dt>
   <dd><p>Writes a sentinel to the queue to tell the listener to quit. This
 implementation uses <code>put_nowait()</code>.  You may want to override this
 method if you want to use timeouts or work with custom queue

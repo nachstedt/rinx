@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>textwrap — Text wrapping and filling — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -363,7 +365,7 @@
       
       <h1 id="textwrap-text-wrapping-and-filling"><code class="xref py module docutils literal">textwrap</code> — Text wrapping and filling</h1>
 <dl class="py module">
-  <dt id="py:module:textwrap"><code class="sig-name">textwrap</code></dt>
+  <dt id="py:module:textwrap" data-pagefind-title="textwrap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">textwrap</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -382,7 +384,7 @@ If you’re just wrapping or filling one or two text strings, the convenience
 functions should be good enough; otherwise, you should use an instance of
 <a class="reference internal" href="textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> for efficiency.</p>
 <dl class="py function">
-  <dt id="py:function:textwrap.wrap"><code class="sig-name">wrap(text, width=70, *, initial_indent="", subsequent_indent="", expand_tabs=True, replace_whitespace=True, fix_sentence_endings=False, break_long_words=True, drop_whitespace=True, break_on_hyphens=True, tabsize=8, max_lines=None, placeholder=' [...]')</code></dt>
+  <dt id="py:function:textwrap.wrap" data-pagefind-title="textwrap.wrap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wrap(text, width=70, *, initial_indent="", subsequent_indent="", expand_tabs=True, replace_whitespace=True, fix_sentence_endings=False, break_long_words=True, drop_whitespace=True, break_on_hyphens=True, tabsize=8, max_lines=None, placeholder=' [...]')</code></dt>
   <dd><p>Wraps the single paragraph in <em>text</em> (a string) so every line is at most
 <em>width</em> characters long.  Returns a list of output lines, without final
 newlines.</p>
@@ -393,7 +395,7 @@ newlines.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:textwrap.fill"><code class="sig-name">fill(text, width=70, *, initial_indent="", subsequent_indent="", expand_tabs=True, replace_whitespace=True, fix_sentence_endings=False, break_long_words=True, drop_whitespace=True, break_on_hyphens=True, tabsize=8, max_lines=None, placeholder=' [...]')</code></dt>
+  <dt id="py:function:textwrap.fill" data-pagefind-title="textwrap.fill" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fill(text, width=70, *, initial_indent="", subsequent_indent="", expand_tabs=True, replace_whitespace=True, fix_sentence_endings=False, break_long_words=True, drop_whitespace=True, break_on_hyphens=True, tabsize=8, max_lines=None, placeholder=' [...]')</code></dt>
   <dd><p>Wraps the single paragraph in <em>text</em>, and returns a single string containing the
 wrapped paragraph.  <a class="reference internal" href="textwrap.html#py:function:textwrap.fill"><code class="xref py function docutils literal">fill()</code></a> is shorthand for</p>
 <div class="highlight hl-code"><pre>
@@ -403,7 +405,7 @@ wrapped paragraph.  <a class="reference internal" href="textwrap.html#py:functio
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:textwrap.shorten"><code class="sig-name">shorten(text, width, *, fix_sentence_endings=False, break_long_words=True, break_on_hyphens=True, placeholder=' [...]')</code></dt>
+  <dt id="py:function:textwrap.shorten" data-pagefind-title="textwrap.shorten" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">shorten(text, width, *, fix_sentence_endings=False, break_long_words=True, break_on_hyphens=True, placeholder=' [...]')</code></dt>
   <dd><p>Collapse and truncate the given <em>text</em> to fit in the given <em>width</em>.</p>
 <p>First the whitespace in <em>text</em> is collapsed (all whitespace is replaced by
 single spaces).  If the result fits in the <em>width</em>, it is returned.
@@ -427,7 +429,7 @@ function, so changing the value of <a class="reference internal" href="textwrap.
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:textwrap.dedent"><code class="sig-name">dedent(text)</code></dt>
+  <dt id="py:function:textwrap.dedent" data-pagefind-title="textwrap.dedent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">dedent(text)</code></dt>
   <dd><p>Remove any common leading whitespace from every line in <em>text</em>.</p>
 <p>This can be used to make triple-quoted strings line up with the left edge of the
 display, while still presenting them in the source code in indented form.</p>
@@ -449,7 +451,7 @@ single newline character in the output.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:textwrap.indent"><code class="sig-name">indent(text, prefix, predicate=None)</code></dt>
+  <dt id="py:function:textwrap.indent" data-pagefind-title="textwrap.indent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">indent(text, prefix, predicate=None)</code></dt>
   <dd><p>Add <em>prefix</em> to the beginning of selected lines in <em>text</em>.</p>
 <p>Lines are separated by calling <code>text.splitlines(True)</code>.</p>
 <p>By default, <em>prefix</em> is added to all lines that do not consist
@@ -482,7 +484,7 @@ create your own <a class="reference internal" href="textwrap.html#py:class:textw
 hyphenated words; only then will long words be broken if necessary, unless
 <a class="reference internal" href="textwrap.html#py:attribute:textwrap.TextWrapper.break_long_words"><code class="xref py attribute docutils literal">TextWrapper.break_long_words</code></a> is set to false.</p>
 <dl class="py class">
-  <dt id="py:class:textwrap.TextWrapper"><em class="property">class</em> <code class="sig-name">TextWrapper(**kwargs)</code></dt>
+  <dt id="py:class:textwrap.TextWrapper" data-pagefind-title="textwrap.TextWrapper" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">TextWrapper(**kwargs)</code></dt>
   <dd><p>The <a class="reference internal" href="textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> constructor accepts a number of optional keyword
 arguments.  Each keyword argument corresponds to an instance attribute, so
 for example</p>
@@ -498,7 +500,7 @@ between uses.</p>
 <p>The <a class="reference internal" href="textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> instance attributes (and keyword arguments to the
 constructor) are as follows:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.width"><code class="sig-name">width</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.width" data-pagefind-title="textwrap.TextWrapper.width" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">width</code></dt>
   <dd><p>(default: <code>70</code>) The maximum length of wrapped lines.  As long as there
 are no individual words in the input text longer than <a class="reference internal" href="textwrap.html#py:attribute:textwrap.TextWrapper.width"><code class="xref py attribute docutils literal">width</code></a>,
 <a class="reference internal" href="textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> guarantees that no output line will be longer than
@@ -506,13 +508,13 @@ are no individual words in the input text longer than <a class="reference intern
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.expand_tabs"><code class="sig-name">expand_tabs</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.expand_tabs" data-pagefind-title="textwrap.TextWrapper.expand_tabs" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">expand_tabs</code></dt>
   <dd><p>(default: <code>True</code>) If true, then all tab characters in <em>text</em> will be
 expanded to spaces using the <a class="reference internal" href="stdtypes.html#py:method:str.expandtabs"><code class="xref py method docutils literal">expandtabs()</code></a> method of <em>text</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.tabsize"><code class="sig-name">tabsize</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.tabsize" data-pagefind-title="textwrap.TextWrapper.tabsize" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">tabsize</code></dt>
   <dd><p>(default: <code>8</code>) If <a class="reference internal" href="textwrap.html#py:attribute:textwrap.TextWrapper.expand_tabs"><code class="xref py attribute docutils literal">expand_tabs</code></a> is true, then all tab characters
 in <em>text</em> will be expanded to zero or more spaces, depending on the
 current column and the given tab size.</p>
@@ -522,7 +524,7 @@ current column and the given tab size.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.replace_whitespace"><code class="sig-name">replace_whitespace</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.replace_whitespace" data-pagefind-title="textwrap.TextWrapper.replace_whitespace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">replace_whitespace</code></dt>
   <dd><p>(default: <code>True</code>) If true, after tab expansion but before wrapping,
 the <a class="reference internal" href="textwrap.html#py:method:textwrap.TextWrapper.wrap"><code class="xref py method docutils literal">wrap()</code></a> method will replace each whitespace character
 with a single space.  The whitespace characters replaced are
@@ -544,7 +546,7 @@ which are wrapped separately.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.drop_whitespace"><code class="sig-name">drop_whitespace</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.drop_whitespace" data-pagefind-title="textwrap.TextWrapper.drop_whitespace" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">drop_whitespace</code></dt>
   <dd><p>(default: <code>True</code>) If true, whitespace at the beginning and ending of
 every line (after wrapping but before indenting) is dropped.
 Whitespace at the beginning of the paragraph, however, is not dropped
@@ -553,21 +555,21 @@ entire line, the whole line is dropped.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.initial_indent"><code class="sig-name">initial_indent</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.initial_indent" data-pagefind-title="textwrap.TextWrapper.initial_indent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">initial_indent</code></dt>
   <dd><p>(default: <code>''</code>) String that will be prepended to the first line of
 wrapped output.  Counts towards the length of the first line.  The empty
 string is not indented.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.subsequent_indent"><code class="sig-name">subsequent_indent</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.subsequent_indent" data-pagefind-title="textwrap.TextWrapper.subsequent_indent" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">subsequent_indent</code></dt>
   <dd><p>(default: <code>''</code>) String that will be prepended to all lines of wrapped
 output except the first.  Counts towards the length of each line except
 the first.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.fix_sentence_endings"><code class="sig-name">fix_sentence_endings</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.fix_sentence_endings" data-pagefind-title="textwrap.TextWrapper.fix_sentence_endings" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fix_sentence_endings</code></dt>
   <dd><p>(default: <code>False</code>) If true, <a class="reference internal" href="textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> attempts to detect
 sentence endings and ensure that sentences are always separated by exactly
 two spaces.  This is generally desired for text in a monospaced font.
@@ -589,7 +591,7 @@ English-language texts.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.break_long_words"><code class="sig-name">break_long_words</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.break_long_words" data-pagefind-title="textwrap.TextWrapper.break_long_words" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">break_long_words</code></dt>
   <dd><p>(default: <code>True</code>) If true, then words longer than <a class="reference internal" href="textwrap.html#py:attribute:textwrap.TextWrapper.width"><code class="xref py attribute docutils literal">width</code></a> will be
 broken in order to ensure that no lines are longer than <a class="reference internal" href="textwrap.html#py:attribute:textwrap.TextWrapper.width"><code class="xref py attribute docutils literal">width</code></a>.  If
 it is false, long words will not be broken, and some lines may be longer
@@ -598,7 +600,7 @@ order to minimize the amount by which <a class="reference internal" href="textwr
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.break_on_hyphens"><code class="sig-name">break_on_hyphens</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.break_on_hyphens" data-pagefind-title="textwrap.TextWrapper.break_on_hyphens" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">break_on_hyphens</code></dt>
   <dd><p>(default: <code>True</code>) If true, wrapping will occur preferably on whitespaces
 and right after hyphens in compound words, as it is customary in English.
 If false, only whitespaces will be considered as potentially good places
@@ -608,7 +610,7 @@ was to always allow breaking hyphenated words.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.max_lines"><code class="sig-name">max_lines</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.max_lines" data-pagefind-title="textwrap.TextWrapper.max_lines" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">max_lines</code></dt>
   <dd><p>(default: <code>None</code>) If not <code>None</code>, then the output will contain at most
 <em>max_lines</em> lines, with <em>placeholder</em> appearing at the end of the output.</p>
 <div class="versionadded">
@@ -618,7 +620,7 @@ was to always allow breaking hyphenated words.</p>
 </dl>
 <span id="index-0"></span>
 <dl class="py attribute">
-  <dt id="py:attribute:textwrap.TextWrapper.placeholder"><code class="sig-name">placeholder</code></dt>
+  <dt id="py:attribute:textwrap.TextWrapper.placeholder" data-pagefind-title="textwrap.TextWrapper.placeholder" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">placeholder</code></dt>
   <dd><p>(default: <code>' [...]'</code>) String that will appear at the end of the output
 text if it has been truncated.</p>
 <div class="versionadded">
@@ -629,7 +631,7 @@ text if it has been truncated.</p>
 <p><a class="reference internal" href="textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> also provides some public methods, analogous to the
 module-level convenience functions:</p>
 <dl class="py method">
-  <dt id="py:method:textwrap.TextWrapper.wrap"><code class="sig-name">wrap(text)</code></dt>
+  <dt id="py:method:textwrap.TextWrapper.wrap" data-pagefind-title="textwrap.TextWrapper.wrap" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">wrap(text)</code></dt>
   <dd><p>Wraps the single paragraph in <em>text</em> (a string) so every line is at most
 <a class="reference internal" href="textwrap.html#py:attribute:textwrap.TextWrapper.width"><code class="xref py attribute docutils literal">width</code></a> characters long.  All wrapping options are taken from
 instance attributes of the <a class="reference internal" href="textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> instance.  Returns a list
@@ -638,7 +640,7 @@ content, the returned list is empty.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:textwrap.TextWrapper.fill"><code class="sig-name">fill(text)</code></dt>
+  <dt id="py:method:textwrap.TextWrapper.fill" data-pagefind-title="textwrap.TextWrapper.fill" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">fill(text)</code></dt>
   <dd><p>Wraps the single paragraph in <em>text</em>, and returns a single string
 containing the wrapped paragraph.</p>
 </dd>

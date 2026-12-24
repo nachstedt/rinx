@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>poplib — POP3 protocol client — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -445,7 +447,7 @@
       
       <h1 id="poplib-pop3-protocol-client"><code class="xref py module docutils literal">poplib</code> — POP3 protocol client</h1>
 <dl class="py module">
-  <dt id="py:module:poplib"><code class="sig-name">poplib</code></dt>
+  <dt id="py:module:poplib" data-pagefind-title="poplib" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">poplib</code></dt>
   <dd></dd>
 </dl>
 <div class="directive-error">
@@ -476,7 +478,7 @@ mailserver supports IMAP, you would be better off using the
 </div>
 <p>The <a class="reference internal" href="poplib.html#py:module:poplib" title="poplib: POP3 protocol client (requires sockets)."><code class="xref py module docutils literal">poplib</code></a> module provides two classes:</p>
 <dl class="py class">
-  <dt id="py:class:poplib.POP3"><em class="property">class</em> <code class="sig-name">POP3(host, port=POP3_PORT[, timeout])</code></dt>
+  <dt id="py:class:poplib.POP3" data-pagefind-title="poplib.POP3" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">POP3(host, port=POP3_PORT[, timeout])</code></dt>
   <dd><p>This class implements the actual POP3 protocol.  The connection is created when
 the instance is initialized. If <em>port</em> is omitted, the standard POP3 port (110)
 is used. The optional <em>timeout</em> parameter specifies a timeout in seconds for the
@@ -502,7 +504,7 @@ be used).</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:poplib.POP3_SSL"><em class="property">class</em> <code class="sig-name">POP3_SSL(host, port=POP3_SSL_PORT, *, timeout=None, context=None)</code></dt>
+  <dt id="py:class:poplib.POP3_SSL" data-pagefind-title="poplib.POP3_SSL" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">POP3_SSL(host, port=POP3_SSL_PORT, *, timeout=None, context=None)</code></dt>
   <dd><p>This is a subclass of <a class="reference internal" href="poplib.html#py:class:poplib.POP3"><code class="xref py class docutils literal">POP3</code></a> that connects to the server over an SSL
 encrypted socket.  If <em>port</em> is not specified, 995, the standard POP3-over-SSL
 port is used.  <em>timeout</em> works as in the <a class="reference internal" href="poplib.html#py:class:poplib.POP3"><code class="xref py class docutils literal">POP3</code></a> constructor.
@@ -545,7 +547,7 @@ for best practices.</p>
 </dl>
 <p>One exception is defined as an attribute of the <a class="reference internal" href="poplib.html#py:module:poplib" title="poplib: POP3 protocol client (requires sockets)."><code class="xref py module docutils literal">poplib</code></a> module:</p>
 <dl class="py exception">
-  <dt id="py:exception:poplib.error_proto"><em class="property">exception</em> <code class="sig-name">error_proto</code></dt>
+  <dt id="py:exception:poplib.error_proto" data-pagefind-title="poplib.error_proto" data-pagefind-index-attrs="data-pagefind-title"><em class="property">exception</em> <code class="sig-name">error_proto</code></dt>
   <dd><p>Exception raised on any errors from this module (errors from <a class="reference internal" href="socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a>
 module are not caught). The reason for the exception is passed to the
 constructor as a string.</p>
@@ -569,7 +571,7 @@ write an application based on the POP protocol.</p>
 most return the response text sent by the server.</p>
 <p>A <a class="reference internal" href="poplib.html#py:class:poplib.POP3"><code class="xref py class docutils literal">POP3</code></a> instance has the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.set_debuglevel"><code class="sig-name">POP3.set_debuglevel(level)</code></dt>
+  <dt id="py:method:poplib.POP3.set_debuglevel" data-pagefind-title="poplib.POP3.set_debuglevel" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.set_debuglevel(level)</code></dt>
   <dd><p>Set the instance’s debugging level.  This controls the amount of debugging
 output printed.  The default, <code>0</code>, produces no debugging output.  A value of
 <code>1</code> produces a moderate amount of debugging output, generally a single line
@@ -578,12 +580,12 @@ debugging output, logging each line sent and received on the control connection.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.getwelcome"><code class="sig-name">POP3.getwelcome()</code></dt>
+  <dt id="py:method:poplib.POP3.getwelcome" data-pagefind-title="poplib.POP3.getwelcome" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.getwelcome()</code></dt>
   <dd><p>Returns the greeting string sent by the POP3 server.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.capa"><code class="sig-name">POP3.capa()</code></dt>
+  <dt id="py:method:poplib.POP3.capa" data-pagefind-title="poplib.POP3.capa" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.capa()</code></dt>
   <dd><p>Query the server’s capabilities as specified in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2449.html"><strong>RFC 2449</strong></a>.
 Returns a dictionary in the form <code>{'name': ['param'...]}</code>.</p>
 <div class="versionadded">
@@ -592,68 +594,68 @@ Returns a dictionary in the form <code>{'name': ['param'...]}</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.user"><code class="sig-name">POP3.user(username)</code></dt>
+  <dt id="py:method:poplib.POP3.user" data-pagefind-title="poplib.POP3.user" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.user(username)</code></dt>
   <dd><p>Send user command, response should indicate that a password is required.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.pass_"><code class="sig-name">POP3.pass_(password)</code></dt>
+  <dt id="py:method:poplib.POP3.pass_" data-pagefind-title="poplib.POP3.pass_" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.pass_(password)</code></dt>
   <dd><p>Send password, response includes message count and mailbox size. Note: the
 mailbox on the server is locked until <a class="reference internal" href="poplib.html#py:method:poplib.POP3.quit"><code class="xref py method docutils literal">quit()</code></a> is called.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.apop"><code class="sig-name">POP3.apop(user, secret)</code></dt>
+  <dt id="py:method:poplib.POP3.apop" data-pagefind-title="poplib.POP3.apop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.apop(user, secret)</code></dt>
   <dd><p>Use the more secure APOP authentication to log into the POP3 server.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.rpop"><code class="sig-name">POP3.rpop(user)</code></dt>
+  <dt id="py:method:poplib.POP3.rpop" data-pagefind-title="poplib.POP3.rpop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.rpop(user)</code></dt>
   <dd><p>Use RPOP authentication (similar to UNIX r-commands) to log into POP3 server.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.stat"><code class="sig-name">POP3.stat()</code></dt>
+  <dt id="py:method:poplib.POP3.stat" data-pagefind-title="poplib.POP3.stat" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.stat()</code></dt>
   <dd><p>Get mailbox status.  The result is a tuple of 2 integers: <code>(message count,
 mailbox size)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.list"><code class="sig-name">POP3.list([which])</code></dt>
+  <dt id="py:method:poplib.POP3.list" data-pagefind-title="poplib.POP3.list" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.list([which])</code></dt>
   <dd><p>Request message list, result is in the form <code>(response, ['mesg_num octets',
 ...], octets)</code>. If <em>which</em> is set, it is the message to list.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.retr"><code class="sig-name">POP3.retr(which)</code></dt>
+  <dt id="py:method:poplib.POP3.retr" data-pagefind-title="poplib.POP3.retr" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.retr(which)</code></dt>
   <dd><p>Retrieve whole message number <em>which</em>, and set its seen flag. Result is in form
 <code>(response, ['line', ...], octets)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.dele"><code class="sig-name">POP3.dele(which)</code></dt>
+  <dt id="py:method:poplib.POP3.dele" data-pagefind-title="poplib.POP3.dele" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.dele(which)</code></dt>
   <dd><p>Flag message number <em>which</em> for deletion.  On most servers deletions are not
 actually performed until QUIT (the major exception is Eudora QPOP, which
 deliberately violates the RFCs by doing pending deletes on any disconnect).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.rset"><code class="sig-name">POP3.rset()</code></dt>
+  <dt id="py:method:poplib.POP3.rset" data-pagefind-title="poplib.POP3.rset" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.rset()</code></dt>
   <dd><p>Remove any deletion marks for the mailbox.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.noop"><code class="sig-name">POP3.noop()</code></dt>
+  <dt id="py:method:poplib.POP3.noop" data-pagefind-title="poplib.POP3.noop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.noop()</code></dt>
   <dd><p>Do nothing.  Might be used as a keep-alive.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.quit"><code class="sig-name">POP3.quit()</code></dt>
+  <dt id="py:method:poplib.POP3.quit" data-pagefind-title="poplib.POP3.quit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.quit()</code></dt>
   <dd><p>Signoff:  commit changes, unlock mailbox, drop connection.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.top"><code class="sig-name">POP3.top(which, howmuch)</code></dt>
+  <dt id="py:method:poplib.POP3.top" data-pagefind-title="poplib.POP3.top" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.top(which, howmuch)</code></dt>
   <dd><p>Retrieves the message header plus <em>howmuch</em> lines of the message after the
 header of message number <em>which</em>. Result is in form <code>(response, ['line', ...],
 octets)</code>.</p>
@@ -664,14 +666,14 @@ POP3 servers you will use before trusting it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.uidl"><code class="sig-name">POP3.uidl(which=None)</code></dt>
+  <dt id="py:method:poplib.POP3.uidl" data-pagefind-title="poplib.POP3.uidl" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.uidl(which=None)</code></dt>
   <dd><p>Return message digest (unique id) list. If <em>which</em> is specified, result contains
 the unique id for that message in the form <code>'response mesgnum uid</code>, otherwise
 result is list <code>(response, ['mesgnum uid', ...], octets)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.utf8"><code class="sig-name">POP3.utf8()</code></dt>
+  <dt id="py:method:poplib.POP3.utf8" data-pagefind-title="poplib.POP3.utf8" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.utf8()</code></dt>
   <dd><p>Try to switch to UTF-8 mode. Returns the server response if successful,
 raises <a class="reference internal" href="poplib.html#py:exception:poplib.error_proto"><code class="xref py class docutils literal">error_proto</code></a> if not. Specified in <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6856.html"><strong>RFC 6856</strong></a>.</p>
 <div class="versionadded">
@@ -680,7 +682,7 @@ raises <a class="reference internal" href="poplib.html#py:exception:poplib.error
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:poplib.POP3.stls"><code class="sig-name">POP3.stls(context=None)</code></dt>
+  <dt id="py:method:poplib.POP3.stls" data-pagefind-title="poplib.POP3.stls" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">POP3.stls(context=None)</code></dt>
   <dd><p>Start a TLS session on the active connection as specified in <span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2595.html"><strong>RFC 2595</strong></a>.
 This is only allowed before user authentication</p>
 <p><em>context</em> parameter is a <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> object which allows

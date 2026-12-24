@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>email.encoders: Encoders — Python</title>
   <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../search.js"></script>
 </head>
 <body>
   <div class="document-wrapper">
@@ -12,6 +13,7 @@
       <div class="sidebar-header">
         <h2 class="project-name">Python</h2>
         
+        <div class="search" data-root="../../" data-page="../../search.html" hidden></div>
         <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
         <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
       </div>
@@ -435,7 +437,7 @@
       
       <h1 id="email-encoders-encoders"><code class="xref py module docutils literal">email.encoders</code>: Encoders</h1>
 <dl class="py module">
-  <dt id="py:module:email.encoders"><code class="sig-name">email.encoders</code></dt>
+  <dt id="py:module:email.encoders" data-pagefind-title="email.encoders" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">email.encoders</code></dt>
   <dd></dd>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/email/encoders.py`</p>
@@ -464,7 +466,7 @@ must be applied to individual subparts instead, and will raise a
 <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if passed a message whose type is multipart.</p>
 <p>Here are the encoding functions provided:</p>
 <dl class="py function">
-  <dt id="py:function:email.encoders.encode_quopri"><code class="sig-name">encode_quopri(msg)</code></dt>
+  <dt id="py:function:email.encoders.encode_quopri" data-pagefind-title="email.encoders.encode_quopri" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode_quopri(msg)</code></dt>
   <dd><p>Encodes the payload into quoted-printable form and sets the
 :mailheader:`Content-Transfer-Encoding` header to <code>quoted-printable</code> [#]_.
 This is a good encoding to use when most of your payload is normal printable
@@ -472,7 +474,7 @@ data, but contains a few unprintable characters.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:email.encoders.encode_base64"><code class="sig-name">encode_base64(msg)</code></dt>
+  <dt id="py:function:email.encoders.encode_base64" data-pagefind-title="email.encoders.encode_base64" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode_base64(msg)</code></dt>
   <dd><p>Encodes the payload into base64 form and sets the
 :mailheader:`Content-Transfer-Encoding` header to <code>base64</code>.  This is a good
 encoding to use when most of your payload is unprintable data since it is a more
@@ -481,14 +483,14 @@ renders the text non-human readable.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:email.encoders.encode_7or8bit"><code class="sig-name">encode_7or8bit(msg)</code></dt>
+  <dt id="py:function:email.encoders.encode_7or8bit" data-pagefind-title="email.encoders.encode_7or8bit" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode_7or8bit(msg)</code></dt>
   <dd><p>This doesn’t actually modify the message’s payload, but it does set the
 :mailheader:`Content-Transfer-Encoding` header to either <code>7bit</code> or <code>8bit</code> as
 appropriate, based on the payload data.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:email.encoders.encode_noop"><code class="sig-name">encode_noop(msg)</code></dt>
+  <dt id="py:function:email.encoders.encode_noop" data-pagefind-title="email.encoders.encode_noop" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">encode_noop(msg)</code></dt>
   <dd><p>This does nothing; it doesn’t even set the
 :mailheader:`Content-Transfer-Encoding` header.</p>
 </dd>
