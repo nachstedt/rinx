@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python objects — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+  <script defer src="../../../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../../../" data-page="../../../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Describing code</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Describing code"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3 current has-children">
+            <a href="python.html">Python objects</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Python objects"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="python.html#kinds-of-objects">Kinds of objects</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="python.html#classes">Classes</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="python.html#exceptions">Exceptions</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="python.html#decorators">Decorators</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="python.html#options">Options</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="python.html#several-objects-at-once">Several objects at once</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="python.html#a-second-description">A second description</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="python.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="python.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="python_modules.html">Python modules</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="c.html">C objects</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="command_options.html">Options of a program</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="code_references.html">Links to code</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="function_parentheses_off/index.html">Functions without parentheses</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Supported features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Describing code</a>
+        <a class="next" href="python_modules.html">Python modules &rarr;</a>
+      </nav>
+      
+      <h1 id="python-objects">Python objects</h1>
+<p>A directive describes a function, a class or another object. A role links to it.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">.. py:function<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span><span class="hl-markup hl-raw hl-restructuredtext"> pick(tree, *, gently=True)</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Takes the ripe fruit from *tree*.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span>In October, call <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>py<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span>func:<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>pick<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> every day.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="py function">
+  <dt id="py:function:pick" data-pagefind-title="pick" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">pick(tree, *, gently=True)</code></dt>
+  <dd><p>Takes the ripe fruit from <em>tree</em>.</p>
+</dd>
+</dl>
+<p>In October, call <a class="reference internal" href="python.html#py:function:pick"><code class="xref py function docutils literal">pick()</code></a> every day.</p>
+</div>
+</div>
+<p>rinx does not read your code. You write the descriptions yourself.</p>
+<p>The <code>py:</code> may be left out, as in <code>.. function::</code> and <code>:func:</code>, unless the
+library has another <a href="code_references.html#default-domain">default domain</a>.</p>
+<h2 id="kinds-of-objects">Kinds of objects</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 55.00%" />
+<col style="width: 45.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Directive</p>
+</th>
+<th><p>Role</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="line-block">
+<div class="line"><code>.. py:function::</code></div>
+<div class="line"><code>.. py:decorator::</code></div>
+</div>
+</td>
+<td><p><code>:py:func:</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>.. py:class::</code></p>
+</td>
+<td><p><code>:py:class:</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>.. py:exception::</code></p>
+</td>
+<td><p><code>:py:exc:</code></p>
+</td>
+</tr>
+<tr>
+<td><div class="line-block">
+<div class="line"><code>.. py:method::</code></div>
+<div class="line"><code>.. py:classmethod::</code></div>
+<div class="line"><code>.. py:staticmethod::</code></div>
+<div class="line"><code>.. py:decoratormethod::</code></div>
+</div>
+</td>
+<td><p><code>:py:meth:</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>.. py:attribute::</code></p>
+</td>
+<td><p><code>:py:attr:</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>.. py:data::</code>, for variables and constants</p>
+</td>
+<td><p><code>:py:data:</code> or <code>:py:const:</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>.. py:module::</code>, see <a class="reference internal" href="python_modules.html"><span class="doc">Python modules</span></a></p>
+</td>
+<td><p><code>:py:mod:</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="classes">Classes</h2>
+<p>What stands inside a class belongs to it. Write its name without the class there,
+and with the class in links from outside:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">.. py:class<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span><span class="hl-markup hl-raw hl-restructuredtext"> Basket(size)</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Holds fruit. Not for rain water.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   .. py:attribute:: load</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">      :type: int</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">      :value: 0</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">      In kilograms.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   .. py:method:: add(fruit)</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">      Puts *fruit* on top.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   .. py:method:: borrow()</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">      :classmethod:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">      Takes one from the neighbour.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span>Fill it with <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>py<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span>meth:<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>Basket.add<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>, and watch <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>py<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span>attr:<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>Basket.load<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="py class">
+  <dt id="py:class:Basket" data-pagefind-title="Basket" data-pagefind-index-attrs="data-pagefind-title"><em class="property">class</em> <code class="sig-name">Basket(size)</code></dt>
+  <dd><p>Holds fruit. Not for rain water.</p>
+<dl class="py attribute">
+  <dt id="py:attribute:Basket.load" data-pagefind-title="Basket.load" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">load</code></dt>
+  <dd><p class="type">Type: int</p><p class="value">Value: 0</p><p>In kilograms.</p>
+</dd>
+</dl>
+<dl class="py method">
+  <dt id="py:method:Basket.add" data-pagefind-title="Basket.add" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">add(fruit)</code></dt>
+  <dd><p>Puts <em>fruit</em> on top.</p>
+</dd>
+</dl>
+<dl class="py method">
+  <dt id="py:method:Basket.borrow" data-pagefind-title="Basket.borrow" data-pagefind-index-attrs="data-pagefind-title"><em class="property">classmethod</em> <code class="sig-name">borrow()</code></dt>
+  <dd><p>Takes one from the neighbour.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>Fill it with <a class="reference internal" href="python.html#py:method:Basket.add"><code class="xref py method docutils literal">Basket.add()</code></a>, and watch <a class="reference internal" href="python.html#py:attribute:Basket.load"><code class="xref py attribute docutils literal">Basket.load</code></a>.</p>
+</div>
+</div>
+<p>You can also write <code>.. py:method:: Basket.add(fruit)</code> outside the class.</p>
+<h2 id="exceptions">Exceptions</h2>
+<p>They work like classes. <code>:py:exc:</code> and <code>:py:class:</code> each find both:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">.. py:exception<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span><span class="hl-markup hl-raw hl-restructuredtext"> WaspError(OrchardError)</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   :final:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Raised if somebody else was at the fruit first.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span>Catch <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>py<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span>exc:<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>WaspError<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>, but not the wasp.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="py exception">
+  <dt id="py:exception:WaspError" data-pagefind-title="WaspError" data-pagefind-index-attrs="data-pagefind-title"><em class="property">final</em> <em class="property">exception</em> <code class="sig-name">WaspError(OrchardError)</code></dt>
+  <dd><p>Raised if somebody else was at the fruit first.</p>
+</dd>
+</dl>
+<p>Catch <a class="reference internal" href="python.html#py:exception:WaspError"><code class="xref py exception docutils literal">WaspError</code></a>, but not the wasp.</p>
+</div>
+</div>
+<h2 id="decorators">Decorators</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">.. py:decorator<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span><span class="hl-markup hl-raw hl-restructuredtext"> washed</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Washes the fruit before the function gets it.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>py<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span>func:<span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>washed<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> is a function like any other.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="py function">
+  <dt id="py:function:washed" data-pagefind-title="washed" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">@washed</code></dt>
+  <dd><p>Washes the fruit before the function gets it.</p>
+</dd>
+</dl>
+<p><a class="reference internal" href="python.html#py:function:washed"><code class="xref py function docutils literal">washed()</code></a> is a function like any other.</p>
+</div>
+</div>
+<h2 id="options">Options</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 35.00%" />
+<col style="width: 65.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:type:</code>, <code>:value:</code></p>
+</td>
+<td><p>Of an attribute or a variable, shown below its name.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:async:</code></p>
+</td>
+<td><p>Marks a function or a method as a coroutine.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:classmethod:</code>, <code>:staticmethod:</code>, <code>:abstractmethod:</code></p>
+</td>
+<td><p>What kind of method it is.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:final:</code></p>
+</td>
+<td><p>Marks a class or an exception that has no subclasses.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:canonical:</code></p>
+</td>
+<td><p>Where an attribute really comes from. This is shown, and no more.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:module: orchard</code></p>
+</td>
+<td><p>The module it belongs to, if not the current one.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:no-index-entry:</code></p>
+</td>
+<td><p>Leaves it out of the general index.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:no-index:</code></p>
+</td>
+<td><p>Leaves it out of the index, and lets no link lead to it.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="several-objects-at-once">Several objects at once</h2>
+<p>Objects that share a description stand below each other. A long line goes on
+behind a backslash:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">.. py:data<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span><span class="hl-markup hl-raw hl-restructuredtext"> BRAMLEY</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">             BOSKOOP</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   :type: str</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   The two best apples for a cake.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span><span class="hl-meta hl-raw hl-block hl-restructuredtext">.. py:function<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span><span class="hl-markup hl-raw hl-restructuredtext"> bake(apples, *, flour=200, sugar=100, \</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">                      butter=100)</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Bakes a cake of :py:data:`BRAMLEY` or :py:data:`BOSKOOP`.</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="py data">
+  <dt id="py:data:BRAMLEY" data-pagefind-title="BRAMLEY" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BRAMLEY</code></dt>
+  <dt id="py:data:BOSKOOP" data-pagefind-title="BOSKOOP" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">BOSKOOP</code></dt>
+  <dd><p class="type">Type: str</p><p>The two best apples for a cake.</p>
+</dd>
+</dl>
+<dl class="py function">
+  <dt id="py:function:bake" data-pagefind-title="bake" data-pagefind-index-attrs="data-pagefind-title"><code class="sig-name">bake(apples, *, flour=200, sugar=100, butter=100)</code></dt>
+  <dd><p>Bakes a cake of <a class="reference internal" href="python.html#py:data:BRAMLEY"><code class="xref py data docutils literal">BRAMLEY</code></a> or <a class="reference internal" href="python.html#py:data:BOSKOOP"><code class="xref py data docutils literal">BOSKOOP</code></a>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<h2 id="a-second-description">A second description</h2>
+<p>If two places describe the same object, links would not know where to go. Give one
+of them <code>:no-index:</code>:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">.. py:function<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span><span class="hl-markup hl-raw hl-restructuredtext"> pick(tree)</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   :no-index:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   In short: takes fruit from a tree. See :py:func:`pick`.</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="py function">
+  <dt><code class="sig-name">pick(tree)</code></dt>
+  <dd><p>In short: takes fruit from a tree. See <a class="reference internal" href="python.html#py:function:pick"><code class="xref py function docutils literal">pick()</code></a>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p><code>.. py:property::</code> is not supported.</p>
+</li>
+<li><p>There is no autodoc, since rinx does not run your code.</p>
+</li>
+<li><p><code>:canonical:</code> is not supported for anything but attributes, and makes no
+second name for links.</p>
+</li>
+<li><p><code>:final:</code> is missing for methods, and <code>:abstract:</code> for classes.</p>
+</li>
+<li><p><code>:annotation:</code>, <code>:no-typesetting:</code>, <code>:single-line-parameter-list:</code> and
+other options for wrapping are not supported.</p>
+</li>
+<li><p><code>:no-contents-entry:</code> has no effect, since rinx lists no objects in the
+contents of a page.</p>
+</li>
+<li><p>The roles <code>:py:obj:</code>, <code>:py:deco:</code> and <code>:py:type:</code> are not supported.</p>
+</li>
+<li><p>An option that an object does not take is a warning, not an error.</p>
+</li>
+<li><p>An object that is described twice is linked to neither place. Sphinx links to
+the one it read last.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="code_references.html"><span class="doc">Links to code</span></a>, for shorter names and texts of your own.</p>
+</li>
+<li><p><a class="reference internal" href="../code/doctests.html"><span class="doc">Tested examples</span></a>, to test the examples in a description.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Describing code</a>
+        <a class="next" href="python_modules.html">Python modules &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

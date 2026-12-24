@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supported features — rinx</title>
+  <link rel="stylesheet" href="../default.css">
+  <script defer src="../version_switcher.js"></script>
+  <script defer src="../search.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <div class="search" data-root="../" data-page="../search.html" hidden></div>
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1 current has-children">
+            <a href="compatibility.html">Supported features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Supported features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="compatibility.html#heading-adornments">Heading adornments</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#inline-markup">Inline markup</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#block-level-elements">Block-level elements</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#tables">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#directives">Directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#extension-directives">Extension directives</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#domains">Domains</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#linking-between-sites-intersphinx">Linking between sites (intersphinx)</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#document-structure">Document structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#diagnostics">Diagnostics</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="compatibility.html#entities-rinx-extension">Entities (rinx extension)</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="editors.html">&larr; Other editors</a>
+        <a class="next" href="diagnostics.html">Diagnostic codes &rarr;</a>
+      </nav>
+      
+      <a id="compatibility"></a>
+<h1 id="supported-features">Supported features</h1>
+<p>Everything in <a href="https://docutils.sourceforge.io/rst.html">reStructuredText</a>,
+<a href="https://www.sphinx-doc.org/">Sphinx</a> and popular Sphinx extensions, and how
+much of it rinx supports. Each feature links to its page, which shows how to use
+it and what is different. The notes here are the short version.</p>
+<p>If you use something that rinx does not know, you get a warning, and your page
+shows <a class="reference internal" href="features/problems/unknown_directives.html"><span class="doc">what you wrote</span></a>.</p>
+<table class="list-table">
+<thead>
+<tr>
+<th><p>Status</p>
+</th>
+<th><p>Meaning</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>✅</p>
+</td>
+<td><p>Supported.</p>
+</td>
+</tr>
+<tr>
+<td><p>✅ ℹ️</p>
+</td>
+<td><p>Supported, with deliberate deviations listed in the notes.</p>
+</td>
+</tr>
+<tr>
+<td><p>🔶</p>
+</td>
+<td><p>Partially supported: the notes list what is still missing.</p>
+</td>
+</tr>
+<tr>
+<td><p>❌</p>
+</td>
+<td><p>Not supported.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="heading-adornments">Heading adornments</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/text/headings.html"><span class="doc">Headings</span></a>, underlined</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A line shorter than four characters below a longer title is text.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/headings.html"><span class="doc">Headings</span></a>, with a line above <strong>and</strong> below</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A title whose lines differ is reported, and still a heading.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Section titles inside nested content (block quotes, lists, tables,
+directive content)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Reported, as in docutils, but kept as headings.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Per-document level reset vs. project-wide level tracking</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Heading levels are assigned per document.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Inline markup and roles inside heading text</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<a id="compatibility-inline-markup"></a>
+<h2 id="inline-markup">Inline markup</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/text/inline_markup.html"><span class="doc">Emphasis</span></a> (<code>*text*</code>) and strong
+emphasis (<code>**text**</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/inline_markup.html"><span class="doc">Inline literals</span></a> (double-backquoted
+text)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="features/links/references.html#ref-role">Links to sections</a> (<code>:ref:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A label without a title shows its name; Sphinx warns.</p>
+</li>
+<li><p>A leading <code>!</code> has no special meaning.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles</span></a>: <code>:program:</code></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/hyperlinks.html"><span class="doc">Web links and targets</span></a>, named and
+anonymous</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>A bare web or e-mail address is not turned into a link.</p>
+</li>
+<li><p>A name given to two things is reported and links to neither.</p>
+</li>
+<li><p>A line that starts with <code>.. _</code> and is no target is reported, not
+hidden as a comment.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/hyperlinks.html"><span class="doc">Targets in a sentence</span></a> (<code>_`text`</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:ref:</code> without a title shows the target’s name; Sphinx warns.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/typography.html"><span class="doc">Smart typography</span></a> (<code>"</code>, <code>'</code>,
+<code>---</code>, <code>--</code>, <code>...</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>The quotes are always English.</p>
+</li>
+<li><p><code>smartquotes_action</code> and <code>smartquotes_excludes</code> are missing.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Inline-markup recognition rules (start/end-string context)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="features/text/inline_markup.html#backslash-escapes">Backslash escapes</a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/media/math.html"><span class="doc">Formulas</span></a> in a sentence (<code>:math:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>MathML made by the build, not MathJax in the browser.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/media/math.html"><span class="doc">Links to equations</span></a> (<code>:eq:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-math-numref"></a>
+<p><code>:math:numref:</code> role</p>
+</td>
+<td><p>❌</p>
+</td>
+<td><p><code>:eq:</code> does the same.</p>
+</td>
+</tr>
+<tr>
+<td><p><a href="features/links/references.html#any-role">Links to anything</a> (<code>:any:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A name of several things is reported, not linked to the first.</p>
+</li>
+<li><p>Terms and labels without a title are found; Sphinx misses them.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a href="features/links/references.html#doc-role">Links to pages</a> (<code>:doc:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A leading <code>/</code> stands for the root of the workspace.</p>
+</li>
+<li><p>The path may end in <code>.rst</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/media/downloads.html"><span class="doc">Downloads</span></a> (<code>:download:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>The file must be declared in <code>downloads</code>.</p>
+</li>
+<li><p>It keeps its path under <code>_downloads/</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/numref.html"><span class="doc">Links by number</span></a> (<code>:numref:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Sections that <code>.. sectnum::</code> numbers have a number, too.</p>
+</li>
+<li><p><code>numfig_format</code> takes <code>{number}</code>, but not <code>{name}</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles</span></a>: <code>:code:</code></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Simpler HTML, and other grammars than Pygments’.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/registry_roles.html"><span class="doc">PEP, RFC, CVE and CWE</span></a>
+(<code>:pep:</code>, <code>:rfc:</code>, <code>:cve:</code>, <code>:cwe:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:cve:</code> checks its target.</p>
+</li>
+<li><p>The addresses are set in <code>rinx.toml</code>, not in <code>docutils.conf</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/registry_roles.html"><span class="doc">Plain links to PEPs and RFCs</span></a>
+(<code>:pep-reference:</code>, <code>:rfc-reference:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>pep_file_url_template</code> is not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/index_entries.html"><span class="doc">Index entries in a sentence</span></a>
+(<code>:index:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles</span></a>: <code>:sub:</code>/<code>:subscript:</code> and
+<code>:sup:</code>/<code>:superscript:</code></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Plain text in the navigation and the page title.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/default_role/index.html"><span class="doc">Default role</span></a> (single-backquoted
+text without a role), and a role written after the text
+(<code>`text`:role:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>An unknown library <code>default_role</code> fails the build.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles</span></a>: <code>:title-reference:</code>/<code>:title:</code>/<code>:t:</code></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Plain text in the navigation and the page title.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-semantic-roles"></a>
+<p>Semantic markup roles (<code>:abbr:</code>, <code>:command:</code>, <code>:dfn:</code>,
+<code>:file:</code>, <code>:guilabel:</code>, <code>:kbd:</code>, <code>:mailheader:</code>,
+<code>:makevar:</code>, <code>:manpage:</code>, <code>:menuselection:</code>, <code>:mimetype:</code>,
+<code>:newsgroup:</code>, <code>:regexp:</code>, <code>:samp:</code>)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p>Shown as written and reported as <code>interpreted.unsupported-role</code>,
+which the language server shows as information in a Sphinx project.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-docutils-roles"></a>
+<p>docutils’ explicit roles (<code>:emphasis:</code>, <code>:strong:</code>, <code>:literal:</code>,
+<code>:abbreviation:</code>/<code>:ab:</code>, <code>:acronym:</code>/<code>:ac:</code>, <code>:raw:</code>)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p>Shown as written and reported as <code>interpreted.unsupported-role</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Domain-object roles are listed under their domain in
+<a href="compatibility.html#compatibility-domains">Domains</a> below.</p>
+<h2 id="block-level-elements">Block-level elements</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/text/lists.html"><span class="doc">Bullet lists</span></a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/lists.html"><span class="doc">Enumerated lists</span></a></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Shown with the punctuation as written: <code>(a)</code> or <code>a.</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/lists.html"><span class="doc">Definition lists</span></a></p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Term classifiers (<code>term : classifier</code>) are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Field lists</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Only a document’s leading field list, which may stand below comments
+and targets, is read, and only <code>:orphan:</code> is interpreted.</p>
+</li>
+<li><p>Field lists are shown as text, and so are a leading <code>:abstract:</code> and
+<code>:dedication:</code>, which docutils makes topics of.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a href="features/text/lists.html#option-lists">Option lists</a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/code/literal_blocks.html"><span class="doc">Literal blocks</span></a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p>Blocks nested in each other</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>At most 32 deep, an <code>.. include::</code> counting as one level; deeper
+blocks are reported and shown as written.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a href="features/text/quotes_and_lines.html#block-quotes">Block quotes and attributions</a></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>An indented comment does not start one.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a href="features/text/quotes_and_lines.html#line-blocks">Line blocks</a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tables">Tables</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/tables/tables.html"><span class="doc">Grid tables</span></a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/tables/simple_tables.html"><span class="doc">Simple tables</span></a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/tables/table_directive.html"><span class="doc">A title for a drawn table</span></a>
+(<code>.. table::</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/tables/list_table.html"><span class="doc">List tables</span></a> (<code>.. list-table::</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/tables/csv_table.html"><span class="doc">CSV tables</span></a> (<code>.. csv-table::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><p>No <code>:url:</code>; files in UTF-8 only.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<a id="compatibility-directives"></a>
+<h2 id="directives">Directives</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>A directive’s block: arguments, options and content</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Missing or surplus arguments, and content for a directive that
+takes none, are reported and the directive is read anyway, where
+docutils discards it.</p>
+</li>
+<li><p>Text directly below the options, before a blank line, starts the
+content; docutils refuses it as an invalid option block.</p>
+</li>
+<li><p>An option the directive does not take warns as
+<code>directive.unknown-option</code>; one Sphinx or the extension takes and
+rinx does not, as <code>directive.unsupported-option</code>, saying what to
+write instead. Both are ignored, where docutils discards the
+directive.</p>
+</li>
+<li><p>An option given twice under the same spelling warns as
+<code>directive.duplicate-option</code> and a flag written with a value as
+<code>directive.flag-with-value</code>; both are read, where docutils
+discards the directive.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/structure/toctree/index.html"><span class="doc">Table of contents</span></a>
+(<code>.. toctree::</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:class:</code> is not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/code/code_blocks.html"><span class="doc">Code blocks</span></a> (<code>.. code-block::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Other grammars than Pygments’; sessions and tracebacks are not
+highlighted.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/code/code_blocks.html"><span class="doc">Code blocks</span></a> (<code>.. code::</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="features/code/code_blocks.html#highlight-directive">One language for the whole page</a> (<code>.. highlight::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Applies to the rest of the document, not just the enclosing block.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/index_entries.html"><span class="doc">Index entries</span></a> (<code>.. index::</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:name:</code> is not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/boxes/admonitions.html"><span class="doc">Admonitions</span></a> (<code>.. note::</code>,
+<code>.. attention::</code>, <code>.. caution::</code>, <code>.. danger::</code>, <code>.. error::</code>,
+<code>.. hint::</code>, <code>.. important::</code>, <code>.. tip::</code>, <code>.. warning::</code>,
+<code>.. admonition::</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:class:</code> and <code>:name:</code> are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/boxes/seealso.html"><span class="doc">See also</span></a> (<code>.. seealso::</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:class:</code>, <code>:name:</code> and <code>:collapsible:</code> are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/boxes/version_changes.html"><span class="doc">Version changes</span></a>
+(<code>.. versionadded::</code>, <code>.. versionchanged::</code>, <code>.. deprecated::</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-versionremoved"></a>
+<p><code>.. versionremoved::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/media/images.html"><span class="doc">Images</span></a> (<code>.. image::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>The file must be declared in <code>images</code>.</p>
+</li>
+<li><p><code>:scale:</code> needs a <code>:width:</code> or <code>:height:</code>.</p>
+</li>
+<li><p>The <code>logo.*</code> wildcard is not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/media/figures.html"><span class="doc">Figures</span></a> (<code>.. figure::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>As <code>.. image::</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/structure/includes.html"><span class="doc">Text from another file</span></a> (<code>.. include::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:parser:</code> is not supported, and <code>:encoding:</code> is UTF-8 only.</p>
+</li>
+<li><p>The file must be declared in <code>parse_data</code>, and not in <code>srcs</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/code/literalinclude.html"><span class="doc">Code from a file</span></a>
+(<code>.. literalinclude::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:pyobject:</code> is not supported.</p>
+</li>
+<li><p>The file must be declared in <code>parse_data</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/code/doctests.html"><span class="doc">Tested examples</span></a>
+(<code>sphinx.ext.doctest</code>: <code>.. doctest::</code>, <code>.. testcode::</code>,
+<code>.. testoutput::</code>, <code>.. testsetup::</code>, <code>.. testcleanup::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Run by a Bazel test, not by the site build.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/code/doctests.html"><span class="doc">Doctest blocks</span></a> (<code>&gt;&gt;&gt;</code> without a
+directive)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/structure/contents.html"><span class="doc">Contents of a page</span></a> (<code>.. contents::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Titles above the list do not lead back to it.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/structure/sectnum.html"><span class="doc">Numbered sections</span></a> (<code>.. sectnum::</code>,
+<code>.. section-numbering::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:prefix:</code> and <code>:suffix:</code> are trimmed of whitespace.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/media/math.html"><span class="doc">Equations</span></a> (<code>.. math::</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>math_number_all</code> and <code>math_numfig</code> are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-autodoc"></a>
+<p>autodoc (<code>.. automodule::</code>, <code>.. autofunction::</code>, …)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p>Out of scope: it would import user code.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/rubric.html"><span class="doc">Rubrics</span></a> (<code>.. rubric::</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-topic"></a>
+<p><code>.. topic::</code>, <code>.. sidebar::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-epigraph"></a>
+<p><code>.. epigraph::</code>, <code>.. highlights::</code>, <code>.. pull-quote::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-compound"></a>
+<p><code>.. compound::</code>, <code>.. container::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-parsed-literal"></a>
+<p><code>.. parsed-literal::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-raw"></a>
+<p><code>.. raw::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-class"></a>
+<p><code>.. class::</code> / <code>.. rst-class::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p>docutils’ directive setting a class on the next element is not
+implemented.</p>
+</li>
+<li><p>Under the <code>py</code> default domain a bare <code>.. class::</code> is
+<code>.. py:class::</code>, as in Sphinx: it documents a Python class, without
+a warning. Under <code>c</code> it is reported as <code>directive.unknown</code>.</p>
+</li>
+<li><p><code>.. rst-class::</code>, Sphinx’s name for docutils’ meaning, is reported
+as <code>directive.unknown</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Letter case of directive, role and option names</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Ignored, as in docutils and Sphinx: <code>.. Note::</code>, <code>:PEP:`8`</code>.</p>
+</li>
+<li><p>An entity type, section, field or role an entity schema declares with
+capitals is found too, and one written exactly as declared always
+means itself; docutils never finds such a name. When two of them
+differ only in letter case, any other spelling means the lower-case
+one, or is reported if there is none.</p>
+</li>
+<li><p>Also after <code>external:</code>, as in <code>:external:Ref:</code>, which Sphinx
+reports as unknown.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Roles rinx does not implement</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Shown as the source they were written as, and reported: a role
+docutils or Sphinx defines as <code>interpreted.unsupported-role</code>, any
+other as <code>interpreted.unknown-role</code>, as docutils reports it. The
+latter includes the bare name of a role of another domain than the
+default, such as <code>:macro:</code> where <code>py</code> is the default domain.</p>
+</li>
+<li><p>A library’s <code>rinx_parser.toml</code> may list them as <code>ignored_roles</code>,
+which are then shown as their text, as docutils’ generic role shows
+it, and not reported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles of your own</span></a> (<code>.. role::</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Only based on <code>code</code>, <code>sub</code> or <code>sup</code>.</p>
+</li>
+<li><p>Cannot replace a role that rinx has.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/default_role/index.html"><span class="doc">Single backquotes</span></a> (<code>.. default-role::</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-meta"></a>
+<p><code>.. meta::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-centered"></a>
+<p><code>.. centered::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-hlist"></a>
+<p><code>.. hlist::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-productionlist"></a>
+<p><code>.. productionlist::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-only"></a>
+<p><code>.. only::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p><a class="reference internal" href="features/structure/if_builder.html"><span class="doc">if-builder</span></a> covers the builder
+case.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-authors"></a>
+<p><code>.. sectionauthor::</code>, <code>.. moduleauthor::</code>, <code>.. codeauthor::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-target-notes"></a>
+<p><code>.. target-notes::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<a id="compatibility-extension-directives"></a>
+<h2 id="extension-directives">Extension directives</h2>
+<p>rinx has no <code>extensions =</code> setting: a supported extension directive is
+always available, and its name cannot be used by an entity schema.</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/boxes/dropdown.html"><span class="doc">Dropdowns</span></a> (<code>.. dropdown::</code>,
+sphinx-design)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><p>No project-wide defaults for the options.</p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/boxes/grid.html"><span class="doc">Grids</span></a> (<code>.. grid::</code>,
+<code>.. grid-item::</code>, sphinx-design)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><p>No project-wide defaults for the options.</p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/boxes/button_link.html"><span class="doc">Buttons</span></a> (<code>.. button-link::</code>,
+sphinx-design)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><p><code>:ref-type:</code> is refused.</p>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-sphinx-design"></a>
+<p><code>:octicon:</code> role, material icons, <code>.. button-ref::</code>,
+<code>.. card::</code>, <code>.. grid-item-card::</code>, <code>.. tab-set::</code>
+(sphinx-design)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/tables.html"><span class="doc">Tables of entities</span></a> (<code>.. entity-table::</code>, <code>..
+needtable::</code> of sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:style: datatables</code> and the options that call Python are not
+supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/flowcharts.html"><span class="doc">Flowcharts of entities</span></a> (<code>..
+entity-flow::</code>, <code>.. needflow::</code> of sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Draws every relation, not just <code>links</code>.</p>
+</li>
+<li><p><code>:highlight:</code>, <code>:root_id:</code> and others are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/sequence_diagrams.html"><span class="doc">Sequence diagrams of entities</span></a> (<code>..
+entity-sequence::</code>, <code>.. needsequence::</code> of sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:relations:</code> is mandatory.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/charts.html"><span class="doc">Pie charts</span></a> (<code>.. entity-pie::</code>, <code>..
+needpie::</code> of sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:explode:</code>, <code>:shadow:</code> and <code>:style:</code> are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/charts.html"><span class="doc">Bar charts</span></a> (<code>.. entity-bar::</code>, <code>..
+needbar::</code> of sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:style:</code> is not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-needlist"></a>
+<p><code>.. needlist::</code> (sphinx-needs)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/importing.html"><span class="doc">Importing needs</span></a> (<code>.. needimport::</code> of
+sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Nothing is downloaded.</p>
+</li>
+<li><p>The options for layouts and templates are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/updates.html"><span class="doc">Updating entities</span></a> (<code>.. entity-update::</code>,
+<code>.. needextend::</code> of sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Contradicting updates warn, and the title cannot be changed.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><code>.. needservice::</code> (sphinx-needs)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p>Refused, since a build asks no services. <a class="reference internal" href="entities/importing.html"><span class="doc">Import a needs.json</span></a> instead.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Dynamic functions (<code>[[copy('id')]]</code>, sphinx-needs)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/media/diagrams.html"><span class="doc">Diagrams</span></a> (<code>.. uml::</code> / <code>.. plantuml::</code> of
+sphinxcontrib-plantuml)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Needs <code>diagrams = True</code> on the library.</p>
+</li>
+<li><p><code>:alt:</code>, <code>:height:</code>, <code>:max-width:</code>, <code>:html_format:</code> and
+<code>:latex_format:</code> are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/architecture.html"><span class="doc">Architecture diagrams</span></a> (<code>..
+entity-diagram::</code>, <code>.. entity-arch::</code>, <code>.. needuml::</code> and <code>..
+needarch::</code> of sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:save:</code> is not supported, and <code>imports()</code> takes an id.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/structure/if_builder.html"><span class="doc">Text for one format</span></a> (<code>.. if-builder::</code> of
+sphinx-simplepdf)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>An unknown builder name warns, and so does an empty block.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-rst-example"></a>
+<p><a class="reference internal" href="features/code/rst_example.html"><span class="doc">Source and result</span></a> (<code>.. rst-example::</code> of
+sphinx-immaterial, <code>.. rest-example::</code> of sphinx-toolbox)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:tab-width:</code>, <code>.. myst-example::</code>, and the other directives and
+roles of both extensions, are not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-simplepdf"></a>
+<p><code>.. ifinclude::</code>, <code>.. pdfinclude::</code> (sphinx-simplepdf)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-needs-other"></a>
+<p><code>.. needreport::</code>, <code>.. needextract::</code>, <code>.. list2need::</code>,
+<code>:need:</code> and the other need roles (sphinx-needs)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-autosummary"></a>
+<p><code>.. autosummary::</code> (<code>sphinx.ext.autosummary</code>)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p>Out of scope, as autodoc is: it would import user code.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-extlinks"></a>
+<p>Roles from <code>extlinks</code> (<code>sphinx.ext.extlinks</code>)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p>Shown as written; the language server shows them as information.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-todo"></a>
+<p><code>.. todo::</code>, <code>.. todolist::</code> (<code>sphinx.ext.todo</code>)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-graphviz"></a>
+<p><code>.. graphviz::</code>, <code>.. graph::</code>, <code>.. digraph::</code>
+(<code>sphinx.ext.graphviz</code>)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-inheritance-diagram"></a>
+<p><code>.. inheritance-diagram::</code> (<code>sphinx.ext.inheritance_diagram</code>)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-ifconfig"></a>
+<p><code>.. ifconfig::</code> (<code>sphinx.ext.ifconfig</code>)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-sphinx-tabs"></a>
+<p><code>.. tabs::</code> and its children (sphinx-tabs)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-mermaid"></a>
+<p><code>.. mermaid::</code>, <code>.. autoclasstree::</code> (sphinxcontrib-mermaid)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-bibtex"></a>
+<p><code>.. bibliography::</code>, <code>:cite:</code> and its forms (sphinxcontrib-bibtex)</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<a id="compatibility-domains"></a>
+<h2 id="domains">Domains</h2>
+<h3 id="every-domain">Every domain</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Objects left out of the index</span></a>
+(<code>:no-index:</code>, <code>:no-index-entry:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><code>:no-contents-entry:</code></p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Has no effect, since rinx lists no objects in the contents of a page.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-no-typesetting"></a>
+<p><code>:no-typesetting:</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td><ul>
+<li><p>Warns as <code>directive.unsupported-option</code>; on a <code>.. py:module::</code>,
+where Sphinx accepts it and does nothing, it does nothing.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Several signatures, and long ones</span></a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p>An option an object does not take</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Warns, as Sphinx errors.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>The same label, term, equation, object or entity defined twice</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Every definition after the first of a page, and every page, gets a
+warning. Sphinx links to the definition it read last.</p>
+</li>
+<li><p>A link to it is reported as <code>link.ambiguous-target</code>, and an equation
+is not numbered.</p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="python-py">Python (<code>py</code>)</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Functions</span></a> (<code>.. py:function::</code>,
+<code>.. py:decorator::</code>, <code>:py:func:</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:canonical:</code>, <code>:annotation:</code> and the signature wrapping options
+(<code>:single-line-parameter-list:</code>, …) are not supported, on this
+and every Python object below.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Methods</span></a> (<code>.. py:method::</code>,
+<code>.. py:classmethod::</code>, <code>.. py:staticmethod::</code>,
+<code>.. py:decoratormethod::</code>, <code>:py:meth:</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:final:</code> is not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Classes and exceptions</span></a>
+(<code>.. py:class::</code>, <code>.. py:exception::</code>, <code>:py:class:</code>,
+<code>:py:exc:</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:abstract:</code> is not supported.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Attributes</span></a> (<code>.. py:attribute::</code>,
+<code>:py:attr:</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:canonical:</code> is shown but creates no alias.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Variables and constants</span></a>
+(<code>.. py:data::</code>, <code>:py:data:</code>, <code>:py:const:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-py-property"></a>
+<p><code>.. py:property::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/python_modules.html"><span class="doc">Modules</span></a> (<code>.. py:module::</code>,
+<code>.. py:currentmodule::</code>, <code>:module:</code>, <code>:py:mod:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="../py-modindex.html">Python module index</a> (<code>py-modindex.html</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Opt-in with <code>domain_indices = ["py-modindex"]</code> on <code>rinx_site</code>.</p>
+</li>
+<li><p>Submodules fold without JavaScript.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-py-roles"></a>
+<p><code>:py:obj:</code>, <code>:py:deco:</code>, <code>:py:type:</code> roles</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="c-c">C (<code>c</code>)</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Functions</span></a> (<code>.. c:function::</code>,
+<code>:c:func:</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>:single-line-parameter-list:</code> is not supported, on this and
+every C object below.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Macros</span></a> (<code>.. c:macro::</code>, <code>:c:macro:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Structures and variables</span></a>
+(<code>.. c:struct::</code>, <code>.. c:union::</code>, <code>.. c:member::</code>,
+<code>.. c:var::</code>, <code>:c:struct:</code>, <code>:c:union:</code>, <code>:c:member:</code>,
+<code>:c:var:</code>, <code>:c:data:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Types</span></a> (<code>.. c:type::</code>, <code>:c:type:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-c-expr"></a>
+<p><code>:c:expr:</code>, <code>:c:texpr:</code> roles</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-c-enum"></a>
+<p><code>.. c:enum::</code> / <code>.. c:enumerator::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Namespaces</span></a> (<code>.. c:namespace::</code>,
+<code>.. c:namespace-push::</code>, <code>.. c:namespace-pop::</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A push inside an object ends with that object.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Every C declaration</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Some, such as those with several names or a macro around them, get a
+warning and a guessed name.</p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="standard-std">Standard (<code>std</code>)</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/domains/command_options.html"><span class="doc">Options of a program</span></a> (<code>.. program::</code>,
+<code>.. option::</code>, <code>.. cmdoption::</code>, <code>:option:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/glossary.html"><span class="doc">Glossary</span></a> (<code>.. glossary::</code>, <code>:term:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A directive between the terms is left out with a warning.</p>
+</li>
+<li><p>A link that fits several terms only in another case is reported, not
+linked.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-envvar"></a>
+<p><code>.. envvar::</code> and <code>:envvar:</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-confval"></a>
+<p><code>.. confval::</code> and <code>:confval:</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-describe"></a>
+<p><code>.. describe::</code> / <code>.. object::</code></p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-keyword"></a>
+<p><code>:keyword:</code> role</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-token"></a>
+<p><code>:token:</code> role</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="across-domains">Across domains</h3>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a href="features/domains/code_references.html#default-domain">Default domain</a> for directives and roles without
+one</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/code_references.html"><span class="doc">Finding the target of a link</span></a></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A name that fits several objects does not link. Sphinx links to the
+first.</p>
+</li>
+<li><p>A role links only to objects of its kind.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/domains/code_references.html"><span class="doc">Text of a link</span></a>:
+<code>title &lt;target&gt;</code>, <code>!target</code>, <code>~target</code>, <code>.target</code>, <code>target()</code></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p>Index entries for objects</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Simplified text, e.g. <code>Greeter.greet (method)</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linking-between-sites-intersphinx">Linking between sites (intersphinx)</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Writing <code>objects.inv</code></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Labels without a title are listed too.</p>
+</li>
+<li><p>Anchors are rinx’s own.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Reading inventories (<code>intersphinx_mapping</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>An inventory is a pinned build input, never fetched (see
+<a href="intersphinx.html#intersphinx">Linking between documentation sites</a>).</p>
+</li>
+<li><p>Version 1 inventories are refused.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/intersphinx/index.html"><span class="doc">Links into other sites</span></a>
+(<code>:external:</code>, <code>:external+name:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="document-structure">Document structure</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Nested sections</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Sections are not nested in the document tree.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/headings.html"><span class="doc">Transitions</span></a></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Not validated against section boundaries.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/comments.html"><span class="doc">Comments</span></a></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A mistyped directive is reported, not hidden as a comment.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/substitutions.html"><span class="doc">Substitutions</span></a></p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p><code>raw</code> and <code>date</code> are not supported.</p>
+</li>
+<li><p>A substitution that is also a link (<code>|name|_</code>) is shown as text.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Footnotes and citations</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/structure/jinja/index.html"><span class="doc">Jinja templates</span></a> (a <code>source-read</code> hook in
+<code>conf.py</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Whitespace control, computed template names and undefined values
+are refused.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/structure/rst_prolog/index.html"><span class="doc">Text for all pages</span></a> (<code>rst_prolog</code>,
+<code>rst_epilog</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Files set per library, not strings in <code>conf.py</code>.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Site-wide general index (<code>genindex.html</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Own markup, not Sphinx’s.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Search page (<code>search.html</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Opened from disk, a site finds names and titles only.</p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="diagnostics">Diagnostics</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="features/problems/unknown_directives.html"><span class="doc">Warnings</span></a> with file, line,
+column and a code</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>The codes are an addition of rinx.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Positions for <code>.. math::</code> LaTeX errors</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Point at the body’s first line, not the offending character.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p>Positions inside <code>.. csv-table::</code> cells</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>Reported without a position.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/problems/noqa.html"><span class="doc">Silencing a warning</span></a> (<code>.. noqa:</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>An addition of rinx.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/problems/unknown_directives.html"><span class="doc">Unknown directives</span></a></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A warning, and a box with the source on the page; Sphinx errors.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/problems/ignored_roles/index.html"><span class="doc">Roles of your own extensions</span></a> (<code>ignored_roles</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>An addition of rinx.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><code>noqa.unused</code> for a suppression that matched nothing</p>
+</td>
+<td><p>❌</p>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="entities-rinx-extension">Entities (rinx extension)</h2>
+<p>A project-declared construct vocabulary covering the ground of <a href="https://sphinx-needs.com/">sphinx-needs</a>; see <a href="entities/index.html#entities">Entities</a>.</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 40.00%" />
+<col style="width: 8.00%" />
+<col style="width: 52.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Feature</p>
+</th>
+<th><p>Status</p>
+</th>
+<th><p>Notes</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><a class="reference internal" href="entities/schema.html"><span class="doc">Entity types of your own</span></a> (<code>.. req::</code>, …), with
+attributes, sections, relations, back-links, roles and ids</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="entities/schema.html#entity-patterns">Patterns for values and ids</a></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>No look-around and no backreferences.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a href="entities/tables.html#entity-filters">Filters</a></p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>A language of rinx’s own, close to Python’s. Values cannot be compared
+by size.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/sphinx_needs.html"><span class="doc">Converting the settings of sphinx-needs</span></a>
+(<code>needs_*</code>, <code>ubproject.toml</code>, <code>schemas.json</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Constraints, variants, global options, computed links and conditional
+rules are reported, not converted.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/appearance.html"><span class="doc">Templates for entity types</span></a></p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p>A JSON schema that checks the entity schema in an editor</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Checks the keys. Only the build checks what they refer to.</p>
+</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="editors.html">&larr; Other editors</a>
+        <a class="next" href="diagnostics.html">Diagnostic codes &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
