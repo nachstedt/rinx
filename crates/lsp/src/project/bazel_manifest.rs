@@ -411,6 +411,7 @@ impl Reader<'_> {
             numfig: site.numfig,
             numfig_secnum_depth: site.numfig_secnum_depth,
             highlight_language: site.highlight_language.clone(),
+            language: site.language.clone(),
             strictness: Strictness::Rinx,
             strict_links: parsed.site.strict_links,
             intersphinx: self.intersphinx(parsed.inventories),

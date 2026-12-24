@@ -101,6 +101,26 @@ test("prepareIndex makes every page an entry without an anchor", () => {
   assert.equal(match.entry.page.path, "guide/a.html");
 });
 
+test("a page listed without a title is found by its entries only", () => {
+  // Given — a document with `:no-search:` that defines an object
+  const index = search.prepareIndex({
+    version: 1,
+    kinds: [["function", "name"]],
+    pages: [["api.html", ""]],
+    entries: [["load", 0, 0, "py:function:load"]],
+  });
+  const matches = (typed) => search.findMatches(index, search.readQuery(typed));
+
+  // When
+  const [match, ...others] = matches("load");
+
+  // Then — the row says where the function is by the page's path
+  assert.equal(index.entries.length, 1);
+  assert.deepEqual(others, []);
+  assert.deepEqual(matches("api"), []);
+  assert.equal(search.resultRow(match.entry, "./").where, "api.html");
+});
+
 test("the design's example of an index is found by every kind", () => {
   // Given — docs/decisions/053-search.md, §3
   const index = search.prepareIndex({

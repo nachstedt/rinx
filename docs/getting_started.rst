@@ -127,8 +127,8 @@ documents actually use:
   every document keeps the name and the address it has under Sphinx.
 
 It never overwrites a file, and prints as JSON what it wrote and what it
-left out: a setting ``conf.py`` computes rather than spells, an
-``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a
+left out: a setting ``conf.py`` computes rather than spells or whose value
+rinx does not take, an ``intersphinx_mapping`` entry (declare it as a ``rinx_inventory``), or a
 file a document reads from outside the directory. ``--python <exe>`` runs
 ``conf.py`` for the settings it computes, ``--jinja`` renders every document
 as a Jinja template first (what a ``source-read`` hook does, which reading

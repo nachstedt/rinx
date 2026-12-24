@@ -56,6 +56,9 @@ pub(crate) fn analyze_with_definitions<'m>(
     let mut index = ProjectIndex::default();
     let mut spans = DefinitionSpans::new(source_map);
     index.documents.insert(doc.path.clone());
+    if doc.is_left_out_of_search() {
+        index.no_search_documents.insert(doc.path.clone());
+    }
     let mut found_title = false;
     for node in &doc.nodes {
         if !found_title && let Node::Heading { level: 1, text, .. } = node {

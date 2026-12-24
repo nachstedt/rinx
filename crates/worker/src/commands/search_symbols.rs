@@ -58,7 +58,8 @@ struct SearchSymbols<'a> {
     version: u32,
     /// Each kind of entry: its label, and how its names are matched.
     kinds: Vec<(String, MatchStyle)>,
-    /// Each document's page and title.
+    /// The page and title of each document a search may lead to. The title of
+    /// one with `:no-search:` is empty.
     pages: Vec<(String, String)>,
     entries: Vec<ListedEntry<'a>>,
 }
@@ -174,7 +175,8 @@ fn build_search_symbols<'a>(index: &'a ProjectIndex, schema: &EntitySchema) -> S
     collector.add_sections(index);
     // Last, as it leaves out what the others already list.
     collector.add_index_entries(index);
-    let entries = collector.entries;
+    let mut entries: Vec<Entry<'_>> = collector.entries.into_iter().collect();
+    let pages = keep_found_pages(pages, &mut entries);
 
     let kinds: BTreeSet<EntryKind<'_>> = entries.iter().map(|entry| entry.kind).collect();
     let positions: BTreeMap<EntryKind<'_>, usize> = kinds
@@ -195,8 +197,27 @@ fn build_search_symbols<'a>(index: &'a ProjectIndex, schema: &EntitySchema) -> S
                 entry,
             })
             .collect(),
-        pages: pages.listed,
+        pages,
     }
+}
+
+/// The page of each document and its title, without those a search cannot lead
+/// to: a page left out of the search that has none of `entries`. Each entry is
+/// given its page's position among the rest.
+fn keep_found_pages(pages: SitePages<'_>, entries: &mut [Entry<'_>]) -> Vec<(String, String)> {
+    let with_entries: BTreeSet<usize> = entries.iter().map(|entry| entry.page).collect();
+    let mut kept = Vec::new();
+    let mut positions = BTreeMap::new();
+    for (page, listed) in pages.listed.into_iter().enumerate() {
+        if with_entries.contains(&page) || !pages.left_out.contains(&page) {
+            positions.insert(page, kept.len());
+            kept.push(listed);
+        }
+    }
+    for entry in entries {
+        entry.page = positions[&entry.page];
+    }
+    kept
 }
 
 /// The site's pages, and which of them each document is.
@@ -205,6 +226,8 @@ struct SitePages<'a> {
     listed: Vec<(String, String)>,
     /// Each document's position in `listed`.
     positions: BTreeMap<&'a str, usize>,
+    /// The positions of the documents with `:no-search:`.
+    left_out: BTreeSet<usize>,
 }
 
 impl<'a> SitePages<'a> {
@@ -219,14 +242,28 @@ impl<'a> SitePages<'a> {
             .enumerate()
             .map(|(position, (_, doc_path))| (*doc_path, position))
             .collect();
+        let left_out = documents
+            .iter()
+            .enumerate()
+            .filter(|(_, (_, doc_path))| index.no_search_documents.contains(*doc_path))
+            .map(|(position, _)| position)
+            .collect();
         let listed = documents
             .into_iter()
             .map(|(path, doc_path)| {
-                let title = page_title(index.document_title(doc_path), &path);
+                let title = if index.no_search_documents.contains(doc_path) {
+                    String::new()
+                } else {
+                    page_title(index.document_title(doc_path), &path)
+                };
                 (path, title)
             })
             .collect();
-        Self { listed, positions }
+        Self {
+            listed,
+            positions,
+            left_out,
+        }
     }
 }
 
@@ -247,11 +284,17 @@ struct Collector<'p, 'a> {
 
 impl<'a> Collector<'_, 'a> {
     /// Adds `target` as a `kind`, unless it has no name to search for or no
-    /// anchor to link to.
+    /// anchor to link to, or its document has `:no-search:`. Of such a one a
+    /// search finds the objects, as Sphinx's does, and the entities, which are
+    /// objects of rinx's own.
     fn add(&mut self, kind: EntryKind<'a>, target: &SiteTarget<'_>, title: Option<&'a str>) {
         let Some(page) = self.pages.positions.get(target.doc_path) else {
             return;
         };
+        let is_object = matches!(kind, EntryKind::Object(_) | EntryKind::Entity(_));
+        if self.pages.left_out.contains(page) && !is_object {
+            return;
+        }
         if target.name.is_empty() || target.anchor.is_empty() {
             return;
         }

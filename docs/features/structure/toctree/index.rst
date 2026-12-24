@@ -140,7 +140,8 @@ Differences from Sphinx
 - An entry without a page fails the build, and so does a pattern that fits
   nothing.
 - ``:class:`` is not supported.
-- Of the fields at the top of a page, only ``:orphan:`` has a meaning.
+- Of the fields at the top of a page, only ``:orphan:`` and ``:no-search:``, which
+  leaves the page out of the :ref:`search <rules>`, have a meaning.
 
 See also
 --------

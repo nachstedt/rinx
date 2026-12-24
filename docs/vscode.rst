@@ -112,7 +112,7 @@ These are the settings read:
 - ``smartquotes``: whether prose shows curly quotes, dashes and ellipses. A ``rinx_parser.toml`` beside ``conf.py`` decides instead when there is one (see below).
 - ``add_function_parentheses``: whether a ``()`` follows the name a ``:func:`` or ``:meth:`` reference shows. A ``rinx_parser.toml`` decides instead here too.
 - ``primary_domain``: ``py`` or ``c``. Any other domain, or ``None``, is reported, and ``py`` is used.
-- ``numfig``, ``numfig_secnum_depth`` and ``highlight_language``: how pages are rendered.
+- ``numfig``, ``numfig_secnum_depth``, ``language`` and ``highlight_language``: how pages are rendered.
 - ``extensions``: how strictly the project's findings are reported (see below).
 - ``extlinks``: the roles it defines, when ``extensions`` declares ``sphinx.ext.extlinks`` (see below).
 - ``intersphinx_mapping`` and ``intersphinx_cache_limit``: the other sites the project links into, when ``extensions`` declares ``sphinx.ext.intersphinx`` (see :ref:`vscode-intersphinx`).

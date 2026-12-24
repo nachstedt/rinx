@@ -40,6 +40,22 @@ fn render_default_sidebar(nav_groups: Vec<SidebarGroup>) -> String {
 }
 
 #[test]
+fn test_default_template_names_the_sites_language() {
+    // Given
+    let page = |config: &SiteConfig| {
+        render_page("body", DEFAULT_TEMPLATE, config, &PageMeta::default()).unwrap()
+    };
+    let chinese = SiteConfig {
+        language: crate::config::SiteLanguage::parse("zh_CN").unwrap(),
+        ..SiteConfig::default()
+    };
+
+    // When / Then
+    assert!(page(&SiteConfig::default()).starts_with("<!DOCTYPE html>\n<html lang=\"en\">\n"));
+    assert!(page(&chinese).starts_with("<!DOCTYPE html>\n<html lang=\"zh-CN\">\n"));
+}
+
+#[test]
 fn test_default_template_shows_a_caption_above_its_entries() {
     // Given — one toctree with a caption and one without.
     let captioned = SidebarGroup {

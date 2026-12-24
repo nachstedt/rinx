@@ -2,9 +2,9 @@
 //!
 //! Deliberately *not* general field-list support, which is its own unimplemented
 //! feature: only the field list at the head of a document is read, and only as
-//! raw strings. That is exactly where Sphinx requires `:orphan:`, the one field that
-//! currently means anything, so this is the minimum that makes `:orphan:` work
-//! rather than a half-built version of a construct that deserves a proper
+//! raw strings. That is exactly where Sphinx requires `:orphan:` and `:no-search:`,
+//! the fields that currently mean anything, so this is the minimum that makes
+//! them work rather than a half-built version of a construct that deserves a proper
 //! implementation.
 //!
 //! What may stand above it is [`crate::document_head`]'s to say.

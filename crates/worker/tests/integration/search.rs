@@ -543,3 +543,66 @@ fn test_a_site_without_search_writes_no_search_document() {
     let messages = String::from_utf8_lossy(&output.stderr);
     assert!(messages.contains("written with --search"), "{messages}");
 }
+
+#[test]
+fn test_a_no_search_document_is_found_by_its_objects_only() {
+    // Given
+    let guide = format!(":no-search:\n\n{GUIDE}");
+    let documents = [("sub/guide.rst", guide.as_str()), ("api.rst", API)];
+    let left_out = Site::indexed("no_search", &documents, &["--search"]);
+    let searched = Site::indexed("no_search_without", &DOCUMENTS, &["--search"]);
+
+    // When
+    let symbols = argument(&left_out.symbols());
+
+    // Then — the page itself is the same, without the field
+    assert_eq!(
+        left_out.search_document("sub/guide.rst", "{{ body }}"),
+        "<!DOCTYPE html>\n<html lang=\"en\"><body>\n</body></html>\n"
+    );
+    assert_eq!(
+        symbols["pages"],
+        serde_json::json!([["api.html", "First"], ["sub/guide.html", ""]])
+    );
+    let names: BTreeSet<&str> = symbols["entries"]
+        .as_array()
+        .expect("entries")
+        .iter()
+        .filter(|entry| entry[2] == 1)
+        .map(|entry| entry[0].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        names,
+        BTreeSet::from([
+            "REQ_001",
+            "REQ_002",
+            "load",
+            "loads",
+            "run",
+            "tool.--verbose",
+            "tool.-v",
+        ])
+    );
+    assert_eq!(
+        left_out.page("sub/guide.rst").0,
+        searched.page("sub/guide.rst").0
+    );
+}
+
+#[test]
+fn test_every_page_and_search_file_names_the_sites_language() {
+    // Given
+    let site = Site::indexed("language", &DOCUMENTS, &["--search"]);
+    site.write("rinx.toml", "language = \"pt_BR\"\n");
+    site.write("page.html", "{{ language }}");
+
+    // When / Then
+    assert_eq!(site.page("api.rst").0, "pt-BR");
+    for page in ["genindex", "modindex", "search_page"] {
+        assert_eq!(site.special_page(page), "pt-BR", "{page}");
+    }
+    assert!(
+        site.search_document("api.rst", "")
+            .starts_with("<!DOCTYPE html>\n<html lang=\"pt-BR\">")
+    );
+}

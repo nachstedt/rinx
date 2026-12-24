@@ -287,6 +287,7 @@ fn site_settings(
         },
         numfig: settings.numfig,
         numfig_secnum_depth: settings.numfig_secnum_depth,
+        language: settings.language.clone(),
         highlight_language: settings.highlight_language.clone(),
         pep_base_url: facts.pep_base_url.clone(),
         rfc_base_url: facts.rfc_base_url.clone(),

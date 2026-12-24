@@ -26,6 +26,7 @@
 use rinx_ast::{Diagnostic, DiagnosticCode, Domain, Position, ResolvedLanguage, Span};
 use rinx_parser::{DefaultRole, ParseCtx, ParserConfig, RejectParseFiles};
 use rinx_pyconf::{BoundValue, ModuleReading, Value, ValueKind, read_module};
+use rinx_renderer::config::SiteLanguage;
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::conf_eval::{ConfValues, ExecutedValue, served_settings};
@@ -223,6 +224,7 @@ impl<'a> Reader<'a> {
             highlight_language: self
                 .highlight_language()
                 .unwrap_or(defaults.highlight_language),
+            language: self.language().unwrap_or(defaults.language),
             intersphinx: self.intersphinx(&extensions),
             strictness: Strictness::legacy(&extensions).with_extlinks(self.extlinks(&extensions)),
             ..defaults
@@ -616,6 +618,26 @@ impl<'a> Reader<'a> {
         }
     }
 
+    /// `language`, whose `None` Sphinx takes for its default: its quickstart
+    /// used to write that.
+    fn language(&mut self) -> Option<SiteLanguage> {
+        let value = self.literal("language")?;
+        if value.kind == ValueKind::None {
+            return None;
+        }
+        let Some(code) = value.as_str() else {
+            self.invalid(value, "`language` must be a string".to_string());
+            return None;
+        };
+        match SiteLanguage::parse(code) {
+            Ok(language) => Some(language),
+            Err(error) => {
+                self.invalid(value, format!("`language` is not a language: {error}"));
+                None
+            }
+        }
+    }
+
     fn highlight_language(&mut self) -> Option<ResolvedLanguage> {
         let value = self.literal("highlight_language")?;
         let Some(name) = value.as_str() else {
@@ -992,6 +1014,24 @@ extlinks = {1: ('u', 'c'), 'pypi': ('u', 'c')}
         assert!(settings.numfig);
         assert_eq!(settings.numfig_secnum_depth, 2);
         assert_ne!(settings.highlight_language, ResolvedLanguage::default());
+    }
+
+    #[test]
+    fn test_read_sphinx_conf_reads_the_language() {
+        // When / Then
+        assert_eq!(settings("language = 'zh_CN'\n").language.as_str(), "zh-CN");
+        assert_eq!(settings("").language.as_str(), "en");
+    }
+
+    #[test]
+    fn test_read_sphinx_conf_reports_a_language_it_cannot_use() {
+        // When / Then — `None` is what Sphinx's quickstart used to write
+        assert_eq!(
+            findings("language = 'german'\n"),
+            [("conf.invalid-value", 1)]
+        );
+        assert_eq!(findings("language = 3\n"), [("conf.invalid-value", 1)]);
+        assert_eq!(findings("language = None\n"), []);
     }
 
     #[test]

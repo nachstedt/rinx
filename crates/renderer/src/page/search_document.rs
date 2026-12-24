@@ -16,15 +16,27 @@ use rinx_ast::Document;
 
 use super::page_title;
 use crate::RenderOutput;
+use crate::config::SiteLanguage;
 
 /// The body `output` of `document` as a page for Pagefind, without what a
 /// search is not to find. Pagefind skips a file with no outer `<html>`.
 ///
 /// The title is given apart from the body, or a heading's equation or role
 /// would be read as part of it. A document with none gets none, and the
-/// script shows its path. The language is the one every page is in.
+/// script shows its path. The `language` is the one every page is in, by which
+/// Pagefind chooses how to reduce words to their stems.
+///
+/// A document that opens with `:no-search:` has an empty page: Pagefind finds
+/// nothing in it, and the build still gets the file it declared.
 #[must_use]
-pub fn render_search_document(output: &RenderOutput, document: &Document) -> String {
+pub fn render_search_document(
+    output: &RenderOutput,
+    document: &Document,
+    language: &SiteLanguage,
+) -> String {
+    if document.is_left_out_of_search() {
+        return search_page("", "", language);
+    }
     let title = page_title(document);
     let head = if title.is_empty() {
         String::new()
@@ -34,8 +46,13 @@ pub fn render_search_document(output: &RenderOutput, document: &Document) -> Str
             html_escape::encode_text(&title)
         )
     };
-    let body = searched_html(output);
-    format!("<!DOCTYPE html>\n<html lang=\"en\">{head}<body>\n{body}</body></html>\n")
+    search_page(&head, &searched_html(output), language)
+}
+
+/// `head`, a `<head>` element or nothing, and `body` as an HTML page.
+fn search_page(head: &str, body: &str, language: &SiteLanguage) -> String {
+    let language = language.as_str();
+    format!("<!DOCTYPE html>\n<html lang=\"{language}\">{head}<body>\n{body}</body></html>\n")
 }
 
 /// The body of `output` without the parts left unsearched.
@@ -137,7 +154,7 @@ mod tests {
     fn search_document(json: &str, index: &ProjectIndex) -> String {
         let document = document(json);
         let output = crate::render(&document, index, &document.path);
-        render_search_document(&output, &document)
+        render_search_document(&output, &document, &SiteLanguage::default())
     }
 
     const GUIDE: &str = r#"{"path":"guide.rst","nodes":[
@@ -169,6 +186,42 @@ mod tests {
         assert_eq!(
             html,
             "<!DOCTYPE html>\n<html lang=\"en\"><body>\n</body></html>\n"
+        );
+    }
+
+    #[test]
+    fn test_a_document_with_a_no_search_field_is_an_empty_page() {
+        // Given
+        let index = searched_index();
+        let empty = search_document(r#"{"path":"a.rst","nodes":[]}"#, &index);
+        let guide = |field: &str| {
+            let mut document = document(GUIDE);
+            document
+                .metadata
+                .insert(field.to_string(), "false".to_string());
+            let output = crate::render(&document, &index, &document.path);
+            render_search_document(&output, &document, &SiteLanguage::default())
+        };
+
+        // When / Then
+        assert_eq!(guide("no-search"), empty);
+        assert_eq!(guide("orphan"), search_document(GUIDE, &index));
+    }
+
+    #[test]
+    fn test_a_search_document_names_the_sites_language() {
+        // Given
+        let document = document(GUIDE);
+        let output = crate::render(&document, &searched_index(), &document.path);
+        let language = SiteLanguage::parse("zh_CN").unwrap();
+
+        // When
+        let html = render_search_document(&output, &document, &language);
+
+        // Then
+        assert!(
+            html.starts_with("<!DOCTYPE html>\n<html lang=\"zh-CN\"><head>"),
+            "{html}"
         );
     }
 

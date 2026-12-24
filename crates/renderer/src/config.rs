@@ -11,6 +11,7 @@ use rinx_ast::ResolvedLanguage;
 use crate::nav::SidebarTree;
 pub use crate::numfig_format::NumfigFormat;
 pub use crate::registry_base_url::{PepBaseUrl, RfcBaseUrl};
+pub use crate::site_language::SiteLanguage;
 use serde::Deserialize;
 
 /// Site-level configuration loaded from a TOML file.
@@ -41,6 +42,13 @@ pub struct SiteConfig {
     /// document that exists.
     #[serde(default = "default_root_doc")]
     pub root_doc: String,
+
+    /// The language the documents are written in — Sphinx's `language`, and
+    /// like it English by default. Every page's `<html lang>`, and which word
+    /// forms the full-text search takes for one word. Unlike Sphinx's, it
+    /// translates none of the labels a page is given ("Note", "Index").
+    #[serde(default)]
+    pub language: SiteLanguage,
 
     /// The language a code block with no argument of its own inherits, before
     /// any `.. highlight::` in the document overrides it — Sphinx's
@@ -307,6 +315,7 @@ impl Default for SiteConfig {
             project: default_project(),
             version: String::new(),
             root_doc: default_root_doc(),
+            language: SiteLanguage::default(),
             highlight_language: ResolvedLanguage::default(),
             collapse_entities: default_collapse_entities(),
             sidebar_tree: SidebarTree::default(),
@@ -333,6 +342,18 @@ mod tests {
         assert_eq!(config.project, "Documentation");
         assert_eq!(config.version, "");
         assert_eq!(config.root_doc, "index");
+    }
+
+    #[test]
+    fn test_deserialize_reads_the_language_or_takes_english() {
+        // Given / When
+        let named: SiteConfig = toml::from_str("language = \"pt_BR\"\n").unwrap();
+        let unnamed: SiteConfig = toml::from_str("").unwrap();
+
+        // Then
+        assert_eq!(named.language.as_str(), "pt-BR");
+        assert_eq!(unnamed.language.as_str(), "en");
+        assert!(toml::from_str::<SiteConfig>("language = \"german\"\n").is_err());
     }
 
     #[test]

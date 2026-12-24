@@ -49,7 +49,8 @@ impl MigrationFinding {
     pub fn message(&self) -> String {
         match self {
             Self::UnreadSetting { setting } => format!(
-                "`{setting}` is computed in conf.py, so the written files leave it at its default"
+                "`{setting}` is computed in conf.py or has a value rinx does not take, so the \
+                 written files leave it at its default"
             ),
             Self::ConfRunFailed { message } => {
                 format!("running conf.py failed, so it was read without running: {message}")

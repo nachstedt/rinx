@@ -150,11 +150,14 @@ rinxSearchSymbols({
   3. the entity types by name, names, labelled as the schema labels them;
   4. `section`, a title;
   5. `index entry`, a title.
-- **`pages`** is a list of `[path, title]`, one per document, sorted by path.
+- **`pages`** is a list of `[path, title]`, sorted by path: one per document,
+  but for those with `:no-search:` that define no object (§7).
   The path is that of the page below the site root, with `/` and *not*
   percent-encoded. The title is plain text, or the path without `.html` where
   the document has none. Every page is searchable by its title, as if it were
   an entry labelled `page` with no anchor; it is not repeated in `entries`.
+  An **empty title** is that of a page listed for its objects only: it is not
+  searchable, and beside its entries the reader sees its path.
   Pages no document is (`genindex.html`, `search.html`) are not listed.
 - **`entries`** is a list of `[name, kind, page, anchor]`, with `kind` and
   `page` indexes into the lists above. The anchor is the element's `id` without
@@ -360,6 +363,37 @@ Its results are put between the names (§2) when they arrive:
 - A row the pointer rests on may move when the full text comes, as "All results"
   does. A click on the row now under the pointer then only selects it.
 - A query without a word (`:=`) is not given to Pagefind.
+
+### 7. Pages left out, and the language
+
+**`:no-search:`** at the head of a document, and its older name `:nosearch:`,
+leave it out of the search, whatever value they have, but for the objects it
+defines. That is what Sphinx does: it indexes such a page as an empty document
+without a title, and lists objects apart from that. Its glossary terms are gone
+too, since Sphinx's search doesn't take a term for an object (`searchprio=-1`)
+and finds it as text and index entry only.
+
+- Its search file is a page with no text, so Bazel gets the output it declared.
+  The published page doesn't change.
+- `search_symbols.js` has its objects, options and entities, but not its title,
+  sections, terms and index entries. An entity is an object of rinx's own.
+  `ProjectIndex::no_search_documents` names these documents, and is written
+  only where there is one.
+
+`Document::is_left_out_of_search` answers for both. The class `no-search`, with
+which Sphinx skips a part of a page, is not supported.
+
+**`language`** in `rinx.toml` is the `lang` of every page and search file.
+Pagefind makes an index for each language it finds, with the stemmer of that
+language if it has one, and the script loads the one for the page's `lang`: the
+same tag, else the tag's first part, else the index with the most pages. So a
+template with a fixed `lang="en"` on a German site still loads the German one.
+Since all search files of a site have one language, there is only ever one.
+
+The value is checked for the form of a BCP 47 tag, after Sphinx's `_` became
+`-`. A library for tags (`oxilangtag`, `icu_locale_core`) would add a dependency
+for a check of a few lines, and wouldn't know Sphinx's `sr@latin`. Labels of
+rinx's own stay English: translating them is a feature of its own.
 
 ## Alternatives considered
 

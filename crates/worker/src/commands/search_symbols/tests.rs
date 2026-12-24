@@ -492,3 +492,64 @@ fn test_is_citation_needs_a_registrys_group_and_a_subentry() {
     assert!(!is_citation(&index_entry("RFC", None, "x")));
     assert!(!is_citation(&index_entry("protocol", Some("RFC"), "x")));
 }
+
+/// An index of one document with an entry of every kind, titled `Title`.
+fn index_of_every_kind() -> ProjectIndex {
+    let mut index = index_of(&[("a.rst", Some("Title")), ("b.rst", Some("Other"))]);
+    index.glossary_terms.insert(
+        TermName::new("Term"),
+        TermLocation::new("a.rst", "term-Term"),
+    );
+    index.insert_domain_object(FUNCTION, "load", "a.rst");
+    index.insert_domain_object(OPTION, "tool.-v", "a.rst");
+    entity(&mut index, "REQ_001", "req", Some("Stop"));
+    outline(
+        &mut index,
+        "a.rst",
+        vec![section("Part", "part", vec![section("Sub", "sub", vec![])])],
+    );
+    index
+        .genindex_entries
+        .push(index_entry("garbage", None, "index-0"));
+    index
+}
+
+#[test]
+fn test_a_no_search_document_is_listed_with_its_objects_and_entities_only() {
+    // Given
+    let mut index = index_of_every_kind();
+    assert_eq!(labelled(&index).len(), 7);
+    index.no_search_documents.insert("a.rst".to_string());
+
+    // When / Then
+    assert_eq!(
+        labelled(&index),
+        [
+            row("function", "load", "py:function:load"),
+            row("option", "tool.-v", "std:cmdoption:tool.-v"),
+            row("Requirement", "REQ_001", "entity-REQ_001"),
+        ]
+    );
+    assert_eq!(
+        symbols(&index)["pages"],
+        json!([["a.html", ""], ["b.html", "Other"]])
+    );
+}
+
+#[test]
+fn test_a_no_search_document_without_entries_is_no_page() {
+    // Given — one listed before the page an entry is on
+    let mut index = index_of(&[("0.rst", Some("Hidden")), ("a.rst", Some("Shown"))]);
+    index.no_search_documents.insert("0.rst".to_string());
+    index.insert_domain_object(FUNCTION, "load", "a.rst");
+
+    // When
+    let symbols = symbols(&index);
+
+    // Then
+    assert_eq!(symbols["pages"], json!([["a.html", "Shown"]]));
+    assert_eq!(
+        symbols["entries"],
+        json!([["load", 0, 0, "py:function:load"]])
+    );
+}
