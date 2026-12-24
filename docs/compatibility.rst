@@ -885,6 +885,8 @@ Document structure
    * - Search page (``search.html``)
      - ✅ ℹ️
      - - Opened from disk, a site finds names and titles only.
+       - The class ``no-search``, which leaves out a part of a page, has no
+         effect.
    * - Language of the site (``language``)
      - 🔶
      - - Set in ``rinx.toml``: the pages' ``lang`` and the search's word forms.

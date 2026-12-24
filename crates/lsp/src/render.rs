@@ -17,8 +17,8 @@
 //! expanded, which is all its diagnostics need.
 //!
 //! The site's configuration is the project's, as far as the server reads it:
-//! a Sphinx project's `root_doc`, `numfig` and `highlight_language` from its
-//! `conf.py`, its entity schema the one its sphinx-needs configuration
+//! a Sphinx project's `root_doc`, `numfig`, `highlight_language` and `language`
+//! from its `conf.py`, its entity schema the one its sphinx-needs configuration
 //! converts into; a `rinx_site`'s `rinx.toml`, whether it sets
 //! `strict_links`, and the images it bundles, which a `:loading: embed`
 //! finds. Every other project embeds the images lying in its source tree.

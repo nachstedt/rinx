@@ -14,7 +14,9 @@ pub struct SiteLanguage(String);
 
 impl SiteLanguage {
     /// Reads a tag, or a locale as Sphinx's `language` spells it: `zh_CN` is
-    /// `zh-CN`, and `sr@latin`, the one with a modifier, `sr-Latn`.
+    /// `zh-CN`. The two with a modifier it ships, `sr@latin` and `ca@valencia`,
+    /// are `sr-Latn` and `ca-valencia`: a script follows the language, a
+    /// variant the region.
     ///
     /// # Errors
     ///
@@ -22,13 +24,14 @@ impl SiteLanguage {
     /// the name of a language (`german`) or a locale's encoding
     /// (`de_DE.UTF-8`) is not.
     pub fn parse(raw: &str) -> Result<Self, String> {
-        let (locale, script) = match raw.strip_suffix("@latin") {
-            Some(locale) => (locale, "-Latn"),
-            None => (raw, ""),
+        let (locale, script, variant) = match raw.split_once('@') {
+            Some((locale, "latin")) => (locale, "-Latn", ""),
+            Some((locale, "valencia")) => (locale, "", "-valencia"),
+            _ => (raw, "", ""),
         };
         let locale = locale.replace('_', "-");
         let (language, rest) = locale.split_at(locale.find('-').unwrap_or(locale.len()));
-        let tag = format!("{language}{script}{rest}");
+        let tag = format!("{language}{script}{rest}{variant}");
         if is_language_tag(&tag) {
             Ok(Self(tag))
         } else {
@@ -103,6 +106,8 @@ mod tests {
         assert_eq!(tag("nb_NO"), "nb-NO");
         assert_eq!(tag("sr@latin"), "sr-Latn");
         assert_eq!(tag("sr_RS@latin"), "sr-Latn-RS");
+        assert_eq!(tag("ca@valencia"), "ca-valencia");
+        assert_eq!(tag("ca_ES@valencia"), "ca-ES-valencia");
     }
 
     #[test]
@@ -117,7 +122,7 @@ mod tests {
             "de--AT",
             "de-x",
             "de_DE.UTF-8",
-            "ca@valencia",
+            "de@euro",
             "@latin",
             "de\"><script>",
             "dé",
