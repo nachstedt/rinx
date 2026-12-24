@@ -690,6 +690,7 @@ fn fold_documents<'f>(
         index
             .domain_indices
             .clone_from(&model.settings.domain_indices);
+        index.search = model.settings.search;
         // Whole rather than pruned to what the documents name, as the
         // build's index is: the next edit may name anything.
         index.external_inventories = std::mem::take(external);

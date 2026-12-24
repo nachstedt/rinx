@@ -1,0 +1,123 @@
+#!/bin/bash
+# test_search.sh
+# Tests that `search` on rinx_site is on by default and load-bearing: the site
+# writes search_symbols.js and search.html, and `:ref:` links the page; with
+# `search = False` neither is an output and that link is broken; and a
+# document that would be written to the search page fails the build while
+# analyzing, naming the document and the way out (ADR-053).
+
+set -euo pipefail
+
+# Resolve from PATH rather than hardcoding an install location.
+BAZEL=${BAZEL:-$(command -v bazel)}
+
+# The declared outputs of the site $1. Asked of Bazel rather than read from
+# bazel-bin, where a file a previous build wrote outlives the output that
+# declared it.
+site_outputs() {
+    $BAZEL cquery --output=files "$1" 2>/dev/null
+}
+
+SITE=bazel-bin/docs/site_site_out
+DOCUMENT=docs/index.rst
+
+for file in search.rst BUILD.bazel docs/BUILD.bazel "$DOCUMENT"; do
+    if [ -e "$file.bak" ] || { [ "$file" = search.rst ] && [ -e "$file" ]; }; then
+        echo "ERROR: $file (or its .bak) is in the way of this test."
+        exit 1
+    fi
+done
+cp BUILD.bazel BUILD.bazel.bak
+cp docs/BUILD.bazel docs/BUILD.bazel.bak
+cp "$DOCUMENT" "$DOCUMENT.bak"
+restore() {
+    mv BUILD.bazel.bak BUILD.bazel
+    mv docs/BUILD.bazel.bak docs/BUILD.bazel
+    mv "$DOCUMENT.bak" "$DOCUMENT"
+    rm -f search.rst
+}
+trap restore EXIT
+
+echo "=== Testing a site has a search by default ==="
+printf '\n:ref:`search`\n' >> "$DOCUMENT"
+if ! OUTPUT=$($BAZEL build //docs:site 2>&1); then
+    echo "ERROR: a site linking its search page does not build:"
+    echo "$OUTPUT" | tail -20
+    exit 1
+fi
+OUTPUTS=$(site_outputs //docs:site)
+for file in search_symbols.js search.html; do
+    if ! grep -q "_site_out/$file\$" <<< "$OUTPUTS"; then
+        echo "ERROR: $file is not an output of a site with search."
+        exit 1
+    fi
+done
+if ! grep -q '^rinxSearchSymbols({"version":1,.*});$' "$SITE/search_symbols.js"; then
+    echo "ERROR: search_symbols.js is not the one call the script expects."
+    exit 1
+fi
+if ! grep -q 'data-search-page' "$SITE/search.html"; then
+    echo "ERROR: search.html has no element for the results."
+    exit 1
+fi
+if ! grep -q 'search.html">Search Page</a>' "$SITE/${DOCUMENT%.rst}.html"; then
+    echo "ERROR: :ref:\`search\` does not link the search page."
+    exit 1
+fi
+echo "SUCCESS: the site has a search and links it."
+
+echo "=== Testing a site with search = False has none ==="
+# The `:ref:` is a broken link now, which strict_links would turn into a
+# failed build; drop it to observe the rest.
+sed -i.tmp 's/    strict_links = True,/    search = False,/' docs/BUILD.bazel
+rm -f docs/BUILD.bazel.tmp
+OUTPUT=$($BAZEL build //docs:site 2>&1)
+if ! grep -q "broken ref 'search'" <<< "$OUTPUT"; then
+    echo "ERROR: :ref:\`search\` resolved although the site has no search page."
+    exit 1
+fi
+if site_outputs //docs:site | grep -E '_site_out/search(_symbols\.js|\.html|\.js)$'; then
+    echo "ERROR: a site with search = False writes the files above."
+    exit 1
+fi
+echo "SUCCESS: search = False writes and links nothing."
+
+echo "=== Testing a document taking the search page fails the build ==="
+printf 'Search\n======\n' > search.rst
+cat >> BUILD.bazel <<'BUILD'
+
+load("//:defs.bzl", "rinx_library", "rinx_site")
+
+rinx_library(
+    name = "search_clash_docs",
+    srcs = ["search.rst"],
+)
+
+rinx_site(
+    name = "search_clash",
+    deps = [":search_clash_docs"],
+)
+
+rinx_site(
+    name = "search_clash_off",
+    search = False,
+    deps = [":search_clash_docs"],
+)
+BUILD
+if OUTPUT=$($BAZEL build //:search_clash 2>&1); then
+    echo "ERROR: Build succeeded but should have FAILED on a document named search."
+    exit 1
+fi
+if ! grep -q "the document 'search' .*set \`search = False\`" <<< "$OUTPUT"; then
+    echo "ERROR: the build failed, but not by naming the document and the setting:"
+    echo "$OUTPUT" | tail -5
+    exit 1
+fi
+if ! OUTPUT=$($BAZEL build //:search_clash_off 2>&1); then
+    echo "ERROR: the same document does not build with search = False:"
+    echo "$OUTPUT" | tail -20
+    exit 1
+fi
+echo "SUCCESS: the clash is refused by name, and search = False resolves it."
+
+exit 0

@@ -25,17 +25,24 @@ pub(super) struct IndexedProject {
     pub warnings: Vec<String>,
 }
 
+/// What the build says of the site besides its documents, stored on the index
+/// as it is, for every later phase to read.
+#[derive(Default)]
+pub(super) struct SiteInputs {
+    pub external_inventories: Vec<ExternalInventory>,
+    pub domain_indices: BTreeSet<DomainIndex>,
+    /// Whether the site has a search.
+    pub search: bool,
+}
+
 /// `settings` carries the configured root document (without its `.rst`
 /// extension), which decides where navigation, page order and section and
 /// figure numbering start, and how deep a figure's number follows its section.
-/// `external_inventories` and `domain_indices` are build inputs stored on the
-/// index as they are, for every later phase to read.
 pub(super) fn process_index(
     ast_jsons: &[String],
     settings: &analyzer::IndexSettings<'_>,
     schema: &rinx_entity::EntitySchema,
-    external_inventories: Vec<ExternalInventory>,
-    domain_indices: BTreeSet<DomainIndex>,
+    site: SiteInputs,
 ) -> Result<IndexedProject> {
     let docs: Vec<ast::Document> = ast_jsons
         .iter()
@@ -44,8 +51,10 @@ pub(super) fn process_index(
 
     let mut build = analyzer::build_project_index_reporting(&docs, settings, schema);
     let written = written_reference_targets(ast_jsons)?;
-    build.index.domain_indices = domain_indices;
-    build.index.external_inventories = external_inventories
+    build.index.domain_indices = site.domain_indices;
+    build.index.search = site.search;
+    build.index.external_inventories = site
+        .external_inventories
         .into_iter()
         .map(|mut inventory| {
             inventory.retain_referenced(&written);
@@ -142,8 +151,11 @@ pub(crate) fn cmd_index(args: &[String]) -> Result<()> {
         &files,
         &settings,
         &schema,
-        external_inventories,
-        read_domain_indices(args)?,
+        SiteInputs {
+            external_inventories,
+            domain_indices: read_domain_indices(args)?,
+            search: args.iter().any(|arg| arg == "--search"),
+        },
     )?;
     for warning in &indexed.warnings {
         eprintln!("{warning}");
@@ -285,8 +297,7 @@ mod tests {
             &docs,
             &analyzer::IndexSettings::new("index"),
             &EntitySchema::empty(),
-            Vec::new(),
-            BTreeSet::new(),
+            SiteInputs::default(),
         )
         .unwrap();
 
@@ -315,8 +326,7 @@ mod tests {
             &docs,
             &analyzer::IndexSettings::new("index"),
             &EntitySchema::empty(),
-            Vec::new(),
-            BTreeSet::new(),
+            SiteInputs::default(),
         )
         .unwrap();
 
@@ -338,8 +348,7 @@ mod tests {
             &docs,
             &analyzer::IndexSettings::new("index"),
             &EntitySchema::empty(),
-            Vec::new(),
-            BTreeSet::new(),
+            SiteInputs::default(),
         )
         .unwrap();
 
@@ -362,8 +371,7 @@ mod tests {
             &docs,
             &analyzer::IndexSettings::new("index"),
             &EntitySchema::empty(),
-            Vec::new(),
-            BTreeSet::new(),
+            SiteInputs::default(),
         )
         .unwrap();
 
@@ -384,8 +392,7 @@ mod tests {
             &docs,
             &analyzer::IndexSettings::new("index"),
             &EntitySchema::empty(),
-            Vec::new(),
-            BTreeSet::new(),
+            SiteInputs::default(),
         )
         .unwrap()
         .json;
@@ -393,7 +400,7 @@ mod tests {
         // Then
         assert_eq!(
             index,
-            r#"{"targets":{},"target_titles":{},"target_anchors":{},"target_aliases":{},"document_titles":{"test.rst":"Title"},"documents":["test.rst"],"toctrees":{},"root_documents":["test.rst"],"page_order":["test.rst"],"section_numbers":{},"document_outlines":{},"glossary_terms":{},"domain_objects":{},"modules":{},"genindex_entries":[],"genindex_redirects":[],"equations":{},"numbering_steps":{},"numref_targets":{},"element_numbers":{},"sectnum":{},"entities":{},"entity_backlinks":{},"entity_updates":[],"entity_update_history":{},"external_inventories":[],"domain_indices":[]}"#
+            r#"{"targets":{},"target_titles":{},"target_anchors":{},"target_aliases":{},"document_titles":{"test.rst":"Title"},"documents":["test.rst"],"toctrees":{},"root_documents":["test.rst"],"page_order":["test.rst"],"section_numbers":{},"document_outlines":{},"glossary_terms":{},"domain_objects":{},"modules":{},"genindex_entries":[],"genindex_redirects":[],"equations":{},"numbering_steps":{},"numref_targets":{},"element_numbers":{},"sectnum":{},"entities":{},"entity_backlinks":{},"entity_updates":[],"entity_update_history":{},"external_inventories":[],"domain_indices":[],"search":false}"#
         );
     }
 
@@ -500,8 +507,10 @@ mod tests {
             &[],
             &analyzer::IndexSettings::new("index"),
             &EntitySchema::empty(),
-            inventories,
-            BTreeSet::new(),
+            SiteInputs {
+                external_inventories: inventories,
+                ..SiteInputs::default()
+            },
         )
         .unwrap();
 
@@ -517,8 +526,10 @@ mod tests {
             &[],
             &analyzer::IndexSettings::new("index"),
             &EntitySchema::empty(),
-            Vec::new(),
-            [DomainIndex::PyModindex].into(),
+            SiteInputs {
+                domain_indices: [DomainIndex::PyModindex].into(),
+                ..SiteInputs::default()
+            },
         )
         .unwrap();
 
@@ -528,6 +539,25 @@ mod tests {
             index.domain_indices,
             BTreeSet::from([DomainIndex::PyModindex])
         );
+    }
+
+    #[test]
+    fn test_process_index_stores_whether_the_site_has_search() {
+        // Given / When
+        let indexed = process_index(
+            &[],
+            &analyzer::IndexSettings::new("index"),
+            &EntitySchema::empty(),
+            SiteInputs {
+                search: true,
+                ..SiteInputs::default()
+            },
+        )
+        .unwrap();
+
+        // Then
+        let index: rinx_index::ProjectIndex = serde_json::from_str(&indexed.json).unwrap();
+        assert!(index.search);
     }
 
     #[test]
@@ -576,8 +606,10 @@ mod tests {
             &docs,
             &analyzer::IndexSettings::new("index"),
             &EntitySchema::empty(),
-            inventories,
-            BTreeSet::new(),
+            SiteInputs {
+                external_inventories: inventories,
+                ..SiteInputs::default()
+            },
         )
         .unwrap();
 

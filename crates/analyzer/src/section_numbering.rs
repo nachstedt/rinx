@@ -315,9 +315,13 @@ mod tests {
         }
 
         fn with_sections(mut self, docname: &str, sections: Vec<OutlineSection>) -> Self {
-            self.index
-                .document_outlines
-                .insert(format!("{docname}.rst"), DocumentOutline { sections });
+            self.index.document_outlines.insert(
+                format!("{docname}.rst"),
+                DocumentOutline {
+                    sections,
+                    title_section: None,
+                },
+            );
             self
         }
 

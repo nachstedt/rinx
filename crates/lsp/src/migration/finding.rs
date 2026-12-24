@@ -3,6 +3,7 @@
 use std::path::PathBuf;
 
 use rinx_entity::needs_conf::ReportEntry;
+use rinx_index::SEARCH_PAGE;
 use serde::Serialize;
 
 /// One thing a migration left out of the files it writes.
@@ -32,6 +33,9 @@ pub enum MigrationFinding {
     /// A document whose suffix is not `.rst`, which a library's `srcs`
     /// cannot hold.
     NotReStructuredText { path: PathBuf },
+    /// A document that takes the search page's name, so the written site turns
+    /// its search off.
+    SearchPageTaken { path: PathBuf },
     /// A sphinx-needs construct the entity schema could not carry over.
     NeedsUnconverted { entry: ReportEntry },
     /// The sphinx-needs configuration converts into no valid entity schema,
@@ -70,6 +74,13 @@ impl MigrationFinding {
             Self::NotReStructuredText { path } => format!(
                 "{} is no `.rst` file, so the library cannot hold it as a document",
                 path.display()
+            ),
+            Self::SearchPageTaken { path } => format!(
+                "{} is written to {}, where the site's search page goes, so the site has \
+                 `search = False` and no search; rename the document and delete that line to \
+                 have one",
+                path.display(),
+                SEARCH_PAGE.path
             ),
             Self::NeedsUnconverted { entry } => format!(
                 "sphinx-needs {} is not carried into entities.toml: {}",
@@ -126,5 +137,11 @@ mod tests {
             .message()
             .starts_with("`version`")
         );
+        let taken = MigrationFinding::SearchPageTaken {
+            path: PathBuf::from("/x/search.rst"),
+        }
+        .message();
+        assert!(taken.starts_with("/x/search.rst is written to search.html"));
+        assert!(taken.contains("`search = False`"), "{taken}");
     }
 }

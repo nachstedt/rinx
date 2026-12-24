@@ -243,3 +243,16 @@ fn test_index_diagnostics_are_folded_again_when_a_document_changes() {
     // Then
     assert!(folder.index_diagnostics("index.rst").is_empty());
 }
+
+#[test]
+fn test_project_index_knows_the_search_page_as_the_settings_say() {
+    // Given — a Sphinx project, and a site that turned its search off
+    let mut with = sphinx("project = 'P'\n");
+    let mut without = folder();
+    without.model.settings.search = false;
+    let search = TargetName::new("search");
+
+    // When / Then
+    assert!(with.project_index().special_page(&search).is_some());
+    assert!(without.project_index().special_page(&search).is_none());
+}

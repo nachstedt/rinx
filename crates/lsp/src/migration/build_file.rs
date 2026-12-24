@@ -38,6 +38,17 @@ pub(crate) struct BuildFile {
     pub config: String,
     /// Whether the site writes the Python module index.
     pub py_modindex: bool,
+    pub search: SiteSearch,
+}
+
+/// Whether the site has a search.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub(crate) enum SiteSearch {
+    /// It does, as the rule has it without being told.
+    #[default]
+    On,
+    /// It must do without: a document is written to the search page's name.
+    PageTaken,
 }
 
 impl BuildFile {
@@ -63,6 +74,9 @@ impl BuildFile {
         site.string("entity_schema", self.entity_schema.as_deref());
         if self.py_modindex {
             site.list("domain_indices", &["py-modindex".to_string()]);
+        }
+        if self.search == SiteSearch::PageTaken {
+            site.raw("search", "False");
         }
         site.list("deps", &[format!(":{LIBRARY_NAME}")]);
 
@@ -205,6 +219,7 @@ mod tests {
             parse_config: Some("rinx_parser.toml".to_string()),
             config: "rinx.toml".to_string(),
             py_modindex: true,
+            search: SiteSearch::PageTaken,
         };
 
         // When
@@ -224,6 +239,7 @@ mod tests {
             "    jinja = True,\n",
             "    parse_config = \"rinx_parser.toml\",\n",
             "    domain_indices = [\"py-modindex\"],\n",
+            "    search = False,\n",
         ] {
             assert!(text.contains(line), "{line:?} missing from:\n{text}");
         }

@@ -49,6 +49,10 @@ pub struct PageMeta<'a> {
     /// available to the template. Filled in by [`Self::with_navigation`] from
     /// [`ProjectIndex::domain_indices`], the site's `domain_indices`.
     pub has_modindex: bool,
+    /// Whether the site has a search, making `search` available to the
+    /// template (see [`search_context`]). Filled in by
+    /// [`Self::with_navigation`] from [`ProjectIndex::search`].
+    pub has_search: bool,
     /// The previous and next pages in reading order, for the template's
     /// page-relation links. Both `None` for a page no toctree reaches.
     pub previous: Option<PageLink>,
@@ -58,7 +62,7 @@ pub struct PageMeta<'a> {
 impl PageMeta<'_> {
     /// Fills in everything that can be derived from the project index: the
     /// sidebar's entries, the page's neighbours, and whether the site writes
-    /// a module index to link.
+    /// a module index to link and has a search.
     ///
     /// The sidebar expands the *root documents'* toctrees, which is what makes
     /// it the same tree on every page while still marking the current one;
@@ -74,6 +78,7 @@ impl PageMeta<'_> {
         self.has_modindex = index
             .domain_indices
             .contains(&rinx_index::DomainIndex::PyModindex);
+        self.has_search = index.search;
         self
     }
 }
@@ -105,6 +110,12 @@ pub fn render_page(
         ))
     });
 
+    // Undefined rather than none, which `is defined` could not tell from it.
+    let search = if meta.has_search {
+        search_context(meta.doc_path)
+    } else {
+        minijinja::Value::UNDEFINED
+    };
     let version_switcher = version_switcher_context(config, meta.doc_path);
     let nav_tree: Vec<&ResolvedNavEntry> = meta
         .nav_groups
@@ -131,8 +142,37 @@ pub fn render_page(
         prev => &meta.previous,
         next => &meta.next,
         version_switcher => version_switcher,
+        search => search,
     };
     tmpl.render(ctx).context("Failed to render template")
+}
+
+/// The name `rinx_site` copies the search script under, at the site root.
+pub(super) const SEARCH_SCRIPT: &str = "search.js";
+
+/// What the template needs to offer the site's search on the page at
+/// `doc_path`: where the script and the search page are, and `root`, the way
+/// to the site root, which the script puts in front of every page it links
+/// (`docs/decisions/053-search.md` §3).
+fn search_context(doc_path: &str) -> minijinja::Value {
+    let path = |file| minijinja::Value::from_safe_string(css_relative_path(doc_path, file));
+    minijinja::context! {
+        script => path(SEARCH_SCRIPT),
+        root => minijinja::Value::from_safe_string(site_root(doc_path)),
+        page_href => path(rinx_index::SEARCH_PAGE.path),
+    }
+}
+
+/// The relative path from the page at `doc_path` to the site root, always
+/// ending in `/`: `./` at the root itself, since an empty reference means the
+/// page it is written on.
+pub(super) fn site_root(doc_path: &str) -> String {
+    let route = css_relative_path(doc_path, "");
+    if route.is_empty() {
+        "./".to_string()
+    } else {
+        route
+    }
 }
 
 /// The name `rinx_site` copies the version switcher's script under, next to
@@ -156,660 +196,10 @@ fn version_switcher_context(config: &SiteConfig, doc_path: &str) -> Option<minij
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::config::SiteConfig;
-
-    #[test]
-    fn test_css_relative_path_returns_filename_for_root_document() {
-        // Given a document at the root level
-        let doc_path = "index.rst";
-
-        // When
-        let result = css_relative_path(doc_path, "default.css");
-
-        // Then
-        assert_eq!(result, "default.css");
-    }
-
-    #[test]
-    fn test_css_relative_path_returns_parent_prefix_for_nested_document() {
-        // Given a document one directory deep
-        let doc_path = "team_a/index.rst";
-
-        // When
-        let result = css_relative_path(doc_path, "default.css");
-
-        // Then
-        assert_eq!(result, "../default.css");
-    }
-
-    #[test]
-    fn test_css_relative_path_returns_double_parent_for_deeply_nested_document() {
-        // Given a document two directories deep
-        let doc_path = "examples/team_b/index.rst";
-
-        // When
-        let result = css_relative_path(doc_path, "default.css");
-
-        // Then
-        assert_eq!(result, "../../default.css");
-    }
-
-    #[test]
-    fn test_render_page_renders_body_into_template() {
-        // Given
-        let template = "<html><body>{{ body }}</body></html>";
-        let config = SiteConfig::default();
-        let body = "<h1>Title</h1>\n";
-
-        // When
-        let result = render_page(
-            body,
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                page_title: "Title",
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(result.contains("<h1>Title</h1>"));
-        assert!(result.starts_with("<html>"));
-    }
-
-    #[test]
-    fn test_render_page_injects_project_name() {
-        // Given
-        let template = "<title>{{ project }}</title>{{ body }}";
-        let config = SiteConfig {
-            project: "MyProject".to_string(),
-            ..SiteConfig::default()
-        };
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(result.contains("<title>MyProject</title>"));
-    }
-
-    #[test]
-    fn test_render_page_injects_css_path() {
-        // Given
-        let template = r#"<link href="{{ css_path }}">{{ body }}"#;
-        let config = SiteConfig::default();
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "../../default.css",
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(result.contains(r#"<link href="../../default.css">"#));
-    }
-
-    #[test]
-    fn test_render_page_escapes_html_in_page_title() {
-        // Given a page title containing raw HTML
-        let template = "<title>{{ page_title }}</title>{{ body }}";
-        let config = SiteConfig::default();
-        let page_title = "Title <script>alert(1)</script>";
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                page_title,
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(!result.contains("<script>"));
-        assert!(result.contains("&lt;script&gt;"));
-    }
-
-    #[test]
-    fn test_render_page_escapes_html_in_project_name() {
-        // Given a project name containing raw HTML
-        let template = "<title>{{ project }}</title>{{ body }}";
-        let config = SiteConfig {
-            project: "A & <b>B</b>".to_string(),
-            ..SiteConfig::default()
-        };
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(!result.contains("<b>"));
-        assert!(result.contains("A &amp; &lt;b&gt;B&lt;&#x2f;b&gt;"));
-    }
-
-    #[test]
-    fn test_render_page_escapes_html_in_version() {
-        // Given a version string containing raw HTML
-        let template = "<p>{{ version }}</p>{{ body }}";
-        let config = SiteConfig {
-            version: "1.0 <script>".to_string(),
-            ..SiteConfig::default()
-        };
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(!result.contains("<script>"));
-        assert!(result.contains("1.0 &lt;script&gt;"));
-    }
-
-    /// A sidebar of one toctree without a caption.
-    fn uncaptioned(entries: Vec<ResolvedNavEntry>) -> Vec<SidebarGroup> {
-        vec![SidebarGroup {
-            caption: None,
-            entries,
-        }]
-    }
-
-    #[test]
-    fn test_render_page_escapes_html_in_nav_entry_title() {
-        // Given a nav entry whose title contains raw HTML
-        let template = "{% for entry in nav_tree %}{{ entry.title }}{% endfor %}{{ body }}";
-        let config = SiteConfig::default();
-        let entries = vec![crate::nav::ResolvedNavEntry::Page {
-            title: "Evil <script>alert(1)</script>".to_string(),
-            href: minijinja::Value::from_safe_string("evil.html".to_string()),
-            anchor: None,
-            secnumber: None,
-            is_current: false,
-            is_ancestor: false,
-            children: vec![],
-        }];
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                nav_groups: uncaptioned(entries),
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(!result.contains("<script>"));
-        assert!(result.contains("&lt;script&gt;"));
-    }
-
-    #[test]
-    fn test_render_page_does_not_escape_body_html() {
-        // Given a body containing pre-rendered, trusted HTML
-        let template = "<main>{{ body }}</main>";
-        let config = SiteConfig::default();
-        let body = "<h1>Title</h1>\n<p>A &amp; B</p>\n";
-
-        // When
-        let result = render_page(
-            body,
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(result.contains("<h1>Title</h1>"));
-        assert!(result.contains("<p>A &amp; B</p>"));
-    }
-
-    #[test]
-    fn test_render_page_does_not_escape_nav_entry_href_slashes() {
-        // Given a nested nav entry whose computed href contains slashes
-        let template = "{% for entry in nav_tree %}{{ entry.href }}{% endfor %}{{ body }}";
-        let config = SiteConfig::default();
-        let entries = vec![crate::nav::ResolvedNavEntry::Page {
-            title: "Nested".to_string(),
-            href: minijinja::Value::from_safe_string("sub/nested.html".to_string()),
-            anchor: None,
-            secnumber: None,
-            is_current: false,
-            is_ancestor: false,
-            children: vec![],
-        }];
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                nav_groups: uncaptioned(entries),
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(result.contains("sub/nested.html"));
-        assert!(!result.contains("&#x2f;"));
-    }
-
-    #[test]
-    fn test_render_page_injects_genindex_href_when_has_genindex_true() {
-        // Given a document one directory deep
-        let template =
-            "{% if genindex_href %}<a href=\"{{ genindex_href }}\">Index</a>{% endif %}{{ body }}";
-        let config = SiteConfig::default();
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                doc_path: "team_a/index.rst",
-                has_genindex: true,
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(result.contains("<a href=\"../genindex.html\">Index</a>"));
-    }
-
-    #[test]
-    fn test_render_page_omits_genindex_href_when_has_genindex_false() {
-        // Given
-        let template =
-            "{% if genindex_href %}<a href=\"{{ genindex_href }}\">Index</a>{% endif %}{{ body }}";
-        let config = SiteConfig::default();
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert!(!result.contains("Index</a>"));
-    }
-
-    #[test]
-    fn test_render_page_injects_modindex_href_when_has_modindex_true() {
-        // Given a document one directory deep
-        let template =
-            "{% if modindex_href %}<a href=\"{{ modindex_href }}\">Modules</a>{% endif %}";
-        let config = SiteConfig::default();
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                doc_path: "team_a/index.rst",
-                has_modindex: true,
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert_eq!(result, "<a href=\"../py-modindex.html\">Modules</a>");
-    }
-
-    #[test]
-    fn test_render_page_omits_modindex_href_when_has_modindex_false() {
-        // Given — a site that did not enable the module index
-        let template =
-            "{% if modindex_href %}<a href=\"{{ modindex_href }}\">Modules</a>{% endif %}";
-        let config = SiteConfig::default();
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                has_genindex: true,
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then
-        assert_eq!(result, "");
-    }
-
-    #[test]
-    fn test_with_navigation_links_the_module_index_only_when_the_index_says_so() {
-        // Given
-        let enabled = ProjectIndex {
-            domain_indices: [rinx_index::DomainIndex::PyModindex].into(),
-            ..ProjectIndex::default()
-        };
-        let config = SiteConfig::default();
-
-        // When
-        let with = PageMeta::default().with_navigation(&enabled, &config);
-        let without = PageMeta::default().with_navigation(&ProjectIndex::default(), &config);
-
-        // Then
-        assert!(with.has_modindex);
-        assert!(!without.has_modindex);
-    }
-
-    fn config_with_switcher(json_url: &str) -> SiteConfig {
-        SiteConfig {
-            version_switcher: Some(crate::config::VersionSwitcher {
-                json_url: crate::config::SwitcherUrl::parse(json_url).unwrap(),
-            }),
-            ..SiteConfig::default()
-        }
-    }
-
-    #[test]
-    fn test_version_switcher_context_is_absent_without_config() {
-        // Given
-        let config = SiteConfig::default();
-
-        // When
-        let context = version_switcher_context(&config, "index.rst");
-
-        // Then
-        assert!(context.is_none());
-    }
-
-    #[test]
-    fn test_version_switcher_context_points_at_the_script_relative_to_the_page() {
-        // Given — a page two directories below the site root
-        let config = config_with_switcher("/versions.json");
-
-        // When
-        let context = version_switcher_context(&config, "docs/guide/intro.rst").unwrap();
-
-        // Then
-        assert_eq!(
-            context.get_attr("script").unwrap().as_str(),
-            Some("../../version_switcher.js")
-        );
-        assert_eq!(
-            context.get_attr("json_url").unwrap().as_str(),
-            Some("/versions.json")
-        );
-    }
-
-    #[test]
-    fn test_render_page_exposes_the_version_switcher_to_the_template() {
-        // Given
-        let template = r#"{% if version_switcher %}<script src="{{ version_switcher.script }}" data-url="{{ version_switcher.json_url }}"></script>{% endif %}"#;
-        let config = config_with_switcher("https://example.org/versions.json");
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                doc_path: "team/index.rst",
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-
-        // Then — the URL is escaped as attribute text, which the browser
-        // decodes back to what was configured
-        assert_eq!(
-            result,
-            r#"<script src="../version_switcher.js" data-url="https:&#x2f;&#x2f;example.org&#x2f;versions.json"></script>"#
-        );
-    }
-
-    #[test]
-    fn test_render_page_mentions_no_switcher_without_config() {
-        // Given — the default template's own guard
-        let template = "{% if version_switcher %}switcher{% endif %}{{ body }}";
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &SiteConfig::default(),
-            &PageMeta::default(),
-        )
-        .unwrap();
-
-        // Then
-        assert_eq!(result, "body");
-    }
-
-    #[test]
-    fn test_render_page_returns_error_for_invalid_template() {
-        // Given
-        let template = "{% if unclosed";
-        let config = SiteConfig::default();
-
-        // When
-        let result = render_page(
-            "body",
-            template,
-            &config,
-            &PageMeta {
-                css_path: "default.css",
-                ..PageMeta::default()
-            },
-        );
-
-        // Then
-        assert!(result.is_err());
-    }
-
-    /// The theme's own page template, so the sidebar's folding is tested
-    /// against the markup that actually ships.
-    const DEFAULT_TEMPLATE: &str = include_str!("../../../../templates/default.html");
-
-    fn nav_page(
-        title: &str,
-        is_current: bool,
-        children: Vec<ResolvedNavEntry>,
-    ) -> ResolvedNavEntry {
-        let is_ancestor = children.iter().any(ResolvedNavEntry::contains_current);
-        ResolvedNavEntry::Page {
-            title: title.to_string(),
-            href: minijinja::Value::from_safe_string(format!("{title}.html")),
-            anchor: None,
-            secnumber: None,
-            is_current,
-            is_ancestor,
-            children,
-        }
-    }
-
-    /// Renders `nav_groups` through the default template and returns the
-    /// sidebar's `<nav>` alone.
-    fn render_default_sidebar(nav_groups: Vec<SidebarGroup>) -> String {
-        let page = render_page(
-            "body",
-            DEFAULT_TEMPLATE,
-            &SiteConfig::default(),
-            &PageMeta {
-                css_path: "default.css",
-                nav_groups,
-                ..PageMeta::default()
-            },
-        )
-        .unwrap();
-        let start = page.find("<nav class=\"sidebar-nav\">").unwrap();
-        let end = start + page[start..].find("</nav>").unwrap();
-        page[start..end].to_string()
-    }
-
-    #[test]
-    fn test_default_template_shows_a_caption_above_its_entries() {
-        // Given — one toctree with a caption and one without.
-        let captioned = SidebarGroup {
-            caption: Some("Apples & pears".to_string()),
-            entries: vec![nav_page("orchard", false, vec![])],
-        };
-        let mut nav_groups = uncaptioned(vec![nav_page("intro", false, vec![])]);
-        nav_groups.push(captioned);
-
-        // When
-        let sidebar = render_default_sidebar(nav_groups);
-
-        // Then
-        assert_eq!(sidebar.matches("class=\"caption\"").count(), 1, "{sidebar}");
-        let caption = sidebar.find("Apples &amp; pears").expect("the caption");
-        assert!(sidebar.find("intro.html").unwrap() < caption, "{sidebar}");
-        assert!(caption < sidebar.find("orchard.html").unwrap(), "{sidebar}");
-        assert_eq!(sidebar.matches("toctree-l1").count(), 2, "{sidebar}");
-    }
-
-    #[test]
-    fn test_default_template_unfolds_the_path_to_the_current_page() {
-        // Given — the current page sits two levels down.
-        let nav_tree = vec![nav_page(
-            "guide",
-            false,
-            vec![nav_page(
-                "setup",
-                true,
-                vec![nav_page("setup-linux", false, vec![])],
-            )],
-        )];
-
-        // When
-        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
-
-        // Then — the ancestor and the current page are both open.
-        assert_eq!(sidebar.matches("<details open>").count(), 2, "{sidebar}");
-        assert!(!sidebar.contains("<details>"), "{sidebar}");
-    }
-
-    #[test]
-    fn test_default_template_folds_a_branch_off_the_current_path() {
-        // Given
-        let nav_tree = vec![
-            nav_page("intro", true, vec![]),
-            nav_page("guide", false, vec![nav_page("setup", false, vec![])]),
-        ];
-
-        // When
-        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
-
-        // Then
-        assert!(sidebar.contains("<details>"), "{sidebar}");
-        assert!(!sidebar.contains("<details open>"), "{sidebar}");
-    }
-
-    #[test]
-    fn test_default_template_gives_a_leaf_no_toggle() {
-        // Given
-        let nav_tree = vec![nav_page("intro", false, vec![])];
-
-        // When
-        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
-
-        // Then
-        assert!(!sidebar.contains("<details"), "{sidebar}");
-        assert!(!sidebar.contains("has-children"), "{sidebar}");
-    }
-
-    #[test]
-    fn test_default_template_keeps_a_branch_link_outside_its_toggle() {
-        // Given
-        let nav_tree = vec![nav_page(
-            "guide",
-            false,
-            vec![nav_page("setup", false, vec![])],
-        )];
-
-        // When
-        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
-
-        // Then — the title link comes before the `<details>`, so clicking it
-        // navigates rather than folding.
-        let link = sidebar.find("<a href=\"guide.html\">").unwrap();
-        let details = sidebar.find("<details").unwrap();
-        assert!(link < details, "{sidebar}");
-    }
-
-    #[test]
-    fn test_default_template_numbers_nesting_levels_as_sphinx_does() {
-        // Given
-        let nav_tree = vec![nav_page(
-            "guide",
-            false,
-            vec![nav_page("setup", false, vec![])],
-        )];
-
-        // When
-        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
-
-        // Then
-        assert!(
-            sidebar.contains("class=\"toctree-l1 has-children\""),
-            "{sidebar}"
-        );
-        assert!(sidebar.contains("class=\"toctree-l2\""), "{sidebar}");
-    }
-}
+mod default_template_tests;
+#[cfg(test)]
+mod page_tests;
+#[cfg(test)]
+mod site_link_tests;
+#[cfg(test)]
+mod test_support;

@@ -21,7 +21,9 @@ PAGE=bazel-bin/docs/site_site_out/docs/features/domains/python_modules.html
 
 echo "=== Testing an enabled module index is written and linked ==="
 $BAZEL build //docs:site > /dev/null 2>&1
-if ! site_outputs | grep -q '_site_out/py-modindex.html$'; then
+# Not a pipe into `grep -q`: it stops reading at the match, and `pipefail` then
+# reports Bazel's failure to write the rest.
+if ! grep -q '_site_out/py-modindex.html$' <<< "$(site_outputs)"; then
     echo "ERROR: domain_indices = [\"py-modindex\"] but py-modindex.html is not an output."
     exit 1
 fi
@@ -47,7 +49,7 @@ if ! grep -q "broken ref 'modindex'" <<< "$OUTPUT"; then
     echo "ERROR: :ref:\`modindex\` resolved although the site writes no module index."
     exit 1
 fi
-if site_outputs | grep -q 'py-modindex.html$'; then
+if grep -q 'py-modindex.html$' <<< "$(site_outputs)"; then
     echo "ERROR: py-modindex.html is an output although domain_indices is unset."
     exit 1
 fi

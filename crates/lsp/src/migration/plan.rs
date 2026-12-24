@@ -11,9 +11,10 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::Domain;
+use rinx_index::{SEARCH_PAGE, relative_doc_href};
 use rinx_parser::ParserConfig;
 
-use super::build_file::BuildFile;
+use super::build_file::{BuildFile, SiteSearch};
 use super::finding::MigrationFinding;
 use super::module_bazel::{MODULE_FILE, appended_dependency, depends_on_rinx, new_module};
 use super::package::{PackageListing, enclosing_module, is_rst, list_package, relative_to};
@@ -97,6 +98,22 @@ fn parser_config_text(config: &ParserConfig) -> String {
     .collect()
 }
 
+/// The one of `documents`, each relative to `package`, that is written where
+/// the site's search page is, which the build refuses.
+///
+/// The build names a page by its document's path from the workspace's root, so
+/// only a project standing there can.
+fn document_on_the_search_page<'a>(
+    documents: &'a BTreeSet<String>,
+    package: &str,
+) -> Option<&'a str> {
+    documents
+        .iter()
+        .filter(|_| package.is_empty())
+        .find(|document| relative_doc_href(document, "") == SEARCH_PAGE.path)
+        .map(String::as_str)
+}
+
 /// What migrating `project` writes, or `None` when it is no Sphinx project.
 pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Option<MigrationPlan> {
     let ProjectSource::SphinxConf { .. } = project.model().source else {
@@ -147,6 +164,15 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
     }
     reads.extend(options.parse_data.iter().cloned());
 
+    let search = match document_on_the_search_page(&documents, &package) {
+        Some(document) => {
+            planner.findings.push(MigrationFinding::SearchPageTaken {
+                path: root.join(document),
+            });
+            SiteSearch::PageTaken
+        }
+        None => SiteSearch::On,
+    };
     let mut srcs_excludes = srcs_excludes(&listing.rst_files, &documents);
     srcs_excludes.extend(
         listing
@@ -229,6 +255,7 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         parse_config,
         config: SITE_CONFIG_FILE.to_string(),
         py_modindex: facts.py_modindex && py_modules,
+        search,
     };
     create(BUILD_FILE, build.render());
     let site = site_settings(&facts, settings, &package, project.root_doc());
@@ -376,6 +403,24 @@ mod tests {
         assert_eq!(
             parser_config_text(&off),
             "add_function_parentheses = false\n"
+        );
+    }
+
+    #[test]
+    fn test_document_on_the_search_page_is_one_at_the_workspace_root() {
+        // Given
+        let documents = |names: &[&str]| names.iter().map(|name| (*name).to_string()).collect();
+        let root_search = documents(&["index.rst", "search.rst"]);
+
+        // When / Then
+        assert_eq!(
+            document_on_the_search_page(&root_search, ""),
+            Some("search.rst")
+        );
+        assert_eq!(document_on_the_search_page(&root_search, "docs"), None);
+        assert_eq!(
+            document_on_the_search_page(&documents(&["guide/search.rst"]), ""),
+            None
         );
     }
 

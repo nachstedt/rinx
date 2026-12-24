@@ -23,17 +23,40 @@ const GENINDEX: SpecialPage = SpecialPage {
     title: "Index",
 };
 
+/// The search page, which a site writes unless its `search` is off.
+pub const SEARCH_PAGE: SpecialPage = SpecialPage {
+    path: "search.html",
+    title: "Search Page",
+};
+
+/// Every label naming a special page, some of which a site may not write.
+const LABELS: [&str; 4] = ["genindex", "modindex", "py-modindex", "search"];
+
 impl ProjectIndex {
+    /// Every special page this site writes, with the label naming it: those
+    /// [`Self::special_page`] finds, so none whose label a document defines.
+    pub fn special_pages(&self) -> impl Iterator<Item = (&'static str, SpecialPage)> {
+        LABELS
+            .into_iter()
+            .filter_map(|label| Some((label, self.special_page(&TargetName::new(label))?)))
+    }
+
     /// The special page the label `name` names, if this site writes it.
     ///
     /// `genindex` always exists. `modindex` — Sphinx's generic spelling,
     /// titled "Module Index" — and `py-modindex` exist only for a site whose
     /// `domain_indices` enables the Python Module Index: Sphinx predefines
     /// them unconditionally and links a page it may never write, where this
-    /// build reports the link broken instead. A label a document defines is
-    /// looked up before this, so it wins.
+    /// build reports the link broken instead. `search` exists only for a site
+    /// with [`Self::search`], for the same reason.
+    ///
+    /// A label one document defines wins over a special page of its name, which
+    /// is `None` here then. One several documents define does not.
     #[must_use]
     pub fn special_page(&self, name: &TargetName) -> Option<SpecialPage> {
+        if self.targets.contains_key(name) {
+            return None;
+        }
         let modindex = DomainIndex::PyModindex;
         match name.as_str() {
             "genindex" => Some(GENINDEX),
@@ -45,6 +68,7 @@ impl ProjectIndex {
                 path: modindex.page_path(),
                 title: modindex.title(),
             }),
+            "search" if self.search => Some(SEARCH_PAGE),
             _ => None,
         }
     }
@@ -109,8 +133,59 @@ mod tests {
     }
 
     #[test]
+    fn test_special_page_knows_the_search_page_when_the_site_has_search() {
+        // Given
+        let index = ProjectIndex {
+            search: true,
+            ..ProjectIndex::default()
+        };
+
+        // When / Then — the title Sphinx gives it
+        assert_eq!(
+            index.special_page(&TargetName::new("search")),
+            Some(SpecialPage {
+                path: "search.html",
+                title: "Search Page",
+            })
+        );
+    }
+
+    #[test]
+    fn test_special_page_gives_way_to_a_label_one_document_defines() {
+        // Given
+        let mut defined = ProjectIndex::default();
+        defined
+            .targets
+            .insert(TargetName::new("genindex"), "guide.rst".to_string());
+        let mut contested = ProjectIndex::default();
+        contested.ambiguous_definitions.targets.insert(
+            TargetName::new("genindex"),
+            ["a.rst".to_string(), "b.rst".to_string()].into(),
+        );
+
+        // When / Then
+        let name = TargetName::new("genindex");
+        assert_eq!(defined.special_page(&name), None);
+        assert!(contested.special_page(&name).is_some());
+    }
+
+    #[test]
+    fn test_special_pages_lists_those_the_site_writes() {
+        // Given
+        let mut all = index_with_modindex();
+        all.search = true;
+        let labels = |index: &ProjectIndex| -> Vec<&str> {
+            index.special_pages().map(|(label, _)| label).collect()
+        };
+
+        // When / Then
+        assert_eq!(labels(&all), LABELS);
+        assert_eq!(labels(&ProjectIndex::default()), ["genindex"]);
+    }
+
+    #[test]
     fn test_special_page_knows_nothing_else() {
-        // Given — this build writes no search page
+        // Given — a site without search
         let index = index_with_modindex();
 
         // When / Then

@@ -86,6 +86,16 @@ def _rinx_site_impl(ctx):
     )
     ast_list = all_ast_files.to_list()
 
+    # A document owns its page's name. Refused here because Bazel's own
+    # message, two actions writing one file, would name neither the document
+    # nor the way out.
+    if ctx.attr.search:
+        for ast_file in ast_list:
+            if ast_file.short_path == "search.ast":
+                fail(("%s: the document 'search' in the workspace's root is written to search.html, " +
+                      "where the site's search page goes. Rename the document, or set `search = False` " +
+                      "on the rinx_site.") % ctx.label)
+
     template_file = ctx.file.template
     config_file = ctx.file.config
 
@@ -111,6 +121,8 @@ def _rinx_site_impl(ctx):
     # variadic, so every other flag has to precede it.
     index_args.add("--config", config_file.path)
     index_args.add_all(domain_index_args)
+    if ctx.attr.search:
+        index_args.add("--search")
     if entity_schema:
         index_args.add("--entity-schema", entity_schema.path)
 
@@ -183,6 +195,46 @@ def _rinx_site_impl(ctx):
             progress_message = "Generating py-modindex.html for %s" % ctx.label.name,
         )
         index_pages.append(modindex_out)
+
+    # ── Phase 2.5c: search ───────────────────────────────────────────────────
+    # The names and titles the search matches, and the page listing every
+    # result (ADR-053). Both are cheap projections of the project index; the
+    # entity schema is there for the labels its types are shown with.
+    search_outputs = []
+    if ctx.attr.search:
+        symbols_out = ctx.actions.declare_file(ctx.label.name + "_site_out/search_symbols.js")
+        symbols_args = ctx.actions.args()
+        symbols_args.add("search_symbols")
+        symbols_args.add("--index", index_out.path)
+        symbols_args.add("--output", symbols_out.path)
+        if entity_schema:
+            symbols_args.add("--entity-schema", entity_schema.path)
+        ctx.actions.run(
+            executable = worker,
+            arguments = [symbols_args],
+            inputs = [index_out] + schema_inputs,
+            outputs = [symbols_out],
+            mnemonic = "RinxSearchSymbols",
+            progress_message = "Writing search_symbols.js for %s" % ctx.label.name,
+        )
+        search_outputs.append(symbols_out)
+
+        search_page_out = ctx.actions.declare_file(ctx.label.name + "_site_out/search.html")
+        search_page_args = ctx.actions.args()
+        search_page_args.add("search_page")
+        search_page_args.add("--index", index_out.path)
+        search_page_args.add("--output", search_page_out.path)
+        search_page_args.add("--config", config_file.path)
+        search_page_args.add("--template", template_file.path)
+        ctx.actions.run(
+            executable = worker,
+            arguments = [search_page_args],
+            inputs = [index_out, template_file, config_file],
+            outputs = [search_page_out],
+            mnemonic = "RinxSearchPage",
+            progress_message = "Generating search.html for %s" % ctx.label.name,
+        )
+        search_outputs.append(search_page_out)
 
     # ── Phase 2.6: objects.inv ───────────────────────────────────────────────
     # The site's Sphinx inventory, so other documentation — Sphinx projects
@@ -323,7 +375,7 @@ def _rinx_site_impl(ctx):
         transitive = [dep[RinxInfo].image_files for dep in ctx.attr.deps],
     ).to_list()
 
-    final_outputs = html_files + index_pages + [inventory_out]
+    final_outputs = html_files + index_pages + search_outputs + [inventory_out]
 
     images_out = None
     if all_svg_dirs or all_image_files:
@@ -465,6 +517,9 @@ mkdir -p "$OUT"
     )
     final_outputs.append(switcher_out)
 
+    # SEARCH_JS_COPY: `if ctx.attr.search:`, copy `ctx.file._search_js`
+    # (//:assets/search.js) to `<name>_site_out/search.js` here, as above.
+
     # ── The language server's manifest ───────────────────────────────────────
     # Everything the server needs to read this site's documents as the build
     # does: each library's sources and parse settings, the site's config,
@@ -494,6 +549,7 @@ mkdir -p "$OUT"
             entity_templates = [lsp_file(t) for t in entity_templates],
             strict_links = ctx.attr.strict_links,
             domain_indices = ctx.attr.domain_indices,
+            search = ctx.attr.search,
         ),
         inventories = [
             struct(name = inventory.name, base_url = inventory.base_url, file = lsp_file(inventory.file))
@@ -575,6 +631,13 @@ rinx_site = rule(
                   "with its synopsis, platform and deprecation, and linked from every page's sidebar. " +
                   "Off by default, unlike Sphinx, because Bazel declares a page before any document is " +
                   "read and a site without Python has no use for one (ADR-032).",
+        ),
+        "search": attr.bool(
+            default = True,
+            doc = "Whether the site has a search: `search_symbols.js`, the names and titles it " +
+                  "finds, and `search.html`, the page listing every result, which `:ref:` links as " +
+                  "`search`. On by default, as in Sphinx. A document named `search` in the " +
+                  "workspace's root would be written to the same page, and needs this off (ADR-053).",
         ),
         "strict_links": attr.bool(
             default = False,

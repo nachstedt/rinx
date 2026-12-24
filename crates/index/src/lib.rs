@@ -57,6 +57,6 @@ pub use hyperlink_target::DocumentHyperlinkTargets;
 pub use module_entry::ModuleEntry;
 pub use project_index::ProjectIndex;
 pub use section_numbers::DocumentNumbers;
-pub use special_page::SpecialPage;
+pub use special_page::{SEARCH_PAGE, SpecialPage};
 pub use term_location::TermLocation;
 pub use term_lookup::TermLookup;

@@ -696,6 +696,7 @@ mod tests {
         assert_eq!(settings.parse, ParseSettings::default());
         assert!(!settings.numfig);
         assert_eq!(settings.highlight_language, ResolvedLanguage::default());
+        assert!(settings.search, "Sphinx always writes a search page");
         assert!(considers(&settings, "guide.rst"));
         assert!(settings.exclusion.excludes_directory("a/_sources"));
     }

@@ -8,11 +8,13 @@
 //! ```text
 //! rinx parse  --input <file.rst>  --output <file.ast>  [--default-domain <py|c>] [--parse-file <project_path> <file>]...
 //! rinx validate_toctree --input <file.ast>  [--allowed <path>...]
-//! rinx index  [--domain-index <name>]... --inputs <a.ast> [<b.ast> ...]  --output <project.index>
+//! rinx index  [--domain-index <name>]... [--search] --inputs <a.ast> [<b.ast> ...]  --output <project.index>
 //! rinx render --input <file.ast>  --index <project.index> --doc-path <rel_path> --output <file.html> [--strict-links] [--warnings-output <file.warnings.json>]
 //! rinx genindex --index <project.index> --output <genindex.html> --config <config.toml> --template <template.html>
 //! rinx modindex --index <project.index> --output <py-modindex.html> --config <config.toml> --template <template.html>
 //! rinx inventory --index <project.index> --output <objects.inv> --config <config.toml>
+//! rinx search_symbols --index <project.index> --output <search_symbols.js> [--entity-schema <entities.toml>]
+//! rinx search_page --index <project.index> --output <search.html> --config <config.toml> --template <template.html>
 //! rinx extract_doctests --input <file.ast> --output <file.doctests.json>
 //! rinx embed_assets --input <file.ast> --output <file.embeds.json> [--image <project_path> <file>]...
 //! rinx lsp [--stdio | --check <folder> [--python <exe>] [--manifest <file>]... [--preview <document>]... [--references <document>:<line>:<column>]... [--rename <document>:<line>:<column>=<name>]... [--symbols <query>]... [--semantic-tokens <document>]...]
@@ -37,7 +39,8 @@ use std::fs;
 use commands::{
     cmd_diagnostic_codes_rst, cmd_embed_assets, cmd_entity_json_schema, cmd_extract_doctests,
     cmd_genindex, cmd_index, cmd_init, cmd_inventory, cmd_lsp, cmd_modindex, cmd_needs_schema,
-    cmd_parse, cmd_render, cmd_validate_assets, cmd_validate_toctree,
+    cmd_parse, cmd_render, cmd_search_page, cmd_search_symbols, cmd_validate_assets,
+    cmd_validate_toctree,
 };
 
 fn cmd_legacy(path: &str) -> Result<()> {
@@ -59,6 +62,8 @@ fn run(args: &[String]) -> Result<()> {
         Some("genindex") => cmd_genindex(&args[2..]),
         Some("inventory") => cmd_inventory(&args[2..]),
         Some("modindex") => cmd_modindex(&args[2..]),
+        Some("search_page") => cmd_search_page(&args[2..]),
+        Some("search_symbols") => cmd_search_symbols(&args[2..]),
         // The language server, for an editor rather than a build phase.
         Some("lsp") => cmd_lsp(&args[2..]),
         // Developer tooling, not a pipeline phase: regenerates the checked-in
@@ -88,11 +93,13 @@ fn run(args: &[String]) -> Result<()> {
                    {program} extract_doctests --input <file.ast> --output <file.doctests.json>\n\
                    {program} embed_assets --input <file.ast> --output <file.embeds.json> [--image <project_path> <file>]...\n\
                    {program} validate_toctree --input <file.ast.raw> --output <file.ast> [--allowed <path>...]\n\
-                   {program} index  [--domain-index <name>]... --inputs <a.ast> [<b.ast> ...] --output <project.index>\n\
+                   {program} index  [--domain-index <name>]... [--search] --inputs <a.ast> [<b.ast> ...] --output <project.index>\n\
                    {program} render --input <file.ast> --index <project.index> --doc-path <rel_path> --output <file.html> --config <config.toml> --template <template.html> [--embeds <file.embeds.json>] [--diagram-outdir <puml_dir>] [--strict-links] [--warnings-output <file.warnings.json>]\n\
                    {program} genindex --index <project.index> --output <genindex.html> --config <config.toml> --template <template.html>\n\
                    {program} modindex --index <project.index> --output <py-modindex.html> --config <config.toml> --template <template.html>\n\
                    {program} inventory --index <project.index> --output <objects.inv> --config <config.toml>\n\
+                   {program} search_symbols --index <project.index> --output <search_symbols.js> [--entity-schema <entities.toml>]\n\
+                   {program} search_page --index <project.index> --output <search.html> --config <config.toml> --template <template.html>\n\
                    {program} lsp [--stdio | --check <folder> [--python <exe>] [--manifest <file>]... [--preview <document>]... [--references <document>:<line>:<column>]... [--rename <document>:<line>:<column>=<name>]... [--symbols <query>]... [--semantic-tokens <document>]...]\n\
                    {program} init --from-sphinx <dir> [--python <exe>] [--jinja] [--parse-data <file>]... [--dry-run]\n\
                    {program} needs_schema --ubproject <ubproject.toml> [--schemas <schemas.json>] --output <entities.toml>\n\

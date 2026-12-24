@@ -483,6 +483,7 @@ mod tests {
         index.document_outlines.insert(
             "guide.rst".to_string(),
             DocumentOutline {
+                title_section: None,
                 sections: vec![section("Install", vec![section("From Source", vec![])])],
             },
         );
@@ -501,6 +502,7 @@ mod tests {
         index.document_outlines.insert(
             "guide.rst".to_string(),
             DocumentOutline {
+                title_section: None,
                 sections: vec![section("Install", vec![])],
             },
         );
@@ -522,6 +524,7 @@ mod tests {
         index.document_outlines.insert(
             "guide.rst".to_string(),
             DocumentOutline {
+                title_section: None,
                 sections: vec![section("Install", vec![section("From Source", vec![])])],
             },
         );
@@ -542,6 +545,7 @@ mod tests {
         index.document_outlines.insert(
             "guide.rst".to_string(),
             DocumentOutline {
+                title_section: None,
                 sections: vec![section("Install", vec![])],
             },
         );
@@ -565,6 +569,7 @@ mod tests {
         index.document_outlines.insert(
             "guide.rst".to_string(),
             DocumentOutline {
+                title_section: None,
                 sections: vec![section("Install", vec![])],
             },
         );
@@ -626,6 +631,7 @@ mod tests {
         index.document_outlines.insert(
             "guide.rst".to_string(),
             DocumentOutline {
+                title_section: None,
                 sections: vec![section("Advanced", vec![])],
             },
         );

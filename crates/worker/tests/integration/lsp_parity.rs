@@ -332,6 +332,8 @@ fn project_build_findings(project: &Path, documents: &[&str], scratch: &Path) ->
         index.to_str().expect("a UTF-8 path"),
         "--entity-schema",
         schema,
+        // As a site has it by default, and Sphinx always.
+        "--search",
         "--inputs",
     ];
     args.extend(asts.iter().map(String::as_str));
@@ -651,6 +653,18 @@ fn editor_findings_in(project: &Path, files: &[&str]) -> Findings {
 }
 
 #[test]
+fn test_the_editor_knows_the_search_page_of_a_site_whose_manifest_has_one() {
+    // Given a site with search, one of whose documents links the search page
+    let project = repository_root().join("crates/worker/tests/parity_bazel");
+
+    // When
+    let editor = editor_findings_in(&project, &["guide.rst"]);
+
+    // Then — no broken reference, as the build reports none
+    assert_eq!(editor, Findings::new());
+}
+
+#[test]
 fn test_the_editor_places_a_templated_documents_warnings_as_the_build_does() {
     // Given a library rendering its document as a Jinja template, which
     // renders a three-line template in above a mistake of its own, the
@@ -750,14 +764,11 @@ fn with_stylesheet_named(page: &str) -> String {
     format!("{}STYLESHEET{}", &page[..start], &page[end..])
 }
 
-#[test]
-fn test_the_preview_draws_the_page_the_build_writes() {
-    // Given a folder of two documents, the root's toctree naming the other,
-    // which links back by label and embeds an image
-    let project =
-        std::env::temp_dir().join(format!("rinx_lsp_parity_preview_{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&project);
-    std::fs::create_dir_all(&project).expect("a project directory");
+/// Writes a folder of two documents to `project`: the root's toctree names the
+/// other, which links back by label and embeds an image.
+fn write_previewed_project(project: &Path) {
+    let _ = std::fs::remove_dir_all(project);
+    std::fs::create_dir_all(project).expect("a project directory");
     std::fs::write(
         project.join("index.rst"),
         ".. _home:\n\nHome\n====\n\nWelcome.\n\n.. toctree::\n   :numbered:\n\n   guide\n",
@@ -765,12 +776,21 @@ fn test_the_preview_draws_the_page_the_build_writes() {
     .expect("index.rst");
     std::fs::write(
         project.join("guide.rst"),
-        "Guide\n=====\n\nBack to :ref:`home`.\n\nSection\n-------\n\n\
+        "Guide\n=====\n\nBack to :ref:`home`, or to the :ref:`search`.\n\nSection\n-------\n\n\
          .. image:: logo.svg\n   :loading: embed\n",
     )
     .expect("guide.rst");
     std::fs::write(project.join("logo.svg"), "<svg/>").expect("logo.svg");
     std::fs::write(project.join("rinx.toml"), "").expect("rinx.toml");
+}
+
+#[test]
+fn test_the_preview_draws_the_page_the_build_writes() {
+    // Given a folder of two documents, the root's toctree naming the other,
+    // which links back by label and embeds an image
+    let project =
+        std::env::temp_dir().join(format!("rinx_lsp_parity_preview_{}", std::process::id()));
+    write_previewed_project(&project);
     let template = repository_root().join("templates/default.html");
     let template = template.to_str().expect("a UTF-8 path");
 
@@ -794,6 +814,7 @@ fn test_the_preview_draws_the_page_the_build_writes() {
             "index",
             "--output",
             "project.index",
+            "--search",
             "--inputs",
             "index.ast",
             "guide.ast",
@@ -846,6 +867,10 @@ fn test_the_preview_draws_the_page_the_build_writes() {
     assert!(
         built.contains("<span class=\"section-number\">1.1. </span>Section"),
         "the section numbers are drawn: {built}"
+    );
+    assert!(
+        built.contains("<a href=\"search.html\">Search Page</a>"),
+        "the search page is linked: {built}"
     );
     assert!(
         built.contains("src=\"data:image/svg+xml;base64,"),
