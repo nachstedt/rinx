@@ -46,6 +46,16 @@ impl Enumerator {
         }
     }
 
+    /// The number `ordinal`, which arabic numerals can always express.
+    #[must_use]
+    pub const fn arabic(format: EnumeratorFormat, ordinal: u32) -> Self {
+        Self {
+            sequence: EnumeratorSequence::Arabic,
+            format,
+            ordinal,
+        }
+    }
+
     /// The sequence this enumerator counts in.
     #[must_use]
     pub const fn sequence(&self) -> EnumeratorSequence {
@@ -148,6 +158,21 @@ impl TryFrom<EnumeratorRaw> for Enumerator {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_arabic_is_what_new_makes_of_any_number() {
+        // Given
+        let format = EnumeratorFormat::RightParen;
+
+        for ordinal in [0, 1, u32::MAX] {
+            // When
+            let enumerator = Enumerator::arabic(format, ordinal);
+
+            // Then
+            let made = Enumerator::new(EnumeratorSequence::Arabic, format, ordinal);
+            assert_eq!(made, Ok(enumerator));
+        }
+    }
 
     #[test]
     fn test_new_accepts_an_ordinal_its_sequence_can_express() {

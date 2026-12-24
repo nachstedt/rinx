@@ -148,7 +148,8 @@ pub enum Node {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         block: Option<BlockId>,
     },
-    /// An RST comment (`.. text` or `..` followed by an indented body).
+    /// A comment: `.. text` or `..` followed by an indented body, or `% text`
+    /// and `+++` in Markdown.
     /// Comments produce no output and are discarded during rendering.
     Comment,
     /// A transition (horizontal rule): 4+ repeated punctuation characters on their own

@@ -41,7 +41,8 @@ pub(crate) fn limit_inline_texts(nodes: &mut [Node], diagnostics: &mut Diagnosti
 /// what it holds. Reports it where it was written, or at `text_span` where
 /// it has no position.
 ///
-/// reStructuredText nests no inline markup, so only Markdown is ever cut.
+/// reStructuredText nests no inline markup, and Markdown is held to the limit
+/// as it is read, so only what a substitution nests is ever cut.
 pub(crate) fn limit_inlines(
     inlines: &mut Vec<InlineNode>,
     text_span: Option<Span>,
@@ -55,14 +56,20 @@ pub(crate) fn limit_inlines(
 /// Reports markup taken away at `span` for nesting deeper than
 /// [`MAX_INLINE_NESTING`].
 pub(crate) fn report_inline_too_deep(span: Option<Span>, diagnostics: &mut Diagnostics) {
-    diagnostics.push(Diagnostic::at(
+    diagnostics.push(inline_too_deep(span));
+}
+
+/// The diagnostic of markup at `span` taken away for nesting deeper than
+/// [`MAX_INLINE_NESTING`].
+pub(crate) fn inline_too_deep(span: Option<Span>) -> Diagnostic {
+    Diagnostic::at(
         DiagnosticCode::InlineDepthExceeded,
         format!(
             "emphasis and links nested more than {MAX_INLINE_NESTING} deep; \
              the markup below that has no effect"
         ),
         span,
-    ));
+    )
 }
 
 #[cfg(test)]

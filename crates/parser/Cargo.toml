@@ -1,6 +1,6 @@
 [package]
 name = "rinx_parser"
-description = "The error-resilient reStructuredText parser of rinx. Internal to rinx; no stability guarantees."
+description = "The error-resilient reStructuredText and MyST Markdown parser of rinx. Internal to rinx; no stability guarantees."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -14,6 +14,7 @@ keywords.workspace = true
 rinx_ast.workspace = true
 rinx_filter.workspace = true
 rinx_entity.workspace = true
+rinx_markdown.workspace = true
 rinx_template.workspace = true
 csv = "1"
 octicons-pack = { version = "19.33", default-features = false }

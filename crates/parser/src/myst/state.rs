@@ -1,0 +1,233 @@
+//! What a document's Markdown has defined and used up so far.
+
+use std::cell::RefCell;
+use std::collections::{BTreeMap, HashSet};
+use std::rc::Rc;
+
+use rinx_ast::{Diagnostic, DiagnosticCode, Position};
+use rinx_markdown::{LinkDefinition, LinkDefinitions, LinkLabel, normalize_link};
+
+use crate::expansion_budget::ExpansionBudget;
+
+/// What one cell added to a table counts for, in bytes: about what it takes
+/// in the `.ast`.
+const CELL_COST: usize = 64;
+
+/// One document's state, which every text of it read as Markdown shares. It is
+/// filled in through a shared reference, as
+/// [`DocumentRoles`](crate::document_roles::DocumentRoles) is.
+#[derive(Debug, Default)]
+pub(crate) struct MarkdownState {
+    definitions: RefCell<Rc<LinkDefinitions>>,
+    links: RefCell<ExpansionBudget>,
+    /// What a link through a definition costs, by its label: measured once, or
+    /// each of many links would go through a long address again.
+    link_costs: RefCell<BTreeMap<LinkLabel, usize>>,
+    cells: RefCell<ExpansionBudget>,
+    reports: RefCell<Vec<Diagnostic>>,
+    /// What was reported so far, and where.
+    reported: RefCell<HashSet<ReportKey>>,
+}
+
+/// What tells two reports apart: the code, and the first and the last place.
+type ReportKey = (DiagnosticCode, [(u32, u32); 2], Option<rinx_ast::FileId>);
+
+impl MarkdownState {
+    /// Enters `definition`, or gives it back when its label is defined already.
+    pub(super) fn enter(&self, definition: LinkDefinition) -> Option<LinkDefinition> {
+        Rc::make_mut(&mut self.definitions.borrow_mut()).enter(definition)
+    }
+
+    /// The link definitions as they stand. What is entered later is not in it.
+    pub(super) fn definitions(&self) -> Rc<LinkDefinitions> {
+        Rc::clone(&self.definitions.borrow())
+    }
+
+    /// Counts a copy of what a link takes from `definition`, or returns `false`
+    /// when that is more than a document may copy.
+    pub(super) fn spend_on_link(&self, definition: &LinkDefinition) -> bool {
+        let mut costs = self.link_costs.borrow_mut();
+        let known = costs.get(&definition.label).copied();
+        let cost = known.unwrap_or_else(|| {
+            let cost = link_cost(definition);
+            costs.insert(definition.label.clone(), cost);
+            cost
+        });
+        self.links.borrow_mut().spend(cost)
+    }
+
+    /// Counts `cells` added to a table, or returns `false` when that is more
+    /// than may be added to a document.
+    pub(super) fn spend_on_cells(&self, cells: usize) -> bool {
+        self.cells
+            .borrow_mut()
+            .spend(cells.saturating_mul(CELL_COST))
+    }
+
+    /// Records a problem found in inline text, which is read where no
+    /// diagnostic can be reported.
+    ///
+    /// A text may be read twice, by an interpreter that shows it in two places,
+    /// and then has its problems twice: only the first is kept.
+    pub(super) fn report(&self, diagnostic: Diagnostic) {
+        let key = diagnostic.span.map(|span| {
+            let place = |at: Position| (at.line, at.column);
+            (
+                diagnostic.code,
+                [place(span.start), place(span.end)],
+                span.file,
+            )
+        });
+        if key.is_none_or(|key| self.reported.borrow_mut().insert(key)) {
+            self.reports.borrow_mut().push(diagnostic);
+        }
+    }
+
+    /// The problems recorded since they were last taken. The lowering takes
+    /// them after each block, so that those of a text a directive's interpreter
+    /// read come with that directive.
+    pub(super) fn take_reports(&self) -> Vec<Diagnostic> {
+        self.reports.take()
+    }
+}
+
+/// What a link through `definition` takes in the `.ast`: its address, encoded,
+/// and its title, both as JSON strings.
+///
+/// An image keeps the path of a file unencoded and may take less.
+fn link_cost(definition: &LinkDefinition) -> usize {
+    let title = definition.title.as_ref();
+    json_length(&normalize_link(&definition.destination))
+        + title.map_or(0, |title| json_length(&title.text))
+}
+
+/// How many bytes `text` takes within a JSON string.
+fn json_length(text: &str) -> usize {
+    text.bytes()
+        .map(|byte| match byte {
+            b'"' | b'\\' | b'\n' | b'\r' | b'\t' | 0x08 | 0x0c => 2,
+            0..0x20 => 6,
+            _ => 1,
+        })
+        .sum()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rinx_ast::DiagnosticCode;
+    use rinx_markdown::Options;
+
+    fn definition(text: &str) -> LinkDefinition {
+        rinx_markdown::parse(text, &Options::myst(1))
+            .definitions
+            .remove(0)
+    }
+
+    #[test]
+    fn test_definitions_do_not_change_once_taken() {
+        // Given
+        let state = MarkdownState::default();
+        assert_eq!(state.enter(definition("[a]: /1\n")), None);
+        let taken = state.definitions();
+
+        // When
+        let entered = state.enter(definition("[b]: /2\n"));
+        let refused = state.enter(definition("[A]: /3\n"));
+
+        // Then
+        assert_eq!(entered, None);
+        assert_eq!(
+            refused.map(|found| found.destination).as_deref(),
+            Some("/3")
+        );
+        let b = LinkLabel::new("b").expect("a label");
+        assert!(taken.get(&b).is_none());
+        assert!(state.definitions().get(&b).is_some());
+    }
+
+    #[test]
+    fn test_links_and_cells_have_a_budget_each() {
+        // Given
+        let state = MarkdownState::default();
+
+        // When / Then
+        let megabyte = definition(&format!("[a]: /{}\n", "x".repeat(1024 * 1024 - 1)));
+        assert!((0..16).all(|_| state.spend_on_link(&megabyte)));
+        assert!(!state.spend_on_link(&definition("[b]: /\n")));
+        assert!(state.spend_on_cells(16 * 1024 * 1024 / CELL_COST));
+        assert!(!state.spend_on_cells(1));
+        assert!(!MarkdownState::default().spend_on_cells(usize::MAX));
+    }
+
+    #[test]
+    fn test_a_link_costs_what_the_ast_holds() {
+        // Given
+        let plain = definition("[a]: /ä \"q \\\" \u{1}\"\n");
+
+        // When / Then
+        let title = plain.title.as_ref().map(|title| title.text.as_str());
+        assert_eq!(title, Some("q \" \u{1}"));
+        assert_eq!(link_cost(&plain), "/%C3%A4".len() + r#"q \" \u0001"#.len());
+        assert_eq!(link_cost(&definition("[a]: /\n")), 1);
+    }
+
+    #[test]
+    fn test_json_length_is_that_of_serde_json() {
+        // Given
+        let text: String = (0..0x100).filter_map(char::from_u32).collect();
+
+        // When
+        let json = serde_json::to_string(&text).expect("a string serializes");
+
+        // Then
+        assert_eq!(json_length(&text), json.len() - 2);
+    }
+
+    #[test]
+    fn test_a_problem_at_one_place_is_reported_once() {
+        // Given
+        let state = MarkdownState::default();
+        let at = |line| {
+            let place = |column| Position { line, column };
+            Diagnostic::at(
+                DiagnosticCode::InlineDepthExceeded,
+                "x",
+                Some(rinx_ast::Span {
+                    start: place(1),
+                    end: place(2),
+                    file: None,
+                }),
+            )
+        };
+
+        // When
+        state.report(at(1));
+        state.report(at(1));
+        let first = state.take_reports();
+        state.report(at(1));
+        state.report(at(2));
+
+        // Then
+        assert_eq!(first, [at(1)]);
+        assert_eq!(state.take_reports(), [at(2)]);
+    }
+
+    #[test]
+    fn test_take_reports_leaves_none_behind() {
+        // Given
+        let state = MarkdownState::default();
+        state.report(Diagnostic::at(
+            DiagnosticCode::InlineDepthExceeded,
+            "x",
+            None,
+        ));
+
+        // When
+        let taken = state.take_reports();
+
+        // Then
+        assert_eq!(taken.len(), 1);
+        assert!(state.take_reports().is_empty());
+    }
+}

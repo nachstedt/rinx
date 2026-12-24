@@ -17,11 +17,13 @@ pub enum BlockKind {
     Heading { level: u8 },
     /// A directive: its marker line and its whole indented block.
     Directive,
-    /// A comment (`.. text`), with its indented continuation.
+    /// A comment: `.. text` with its indented continuation, or `% text` and
+    /// `+++` in Markdown.
     Comment,
-    /// A literal block introduced by `::`, or a doctest block.
+    /// A literal block introduced by `::`, a doctest block, or fenced or
+    /// indented code in Markdown.
     LiteralBlock,
-    /// A grid or simple table.
+    /// A grid or simple table, or one in Markdown.
     Table,
 }
 
@@ -43,7 +45,8 @@ pub enum TokenKind {
     /// A role's `:name:`, before or after its backquoted text.
     Role,
     /// What a reference leads to: a role's target, a hyperlink reference's
-    /// name, a `.. _name:` target's label.
+    /// name, a `.. _name:` target's label, the address or label of a link in
+    /// Markdown.
     Reference,
     /// A `|name|` substitution, where it is used or defined.
     Substitution,

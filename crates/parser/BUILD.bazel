@@ -13,6 +13,7 @@ rust_library(
         "//crates/ast:rinx_ast",
         "//crates/filter:rinx_filter",
         "//crates/entity:rinx_entity",
+        "//crates/markdown:rinx_markdown",
         "//crates/template:rinx_template",
     ],
 )

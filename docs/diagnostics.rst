@@ -98,6 +98,25 @@ link.type-mismatch
 A domain-object role that resolved only via an object-type alias — the
 definition's own type differs from the one the role asked for.
 
+link.refused-destination
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A Markdown link or image to an address no page may link to, such as
+``javascript:…`` or ``file:…``. It is shown as written.
+
+link.duplicate-definition
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A Markdown link definition (``[label]: address``) whose label an earlier one
+has. The first one counts.
+
+link.total-exceeded
+~~~~~~~~~~~~~~~~~~~
+
+Markdown links that repeat a very long address, or title, from a link
+definition so often that they would add more than 16 MiB to the document. The
+links beyond that are shown as written.
+
 link.unknown-inventory
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -270,6 +289,13 @@ A section title directly below the text of a paragraph, with no blank line in
 between. The lines are read as part of the paragraph, as in docutils, which
 does not report it.
 
+heading.level-skipped
+~~~~~~~~~~~~~~~~~~~~~
+
+A Markdown heading that skips a level: ``###`` in a section of ``#``, or ``##``
+in none. It is a section directly below the one it stands in, or at the top,
+whatever its number of ``#``.
+
 transition
 ----------
 
@@ -277,7 +303,8 @@ transition.at-document-start
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A transition (horizontal rule) as the document's first element, which docutils
-forbids.
+forbids. In Markdown also one as the first element of a section, directly below
+its heading.
 
 transition.adjacent
 ~~~~~~~~~~~~~~~~~~~
@@ -378,6 +405,18 @@ table.simple.no-blank-line
 
 A simple table ended at its bottom border by a line directly after it, with no
 blank line in between.
+
+table.markdown.surplus-cell
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A row of a Markdown table with more cells than the table has columns. The cells
+beyond the last column are left out.
+
+table.markdown.total-exceeded
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Markdown tables whose rows leave out so many cells that filling them in would
+make the document very large. A row whose cells no longer fit stays short.
 
 list
 ----
@@ -518,6 +557,25 @@ Emphasis and links nested more than 20 deep inside each other. The markup below
 that has no effect: its text is shown and references in it still work, but a
 link there leads nowhere. Only Markdown can nest them: reStructuredText has no
 markup inside emphasis or a link.
+
+markdown
+--------
+
+markdown.unsupported
+~~~~~~~~~~~~~~~~~~~~
+
+Markdown markup this build knows but does not implement yet: a directive, a
+role, front matter, a ``(label)=`` target or a link to anything but a web or
+mail address. It is shown as written.
+
+footnote
+--------
+
+footnote.unsupported
+~~~~~~~~~~~~~~~~~~~~
+
+A footnote, or a reference to one, which this build does not implement. It is
+shown as written.
 
 directive
 ---------
@@ -902,6 +960,11 @@ unhighlighted.
 
 image
 -----
+
+image.no-destination
+~~~~~~~~~~~~~~~~~~~~
+
+A Markdown image without an address: ``![alt]()``. It is shown as written.
 
 image.invalid-length
 ~~~~~~~~~~~~~~~~~~~~

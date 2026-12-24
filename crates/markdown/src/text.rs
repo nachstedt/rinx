@@ -131,6 +131,24 @@ impl<'a> Text<'a> {
         Self { lines }
     }
 
+    /// The text of the lines of `text`, whose places are those in `text`: for
+    /// markup in a text that no document holds as it is.
+    #[must_use]
+    pub fn of(text: &'a str) -> Self {
+        let lines = text.split('\n').enumerate();
+        Self::new(
+            lines
+                .map(|(line, text)| {
+                    TextLine::from(Slice {
+                        line,
+                        column: 0,
+                        text,
+                    })
+                })
+                .collect(),
+        )
+    }
+
     /// The text made of `lines`, without the ASCII whitespace around it.
     pub(crate) fn trimmed(mut lines: Vec<TextLine<'a>>) -> Self {
         if let Some(first) = lines.first_mut() {
@@ -279,6 +297,46 @@ impl<'a> TextPositions<'a> {
             next.offset == offset && next.line.slice.line != self.lines[before].line.slice.line
         });
         self.at_in(if starts_line { index } else { before }, offset)
+    }
+
+    /// The byte of [`Text::joined`] that was written at `position`: the
+    /// inverse of [`at`](Self::at) and [`end_at`](Self::end_at). A place
+    /// outside of the text gives the nearest byte before it.
+    #[must_use]
+    pub fn offset_of(&self, position: ZeroBasedPosition) -> usize {
+        let after = self
+            .lines
+            .partition_point(|line| line.line.slice.start() <= position);
+        let Some(index) = after.checked_sub(1) else {
+            return 0;
+        };
+        let LinePositions { offset, line, .. } = self.lines[index];
+        let start = offset + line.padding;
+        if position.line != line.slice.line {
+            return start + line.slice.text.len();
+        }
+        start + self.length_of(index, position.column - line.slice.column)
+    }
+
+    /// How many bytes the first `characters` characters of the line at `index`
+    /// take, or all of it if it has fewer.
+    fn length_of(&self, index: usize, characters: usize) -> usize {
+        let LinePositions {
+            characters: first,
+            line,
+            ..
+        } = self.lines[index];
+        let text = line.slice.text;
+        let known = &self.characters[first..=first + text.len() / KNOWN_EVERY];
+        // The first is 0, so at least that one is not beyond.
+        let block = known.partition_point(|&before| before <= characters) - 1;
+        // A character that goes on there is counted as standing before.
+        let from = text.ceil_char_boundary(block * KNOWN_EVERY);
+        let left = characters - known[block];
+        let mut starts = text[from..].char_indices().skip(left);
+        starts
+            .next()
+            .map_or(text.len(), |(within, _)| from + within)
     }
 
     /// How many characters stand in the first `length` bytes of the line at
@@ -552,6 +610,76 @@ mod tests {
             }
             assert_eq!(positions.at(line.len()), Some(at(0, 3 + 2 * length)));
         }
+    }
+
+    #[test]
+    fn test_text_of_a_string_has_its_lines() {
+        // Given / When
+        let text = Text::of("a\n\n b");
+
+        // Then
+        assert_eq!(text.joined(), "a\n\n b");
+        assert_eq!(text.lines()[2], slice(2, 0, " b").into());
+        assert_eq!(Text::of("").lines().len(), 1);
+    }
+
+    #[test]
+    fn test_offset_of_is_the_inverse_of_at() {
+        // Given — characters of one to three bytes, over the known places
+        let line = "aé€".repeat(60);
+        let texts = [
+            Text::new(vec![padded(2, slice(3, 1, &line)), slice(5, 4, "é").into()]),
+            cell(),
+        ];
+        for text in texts {
+            let positions = text.positions();
+            let joined = text.joined();
+            for (offset, _) in joined.char_indices() {
+                let Some(position) = positions.at(offset) else {
+                    panic!("{offset} has no place");
+                };
+
+                // When
+                let found = positions.offset_of(position);
+
+                // Then — a space left of a tab is where the tab is
+                assert!(found == offset || offset < 2, "{found} for {offset}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_offset_of_a_place_outside_is_the_nearest_before() {
+        // Given
+        let text = Text::new(vec![slice(3, 2, "äb").into(), slice(5, 0, "c").into()]);
+        let positions = text.positions();
+
+        // When / Then
+        let expected = [
+            (at(0, 0), 0),
+            (at(3, 0), 0),
+            (at(3, 3), 2),
+            (at(3, 9), 3),
+            (at(4, 0), 3),
+            (at(5, 1), 5),
+            (at(9, 9), 5),
+        ];
+        for (position, offset) in expected {
+            assert_eq!(positions.offset_of(position), offset, "{position:?}");
+        }
+        assert_eq!(Text::default().positions().offset_of(at(1, 1)), 0);
+    }
+
+    #[test]
+    fn test_length_of_stops_at_the_end_of_the_line() {
+        // Given
+        let text = Text::new(vec![slice(0, 0, "é€").into()]);
+
+        // When
+        let lengths = [0, 1, 2, 3].map(|n| text.positions().length_of(0, n));
+
+        // Then
+        assert_eq!(lengths, [0, 2, 5, 5]);
     }
 
     #[test]

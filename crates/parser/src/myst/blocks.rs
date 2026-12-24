@@ -1,0 +1,345 @@
+//! The blocks of a text, one after the other.
+
+use std::collections::BTreeSet;
+use std::rc::Rc;
+
+use rinx_ast::{
+    BlockKind as SyntaxBlockKind, Diagnostic, DiagnosticCode, Enumerator, EnumeratorFormat,
+    InlineNode, Node, TokenKind, TokenModifier, TokenModifiers,
+};
+use rinx_markdown::{
+    Block, BlockKind, Delimiter, Document, Extension, LinkDefinitions, List, ListItem, ListKind,
+    Options, Syntax, Text, ZeroBasedPosition,
+};
+
+use super::inlines::read_inlines;
+use super::links::refused_destination;
+use super::places::{SourceLines, span};
+use super::state::MarkdownState;
+use super::transitions::{MISPLACED_LAST, misplaced_after};
+use crate::blocks::refuse_deep_source;
+use crate::context::{ParseCtx, SectionTitles};
+use crate::diagnostics::Diagnostics;
+use crate::document_head::DocumentHead;
+use crate::inline::shown_nodes;
+use crate::section_levels::SectionLevels;
+
+/// Parses `lines` as Markdown blocks, in document order: what
+/// [`parse_blocks`](crate::blocks::parse_blocks) does for a text in that
+/// format, which has counted the level these blocks are at.
+pub(crate) fn parse_markdown_blocks(
+    lines: &[&str],
+    section_levels: &mut SectionLevels,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) -> Vec<Node> {
+    let Some(state) = ctx.markdown_state() else {
+        let state = MarkdownState::default();
+        let ctx = ctx.with_markdown_state(&state);
+        return parse_markdown_blocks(lines, section_levels, diagnostics, &ctx);
+    };
+    let mut text = lines.join("\n");
+    text.push('\n');
+    let text = rinx_markdown::normalize(&text);
+    let Document {
+        blocks,
+        definitions,
+        refused_destinations,
+    } = rinx_markdown::parse(&text, &block_options(ctx));
+
+    for destination in &refused_destinations {
+        diagnostics.push(refused_destination(span(*destination, ctx)));
+    }
+    for definition in definitions {
+        ctx.record_token(
+            TokenKind::Reference,
+            TokenModifiers::NONE.with(TokenModifier::Declaration),
+            span(definition.label_span, ctx),
+        );
+        if let Some(repeated) = state.enter(definition) {
+            diagnostics.push(Diagnostic::at(
+                DiagnosticCode::LinkDuplicateDefinition,
+                "a link definition above has the same label; that one counts",
+                span(repeated.label_span, ctx),
+            ));
+        }
+    }
+    let mut lowering = Lowering {
+        lines: SourceLines::new(&text),
+        definitions: state.definitions(),
+        reported_destinations: refused_destinations.iter().map(|at| at.start).collect(),
+        state,
+        section_levels,
+        diagnostics,
+    };
+    lowering.blocks(&blocks, ctx)
+}
+
+/// Whether `block` is a quote with nothing in it, such as one of a link
+/// definition alone. As with Sphinx (`HandleCodeBlocks`), the page has none; one
+/// that holds such a quote is drawn.
+///
+/// Sphinx removes it last, so a transition below it is not at the start.
+fn is_empty_quote(block: &Block) -> bool {
+    matches!(&block.kind, BlockKind::BlockQuote(content) if content.is_empty())
+}
+
+/// How the text of `ctx` is read.
+fn block_options(ctx: &ParseCtx<'_>) -> Options {
+    let at_head = ctx.document_head().is_some_and(DocumentHead::is_open);
+    Options {
+        nesting_left: ctx.nesting_left(),
+        syntax: if at_head {
+            Syntax::MYST
+        } else {
+            Syntax::MYST.without(Extension::FrontMatter)
+        },
+    }
+}
+
+/// One text being lowered.
+///
+/// Its methods take the context of the block they lower, whose lines and
+/// columns stay those of the text: entering a quote changes what may stand
+/// there, but moves nothing.
+pub(super) struct Lowering<'t, 'd> {
+    pub(super) lines: SourceLines<'t>,
+    /// The definitions known once the text's own were entered, which all of
+    /// its links are read against.
+    definitions: Rc<LinkDefinitions>,
+    /// Where the destinations stand that were reported with the text's
+    /// definitions. The paragraph such a line belongs to may hold one again.
+    reported_destinations: BTreeSet<ZeroBasedPosition>,
+    pub(super) state: &'t MarkdownState,
+    pub(super) section_levels: &'d mut SectionLevels,
+    pub(super) diagnostics: &'d mut Diagnostics,
+}
+
+impl Lowering<'_, '_> {
+    /// `blocks`, which stand directly below each other.
+    fn blocks(&mut self, blocks: &[Block], ctx: &ParseCtx<'_>) -> Vec<Node> {
+        let mut nodes = Vec::with_capacity(blocks.len());
+        for (index, block) in blocks.iter().enumerate() {
+            if matches!(block.kind, BlockKind::ThematicBreak) {
+                let is_last = index + 1 == blocks.len();
+                self.check_transition(block, nodes.last(), is_last, ctx);
+            }
+            let mut node = self.block(block, ctx);
+            if let Some(slot @ None) = node.block_mut() {
+                let extent = self.lines.extent(block.start(), block.lines.end, ctx);
+                *slot = ctx.record_block_lines(extent);
+            }
+            nodes.push(node);
+            // What a directive's interpreter read comes with the directive.
+            self.diagnostics.extend(self.state.take_reports());
+        }
+        let mut kept = blocks.iter().map(|block| !is_empty_quote(block));
+        nodes.retain(|_| kept.next().unwrap_or(true));
+        nodes
+    }
+
+    /// The node `block` becomes.
+    fn block(&mut self, block: &Block, ctx: &ParseCtx<'_>) -> Node {
+        match &block.kind {
+            BlockKind::Paragraph(text) => Node::paragraph(self.prose(text, ctx)),
+            BlockKind::Heading { level, text } => self.heading(block, *level, text, ctx),
+            BlockKind::ThematicBreak => Node::Transition { block: None },
+            BlockKind::IndentedCode(text) => self.indented_code(block, text, ctx),
+            BlockKind::Fence(fence) => self.fence(block, fence, ctx),
+            BlockKind::BlockQuote(content) => Node::BlockQuote {
+                content: self.contained(content, ctx),
+                attribution: None,
+                block: None,
+            },
+            BlockKind::List(list) => self.list(list, ctx),
+            BlockKind::Html(text) => Node::RawHtml {
+                html: text.joined().into_owned(),
+                block: None,
+            },
+            BlockKind::Table(table) => self.table(block, table, ctx),
+            BlockKind::Comment(_) | BlockKind::BlockBreak(_) => {
+                let extent = self.lines.extent(block.start(), block.lines.end, ctx);
+                ctx.record_block(SyntaxBlockKind::Comment, extent);
+                Node::Comment
+            }
+            BlockKind::FrontMatter(front_matter) => self.front_matter(block, front_matter, ctx),
+            BlockKind::Target(label) => self.target(block, *label, ctx),
+            BlockKind::Footnote(_) => self.footnote(block, ctx),
+            BlockKind::TooDeep(text) => self.too_deep(block, text, ctx),
+        }
+    }
+
+    /// `blocks`, which a quote or list item holds.
+    ///
+    /// The grammar was given the levels left and puts nothing but a
+    /// [`BlockKind::TooDeep`] below the last, so there is one to enter.
+    fn contained(&mut self, blocks: &[Block], ctx: &ParseCtx<'_>) -> Vec<Node> {
+        let deeper = ctx.one_level_deeper();
+        let inner = deeper.as_ref().unwrap_or(ctx).without_section_titles();
+        self.blocks(blocks, &inner)
+    }
+
+    /// The markup of `text`, neither set in smart typography nor reported yet.
+    pub(super) fn scanned(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
+        let known = &self.reported_destinations;
+        let nodes = read_inlines(text, None, &self.definitions, known, self.state, ctx);
+        self.diagnostics.extend(self.state.take_reports());
+        nodes
+    }
+
+    /// The markup of `text`, which is no title.
+    pub(super) fn prose(&mut self, text: &Text, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
+        shown_nodes(self.scanned(text, ctx), ctx)
+    }
+
+    /// A list. A tight one looks like a loose one, as with Sphinx, whose page
+    /// has a `<p>` in each item of either.
+    fn list(&mut self, list: &List, ctx: &ParseCtx<'_>) -> Node {
+        let items = list
+            .items
+            .iter()
+            .map(|item| self.list_item(item, ctx))
+            .collect();
+        match list.kind {
+            ListKind::Bullet(bullet) => Node::BulletList {
+                bullet: bullet.as_char(),
+                items,
+            },
+            ListKind::Ordered { start, delimiter } => Node::EnumeratedList {
+                start: numbered_from(start, delimiter),
+                items,
+            },
+        }
+    }
+
+    /// One item of a list.
+    fn list_item(&mut self, item: &ListItem, ctx: &ParseCtx<'_>) -> rinx_ast::ListItem {
+        let nodes = self.contained(&item.blocks, ctx);
+        let extent = self.lines.extent(item.marker.start(), item.lines.end, ctx);
+        rinx_ast::ListItem {
+            nodes,
+            block: ctx.record_block_lines(extent),
+        }
+    }
+
+    /// Reports a transition where docutils allows none, `before` being the
+    /// node above it.
+    ///
+    /// docutils also refuses one in a quote or a list, which neither format
+    /// reports here: the line is drawn as the author meant.
+    fn check_transition(
+        &mut self,
+        block: &Block,
+        before: Option<&Node>,
+        is_last: bool,
+        ctx: &ParseCtx<'_>,
+    ) {
+        if ctx.section_titles() == SectionTitles::Forbidden {
+            return;
+        }
+        let line = self.lines.rest_of_line(block.start(), ctx);
+        let misplaced = misplaced_after(before)
+            .into_iter()
+            .chain(is_last.then_some(MISPLACED_LAST));
+        self.diagnostics
+            .extend(misplaced.map(|(code, message)| Diagnostic::at(code, message, line)));
+    }
+
+    /// `text`, all that a container holds that nests too deeply to be read.
+    fn too_deep(&mut self, block: &Block, text: &Text, ctx: &ParseCtx<'_>) -> Node {
+        let first_line = self.lines.rest_of_line(block.start(), ctx);
+        let source = text.joined().trim_end().to_string();
+        Node::directive(refuse_deep_source(source, first_line, self.diagnostics))
+    }
+}
+
+/// The enumerator of a list counting from `start`.
+fn numbered_from(start: u32, delimiter: Delimiter) -> Enumerator {
+    let format = match delimiter {
+        Delimiter::Period => EnumeratorFormat::Period,
+        Delimiter::Parenthesis => EnumeratorFormat::RightParen,
+    };
+    Enumerator::arabic(format, start)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::inline::SourceMap;
+    use crate::myst::inlines::read_markdown_text;
+
+    #[test]
+    fn test_block_options_read_front_matter_only_at_the_head() {
+        // Given
+        let head = DocumentHead::default();
+        let base = ParseCtx::default();
+        let at_head = base.with_document_head(Some(&head));
+        let reads = |ctx: &ParseCtx<'_>| block_options(ctx).syntax.has(Extension::FrontMatter);
+
+        // When
+        let before = [reads(&at_head), reads(&at_head.without_section_titles())];
+        head.end_with_fields(std::collections::BTreeMap::new());
+
+        // Then
+        assert_eq!(before, [true, false]);
+        assert!(!reads(&at_head));
+        assert_eq!(block_options(&base).nesting_left, base.nesting_left());
+    }
+
+    #[test]
+    fn test_numbered_from_keeps_the_delimiter() {
+        // Given / When
+        let markers = [Delimiter::Period, Delimiter::Parenthesis]
+            .map(|delimiter| numbered_from(7, delimiter).to_string());
+
+        // Then
+        assert_eq!(markers, ["7.", "7)"]);
+    }
+
+    #[test]
+    fn test_what_an_interpreter_read_is_reported_once_and_with_its_block() {
+        // Given — a text shown in two places, as a directive's title may be
+        let state = MarkdownState::default();
+        let base = ParseCtx::default().for_document("a.md");
+        let ctx = base.with_markdown_state(&state);
+        let title = "[a](javascript:b)";
+        for _ in 0..2 {
+            read_markdown_text(title, &SourceMap::single_line(title, 9, 0), &ctx);
+        }
+        let mut diagnostics = Diagnostics::default();
+        let mut levels = SectionLevels::default();
+
+        // When
+        let lines = ["***", "", "### b", "", "![](file:c)"];
+        parse_markdown_blocks(&lines, &mut levels, &mut diagnostics, &ctx);
+
+        // Then
+        let codes: Vec<_> = diagnostics.iter().map(|found| found.code).collect();
+        assert_eq!(
+            codes,
+            [
+                DiagnosticCode::TransitionAtDocumentStart,
+                DiagnosticCode::LinkRefusedDestination,
+                DiagnosticCode::HeadingLevelSkipped,
+                DiagnosticCode::LinkRefusedDestination,
+            ]
+        );
+        assert!(state.take_reports().is_empty());
+    }
+
+    #[test]
+    fn test_a_text_without_a_state_of_its_document_is_read_too() {
+        // Given — what nests in it is one level down already
+        let ctx = ParseCtx::default().for_document("a.md");
+        let mut diagnostics = Diagnostics::default();
+        let mut levels = SectionLevels::default();
+
+        // When
+        let nodes =
+            parse_markdown_blocks(&["[a]", "", "[a]: b"], &mut levels, &mut diagnostics, &ctx);
+
+        // Then
+        assert_eq!(nodes.len(), 1);
+        assert!(diagnostics.is_empty());
+    }
+}
