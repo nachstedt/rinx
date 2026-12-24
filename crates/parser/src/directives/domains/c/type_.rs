@@ -4,7 +4,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::DirectiveOptions;
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{CSignature, DomainObjectBody, NonEmptyVector};
 
 /// Parses a `.. c:type::` body — same common flags and shape as
@@ -18,11 +18,11 @@ use rinx_ast::{CSignature, DomainObjectBody, NonEmptyVector};
 pub(crate) fn parse_c_type(
     signatures: NonEmptyVector<CSignature>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     let parsed =
-        parse_object_body::<CObjectOptions>("c:type", invocation, adornment_order, diagnostics);
+        parse_object_body::<CObjectOptions>("c:type", invocation, section_levels, diagnostics);
     DomainObjectBody::CType {
         signatures,
         flags: parsed.flags,

@@ -5,8 +5,8 @@ use regex::Regex;
 use crate::blocks::written_extent;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
 use crate::indent::{indent_width, strip_indent};
+use crate::section_levels::SectionLevels;
 use rinx_ast::{
     DiagnosticCode, Node, OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec,
 };
@@ -166,7 +166,7 @@ fn parse_one_option_spec(spec: &str) -> Option<OptionSpec> {
 pub(super) fn try_parse_option_list(
     lines: &[&str],
     start_i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Node)> {
@@ -195,7 +195,7 @@ pub(super) fn try_parse_option_list(
         if description.lines.is_empty() {
             break;
         }
-        let parsed = description.parse(adornment_order, diagnostics, ctx);
+        let parsed = description.parse(section_levels, diagnostics, ctx);
 
         items.push(OptionListItem {
             options,

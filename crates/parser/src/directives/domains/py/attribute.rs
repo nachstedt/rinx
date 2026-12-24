@@ -4,20 +4,20 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DescriptionFlags, DomainObjectBody, NonEmptyVector};
 
 /// Parses a `.. py:attribute::` body: its option block, then its content.
 pub(crate) fn parse_py_attribute(
     signatures: NonEmptyVector<String>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> DomainObjectBody {
     let parsed = parse_object_body::<AttributeOptions>(
         "py:attribute",
         invocation,
-        adornment_order,
+        section_levels,
         diagnostics,
     );
     let options = parsed.options;

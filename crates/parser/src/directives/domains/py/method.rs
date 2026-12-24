@@ -5,7 +5,7 @@ use crate::directives::domains::object_type::DirectiveObjectType;
 use crate::directives::invocation::DirectiveInvocation;
 use crate::directives::options::{DirectiveOptions, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DescriptionFlags, DomainObjectBody, NonEmptyVector};
 use std::collections::BTreeSet;
 
@@ -69,12 +69,12 @@ impl ForcedMethodFlags {
 pub(crate) fn parse_py_method(
     signatures: NonEmptyVector<String>,
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     forced: ForcedMethodFlags,
 ) -> DomainObjectBody {
     let parsed =
-        parse_object_body::<MethodOptions>("py:method", invocation, adornment_order, diagnostics);
+        parse_object_body::<MethodOptions>("py:method", invocation, section_levels, diagnostics);
     let options = parsed.options;
     DomainObjectBody::PyMethod {
         flags: parsed.flags,

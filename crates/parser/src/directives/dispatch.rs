@@ -149,7 +149,7 @@ pub(in crate::directives) fn interpret_directive(
             object: parse_domain_object(
                 object_type,
                 invocation,
-                state.adornment_order,
+                state.section_levels,
                 state.diagnostics,
             ),
         }),
@@ -193,6 +193,7 @@ mod tests {
     use crate::directives::invocation::DirectiveSource;
     use crate::directives::shape::{SplitBlock, invoke_directive};
     use crate::parse_document;
+    use crate::section_levels::SectionLevels;
     use rinx_ast::{DiagnosticCode, Domain};
     use rinx_entity::{NoReservedNames, load_schema};
 
@@ -218,7 +219,7 @@ mod tests {
             invoke_directive(&directive.name, spec, block, &mut diagnostics, &ctx)
         });
         let mut state = ParseState {
-            adornment_order: &mut Vec::new(),
+            section_levels: &mut SectionLevels::default(),
             diagnostics: &mut diagnostics,
         };
         let nodes = interpret_directive(&directive, &invocation, &mut state);

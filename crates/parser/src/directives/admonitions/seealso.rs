@@ -4,7 +4,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 use super::admonition::CalloutOption;
 use rinx_ast::Directive;
@@ -36,7 +36,7 @@ pub(in crate::directives) fn interpret_seealso(
 ) -> Vec<rinx_ast::Node> {
     single(parse_seealso(
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -48,7 +48,7 @@ pub(in crate::directives) fn interpret_seealso(
 /// reported, and taken off the content so that it is not shown as text.
 pub(super) fn parse_seealso(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     // Every option it takes is unsupported, so classifying them only reports.
@@ -59,7 +59,7 @@ pub(super) fn parse_seealso(
         &invocation.ctx,
     );
     Directive::SeeAlso {
-        body: invocation.content().parse(adornment_order, diagnostics),
+        body: invocation.content().parse(section_levels, diagnostics),
     }
 }
 
@@ -100,7 +100,7 @@ mod tests {
         );
 
         // When
-        let directive = parse_seealso(&invocation, &mut Vec::new(), &mut diagnostics);
+        let directive = parse_seealso(&invocation, &mut SectionLevels::default(), &mut diagnostics);
 
         // Then
         let Directive::SeeAlso { body } = directive else {

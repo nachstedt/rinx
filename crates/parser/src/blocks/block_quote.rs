@@ -10,9 +10,9 @@
 use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
 use crate::indent::{indent_width, strip_indent};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
+use crate::section_levels::SectionLevels;
 use rinx_ast::{DiagnosticCode, InlineNode, Node};
 
 use super::indented_block::{IndentedBlock, report_missing_blank_line};
@@ -39,7 +39,7 @@ struct AttributionMatch {
 pub(super) fn try_parse_block_quote(
     lines: &[&str],
     i: usize,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Vec<Node>)> {
@@ -58,7 +58,7 @@ pub(super) fn try_parse_block_quote(
 
     let nodes = split_into_block_quotes(
         &block.lines,
-        adornment_order,
+        section_levels,
         diagnostics,
         &block.context(ctx),
     );
@@ -74,7 +74,7 @@ pub(super) fn try_parse_block_quote(
 /// `dedented` doubles as its local line number under `ctx`.
 fn split_into_block_quotes(
     dedented: &[&str],
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
@@ -93,7 +93,7 @@ fn split_into_block_quotes(
 
         let content_slice = &dedented[start..content_end];
         let content_ctx = ctx.nested(start, 0);
-        let content = parse_blocks(content_slice, adornment_order, diagnostics, &content_ctx);
+        let content = parse_blocks(content_slice, section_levels, diagnostics, &content_ctx);
 
         let attribution = attribution_match
             .as_ref()
@@ -254,7 +254,7 @@ fn build_attribution(
 mod tests {
     use super::*;
     use crate::diagnostics::Diagnostics;
-    use crate::headings::Adornment;
+    use crate::section_levels::SectionLevels;
     use rinx_ast::Domain;
 
     fn ctx() -> ParseCtx<'static> {
@@ -262,11 +262,11 @@ mod tests {
     }
 
     fn parse(lines: &[&str]) -> (usize, Vec<Node>, Diagnostics) {
-        let mut adornment_order: Vec<Adornment> = Vec::new();
+        let mut section_levels: SectionLevels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
         let ctx = ctx();
         let (consumed, nodes) =
-            try_parse_block_quote(lines, 0, &mut adornment_order, &mut diagnostics, &ctx)
+            try_parse_block_quote(lines, 0, &mut section_levels, &mut diagnostics, &ctx)
                 .expect("expected a block quote");
         (consumed, nodes, diagnostics)
     }
@@ -275,12 +275,12 @@ mod tests {
     fn test_try_parse_block_quote_declines_a_zero_indent_line() {
         // Given
         let lines = ["Not indented."];
-        let mut adornment_order: Vec<Adornment> = Vec::new();
+        let mut section_levels: SectionLevels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When
         let result =
-            try_parse_block_quote(&lines, 0, &mut adornment_order, &mut diagnostics, &ctx());
+            try_parse_block_quote(&lines, 0, &mut section_levels, &mut diagnostics, &ctx());
 
         // Then
         assert!(result.is_none());

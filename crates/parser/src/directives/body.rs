@@ -7,7 +7,7 @@
 use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 use rinx_ast::Node;
 
 /// A directive's content, unindented, with the context positioned on its
@@ -24,11 +24,11 @@ impl DirectiveContent<'_> {
     /// Parses the content as body elements, under its own context.
     pub(in crate::directives) fn parse(
         &self,
-        adornment_order: &mut Vec<Adornment>,
+        section_levels: &mut SectionLevels,
         diagnostics: &mut Diagnostics,
     ) -> Vec<Node> {
         let lines: Vec<&str> = self.lines.iter().map(String::as_str).collect();
-        parse_blocks(&lines, adornment_order, diagnostics, &self.ctx)
+        parse_blocks(&lines, section_levels, diagnostics, &self.ctx)
     }
 }
 

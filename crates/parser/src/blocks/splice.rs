@@ -4,7 +4,7 @@
 //! Sphinx pastes the text into the document's lines, after its leading field
 //! list and before its end, with a blank line at each seam. A blank line ends
 //! every block that could otherwise run across it, so parsing the text as a
-//! segment of its own — with the document's adornment order, diagnostics and
+//! segment of its own — with the document's section levels, diagnostics and
 //! role table — gives the same nodes without moving any of the document's
 //! lines. What a segment adds is a [`FileId`](rinx_ast::FileId) of its own,
 //! so a diagnostic about it names the prolog at the prolog's line, as Sphinx
@@ -15,13 +15,13 @@ use rinx_ast::Node;
 use super::dispatch::parse_blocks;
 use crate::context::{ParseCtx, SplicedText};
 use crate::diagnostics::Diagnostics;
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 /// Parses `splice` as a segment of the document `ctx` parses, or yields
 /// nothing for an empty text — which then names no file either.
 pub(super) fn parse_spliced(
     splice: Option<SplicedText<'_>>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
@@ -31,7 +31,7 @@ pub(super) fn parse_spliced(
     let file = diagnostics.intern_source_file(splice.name);
     let text = crate::universal_newlines(splice.text);
     let lines: Vec<&str> = text.lines().collect();
-    parse_blocks(&lines, adornment_order, diagnostics, &ctx.spliced(file))
+    parse_blocks(&lines, section_levels, diagnostics, &ctx.spliced(file))
 }
 
 #[cfg(test)]

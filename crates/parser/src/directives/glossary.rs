@@ -7,9 +7,9 @@ use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
-use crate::headings::Adornment;
 use crate::indent::{common_indent, unindent_body_lines};
 use crate::inline::{SourceMap, has_substitution, parse_named_inline_text};
+use crate::section_levels::SectionLevels;
 use rinx_ast::{
     BlockKind, Diagnostic, DiagnosticCode, Directive, GlossaryEntry, GlossaryTerm, Node, TermName,
 };
@@ -24,7 +24,7 @@ use super::options::{DirectiveOptions, classify_options, directive_options};
 fn parse_definition(
     lines: &[&str],
     range: Range<usize>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
@@ -36,7 +36,7 @@ fn parse_definition(
     let ctx = ctx.nested(range.start, common_indent(&written));
     parse_blocks(
         &unindent_body_lines(&written),
-        adornment_order,
+        section_levels,
         diagnostics,
         &ctx,
     )
@@ -267,7 +267,7 @@ pub(in crate::directives) fn interpret_glossary(
 ) -> Vec<rinx_ast::Node> {
     single(parse_glossary(
         input,
-        state.adornment_order,
+        state.section_levels,
         state.diagnostics,
     ))
 }
@@ -275,7 +275,7 @@ pub(in crate::directives) fn interpret_glossary(
 /// Parses a `.. glossary::` directive body into a `Directive::Glossary` node.
 pub(super) fn parse_glossary(
     invocation: &DirectiveInvocation<'_, '_>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let mut sorted = false;
@@ -302,7 +302,7 @@ pub(super) fn parse_glossary(
                 .map(|i| parse_term(lines[i], i, ctx))
                 .collect(),
             definition: entry.definition.map_or_else(Vec::new, |range| {
-                parse_definition(&lines, range, adornment_order, diagnostics, ctx)
+                parse_definition(&lines, range, section_levels, diagnostics, ctx)
             }),
         })
         .collect();
@@ -319,7 +319,7 @@ mod tests {
     fn test_parse_glossary_parses_a_single_term_and_definition() {
         // Given a glossary body with one term and an indented definition
         let body_lines = vec!["   term", "      Definition text."];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When parsing the glossary directive body
@@ -332,7 +332,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_glossary(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_glossary(&invocation, &mut section_levels, &mut diagnostics);
 
         // Then a single entry with the parsed term is produced
         if let Directive::Glossary { entries, sorted } = directive {
@@ -442,7 +442,7 @@ mod tests {
     fn test_parse_glossary_parses_sorted_option() {
         // Given a glossary body starting with the :sorted: option
         let body_lines = vec!["   :sorted:", "", "   term", "      Definition text."];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When parsing the glossary directive body
@@ -455,7 +455,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_glossary(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_glossary(&invocation, &mut section_levels, &mut diagnostics);
 
         // Then the sorted flag is set
         if let Directive::Glossary { sorted, .. } = directive {
@@ -469,7 +469,7 @@ mod tests {
     fn test_parse_glossary_returns_empty_entries_when_body_has_no_non_blank_line() {
         // Given a glossary body containing only blank lines
         let body_lines = vec!["", "   "];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When parsing the glossary directive body
@@ -482,7 +482,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_glossary(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_glossary(&invocation, &mut section_levels, &mut diagnostics);
 
         // Then no entries are produced
         if let Directive::Glossary { entries, sorted } = directive {
@@ -499,7 +499,7 @@ mod tests {
         // less-indented line containing a multi-byte character at the byte
         // offset the old byte-index slicing would have panicked on
         let body_lines = vec!["   First line normal indent.", "  éfoo"];
-        let mut adornment_order = Vec::new();
+        let mut section_levels = SectionLevels::default();
         let mut diagnostics = Diagnostics::default();
 
         // When parsing the glossary directive body
@@ -512,7 +512,7 @@ mod tests {
             &mut diagnostics,
             &ctx,
         );
-        let directive = parse_glossary(&invocation, &mut adornment_order, &mut diagnostics);
+        let directive = parse_glossary(&invocation, &mut section_levels, &mut diagnostics);
 
         // Then it does not panic
         assert!(matches!(directive, Directive::Glossary { .. }));

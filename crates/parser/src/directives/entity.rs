@@ -29,7 +29,7 @@ use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
-use crate::headings::Adornment;
+use crate::section_levels::SectionLevels;
 
 /// Parses a directive of `entity_type`, split by the type's [`EntitySpec`],
 /// into an [`EntityBody`].
@@ -48,7 +48,7 @@ pub(in crate::directives) fn parse_entity(
     state: &mut ParseState<'_>,
 ) -> Directive {
     let ParseState {
-        adornment_order,
+        section_levels,
         diagnostics,
     } = state;
     let discriminator = invocation.span.map_or(0, |span| span.start.line);
@@ -103,7 +103,7 @@ pub(in crate::directives) fn parse_entity(
         &content.lines,
         0,
         directive_span,
-        adornment_order,
+        section_levels,
         diagnostics,
         &content.ctx,
     );
@@ -274,7 +274,7 @@ fn parse_sections(
     body_lines: &[String],
     body_start: usize,
     directive_span: Option<Span>,
-    adornment_order: &mut Vec<Adornment>,
+    section_levels: &mut SectionLevels,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<EntitySection> {
@@ -288,7 +288,7 @@ fn parse_sections(
         .inside_entity(entity.entity_type)
         .inside_entity_id(entity.id);
     let lines: Vec<&str> = body_lines.iter().map(String::as_str).collect();
-    let nodes = parse_blocks(&lines, adornment_order, diagnostics, &body_ctx);
+    let nodes = parse_blocks(&lines, section_levels, diagnostics, &body_ctx);
     let sections = partition_sections(nodes);
     report_section_cardinality(entity.entity_type, &sections, directive_span, diagnostics);
     sections
