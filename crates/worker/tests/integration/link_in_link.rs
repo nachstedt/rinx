@@ -3,7 +3,8 @@
 //!
 //! Every kind of inline node is written in reStructuredText, resolved and
 //! broken, and put in a link by hand; so is every paragraph of the
-//! repository's own documents.
+//! repository's own documents. A heading below a `.. contents::` is a link as
+//! well, back to its entry there, which reStructuredText can put a link in.
 
 use std::collections::BTreeSet;
 
@@ -93,10 +94,15 @@ const SAMPLES: &[(&str, bool)] = &[
     (":any:`euler`", true),
     (":any:`f`", true),
     (":any:`nowhere`", true),
+    (":any:`!setup`", false),
     (":doc:`page`", true),
     (":doc:`nowhere`", true),
+    (":doc:`!page`", false),
     (":numref:`picture`", true),
     (":numref:`nowhere`", true),
+    (":numref:`!picture`", false),
+    // A section without a number is reported and shown unlinked.
+    (":numref:`setup`", false),
     (":pep:`8`", true),
     (":cve:`2020-10735`", true),
     (":pep-reference:`8`", true),
@@ -282,6 +288,28 @@ fn test_every_kind_of_inline_node_in_a_link_leaves_the_one_link() {
     // Then — all but the two the parser replaces, which the next test covers
     let missing: Vec<usize> = (0..KINDS).filter(|kind| !kinds.contains(kind)).collect();
     assert_eq!(missing, [18, 28]);
+}
+
+#[test]
+fn test_a_heading_links_back_to_the_contents_unless_it_holds_a_link() {
+    let schema = schema();
+    let ctx = ParseCtx::with_domain(Domain::Py).with_schema(&schema);
+
+    for (markup, is_link) in SAMPLES {
+        // Given
+        let title = format!("A {markup} title");
+        let underline = "-".repeat(title.len());
+        let source = format!("Top\n===\n\n.. contents::\n\n{title}\n{underline}{DEFINITIONS}");
+
+        // When
+        let html = page(rinx_parser::parse("page.rst", &source, &ctx).document);
+
+        // Then
+        let heading = html.split("<h2 ").nth(1).expect("a heading");
+        let heading = heading.split_once("</h2>").expect("its end").0;
+        assert_eq!(links(heading), Some(1), "{heading}");
+        assert_eq!(heading.contains("toc-backref"), !is_link, "{heading}");
+    }
 }
 
 #[test]
