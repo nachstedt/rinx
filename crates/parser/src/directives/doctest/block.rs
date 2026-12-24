@@ -73,7 +73,6 @@ pub(crate) fn parse_doctest_directive(
     diagnostics: &mut Diagnostics,
 ) -> Directive {
     let argument = invocation.argument(0);
-    let body_lines = invocation.source_body;
     let options = scan_options(kind, &invocation.options, diagnostics, &invocation.ctx);
     // The directive's line, for the diagnostics that are about the block
     // rather than about one option line.
@@ -84,12 +83,9 @@ pub(crate) fn parse_doctest_directive(
 
     if content_text.trim().is_empty() {
         return malformed_directive(
-            kind.as_name(),
-            argument,
-            body_lines,
+            invocation,
             DiagnosticCode::DoctestNoCode,
             format!("{}: no code in block", kind.as_name()),
-            block_span,
             diagnostics,
         );
     }
@@ -209,8 +205,8 @@ pub(super) mod tests {
     ) -> (Directive, Diagnostics) {
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(body);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(body);
+        let invocation = crate::directives::rst_block::test_invocation(
             kind.as_name(),
             &DOCTEST_SPEC,
             argument,

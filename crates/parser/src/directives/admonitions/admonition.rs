@@ -150,7 +150,7 @@ mod tests {
     ) -> Directive {
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "note",
             &ADMONITION_SPEC,
             "",
@@ -401,7 +401,7 @@ mod tests {
         let ctx = ParseCtx::with_domain(Domain::Py);
         let mut adornment_order = Vec::new();
         let mut diagnostics = Diagnostics::default();
-        let input = crate::directives::reader::test_invocation(
+        let input = crate::directives::rst_block::test_invocation(
             "seealso",
             &ADMONITION_SPEC,
             "",

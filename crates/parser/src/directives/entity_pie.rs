@@ -100,7 +100,6 @@ pub(super) fn parse_entity_pie(
     let argument = invocation.argument(0);
     let directive_span = invocation.span;
     let ctx = &invocation.ctx;
-    let unindented_lines = &invocation.lines;
     let option_lines = &invocation.options;
     let body_start = invocation.content_start;
 
@@ -110,9 +109,9 @@ pub(super) fn parse_entity_pie(
         ..EntityPie::new(source)
     };
 
-    read_options(&mut pie, option_lines, unindented_lines, diagnostics, ctx);
+    read_options(&mut pie, option_lines, diagnostics, ctx);
 
-    pie.slices = read_slices(unindented_lines, body_start, directive, diagnostics, ctx);
+    pie.slices = read_slices(&invocation.lines, body_start, directive, diagnostics, ctx);
     if pie.slices.is_empty() {
         report_no_slices(directive, directive_span, diagnostics);
     }
@@ -137,14 +136,14 @@ pub(super) fn parse_entity_pie(
 ///
 /// [`Truthy`]: rinx_filter::Expr::Truthy
 fn read_slices(
-    unindented_lines: &[String],
+    lines: &[String],
     body_start: usize,
     directive: &str,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<PieSlice> {
     let mut slices = Vec::new();
-    for (offset, line) in unindented_lines[body_start..].iter().enumerate() {
+    for (offset, line) in lines[body_start..].iter().enumerate() {
         let written = line.trim();
         if written.is_empty() {
             continue;
@@ -182,9 +181,8 @@ fn read_slice_filter(
     read_filter_text(
         written,
         FilterSite {
-            line_index,
-            column: Some(column),
-            raw: line,
+            start: Some((line_index, column)),
+            line: ctx.line_span(line_index, line),
         },
         FilterOwner {
             directive,
@@ -225,7 +223,7 @@ fn apply_labels(
                 pie.slices.len(),
                 if pie.slices.len() == 1 { "" } else { "s" },
             ),
-            ctx.line_span(line.line_index, &line.raw),
+            line.span(ctx),
         ));
     }
     for (slice, label) in pie.slices.iter_mut().zip(labels) {
@@ -239,7 +237,6 @@ fn apply_labels(
 fn read_options(
     pie: &mut EntityPie,
     option_lines: &[OptionLine],
-    unindented_lines: &[String],
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) {
@@ -249,15 +246,7 @@ fn read_options(
     {
         match option {
             EntityPieOption::Filter => {
-                let source_line = unindented_lines.get(line.line_index).map(String::as_str);
-                pie.filter = read_filter_option(
-                    line,
-                    source_line,
-                    directive,
-                    FILTER_CODES,
-                    diagnostics,
-                    ctx,
-                );
+                pie.filter = read_filter_option(line, directive, FILTER_CODES, diagnostics, ctx);
             }
             // Read after the body, since it pairs with the wedges by position
             // and they do not exist yet.

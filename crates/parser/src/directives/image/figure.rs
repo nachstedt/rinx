@@ -183,9 +183,7 @@ pub(in crate::directives) fn parse_figure_directive(
     let Some(uri) = image_uri(invocation) else {
         // The reader has reported the missing argument.
         return malformed_node(
-            DIRECTIVE,
-            "",
-            invocation.source_body,
+            invocation,
             "figure: the directive needs an image path or URL as its argument".to_string(),
         );
     };
@@ -217,8 +215,8 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
         let mut adornment_order = Vec::new();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let written = crate::directives::reader::written_after_blank(body);
-        let invocation = crate::directives::reader::test_invocation(
+        let written = crate::directives::rst_block::written_after_blank(body);
+        let invocation = crate::directives::rst_block::test_invocation(
             "figure",
             &FIGURE_SPEC,
             argument,

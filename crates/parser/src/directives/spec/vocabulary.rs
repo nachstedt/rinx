@@ -13,7 +13,7 @@
 //! written down, so a reader of any syntax splits a block by the same shape.
 //!
 //! The [`OptionSpec`]s a spec lists are each directive's option enum's rows
-//! (see `directives/options.rs`'s `directive_options!`): the parser matches on
+//! (see `directives/options/declare.rs`'s `directive_options!`): the parser matches on
 //! that enum, so an option cannot be read without being listed here, nor
 //! listed without being read.
 

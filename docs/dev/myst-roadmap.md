@@ -30,8 +30,8 @@ HTML in Markdown is in, as part of CommonMark.
 A finished step's heading is marked ✅ with its pull request, a partly finished
 one 🔶. No marker means the step has not started.
 
-- **Done:** #1, #2, #3.
-- **Next: #4, directives without RST spelling.**
+- **Done:** #1, #2, #3, #4.
+- **Next: #5, nested inline content.**
 
 The pull request that finishes a step updates this section and the marker.
 
@@ -56,20 +56,21 @@ Steps 2 to 5 leave the HTML of both sites byte-identical.
 - The index phase refuses `a.rst` beside `a.md`, naming both
   (`document.duplicate-name`)
 
-### 3. Roles without RST spelling ✅ (this pull request)
+### 3. Roles without RST spelling ✅ (PR #722)
 
 - `RoleInvocation`, built by the RST scanner, in place of regular expressions
   over ``:name:`text` `` in every handler in `inline/roles/`
 - `resolve_role` looks a name up in the role table, the schema and the document
 
-### 4. Directives without RST spelling
+### 4. Directives without RST spelling ✅ (this pull request)
 
-- `directives/dispatch.rs` and `reader.rs` split into reading an RST block and
-  interpreting an invocation
+- `directives/rst_block/` reads an RST block; `dispatch.rs` and `shape.rs`
+  resolve, check and interpret an invocation whatever it was read from
 - `OptionLine` holds the positions of name and value as the reader found them,
   instead of computing them from `:name:`
 - `Directive::Unknown` and `Directive::Malformed` get a `source` field with the
-  block as written
+  block as written, which the error blocks show. Theirs is the one HTML that
+  changes, where a directive is not indented by three spaces
 
 ### 5. Nested inline content
 

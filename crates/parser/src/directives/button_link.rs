@@ -25,13 +25,13 @@ use rinx_ast::{
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
-use super::body::MarkerText;
 use super::error_node::malformed_node;
 use super::inline_text::parse_inline_lines;
 use super::option_value::{Classes, NonEmptyText};
 use super::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options, uri_argument,
 };
+use super::placed_text::PlacedText;
 
 const DIRECTIVE: &str = "button-link";
 
@@ -67,9 +67,7 @@ pub(super) fn parse_button_link(
     if target.is_empty() {
         // The reader has reported the missing argument.
         return malformed_node(
-            DIRECTIVE,
-            "",
-            invocation.source_body,
+            invocation,
             format!("{DIRECTIVE}: the directive needs a URL as its argument"),
         );
     }
@@ -98,7 +96,7 @@ fn parse_label(
 ) -> Vec<InlineNode> {
     let lines = content.iter().enumerate().map(|(offset, line)| {
         let text = line.as_str();
-        (body_start + offset, MarkerText { text, column: 0 })
+        (body_start + offset, PlacedText { text, column: 0 })
     });
     let label = parse_inline_lines(lines, ctx).unwrap_or_default();
     report_nested_references(&label, diagnostics, ctx);
@@ -209,7 +207,7 @@ fn report_unusable_outline(
             "{DIRECTIVE}: :outline: has no :color: to outline, so it was ignored — \
              add a :color:, which is what an outline is drawn in"
         ),
-        ctx.line_span(line.line_index, &line.raw),
+        line.span(ctx),
     ));
 }
 

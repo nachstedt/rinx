@@ -416,6 +416,17 @@ fn filter_selects_on_the_built_in_fields() {
 }
 
 #[test]
+fn a_broken_filter_is_reported_where_it_breaks() {
+    // Given an expression broken after its field
+    // When it is written
+    let document = import("   :filter: status = 1");
+
+    // Then the report points into the value, not at the whole option
+    let span = document.diagnostics[0].span.expect("a place");
+    assert_eq!(span.start, rinx_ast::Position::new(2, 20));
+}
+
+#[test]
 fn reports_a_filter_the_language_cannot_parse() {
     // Given an expression outside this build's filter language
     // When it is written

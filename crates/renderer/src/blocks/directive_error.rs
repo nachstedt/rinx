@@ -17,33 +17,19 @@ use rinx_ast::Directive;
 /// Renders the error block for `Unknown`, `Malformed` and
 /// `RefusedSource`, or nothing for any other directive.
 pub(super) fn render_directive_error(html: &mut String, directive: &Directive) {
-    let (name, argument, body, message) = match directive {
-        Directive::Unknown {
-            name,
-            argument,
-            body,
-        } => (
-            name,
-            argument,
-            body,
-            format!("unknown directive type '{name}'"),
-        ),
-        Directive::Malformed {
-            name,
-            argument,
-            body,
-            message,
-        } => (name, argument, body, message.clone()),
-        Directive::RefusedSource { source, message } => {
-            return render_error_block(html, message, Some(source));
+    match directive {
+        Directive::Unknown { name, source, .. } => {
+            let message = format!("unknown directive type '{name}'");
+            render_error_block(html, &message, Some(source));
         }
-        _ => return,
-    };
-    render_error_block(
-        html,
-        &message,
-        Some(&directive_source(name, argument, body)),
-    );
+        Directive::Malformed {
+            source, message, ..
+        }
+        | Directive::RefusedSource { source, message } => {
+            render_error_block(html, message, Some(source));
+        }
+        _ => {}
+    }
 }
 
 /// The visible error block itself: `message`, and the source it is about
@@ -64,30 +50,6 @@ pub(super) fn render_error_block(html: &mut String, message: &str, source: Optio
     html.push_str("</div>\n");
 }
 
-/// Reassembles the directive as its author would have written it: the `.. `
-/// marker line, then the body indented under it.
-///
-/// The indent is three spaces — docutils' own convention — rather than
-/// whatever the author used, because the original width is not recorded: the
-/// parser stores the body with its *relative* indentation preserved and its
-/// common prefix stripped. So this is the directive's source in shape and
-/// content, not byte-for-byte, and nothing should be built on it round-tripping.
-fn directive_source(name: &str, argument: &str, body: &str) -> String {
-    let mut source = format!(".. {name}::");
-    if !argument.is_empty() {
-        source.push(' ');
-        source.push_str(argument);
-    }
-    for line in body.lines() {
-        source.push('\n');
-        if !line.is_empty() {
-            source.push_str("   ");
-            source.push_str(line);
-        }
-    }
-    source
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -99,6 +61,7 @@ mod tests {
             name: "mermaid".to_string(),
             argument: "flow".to_string(),
             body: "graph TD;".to_string(),
+            source: "```{mermaid} flow\ngraph TD;\n```".to_string(),
         };
         let mut html = String::new();
 
@@ -108,7 +71,7 @@ mod tests {
         // Then
         assert!(html.contains("<div class=\"directive-error\">"));
         assert!(html.contains("unknown directive type 'mermaid'"));
-        assert!(html.contains(".. mermaid:: flow\n   graph TD;"));
+        assert!(html.contains(">```{mermaid} flow\ngraph TD;\n```</pre>"));
     }
 
     #[test]
@@ -118,6 +81,7 @@ mod tests {
             name: "figure".to_string(),
             argument: String::new(),
             body: "A caption.".to_string(),
+            source: ".. Figure::\n\n  A caption.".to_string(),
             message: "figure: the directive needs an image path".to_string(),
         };
         let mut html = String::new();
@@ -128,7 +92,7 @@ mod tests {
         // Then
         assert!(html.contains("figure: the directive needs an image path"));
         assert!(!html.contains("unknown directive type"));
-        assert!(html.contains(".. figure::\n   A caption."));
+        assert!(html.contains(">.. Figure::\n\n  A caption.</pre>"));
     }
 
     #[test]
@@ -155,6 +119,7 @@ mod tests {
             name: "raw".to_string(),
             argument: "html".to_string(),
             body: "<script>alert(\"x\")</script>".to_string(),
+            source: ".. raw:: html\n\n   <script>alert(\"x\")</script>".to_string(),
         };
         let mut html = String::new();
 
@@ -177,30 +142,6 @@ mod tests {
 
         // Then
         assert_eq!(html, "");
-    }
-
-    #[test]
-    fn test_directive_source_keeps_relative_indentation_and_blank_lines() {
-        // Given
-        let body = "first\n\n  nested";
-
-        // When
-        let source = directive_source("grid", "2 2", body);
-
-        // Then
-        assert_eq!(source, ".. grid:: 2 2\n   first\n\n     nested");
-    }
-
-    #[test]
-    fn test_directive_source_omits_the_space_when_there_is_no_argument() {
-        // Given
-        let body = "";
-
-        // When
-        let source = directive_source("mermaid", "", body);
-
-        // Then
-        assert_eq!(source, ".. mermaid::");
     }
 
     #[test]

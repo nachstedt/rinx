@@ -1,104 +1,92 @@
-//! Reading a reStructuredText directive's block into a
-//! [`DirectiveInvocation`], by docutils' own rule (`RSTState.
-//! parse_directive_block` and `parse_directive_arguments`) over the
-//! directive's [`DirectiveSpec`]: the arguments it takes, and whether it
-//! takes options and content.
+//! Splitting a reStructuredText directive's block, by docutils' own rule
+//! (`RSTState.parse_directive_block`) over the directive's [`DirectiveSpec`]:
+//! whether it takes arguments, options and content.
 //!
 //! The block is the text after the marker's `::` and the indented lines below
 //! it. When the directive takes arguments or options, its first lines up to a
 //! blank one are the *argument block*, and the option lines — from the first
 //! field marker in it — are taken off its end; a directive taking no argument
-//! reads whatever text is left there as the start of its content. The
-//! argument block then splits on whitespace into the arguments.
-//!
-//! Where docutils refuses the whole directive — a missing argument, surplus
-//! words, content it takes none of — this build reports the mistake under one
-//! shared code and reads the directive anyway, from what was written.
+//! reads whatever text is left there as the start of its content. What is left
+//! of the argument block are its arguments, which
+//! [`invoke_directive`](crate::directives::shape::invoke_directive) holds to
+//! the spec, as it does for every syntax.
 //!
 //! One leniency is this build's own: option lines followed, before any blank
 //! line, by text that is no option end the options there, and the text starts
 //! the content. docutils refuses such a block as an invalid option block.
 
+use std::ops::Range;
+
+use rinx_ast::Span;
+
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
+use crate::directives::invocation::{DirectiveInvocation, DirectiveSource};
+use crate::directives::options::OptionLine;
+use crate::directives::placed_text::PlacedText;
+use crate::directives::shape::{SplitBlock, invoke_directive};
+use crate::directives::spec::DirectiveSpec;
 use crate::indent::{common_indent, strip_indent};
-use rinx_ast::{Diagnostic, DiagnosticCode};
 
-use super::body::{DirectiveBody, MarkerLine};
-use super::invocation::DirectiveInvocation;
-use super::options::{is_field_marker, record_option_names, scan_option_lines};
-use super::spec::{Arguments, DirectiveSpec};
+use super::body::DirectiveBody;
+use super::option_lines::{is_field_marker, scan_option_lines};
 
-/// The directive named `name` on `marker`, with `body` below it, read by
-/// `spec`.
+/// A directive as its marker and the lines below it.
+pub(in crate::directives) struct RstBlock<'b, 'a> {
+    /// The marker's index within the slice the directive was found in.
+    pub(in crate::directives) index: usize,
+    /// The whole marker line, for a diagnostic about the directive itself.
+    pub(in crate::directives) span: Option<Span>,
+    /// What follows its `::`, blanks aside.
+    pub(in crate::directives) argument: PlacedText<'b>,
+    /// The lines below it.
+    pub(in crate::directives) body: &'b DirectiveBody<'a>,
+    /// All of it as written.
+    pub(in crate::directives) source: DirectiveSource<'a>,
+}
+
+/// The directive called `name` that `block` writes, split by `spec`, or left
+/// as it is without one (see `ResolvedDirective::with_spec`).
 ///
-/// `source_body` is the body as written, for a node quoting it back; `ctx` is
-/// the context the marker line was read in.
+/// `ctx` is the context the marker line was read in.
 pub(in crate::directives) fn read_directive_block<'a, 'c>(
     name: &'a str,
-    spec: &DirectiveSpec<'_>,
-    marker: &MarkerLine<'_>,
-    body: &DirectiveBody<'_>,
-    source_body: &'a [&'a str],
+    spec: Option<&DirectiveSpec<'_>>,
+    block: &RstBlock<'_, 'a>,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'c>,
 ) -> DirectiveInvocation<'a, 'c> {
-    let indent = common_indent(&body.lines);
-    let lines = block_lines(marker, body, indent);
-    let block_ctx = ctx
-        .hanging(marker.index, marker.argument.column, indent)
-        .without_section_titles();
-    let mut split = split_block(&lines, spec);
-    record_option_names(&split.options, &block_ctx);
-    // docutils lowers an option's name.
-    for option in &mut split.options {
-        if let Some(spelling) = spec.option_spelling(&option.name) {
-            option.name = spelling.to_string();
-        }
-    }
-    let arguments = read_arguments(
-        &lines[split.arguments.clone()].join("\n"),
-        spec.arguments,
-        name,
-        marker,
-        diagnostics,
+    let indent = common_indent(&block.body.lines);
+    let lines = block_lines(block, indent);
+    let parts = spec.map_or_else(
+        || locate_unsplit_parts(&lines),
+        |spec| locate_parts(&lines, spec),
     );
-    if !spec.takes_content {
-        let refused = RefusedContent {
-            directive: name,
-            hint: spec.content_hint,
-        };
-        report_content(
-            &lines,
-            split.content_start,
-            &refused,
-            &block_ctx,
-            diagnostics,
-        );
-    }
-    DirectiveInvocation {
-        name,
-        span: marker.span,
-        arguments,
-        argument_lines: split.arguments,
-        options: split.options,
+    let block = SplitBlock {
+        span: block.span,
+        first_line: block.index,
+        argument_column: block.argument.column,
+        indent,
         lines,
-        ctx: block_ctx,
-        content_start: split.content_start,
-        option_lines: split.option_lines,
-        enclosing_titles: ctx.section_titles(),
-        enclosing_head: ctx.document_head(),
-        source_body,
-    }
+        argument_lines: parts.arguments,
+        options: parts.options,
+        option_lines: parts.option_lines,
+        content_start: parts.content_start,
+        source: block.source,
+    };
+    invoke_directive(name, spec, block, diagnostics, ctx)
 }
 
 /// The block's lines in its own index space: the text after the `::` first,
 /// then one line per source line below the marker, with `indent` characters
 /// stripped.
-fn block_lines(marker: &MarkerLine<'_>, body: &DirectiveBody<'_>, indent: usize) -> Vec<String> {
-    let mut lines = vec![marker.argument.text.to_string()];
-    lines.extend(std::iter::repeat_n(String::new(), body.first_line_offset));
-    lines.extend(body.lines.iter().map(|line| {
+fn block_lines(block: &RstBlock<'_, '_>, indent: usize) -> Vec<String> {
+    let mut lines = vec![block.argument.text.to_string()];
+    lines.extend(std::iter::repeat_n(
+        String::new(),
+        block.body.first_line_offset,
+    ));
+    lines.extend(block.body.lines.iter().map(|line| {
         if line.trim().is_empty() {
             String::new()
         } else {
@@ -109,19 +97,31 @@ fn block_lines(marker: &MarkerLine<'_>, body: &DirectiveBody<'_>, indent: usize)
 }
 
 /// Where a block's arguments, options and content lie.
-struct BlockSplit {
+struct PartRanges {
     /// The lines holding the arguments.
-    arguments: std::ops::Range<usize>,
+    arguments: Range<usize>,
     /// The options, in block index space.
-    options: Vec<super::options::OptionLine>,
+    options: Vec<OptionLine>,
     /// The lines the options were read from.
-    option_lines: std::ops::Range<usize>,
+    option_lines: Range<usize>,
     /// The content's first line.
     content_start: usize,
 }
 
-/// Splits `lines` by `spec`, as `parse_directive_block` does.
-fn split_block(lines: &[String], spec: &DirectiveSpec<'_>) -> BlockSplit {
+/// The parts of `lines` of a directive without a spec: the argument beside its name, and
+/// every line below that is content.
+fn locate_unsplit_parts(lines: &[String]) -> PartRanges {
+    let has_argument = lines.first().is_some_and(|line| !line.is_empty());
+    PartRanges {
+        arguments: 0..usize::from(has_argument),
+        options: Vec::new(),
+        option_lines: 1..1,
+        content_start: skip_blank_lines(lines, 1),
+    }
+}
+
+/// The parts of `lines` by `spec`, found as `parse_directive_block` does.
+fn locate_parts(lines: &[String], spec: &DirectiveSpec<'_>) -> PartRanges {
     // An empty marker line is no part of the block.
     let start = usize::from(lines.first().is_some_and(|line| line.trim().is_empty()));
     let takes_arguments = spec.arguments.takes_any();
@@ -161,7 +161,7 @@ fn split_block(lines: &[String], spec: &DirectiveSpec<'_>) -> BlockSplit {
     } else {
         start..start
     };
-    BlockSplit {
+    PartRanges {
         arguments,
         options,
         option_lines,
@@ -175,17 +175,13 @@ fn read_option_lines(
     lines: &[String],
     start: usize,
     end: usize,
-) -> (
-    usize,
-    Vec<super::options::OptionLine>,
-    std::ops::Range<usize>,
-) {
+) -> (usize, Vec<OptionLine>, Range<usize>) {
     let Some(first) = (start..end).find(|&index| is_field_marker(&lines[index])) else {
         return (end, Vec::new(), end..end);
     };
     let (mut options, consumed) = scan_option_lines(&lines[first..end]);
     for option in &mut options {
-        option.line_index += first;
+        option.move_down(first);
     }
     (first, options, first..first + consumed)
 }
@@ -196,99 +192,6 @@ fn skip_blank_lines(lines: &[String], index: usize) -> usize {
         .iter()
         .position(|line| !line.trim().is_empty())
         .map_or(lines.len(), |offset| index + offset)
-}
-
-/// Splits `text` into `shape`'s arguments, as `parse_directive_arguments`
-/// does, reporting too few or too many.
-fn read_arguments(
-    text: &str,
-    shape: Arguments,
-    name: &str,
-    marker: &MarkerLine<'_>,
-    diagnostics: &mut Diagnostics,
-) -> Vec<String> {
-    let words: Vec<&str> = text.split_whitespace().collect();
-    let accepted = shape.required + shape.optional;
-    if words.len() < shape.required {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::DirectiveMissingArgument,
-            format!(
-                "{name}: {} argument(s) required, {} supplied",
-                shape.required,
-                words.len()
-            ),
-            marker.span,
-        ));
-    }
-    if words.len() <= accepted {
-        return words.into_iter().map(str::to_string).collect();
-    }
-    if shape.final_whitespace {
-        return split_keeping_rest(text, accepted);
-    }
-    diagnostics.push(Diagnostic::at(
-        DiagnosticCode::DirectiveTooManyArguments,
-        format!(
-            "{name}: maximum {accepted} argument(s) allowed, {} supplied; ignoring '{}'",
-            words.len(),
-            words[accepted..].join(" ")
-        ),
-        marker.span,
-    ));
-    words[..accepted]
-        .iter()
-        .map(|word| (*word).to_string())
-        .collect()
-}
-
-/// `text` split into `count` arguments, the last keeping the rest — Python's
-/// `text.split(None, count - 1)`.
-fn split_keeping_rest(text: &str, count: usize) -> Vec<String> {
-    let mut arguments = Vec::with_capacity(count);
-    let mut rest = text.trim_start();
-    while arguments.len() + 1 < count {
-        let end = rest.find(char::is_whitespace).unwrap_or(rest.len());
-        arguments.push(rest[..end].to_string());
-        rest = rest[end..].trim_start();
-    }
-    arguments.push(rest.trim_end().to_string());
-    arguments
-}
-
-/// A directive refusing content, and what it suggests instead.
-struct RefusedContent<'a> {
-    /// The name, as written.
-    directive: &'a str,
-    /// What to write instead.
-    hint: Option<&'a str>,
-}
-
-/// Reports the content of a directive taking none, from `start` on.
-fn report_content(
-    lines: &[String],
-    start: usize,
-    refused: &RefusedContent<'_>,
-    ctx: &ParseCtx<'_>,
-    diagnostics: &mut Diagnostics,
-) {
-    let Some(line) = lines.get(start).filter(|line| !line.trim().is_empty()) else {
-        return;
-    };
-    let name = refused.directive;
-    let refusal = if start == 0 {
-        format!("{name}: takes no argument or content, but '{line}' follows the '::'")
-    } else {
-        format!("{name}: takes no content")
-    };
-    let message = match refused.hint {
-        Some(hint) => format!("{refusal}; {hint}"),
-        None => refusal,
-    };
-    diagnostics.push(Diagnostic::at(
-        DiagnosticCode::DirectiveContentNotPermitted,
-        message,
-        ctx.line_span(start, line),
-    ));
 }
 
 /// A test's invocation of `name` with `argument` on its marker line and
@@ -316,16 +219,25 @@ pub(in crate::directives) fn test_invocation<'a, 'c>(
         lines: body_lines[first..last].to_vec(),
         first_line_offset: first,
     };
-    let marker_text = format!(".. {name}:: {argument}");
-    let marker = MarkerLine {
+    // Leaked, since the invocation borrows its source and only a test does it.
+    let marker_text: &'static str = format!(".. {name}:: {argument}")
+        .trim_end()
+        .to_string()
+        .leak();
+    let source: Vec<&'a str> = std::iter::once(marker_text)
+        .chain(body_lines.iter().copied())
+        .collect();
+    let block = RstBlock {
         index: 0,
-        span: ctx.line_span(0, marker_text.trim_end()),
-        argument: super::body::MarkerText {
+        span: ctx.line_span(0, marker_text),
+        argument: PlacedText {
             text: argument.trim(),
             column: 0,
         },
+        body: &body,
+        source: DirectiveSource::new(source.leak()),
     };
-    read_directive_block(name, spec, &marker, &body, body_lines, diagnostics, ctx)
+    read_directive_block(name, Some(spec), &block, diagnostics, ctx)
 }
 
 /// `body` as a document writes a directive's content below its marker: after
@@ -348,7 +260,8 @@ pub(in crate::directives) fn written_after_blank<'a>(body: &[&'a str]) -> Vec<&'
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{Domain, Position};
+    use crate::directives::spec::Arguments;
+    use rinx_ast::{DiagnosticCode, Domain, Position};
 
     /// A directive taking one argument keeping the rest of its line, options
     /// and content — an image with a legend, say.
@@ -502,13 +415,6 @@ mod tests {
     }
 
     #[test]
-    fn test_split_keeping_rest_splits_off_all_but_the_last_argument() {
-        // Given / When / Then — Python's `str.split(None, 1)`
-        assert_eq!(split_keeping_rest("  a b  c ", 2), ["a", "b  c"]);
-        assert_eq!(split_keeping_rest("a", 1), ["a"]);
-    }
-
-    #[test]
     fn test_content_is_reported_for_a_directive_taking_none() {
         // Given
         let spec = DirectiveSpec {
@@ -649,5 +555,23 @@ mod tests {
             Some(1)
         );
         assert_eq!(content_line(TEXT_ARGUMENT, "a", &[]), Some(1));
+    }
+
+    #[test]
+    fn test_locate_unsplit_parts_takes_every_line_below_the_name_as_content() {
+        // Given — an option line, which nothing here says is one
+        let lines = |text: &[&str]| text.iter().map(ToString::to_string).collect::<Vec<_>>();
+
+        // When
+        let bare = locate_unsplit_parts(&lines(&["", "", ":a: b"]));
+        let with_argument = locate_unsplit_parts(&lines(&["x y"]));
+
+        // Then
+        assert_eq!((bare.arguments, bare.content_start), (0..0, 2));
+        assert!(bare.options.is_empty());
+        assert_eq!(
+            (with_argument.arguments, with_argument.content_start),
+            (0..1, 1)
+        );
     }
 }

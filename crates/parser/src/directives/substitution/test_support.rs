@@ -5,10 +5,14 @@ use rinx_ast::{DiagnosticCode, Directive, Domain};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
-use super::try_parse_substitution_definition;
+use crate::directives::rst_block::try_parse_substitution_definition;
 
 /// The directive and diagnostics of `.. {name}:: {argument}` over `body`.
-pub(super) fn dispatch(name: &str, argument: &str, body: &[&str]) -> (Directive, Diagnostics) {
+pub(in crate::directives) fn dispatch(
+    name: &str,
+    argument: &str,
+    body: &[&str],
+) -> (Directive, Diagnostics) {
     let marker = format!(".. {name}:: {argument}");
     let mut lines = vec![marker.as_str()];
     lines.extend(body);
@@ -16,7 +20,7 @@ pub(super) fn dispatch(name: &str, argument: &str, body: &[&str]) -> (Directive,
 }
 
 /// The directive and diagnostics of the definition `lines` write.
-pub(super) fn parsed(lines: &[&str]) -> (Directive, Diagnostics) {
+pub(in crate::directives) fn parsed(lines: &[&str]) -> (Directive, Diagnostics) {
     let mut diagnostics = Diagnostics::default();
     let ctx = ParseCtx::with_domain(Domain::Py);
     let (consumed, directive) =
@@ -26,6 +30,6 @@ pub(super) fn parsed(lines: &[&str]) -> (Directive, Diagnostics) {
 }
 
 /// The codes `diagnostics` holds.
-pub(super) fn codes(diagnostics: &Diagnostics) -> Vec<DiagnosticCode> {
+pub(in crate::directives) fn codes(diagnostics: &Diagnostics) -> Vec<DiagnosticCode> {
     diagnostics.entries().iter().map(|d| d.code).collect()
 }

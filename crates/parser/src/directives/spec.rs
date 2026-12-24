@@ -23,7 +23,7 @@
 mod registry;
 mod vocabulary;
 
-pub(crate) use registry::registered_directive;
+pub(crate) use registry::{RegisteredDirective, registered_directive};
 pub use registry::{
     directive_spec, directive_specs, domain_directive_specs, is_builtin_directive_name,
     substitution_directive_spec,

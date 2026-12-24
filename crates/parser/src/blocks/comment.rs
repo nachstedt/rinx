@@ -1,5 +1,5 @@
 use crate::context::ParseCtx;
-use crate::directives::body::collect_directive_body;
+use crate::directives::collect_directive_body;
 use crate::directives::opens_directive;
 use crate::indent::indent_width;
 use rinx_ast::{DiagnosticCode, Node, SuppressionCodes};

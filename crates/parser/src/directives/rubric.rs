@@ -57,9 +57,7 @@ fn parse_rubric(
     let Some(title) = parse_title_argument(invocation) else {
         // The reader has reported the missing argument.
         return malformed_node(
-            DIRECTIVE,
-            "",
-            invocation.source_body,
+            invocation,
             format!("{DIRECTIVE}: the directive needs a title as its argument"),
         );
     };

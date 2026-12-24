@@ -17,13 +17,7 @@ const OWNER: ChartOwner<'static> = ChartOwner {
 };
 
 fn option(name: &str, value: &str) -> OptionLine {
-    OptionLine {
-        name: name.to_string(),
-        value: value.to_string(),
-        raw: format!(":{name}: {value}"),
-        line_index: 0,
-        value_lines: vec![value.to_string()],
-    }
+    crate::directives::rst_block::option_line(name, value)
 }
 
 /// Runs `read` against a fresh collector, returning its result and what it

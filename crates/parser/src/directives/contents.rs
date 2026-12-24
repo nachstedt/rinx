@@ -131,7 +131,7 @@ mod tests {
     fn parse_body(argument: &str, body_lines: &[&str]) -> (Contents, Diagnostics) {
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let invocation = crate::directives::reader::test_invocation(
+        let invocation = crate::directives::rst_block::test_invocation(
             "contents",
             &SPEC,
             argument,

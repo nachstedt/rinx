@@ -10,19 +10,16 @@
 //! `.. image::logo.png` and `.. note  ::` are read as the directive they
 //! evidently mean, where docutils silently takes them for comments. So is a
 //! line whose name was evidently meant for a directive — `.. code block::`,
-//! see [`super::mistyped`] — which is reported as an unknown one.
+//! see [`crate::directives::mistyped`] — which is reported as an unknown one.
 
 use crate::blocks::explicit_markup_text;
 use crate::context::ParseCtx;
 use crate::inline::is_simple_reference_name;
-use rinx_ast::find_spelling;
 
-use super::domains::object_type::resolve_domain_object_type;
-use super::entity_section::declares_section_anywhere;
-use super::mistyped::{known_names_alike, probably_meant};
-use super::scope::resolve_scope_directive;
-use super::spec::registered_directive;
-use super::substitution::opens_substitution_definition;
+use crate::directives::dispatch::directive_spelling;
+use crate::directives::mistyped::probably_meant;
+
+use super::substitution_marker::opens_substitution_definition;
 
 /// A directive marker, as the parts of its line.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -79,35 +76,14 @@ fn is_marker_by_its_shape(line: &str, marker: &DirectiveMarker<'_>) -> bool {
 
 /// Whether `rest`, what follows a marker's `::`, is empty or starts with a
 /// blank.
-fn is_blank_or_end(rest: &str) -> bool {
+pub(super) fn is_blank_or_end(rest: &str) -> bool {
     rest.chars().next().is_none_or(char::is_whitespace)
-}
-
-/// The name the directive written as `written` is known by where `ctx` stands:
-/// one this build implements or the project's schema declares, in any letter
-/// case, as docutils and Sphinx lower a directive's name — see
-/// [`find_spelling`]. `None` when it is none.
-#[must_use]
-pub fn directive_spelling(written: &str, ctx: &ParseCtx<'_>) -> Option<String> {
-    if is_known_directive(written, ctx) {
-        return Some(written.to_string());
-    }
-    find_spelling(written, known_names_alike(written, ctx)).map(str::to_string)
-}
-
-/// Whether `name`, exactly so, is a directive this build implements, or one the project's
-/// schema declares.
-pub(super) fn is_known_directive(name: &str, ctx: &ParseCtx<'_>) -> bool {
-    registered_directive(name).is_some()
-        || resolve_scope_directive(name, ctx.default_domain).is_some()
-        || resolve_domain_object_type(name, ctx.default_domain).is_some()
-        || ctx.schema.entity_type(name).is_some()
-        || declares_section_anywhere(name, ctx)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::directives::dispatch::is_known_directive;
     use rinx_ast::Domain;
 
     /// The name `line` writes as a directive marker.
@@ -217,23 +193,6 @@ mod tests {
             assert!(is_known_directive(known, &ctx), "{known}");
         }
         assert!(!is_known_directive("typo", &ctx));
-    }
-
-    #[test]
-    fn test_directive_spelling_answers_with_the_known_name() {
-        // Given
-        let ctx = ParseCtx::with_domain(Domain::Py);
-
-        // When / Then
-        assert_eq!(directive_spelling("note", &ctx).as_deref(), Some("note"));
-        assert_eq!(directive_spelling("NOTE", &ctx).as_deref(), Some("note"));
-        assert_eq!(
-            directive_spelling("C:Function", &ctx).as_deref(),
-            Some("c:function")
-        );
-        assert_eq!(directive_spelling("Typo", &ctx), None);
-        // Bare only in its default domain, as in lower case.
-        assert_eq!(directive_spelling("Macro", &ctx), None);
     }
 
     #[test]

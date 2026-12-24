@@ -828,6 +828,7 @@ mod tests {
                 name: "some-unknown".to_string(),
                 argument: "arg".to_string(),
                 body: "body".to_string(),
+                source: ".. some-unknown:: arg\n\n     body".to_string(),
             })],
         );
         let index = ProjectIndex::default();
@@ -839,7 +840,7 @@ mod tests {
         // rather than dropping it
         assert!(result.contains("class=\"directive-error\""));
         assert!(result.contains("unknown directive type 'some-unknown'"));
-        assert!(result.contains(".. some-unknown:: arg\n   body"));
+        assert!(result.contains(".. some-unknown:: arg\n\n     body"));
     }
     #[test]
     fn test_render_formats_target_node_as_html_anchor() {

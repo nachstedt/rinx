@@ -440,6 +440,7 @@ mod tests {
                 name: "doctest".to_string(),
                 argument: String::new(),
                 body: "unparsed body".to_string(),
+                source: ".. doctest::\n\n   unparsed body".to_string(),
             }),
         ];
 
