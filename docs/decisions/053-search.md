@@ -268,8 +268,9 @@ which no name matches. Both attributes together cost 1.2 MB over all pages
 *parent's* text, so a weight on the same element raises the signature's
 parameters and not the name.
 
-The attributes are on the published pages too. Keeping them out would mean
-rendering each body twice or editing the HTML afterwards, to save 1.4 %.
+The attributes are on the published pages too, unless the site has no search.
+Keeping them out would mean rendering each body twice or editing the HTML
+afterwards, to save 1.4 %.
 
 ### 5. Pagefind's bundle
 
@@ -312,10 +313,40 @@ A site with nothing to index makes Pagefind's command line fail, and a bundle
 without a language makes `pagefind.js` throw. The build then indexes a page
 whose only word is a letter of Linear A, so the bundle works and finds nothing.
 
-For CPython the bundle is 8.5 MB, and a search takes 50 ms (median) on a local
+**What Pagefind reads** is not the published page but a file `rinx render
+--search-output` writes beside it: the body in a bare `<html>`, with the page's
+title in a `<title data-pagefind-meta="title">`. This file is the cache firewall
+in front of the indexing. So it leaves out the template, and of the body what
+repeats other text or changes with the navigation: the list of a `toctree` or
+`contents` directive, the section numbers of `:numbered:`, and an equation's
+number and permalink. The renderer notes these pieces as it writes them, so the
+body is still rendered once. The number of a figure's caption and the text of a
+`:numref:` stay: they are what the page says. On a site with `numfig`,
+reordering numbered chapters therefore builds the index again.
+
+For CPython the bundle is 8.4 MB, and a search takes 50 ms (median) on a local
 server. A search loads only the parts it needs. Indexing takes 6 s and
 about 550 MB of memory at its peak. The command line takes 3 s, as it parses
 pages in parallel: that is the price of the order.
+
+### 6. One list from two searches
+
+Names are shown at once, and the full text is asked 100 ms after the last key.
+Its results are put between the names (§2) when they arrive:
+
+- A place is one row, where it comes first. A full-text result leading where a
+  name above already leads is dropped. The heading that is the page's title
+  counts as the page.
+- While better results may still come before the first row, none is selected,
+  and Enter opens the search page. Once the reader has moved to one of the
+  lower names, the full text goes below the names shown instead, so that the
+  selected row stays where it is.
+- The dialog shows at most ten full-text results and the search page twenty at a
+  time. Only the pages shown are fetched.
+- Pagefind is loaded when the search first opens. If that fails, or a page's
+  text is gone because the site was published anew, names go on working and a
+  line says so. Opening the dialog again tries again.
+- A query without a word (`:=`) is not given to Pagefind.
 
 ## Alternatives considered
 
@@ -342,7 +373,7 @@ pages in parallel: that is the price of the order.
 ## Consequences
 
 - A published site grows: CPython from 58 MB of HTML to about 69 MB with the
-  bundle (8.5 MB), the symbols (1.3 MB) and the attributes (1.2 MB).
+  bundle (8.4 MB), the symbols (1.3 MB) and the attributes (1.2 MB).
 - The search page and dialog are rinx's own code, as Pagefind's UI could not
   show names first.
 - The ranking exists once, in `search.js`. The build only lists facts, so
@@ -360,6 +391,8 @@ pages in parallel: that is the price of the order.
 - Pagefind drops whitespace from an `id`, so a full-text link to an option whose
   name has some (`<file> ... <fileN>`) opens the page at its top. The symbol
   index is not affected.
+- Where no page has a word, Pagefind looks for a shorter one it starts with. A
+  word nobody wrote (`qqqq`) thus finds a few unrelated pages.
 - No synonyms (`catching` for `handling`) and no typing errors in names.
 - Highlighting matches on the opened page, search across versions or sites,
   hosted or AI search, and search in the editor preview are left out.

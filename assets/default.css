@@ -270,6 +270,19 @@ hr {
   padding: 0.5rem 1rem;
 }
 
+/* What the search leaves out, and why. */
+.search-dialog .search-note,
+.document .search-note {
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.search-dialog .search-note {
+  padding: 0 1rem 0.5rem;
+}
+
 .search-options {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -322,6 +335,15 @@ hr {
   grid-column: 1 / -1;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.search-row-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: 0.85rem;
 }
 
 .search-row mark {
