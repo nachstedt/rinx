@@ -59,6 +59,7 @@ check(len(generated_docs) == 1 and generated_docs[0].endswith("/bin/docs/feature
       "the generated document is not located")
 check(manifest["site"]["entity_schema"] == {"source": "docs/entities/entities.toml"},
       "the site's schema is not recorded")
+check(manifest["site"]["search"] is True, "the site's search is not recorded")
 check([inv["name"] for inv in manifest["inventories"]] == ["python"], "the inventories are not recorded")
 check(list(libraries) == sorted(libraries), "the libraries are not sorted by label")
 

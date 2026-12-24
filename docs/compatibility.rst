@@ -881,6 +881,9 @@ Document structure
    * - Site-wide general index (``genindex.html``)
      - ✅ ℹ️
      - - Own markup, not Sphinx's.
+   * - Search page (``search.html``)
+     - 🔶
+     - - Finds names and titles, not the full text of pages.
 
 Diagnostics
 -----------

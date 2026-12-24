@@ -312,6 +312,9 @@ jobs:
     - name: Run domain indices test
       run: ./tests/test_domain_indices.sh
 
+    - name: Run search test
+      run: ./tests/test_search.sh
+
     - name: Run language server manifest test
       run: ./tests/test_lsp_manifest.sh
 

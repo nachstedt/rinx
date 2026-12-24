@@ -247,6 +247,14 @@ does not write it; the VS Code extension asks for it with
        ``:ref:`py-modindex``` and ``:ref:`modindex``` link it. Off by default,
        unlike Sphinx: Bazel declares every page before reading any document,
        and a site without Python has no use for one.
+   * - ``search``
+     - Whether the site has a search, which finds pages, sections, glossary
+       terms, API names, command-line options, entities and index entries by
+       name. On by default, as in Sphinx. ``:ref:`search``` links its page,
+       ``search.html``, which lists every result. With ``False``, the site has
+       neither. A document ``search.rst`` in the workspace's root would be
+       written to that page too, so such a site has to rename it or turn the
+       search off.
    * - ``strict_links``
      - If ``True``, a broken cross-reference fails the build instead of only
        printing a warning. Off by default.
