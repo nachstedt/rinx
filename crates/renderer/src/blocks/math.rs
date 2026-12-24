@@ -112,7 +112,9 @@ pub(super) fn render_math(
     if let Some(location) = location {
         // A copy on another page carries no id, so it links the original.
         let href = ctx.page_uri(&format!("#{}", location.anchor)).into_owned();
+        let from = html.len();
         render_equation_number(html, location.number, &href);
+        ctx.leave_unsearched(&html[from..]);
     }
 
     match ctx.math.to_html(&latex, MathDisplay::Block) {

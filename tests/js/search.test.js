@@ -547,6 +547,7 @@ test("resultRow shows an entry's page by title and a page by its path", () => {
     title: "Stop",
     kind: "Requirement",
     where: "Brakes",
+    excerpt: [],
   });
   assert.deepEqual(search.resultRow(page, "./"), {
     href: "./a/b.html",
@@ -555,6 +556,7 @@ test("resultRow shows an entry's page by title and a page by its path", () => {
     title: "",
     kind: "page",
     where: "a/b.html",
+    excerpt: [],
   });
 });
 
@@ -625,19 +627,639 @@ test("markMatches keeps markup and special characters as text", () => {
   assert.equal(marked("İstanbul json", "json"), "İstanbul [json]");
 });
 
+// A page as Pagefind describes it. A part is `[title, element, id, score]`.
+function pageOf(url, title, parts, excerpt = "an <mark>excerpt</mark>") {
+  return {
+    url,
+    meta: { title },
+    excerpt,
+    sub_results: parts.map(([name, element, id, score]) => ({
+      title: name,
+      url: id ? `${url}#${id}` : url,
+      anchor: id ? { element, id } : undefined,
+      excerpt,
+      weighted_locations: [{ balanced_score: 0 }, { balanced_score: score }],
+    })),
+  };
+}
+
+const SITE = "https://example.org/rinx/v1/";
+const SUBPROCESS = pageOf("/rinx/v1/library/subprocess.html", "subprocess", [
+  ["subprocess", undefined, undefined, 1],
+  ["Popen objects", "h2", "popen-objects", 9],
+  ["subprocess.Popen", "dt", "py:class:subprocess.Popen", 2],
+  ["subprocess.run", "dt", "py:function:subprocess.run", 3],
+]);
+
+test("pickPart prefers a part named by a word, then the best score", () => {
+  // Given
+  const cases = [
+    ["Popen", "subprocess.Popen"],
+    ["popen", "subprocess.Popen"],
+    ["subprocess.run timeout", "subprocess.run"],
+    ["timeout of run()", "subprocess.run"],
+    ["start a process", "Popen objects"],
+  ];
+
+  // When / Then
+  for (const [typed, expected] of cases) {
+    const part = search.pickPart(SUBPROCESS.sub_results, search.readQuery(typed));
+    assert.equal(part.title, expected, typed);
+  }
+});
+
+test("pickPart takes a part without a title", () => {
+  // Given a page with text before its first heading, or with no heading
+  const { sub_results: parts } = pageOf("/rinx/v1/a.html", undefined, [
+    [undefined, undefined, undefined, 3],
+    ["Later", "h2", "later", 1],
+  ]);
+
+  // When / Then
+  assert.equal(search.pickPart(parts, search.readQuery("words")), parts[0]);
+  assert.equal(search.pickPart(parts, search.readQuery("later")), parts[1]);
+});
+
+test("excerptPieces keeps everything but Pagefind's marks as text", () => {
+  // Given
+  const excerpt = "a &lt;img onerror=x&gt; <mark>b &lt;c&gt;</mark>&lt;mark&gt;d <i>";
+
+  // When
+  const pieces = search.excerptPieces(excerpt);
+
+  // Then
+  assert.deepEqual(pieces, [
+    { text: "a <img onerror=x> ", isMatch: false },
+    { text: "b <c>", isMatch: true },
+    { text: "<mark>d <i>", isMatch: false },
+  ]);
+});
+
+test("fullTextRow shows an object by its name and links to it", () => {
+  // Given / When
+  const row = search.fullTextRow(SUBPROCESS, search.readQuery("Popen"), SITE);
+
+  // Then
+  assert.equal(row.href, "/rinx/v1/library/subprocess.html#py:class:subprocess.Popen");
+  assert.equal(row.name, "subprocess.Popen");
+  assert.equal(row.isCode, true);
+  assert.equal(row.where, "subprocess");
+  assert.equal(row.place, "library/subprocess.html\npy:class:subprocess.Popen");
+  assert.deepEqual(row.excerpt.at(-1), { text: "excerpt", isMatch: true });
+});
+
+test("fullTextRow takes the heading with the page's title for the page", () => {
+  // Given
+  const cases = [
+    pageOf("/rinx/v1/a%20b.html", "Sorting", [["Sorting", "h1", "sorting", 3]]),
+    pageOf("/rinx/v1/a%20b.html", "Sorting", [["Sorting", undefined, undefined, 3]]),
+    pageOf("/rinx/v1/a%20b.html", "Sorting", []),
+  ];
+
+  // When / Then
+  for (const page of cases) {
+    const row = search.fullTextRow(page, search.readQuery("list"), SITE);
+    assert.equal(row.href, "/rinx/v1/a%20b.html");
+    assert.equal(row.name, "Sorting");
+    assert.equal(row.isCode, false);
+    assert.equal(row.where, "a b.html");
+    assert.equal(row.place, "a b.html\n");
+  }
+});
+
+test("fullTextRow shows the path of a page without a title", () => {
+  // Given
+  const url = "/rinx/v1/100%25.html";
+  const cases = [
+    [undefined, undefined, undefined, 1],
+    [undefined, "dt", "nameless", 1],
+  ];
+
+  // When / Then
+  for (const part of cases) {
+    const row = search.fullTextRow(pageOf(url, undefined, [part]), search.readQuery("x"), SITE);
+    assert.equal(row.name, "100%.html");
+  }
+});
+
+test("fullTextRow takes only the page's own heading for the page, and only an object for code", () => {
+  // Given a section with the title of its page, and an object with that name
+  const cases = [
+    ["Sorting", "h2", "sorting-1", false],
+    ["Sorting", "dt", "py:function:Sorting", true],
+    ["Another part", "h1", "another-part", false],
+  ];
+
+  // When / Then
+  for (const [title, tag, id, isCode] of cases) {
+    const page = pageOf("/rinx/v1/a.html", "Sorting", [[title, tag, id, 3]]);
+    const row = search.fullTextRow(page, search.readQuery("list"), SITE);
+    assert.equal(row.href, `/rinx/v1/a.html#${id}`);
+    assert.equal(row.place, `a.html\n${id}`);
+    assert.deepEqual([row.name, row.where, row.isCode], [title, "Sorting", isCode]);
+  }
+});
+
+test("a name and a full-text result of one place agree on it", () => {
+  // Given
+  const index = indexOf(
+    [["subprocess.Popen", FUNCTION, 0, "py:class:subprocess.Popen"]],
+    [["library/subprocess.html", "subprocess"]],
+  );
+
+  // When
+  const [{ entry }] = search.findMatches(index, search.readQuery("Popen"));
+  const row = search.fullTextRow(SUBPROCESS, search.readQuery("Popen"), SITE);
+
+  // Then
+  assert.equal(entry.place, row.place);
+});
+
+test("arrange puts the full text between the names and shows a place once", () => {
+  // Given
+  const at = (...places) => places.map((place) => ({ place }));
+  const found = { above: at("a", "b"), remaining: at("c", "d", "e"), texts: at("b", "x", "d"), kept: 0 };
+  const placesOf = (parts) => search.arrange(parts).map(({ place }) => place).join("");
+
+  // When / Then
+  assert.equal(placesOf(found), "abxdce");
+  assert.equal(placesOf({ ...found, kept: 4 }), "abcdxe");
+  assert.equal(placesOf({ ...found, kept: 1 }), "abxdce");
+});
+
+// A stand-in for `import()` of pagefind.js. `answers` maps a query to pages, or
+// to a promise of them; `asked` lists what was called. `readEntry` is a
+// stand-in for fetching `pagefind-entry.json`.
+function pagefindOf(answers) {
+  const asked = [];
+  const readEntry = async () => "the index";
+  const module = {
+    destroy: async () => asked.push(["destroy"]),
+    options: async (options) => asked.push(["options", options.baseUrl]),
+    init: async () => asked.push(["init"]),
+    search: async (typed) => {
+      asked.push(["search", typed]);
+      const pages = await answers[typed];
+      return {
+        results: pages.map((page) => ({
+          data: async () => {
+            asked.push(["data", page.meta.title]);
+            return page.data ? page.data() : page;
+          },
+        })),
+      };
+    },
+  };
+  return { asked, readEntry, load: async (url) => asked.push(["import", url]) && module };
+}
+
+test("fullTextIndex loads Pagefind once, for the site's own root", async () => {
+  // Given
+  const pagefind = pagefindOf({ json: [SUBPROCESS], csv: [] });
+  const fullText = search.fullTextIndex(SITE, pagefind.load, pagefind.readEntry);
+
+  // When
+  const [fetchPage] = await fullText.search("json");
+  await fullText.search("csv");
+
+  // Then
+  assert.equal(await fetchPage(), SUBPROCESS);
+  assert.deepEqual(pagefind.asked, [
+    ["import", `${SITE}_search/pagefind.js`],
+    ["destroy"],
+    ["options", "/rinx/v1/"],
+    ["init"],
+    ["search", "json"],
+    ["search", "csv"],
+    ["data", "subprocess"],
+  ]);
+});
+
+test("fullTextIndex says that it failed, and tries again when loaded again", async () => {
+  // Given
+  let isBroken = true;
+  let changes = 0;
+  const pagefind = pagefindOf({ json: [SUBPROCESS] });
+  const fullText = search.fullTextIndex(SITE, async (url) => {
+    if (isBroken) {
+      throw new Error("404");
+    }
+    return pagefind.load(url);
+  }, pagefind.readEntry);
+  fullText.onChange = () => (changes += 1);
+
+  // When
+  const failed = await fullText.search("json");
+  const stateAfter = fullText.state;
+  isBroken = false;
+  const answered = await fullText.search("json");
+
+  // Then
+  assert.deepEqual([failed.length, stateAfter, changes], [0, "failed", 1]);
+  assert.deepEqual([answered.length, fullText.state], [1, "available"]);
+});
+
+test("fullTextIndex fails when a page's text is gone", async () => {
+  // Given
+  const fullText = search.fullTextIndex(SITE, async () => ({
+    destroy: async () => {},
+    options: async () => {},
+    init: async () => {},
+    search: async () => ({ results: [{ data: () => Promise.reject(new Error("404")) }] }),
+  }), async () => "the index");
+
+  // When
+  const [fetchPage] = await fullText.search("json");
+
+  // Then
+  assert.equal(await fetchPage(), null);
+  assert.equal(fullText.state, "failed");
+});
+
+test("fullTextIndex believes an empty answer only while the site has the same index", async () => {
+  // Given a site published anew, or gone, after the search was loaded
+  const cases = [
+    [async () => "the index", "available"],
+    [async () => "another index", "failed"],
+    [() => Promise.reject(new Error("404")), "failed"],
+  ];
+
+  // When / Then
+  for (const [readLater, expected] of cases) {
+    let read = async () => "the index";
+    const asked = [];
+    const pagefind = pagefindOf({ json: [SUBPROCESS], csv: [] });
+    const fullText = search.fullTextIndex(SITE, pagefind.load, (url) => {
+      asked.push(url);
+      return read();
+    });
+    await fullText.search("json");
+    read = readLater;
+    assert.equal((await fullText.search("json")).length, 1);
+    assert.equal(asked.length, 1);
+    assert.deepEqual(await fullText.search("csv"), []);
+    assert.equal(fullText.state, expected);
+    assert.deepEqual(asked, Array(2).fill(`${SITE}_search/pagefind-entry.json`));
+  }
+});
+
+test("fullTextIndex forgets the failure of an attempt it has replaced", async () => {
+  // Given a first attempt answering after a second one has begun
+  const answers = [];
+  const answerLater = () => new Promise((resolve, reject) => answers.push({ resolve, reject }));
+  const module = {
+    destroy: async () => {},
+    options: async () => {},
+    init: async () => {},
+    search: answerLater,
+  };
+  const fullText = search.fullTextIndex(SITE, async () => module, async () => "the index");
+  const first = [fullText.search("a"), fullText.search("b")];
+  while (answers.length < 2) {
+    await tick();
+  }
+
+  // When
+  answers[0].reject(new Error("404"));
+  await first[0];
+  fullText.load();
+  answers[1].reject(new Error("404"));
+  await first[1];
+
+  // Then
+  assert.equal(fullText.state, "available");
+});
+
+test("fullTextIndex forgets a loading that was replaced", async () => {
+  // Given a first loading that ends after a second one has begun
+  const imports = [];
+  const importLater = () => new Promise((resolve, reject) => imports.push(reject));
+  const fullText = search.fullTextIndex(SITE, importLater, async () => "the index");
+  fullText.load();
+  fullText.fail();
+  fullText.load();
+
+  // When
+  imports[0](new Error("404"));
+  await tick();
+
+  // Then
+  assert.equal(imports.length, 2);
+  assert.equal(fullText.state, "available");
+});
+
+test("fullTextIndex loads nothing on a page opened from disk", async () => {
+  // Given
+  const pagefind = pagefindOf({});
+  const fullText = search.fullTextIndex("file:///site/", pagefind.load, pagefind.readEntry);
+
+  // When
+  fullText.load();
+
+  // Then
+  assert.equal(fullText.state, "disk");
+  assert.deepEqual(pagefind.asked, []);
+});
+
+const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+// A search over one name and the given full-text answers.
+function searchOf(answers, { namesInUse = () => 0, index = indexOfNames("json.dumps", "json_malloc") } = {}) {
+  const pagefind = pagefindOf(answers);
+  const symbols = { state: "ready", index };
+  const fullText = search.fullTextIndex(SITE, pagefind.load, pagefind.readEntry);
+  const started = { pagefind, symbols, fullText, changed: null };
+  started.search = search.createSearch(SITE, symbols, fullText, {
+    firstTexts: 2,
+    onChange: () => started.changed?.(),
+    namesInUse,
+  });
+  started.settled = () =>
+    new Promise((resolve) => {
+      started.changed = () => started.search.view().isSearching || resolve();
+      started.changed();
+    });
+  // Until Pagefind was asked for something.
+  started.asked = async (call, what) => {
+    while (!pagefind.asked.some(([made, of]) => made === call && of === what)) {
+      await tick();
+    }
+  };
+  started.names = () => started.search.rows().map((row) => row.name);
+  return started;
+}
+
+const page = (name) =>
+  pageOf(`/rinx/v1/${name}.html`, name, [[name, undefined, undefined, 1]]);
+
+// The same, its text arriving when `answer` is called with the page.
+function latePage(name) {
+  let answer;
+  const text = new Promise((resolve) => (answer = resolve));
+  return { ...page(name), data: () => text, answer };
+}
+
+test("createSearch shows names at once and the full text after them", async () => {
+  // Given
+  const started = searchOf({ dumps: [page("a"), page("b"), page("c")] });
+
+  // When
+  started.search.ask("dumps");
+  const atOnce = started.names();
+  await started.settled();
+
+  // Then — only what is shown was fetched, but all is counted
+  assert.deepEqual(atOnce, ["json.dumps"]);
+  assert.deepEqual(started.names(), ["json.dumps", "a", "b"]);
+  assert.equal(started.search.count(), 4);
+  await started.search.fetchTexts(9);
+  assert.deepEqual(started.names(), ["json.dumps", "a", "b", "c"]);
+});
+
+test("createSearch keeps the names a reader is among in front", async () => {
+  // Given a query only weak names match, of which the reader chose one
+  const started = searchOf({ "json m": [page("a")] }, { namesInUse: () => 1 });
+
+  // When
+  started.search.ask("json m");
+  await started.settled();
+
+  // Then
+  assert.deepEqual(started.names(), ["json_malloc", "a"]);
+});
+
+test("createSearch drops the answer to an outdated query", async () => {
+  // Given a first query answered only after the second
+  let answerFirst;
+  const first = new Promise((resolve) => (answerFirst = resolve));
+  const started = searchOf({ first, second: [page("b")] });
+
+  // When
+  started.search.ask("first");
+  await started.asked("search", "first");
+  started.search.ask("second");
+  answerFirst([page("a")]);
+  await tick();
+  const early = started.search.view().isSearching;
+  await started.settled();
+
+  // Then
+  assert.equal(early, true);
+  assert.deepEqual(started.names(), ["b"]);
+  assert.deepEqual(started.pagefind.asked.filter(([call]) => call === "data"), [["data", "b"]]);
+});
+
+test("createSearch drops the texts of an outdated query", async () => {
+  // Given a first query whose text arrives while the second is asked
+  const late = latePage("a");
+  const started = searchOf({ first: [late, page("c"), page("d")], second: [page("b")] });
+  started.search.ask("first");
+  await started.asked("data", "a");
+  const { answer } = started.search;
+
+  // When
+  started.search.ask("second");
+  late.answer(page("a"));
+  await started.settled();
+
+  // Then
+  assert.deepEqual(started.names(), ["b"]);
+  assert.deepEqual(answer.texts, []);
+});
+
+test("createSearch shows the full text all at once", async () => {
+  // Given two texts, the second taking longer, below the names
+  const late = latePage("b");
+  const started = searchOf({ "json m": [page("a"), late, page("c")] });
+
+  // When
+  started.search.ask("json m");
+  await started.asked("data", "b");
+  await tick();
+  const meanwhile = started.names();
+  late.answer(page("b"));
+  await started.settled();
+
+  // Then
+  assert.deepEqual(meanwhile, ["json_malloc"]);
+  assert.deepEqual(started.names(), ["a", "b", "json_malloc"]);
+});
+
+test("createSearch keeps the full text back while the names load", async () => {
+  // Given
+  const started = searchOf({ dumps: [page("a")] });
+  const { symbols } = started;
+  const { index } = symbols;
+  Object.assign(symbols, { state: "loading", index: null });
+
+  // When
+  started.search.ask("dumps");
+  while (started.search.answer.isSearching) {
+    await tick();
+  }
+  const [meanwhile, view] = [started.names(), started.search.view()];
+  Object.assign(symbols, { state: "ready", index });
+  symbols.onChange();
+
+  // Then
+  assert.deepEqual(meanwhile, []);
+  assert.equal(view.isSearching, true);
+  assert.equal(started.search.view().isSearching, false);
+  assert.deepEqual(started.names(), ["json.dumps", "a"]);
+});
+
+test("createSearch stops searching at once when the full text fails", async () => {
+  // Given a query Pagefind has not answered
+  const started = searchOf({ dumps: new Promise(() => {}) });
+  let changes = 0;
+  started.search.ask("dumps");
+  await started.asked("search", "dumps");
+  started.changed = () => (changes += 1);
+
+  // When
+  started.fullText.fail();
+
+  // Then
+  assert.equal(started.search.view().isSearching, false);
+  assert.equal(changes, 1);
+  assert.deepEqual(started.names(), ["json.dumps"]);
+});
+
+test("createSearch ends an answer it cannot read as a failure, keeping the names", async () => {
+  // Given a page unlike any Pagefind describes
+  const started = searchOf({ dumps: [{ ...page("a"), data: async () => ({}) }, page("b"), page("c")] });
+
+  // When
+  started.search.ask("dumps");
+  await started.settled();
+
+  // Then
+  assert.equal(started.fullText.state, "failed");
+  assert.deepEqual(started.names(), ["json.dumps"]);
+  assert.equal(started.search.count(), 1);
+});
+
+test("createSearch asks for no more texts once one is gone", async () => {
+  // Given
+  const gone = { ...page("b"), data: () => Promise.reject(new Error("404")) };
+  const started = searchOf({ dumps: [page("a"), gone, page("c"), page("d")] });
+
+  // When
+  started.search.ask("dumps");
+  await started.settled();
+  await tick();
+
+  // Then
+  assert.deepEqual(started.names(), ["json.dumps", "a"]);
+  assert.equal(started.search.count(), 2);
+  assert.equal(started.fullText.state, "failed");
+});
+
+test("createSearch fetches another text for one a name above leads to", async () => {
+  // Given a first result leading where the name does
+  const index = indexOf(
+    [["subprocess.Popen", FUNCTION, 0, "py:class:subprocess.Popen"]],
+    [["library/subprocess.html", "subprocess"]],
+  );
+  const started = searchOf({ Popen: [SUBPROCESS, page("a"), page("b"), page("c")] }, { index });
+
+  // When
+  started.search.ask("Popen");
+  await started.settled();
+
+  // Then
+  assert.deepEqual(started.names(), ["subprocess.Popen", "a", "b"]);
+});
+
+test("fetchTexts loses nothing when asked again before it is done", async () => {
+  // Given
+  const late = latePage("c");
+  const started = searchOf({ dumps: [page("a"), page("b"), late, page("d"), page("e"), page("f")] });
+  started.search.ask("dumps");
+  await started.settled();
+
+  // When
+  const calls = [started.search.fetchTexts(4), started.search.fetchTexts(4)];
+  await started.asked("data", "c");
+  late.answer(page("c"));
+  await Promise.all(calls);
+  const [names, count] = [started.names(), started.search.count()];
+  await started.search.fetchTexts(9);
+
+  // Then
+  assert.deepEqual(names, ["json.dumps", "a", "b", "c", "d"]);
+  assert.equal(count, 7);
+  assert.deepEqual(started.names(), ["json.dumps", "a", "b", "c", "d", "e", "f"]);
+});
+
+test("createSearch never asks Pagefind for a query without a word", async () => {
+  // Given
+  const started = searchOf({});
+
+  // When
+  for (const typed of ["", "  ", ":=", "\"\"", "()"]) {
+    started.search.ask(typed);
+    assert.equal(started.search.view().isSearching, false, typed);
+  }
+  await new Promise((resolve) => setTimeout(resolve, 200));
+
+  // Then
+  assert.deepEqual(started.pagefind.asked, []);
+});
+
+test("createSearch asks only for the last of several quick queries", async () => {
+  // Given
+  const started = searchOf({ dum: [], dumps: [page("a")] });
+
+  // When
+  started.search.ask("dum");
+  started.search.ask("dumps");
+  await started.settled();
+
+  // Then
+  assert.deepEqual(started.pagefind.asked.filter(([call]) => call === "search"), [["search", "dumps"]]);
+});
+
 test("statusText tells every state apart", () => {
   // Given
   const empty = search.readQuery("");
   const query = search.readQuery("json");
+  const both = { names: "ready", hasFullText: true, isSearching: false };
+  const namesOnly = { ...both, hasFullText: false };
+  const cases = [
+    [{ ...namesOnly, names: "failed" }, empty, 0, /could not be loaded/],
+    [{ ...namesOnly, names: "unsupported" }, query, 0, /does not fit/],
+    [{ ...both, names: "failed" }, query, 3, /^3 results$/],
+    [both, empty, 0, /^Type a name or some words\.$/],
+    [namesOnly, empty, 0, /^Type a name or a title\.$/],
+    [{ ...both, isSearching: true }, query, 3, /^Searching…$/],
+    [{ ...both, isSearching: true }, empty, 0, /^Type a name/],
+    [both, query, 0, /^Nothing matches “json”\.$/],
+    [namesOnly, query, 0, /^No name or title matches “json”\.$/],
+    [both, query, 1, /^1 result$/],
+    [both, query, 12, /^12 results$/],
+  ];
 
   // When / Then
-  assert.match(search.statusText("failed", empty, 0), /could not be loaded/);
-  assert.match(search.statusText("unsupported", query, 0), /does not fit/);
-  assert.match(search.statusText("loading", empty, 0), /Type a name/);
-  assert.match(search.statusText("loading", query, 0), /Loading/);
-  assert.match(search.statusText("ready", query, 0), /No name or title matches “json”/);
-  assert.equal(search.statusText("ready", query, 1), "1 result");
-  assert.equal(search.statusText("ready", query, 12), "12 results");
+  for (const [view, asked, count, expected] of cases) {
+    assert.match(search.statusText(view, asked, count), expected);
+  }
+});
+
+test("noteText says what is not searched, and why", () => {
+  // Given / When / Then
+  assert.equal(search.noteText("ready", "available"), "");
+  assert.match(search.noteText("ready", "disk"), /Only names and titles .* needs a web server/);
+  assert.match(search.noteText("ready", "failed"), /Only names and titles .* could not be loaded\. Reload/);
+  assert.match(search.noteText("failed", "available"), /Only the full text/);
+  assert.equal(search.noteText("failed", "disk"), "");
+});
+
+test("placeholderText promises only what is searched", () => {
+  // Given / When / Then
+  assert.equal(search.placeholderText("available"), "Search the documentation");
+  assert.equal(search.placeholderText("disk"), "Search names and titles");
+  assert.equal(search.placeholderText("failed"), "Search names and titles");
 });
 
 test("asksForSearch knows Ctrl+K, Cmd+K and the slash", () => {
@@ -694,6 +1316,23 @@ test("movedTo wraps around the list and ignores other keys", () => {
   assert.equal(search.movedTo("Home", 2, 3), 0);
   assert.equal(search.movedTo("End", 0, 3), 2);
   assert.equal(search.movedTo("a", 1, 3), null);
+  assert.equal(search.movedTo("ArrowDown", -1, 3), 0);
+  assert.equal(search.movedTo("ArrowUp", -1, 3), 2);
+});
+
+test("isOnMovedRow knows a click on a row the reader had not pointed at", () => {
+  // Given
+  const cases = [
+    [1, "a.html", "all.html", true],
+    [1, "a.html", "a.html", false],
+    [1, "a.html", null, false],
+    [0, "a.html", "all.html", false],
+  ];
+
+  // When / Then
+  for (const [detail, href, pointedAt, expected] of cases) {
+    assert.equal(search.isOnMovedRow({ detail }, href, pointedAt), expected);
+  }
 });
 
 test("claimPage lets the script start once on a page", () => {

@@ -315,6 +315,9 @@ jobs:
     - name: Run search test
       run: ./tests/test_search.sh
 
+    - name: Run search cache firewall test
+      run: ./tests/test_search_cache_firewall.sh
+
     - name: Run language server manifest test
       run: ./tests/test_lsp_manifest.sh
 

@@ -13,9 +13,11 @@ incompatible ways.
 
 - Every site has a search, as Sphinx sites do: it finds pages, sections,
   glossary terms, API names, options and entities by name, also in a site
-  opened from disk. `:ref:` links its page as `search`, and `objects.inv` lists
+  opened from disk, and pages by their full text, with excerpts, on a web
+  server. `:ref:` links its page as `search`, and `objects.inv` lists
   that label. `search = False` on `rinx_site` turns it off, which a site with a
-  `search.rst` in the workspace's root needs. Where a site documents something
+  `search.rst` or a directory `_search` of documents in the workspace's root
+  needs. Where a site documents something
   called `search`, such as a function or a term, `` :any:`search` `` is now
   ambiguous: write the role of what is meant, such as `:py:func:` or `:term:`.
 - `.. rubric::`, a heading that is no section and so may stand inside an

@@ -9,8 +9,8 @@ in a clean directory, and `run_pagefind` declares the action.
 
 load(":runfiles.bzl", "runfiles_path")
 
-# A platform without a binary fails when the tool runs, not while analyzing: a
-# site with `search = False` depends on the tool too, but never runs it.
+# A platform without a binary fails when the tool runs, not while analyzing, so
+# everything but the sites with a search can still be built there.
 _UNSUPPORTED = """#!/usr/bin/env bash
 echo "error: rinx cannot build a search index on this platform:" \\
   "Pagefind is available for Linux and macOS, on x86_64 and aarch64." \\
@@ -76,16 +76,18 @@ def run_pagefind(ctx, pagefind, pages, output):
     output_args = ctx.actions.args()
     output_args.add_all([output], expand_directories = False)
 
-    # Always a file, however few the pages: the tool reads nothing else.
+    # A file of its own rather than a parameter file, which Bazel would put
+    # beside the bundle: among the pages of the site, and published with them.
     page_args = ctx.actions.args()
     page_args.set_param_file_format("multiline")
-    page_args.use_param_file("%s", use_always = True)
     page_args.add_all(pages, map_each = _page_line)
+    pages_file = ctx.actions.declare_file(ctx.label.name + ".pagefind_pages")
+    ctx.actions.write(pages_file, page_args)
 
     ctx.actions.run(
         executable = pagefind,
-        arguments = [output_args, page_args],
-        inputs = [page.search_file for page in pages],
+        arguments = [output_args, pages_file.path],
+        inputs = [pages_file] + [page.search_file for page in pages],
         outputs = [output],
         mnemonic = "RinxPagefind",
         progress_message = "Indexing the full text of %{label}",

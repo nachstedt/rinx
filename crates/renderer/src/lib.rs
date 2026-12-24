@@ -50,7 +50,7 @@ pub use math::MathError;
 pub use nav::{PageLink, ResolvedNavEntry};
 pub use page::{
     MODINDEX_PATH, MODINDEX_TITLE, PageMeta, css_relative_path, page_title, render_document_page,
-    render_genindex, render_modindex, render_page, render_search_page,
+    render_genindex, render_modindex, render_page, render_search_document, render_search_page,
 };
 pub use page_assets::{DiagramPictures, ImageLocator, PageAssets};
 pub use reference_target::{Destination, ReferenceResolver, ReferenceTarget};
@@ -104,6 +104,9 @@ pub struct RenderOutput {
     /// misconfiguration rather than a document fault, so it is reported
     /// separately from the broken links and never fails `--strict-links`.
     pub entity_template_errors: Vec<String>,
+    /// The parts of [`Self::html`] that are no text of the document, each as
+    /// it is written there: see [`render_search_document`], which drops them.
+    pub(crate) unsearched: std::collections::BTreeSet<String>,
 }
 
 /// Shared rendering state threaded through the node traversal.
@@ -243,6 +246,9 @@ pub(crate) struct RenderCtx<'a> {
     /// The anchor `id`s of glossary terms, equations, domain objects and
     /// entities the page already holds — see [`RenderCtx::claim_anchor_id`].
     pub anchor_ids: &'a mut std::collections::BTreeSet<String>,
+    /// The HTML written so far that a full-text search is not to read — see
+    /// [`RenderCtx::leave_unsearched`].
+    pub unsearched: &'a mut std::collections::BTreeSet<String>,
     /// `numfig`'s settings and this page's caption numbers.
     pub numbering: &'a numbering::Numbering<'a>,
     /// The names every domain object on the page is qualified to, and the
@@ -299,6 +305,18 @@ impl<'a> RenderCtx<'a> {
     /// `None` in a copy, whose entry is where the content is written.
     pub(crate) fn index_anchor<'n>(&self, id: &'n str) -> Option<&'n str> {
         (!self.withholds_ids()).then_some(id)
+    }
+
+    /// Keeps `html`, just written to the page, out of the full-text search: a
+    /// list or number made from other documents or the navigation, or a sign
+    /// that is part of the page rather than of what it says.
+    ///
+    /// Known by its text rather than its place, since a block may be written
+    /// to a string of its own first, whose places are not the page's.
+    pub(crate) fn leave_unsearched(&mut self, html: &str) {
+        if self.index.search && !html.is_empty() {
+            self.unsearched.insert(html.to_string());
+        }
     }
 
     /// Whether the content being rendered writes no ids: a copy, the ids it
@@ -429,6 +447,7 @@ pub fn render_with_page_assets(
     let option_resolver = OptionResolver::new(index);
     let entity_resolver = crate::resolution::EntityResolver::new(index, schema);
     let mut entity_template_errors = Vec::new();
+    let mut unsearched = std::collections::BTreeSet::new();
     let math = MathRenderer::new();
     let highlighter = Highlighter::new();
     let anchors = rinx_ast::DocumentAnchors::of(&doc.nodes);
@@ -480,6 +499,7 @@ pub fn render_with_page_assets(
         id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
+        unsearched: &mut unsearched,
         scopes,
     };
 
@@ -496,6 +516,7 @@ pub fn render_with_page_assets(
         highlight_errors,
         image_errors,
         entity_template_errors,
+        unsearched,
     }
 }
 

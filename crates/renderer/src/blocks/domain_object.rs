@@ -12,5 +12,6 @@ mod directive;
 mod labels;
 #[cfg(test)]
 mod scope_directive_tests;
+mod search_attributes;
 
 pub(crate) use directive::render_domain_object;

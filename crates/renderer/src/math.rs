@@ -113,6 +113,23 @@ mod tests {
     }
 
     #[test]
+    fn test_the_source_of_an_equation_is_not_searched() {
+        // Given
+        let renderer = MathRenderer::new();
+        let html = renderer
+            .to_html("x^2", MathDisplay::Inline)
+            .expect("valid LaTeX should convert");
+
+        // When
+        let searched = crate::page::searched_markup(html.clone());
+
+        // Then
+        assert!(html.contains(">x^2</annotation>"), "{html}");
+        assert!(!searched.contains("annotation"), "{searched}");
+        assert!(searched.contains("<mi>x</mi>"), "{searched}");
+    }
+
+    #[test]
     fn test_to_html_marks_block_math_as_display_block() {
         // Given
         let renderer = MathRenderer::new();

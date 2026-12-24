@@ -293,6 +293,30 @@ fn test_the_header_shows_the_type_label_the_title_and_the_id() {
 }
 
 #[test]
+fn test_the_search_reads_the_parts_of_the_header_apart() {
+    // Given
+    let mut untitled = requirement();
+    untitled.attributes.remove("title");
+
+    // When
+    let titled = crate::page::searched_markup(render(requirement(), &index()));
+    let untitled = crate::page::searched_markup(render(untitled, &index()));
+
+    // Then
+    assert!(
+        titled.contains(
+            ">Requirement</span> <span class=\"entity-title\">Boot quickly</span> \
+             <span class=\"entity-id\">REQ_001</span>"
+        ),
+        "{titled}"
+    );
+    assert!(
+        untitled.contains(">Requirement</span> <span class=\"entity-id\">REQ_001</span>"),
+        "{untitled}"
+    );
+}
+
+#[test]
 fn test_attributes_render_under_their_declared_labels() {
     // Given / When
     let html = render(requirement(), &index());

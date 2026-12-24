@@ -299,7 +299,9 @@ fn render_heading(
     if let Some(id) = id
         && let Some(number) = heading_secnumber(ctx, id, is_title)
     {
+        let from = html.len();
         let _ = write!(html, "<span class=\"section-number\">{number} </span>");
+        ctx.leave_unsearched(&html[from..]);
     }
     render_inlines(html, text, ctx);
     if backlink_href.is_some() {
@@ -361,7 +363,9 @@ fn render_toctree_directive(html: &mut String, toctree: &Toctree, ctx: &mut Rend
         ctx.doc_path,
         ctx.original_doc_path,
     );
+    let from = html.len();
     write_nav_list(html, &entries, toctree.options.caption.as_deref());
+    ctx.leave_unsearched(&html[from..]);
 }
 
 /// Renders a `.. table::`.
